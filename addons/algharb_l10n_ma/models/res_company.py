@@ -1,0 +1,30 @@
+from odoo import models
+
+from .account_chart_template import MA_STANDARD_SALE_TAXES
+
+
+class ResCompany(models.Model):
+    _inherit = "res.company"
+
+    def _algharb_ma_tax(self, xml_suffix):
+        return self.env.ref(f"account.{self.id}_{xml_suffix}", raise_if_not_found=False)
+
+    def _algharb_activate_ma_sale_taxes(self):
+        for company in self:
+            for suffix in MA_STANDARD_SALE_TAXES.values():
+                tax = company.sudo()._algharb_ma_tax(suffix)
+                if tax and not tax.active:
+                    tax.active = True
+
+    def algharb_ma_sale_taxes(self):
+        """Return {rate: tax_id} for the standard 2026 sale rates (used by the frontend).
+
+        Called on a company record, or on an empty recordset for the user's current company.
+        """
+        company = self[:1] or self.env.company
+        result = {}
+        for rate, suffix in MA_STANDARD_SALE_TAXES.items():
+            tax = company._algharb_ma_tax(suffix)
+            if tax and tax.active:
+                result[str(rate)] = tax.id
+        return result

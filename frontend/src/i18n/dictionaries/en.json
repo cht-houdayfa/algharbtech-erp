@@ -1,31 +1,120 @@
 {
-  "app": { "name": "Algharb ERP", "tagline": "The ERP built for Moroccan businesses", "language": "Language", "search": "Search…", "company": "Atlas Distribution SARL" },
-  "nav": { "dashboard": "Dashboard", "sales": "Sales", "invoices": "Invoices", "purchases": "Purchases", "inventory": "Inventory", "accounting": "Accounting", "payroll": "Payroll", "settings": "Settings", "designSystem": "Design system" },
+  "app": {
+    "name": "Algharb ERP",
+    "tagline": "The ERP built for Moroccan businesses",
+    "language": "Language",
+    "search": "Search…",
+    "company": "Atlas Distribution SARL"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "sales": "Sales",
+    "invoices": "Invoices",
+    "purchases": "Purchases",
+    "inventory": "Inventory",
+    "accounting": "Accounting",
+    "payroll": "Payroll",
+    "settings": "Settings",
+    "designSystem": "Design system"
+  },
   "dashboard": {
-    "title": "Dashboard", "greeting": "Welcome back",
-    "kpis": { "revenue": "Revenue this month", "receivables": "Receivables", "vatDue": "VAT due (November)", "employees": "Employees on payroll" },
+    "title": "Dashboard",
+    "greeting": "Welcome back",
+    "kpis": {
+      "revenue": "Revenue this month",
+      "receivables": "Receivables",
+      "vatDue": "Output VAT this month",
+      "employees": "Employees on payroll"
+    },
     "vsLastMonth": "vs last month",
-    "recentInvoices": "Recent invoices", "viewAll": "View all",
-    "columns": { "number": "Number", "customer": "Customer", "date": "Date", "amount": "Amount incl. VAT", "status": "Status" },
-    "statuses": { "paid": "Paid", "sent": "Sent", "draft": "Draft", "overdue": "Overdue" },
+    "recentInvoices": "Recent invoices",
+    "viewAll": "View all",
+    "columns": {
+      "number": "Number",
+      "customer": "Customer",
+      "date": "Date",
+      "amount": "Amount incl. VAT",
+      "status": "Status"
+    },
+    "statuses": {
+      "paid": "Paid",
+      "sent": "Sent",
+      "draft": "Draft",
+      "overdue": "Overdue"
+    },
     "deadlines": "Upcoming deadlines",
-    "deadlineItems": { "vat": "Monthly VAT return", "cnss": "CNSS Damancom declaration", "ir": "Payroll tax (IR) payment" },
+    "deadlineItems": {
+      "vat": "Monthly VAT return",
+      "cnss": "CNSS Damancom declaration",
+      "ir": "Payroll tax (IR) payment"
+    },
     "newInvoice": "New invoice",
-    "einvoice": { "title": "DGI e-invoicing", "body": "Your invoices are ready for UBL 2.1. Connection to the DGI platform will be enabled once the implementing decree is published." }
+    "einvoice": {
+      "title": "DGI e-invoicing",
+      "body": "Your invoices are ready for UBL 2.1. Connection to the DGI platform will be enabled once the implementing decree is published."
+    },
+    "demoData": "Demo data — Odoo is not connected",
+    "liveData": "Live data from Odoo",
+    "created": "Invoice {name} saved in Odoo.",
+    "empty": "No invoices yet."
   },
   "invoice": {
-    "title": "New invoice", "customer": "Customer", "customerPlaceholder": "Company name", "ice": "ICE", "icePlaceholder": "15 digits", "iceInvalid": "The ICE must contain exactly 15 digits.",
-    "date": "Invoice date", "dueDate": "Due date", "lines": "Invoice lines", "description": "Description", "qty": "Qty", "unitPrice": "Unit price (excl. VAT)", "vat": "VAT", "lineTotal": "Total excl. VAT",
-    "addLine": "Add line", "remove": "Remove", "subtotal": "Total excl. VAT", "vatTotal": "VAT", "grandTotal": "Total incl. VAT",
-    "save": "Save draft", "validate": "Validate invoice", "exempt": "Exempt",
-    "sampleLine": "Consulting services"
+    "title": "New invoice",
+    "customer": "Customer",
+    "customerPlaceholder": "Company name",
+    "ice": "ICE",
+    "icePlaceholder": "15 digits",
+    "iceInvalid": "The ICE must contain exactly 15 digits.",
+    "date": "Invoice date",
+    "dueDate": "Due date",
+    "lines": "Invoice lines",
+    "description": "Description",
+    "qty": "Qty",
+    "unitPrice": "Unit price (excl. VAT)",
+    "vat": "VAT",
+    "lineTotal": "Total excl. VAT",
+    "addLine": "Add line",
+    "remove": "Remove",
+    "subtotal": "Total excl. VAT",
+    "vatTotal": "VAT",
+    "grandTotal": "Total incl. VAT",
+    "save": "Save draft",
+    "validate": "Validate invoice",
+    "exempt": "Exempt",
+    "sampleLine": "Consulting services",
+    "saving": "Saving…",
+    "errors": {
+      "customer": "Enter the customer's name.",
+      "ice": "The ICE must contain exactly 15 digits.",
+      "lines": "Add at least one line with a description and quantity.",
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "generic": "Odoo refused the invoice:"
+    }
   },
   "ds": {
-    "title": "Design system", "intro": "Shared foundations for every screen of Algharb ERP, in Arabic, French and English.",
-    "colors": "Colours", "typography": "Typography", "buttons": "Buttons", "badges": "Status badges", "inputs": "Form fields",
-    "primary": "Primary", "secondary": "Secondary", "ghost": "Ghost", "danger": "Danger",
+    "title": "Design system",
+    "intro": "Shared foundations for every screen of Algharb ERP, in Arabic, French and English.",
+    "colors": "Colours",
+    "typography": "Typography",
+    "buttons": "Buttons",
+    "badges": "Status badges",
+    "inputs": "Form fields",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "ghost": "Ghost",
+    "danger": "Danger",
     "sample": "Every Moroccan business deserves clear, fast tools.",
-    "label": "Field label", "placeholder": "Placeholder text", "help": "Help text explains what to enter.",
-    "colorNames": { "brand": "Atlas green", "accent": "Terracotta", "sand": "Sand", "ink": "Ink", "success": "Success", "warning": "Warning", "danger": "Danger" }
+    "label": "Field label",
+    "placeholder": "Placeholder text",
+    "help": "Help text explains what to enter.",
+    "colorNames": {
+      "brand": "Atlas green",
+      "accent": "Terracotta",
+      "sand": "Sand",
+      "ink": "Ink",
+      "success": "Success",
+      "warning": "Warning",
+      "danger": "Danger"
+    }
   }
 }

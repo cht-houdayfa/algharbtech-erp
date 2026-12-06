@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import { Button, Card, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatMAD, VAT_RATES } from "@/lib/format";
+import { createInvoice, type InvoiceFormState } from "./actions";
 
 type Line = { id: number; description: string; qty: number; price: number; vat: number };
 
-export function InvoiceForm({ t, locale }: { t: Dictionary["invoice"]; locale: Locale }) {
+export function InvoiceForm({ t, locale, today, due }: { t: Dictionary["invoice"]; locale: Locale; today: string; due: string }) {
   const [ice, setIce] = useState("");
   const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2 }]);
   const iceInvalid = ice.length > 0 && !/^\d{15}$/.test(ice);
@@ -17,19 +18,24 @@ export function InvoiceForm({ t, locale }: { t: Dictionary["invoice"]; locale: L
   const subtotal = lines.reduce((s, l) => s + l.qty * l.price, 0);
   const vat = lines.reduce((s, l) => s + l.qty * l.price * l.vat, 0);
   const money = (n: number) => formatMAD(n, locale);
+  const [state, action, pending] = useActionState<InvoiceFormState, FormData>(createInvoice, {});
+  const knownErrors = t.errors as Record<string, string>;
+  const errorText = state.error ? (knownErrors[state.error] ?? `${t.errors.generic} ${state.error}`) : null;
 
   return (
-    <form className="grid gap-6 xl:grid-cols-3" onSubmit={(e) => e.preventDefault()}>
+    <form className="grid gap-6 xl:grid-cols-3" action={action}>
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="lines" value={JSON.stringify(lines)} />
       <div className="flex flex-col gap-6 xl:col-span-2">
         <Card>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t.customer}><input className={inputClass} placeholder={t.customerPlaceholder} /></Field>
+            <Field label={t.customer}><input name="customer" required className={inputClass} placeholder={t.customerPlaceholder} /></Field>
             <Field label={t.ice} error={iceInvalid ? t.iceInvalid : undefined}>
-              <input className={inputClass} dir="ltr" inputMode="numeric" placeholder={t.icePlaceholder} value={ice}
+              <input name="ice" className={inputClass} dir="ltr" inputMode="numeric" placeholder={t.icePlaceholder} value={ice}
                 aria-invalid={iceInvalid} onChange={(e) => setIce(e.target.value.trim())} />
             </Field>
-            <Field label={t.date}><input type="date" className={inputClass} defaultValue="2026-12-06" /></Field>
-            <Field label={t.dueDate}><input type="date" className={inputClass} defaultValue="2027-01-05" /></Field>
+            <Field label={t.date}><input name="date" type="date" className={inputClass} defaultValue={today} /></Field>
+            <Field label={t.dueDate}><input name="dueDate" type="date" className={inputClass} defaultValue={due} /></Field>
           </div>
         </Card>
 
@@ -74,8 +80,9 @@ export function InvoiceForm({ t, locale }: { t: Dictionary["invoice"]; locale: L
           <div className="flex justify-between border-t border-sand-200 pt-3 text-base font-bold"><dt>{t.grandTotal}</dt><dd className="tabular-nums">{money(subtotal + vat)}</dd></div>
         </dl>
         <div className="mt-6 flex flex-col gap-2">
-          <Button type="submit" disabled={iceInvalid}>{t.validate}</Button>
-          <Button type="button" variant="secondary">{t.save}</Button>
+          {errorText && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{errorText}</p>}
+          <Button type="submit" name="intent" value="post" disabled={iceInvalid || pending}>{pending ? t.saving : t.validate}</Button>
+          <Button type="submit" name="intent" value="draft" variant="secondary" disabled={iceInvalid || pending}>{t.save}</Button>
         </div>
       </Card>
     </form>
