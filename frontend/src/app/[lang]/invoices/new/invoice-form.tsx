@@ -1,0 +1,83 @@
+"use client";
+
+import { useState } from "react";
+import { Button, Card, Field, inputClass } from "@/components/ui";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { formatMAD, VAT_RATES } from "@/lib/format";
+
+type Line = { id: number; description: string; qty: number; price: number; vat: number };
+
+export function InvoiceForm({ t, locale }: { t: Dictionary["invoice"]; locale: Locale }) {
+  const [ice, setIce] = useState("");
+  const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2 }]);
+  const iceInvalid = ice.length > 0 && !/^\d{15}$/.test(ice);
+
+  const update = (id: number, patch: Partial<Line>) => setLines((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)));
+  const subtotal = lines.reduce((s, l) => s + l.qty * l.price, 0);
+  const vat = lines.reduce((s, l) => s + l.qty * l.price * l.vat, 0);
+  const money = (n: number) => formatMAD(n, locale);
+
+  return (
+    <form className="grid gap-6 xl:grid-cols-3" onSubmit={(e) => e.preventDefault()}>
+      <div className="flex flex-col gap-6 xl:col-span-2">
+        <Card>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label={t.customer}><input className={inputClass} placeholder={t.customerPlaceholder} /></Field>
+            <Field label={t.ice} error={iceInvalid ? t.iceInvalid : undefined}>
+              <input className={inputClass} dir="ltr" inputMode="numeric" placeholder={t.icePlaceholder} value={ice}
+                aria-invalid={iceInvalid} onChange={(e) => setIce(e.target.value.trim())} />
+            </Field>
+            <Field label={t.date}><input type="date" className={inputClass} defaultValue="2026-12-06" /></Field>
+            <Field label={t.dueDate}><input type="date" className={inputClass} defaultValue="2027-01-05" /></Field>
+          </div>
+        </Card>
+
+        <Card>
+          <h2 className="mb-4 font-semibold">{t.lines}</h2>
+          <div className="flex flex-col gap-3">
+            {lines.map((l) => (
+              <div key={l.id} className="grid grid-cols-2 items-end gap-3 border-b border-sand-100 pb-3 sm:grid-cols-[2fr_0.7fr_1fr_0.9fr_1fr_auto]">
+                <Field label={t.description}>
+                  <input className={inputClass} value={l.description} onChange={(e) => update(l.id, { description: e.target.value })} />
+                </Field>
+                <Field label={t.qty}>
+                  <input type="number" min={0} className={inputClass} value={l.qty} onChange={(e) => update(l.id, { qty: Number(e.target.value) })} />
+                </Field>
+                <Field label={t.unitPrice}>
+                  <input type="number" min={0} step="0.01" className={inputClass} value={l.price} onChange={(e) => update(l.id, { price: Number(e.target.value) })} />
+                </Field>
+                <Field label={t.vat}>
+                  <select className={inputClass} value={l.vat} onChange={(e) => update(l.id, { vat: Number(e.target.value) })}>
+                    {VAT_RATES.map((r) => <option key={r} value={r}>{r === 0 ? t.exempt : `${r * 100}%`}</option>)}
+                  </select>
+                </Field>
+                <div className="flex flex-col gap-1.5 text-sm">
+                  <span className="font-medium text-ink-700">{t.lineTotal}</span>
+                  <span className="py-2.5 font-semibold tabular-nums">{money(l.qty * l.price)}</span>
+                </div>
+                <Button type="button" variant="ghost" aria-label={t.remove} onClick={() => setLines((ls) => ls.filter((x) => x.id !== l.id))}>✕</Button>
+              </div>
+            ))}
+          </div>
+          <Button type="button" variant="secondary" className="mt-4"
+            onClick={() => setLines((ls) => [...ls, { id: Math.max(0, ...ls.map((x) => x.id)) + 1, description: "", qty: 1, price: 0, vat: 0.2 }])}>
+            + {t.addLine}
+          </Button>
+        </Card>
+      </div>
+
+      <Card className="h-fit">
+        <dl className="flex flex-col gap-3 text-sm">
+          <div className="flex justify-between"><dt className="text-ink-500">{t.subtotal}</dt><dd className="tabular-nums">{money(subtotal)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-500">{t.vatTotal}</dt><dd className="tabular-nums">{money(vat)}</dd></div>
+          <div className="flex justify-between border-t border-sand-200 pt-3 text-base font-bold"><dt>{t.grandTotal}</dt><dd className="tabular-nums">{money(subtotal + vat)}</dd></div>
+        </dl>
+        <div className="mt-6 flex flex-col gap-2">
+          <Button type="submit" disabled={iceInvalid}>{t.validate}</Button>
+          <Button type="button" variant="secondary">{t.save}</Button>
+        </div>
+      </Card>
+    </form>
+  );
+}

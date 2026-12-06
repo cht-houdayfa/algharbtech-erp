@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Algharb design tokens — one source for colours, radii and type. */
+@theme {
+  --color-brand-50: #ecf7f3;
+  --color-brand-100: #d2ece3;
+  --color-brand-500: #1f8a6a;
+  --color-brand-600: #157256;
+  --color-brand-700: #0f5a44;
+  --color-brand-900: #08352a;
+
+  --color-accent-100: #fbe6dc;
+  --color-accent-500: #c8553d;
+  --color-accent-700: #96392a;
+
+  --color-sand-50: #fbf9f5;
+  --color-sand-100: #f4efe6;
+  --color-sand-200: #e8e0d2;
+  --color-sand-400: #b9ad98;
+
+  --color-ink-500: #5b6472;
+  --color-ink-700: #333a45;
+  --color-ink-900: #161b22;
+
+  --color-success-100: #dcf3e6;
+  --color-success-700: #17663e;
+  --color-warning-100: #fdf0d2;
+  --color-warning-700: #8a5a00;
+  --color-danger-100: #fbe0e0;
+  --color-danger-700: #a12727;
+
+  --radius-card: 1rem;
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-sand-50);
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
