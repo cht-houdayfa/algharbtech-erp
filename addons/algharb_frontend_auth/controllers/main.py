@@ -1,7 +1,9 @@
+import re
 import secrets
 from datetime import datetime, timedelta
 
 from odoo import http
+from odoo.exceptions import AccessDenied
 from odoo.http import request
 
 KEY_PREFIX = "Algharb frontend"
@@ -30,6 +32,29 @@ class AlgharbFrontendAuth(http.Controller):
             "name": user.name,
             "lang": user.lang,
         }
+
+    @http.route("/algharb/auth/totp", type="jsonrpc", auth="public", methods=["POST"])
+    def verify_totp(self, code):
+        """Second login step for users with two-factor authentication.
+
+        Same checks as Odoo's /web/login/totp (login cooldown included), but as JSON
+        for the frontend. On success the session is finalized for the user.
+        """
+        pre_uid = request.session.get("pre_uid")
+        if not pre_uid or request.session.uid:
+            return {"ok": False, "error": "no_pending_login"}
+        user = request.env["res.users"].browse(pre_uid)
+        try:
+            token = int(re.sub(r"\s", "", str(code)))
+        except ValueError:
+            return {"ok": False, "error": "invalid"}
+        try:
+            with user._assert_can_auth(user=user.id):
+                user._check_credentials({"type": user._mfa_type(), "token": token}, {"interactive": True})
+        except AccessDenied:
+            return {"ok": False, "error": "invalid"}
+        request.session.finalize(request.env)
+        return {"ok": True}
 
     @http.route("/algharb/auth/revoke", type="jsonrpc", auth="bearer", methods=["POST"])
     def revoke_token(self, key_id):

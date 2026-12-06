@@ -4,3 +4,4 @@ admin_passwd = change-me
 db_host = db
 db_user = odoo
 db_password = odoo
+proxy_mode = True
