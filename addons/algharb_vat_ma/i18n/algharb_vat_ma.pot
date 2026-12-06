@@ -1,0 +1,549 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_vat_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 23:35+0000\n"
+"PO-Revision-Date: 2026-12-06 23:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_vat_ma
+#: model:ir.model.constraint,message:algharb_vat_ma.constraint_algharb_vat_return_period_uniq
+msgid "A VAT return already exists for this period."
+msgstr ""
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
+msgid "A filed VAT return cannot be deleted."
+msgstr ""
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
+msgid "A filed VAT return cannot be modified. Reset it to draft first."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__move_id
+msgid "Bill"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__bill
+msgid "Bill of Exchange"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__cash
+msgid "Cash"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__regime__cash
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__res_company__ma_vat_regime__cash
+msgid "Cash basis (encaissement)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_res_company__ma_vat_regime
+msgid ""
+"Cash basis: VAT is due when customers pay. Invoice basis: when the invoice "
+"is issued."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__check
+msgid "Check"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return_deduction__supplier_ice
+msgid "Common Company Identifier (15 digits)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model,name:algharb_vat_ma.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__company_id
+msgid "Company"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__compensation
+msgid "Compensation"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+msgid "Compute"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.actions.act_window,help:algharb_vat_ma.action_vat_return
+msgid ""
+"Compute the VAT collected and the deductible VAT of a month or quarter, then"
+" export the deductions statement for SIMPL-TVA."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__state__computed
+msgid "Computed"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__create_uid
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__create_uid
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__create_date
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__create_date
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__credit
+msgid "Credit Carried Forward"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__currency_id
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__currency_id
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__date_to
+msgid "Date To"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__deductible_tax
+msgid "Deductible VAT"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_res_company__ma_vat_prorata
+msgid "Deduction Prorata (%)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__deduction_line_ids
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+msgid "Deductions"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__edi_file
+msgid "Deductions Statement (EDI)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__description
+msgid "Description"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__direct_debit
+msgid "Direct Debit"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__display_name
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__display_name
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__display_name
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__edi_filename
+msgid "Edi Filename"
+msgstr ""
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
+msgid "Enter the IF or ICE of these suppliers: %(names)s"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+msgid "Export Deductions (EDI)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__state__done
+msgid "Filed"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__id
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__id
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__id
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return__message_has_error
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__invoice_date
+msgid "Invoice Date"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__number
+msgid "Invoice Number"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__regime__accrual
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__res_company__ma_vat_regime__accrual
+msgid "Invoice basis (débit)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__write_uid
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__write_uid
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__write_date
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__write_date
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+msgid "Mark as Filed"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return__period
+msgid "Month (1-12) or quarter (1-4)."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__periodicity__monthly
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__res_company__ma_vat_periodicity__monthly
+msgid "Monthly"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_company_form_vat_ma
+msgid "Moroccan VAT"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model,name:algharb_vat_ma.model_algharb_vat_return
+msgid "Moroccan VAT Return"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.ui.menu,name:algharb_vat_ma.menu_vat_return
+msgid "Moroccan VAT Returns"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__name
+msgid "Name"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__other
+msgid "Other"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__payment_date
+msgid "Payment Date"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__payment_mode
+msgid "Payment Mode"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__period
+msgid "Period"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__periodicity
+msgid "Periodicity"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.actions.act_window,help:algharb_vat_ma.action_vat_return
+msgid "Prepare your VAT return"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__previous_credit
+msgid "Previous Credit"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__prorata
+msgid "Prorata"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__periodicity__quarterly
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__res_company__ma_vat_periodicity__quarterly
+msgid "Quarterly"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__rate
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__rate
+msgid "Rate (%)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+msgid "Recompute"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__regime
+msgid "Regime"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__return_id
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__return_id
+msgid "Return"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_res_company__ma_vat_prorata
+msgid ""
+"Share of purchase VAT the company may deduct (100 unless partially liable)."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__state
+msgid "State"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__partner_id
+msgid "Supplier"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__supplier_ice
+msgid "Supplier ICE"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__supplier_if
+msgid "Supplier IF"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return_deduction__supplier_if
+msgid "Tax Identifier"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__base
+msgid "Taxable Base"
+msgstr ""
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
+msgid "The period must be a month (1-12) or a quarter (1-4)."
+msgstr ""
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
+msgid "The prorata must be between 0 and 100."
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_list
+msgid "Total"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__transfer
+msgid "Transfer"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__base
+msgid "Untaxed Amount"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_collected__tax
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return_deduction__tax
+msgid "VAT"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__collected_line_ids
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__collected_tax
+#: model_terms:ir.ui.view,arch_db:algharb_vat_ma.view_vat_return_form
+msgid "VAT Collected"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model,name:algharb_vat_ma.model_algharb_vat_return_collected
+msgid "VAT Collected by Rate"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model,name:algharb_vat_ma.model_algharb_vat_return_deduction
+msgid "VAT Deduction (paid purchase invoice)"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__vat_due
+msgid "VAT Payable"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_res_company__ma_vat_regime
+msgid "VAT Regime"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_res_company__ma_vat_periodicity
+msgid "VAT Return Frequency"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.actions.act_window,name:algharb_vat_ma.action_vat_return
+msgid "VAT Returns"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,help:algharb_vat_ma.field_algharb_vat_return__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: algharb_vat_ma
+#: model:ir.model.fields,field_description:algharb_vat_ma.field_algharb_vat_return__year
+msgid "Year"
+msgstr ""

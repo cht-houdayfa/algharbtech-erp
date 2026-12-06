@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_algharb_vat_return_manager,algharb.vat.return manager,model_algharb_vat_return,account.group_account_manager,1,1,1,1
+access_algharb_vat_return_readonly,algharb.vat.return readonly,model_algharb_vat_return,account.group_account_readonly,1,0,0,0
+access_algharb_vat_return_collected_manager,algharb.vat.return.collected manager,model_algharb_vat_return_collected,account.group_account_manager,1,1,1,1
+access_algharb_vat_return_collected_readonly,algharb.vat.return.collected readonly,model_algharb_vat_return_collected,account.group_account_readonly,1,0,0,0
+access_algharb_vat_return_deduction_manager,algharb.vat.return.deduction manager,model_algharb_vat_return_deduction,account.group_account_manager,1,1,1,1
+access_algharb_vat_return_deduction_readonly,algharb.vat.return.deduction readonly,model_algharb_vat_return_deduction,account.group_account_readonly,1,0,0,0

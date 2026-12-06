@@ -114,7 +114,7 @@
                 <p>Draft payslips are created for every employee who has a wage and no payslip for this month yet.</p>
                 <group>
                     <field name="month"/>
-                    <field name="year" options="{'format': false}"/>
+                    <field name="year" options="{'enable_formatting': false}"/>
                 </group>
                 <footer>
                     <button name="action_generate" string="Generate" type="object" class="btn-primary"/>
