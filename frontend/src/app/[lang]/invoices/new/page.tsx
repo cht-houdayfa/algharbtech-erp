@@ -1,5 +1,8 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { Shell } from "@/components/shell";
-import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import type { Locale } from "@/i18n/config";
+import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { InvoiceForm } from "./invoice-form";
 
 export default async function NewInvoicePage() {
@@ -7,7 +10,18 @@ export default async function NewInvoicePage() {
   return (
     <Shell locale={locale} dict={dict} active="invoices" path="/invoices/new">
       <h1 className="mb-6 text-2xl font-bold">{dict.invoice.title}</h1>
-      <InvoiceForm t={dict.invoice} locale={locale} />
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
+        <DatedForm t={dict.invoice} locale={locale} />
+      </Suspense>
     </Shell>
   );
+}
+
+async function DatedForm({ t, locale }: { t: Dictionary["invoice"]; locale: Locale }) {
+  await connection();
+  const now = new Date();
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const due = new Date(now);
+  due.setUTCDate(due.getUTCDate() + 30);
+  return <InvoiceForm t={t} locale={locale} today={iso(now)} due={iso(due)} />;
 }

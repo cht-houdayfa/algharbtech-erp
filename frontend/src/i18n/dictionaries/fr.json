@@ -1,31 +1,120 @@
 {
-  "app": { "name": "Algharb ERP", "tagline": "L'ERP conçu pour les entreprises marocaines", "language": "Langue", "search": "Rechercher…", "company": "Atlas Distribution SARL" },
-  "nav": { "dashboard": "Tableau de bord", "sales": "Ventes", "invoices": "Factures", "purchases": "Achats", "inventory": "Stock", "accounting": "Comptabilité", "payroll": "Paie", "settings": "Paramètres", "designSystem": "Design system" },
+  "app": {
+    "name": "Algharb ERP",
+    "tagline": "L'ERP conçu pour les entreprises marocaines",
+    "language": "Langue",
+    "search": "Rechercher…",
+    "company": "Atlas Distribution SARL"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "sales": "Ventes",
+    "invoices": "Factures",
+    "purchases": "Achats",
+    "inventory": "Stock",
+    "accounting": "Comptabilité",
+    "payroll": "Paie",
+    "settings": "Paramètres",
+    "designSystem": "Design system"
+  },
   "dashboard": {
-    "title": "Tableau de bord", "greeting": "Bon retour parmi nous",
-    "kpis": { "revenue": "Chiffre d'affaires du mois", "receivables": "Créances clients", "vatDue": "TVA due (novembre)", "employees": "Salariés en paie" },
+    "title": "Tableau de bord",
+    "greeting": "Bon retour parmi nous",
+    "kpis": {
+      "revenue": "Chiffre d'affaires du mois",
+      "receivables": "Créances clients",
+      "vatDue": "TVA collectée ce mois",
+      "employees": "Salariés en paie"
+    },
     "vsLastMonth": "vs mois dernier",
-    "recentInvoices": "Factures récentes", "viewAll": "Tout voir",
-    "columns": { "number": "Numéro", "customer": "Client", "date": "Date", "amount": "Montant TTC", "status": "Statut" },
-    "statuses": { "paid": "Payée", "sent": "Envoyée", "draft": "Brouillon", "overdue": "En retard" },
+    "recentInvoices": "Factures récentes",
+    "viewAll": "Tout voir",
+    "columns": {
+      "number": "Numéro",
+      "customer": "Client",
+      "date": "Date",
+      "amount": "Montant TTC",
+      "status": "Statut"
+    },
+    "statuses": {
+      "paid": "Payée",
+      "sent": "Envoyée",
+      "draft": "Brouillon",
+      "overdue": "En retard"
+    },
     "deadlines": "Échéances à venir",
-    "deadlineItems": { "vat": "Déclaration de TVA mensuelle", "cnss": "Déclaration CNSS (Damancom)", "ir": "Versement de l'IR sur salaires" },
+    "deadlineItems": {
+      "vat": "Déclaration de TVA mensuelle",
+      "cnss": "Déclaration CNSS (Damancom)",
+      "ir": "Versement de l'IR sur salaires"
+    },
     "newInvoice": "Nouvelle facture",
-    "einvoice": { "title": "Facturation électronique DGI", "body": "Vos factures sont prêtes pour UBL 2.1. La connexion à la plateforme DGI sera activée dès la publication du décret d'application." }
+    "einvoice": {
+      "title": "Facturation électronique DGI",
+      "body": "Vos factures sont prêtes pour UBL 2.1. La connexion à la plateforme DGI sera activée dès la publication du décret d'application."
+    },
+    "demoData": "Données de démonstration — Odoo n'est pas connecté",
+    "liveData": "Données en direct depuis Odoo",
+    "created": "Facture {name} enregistrée dans Odoo.",
+    "empty": "Aucune facture pour l'instant."
   },
   "invoice": {
-    "title": "Nouvelle facture", "customer": "Client", "customerPlaceholder": "Raison sociale", "ice": "ICE", "icePlaceholder": "15 chiffres", "iceInvalid": "L'ICE doit contenir exactement 15 chiffres.",
-    "date": "Date de facture", "dueDate": "Date d'échéance", "lines": "Lignes de facture", "description": "Désignation", "qty": "Qté", "unitPrice": "Prix unitaire HT", "vat": "TVA", "lineTotal": "Total HT",
-    "addLine": "Ajouter une ligne", "remove": "Supprimer", "subtotal": "Total HT", "vatTotal": "TVA", "grandTotal": "Total TTC",
-    "save": "Enregistrer le brouillon", "validate": "Valider la facture", "exempt": "Exonéré",
-    "sampleLine": "Prestation de conseil"
+    "title": "Nouvelle facture",
+    "customer": "Client",
+    "customerPlaceholder": "Raison sociale",
+    "ice": "ICE",
+    "icePlaceholder": "15 chiffres",
+    "iceInvalid": "L'ICE doit contenir exactement 15 chiffres.",
+    "date": "Date de facture",
+    "dueDate": "Date d'échéance",
+    "lines": "Lignes de facture",
+    "description": "Désignation",
+    "qty": "Qté",
+    "unitPrice": "Prix unitaire HT",
+    "vat": "TVA",
+    "lineTotal": "Total HT",
+    "addLine": "Ajouter une ligne",
+    "remove": "Supprimer",
+    "subtotal": "Total HT",
+    "vatTotal": "TVA",
+    "grandTotal": "Total TTC",
+    "save": "Enregistrer le brouillon",
+    "validate": "Valider la facture",
+    "exempt": "Exonéré",
+    "sampleLine": "Prestation de conseil",
+    "saving": "Enregistrement…",
+    "errors": {
+      "customer": "Saisissez le nom du client.",
+      "ice": "L'ICE doit contenir exactement 15 chiffres.",
+      "lines": "Ajoutez au moins une ligne avec une désignation et une quantité.",
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démonstration.",
+      "generic": "Odoo a refusé la facture :"
+    }
   },
   "ds": {
-    "title": "Design system", "intro": "Les fondations communes à tous les écrans d'Algharb ERP, en arabe, français et anglais.",
-    "colors": "Couleurs", "typography": "Typographie", "buttons": "Boutons", "badges": "Badges de statut", "inputs": "Champs de formulaire",
-    "primary": "Principal", "secondary": "Secondaire", "ghost": "Discret", "danger": "Danger",
+    "title": "Design system",
+    "intro": "Les fondations communes à tous les écrans d'Algharb ERP, en arabe, français et anglais.",
+    "colors": "Couleurs",
+    "typography": "Typographie",
+    "buttons": "Boutons",
+    "badges": "Badges de statut",
+    "inputs": "Champs de formulaire",
+    "primary": "Principal",
+    "secondary": "Secondaire",
+    "ghost": "Discret",
+    "danger": "Danger",
     "sample": "Chaque entreprise marocaine mérite des outils clairs et rapides.",
-    "label": "Libellé du champ", "placeholder": "Texte indicatif", "help": "Le texte d'aide explique quoi saisir.",
-    "colorNames": { "brand": "Vert Atlas", "accent": "Terre cuite", "sand": "Sable", "ink": "Encre", "success": "Succès", "warning": "Alerte", "danger": "Danger" }
+    "label": "Libellé du champ",
+    "placeholder": "Texte indicatif",
+    "help": "Le texte d'aide explique quoi saisir.",
+    "colorNames": {
+      "brand": "Vert Atlas",
+      "accent": "Terre cuite",
+      "sand": "Sable",
+      "ink": "Encre",
+      "success": "Succès",
+      "warning": "Alerte",
+      "danger": "Danger"
+    }
   }
 }
