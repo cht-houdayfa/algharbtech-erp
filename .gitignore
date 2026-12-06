@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+config/odoo.conf
+node_modules/
+.next/
+filestore/
