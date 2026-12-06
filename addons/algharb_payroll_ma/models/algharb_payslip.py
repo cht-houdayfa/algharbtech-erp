@@ -45,6 +45,10 @@ class AlgharbPayslip(models.Model):
     identification_id = fields.Char(string="CIN", related="employee_id.identification_id")
     cnss_number = fields.Char(string="CNSS Number", related="employee_id.ssnid")
     gross = fields.Monetary(string="Gross Salary", tracking=True)
+    cnss_days = fields.Integer(
+        string="Days Declared", default=26, tracking=True,
+        help="Days worked declared to the CNSS (26 at most for a full month).",
+    )
     dependents = fields.Integer(
         string="Dependents", tracking=True,
         help="Spouse and children giving right to the family deduction (6 at most).",
@@ -121,7 +125,7 @@ class AlgharbPayslip(models.Model):
                 vals.setdefault("dependents", inputs["dependents"])
         return super().create(vals_list)
 
-    @api.constrains("gross", "dependents", "date_from", "date_to")
+    @api.constrains("gross", "dependents", "cnss_days", "date_from", "date_to")
     def _check_values(self):
         for slip in self:
             if slip.gross < 0:
@@ -130,6 +134,8 @@ class AlgharbPayslip(models.Model):
                 raise ValidationError(
                     self.env._("Dependents must be between 0 and %(max)s.", max=FAMILY_MAX_PERSONS)
                 )
+            if not 0 <= slip.cnss_days <= 26:
+                raise ValidationError(self.env._("Days declared must be between 0 and 26."))
             if slip.date_to < slip.date_from:
                 raise ValidationError(self.env._("The period end must be after its start."))
 

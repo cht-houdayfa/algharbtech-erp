@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cnss_declaration_list" model="ir.ui.view">
+        <field name="name">algharb.cnss.declaration.list</field>
+        <field name="model">algharb.cnss.declaration</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date_from" widget="date" options="{'format': 'MM/yyyy'}"/>
+                <field name="affiliate"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="declaration_filename"/>
+                <field name="state" widget="badge" decoration-success="state == 'generated'" decoration-info="state == 'loaded'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cnss_declaration_form" model="ir.ui.view">
+        <field name="name">algharb.cnss.declaration.form</field>
+        <field name="model">algharb.cnss.declaration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load" string="Load" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_generate" string="Generate File" type="object" class="btn-primary" invisible="state != 'loaded'"/>
+                    <button name="action_generate" string="Regenerate File" type="object" invisible="state != 'generated'"/>
+                    <button name="action_draft" string="Reset" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" placeholder="CNSS Declaration"/></h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="warning_count == 0">
+                        <field name="warning_count" class="fw-bold"/> line(s) need attention: see the Warning column.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="preetabli_file" filename="preetabli_filename" readonly="state != 'draft'"/>
+                            <field name="preetabli_filename" invisible="1"/>
+                            <field name="affiliate"/>
+                            <field name="date_from" widget="date" options="{'format': 'MM/yyyy'}"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="employee_count"/>
+                            <field name="total_days"/>
+                            <field name="total_gross"/>
+                            <field name="total_capped"/>
+                            <field name="declaration_file" filename="declaration_filename" invisible="not declaration_file"/>
+                            <field name="declaration_filename" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state == 'generated'">
+                        <list editable="bottom" create="0" delete="0" decoration-warning="warning">
+                            <field name="kind"/>
+                            <field name="cnss_number"/>
+                            <field name="cnss_name"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="days"/>
+                            <field name="gross" readonly="1"/>
+                            <field name="capped"/>
+                            <field name="warning"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cnss_declaration" model="ir.actions.act_window">
+        <field name="name">CNSS Declarations</field>
+        <field name="res_model">algharb.cnss.declaration</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Declare this month's salaries to the CNSS</p>
+            <p>Download the pre-established file from Damancom, load it here, then upload the generated file back to Damancom.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_cnss_declaration" name="CNSS Declarations" parent="menu_payroll_root"
+              action="action_cnss_declaration" sequence="30"/>
+</odoo>

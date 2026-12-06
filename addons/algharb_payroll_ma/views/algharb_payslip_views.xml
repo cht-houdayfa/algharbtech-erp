@@ -50,6 +50,7 @@
                             </div>
                             <field name="gross" readonly="state == 'done'"/>
                             <field name="dependents" readonly="state == 'done'"/>
+                            <field name="cnss_days" readonly="state == 'done'"/>
                             <field name="currency_id" invisible="1"/>
                         </group>
                     </group>

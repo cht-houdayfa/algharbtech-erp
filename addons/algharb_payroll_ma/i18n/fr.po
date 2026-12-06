@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:04+0000\n"
-"PO-Revision-Date: 2026-12-06 23:04+0000\n"
+"POT-Creation-Date: 2026-12-06 23:21+0000\n"
+"PO-Revision-Date: 2026-12-06 23:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -76,9 +76,15 @@ msgid "AMO (employer)"
 msgstr "AMO (employeur)"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_needaction
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_needaction
 msgid "Action Needed"
 msgstr "Action requise"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__affiliate
+msgid "Affiliation Number"
+msgstr "N° d'affiliation"
 
 #. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
@@ -96,6 +102,7 @@ msgid "April"
 msgstr "Avril"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_attachment_count
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_attachment_count
 msgid "Attachment Count"
 msgstr "Nombre de pièces jointes"
@@ -106,6 +113,7 @@ msgid "August"
 msgstr "Août"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__cin
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__identification_id
 msgid "CIN"
 msgstr "CIN"
@@ -123,6 +131,28 @@ msgid "CNSS (employer)"
 msgstr "CNSS (employeur)"
 
 #. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
+msgid "CNSS Declaration"
+msgstr "Déclaration CNSS"
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_cnss_declaration_line
+msgid "CNSS Declaration Line"
+msgstr "Ligne de déclaration CNSS"
+
+#. module: algharb_payroll_ma
+#: model:ir.actions.act_window,name:algharb_payroll_ma.action_cnss_declaration
+#: model:ir.ui.menu,name:algharb_payroll_ma.menu_cnss_declaration
+msgid "CNSS Declarations"
+msgstr "Déclarations CNSS"
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_cnss_declaration
+msgid "CNSS Monthly Declaration (Damancom)"
+msgstr "Déclaration mensuelle CNSS (Damancom)"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__cnss_number
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__cnss_number
 msgid "CNSS Number"
 msgstr "N° CNSS"
@@ -133,31 +163,90 @@ msgid "Cancel"
 msgstr "Annuler"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__total_capped
+msgid "Capped Salaries"
+msgstr "Salaires plafonnés"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__capped
+msgid "Capped Salary"
+msgstr "Salaire plafonné"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__company_id
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__company_id
 msgid "Company"
 msgstr "Société"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__create_uid
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__create_uid
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__create_uid
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__create_date
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__create_date
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__create_date
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__create_date
 msgid "Created on"
 msgstr "Créé le"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__currency_id
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__currency_id
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__currency_id
 msgid "Currency"
 msgstr "Devise"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__total_days
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__days
+msgid "Days"
+msgstr "Jours"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__cnss_days
+msgid "Days Declared"
+msgstr "Jours déclarés"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "Days declared must be between 0 and 26."
+msgstr "Les jours déclarés doivent être entre 0 et 26."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__cnss_days
+msgid "Days worked declared to the CNSS (26 at most for a full month)."
+msgstr "Jours travaillés déclarés à la CNSS (26 au maximum pour un mois complet)."
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__12
 msgid "December"
 msgstr "Décembre"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__declaration_id
+msgid "Declaration"
+msgstr "Déclaration"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__declaration_file
+msgid "Declaration File"
+msgstr "Fichier de déclaration"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__declaration_filename
+msgid "Declaration Filename"
+msgstr "Nom du fichier de déclaration"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.actions.act_window,help:algharb_payroll_ma.action_cnss_declaration
+msgid "Declare this month's salaries to the CNSS"
+msgstr "Déclarez les salaires du mois à la CNSS"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__dependents
@@ -171,12 +260,23 @@ msgid "Dependents must be between 0 and %(max)s."
 msgstr "Le nombre de personnes à charge doit être entre 0 et %(max)s."
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__display_name
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__display_name
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__display_name
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__display_name
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: algharb_payroll_ma
+#: model_terms:ir.actions.act_window,help:algharb_payroll_ma.action_cnss_declaration
+msgid ""
+"Download the pre-established file from Damancom, load it here, then upload "
+"the generated file back to Damancom."
+msgstr "Téléchargez le fichier préétabli depuis Damancom, chargez-le ici, puis déposez le fichier généré sur Damancom."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_cnss_declaration__state__draft
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip__state__draft
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
 msgid "Draft"
@@ -190,6 +290,8 @@ msgid ""
 msgstr "Des bulletins brouillons sont créés pour chaque salarié ayant un salaire et pas encore de bulletin pour ce mois."
 
 #. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_hr_employee
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__employee_id
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employee_id
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
 msgid "Employee"
@@ -199,6 +301,11 @@ msgstr "Salarié"
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
 msgid "Employee Deductions"
 msgstr "Retenues salariales"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__employee_count
+msgid "Employees"
+msgstr "Salariés"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_total
@@ -220,6 +327,12 @@ msgid ""
 msgstr "Numéro de la carte nationale d'identité délivrée par l'État, utilisé pour les documents officiels et les obligations légales."
 
 #. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
+msgid "Enter the name in Latin letters (field \"Name for CNSS\") for: %(names)s"
+msgstr "Saisissez le nom en lettres latines (champ \"Nom pour la CNSS\") pour : %(names)s"
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_family
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Family Allowances"
@@ -231,11 +344,18 @@ msgid "February"
 msgstr "Février"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_cnss_declaration__state__generated
+msgid "File Generated"
+msgstr "Fichier généré"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_follower_ids
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_follower_ids
 msgid "Followers"
 msgstr "Abonnés"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_partner_ids
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Abonnés (partenaires)"
@@ -246,9 +366,21 @@ msgid "From"
 msgstr "Du"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_hr_employee__ma_cnss_name
+msgid ""
+"Full name in Latin letters, as registered at the CNSS. Used in the Damancom "
+"declaration when the employee's name is written in Arabic."
+msgstr "Nom complet en lettres latines, tel qu'enregistré à la CNSS. Utilisé dans la déclaration Damancom lorsque le nom du salarié est écrit en arabe."
+
+#. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_generate_form
 msgid "Generate"
 msgstr "Générer"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
+msgid "Generate File"
+msgstr "Générer le fichier"
 
 #. module: algharb_payroll_ma
 #: model:ir.model,name:algharb_payroll_ma.model_algharb_payslip_generate
@@ -273,22 +405,29 @@ msgid "Gross Salary"
 msgstr "Salaire brut"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__has_message
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__has_message
 msgid "Has Message"
 msgstr "A un message"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__id
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__id
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__id
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__id
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__id
 msgid "ID"
 msgstr "ID"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__message_needaction
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Si coché, de nouveaux messages requièrent votre attention."
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__message_has_error
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__message_has_sms_error
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_has_error
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
@@ -301,6 +440,7 @@ msgid "Income Tax (IR)"
 msgstr "Impôt sur le revenu (IR)"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_is_follower
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_is_follower
 msgid "Is Follower"
 msgstr "Est un abonné"
@@ -326,16 +466,45 @@ msgid "June"
 msgstr "Juin"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__kind
+msgid "Kind"
+msgstr "Type"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__write_uid
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__write_uid
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__write_uid
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__write_date
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__write_date
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__write_date
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__line_ids
+msgid "Lines"
+msgstr "Lignes"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_cnss_declaration_line__kind__existing
+msgid "Listed by the CNSS"
+msgstr "Listé par la CNSS"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
+msgid "Load"
+msgstr "Charger"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_cnss_declaration__state__loaded
+msgid "Loaded"
+msgstr "Chargé"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__3
@@ -348,16 +517,19 @@ msgid "May"
 msgstr "Mai"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_has_error
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_has_error
 msgid "Message Delivery error"
 msgstr "Erreur de livraison du message"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_ids
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_ids
 msgid "Messages"
 msgstr "Messages"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__date_from
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__month
 msgid "Month"
 msgstr "Mois"
@@ -368,9 +540,26 @@ msgid "Moroccan Payslip"
 msgstr "Bulletin de paie marocain"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__name
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__name
 msgid "Name"
 msgstr "Nom"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__cnss_name
+msgid "Name at the CNSS"
+msgstr "Nom à la CNSS"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__ma_cnss_name
+msgid "Name for CNSS"
+msgstr "Nom pour la CNSS"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
+msgid "Name in Latin letters missing"
+msgstr "Nom en lettres latines manquant"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__net
@@ -385,6 +574,23 @@ msgid "Net Taxable Income"
 msgstr "Revenu net imposable"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_cnss_declaration_line__kind__entrant
+msgid "New Employee"
+msgstr "Nouvel entrant"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
+msgid "No CNSS number yet"
+msgstr "Pas encore de numéro CNSS"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
+msgid "No payslip this month: declared with 0 days"
+msgstr "Aucun bulletin ce mois : déclaré avec 0 jour"
+
+#. module: algharb_payroll_ma
 #: model_terms:ir.actions.act_window,help:algharb_payroll_ma.action_payslip
 msgid "No payslip yet"
 msgstr "Aucun bulletin pour l'instant"
@@ -395,21 +601,25 @@ msgid "November"
 msgstr "Novembre"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_needaction_counter
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Nombre d'actions"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_has_error_counter
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_has_error_counter
 msgid "Number of errors"
 msgstr "Nombre d'erreurs"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__message_needaction_counter
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Nombre de messages requérant une action"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__message_has_error_counter
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Nombre de messages avec erreur de livraison"
@@ -426,6 +636,7 @@ msgstr "Paie"
 
 #. module: algharb_payroll_ma
 #: model:ir.actions.report,name:algharb_payroll_ma.action_report_payslip
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__payslip_id
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
 msgid "Payslip"
@@ -438,10 +649,21 @@ msgid "Payslips"
 msgstr "Bulletins de paie"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__period
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
 msgid "Period"
 msgstr "Période"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__preetabli_file
+msgid "Pre-established File"
+msgstr "Fichier préétabli"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__preetabli_filename
+msgid "Preetabli Filename"
+msgstr "Nom du fichier préétabli"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__frais_pro
@@ -450,11 +672,32 @@ msgid "Professional Expenses"
 msgstr "Frais professionnels"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__total_gross
+msgid "Real Salaries"
+msgstr "Salaires réels"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__gross
+msgid "Real Salary"
+msgstr "Salaire réel"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
+msgid "Regenerate File"
+msgstr "Régénérer le fichier"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
 msgid "Reset to Draft"
 msgstr "Remettre en brouillon"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_has_sms_error
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Erreur de livraison SMS"
@@ -463,6 +706,11 @@ msgstr "Erreur de livraison SMS"
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__9
 msgid "September"
 msgstr "Septembre"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__sequence
+msgid "Sequence"
+msgstr "Séquence"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__cnss_number
@@ -475,9 +723,15 @@ msgid "Spouse and children giving right to the family deduction (6 at most)."
 msgstr "Conjoint et enfants ouvrant droit à la déduction pour charges de famille (6 au maximum)."
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__state
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__state
 msgid "State"
 msgstr "État"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__preetabli_file
+msgid "The AFFEBDS file downloaded from Damancom for this month."
+msgstr "Le fichier AFFEBDS téléchargé depuis Damancom pour ce mois."
 
 #. module: algharb_payroll_ma
 #. odoo-python
@@ -490,6 +744,12 @@ msgstr "Le salaire brut ne peut pas être négatif."
 #: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
 msgid "The period end must be after its start."
 msgstr "La fin de la période doit être postérieure à son début."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
+msgid "The pre-established file cannot be read: %(error)s"
+msgstr "Le fichier préétabli est illisible : %(error)s"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__date_to
@@ -513,6 +773,12 @@ msgid "Validate"
 msgstr "Valider"
 
 #. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
+msgid "Validate all the payslips of %(month)s before the declaration."
+msgstr "Validez tous les bulletins de %(month)s avant la déclaration."
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip__state__done
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
 msgid "Validated"
@@ -525,16 +791,43 @@ msgid "Vocational Training Tax"
 msgstr "Taxe de formation professionnelle"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__warning
+msgid "Warning"
+msgstr "Avertissement"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__warning_count
+msgid "Warnings"
+msgstr "Avertissements"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__website_message_ids
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__website_message_ids
 msgid "Website Messages"
 msgstr "Messages du site web"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__website_message_ids
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__website_message_ids
 msgid "Website communication history"
 msgstr "Historique des échanges sur le site web"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__period
+msgid "YYYYMM, as written in the pre-established file."
+msgstr "AAAAMM, tel qu'écrit dans le fichier préétabli."
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__year
 msgid "Year"
 msgstr "Année"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_employee_form_inherit_payroll_ma
+msgid "e.g. BENNANI SALMA"
+msgstr "ex. BENNANI SALMA"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
+msgid "line(s) need attention: see the Warning column."
+msgstr "ligne(s) à vérifier : voir la colonne Avertissement."
