@@ -1,64 +1,248 @@
-# Translation of Odoo module algharb_l10n_ma.
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_l10n_ma
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Algharbtech ERP 19.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 23:54+0000\n"
+"PO-Revision-Date: 2026-12-06 23:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_ice
-msgid "ICE"
-msgstr "ICE (المعرف الموحد للمقاولة)"
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "- CNSS:"
+msgstr "- CNSS:"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_ice
-msgid "Common Company Identifier (15 digits)"
-msgstr "المعرف الموحد للمقاولة (15 رقماً)"
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "- ICE:"
+msgstr "- ICE:"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_if
-msgid "IF"
-msgstr "IF (التعريف الضريبي)"
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "- IF:"
+msgstr "- IF:"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_if
-msgid "Tax Identifier"
-msgstr "رقم التعريف الضريبي"
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "- RC:"
+msgstr "- RC:"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_rc
-msgid "RC"
-msgstr "RC (السجل التجاري)"
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "- TP:"
+msgstr "- TP:"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_rc
-msgid "Trade Register number"
-msgstr "رقم السجل التجاري"
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "<strong>Payment Method</strong>"
+msgstr "<strong>طريقة الأداء</strong>"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_tp
-msgid "TP"
-msgstr "TP (الضريبة المهنية)"
+#: model:ir.model,name:algharb_l10n_ma.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "نموذج دليل الحسابات"
 
 #. module: algharb_l10n_ma
-#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_tp
-msgid "Professional Tax number"
-msgstr "رقم الضريبة المهنية"
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__ma_payment_mode__transfer
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__ma_payment_mode__bill
+msgid "Bill of Exchange (LCN)"
+msgstr "كمبيالة (LCN)"
 
 #. module: algharb_l10n_ma
 #: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_cnss
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_users__ma_cnss
 msgid "CNSS No."
 msgstr "رقم الانخراط في CNSS"
 
 #. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "Capital"
+msgstr "رأس المال"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__ma_payment_mode__card
+msgid "Card"
+msgstr "بطاقة بنكية"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__ma_payment_mode__cash
+msgid "Cash"
+msgstr "نقداً"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__ma_payment_mode__check
+msgid "Check"
+msgstr "شيك"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_ice
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_users__ma_ice
+msgid "Common Company Identifier (15 digits)"
+msgstr "المعرف الموحد للمقاولة (15 رقماً)"
+
+#. module: algharb_l10n_ma
+#: model:ir.model,name:algharb_l10n_ma.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: algharb_l10n_ma
+#: model:ir.model,name:algharb_l10n_ma.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__ma_payment_mode__direct_debit
+msgid "Direct Debit"
+msgstr "اقتطاع مباشر"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_company__display_name
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_ice
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_users__ma_ice
+msgid "ICE"
+msgstr "ICE (المعرف الموحد للمقاولة)"
+
+#. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "ICE:"
+msgstr "ICE:"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_chart_template__id
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_company__id
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_if
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_users__ma_if
+msgid "IF"
+msgstr "IF (التعريف الضريبي)"
+
+#. module: algharb_l10n_ma
+#: model:ir.model,name:algharb_l10n_ma.model_account_move
+msgid "Journal Entry"
+msgstr "قيد يومية"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_company__ma_legal_form
+msgid "Legal Form"
+msgstr "الشكل القانوني"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__ma_payment_mode__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_bank_statement_line__ma_payment_mode
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move__ma_payment_mode
+msgid "Payment Method"
+msgstr "طريقة الأداء"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_account_bank_statement_line__ma_payment_mode
+#: model:ir.model.fields,help:algharb_l10n_ma.field_account_move__ma_payment_mode
+msgid ""
+"Printed on the invoice, as required by the Moroccan tax code (art. 145)."
+msgstr "تُطبع على الفاتورة كما تشترط المدونة العامة للضرائب (المادة 145)."
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_tp
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_users__ma_tp
+msgid "Professional Tax number"
+msgstr "رقم الضريبة المهنية"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_rc
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_users__ma_rc
+msgid "RC"
+msgstr "RC (السجل التجاري)"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_company__ma_capital
+msgid "Share Capital"
+msgstr "رأس المال"
+
+#. module: algharb_l10n_ma
 #: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_cnss
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_users__ma_cnss
 msgid "Social Security (CNSS) affiliation number"
 msgstr "رقم الانخراط في الصندوق الوطني للضمان الاجتماعي"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_tp
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_users__ma_tp
+msgid "TP"
+msgstr "TP (الضريبة المهنية)"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_if
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_users__ma_if
+msgid "Tax Identifier"
+msgstr "رقم التعريف الضريبي"
 
 #. module: algharb_l10n_ma
 #. odoo-python
 #: code:addons/algharb_l10n_ma/models/res_partner.py:0
 msgid "The ICE must contain exactly 15 digits."
 msgstr "يجب أن يتكون ICE من 15 رقماً بالضبط."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/account_move.py:0
+msgid ""
+"This invoice cannot be posted without %(items)s (mandatory under Moroccan "
+"law)."
+msgstr "لا يمكن ترحيل هذه الفاتورة بدون %(items)s (إلزامي حسب القانون المغربي)."
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_rc
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_users__ma_rc
+msgid "Trade Register number"
+msgstr "رقم السجل التجاري"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_company__ma_legal_form
+msgid "e.g. SARL, SA, SARL AU. Printed on invoices."
+msgstr "مثال: SARL أو SA أو SARL AU. يُطبع على الفواتير."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/account_move.py:0
+msgid "the ICE of the customer %(name)s"
+msgstr "المعرف الموحد (ICE) للزبون %(name)s"
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/account_move.py:0
+msgid "the ICE of your company"
+msgstr "المعرف الموحد (ICE) لشركتك"
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/account_move.py:0
+msgid "the tax identifier (IF) of your company"
+msgstr "المعرف الضريبي (IF) لشركتك"

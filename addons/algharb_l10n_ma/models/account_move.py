@@ -1,0 +1,46 @@
+from odoo import fields, models
+from odoo.exceptions import UserError
+
+PAYMENT_MODES = [
+    ("transfer", "Bank Transfer"),
+    ("check", "Check"),
+    ("bill", "Bill of Exchange (LCN)"),
+    ("cash", "Cash"),
+    ("card", "Card"),
+    ("direct_debit", "Direct Debit"),
+    ("other", "Other"),
+]
+
+
+class AccountMove(models.Model):
+    _inherit = "account.move"
+
+    ma_payment_mode = fields.Selection(
+        PAYMENT_MODES, string="Payment Method",
+        help="Printed on the invoice, as required by the Moroccan tax code (art. 145).",
+    )
+
+    def _algharb_ma_missing_mentions(self):
+        """Mandatory invoice mentions (CGI art. 145-III) missing on a Moroccan customer invoice."""
+        self.ensure_one()
+        missing = []
+        seller = self.company_id.partner_id
+        if not seller.ma_ice:
+            missing.append(self.env._("the ICE of your company"))
+        if not seller.ma_if:
+            missing.append(self.env._("the tax identifier (IF) of your company"))
+        customer = self.commercial_partner_id
+        if customer.is_company and not customer.ma_ice:
+            missing.append(self.env._("the ICE of the customer %(name)s", name=customer.name))
+        return missing
+
+    def _post(self, soft=True):
+        for move in self:
+            if move.is_sale_document(include_receipts=False) and move.company_id.account_fiscal_country_id.code == "MA":
+                missing = move._algharb_ma_missing_mentions()
+                if missing:
+                    raise UserError(self.env._(
+                        "This invoice cannot be posted without %(items)s (mandatory under Moroccan law).",
+                        items=", ".join(missing),
+                    ))
+        return super()._post(soft=soft)

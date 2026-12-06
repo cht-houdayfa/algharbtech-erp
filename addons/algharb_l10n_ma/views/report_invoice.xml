@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Moroccan mandatory invoice mentions (CGI art. 145-III), added by inheritance. -->
+    <template id="report_invoice_document_ma" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='partner_vat_address_not_same_as_shipping']" position="after">
+            <div t-if="o.commercial_partner_id.ma_ice" class="algharb_customer_ice">ICE: <span t-field="o.commercial_partner_id.ma_ice"/></div>
+        </xpath>
+        <xpath expr="//div[@id='partner_vat_address_same_as_shipping']" position="after">
+            <div t-if="o.commercial_partner_id.ma_ice" class="algharb_customer_ice">ICE: <span t-field="o.commercial_partner_id.ma_ice"/></div>
+        </xpath>
+        <xpath expr="//div[@id='partner_vat_no_shipping']" position="after">
+            <div t-if="o.commercial_partner_id.ma_ice" class="algharb_customer_ice">ICE: <span t-field="o.commercial_partner_id.ma_ice"/></div>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="inside">
+            <div class="col" t-if="o.ma_payment_mode" name="ma_payment_mode">
+                <strong>Payment Method</strong>
+                <div t-field="o.ma_payment_mode"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='payment_term']" position="after">
+            <t t-set="ma_seller" t-value="o.company_id.partner_id"/>
+            <div t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-muted small border-top pt-2 mt-3 algharb_legal_mentions">
+                <span t-out="o.company_id.name"/>
+                <t t-if="o.company_id.ma_legal_form"> - <span t-out="o.company_id.ma_legal_form"/></t>
+                <t t-if="o.company_id.ma_capital"> - <t>Capital</t>: <span t-field="o.company_id.ma_capital"/></t>
+                <t t-if="ma_seller.ma_ice"> - ICE: <span t-out="ma_seller.ma_ice"/></t>
+                <t t-if="ma_seller.ma_if"> - IF: <span t-out="ma_seller.ma_if"/></t>
+                <t t-if="ma_seller.ma_rc"> - RC: <span t-out="ma_seller.ma_rc"/></t>
+                <t t-if="ma_seller.ma_tp"> - TP: <span t-out="ma_seller.ma_tp"/></t>
+                <t t-if="ma_seller.ma_cnss"> - CNSS: <span t-out="ma_seller.ma_cnss"/></t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

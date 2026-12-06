@@ -1,10 +1,13 @@
-from odoo import models
+from odoo import fields, models
 
 from .account_chart_template import MA_STANDARD_SALE_TAXES
 
 
 class ResCompany(models.Model):
     _inherit = "res.company"
+
+    ma_legal_form = fields.Char(string="Legal Form", help="e.g. SARL, SA, SARL AU. Printed on invoices.")
+    ma_capital = fields.Monetary(string="Share Capital", currency_field="currency_id")
 
     def _algharb_ma_tax(self, xml_suffix):
         return self.env.ref(f"account.{self.id}_{xml_suffix}", raise_if_not_found=False)

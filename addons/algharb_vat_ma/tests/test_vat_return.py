@@ -17,7 +17,7 @@ class TestVatReturn(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.company_data["company"]
-        cls.company.partner_id.ma_if = "40123456"
+        cls.company.partner_id.write({"ma_if": "40123456", "ma_ice": "001234567000089"})
         tax = cls.env["account.tax"]
         cls.sale20 = tax.create({"name": "TVA 20 test", "amount": 20, "type_tax_use": "sale"})
         cls.sale10 = tax.create({"name": "TVA 10 test", "amount": 10, "type_tax_use": "sale"})
