@@ -9,7 +9,7 @@ ICE_PATTERN = re.compile(r"^\d{15}$")
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
-    ma_ice = fields.Char("ICE", size=15, help="Common Company Identifier (15 digits)")
+    ma_ice = fields.Char("ICE", help="Common Company Identifier (15 digits)")
     ma_if = fields.Char("IF", help="Tax Identifier")
     ma_rc = fields.Char("RC", help="Trade Register number")
     ma_tp = fields.Char("TP", help="Professional Tax number")
