@@ -1,7 +1,7 @@
 import unittest
 from decimal import Decimal as D
 
-from addons.algharb_payroll_ma.lib.ma_payroll import compute_payslip, ir_monthly
+from ..lib.ma_payroll import compute_payslip, ir_monthly
 
 
 class TestIrMonthly(unittest.TestCase):
@@ -46,3 +46,13 @@ class TestPayslip(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestEmployerBreakdown(unittest.TestCase):
+    def test_parts_add_up(self):
+        p = compute_payslip(10000)
+        self.assertEqual(p.employer_cnss, D("538.80"))  # capped at 6 000
+        self.assertEqual(
+            p.employer_charges,
+            p.employer_cnss + p.employer_amo + p.employer_family + p.employer_tfp,
+        )

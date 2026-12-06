@@ -1,0 +1,540 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_payroll_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 23:04+0000\n"
+"PO-Revision-Date: 2026-12-06 23:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_payroll_ma
+#: model:ir.actions.report,print_report_name:algharb_payroll_ma.action_report_payslip
+msgid "'Payslip - %s' % (object.name or '').replace('/', '-')"
+msgstr "'بيان الأجر - %s' % (object.name or '').replace('/', '-')"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "<strong>CIN</strong>"
+msgstr "<strong>رقم البطاقة الوطنية</strong>"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "<strong>CNSS Number</strong>"
+msgstr "<strong>رقم الانخراط في CNSS</strong>"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "<strong>Dependents</strong>"
+msgstr "<strong>الأشخاص المتكفل بهم</strong>"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "<strong>Employee</strong>"
+msgstr "<strong>الأجير</strong>"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "<strong>Job Position</strong>"
+msgstr "<strong>المنصب</strong>"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "<strong>Period</strong>"
+msgstr "<strong>الفترة</strong>"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "A validated payslip cannot be deleted."
+msgstr "لا يمكن حذف بيان أجر مصادق عليه."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "A validated payslip cannot be modified. Reset it to draft first."
+msgstr "لا يمكن تعديل بيان أجر مصادق عليه. أرجعه إلى مسودة أولاً."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__amo_employee
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "AMO (employee)"
+msgstr "AMO (حصة الأجير)"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_amo
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "AMO (employer)"
+msgstr "AMO (حصة المشغل)"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.constraint,message:algharb_payroll_ma.constraint_algharb_payslip_employee_period_uniq
+msgid "An employee can only have one payslip per period."
+msgstr "لا يمكن أن يكون للأجير أكثر من بيان أجر واحد في الفترة."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__4
+msgid "April"
+msgstr "أبريل"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__8
+msgid "August"
+msgstr "غشت"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__identification_id
+msgid "CIN"
+msgstr "رقم البطاقة الوطنية"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__cnss_employee
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "CNSS (employee)"
+msgstr "CNSS (حصة الأجير)"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_cnss
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "CNSS (employer)"
+msgstr "CNSS (حصة المشغل)"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__cnss_number
+msgid "CNSS Number"
+msgstr "رقم الانخراط في CNSS"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_generate_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__create_uid
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__create_date
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__12
+msgid "December"
+msgstr "دجنبر"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__dependents
+msgid "Dependents"
+msgstr "الأشخاص المتكفل بهم"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "Dependents must be between 0 and %(max)s."
+msgstr "يجب أن يكون عدد المتكفل بهم بين 0 و%(max)s."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__display_name
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip__state__draft
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_generate_form
+msgid ""
+"Draft payslips are created for every employee who has a wage and no payslip "
+"for this month yet."
+msgstr "تُنشأ بيانات أجر في وضع المسودة لكل أجير له أجر وليس له بيان لهذا الشهر بعد."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employee_id
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
+msgid "Employee"
+msgstr "الأجير"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Employee Deductions"
+msgstr "اقتطاعات الأجير"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_total
+msgid "Employer Charges"
+msgstr "تكاليف المشغل"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Employer Contributions"
+msgstr "مساهمات المشغل"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__identification_id
+msgid ""
+"Enter the employee's National Identification Number issued by the government"
+" (e.g., Aadhaar, SIN, NIN). This is used for official records and statutory "
+"compliance."
+msgstr "رقم البطاقة الوطنية للتعريف الصادر عن الدولة، ويُستعمل في السجلات الرسمية والالتزامات القانونية."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_family
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Family Allowances"
+msgstr "التعويضات العائلية"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__2
+msgid "February"
+msgstr "فبراير"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__date_from
+msgid "From"
+msgstr "من"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_generate_form
+msgid "Generate"
+msgstr "إنشاء"
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_payslip_generate
+msgid "Generate Monthly Payslips"
+msgstr "إنشاء بيانات الأجر الشهرية"
+
+#. module: algharb_payroll_ma
+#: model:ir.actions.act_window,name:algharb_payroll_ma.action_payslip_generate
+#: model:ir.ui.menu,name:algharb_payroll_ma.menu_payslip_generate
+msgid "Generate Payslips"
+msgstr "إنشاء بيانات الأجر"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.actions.act_window,help:algharb_payroll_ma.action_payslip
+msgid "Generate the payslips of a month for all employees with a wage."
+msgstr "أنشئ بيانات أجر شهر كامل لجميع الأجراء الذين لهم أجر."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__gross
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Gross Salary"
+msgstr "الأجر الإجمالي"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__has_message
+msgid "Has Message"
+msgstr "توجد رسالة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__id
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، فالرسائل الجديدة تتطلب انتباهك."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_has_error
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__ir
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Income Tax (IR)"
+msgstr "الضريبة على الدخل (IR)"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Item"
+msgstr "البند"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__1
+msgid "January"
+msgstr "يناير"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__7
+msgid "July"
+msgstr "يوليوز"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__6
+msgid "June"
+msgstr "يونيو"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__write_uid
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__write_date
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__3
+msgid "March"
+msgstr "مارس"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__5
+msgid "May"
+msgstr "ماي"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__month
+msgid "Month"
+msgstr "الشهر"
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_payslip
+msgid "Moroccan Payslip"
+msgstr "بيان الأجر المغربي"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__net
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Net Salary"
+msgstr "الأجر الصافي"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__net_taxable
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Net Taxable Income"
+msgstr "الدخل الصافي الخاضع للضريبة"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.actions.act_window,help:algharb_payroll_ma.action_payslip
+msgid "No payslip yet"
+msgstr "لا يوجد بيان أجر بعد"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__11
+msgid "November"
+msgstr "نونبر"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__10
+msgid "October"
+msgstr "أكتوبر"
+
+#. module: algharb_payroll_ma
+#: model:ir.ui.menu,name:algharb_payroll_ma.menu_payroll_root
+msgid "Payroll"
+msgstr "الأجور"
+
+#. module: algharb_payroll_ma
+#: model:ir.actions.report,name:algharb_payroll_ma.action_report_payslip
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Payslip"
+msgstr "بيان الأجر"
+
+#. module: algharb_payroll_ma
+#: model:ir.actions.act_window,name:algharb_payroll_ma.action_payslip
+#: model:ir.ui.menu,name:algharb_payroll_ma.menu_payslip
+msgid "Payslips"
+msgstr "بيانات الأجر"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
+msgid "Period"
+msgstr "الفترة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__frais_pro
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Professional Expenses"
+msgstr "المصاريف المهنية"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسودة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة القصيرة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__9
+msgid "September"
+msgstr "شتنبر"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__cnss_number
+msgid "Social Security Number"
+msgstr "رقم الضمان الاجتماعي"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__dependents
+msgid "Spouse and children giving right to the family deduction (6 at most)."
+msgstr "الزوج(ة) والأبناء الذين يخولون الخصم العائلي (6 على الأكثر)."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "The gross salary cannot be negative."
+msgstr "لا يمكن أن يكون الأجر الإجمالي سالباً."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "The period end must be after its start."
+msgstr "يجب أن تكون نهاية الفترة بعد بدايتها."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__date_to
+msgid "To"
+msgstr "إلى"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_list
+msgid "Total"
+msgstr "المجموع"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__total_cost
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Total Cost"
+msgstr "التكلفة الإجمالية"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Validate"
+msgstr "مصادقة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip__state__done
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_search
+msgid "Validated"
+msgstr "مصادق عليه"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_tfp
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Vocational Training Tax"
+msgstr "رسم التكوين المهني"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__year
+msgid "Year"
+msgstr "السنة"

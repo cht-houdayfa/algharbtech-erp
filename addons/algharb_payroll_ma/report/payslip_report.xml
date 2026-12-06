@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">algharb.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_payroll_ma.report_payslip</field>
+        <field name="report_file">algharb_payroll_ma.report_payslip</field>
+        <field name="print_report_name">'Payslip - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_algharb_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_payslip_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <div class="page">
+                <h2>Payslip <span t-field="o.date_from" t-options="{'format': 'MM/yyyy'}"/></h2>
+                <table class="table table-sm table-borderless mt-3">
+                    <tr>
+                        <td><strong>Employee</strong></td><td><span t-field="o.employee_id"/></td>
+                        <td><strong>CIN</strong></td><td><span t-field="o.identification_id"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Job Position</strong></td><td><span t-out="o.employee_id.job_title"/></td>
+                        <td><strong>CNSS Number</strong></td><td><span t-field="o.cnss_number"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Period</strong></td>
+                        <td><span t-field="o.date_from"/> - <span t-field="o.date_to"/></td>
+                        <td><strong>Dependents</strong></td><td><span t-field="o.dependents"/></td>
+                    </tr>
+                </table>
+                <table class="table table-sm o_main_table mt-4">
+                    <thead>
+                        <tr><th>Item</th><th class="text-end">Amount</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gross Salary</td><td class="text-end"><span t-field="o.gross"/></td></tr>
+                        <tr><td>CNSS (employee)</td><td class="text-end">- <span t-field="o.cnss_employee"/></td></tr>
+                        <tr><td>AMO (employee)</td><td class="text-end">- <span t-field="o.amo_employee"/></td></tr>
+                        <tr class="text-muted"><td>Professional Expenses</td><td class="text-end"><span t-field="o.frais_pro"/></td></tr>
+                        <tr class="text-muted"><td>Net Taxable Income</td><td class="text-end"><span t-field="o.net_taxable"/></td></tr>
+                        <tr><td>Income Tax (IR)</td><td class="text-end">- <span t-field="o.ir"/></td></tr>
+                        <tr class="fw-bold border-top"><td>Net Salary</td><td class="text-end"><span t-field="o.net"/></td></tr>
+                    </tbody>
+                </table>
+                <h5 class="mt-4">Employer Contributions</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr><td>CNSS (employer)</td><td class="text-end"><span t-field="o.employer_cnss"/></td></tr>
+                        <tr><td>AMO (employer)</td><td class="text-end"><span t-field="o.employer_amo"/></td></tr>
+                        <tr><td>Family Allowances</td><td class="text-end"><span t-field="o.employer_family"/></td></tr>
+                        <tr><td>Vocational Training Tax</td><td class="text-end"><span t-field="o.employer_tfp"/></td></tr>
+                        <tr class="fw-bold border-top"><td>Total Cost</td><td class="text-end"><span t-field="o.total_cost"/></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.employee_id.work_contact_id.lang or o.env.lang"/>
+                <t t-call="algharb_payroll_ma.report_payslip_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>
