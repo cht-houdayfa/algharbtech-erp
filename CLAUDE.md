@@ -1,0 +1,19 @@
+# Algharbtech ERP — project rules
+
+## Never modify Odoo core
+- Never edit, patch or fork Odoo's source (the `odoo/` package or Odoo's own `addons/`).
+  Odoo runs from the official image or an untouched checkout, outside this repository.
+- Every feature lives in our own modules under `addons/` (prefix `algharb_`), using
+  inheritance (`_inherit`, view `xpath`, `super()` overrides) only.
+- If something seems to need a core change, find an extension point or ask first.
+  This keeps security updates and version upgrades a drop-in replacement.
+
+## Three languages everywhere
+- Arabic (RTL), French and English for every module, screen and document.
+- Odoo: English source strings, with `i18n/ar.po` and `i18n/fr.po` complete before merge.
+- Frontend: keys in `frontend/src/i18n/dictionaries/{ar,fr,en}.json` must match
+  (`npm run check:i18n`).
+
+## Checks
+- Payroll engine: `python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t .`
+- Odoo modules: install in Odoo 19 with `--test-enable --test-tags=/<module>`.
