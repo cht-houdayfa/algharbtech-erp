@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_list" model="ir.ui.view">
+        <field name="name">algharb.payslip.list</field>
+        <field name="model">algharb.payslip</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'">
+                <field name="employee_id"/>
+                <field name="date_from"/>
+                <field name="gross" sum="Total"/>
+                <field name="cnss_employee" sum="Total" optional="hide"/>
+                <field name="amo_employee" sum="Total" optional="hide"/>
+                <field name="ir" sum="Total"/>
+                <field name="net" sum="Total"/>
+                <field name="employer_total" sum="Total"/>
+                <field name="total_cost" sum="Total" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_payslip_form" model="ir.ui.view">
+        <field name="name">algharb.payslip.form</field>
+        <field name="model">algharb.payslip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_validate" string="Validate" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" placeholder="Payslip"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state == 'done'"/>
+                            <field name="identification_id"/>
+                            <field name="cnss_number"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state == 'done'"/>
+                        </group>
+                        <group>
+                            <label for="date_from" string="Period"/>
+                            <div class="o_row">
+                                <field name="date_from" readonly="state == 'done'"/>
+                                <field name="date_to" readonly="state == 'done'"/>
+                            </div>
+                            <field name="gross" readonly="state == 'done'"/>
+                            <field name="dependents" readonly="state == 'done'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Employee Deductions">
+                            <field name="cnss_employee"/>
+                            <field name="amo_employee"/>
+                            <field name="frais_pro"/>
+                            <field name="net_taxable"/>
+                            <field name="ir"/>
+                            <field name="net" class="fw-bold"/>
+                        </group>
+                        <group string="Employer Contributions">
+                            <field name="employer_cnss"/>
+                            <field name="employer_amo"/>
+                            <field name="employer_family"/>
+                            <field name="employer_tfp"/>
+                            <field name="employer_total"/>
+                            <field name="total_cost" class="fw-bold"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payslip_search" model="ir.ui.view">
+        <field name="name">algharb.payslip.search</field>
+        <field name="model">algharb.payslip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="done" string="Validated" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="date_from" string="Period" date="date_from"/>
+                <group>
+                    <filter name="group_period" string="Period" context="{'group_by': 'date_from:month'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payslip" model="ir.actions.act_window">
+        <field name="name">Payslips</field>
+        <field name="res_model">algharb.payslip</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No payslip yet</p>
+            <p>Generate the payslips of a month for all employees with a wage.</p>
+        </field>
+    </record>
+
+    <record id="view_payslip_generate_form" model="ir.ui.view">
+        <field name="name">algharb.payslip.generate.form</field>
+        <field name="model">algharb.payslip.generate</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Draft payslips are created for every employee who has a wage and no payslip for this month yet.</p>
+                <group>
+                    <field name="month"/>
+                    <field name="year" options="{'format': false}"/>
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payslip_generate" model="ir.actions.act_window">
+        <field name="name">Generate Payslips</field>
+        <field name="res_model">algharb.payslip.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_payroll_root" name="Payroll" parent="hr.menu_hr_root"
+              groups="hr.group_hr_manager" sequence="50"/>
+    <menuitem id="menu_payslip" name="Payslips" parent="menu_payroll_root"
+              action="action_payslip" sequence="10"/>
+    <menuitem id="menu_payslip_generate" name="Generate Payslips" parent="menu_payroll_root"
+              action="action_payslip_generate" sequence="20"/>
+</odoo>

@@ -1,2 +1,4 @@
-# Les modèles Odoo (bulletins, rubriques) viendront ici.
-# Le moteur de calcul pur est dans lib/ma_payroll.py (testable sans Odoo).
+# The pure payroll engine (lib/ma_payroll.py) is also tested without Odoo,
+# so the Odoo models are only loaded when Odoo imports this addon.
+if __name__.startswith("odoo.addons."):
+    from . import models

@@ -49,6 +49,10 @@ class Payslip:
     ir: Decimal
     net: Decimal
     employer_charges: Decimal
+    employer_cnss: Decimal = D("0")
+    employer_amo: Decimal = D("0")
+    employer_family: Decimal = D("0")
+    employer_tfp: Decimal = D("0")
 
 
 def frais_professionnels(gross_taxable: Decimal) -> Decimal:
@@ -75,10 +79,10 @@ def compute_payslip(gross, dependents: int = 0) -> Payslip:
     fp = _r(frais_professionnels(gross))
     rni = max(gross - fp - cnss - amo, D("0"))
     ir = _r(ir_monthly(rni, dependents))
-    employer = _r(
-        capped * EMPLOYER_CNSS_RATE
-        + gross * (EMPLOYER_AMO_RATE + EMPLOYER_FAMILY_RATE + EMPLOYER_TFP_RATE)
-    )
+    er_cnss = _r(capped * EMPLOYER_CNSS_RATE)
+    er_amo = _r(gross * EMPLOYER_AMO_RATE)
+    er_family = _r(gross * EMPLOYER_FAMILY_RATE)
+    er_tfp = _r(gross * EMPLOYER_TFP_RATE)
     return Payslip(
         gross=_r(gross),
         cnss_employee=cnss,
@@ -87,5 +91,9 @@ def compute_payslip(gross, dependents: int = 0) -> Payslip:
         net_taxable=_r(rni),
         ir=ir,
         net=_r(gross - cnss - amo - ir),
-        employer_charges=employer,
+        employer_charges=er_cnss + er_amo + er_family + er_tfp,
+        employer_cnss=er_cnss,
+        employer_amo=er_amo,
+        employer_family=er_family,
+        employer_tfp=er_tfp,
     )

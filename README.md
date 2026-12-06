@@ -24,7 +24,7 @@ docker compose up -d
 ## الاختبارات (منطق الأجور، بدون Odoo)
 
 ```bash
-python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t .
+python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t . -p "test_ma_*.py"
 ```
 
 ## اللغات
