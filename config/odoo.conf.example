@@ -1,0 +1,6 @@
+[options]
+addons_path = /mnt/extra-addons
+admin_passwd = change-me
+db_host = db
+db_user = odoo
+db_password = odoo

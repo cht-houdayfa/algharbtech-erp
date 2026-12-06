@@ -1,0 +1,91 @@
+"""Moteur de calcul de la paie marocaine (2026), sans dépendance à Odoo.
+
+Taux issus de sources professionnelles 2026 (LF 2026). A faire valider par
+un expert-comptable avant mise en production.
+"""
+from dataclasses import dataclass
+from decimal import ROUND_HALF_UP, Decimal
+
+D = Decimal
+CENT = D("0.01")
+
+CNSS_CEILING = D("6000")
+EMPLOYEE_CNSS_RATE = D("0.0448")
+EMPLOYEE_AMO_RATE = D("0.0226")
+EMPLOYER_CNSS_RATE = D("0.0898")  # prestations sociales, plafonné
+EMPLOYER_AMO_RATE = D("0.0411")
+EMPLOYER_FAMILY_RATE = D("0.0640")
+EMPLOYER_TFP_RATE = D("0.0160")  # taxe de formation professionnelle
+
+# Barème IR mensuel : (plafond RNI, taux, somme à déduire)
+IR_MONTHLY_BRACKETS = [
+    (D("3333.33"), D("0"), D("0")),
+    (D("5000"), D("0.10"), D("333.33")),
+    (D("6666.67"), D("0.20"), D("833.33")),
+    (D("8333.33"), D("0.30"), D("1500")),
+    (D("15000"), D("0.34"), D("1833.33")),
+    (None, D("0.37"), D("2283.33")),
+]
+
+FAMILY_DEDUCTION_PER_PERSON = D("50")  # 600 MAD/an
+FAMILY_MAX_PERSONS = 6
+
+FRAIS_PRO_THRESHOLD_ANNUAL = D("78000")
+FRAIS_PRO_LOW = (D("0.35"), D("2500"))  # brut annuel <= 78 000
+FRAIS_PRO_HIGH = (D("0.25"), D("2916.67"))  # brut annuel > 78 000
+
+
+def _r(x: Decimal) -> Decimal:
+    return x.quantize(CENT, rounding=ROUND_HALF_UP)
+
+
+@dataclass(frozen=True)
+class Payslip:
+    gross: Decimal
+    cnss_employee: Decimal
+    amo_employee: Decimal
+    frais_pro: Decimal
+    net_taxable: Decimal
+    ir: Decimal
+    net: Decimal
+    employer_charges: Decimal
+
+
+def frais_professionnels(gross_taxable: Decimal) -> Decimal:
+    rate, cap = FRAIS_PRO_HIGH if gross_taxable * 12 > FRAIS_PRO_THRESHOLD_ANNUAL else FRAIS_PRO_LOW
+    return min(gross_taxable * rate, cap)
+
+
+def ir_monthly(net_taxable: Decimal, dependents: int = 0) -> Decimal:
+    for ceiling, rate, deduction in IR_MONTHLY_BRACKETS:
+        if ceiling is None or net_taxable <= ceiling:
+            ir = net_taxable * rate - deduction
+            break
+    if ir <= 0:
+        return D("0")
+    family = FAMILY_DEDUCTION_PER_PERSON * min(max(dependents, 0), FAMILY_MAX_PERSONS)
+    return max(ir - family, D("0"))
+
+
+def compute_payslip(gross, dependents: int = 0) -> Payslip:
+    gross = D(str(gross))
+    capped = min(gross, CNSS_CEILING)
+    cnss = _r(capped * EMPLOYEE_CNSS_RATE)
+    amo = _r(gross * EMPLOYEE_AMO_RATE)
+    fp = _r(frais_professionnels(gross))
+    rni = max(gross - fp - cnss - amo, D("0"))
+    ir = _r(ir_monthly(rni, dependents))
+    employer = _r(
+        capped * EMPLOYER_CNSS_RATE
+        + gross * (EMPLOYER_AMO_RATE + EMPLOYER_FAMILY_RATE + EMPLOYER_TFP_RATE)
+    )
+    return Payslip(
+        gross=_r(gross),
+        cnss_employee=cnss,
+        amo_employee=amo,
+        frais_pro=fp,
+        net_taxable=_r(rni),
+        ir=ir,
+        net=_r(gross - cnss - amo - ir),
+        employer_charges=employer,
+    )

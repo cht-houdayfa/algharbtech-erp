@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_ma_ids" model="ir.ui.view">
+        <field name="name">res.partner.form.ma.ids</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="ma_ice"/>
+                <field name="ma_if"/>
+                <field name="ma_rc"/>
+                <field name="ma_tp"/>
+                <field name="ma_cnss"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
