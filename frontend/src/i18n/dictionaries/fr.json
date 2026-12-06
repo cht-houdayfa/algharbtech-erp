@@ -129,9 +129,14 @@
     "submitting": "Connexion…",
     "errors": {
       "invalid": "E-mail ou mot de passe incorrect.",
-      "mfa": "La double authentification n'est pas encore prise en charge ici. Connectez-vous depuis l'écran Odoo.",
       "unavailable": "Le serveur est injoignable. Réessayez dans un instant.",
-      "missing": "Saisissez votre e-mail et votre mot de passe."
-    }
+      "missing": "Saisissez votre e-mail et votre mot de passe.",
+      "invalidCode": "Code incorrect ou expiré. Essayez le code actuel.",
+      "locked": "Trop de tentatives échouées. Réessayez dans {minutes} min.",
+      "expired": "La connexion a pris trop de temps. Recommencez avec votre mot de passe."
+    },
+    "code": "Code d'authentification",
+    "totpHelp": "Votre compte utilise la vérification en deux étapes. Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "verify": "Vérifier"
   }
 }

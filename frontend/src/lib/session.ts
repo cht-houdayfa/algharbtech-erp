@@ -16,21 +16,21 @@ function secretKey() {
   return createHash("sha256").update(secret).digest();
 }
 
-export function seal(session: Session): string {
+export function seal(value: { expires: string } & Record<string, unknown>): string {
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", secretKey(), iv);
-  const body = Buffer.concat([cipher.update(JSON.stringify(session), "utf8"), cipher.final()]);
+  const body = Buffer.concat([cipher.update(JSON.stringify(value), "utf8"), cipher.final()]);
   return Buffer.concat([iv, cipher.getAuthTag(), body]).toString("base64url");
 }
 
-export function unseal(value: string): Session | null {
+export function unseal<T extends { expires: string } = Session>(value: string): T | null {
   try {
     const raw = Buffer.from(value, "base64url");
     const decipher = createDecipheriv("aes-256-gcm", secretKey(), raw.subarray(0, 12));
     decipher.setAuthTag(raw.subarray(12, 28));
     const json = Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]).toString("utf8");
-    const session = JSON.parse(json) as Session;
-    return new Date(session.expires) > new Date() ? session : null;
+    const data = JSON.parse(json) as T;
+    return new Date(data.expires) > new Date() ? data : null;
   } catch {
     return null;
   }
@@ -39,7 +39,7 @@ export function unseal(value: string): Session | null {
 export async function getSession(): Promise<Session | null> {
   await connection(); // the expiry check reads the clock: request time only
   const value = (await cookies()).get(SESSION_COOKIE)?.value;
-  return value ? unseal(value) : null;
+  return value ? unseal<Session>(value) : null;
 }
 
 export async function requireSession(locale: Locale): Promise<Session> {
@@ -60,4 +60,28 @@ export async function saveSession(session: Session) {
 
 export async function clearSession() {
   (await cookies()).delete(SESSION_COOKIE);
+}
+
+// Between the password and the two-factor code: the half-open Odoo session, for 5 minutes.
+const PENDING_COOKIE = "algharb_pending";
+export type PendingLogin = { odooCookie: string; login: string; expires: string };
+
+export async function savePending(odooCookie: string, login: string) {
+  const expires = new Date(Date.now() + 5 * 60 * 1000);
+  (await cookies()).set(PENDING_COOKIE, seal({ odooCookie, login, expires: expires.toISOString() }), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
+    expires,
+  });
+}
+
+export async function takePending(): Promise<PendingLogin | null> {
+  const value = (await cookies()).get(PENDING_COOKIE)?.value;
+  return value ? unseal<PendingLogin>(value) : null;
+}
+
+export async function clearPending() {
+  (await cookies()).delete(PENDING_COOKIE);
 }

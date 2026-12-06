@@ -4,6 +4,14 @@ import type { Session } from "./session";
 
 type RpcReply<T> = { result?: T; error?: { data?: { message?: string }; message?: string } };
 
+/** Who is logging in, as Odoo should see it (Odoo runs with --proxy-mode behind us). */
+export type Origin = { ip: string | null; host: string | null; proto: string };
+
+function forwarded(origin?: Origin): Record<string, string> {
+  if (!origin?.ip || !origin.host) return {};
+  return { "X-Forwarded-For": origin.ip, "X-Forwarded-Host": origin.host, "X-Forwarded-Proto": origin.proto };
+}
+
 // No X-Odoo-Database header here: Odoo makes such requests stateless and would not
 // return a session cookie. The database goes in the authenticate params instead.
 async function rpc<T>(path: string, params: object, headers: Record<string, string> = {}) {
@@ -17,30 +25,56 @@ async function rpc<T>(path: string, params: object, headers: Record<string, stri
   return { res, reply };
 }
 
-export type LoginResult = { session: Session } | { error: "invalid" | "mfa" | "unavailable" };
+const sessionCookie = (res: Response) =>
+  res.headers.getSetCookie().map((c) => c.split(";")[0]).findLast((c) => c.startsWith("session_id="));
 
-/** Check the password with Odoo, swap the Odoo session for a short-lived key, then end that session. */
-export async function loginWithOdoo(login: string, password: string): Promise<LoginResult> {
-  const db = process.env.ODOO_DB;
+export type LoginResult =
+  | { session: Session }
+  | { totp: { odooCookie: string } }
+  | { error: "invalid" | "unavailable" };
+
+type Token = { key: string; key_id: number; uid: number; name: string; expires: string };
+
+/** Swap a fully authenticated Odoo session for a short-lived key, then end that session. */
+async function issueKey(odooCookie: string, origin?: Origin): Promise<LoginResult> {
+  const headers = { Cookie: odooCookie, ...forwarded(origin) };
+  const token = await rpc<Token>("/algharb/auth/token", {}, headers);
+  await rpc("/web/session/destroy", {}, headers).catch(() => undefined);
+  const t = token.reply.result;
+  if (!t) return { error: "unavailable" };
+  return { session: { key: t.key, keyId: t.key_id, uid: t.uid, name: t.name, expires: new Date(t.expires + "Z").toISOString() } };
+}
+
+/** Step 1: check the password with Odoo. Users with two-factor get a pending session for step 2. */
+export async function loginWithOdoo(login: string, password: string, origin?: Origin): Promise<LoginResult> {
   let auth;
   try {
-    auth = await rpc<{ uid: number | null }>("/web/session/authenticate", { db, login, password });
+    auth = await rpc<{ uid: number | null }>(
+      "/web/session/authenticate", { db: process.env.ODOO_DB, login, password }, forwarded(origin),
+    );
   } catch {
     return { error: "unavailable" };
   }
   if (auth.reply.error) return { error: "invalid" };
-  if (!auth.reply.result?.uid) return { error: "mfa" };
-
-  const cookie = auth.res.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("session_id="));
+  const cookie = sessionCookie(auth.res);
   if (!cookie) return { error: "unavailable" };
+  if (!auth.reply.result?.uid) return { totp: { odooCookie: cookie } };
+  return issueKey(cookie, origin);
+}
 
-  const token = await rpc<{ key: string; key_id: number; uid: number; name: string; expires: string }>(
-    "/algharb/auth/token", {}, { Cookie: cookie },
-  );
-  await rpc("/web/session/destroy", {}, { Cookie: cookie }).catch(() => undefined);
-  const t = token.reply.result;
-  if (!t) return { error: "unavailable" };
-  return { session: { key: t.key, keyId: t.key_id, uid: t.uid, name: t.name, expires: new Date(t.expires + "Z").toISOString() } };
+/** Step 2 (two-factor users only): check the authenticator code on the pending Odoo session. */
+export async function verifyTotp(odooCookie: string, code: string, origin?: Origin): Promise<LoginResult> {
+  let check;
+  try {
+    check = await rpc<{ ok: boolean; error?: string }>(
+      "/algharb/auth/totp", { code }, { Cookie: odooCookie, ...forwarded(origin) },
+    );
+  } catch {
+    return { error: "unavailable" };
+  }
+  if (!check.reply.result?.ok) return { error: "invalid" };
+  // Odoo rotates the session id when the login completes.
+  return issueKey(sessionCookie(check.res) ?? odooCookie, origin);
 }
 
 export async function revokeKey(session: Session) {

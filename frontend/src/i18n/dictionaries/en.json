@@ -129,9 +129,14 @@
     "submitting": "Signing in…",
     "errors": {
       "invalid": "Wrong email or password.",
-      "mfa": "Two-factor authentication is not supported here yet. Sign in from the Odoo screen.",
       "unavailable": "The server cannot be reached. Try again in a moment.",
-      "missing": "Enter your email and password."
-    }
+      "missing": "Enter your email and password.",
+      "invalidCode": "Wrong or expired code. Try the current one.",
+      "locked": "Too many failed attempts. Try again in {minutes} min.",
+      "expired": "The sign-in took too long. Start again with your password."
+    },
+    "code": "Authentication code",
+    "totpHelp": "Your account uses two-step verification. Enter the 6-digit code from your authenticator app.",
+    "verify": "Verify"
   }
 }
