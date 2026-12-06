@@ -8,6 +8,7 @@
 |---|---|
 | `addons/algharb_l10n_ma` | التوطين المحاسبي والجبائي (PCGM، TVA، معرفات ICE/IF/RC/TP) |
 | `addons/algharb_payroll_ma` | الأجور المغربية (CNSS، AMO، IR، Damancom) |
+| `addons/algharb_frontend_auth` | تسجيل دخول الواجهة: مفاتيح API قصيرة المدة لكل مستخدم |
 | `addons/algharb_einvoice_ma` | الفوترة الإلكترونية DGI (UBL 2.1، clearance) |
 | `frontend/` | الواجهة الحديثة (Next.js، عربي RTL / فرنسي / إنجليزي) |
 | `docs/` | الخطة والمواصفات |

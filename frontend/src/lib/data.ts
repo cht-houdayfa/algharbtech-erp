@@ -56,19 +56,19 @@ const MOVE_FIELDS = [
 ];
 const SALES = [["move_type", "in", ["out_invoice", "out_refund"]]];
 
-export async function getDashboard(locale: Locale, now = new Date()): Promise<Dashboard> {
-  if (!odooConfigured()) return demo;
+export async function getDashboard(locale: Locale, key: string | null, now = new Date()): Promise<Dashboard> {
+  if (!odooConfigured() || !key) return demo;
   const today = iso(now);
   const monthStart = iso(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)));
   const posted = [...SALES, ["state", "=", "posted"]];
 
   const [recent, month, open, employees] = await Promise.all([
-    odoo<Move[]>("account.move", "search_read", {
+    odoo<Move[]>(key, "account.move", "search_read", {
       domain: [...SALES, ["state", "!=", "cancel"]], fields: MOVE_FIELDS, order: "invoice_date desc, id desc", limit: 6,
     }, locale),
-    odoo<Move[]>("account.move", "search_read", { domain: [...posted, ["invoice_date", ">=", monthStart]], fields: MOVE_FIELDS }, locale),
-    odoo<Move[]>("account.move", "search_read", { domain: [...posted, ["amount_residual", "!=", 0]], fields: MOVE_FIELDS }, locale),
-    odoo<number>("hr.employee", "search_count", { domain: [] }).catch(() => 0),
+    odoo<Move[]>(key, "account.move", "search_read", { domain: [...posted, ["invoice_date", ">=", monthStart]], fields: MOVE_FIELDS }, locale),
+    odoo<Move[]>(key, "account.move", "search_read", { domain: [...posted, ["amount_residual", "!=", 0]], fields: MOVE_FIELDS }, locale),
+    odoo<number>(key, "hr.employee", "search_count", { domain: [] }).catch(() => 0),
   ]);
   const sum = (rows: Move[], f: keyof Move) => rows.reduce((s, r) => s + Number(r[f] || 0), 0);
 

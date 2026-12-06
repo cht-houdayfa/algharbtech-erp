@@ -17,3 +17,4 @@
 ## Checks
 - Payroll engine: `python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t .`
 - Odoo modules: install in Odoo 19 with `--test-enable --test-tags=/<module>`.
+- Frontend: `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run check:i18n` in `frontend/`.

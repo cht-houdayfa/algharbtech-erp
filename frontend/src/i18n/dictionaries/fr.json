@@ -4,7 +4,9 @@
     "tagline": "L'ERP conçu pour les entreprises marocaines",
     "language": "Langue",
     "search": "Rechercher…",
-    "company": "Atlas Distribution SARL"
+    "company": "Atlas Distribution SARL",
+    "logout": "Se déconnecter",
+    "signedInAs": "Connecté en tant que"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -56,7 +58,8 @@
     "demoData": "Données de démonstration — Odoo n'est pas connecté",
     "liveData": "Données en direct depuis Odoo",
     "created": "Facture {name} enregistrée dans Odoo.",
-    "empty": "Aucune facture pour l'instant."
+    "empty": "Aucune facture pour l'instant.",
+    "noAccess": "Votre compte n'a pas accès à la facturation. Demandez à votre administrateur de l'activer dans Odoo."
   },
   "invoice": {
     "title": "Nouvelle facture",
@@ -115,6 +118,20 @@
       "success": "Succès",
       "warning": "Alerte",
       "danger": "Danger"
+    }
+  },
+  "login": {
+    "title": "Connexion",
+    "subtitle": "Utilisez votre compte Algharb ERP.",
+    "login": "E-mail ou identifiant",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "errors": {
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "mfa": "La double authentification n'est pas encore prise en charge ici. Connectez-vous depuis l'écran Odoo.",
+      "unavailable": "Le serveur est injoignable. Réessayez dans un instant.",
+      "missing": "Saisissez votre e-mail et votre mot de passe."
     }
   }
 }

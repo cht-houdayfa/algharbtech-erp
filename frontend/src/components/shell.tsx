@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -43,6 +44,9 @@ export function Shell({ locale, dict, active, path, children }: {
               </Link>
             ))}
           </nav>
+          <Suspense>
+            <UserMenu locale={locale} dict={dict} />
+          </Suspense>
         </header>
         <main className="flex-1 p-6 lg:p-8">{children}</main>
       </div>

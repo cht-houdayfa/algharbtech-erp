@@ -13,7 +13,15 @@ function preferredLocale(request: NextRequest) {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
-  if (hasLocale) return;
+  if (hasLocale) {
+    // Fast gate only: pages re-check (and decrypt) the session on the server.
+    const isLogin = /^\/[a-z]{2}\/login\/?$/.test(pathname);
+    if (process.env.ODOO_URL && !isLogin && !request.cookies.has("algharb_session")) {
+      const lang = pathname.split("/")[1];
+      return NextResponse.redirect(new URL(`/${lang}/login`, request.url));
+    }
+    return;
+  }
   request.nextUrl.pathname = `/${preferredLocale(request)}${pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
