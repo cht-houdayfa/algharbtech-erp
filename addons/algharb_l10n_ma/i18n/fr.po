@@ -1,0 +1,64 @@
+# Translation of Odoo module algharb_l10n_ma.
+msgid ""
+msgstr ""
+"Project-Id-Version: Algharbtech ERP 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_ice
+msgid "ICE"
+msgstr "ICE"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_ice
+msgid "Common Company Identifier (15 digits)"
+msgstr "Identifiant Commun de l'Entreprise (15 chiffres)"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_if
+msgid "IF"
+msgstr "IF"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_if
+msgid "Tax Identifier"
+msgstr "Identifiant Fiscal"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_rc
+msgid "RC"
+msgstr "RC"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_rc
+msgid "Trade Register number"
+msgstr "Numéro du Registre de Commerce"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_tp
+msgid "TP"
+msgstr "TP"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_tp
+msgid "Professional Tax number"
+msgstr "Numéro de Taxe Professionnelle"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_res_partner__ma_cnss
+msgid "CNSS No."
+msgstr "N° CNSS"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_res_partner__ma_cnss
+msgid "Social Security (CNSS) affiliation number"
+msgstr "Numéro d'affiliation à la CNSS"
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/res_partner.py:0
+msgid "The ICE must contain exactly 15 digits."
+msgstr "L'ICE doit contenir exactement 15 chiffres."

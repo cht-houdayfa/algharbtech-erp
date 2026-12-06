@@ -1,7 +1,7 @@
 {
-    "name": "Algharb - Paie Maroc",
+    "name": "Algharb - Morocco Payroll",
     "version": "19.0.0.1.0",
-    "summary": "Paie marocaine : CNSS, AMO, IR, bulletin, Damancom",
+    "summary": "Moroccan payroll: CNSS, AMO, IR, payslip, Damancom",
     "category": "Human Resources/Payroll",
     "author": "algharbtech.ma",
     "license": "OPL-1",

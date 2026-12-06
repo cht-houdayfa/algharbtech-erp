@@ -9,7 +9,7 @@
 | `addons/algharb_l10n_ma` | التوطين المحاسبي والجبائي (PCGM، TVA، معرفات ICE/IF/RC/TP) |
 | `addons/algharb_payroll_ma` | الأجور المغربية (CNSS، AMO، IR، Damancom) |
 | `addons/algharb_einvoice_ma` | الفوترة الإلكترونية DGI (UBL 2.1، clearance) |
-| `frontend/` | الواجهة الحديثة (Next.js، RTL، عربي/فرنسي) |
+| `frontend/` | الواجهة الحديثة (Next.js، عربي RTL / فرنسي / إنجليزي) |
 | `docs/` | الخطة والمواصفات |
 
 ## التشغيل المحلي
@@ -25,6 +25,14 @@ docker compose up -d
 ```bash
 python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t .
 ```
+
+## اللغات
+
+النظام كله متاح بثلاث لغات: **العربية (RTL)، الفرنسية، الإنجليزية**.
+
+- نصوص الكود المصدرية بالإنجليزية، والترجمات في `i18n/ar.po` و`i18n/fr.po` داخل كل وحدة.
+- كل وحدة جديدة يجب أن تأتي بترجمة كاملة للغات الثلاث قبل الدمج.
+- الواجهة الحديثة والوثائق والمساعدة بنفس اللغات الثلاث.
 
 ## ملاحظات
 

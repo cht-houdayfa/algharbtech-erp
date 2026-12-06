@@ -1,7 +1,7 @@
 {
-    "name": "Algharb - Maroc Comptabilité & Fiscalité",
+    "name": "Algharb - Morocco Accounting & Tax",
     "version": "19.0.0.1.0",
-    "summary": "Identifiants fiscaux marocains (ICE, IF, RC, TP, CNSS) et taxes TVA 2026",
+    "summary": "Moroccan company identifiers (ICE, IF, RC, TP, CNSS)",
     "category": "Accounting/Localizations",
     "author": "algharbtech.ma",
     "license": "OPL-1",
