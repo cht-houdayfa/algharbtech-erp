@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, OdooError, odooConfigured } from "@/lib/odoo";
+import { getSession } from "@/lib/session";
 
 export type InvoiceFormState = { error?: string };
 
@@ -11,11 +12,13 @@ type LineInput = { description: string; qty: number; price: number; vat: number 
 const ICE = /^\d{15}$/;
 
 export async function createInvoice(_prev: InvoiceFormState, form: FormData): Promise<InvoiceFormState> {
-  // TODO(auth): check the signed-in user here once login is added. Until then this
-  // runs with the server's API key and must only be exposed on a trusted network.
   const lang = String(form.get("lang") ?? "");
   if (!isLocale(lang)) return { error: "Invalid language." };
   if (!odooConfigured()) return { error: "demo" };
+  // Every write runs as the signed-in user, so Odoo's own access rights apply.
+  const session = await getSession();
+  if (!session) redirect(`/${lang}/login`);
+  const key = session.key;
 
   const customer = String(form.get("customer") ?? "").trim();
   const ice = String(form.get("ice") ?? "").trim();
@@ -35,24 +38,24 @@ export async function createInvoice(_prev: InvoiceFormState, form: FormData): Pr
 
   let name: string;
   try {
-    const taxes = await odoo<Record<string, number>>("res.company", "algharb_ma_sale_taxes", { ids: [] });
+    const taxes = await odoo<Record<string, number>>(key, "res.company", "algharb_ma_sale_taxes", { ids: [] });
     const taxFor = (rate: number) => {
       const id = taxes[String(Math.round(rate * 100))];
       if (!id) throw new OdooError(`No active sale tax for ${rate * 100}%.`);
       return id;
     };
 
-    const found = await odoo<number[]>("res.partner", "search", {
+    const found = await odoo<number[]>(key, "res.partner", "search", {
       domain: ice ? [["ma_ice", "=", ice]] : [["name", "=ilike", customer], ["is_company", "=", true]],
       limit: 1,
     });
     const partnerId =
       found[0] ??
-      (await odoo<number[]>("res.partner", "create", {
+      (await odoo<number[]>(key, "res.partner", "create", {
         vals_list: [{ name: customer, is_company: true, ...(ice ? { ma_ice: ice } : {}) }],
       }))[0];
 
-    const [moveId] = await odoo<number[]>("account.move", "create", {
+    const [moveId] = await odoo<number[]>(key, "account.move", "create", {
       vals_list: [{
         move_type: "out_invoice",
         partner_id: partnerId,
@@ -66,8 +69,8 @@ export async function createInvoice(_prev: InvoiceFormState, form: FormData): Pr
         }]),
       }],
     });
-    if (post) await odoo("account.move", "action_post", { ids: [moveId] });
-    const [move] = await odoo<{ name: string }[]>("account.move", "read", { ids: [moveId], fields: ["name"] });
+    if (post) await odoo(key, "account.move", "action_post", { ids: [moveId] });
+    const [move] = await odoo<{ name: string }[]>(key, "account.move", "read", { ids: [moveId], fields: ["name"] });
     name = move.name;
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };

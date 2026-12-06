@@ -7,6 +7,9 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { getDashboard, upcomingDeadlines } from "@/lib/data";
 import { formatDate, formatMAD } from "@/lib/format";
+import { OdooError, odooConfigured } from "@/lib/odoo";
+import { redirect } from "next/navigation";
+import { requireSession } from "@/lib/session";
 import { CreatedBanner } from "./created-banner";
 
 const statusTone: Record<string, Tone> = { paid: "success", sent: "brand", draft: "neutral", overdue: "danger" };
@@ -46,7 +49,18 @@ function DashboardSkeleton() {
 async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   await connection();
   const d = dict.dashboard;
-  const data = await getDashboard(locale);
+  const session = odooConfigured() ? await requireSession(locale) : null;
+  let data;
+  try {
+    data = await getDashboard(locale, session?.key ?? null);
+  } catch (e) {
+    // Key revoked or expired on the Odoo side: sign in again.
+    if (e instanceof OdooError && e.status === 401) redirect(`/${locale}/login`);
+    if (e instanceof OdooError && e.status === 403) {
+      return <Card className="bg-warning-100 ring-warning-100"><p className="text-sm text-warning-700">{d.noAccess}</p></Card>;
+    }
+    throw e;
+  }
   const due = upcomingDeadlines();
   const kpis = [
     { label: d.kpis.revenue, value: formatMAD(data.revenue, locale) },

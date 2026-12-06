@@ -4,7 +4,9 @@
     "tagline": "The ERP built for Moroccan businesses",
     "language": "Language",
     "search": "Search…",
-    "company": "Atlas Distribution SARL"
+    "company": "Atlas Distribution SARL",
+    "logout": "Sign out",
+    "signedInAs": "Signed in as"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -56,7 +58,8 @@
     "demoData": "Demo data — Odoo is not connected",
     "liveData": "Live data from Odoo",
     "created": "Invoice {name} saved in Odoo.",
-    "empty": "No invoices yet."
+    "empty": "No invoices yet.",
+    "noAccess": "Your account doesn't have access to invoicing. Ask your administrator to grant it in Odoo."
   },
   "invoice": {
     "title": "New invoice",
@@ -115,6 +118,20 @@
       "success": "Success",
       "warning": "Warning",
       "danger": "Danger"
+    }
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Use your Algharb ERP account.",
+    "login": "Email or username",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "invalid": "Wrong email or password.",
+      "mfa": "Two-factor authentication is not supported here yet. Sign in from the Odoo screen.",
+      "unavailable": "The server cannot be reached. Try again in a moment.",
+      "missing": "Enter your email and password."
     }
   }
 }
