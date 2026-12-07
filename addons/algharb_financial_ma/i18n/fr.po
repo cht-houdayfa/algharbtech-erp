@@ -1,0 +1,744 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_financial_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 00:12+0000\n"
+"PO-Revision-Date: 2026-12-07 00:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_financial_ma
+#: model:ir.actions.report,print_report_name:algharb_financial_ma.action_report_financial_statement
+msgid "'Etats de synthese - %s' % (object.date_to.year)"
+msgstr "'Etats de synthese - %s' % (object.date_to.year)"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid "- ICE"
+msgstr "- ICE"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid "- IF"
+msgstr "- IF"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid ""
+"<br/>\n"
+"            Fiscal year from"
+msgstr "<br/>\n            Exercice du"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__unmapped_accounts
+msgid "Accounts with a balance that no line of the statements uses."
+msgstr "Comptes ayant un solde qu'aucune rubrique des états n'utilise."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_needaction
+msgid "Action Needed"
+msgstr "Action requise"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__amortization
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Amortization and Provisions"
+msgstr "Amortissements et provisions"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__asset_line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__section__assets
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Assets"
+msgstr "Actif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Balance Sheet - Assets"
+msgstr "Bilan - Actif"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Balance Sheet - Liabilities"
+msgstr "Bilan - Passif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__balanced
+msgid "Balanced"
+msgstr "Équilibré"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_tre
+msgid "Bank overdrafts and short-term credit"
+msgstr "Trésorerie - passif (crédits d'escompte, de trésorerie, banques)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_tre
+msgid "Cash and cash equivalents"
+msgstr "Trésorerie - actif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_713
+msgid "Change in inventories of products"
+msgstr "Variation de stocks de produits"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__date_to
+msgid "Closing Date"
+msgstr "Date de clôture"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Compute"
+msgstr "Calculer"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement__state__computed
+msgid "Computed"
+msgstr "Calculé"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_611
+msgid "Cost of goods sold"
+msgstr "Achats revendus de marchandises"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.actions.act_window,help:algharb_financial_ma.action_financial_statement
+msgid "Create the balance sheet and income statement of a fiscal year"
+msgstr "Créez le bilan et le CPC d'un exercice"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__create_uid
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__create_date
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__currency_id
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_eca_c
+msgid "Currency translation adjustments (current assets)"
+msgstr "Écarts de conversion - actif (éléments circulants)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ecp_c
+msgid "Currency translation adjustments (current)"
+msgstr "Écarts de conversion - passif (éléments circulants)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_eca_i
+msgid "Currency translation adjustments (fixed assets)"
+msgstr "Écarts de conversion - actif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ecp_i
+msgid "Currency translation adjustments (long-term)"
+msgstr "Écarts de conversion - passif"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Current Year"
+msgstr "Exercice"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_cre
+msgid "Current asset receivables"
+msgstr "Créances de l'actif circulant"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_dpc
+msgid "Current liabilities"
+msgstr "Dettes du passif circulant"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__display_name
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: algharb_financial_ma
+#. odoo-python
+#: code:addons/algharb_financial_ma/models/algharb_financial_statement.py:0
+msgid "Financial Statements %s"
+msgstr "États de synthèse %s"
+
+#. module: algharb_financial_ma
+#: model:ir.actions.report,name:algharb_financial_ma.action_report_financial_statement
+msgid "Financial Statements (Bilan and CPC)"
+msgstr "États de synthèse (Bilan et CPC)"
+
+#. module: algharb_financial_ma
+#: model:ir.actions.act_window,name:algharb_financial_ma.action_financial_statement
+#: model:ir.ui.menu,name:algharb_financial_ma.menu_financial_statement
+msgid "Financial Statements (Morocco)"
+msgstr "États de synthèse (Maroc)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_fin
+msgid "Financial fixed assets"
+msgstr "Immobilisations financières"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__date_from
+msgid "Fiscal Year Start"
+msgstr "Début de l'exercice"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_nv
+msgid "Fixed assets in non-values"
+msgstr "Immobilisations en non-valeurs"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_714
+msgid "Fixed assets produced by the company"
+msgstr "Immobilisations produites par l'entreprise pour elle-même"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__gross
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Gross"
+msgstr "Brut"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__has_gross
+msgid "Has Gross"
+msgstr "A un brut"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_i
+msgid "I - Operating income"
+msgstr "I - Produits d'exploitation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__id
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_ii
+msgid "II - Operating expenses"
+msgstr "II - Charges d'exploitation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_iii
+msgid "III - Operating result (I - II)"
+msgstr "III - Résultat d'exploitation (I - II)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_73
+msgid "IV - Financial income"
+msgstr "IV - Produits financiers"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_65
+msgid "IX - Non-current expenses"
+msgstr "IX - Charges non courantes"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_has_error
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur d'envoi."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__income_line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__section__income
+msgid "Income Statement"
+msgstr "Compte de produits et charges"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Income Statement (CPC)"
+msgstr "Compte de produits et charges (CPC)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_inc
+msgid "Intangible fixed assets"
+msgstr "Immobilisations incorporelles"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_stk
+msgid "Inventories"
+msgstr "Stocks"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__key
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Item"
+msgstr "Rubrique"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__write_uid
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__write_date
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_res
+msgid "Legal and other reserves"
+msgstr "Réserve légale et autres réserves"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__level
+msgid "Level"
+msgstr "Niveau"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__liability_line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__section__liabilities
+msgid "Liabilities"
+msgstr "Passif"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Liabilities and Equity"
+msgstr "Passif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__level__1
+msgid "Line"
+msgstr "Ligne"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_df
+msgid "Long-term borrowings"
+msgstr "Dettes de financement"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_pdr
+msgid "Long-term provisions"
+msgstr "Provisions durables pour risques et charges"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_tvp
+msgid "Marketable securities"
+msgstr "Titres et valeurs de placement"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_612
+msgid "Materials and supplies consumed"
+msgstr "Achats consommés de matières et fournitures"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: algharb_financial_ma
+#: model:ir.model,name:algharb_financial_ma.model_algharb_financial_statement
+msgid "Moroccan Financial Statements"
+msgstr "États de synthèse marocains"
+
+#. module: algharb_financial_ma
+#: model:ir.model,name:algharb_financial_ma.model_algharb_financial_statement_line
+msgid "Moroccan Financial Statements Line"
+msgstr "Ligne des états de synthèse marocains"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__amount
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Net"
+msgstr "Net"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__net_result
+msgid "Net Result"
+msgstr "Résultat net"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_rne
+msgid "Net result for the year"
+msgstr "Résultat net de l'exercice"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages exigeant une action"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur d'envoi"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_619
+msgid "Operating depreciation and provisions"
+msgstr "Dotations d'exploitation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_716
+msgid "Operating subsidies"
+msgstr "Subventions d'exploitation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_719
+msgid "Operating write-backs and expense transfers"
+msgstr "Reprises d'exploitation, transferts de charges"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_613
+msgid "Other external expenses"
+msgstr "Autres charges externes"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_618
+msgid "Other operating expenses"
+msgstr "Autres charges d'exploitation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_718
+msgid "Other operating income"
+msgstr "Autres produits d'exploitation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_apr
+msgid "Other provisions for risks and charges"
+msgstr "Autres provisions pour risques et charges"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_617
+msgid "Personnel expenses"
+msgstr "Charges de personnel"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.actions.act_window,help:algharb_financial_ma.action_financial_statement
+msgid ""
+"Pick the closing date and compute: amounts come from posted journal entries,"
+" with the previous year alongside."
+msgstr "Choisissez la date de clôture puis calculez : les montants viennent des écritures comptabilisées, avec l'exercice précédent en regard."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__previous_date_to
+msgid "Previous Closing Date"
+msgstr "Date de clôture précédente"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__amount_previous
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Previous Year"
+msgstr "Exercice précédent"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Previous Year Net"
+msgstr "Net exercice précédent"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_cpa
+msgid "Quasi-equity"
+msgstr "Capitaux propres assimilés"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Recompute"
+msgstr "Recalculer"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Reset to Draft"
+msgstr "Remettre en brouillon"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ria
+msgid "Results pending appropriation"
+msgstr "Résultats nets en instance d'affectation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ran
+msgid "Retained earnings"
+msgstr "Report à nouveau"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ree
+msgid "Revaluation surplus"
+msgstr "Écarts de réévaluation"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi SMS"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_711
+msgid "Sales of goods (as is)"
+msgstr "Ventes de marchandises (en l'état)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_712
+msgid "Sales of produced goods and services"
+msgstr "Ventes de biens et services produits"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__section
+msgid "Section"
+msgstr "Section"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_cap
+msgid "Share capital (less uncalled capital)"
+msgstr "Capital social ou personnel (moins actionnaires, capital souscrit non appelé)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_pri
+msgid "Share premiums"
+msgstr "Primes d'émission, de fusion, d'apport"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__state
+msgid "State"
+msgstr "État"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__statement_id
+msgid "Statement"
+msgstr "États"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_cor
+msgid "Tangible fixed assets"
+msgstr "Immobilisations corporelles"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_616
+msgid "Taxes and duties"
+msgstr "Impôts et taxes"
+
+#. module: algharb_financial_ma
+#. odoo-python
+#: code:addons/algharb_financial_ma/models/algharb_financial_statement.py:0
+msgid ""
+"The Moroccan financial statements need a company whose fiscal country is "
+"Morocco."
+msgstr "Les états de synthèse marocains exigent une société dont le pays fiscal est le Maroc."
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid ""
+"The balance sheet is not balanced. Check the accounts listed under "
+"\"Unmapped accounts\"."
+msgstr "Le bilan n'est pas équilibré. Vérifiez les comptes listés sous « Comptes non classés »."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__level__0
+msgid "Title"
+msgstr "Titre"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__level__2
+msgid "Total"
+msgstr "Total"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__total_assets
+msgid "Total Assets"
+msgstr "Total actif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total_i
+msgid "Total I - Fixed assets"
+msgstr "Total I - Actif immobilisé"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total_i
+msgid "Total I - Permanent financing"
+msgstr "Total I - Financement permanent"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total_ii
+msgid "Total II - Current assets"
+msgstr "Total II - Actif circulant (hors trésorerie)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total_ii
+msgid "Total II - Current liabilities"
+msgstr "Total II - Passif circulant (hors trésorerie)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total_iii
+msgid "Total III - Cash assets"
+msgstr "Total III - Trésorerie actif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total_iii
+msgid "Total III - Cash liabilities"
+msgstr "Total III - Trésorerie passif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__total_liabilities
+msgid "Total Liabilities and Equity"
+msgstr "Total passif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total
+msgid "Total assets"
+msgstr "Total général actif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_cp
+msgid "Total equity"
+msgstr "Total des capitaux propres"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total
+msgid "Total liabilities and equity"
+msgstr "Total général passif"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__unmapped_accounts
+msgid "Unmapped Accounts"
+msgstr "Comptes non classés"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Unmapped accounts"
+msgstr "Comptes non classés"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_63
+msgid "V - Financial expenses"
+msgstr "V - Charges financières"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_vi
+msgid "VI - Financial result (IV - V)"
+msgstr "VI - Résultat financier (IV - V)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_vii
+msgid "VII - Current result (III + VI)"
+msgstr "VII - Résultat courant (III + VI)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_75
+msgid "VIII - Non-current income"
+msgstr "VIII - Produits non courants"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__website_message_ids
+msgid "Website communication history"
+msgstr "Historique de communication du site web"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_x
+msgid "X - Non-current result (VIII - IX)"
+msgstr "X - Résultat non courant (VIII - IX)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_xi
+msgid "XI - Result before tax (VII + X)"
+msgstr "XI - Résultat avant impôts (VII + X)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_67
+msgid "XII - Income tax"
+msgstr "XII - Impôts sur les résultats"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_xiii
+msgid "XIII - Net result (XI - XII)"
+msgstr "XIII - Résultat net (XI - XII)"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid "to"
+msgstr "au"

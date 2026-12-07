@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_algharb_financial_statement_manager,algharb.financial.statement manager,model_algharb_financial_statement,account.group_account_manager,1,1,1,1
+access_algharb_financial_statement_readonly,algharb.financial.statement readonly,model_algharb_financial_statement,account.group_account_readonly,1,0,0,0
+access_algharb_financial_statement_line_manager,algharb.financial.statement.line manager,model_algharb_financial_statement_line,account.group_account_manager,1,1,1,1
+access_algharb_financial_statement_line_readonly,algharb.financial.statement.line readonly,model_algharb_financial_statement_line,account.group_account_readonly,1,0,0,0
