@@ -2,8 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 
-export function CreatedBanner({ template }: { template: string }) {
-  const name = useSearchParams().get("created");
+export function CreatedBanner({ template, param = "created" }: { template: string; param?: string }) {
+  const name = useSearchParams().get(param);
   if (!name) return null;
   const [before, after] = template.split("{name}");
   return (
