@@ -3,3 +3,5 @@ access_algharb_payslip_manager,algharb.payslip manager,model_algharb_payslip,hr.
 access_algharb_payslip_generate_manager,algharb.payslip.generate manager,model_algharb_payslip_generate,hr.group_hr_manager,1,1,1,1
 access_algharb_cnss_declaration_manager,algharb.cnss.declaration manager,model_algharb_cnss_declaration,hr.group_hr_manager,1,1,1,1
 access_algharb_cnss_declaration_line_manager,algharb.cnss.declaration.line manager,model_algharb_cnss_declaration_line,hr.group_hr_manager,1,1,1,1
+access_algharb_ir_declaration_manager,algharb.ir.declaration manager,model_algharb_ir_declaration,hr.group_hr_manager,1,1,1,1
+access_algharb_ir_declaration_line_manager,algharb.ir.declaration.line manager,model_algharb_ir_declaration_line,hr.group_hr_manager,1,1,1,1

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ir_declaration_list" model="ir.ui.view">
+        <field name="name">algharb.ir.declaration.list</field>
+        <field name="model">algharb.ir.declaration</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_count"/>
+                <field name="total_taxable"/>
+                <field name="total_ir"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'generated'" decoration-info="state == 'computed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ir_declaration_form" model="ir.ui.view">
+        <field name="name">algharb.ir.declaration.form</field>
+        <field name="model">algharb.ir.declaration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" string="Compute" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_compute" string="Recompute" type="object" invisible="state == 'draft'"/>
+                    <button name="action_generate" string="Generate File" type="object" class="btn-primary" invisible="state != 'computed'"/>
+                    <button name="action_generate" string="Regenerate File" type="object" invisible="state != 'generated'"/>
+                    <button name="action_draft" string="Reset" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Declarant">
+                            <field name="year" options="{'enable_formatting': false}" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="tax_id"/>
+                            <field name="cnss_number"/>
+                            <field name="commune_code" placeholder="e.g. 141.01.01"/>
+                            <field name="representative_last_name"/>
+                            <field name="representative_first_name"/>
+                            <field name="representative_cin"/>
+                        </group>
+                        <group string="Totals">
+                            <field name="employee_count"/>
+                            <field name="total_taxable"/>
+                            <field name="total_ir"/>
+                            <field name="declaration_file" filename="declaration_filename" invisible="not declaration_file"/>
+                            <field name="declaration_filename" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state == 'draft'">
+                        <list editable="bottom" create="0" decoration-warning="warning">
+                            <field name="employee_id" readonly="1"/>
+                            <field name="last_name"/>
+                            <field name="first_name"/>
+                            <field name="cin"/>
+                            <field name="cnss_number" optional="show"/>
+                            <field name="address" optional="hide"/>
+                            <field name="number" optional="hide"/>
+                            <field name="marital" optional="show"/>
+                            <field name="reductions" optional="hide"/>
+                            <field name="days" readonly="1" optional="show"/>
+                            <field name="gross" readonly="1" optional="hide"/>
+                            <field name="exempt" readonly="1" optional="hide"/>
+                            <field name="taxable_gross" readonly="1"/>
+                            <field name="frais_pro" readonly="1" optional="hide"/>
+                            <field name="social" readonly="1" optional="hide"/>
+                            <field name="net_taxable" readonly="1"/>
+                            <field name="ir" readonly="1"/>
+                            <field name="rate_code" optional="hide"/>
+                            <field name="warning"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">Edit names, identity numbers and addresses here if needed, then generate the file and upload it to SIMPL-IR.</p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ir_declaration" model="ir.actions.act_window">
+        <field name="name">Annual Salaries Declaration (9421)</field>
+        <field name="res_model">algharb.ir.declaration</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Declare the year's salaries to the tax administration</p>
+            <p>The amounts come from the validated payslips of the year. Generate the EDI file and upload it to SIMPL-IR before the end of February.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_ir_declaration" name="Annual Salaries Declaration" parent="menu_payroll_root"
+              action="action_ir_declaration" sequence="40"/>
+</odoo>
