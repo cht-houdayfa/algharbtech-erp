@@ -27,6 +27,7 @@ docker compose up -d
 python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t . -p "test_ma_*.py"
 python3 -m unittest discover -s addons/algharb_vat_ma/tests -t . -p "test_ma_*.py"
 python3 -m unittest discover -s addons/algharb_financial_ma/tests -t . -p "test_ma_*.py"
+python3 -m unittest discover -s addons/algharb_corporate_tax_ma/tests -t . -p "test_ma_*.py"
 ```
 
 ## اللغات

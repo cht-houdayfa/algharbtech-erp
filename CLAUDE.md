@@ -18,5 +18,6 @@
 - Payroll engine: `python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t . -p "test_ma_*.py"`
 - VAT engine: `python3 -m unittest discover -s addons/algharb_vat_ma/tests -t . -p "test_ma_*.py"`
 - Financial statements engine: `python3 -m unittest discover -s addons/algharb_financial_ma/tests -t . -p "test_ma_*.py"`
+- Corporate tax engine: `python3 -m unittest discover -s addons/algharb_corporate_tax_ma/tests -t . -p "test_ma_*.py"`
 - Odoo modules: install in Odoo 19 with `--test-enable --test-tags=/<module>`.
 - Frontend: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`, `npm run check:i18n` in `frontend/`.

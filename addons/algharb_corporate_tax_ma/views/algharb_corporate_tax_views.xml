@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_corporate_tax_list" model="ir.ui.view">
+        <field name="name">algharb.corporate.tax.list</field>
+        <field name="model">algharb.corporate.tax</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="taxable_profit"/>
+                <field name="tax_due"/>
+                <field name="css_amount"/>
+                <field name="total_to_pay"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'computed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_corporate_tax_form" model="ir.ui.view">
+        <field name="name">algharb.corporate.tax.form</field>
+        <field name="model">algharb.corporate.tax</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" string="Compute" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_compute" string="Recompute" type="object" invisible="state != 'computed'"/>
+                    <button name="action_post" string="Book Tax Entry" type="object" class="btn-primary" invisible="state != 'computed'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move" type="object" class="oe_stat_button" icon="fa-book" invisible="not move_id">
+                            <span>Tax Entry</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Fiscal Year">
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="date_from"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="category" readonly="state == 'posted'"/>
+                            <field name="cm_reduced" readonly="state == 'posted'"/>
+                            <field name="cm_exempt" readonly="state == 'posted'"/>
+                            <field name="move_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Taxable Profit" invisible="state == 'draft'">
+                            <field name="accounting_result"/>
+                            <field name="reintegrations"/>
+                            <field name="deductions"/>
+                            <field name="losses_carried" readonly="state == 'posted'"/>
+                            <field name="tax_loss" invisible="not tax_loss"/>
+                            <field name="taxable_profit" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <group invisible="state == 'draft'">
+                        <group string="Tax">
+                            <field name="is_rate_display"/>
+                            <field name="is_amount"/>
+                            <field name="turnover_base"/>
+                            <field name="cm_amount"/>
+                            <field name="cm_applies"/>
+                            <field name="tax_due" class="fw-bold"/>
+                        </group>
+                        <group string="Payment">
+                            <field name="instalments_paid" readonly="state == 'posted'"/>
+                            <field name="balance"/>
+                            <field name="css_rate_display"/>
+                            <field name="css_amount"/>
+                            <field name="total_to_pay" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tax Adjustments" name="adjustments">
+                            <field name="adjustment_ids" readonly="state == 'posted'">
+                                <list editable="bottom">
+                                    <field name="kind"/>
+                                    <field name="name"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount"/>
+                                </list>
+                            </field>
+                            <p class="text-muted">Add the non-deductible expenses and deduct the exempt income, then recompute.</p>
+                        </page>
+                        <page string="Next Year's Instalments" name="instalments" invisible="state == 'draft'">
+                            <field name="instalment_ids" readonly="1">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="date_due"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_corporate_tax" model="ir.actions.act_window">
+        <field name="name">Corporate Income Tax (Morocco)</field>
+        <field name="res_model">algharb.corporate.tax</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Compute the corporate income tax of a fiscal year</p>
+            <p>The result before tax comes from posted entries; add your tax adjustments, then book the tax entry and get next year's instalments.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_corporate_tax" action="action_corporate_tax"
+              parent="account.account_reports_taxes_and_fiscal_menu" sequence="25"/>
+</odoo>
