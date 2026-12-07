@@ -4,6 +4,13 @@ export const INVOICE_FILTERS = ["all", "draft", "sent", "overdue", "paid"] as co
 export type InvoiceFilter = (typeof INVOICE_FILTERS)[number];
 export const PAGE_SIZE = 20;
 
+/** Customer invoices (sale) or vendor bills (purchase), each with its credit notes. */
+export type MoveKind = "sale" | "purchase";
+export const MOVE_TYPES: Record<MoveKind, string[]> = {
+  sale: ["out_invoice", "out_refund"],
+  purchase: ["in_invoice", "in_refund"],
+};
+
 type Leaf = [string, string, unknown];
 export type Domain = (Leaf | "|" | "&")[];
 
@@ -23,9 +30,9 @@ export function parsePage(value: unknown): number {
   return Number.isInteger(n) && n > 0 ? n : 1;
 }
 
-/** Odoo domain for customer invoices and credit notes matching a filter and a search text. */
-export function invoiceDomain(filter: InvoiceFilter, query: string, today: string): Domain {
-  const domain: Domain = [["move_type", "in", ["out_invoice", "out_refund"]], ["state", "!=", "cancel"]];
+/** Odoo domain for invoices or bills, with their credit notes, matching a filter and a search text. */
+export function invoiceDomain(filter: InvoiceFilter, query: string, today: string, kind: MoveKind = "sale"): Domain {
+  const domain: Domain = [["move_type", "in", MOVE_TYPES[kind]], ["state", "!=", "cancel"]];
   const open: Domain = [["state", "=", "posted"], ["payment_state", "not in", PAID]];
   switch (filter) {
     case "draft":

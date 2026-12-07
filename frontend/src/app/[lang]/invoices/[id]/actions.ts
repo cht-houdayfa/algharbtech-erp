@@ -11,11 +11,13 @@ async function context(form: FormData) {
   const lang = String(form.get("lang") ?? "");
   const id = Number(form.get("id"));
   if (!isLocale(lang) || !Number.isInteger(id) || id <= 0) return null;
-  if (!odooConfigured()) return { lang, id, key: null };
+  // Vendor bills share these actions; only the page they return to differs.
+  const page = `/${lang}/${form.get("kind") === "purchase" ? "purchases" : "invoices"}/${id}`;
+  if (!odooConfigured()) return { page, id, key: null };
   // Every write runs as the signed-in user, so Odoo's own access rights apply.
   const session = await getSession();
   if (!session) redirect(`/${lang}/login`);
-  return { lang, id, key: session.key };
+  return { page, id, key: session.key };
 }
 
 async function moveName(key: string, id: number) {
@@ -34,7 +36,7 @@ export async function validateInvoice(_prev: ActionState, form: FormData): Promi
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }
-  redirect(`/${ctx.lang}/invoices/${ctx.id}?validated=${encodeURIComponent(name)}`);
+  redirect(`${ctx.page}?validated=${encodeURIComponent(name)}`);
 }
 
 export async function recordPayment(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -62,5 +64,5 @@ export async function recordPayment(_prev: ActionState, form: FormData): Promise
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }
-  redirect(`/${ctx.lang}/invoices/${ctx.id}?paid=${encodeURIComponent(name)}`);
+  redirect(`${ctx.page}?paid=${encodeURIComponent(name)}`);
 }

@@ -1,0 +1,50 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { isLocale } from "@/i18n/config";
+import { customerId, purchaseTaxes, readDocumentForm } from "@/lib/documents";
+import { odoo, odooConfigured } from "@/lib/odoo";
+import { getSession } from "@/lib/session";
+
+export type BillFormState = { error?: string };
+
+export async function createBill(_prev: BillFormState, form: FormData): Promise<BillFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "Invalid language." };
+  if (!odooConfigured()) return { error: "demo" };
+  // Every write runs as the signed-in user, so Odoo's own access rights apply.
+  const session = await getSession();
+  if (!session) redirect(`/${lang}/login`);
+  const key = session.key;
+  const input = readDocumentForm(form);
+  if ("error" in input) return input;
+
+  let name: string;
+  let moveId: number;
+  try {
+    const taxFor = await purchaseTaxes(key);
+    const partnerId = await customerId(key, input.customer, input.ice);
+    [moveId] = await odoo<number[]>(key, "account.move", "create", {
+      vals_list: [{
+        move_type: "in_invoice",
+        partner_id: partnerId,
+        ref: input.ref || false,
+        // A vendor bill needs its date to be validated: default to today.
+        invoice_date: input.date || new Date().toISOString().slice(0, 10),
+        invoice_date_due: input.dueDate || false,
+        invoice_line_ids: input.lines.map((l) => [0, 0, {
+          name: l.description.trim(),
+          quantity: l.qty,
+          price_unit: l.price,
+          tax_ids: [[6, 0, taxFor(l.nature ?? "goods", l.vat)]],
+        }]),
+      }],
+    });
+    if (input.post) await odoo(key, "account.move", "action_post", { ids: [moveId] });
+    const [move] = await odoo<{ name: string }[]>(key, "account.move", "read", { ids: [moveId], fields: ["name"] });
+    name = move.name;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+  redirect(`/${lang}/purchases/${moveId}?created=${encodeURIComponent(name)}`);
+}

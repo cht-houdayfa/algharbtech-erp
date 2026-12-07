@@ -263,5 +263,35 @@
       "demo": "Odoo is not connected: this screen is in demo mode.",
       "generic": "Odoo refused the action:"
     }
+  },
+  "bills": {
+    "title": "Vendor bills",
+    "newBill": "New bill",
+    "newTitle": "New vendor bill",
+    "search": "Number, supplier or supplier ref.",
+    "count": "{count} bills",
+    "empty": "No bill matches.",
+    "back": "All bills",
+    "notFound": "This bill doesn't exist or you can't see it.",
+    "draftNumber": "Draft",
+    "supplier": "Supplier",
+    "supplierPlaceholder": "Supplier company name",
+    "supplierRef": "Supplier invoice no.",
+    "supplierRefPlaceholder": "As printed on the supplier's invoice",
+    "date": "Bill date",
+    "lines": "Bill lines",
+    "nature": "Nature",
+    "goods": "Goods",
+    "services": "Services",
+    "noVat": "No VAT",
+    "sampleLine": "Office supplies",
+    "validate": "Validate bill",
+    "validated": "Bill {name} validated.",
+    "journal": "Paid from",
+    "deductionHint": "The supplier's ICE and invoice number feed the VAT deduction statement (SIMPL-TVA).",
+    "errors": {
+      "customer": "Enter the supplier's name.",
+      "generic": "Odoo refused the bill:"
+    }
   }
 }

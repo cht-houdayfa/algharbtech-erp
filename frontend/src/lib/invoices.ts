@@ -1,7 +1,7 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { invoiceStatus, type InvoiceStatus } from "./data";
-import { invoiceDomain, PAGE_SIZE, type InvoiceFilter } from "./invoice-query";
+import { invoiceDomain, MOVE_TYPES, PAGE_SIZE, type InvoiceFilter, type MoveKind } from "./invoice-query";
 import { odoo, odooConfigured } from "./odoo";
 
 export type InvoiceListRow = {
@@ -39,7 +39,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 const label = (name: string | false) => (name && name !== "/" ? name : "");
 
 function row(m: Move, today: string): InvoiceListRow {
-  const refund = m.move_type === "out_refund";
+  const refund = m.move_type.endsWith("_refund");
   const sign = refund ? -1 : 1;
   return {
     id: m.id, number: label(m.name), customer: m.partner_id ? m.partner_id[1] : "—",
@@ -50,11 +50,12 @@ function row(m: Move, today: string): InvoiceListRow {
 }
 
 export async function listInvoices(
-  locale: Locale, key: string | null, filter: InvoiceFilter, query: string, page: number, now = new Date(),
+  locale: Locale, key: string | null, filter: InvoiceFilter, query: string, page: number,
+  kind: MoveKind = "sale", now = new Date(),
 ): Promise<InvoiceList> {
   const today = iso(now);
-  if (!odooConfigured() || !key) return demoList(filter, query, page, today);
-  const domain = invoiceDomain(filter, query, today);
+  if (!odooConfigured() || !key) return demoList(filter, query, page, today, kind);
+  const domain = invoiceDomain(filter, query, today, kind);
   const [rows, total] = await Promise.all([
     odoo<Move[]>(key, "account.move", "search_read", {
       domain, fields: LIST_FIELDS, order: "invoice_date desc, id desc", limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE,
@@ -64,11 +65,13 @@ export async function listInvoices(
   return { source: "odoo", rows: rows.map((m) => row(m, today)), total };
 }
 
-export async function getInvoice(locale: Locale, key: string | null, id: number, now = new Date()): Promise<InvoiceDetail | null> {
+export async function getInvoice(
+  locale: Locale, key: string | null, id: number, kind: MoveKind = "sale", now = new Date(),
+): Promise<InvoiceDetail | null> {
   const today = iso(now);
-  if (!odooConfigured() || !key) return demoDetail(id, today);
+  if (!odooConfigured() || !key) return demoDetail(id, today, kind);
   const [move] = await odoo<MoveDetail[]>(key, "account.move", "search_read", {
-    domain: [["id", "=", id], ["move_type", "in", ["out_invoice", "out_refund"]]],
+    domain: [["id", "=", id], ["move_type", "in", MOVE_TYPES[kind]]],
     fields: [...LIST_FIELDS, "amount_untaxed", "amount_tax", "ref", "invoice_payments_widget"],
     limit: 1,
   }, locale);
@@ -128,18 +131,24 @@ const DEMO: (Move & { lines: [string, number, number, number][]; ice: string })[
   { id: 4, name: false, partner_id: [4, "Riad Fès Hôtel"], invoice_date: false, invoice_date_due: false,
     amount_total: 9350, amount_residual: 9350, payment_state: "not_paid", state: "draft", move_type: "out_invoice",
     ice: "003141592000065", lines: [["Formation (jours)", 2, 4250, 0.1]] },
+  { id: 101, name: "FACF/2026/12/0007", partner_id: [11, "Maroc Bureautique SARL"], invoice_date: "2026-12-03", invoice_date_due: "2027-01-02",
+    amount_total: 14400, amount_residual: 14400, payment_state: "not_paid", state: "posted", move_type: "in_invoice",
+    ice: "002468135000079", lines: [["Ordinateurs portables", 2, 6000, 0.2]] },
+  { id: 102, name: "FACF/2026/11/0031", partner_id: [12, "Casa Télécom"], invoice_date: "2026-11-28", invoice_date_due: "2026-11-28",
+    amount_total: 1320, amount_residual: 0, payment_state: "paid", state: "posted", move_type: "in_invoice",
+    ice: "001357924000058", lines: [["Abonnement internet", 1, 1100, 0.2]] },
 ];
 
-function demoList(filter: InvoiceFilter, query: string, page: number, today: string): InvoiceList {
+function demoList(filter: InvoiceFilter, query: string, page: number, today: string, kind: MoveKind): InvoiceList {
   const q = query.trim().toLowerCase();
-  const rows = DEMO.map((m) => row(m, today))
+  const rows = DEMO.filter((m) => MOVE_TYPES[kind].includes(m.move_type)).map((m) => row(m, today))
     .filter((r) => filter === "all" || r.status === filter)
     .filter((r) => !q || `${r.number} ${r.customer}`.toLowerCase().includes(q));
   return { source: "demo", rows: rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: rows.length };
 }
 
-function demoDetail(id: number, today: string): InvoiceDetail | null {
-  const m = DEMO.find((d) => d.id === id);
+function demoDetail(id: number, today: string, kind: MoveKind): InvoiceDetail | null {
+  const m = DEMO.find((d) => d.id === id && MOVE_TYPES[kind].includes(d.move_type));
   if (!m) return null;
   const lines = m.lines.map(([name, qty, price, vat]) => ({
     kind: "product" as const, name, qty, price, subtotal: qty * price, taxes: vat ? `TVA ${vat * 100}%` : "Exonéré",

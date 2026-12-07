@@ -1,6 +1,6 @@
 from odoo import fields, models
 
-from .account_chart_template import MA_STANDARD_SALE_TAXES
+from .account_chart_template import MA_STANDARD_PURCHASE_TAXES, MA_STANDARD_SALE_TAXES
 
 
 class ResCompany(models.Model):
@@ -18,6 +18,23 @@ class ResCompany(models.Model):
                 tax = company.sudo()._algharb_ma_tax(suffix)
                 if tax and not tax.active:
                     tax.active = True
+
+    def _algharb_activate_ma_purchase_taxes(self):
+        for company in self:
+            for suffix in MA_STANDARD_PURCHASE_TAXES.values():
+                tax = company.sudo()._algharb_ma_tax(suffix)
+                if tax and not tax.active:
+                    tax.active = True
+
+    def algharb_ma_purchase_taxes(self):
+        """Return {"goods_20": tax_id, ...} for the purchase taxes offered by the frontend."""
+        company = self[:1] or self.env.company
+        result = {}
+        for (nature, rate), suffix in MA_STANDARD_PURCHASE_TAXES.items():
+            tax = company._algharb_ma_tax(suffix)
+            if tax and tax.active:
+                result[f"{nature}_{rate}"] = tax.id
+        return result
 
     def algharb_ma_sale_taxes(self):
         """Return {rate: tax_id} for the standard 2026 sale rates (used by the frontend).

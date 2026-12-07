@@ -3,8 +3,11 @@ import { odoo, OdooError } from "./odoo";
 
 // Shared by the invoice and quotation forms: lines typed in the frontend, the customer, the 2026 sale taxes.
 
-export type LineInput = { description: string; qty: number; price: number; vat: number };
-export type DocumentInput = { customer: string; ice: string; date: string; dueDate: string; post: boolean; lines: LineInput[] };
+export type Nature = "goods" | "services";
+export type LineInput = { description: string; qty: number; price: number; vat: number; nature?: Nature };
+export type DocumentInput = {
+  customer: string; ice: string; ref: string; date: string; dueDate: string; post: boolean; lines: LineInput[];
+};
 
 const ICE = /^\d{15}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -15,6 +18,7 @@ export function readDocumentForm(form: FormData): { error: string } | DocumentIn
   const ice = String(form.get("ice") ?? "").trim();
   const date = String(form.get("date") ?? "");
   const dueDate = String(form.get("dueDate") ?? "");
+  const ref = String(form.get("ref") ?? "").trim().slice(0, 64);
   let lines: LineInput[];
   try {
     lines = JSON.parse(String(form.get("lines") ?? "[]"));
@@ -26,12 +30,12 @@ export function readDocumentForm(form: FormData): { error: string } | DocumentIn
   lines = (Array.isArray(lines) ? lines : []).filter((l) => l?.description?.trim() && Number(l.qty) > 0);
   if (!lines.length) return { error: "lines" };
   return {
-    customer, ice, post: form.get("intent") === "post", lines,
+    customer, ice, ref, post: form.get("intent") === "post", lines,
     date: DATE.test(date) ? date : "", dueDate: DATE.test(dueDate) ? dueDate : "",
   };
 }
 
-/** The customer by ICE (or exact company name), created if missing. */
+/** The partner (customer or supplier) by ICE (or exact company name), created if missing. */
 export async function customerId(key: string, customer: string, ice: string): Promise<number> {
   const found = await odoo<number[]>(key, "res.partner", "search", {
     domain: ice ? [["ma_ice", "=", ice]] : [["name", "=ilike", customer], ["is_company", "=", true]],
@@ -51,5 +55,20 @@ export async function saleTaxes(key: string): Promise<(rate: number) => number> 
     const id = taxes[String(Math.round(rate * 100))];
     if (!id) throw new OdooError(`No active sale tax for ${rate * 100}%.`);
     return id;
+  };
+}
+
+/**
+ * Maps a bill line (goods or services, rate 0.2 / 0.1 / 0) to the company's Moroccan purchase tax.
+ * The nature matters: goods and services land on different lines of the VAT deduction statement.
+ * A 0 rate means no VAT on the line.
+ */
+export async function purchaseTaxes(key: string): Promise<(nature: Nature, rate: number) => number[]> {
+  const taxes = await odoo<Record<string, number>>(key, "res.company", "algharb_ma_purchase_taxes", { ids: [] });
+  return (nature: Nature, rate: number) => {
+    if (!rate) return [];
+    const id = taxes[`${nature === "services" ? "services" : "goods"}_${Math.round(rate * 100)}`];
+    if (!id) throw new OdooError(`No active purchase tax for ${nature} at ${rate * 100}%.`);
+    return [id];
   };
 }

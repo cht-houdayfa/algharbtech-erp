@@ -24,6 +24,13 @@ describe("invoice list query", () => {
     ]);
   });
 
+  it("lists vendor bills and their credit notes for purchases", () => {
+    expect(invoiceDomain("paid", "", TODAY, "purchase")).toEqual([
+      ["move_type", "in", ["in_invoice", "in_refund"]], ["state", "!=", "cancel"],
+      ["state", "=", "posted"], ["payment_state", "in", ["paid", "in_payment"]],
+    ]);
+  });
+
   it("ignores unknown filters and bad pages", () => {
     expect(parseFilter("hacked")).toBe("all");
     expect(parseFilter("paid")).toBe("paid");

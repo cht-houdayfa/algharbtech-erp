@@ -31,6 +31,15 @@ class TestMoroccanSaleTaxes(TransactionCase):
         amounts = {k: self.env["account.tax"].browse(v).amount for k, v in taxes.items()}
         self.assertEqual(amounts, {"20": 20.0, "10": 10.0, "0": 0.0})
 
+    def test_purchase_rates_available(self):
+        company = self.env["res.company"].create({"name": "Test MA P", "country_id": self.env.ref("base.ma").id})
+        self.env["account.chart.template"].try_loading("ma", company=company, install_demo=False)
+        taxes = company.algharb_ma_purchase_taxes()
+        self.assertEqual(set(taxes), {"goods_20", "goods_10", "services_20", "services_10"})
+        Tax = self.env["account.tax"]
+        self.assertTrue(all(Tax.browse(t).type_tax_use == "purchase" for t in taxes.values()))
+        self.assertEqual(Tax.browse(taxes["services_10"]).amount, 10)
+
     def test_current_company_when_no_ids(self):
         taxes = self.env["res.company"].browse().algharb_ma_sale_taxes()
         self.assertIsInstance(taxes, dict)
