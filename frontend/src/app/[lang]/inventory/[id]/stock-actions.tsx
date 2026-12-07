@@ -1,0 +1,44 @@
+"use client";
+
+import { useActionState } from "react";
+import { Button, Field, inputClass } from "@/components/ui";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { adjustQuantity, setMinimum, type StockActionState } from "./actions";
+
+type T = Dictionary["stock"];
+type Props = { t: T; locale: Locale; id: number; name: string; value: number };
+
+function QtyForm({ t, locale, id, name, value, action: submit, field, label, button, busy, help }: Props & {
+  action: (s: StockActionState, f: FormData) => Promise<StockActionState>;
+  field: string; label: string; button: string; busy: string; help?: string;
+}) {
+  const [state, action, pending] = useActionState<StockActionState, FormData>(submit, {});
+  const known = t.errors as Record<string, string>;
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="name" value={name} />
+      <Field label={label} help={help}>
+        <input name={field} type="number" min={0} step="any" required defaultValue={value} dir="ltr" className={inputClass} />
+      </Field>
+      <Button disabled={pending}>{pending ? busy : button}</Button>
+      {state.error && (
+        <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">
+          {known[state.error] ?? `${t.errors.generic} ${state.error}`}
+        </p>
+      )}
+    </form>
+  );
+}
+
+export function AdjustForm(props: Props) {
+  const { t } = props;
+  return <QtyForm {...props} action={adjustQuantity} field="qty" label={t.countedQty} button={t.adjust} busy={t.adjusting} />;
+}
+
+export function MinimumForm(props: Props) {
+  const { t } = props;
+  return <QtyForm {...props} action={setMinimum} field="minQty" label={t.minQty} button={t.saveMin} busy={t.adjusting} help={t.minHelp} />;
+}

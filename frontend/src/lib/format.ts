@@ -16,3 +16,7 @@ export function formatDate(iso: string, locale: Locale) {
 }
 
 export const VAT_RATES = [0.2, 0.1, 0] as const;
+
+export function formatQty(n: number, locale: Locale) {
+  return new Intl.NumberFormat(localeMeta[locale].intl, { maximumFractionDigits: 3, numberingSystem: "latn" }).format(n);
+}
