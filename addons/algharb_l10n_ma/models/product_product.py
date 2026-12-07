@@ -29,7 +29,9 @@ class ProductProduct(models.Model):
         company = self.env.company
         result = []
         for product in products:
-            taxes = (product.supplier_taxes_id if purchase else product.taxes_id).filtered(
+            # sudo: only the rate is returned, and users without accounting rights cannot read taxes.
+            taxed = product.sudo()
+            taxes = (taxed.supplier_taxes_id if purchase else taxed.taxes_id).filtered(
                 lambda t: t.company_id == company and t.amount_type == "percent")
             result.append({
                 "id": product.id,

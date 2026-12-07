@@ -9,8 +9,10 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMAD, formatQty } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
+import { approvalRule } from "@/lib/approvals";
 import { getPurchaseOrder } from "@/lib/purchases";
 import { requireSession } from "@/lib/session";
+import { Decision } from "../../../approvals/approval-actions";
 import { CreatedBanner } from "../../../created-banner";
 import { PoBadge, PoBillBadge, PoReceiptBadge } from "../po-badges";
 import { BillForm, PoAction } from "./order-actions";
@@ -25,7 +27,10 @@ export default async function PurchaseOrderPage({ params }: { params: Params }) 
       <Suspense>
         <CreatedBanner template={dict.po.created} />
         <CreatedBanner template={dict.po.confirmed} param="confirmed" />
+        <CreatedBanner template={dict.po.submitted} param="submitted" />
         <CreatedBanner template={dict.po.received} param="received" />
+        <CreatedBanner template={dict.approvals.approved} param="approved" />
+        <CreatedBanner template={dict.approvals.rejected} param="rejected" />
       </Suspense>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
         <OrderView dict={dict} locale={locale} params={params} />
@@ -58,7 +63,10 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
     [t.expected, order.expected ? formatDate(order.expected, locale) : "—"],
     ...(order.ref ? [[t.ref, <bdi key="ref">{order.ref}</bdi>] as [string, ReactNode]] : []),
   ];
-  const rfq = ["rfq", "sent", "toApprove"].includes(order.status);
+  const rfq = ["rfq", "sent"].includes(order.status);
+  // Above the approval amount, a confirmed order waits for a purchase manager.
+  const waiting = order.status === "toApprove";
+  const canApprove = waiting && order.source === "odoo" && session ? (await approvalRule(session.key)).canEdit : false;
   const confirmed = order.status === "order";
   const inv = dict.invoices;
   const toReceive = order.receipts.some((r) => r.state !== "done" && r.state !== "cancel");
@@ -72,12 +80,15 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
               <h1 className="text-2xl font-bold"><bdi>{order.number}</bdi></h1>
               <p className="mt-2 flex flex-wrap gap-2">
                 <PoBadge status={order.status} dict={dict} />
-                <PoReceiptBadge status={order.receiptStatus} dict={dict} />
-                <PoBillBadge status={order.billStatus} dict={dict} />
+                {order.receiptStatus !== "none" && <PoReceiptBadge status={order.receiptStatus} dict={dict} />}
+                {order.billStatus !== "no" && <PoBillBadge status={order.billStatus} dict={dict} />}
                 {order.source === "demo" && <Badge tone="warning">{dict.dashboard.demoData}</Badge>}
               </p>
             </div>
             {rfq && <PoAction t={t} locale={locale} id={order.id} kind="confirm" />}
+            {waiting && (canApprove
+              ? <Decision t={dict.approvals} locale={locale} id={order.id} from="order" />
+              : <p className="max-w-xs text-sm text-warning-700">{dict.approvals.waiting}</p>)}
           </div>
           <dl className="grid gap-4 text-sm sm:grid-cols-2">
             {facts.map(([k, v]) => (

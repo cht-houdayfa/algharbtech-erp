@@ -26,14 +26,16 @@ export async function confirmPurchaseOrder(_prev: ActionState, form: FormData): 
   if (!ctx) return { error: "Invalid request." };
   if (!ctx.key) return { error: "demo" };
   let name: string;
+  let banner: string;
   try {
     await odoo(ctx.key, "purchase.order", "button_confirm", { ids: [ctx.id] });
-    const [order] = await odoo<{ name: string }[]>(ctx.key, "purchase.order", "read", { ids: [ctx.id], fields: ["name"] });
+    const [order] = await odoo<{ name: string; state: string }[]>(ctx.key, "purchase.order", "read", { ids: [ctx.id], fields: ["name", "state"] });
     name = order.name;
+    banner = order.state === "to approve" ? "submitted" : "confirmed";
   } catch (e) {
     return message(e);
   }
-  redirect(`/${ctx.lang}/purchases/orders/${ctx.id}?confirmed=${encodeURIComponent(name)}`);
+  redirect(`/${ctx.lang}/purchases/orders/${ctx.id}?${banner}=${encodeURIComponent(name)}`);
 }
 
 export async function receivePurchaseOrder(_prev: ActionState, form: FormData): Promise<ActionState> {

@@ -21,6 +21,7 @@ export async function createPurchaseOrder(_prev: PoFormState, form: FormData): P
 
   let orderId: number;
   let name: string;
+  let banner: string;
   try {
     const [taxFor, partnerId, productId] = await Promise.all([
       purchaseTaxes(key),
@@ -46,10 +47,11 @@ export async function createPurchaseOrder(_prev: PoFormState, form: FormData): P
       }],
     });
     if (input.post) await odoo(key, "purchase.order", "button_confirm", { ids: [orderId] });
-    const [order] = await odoo<{ name: string }[]>(key, "purchase.order", "read", { ids: [orderId], fields: ["name"] });
+    const [order] = await odoo<{ name: string; state: string }[]>(key, "purchase.order", "read", { ids: [orderId], fields: ["name", "state"] });
     name = order.name;
+    banner = order.state === "to approve" ? "submitted" : input.post ? "confirmed" : "created";
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }
-  redirect(`/${lang}/purchases/orders/${orderId}?${input.post ? "confirmed" : "created"}=${encodeURIComponent(name)}`);
+  redirect(`/${lang}/purchases/orders/${orderId}?${banner}=${encodeURIComponent(name)}`);
 }

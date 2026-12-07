@@ -31,7 +31,8 @@ class ResCompany(models.Model):
         company = self[:1] or self.env.company
         result = {}
         for (nature, rate), suffix in MA_STANDARD_PURCHASE_TAXES.items():
-            tax = company._algharb_ma_tax(suffix)
+            # sudo: buyers and salespeople without accounting rights still need the tax ids for their lines.
+            tax = company.sudo()._algharb_ma_tax(suffix)
             if tax and tax.active:
                 result[f"{nature}_{rate}"] = tax.id
         return result
@@ -44,7 +45,7 @@ class ResCompany(models.Model):
         company = self[:1] or self.env.company
         result = {}
         for rate, suffix in MA_STANDARD_SALE_TAXES.items():
-            tax = company._algharb_ma_tax(suffix)
+            tax = company.sudo()._algharb_ma_tax(suffix)
             if tax and tax.active:
                 result[str(rate)] = tax.id
         return result

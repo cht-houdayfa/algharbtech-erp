@@ -14,6 +14,7 @@
     "sales": "Sales",
     "invoices": "Invoices",
     "purchases": "Purchases",
+    "approvals": "Approvals",
     "inventory": "Inventory",
     "accounting": "Accounting",
     "payroll": "Payroll",
@@ -500,6 +501,7 @@
     "confirming": "Confirming…",
     "created": "Request for quotation {name} saved.",
     "confirmed": "Purchase order {name} confirmed.",
+    "submitted": "Order {name} sent for approval to a purchase manager.",
     "receipts": "Receipts",
     "receive": "Receive everything",
     "receiving": "Receiving…",
@@ -590,6 +592,37 @@
       "demo": "Odoo is not connected: this screen is in demo mode.",
       "generic": "Odoo refused the action:",
       "name": "Give the opportunity a title."
+    }
+  },
+  "approvals": {
+    "title": "Approvals",
+    "purchaseOrders": "Purchase orders waiting for approval",
+    "count": "{count} waiting",
+    "empty": "Nothing waits for your approval.",
+    "readOnly": "Only a purchase manager can approve or reject these orders.",
+    "requestedBy": "Requested by {name}",
+    "lines": "{count} lines",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reason": "Why is it rejected? (kept in the order's history)",
+    "confirmReject": "Confirm rejection",
+    "cancel": "Cancel",
+    "working": "Saving…",
+    "approved": "Order {name} approved: it can be sent to the supplier.",
+    "rejected": "Order {name} rejected and cancelled.",
+    "saved": "Approval rule saved.",
+    "rule": "Approval rule",
+    "ruleOn": "Purchase orders of {amount} or more (incl. VAT) wait for a purchase manager.",
+    "ruleOff": "Purchase orders do not need approval.",
+    "ruleToggle": "Purchase orders above an amount need approval",
+    "ruleAmount": "From (MAD, incl. VAT)",
+    "ruleHelp": "Orders made by purchase managers are approved straight away.",
+    "save": "Save the rule",
+    "waiting": "Waiting for approval by a purchase manager.",
+    "errors": {
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "generic": "Odoo refused the action:",
+      "amount": "Enter the amount from which orders need approval."
     }
   }
 }
