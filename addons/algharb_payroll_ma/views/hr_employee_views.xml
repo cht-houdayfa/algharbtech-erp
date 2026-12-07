@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <field name="ssnid" position="after">
                 <field name="ma_cnss_name" placeholder="e.g. BENNANI SALMA"/>
+                <field name="ma_seniority_date"/>
             </field>
         </field>
     </record>

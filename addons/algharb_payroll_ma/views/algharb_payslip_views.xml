@@ -11,7 +11,8 @@
                 <field name="cnss_employee" sum="Total" optional="hide"/>
                 <field name="amo_employee" sum="Total" optional="hide"/>
                 <field name="ir" sum="Total"/>
-                <field name="net" sum="Total"/>
+                <field name="net" sum="Total" optional="hide"/>
+                <field name="net_paid" sum="Total"/>
                 <field name="employer_total" sum="Total"/>
                 <field name="total_cost" sum="Total" optional="show"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
@@ -48,10 +49,26 @@
                                 <field name="date_from" readonly="state == 'done'"/>
                                 <field name="date_to" readonly="state == 'done'"/>
                             </div>
-                            <field name="gross" readonly="state == 'done'"/>
                             <field name="dependents" readonly="state == 'done'"/>
                             <field name="cnss_days" readonly="state == 'done'"/>
                             <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Salary Elements">
+                            <field name="base_salary" readonly="state == 'done'"/>
+                            <field name="seniority_rate" widget="percentage" readonly="state == 'done'"/>
+                            <field name="seniority_amount"/>
+                            <field name="overtime_hours_25" widget="float_time" readonly="state == 'done'"/>
+                            <field name="overtime_hours_50" widget="float_time" readonly="state == 'done'"/>
+                            <field name="overtime_hours_100" widget="float_time" readonly="state == 'done'"/>
+                            <field name="overtime_amount"/>
+                            <field name="bonuses" readonly="state == 'done'"/>
+                            <field name="gross" class="fw-bold"/>
+                        </group>
+                        <group string="Net">
+                            <field name="allowances_exempt" readonly="state == 'done'"/>
+                            <field name="net_paid" class="fw-bold"/>
                         </group>
                     </group>
                     <group>

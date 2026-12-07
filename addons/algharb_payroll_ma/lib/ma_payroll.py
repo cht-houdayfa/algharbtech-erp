@@ -97,3 +97,53 @@ def compute_payslip(gross, dependents: int = 0) -> Payslip:
         employer_family=er_family,
         employer_tfp=er_tfp,
     )
+
+
+# ----------------------------------------------------------- éléments du brut
+# Prime d'ancienneté (Code du travail art. 350): (années minimum, taux).
+SENIORITY_BANDS = ((25, D("0.25")), (20, D("0.20")), (12, D("0.15")), (5, D("0.10")), (2, D("0.05")))
+# Heures supplémentaires (art. 201): majoration selon l'heure et le jour.
+OVERTIME_RATES = {"25": D("1.25"), "50": D("1.50"), "100": D("2.00")}
+MONTHLY_HOURS = D("191")  # 44 h x 52 / 12, arrondi comme en pratique
+
+
+def seniority_years(start, on) -> int:
+    """Full years of service between start and on (dates)."""
+    if not start or on < start:
+        return 0
+    return on.year - start.year - ((on.month, on.day) < (start.month, start.day))
+
+
+def seniority_rate(years: int) -> Decimal:
+    for minimum, rate in SENIORITY_BANDS:
+        if years >= minimum:
+            return rate
+    return D("0")
+
+
+@dataclass(frozen=True)
+class Gross:
+    base: Decimal
+    overtime: Decimal
+    seniority: Decimal
+    bonuses: Decimal
+    gross: Decimal  # subject to CNSS, AMO and IR
+    hourly_rate: Decimal
+
+
+def build_gross(base, seniority_rate_value=0, overtime_hours=None, bonuses=0) -> Gross:
+    """Taxable gross of the month.
+
+    overtime_hours: {"25": h, "50": h, "100": h} for the +25 %, +50 % and +100 %
+    majorations. The hourly rate is the base salary / 191 h. The seniority bonus
+    applies to the base salary and the overtime (art. 353), not to other bonuses.
+    """
+    base = D(str(base or 0))
+    hourly = base / MONTHLY_HOURS
+    overtime = D("0")
+    for key, hours in (overtime_hours or {}).items():
+        overtime += hourly * OVERTIME_RATES[key] * D(str(hours or 0))
+    overtime = _r(overtime)
+    seniority = _r((base + overtime) * D(str(seniority_rate_value or 0)))
+    bonuses = _r(D(str(bonuses or 0)))
+    return Gross(_r(base), overtime, seniority, bonuses, _r(base) + overtime + seniority + bonuses, _r(hourly))

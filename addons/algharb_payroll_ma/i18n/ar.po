@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:21+0000\n"
-"PO-Revision-Date: 2026-12-06 23:21+0000\n"
+"POT-Creation-Date: 2026-12-07 06:33+0000\n"
+"PO-Revision-Date: 2026-12-07 06:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -20,6 +20,13 @@ msgstr ""
 #: model:ir.actions.report,print_report_name:algharb_payroll_ma.action_report_payslip
 msgid "'Payslip - %s' % (object.name or '').replace('/', '-')"
 msgstr "'بيان الأجر - %s' % (object.name or '').replace('/', '-')"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__seniority_rate
+msgid ""
+"5% after 2 years of service, 10% after 5, 15% after 12, 20% after 20 and 25%"
+" after 25 (Labour Code art. 350). Filled from the employee's seniority date."
+msgstr "5% بعد سنتين من العمل، و10% بعد 5 سنوات، و15% بعد 12، و20% بعد 20، و25% بعد 25 (مدونة الشغل، المادة 350). تُملأ من تاريخ أقدمية الأجير."
 
 #. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
@@ -87,6 +94,14 @@ msgid "Affiliation Number"
 msgstr "رقم انخراط المشغل"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__allowances_exempt
+msgid ""
+"Allowances outside CNSS, AMO and IR within their legal caps, e.g. transport "
+"500 MAD a month (750 outside the urban area), meal vouchers, representation "
+"for managers."
+msgstr "تعويضات خارج CNSS وAMO والضريبة على الدخل في حدود سقوفها القانونية، مثل التنقل 500 درهم شهرياً (750 خارج المدار الحضري)، وبونات الأكل، والتمثيل للمسيرين."
+
+#. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Amount"
 msgstr "المبلغ"
@@ -111,6 +126,12 @@ msgstr "عدد المرفقات"
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__8
 msgid "August"
 msgstr "غشت"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__base_salary
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Base Salary"
+msgstr "الأجر الأساسي"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__cin
@@ -333,6 +354,12 @@ msgid "Enter the name in Latin letters (field \"Name for CNSS\") for: %(names)s"
 msgstr "أدخل الاسم بالحروف اللاتينية (حقل \"الاسم لدى CNSS\") لـ: %(names)s"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__allowances_exempt
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Exempt Allowances"
+msgstr "التعويضات المعفاة"
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_family
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Family Allowances"
@@ -409,6 +436,23 @@ msgstr "الأجر الإجمالي"
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__has_message
 msgid "Has Message"
 msgstr "توجد رسالة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__overtime_hours_50
+msgid ""
+"Hours on a working day between 21:00 and 6:00, or on the weekly rest day by "
+"day."
+msgstr "ساعات في يوم عمل بين 21:00 و6:00، أو نهاراً في يوم الراحة الأسبوعية."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__overtime_hours_25
+msgid "Hours on a working day between 6:00 and 21:00."
+msgstr "ساعات في يوم عمل بين 6:00 و21:00."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__overtime_hours_100
+msgid "Hours on the weekly rest day between 21:00 and 6:00."
+msgstr "ساعات في يوم الراحة الأسبوعية بين 21:00 و6:00."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__id
@@ -562,6 +606,11 @@ msgid "Name in Latin letters missing"
 msgstr "الاسم بالحروف اللاتينية غير موجود"
 
 #. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Net"
+msgstr "الصافي"
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__net
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Net Salary"
@@ -572,6 +621,12 @@ msgstr "الأجر الصافي"
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Net Taxable Income"
 msgstr "الدخل الصافي الخاضع للضريبة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__net_paid
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Net to Pay"
+msgstr "الصافي الواجب أداؤه"
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_cnss_declaration_line__kind__entrant
@@ -628,6 +683,32 @@ msgstr "عدد الرسائل التي بها خطأ في التسليم"
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__10
 msgid "October"
 msgstr "أكتوبر"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__bonuses
+msgid "Other bonuses subject to CNSS, AMO and IR (performance, year-end...)."
+msgstr "منح أخرى خاضعة لـ CNSS وAMO والضريبة على الدخل (المردودية، نهاية السنة...)."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__overtime_amount
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Overtime"
+msgstr "الساعات الإضافية"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__overtime_hours_100
+msgid "Overtime +100%"
+msgstr "ساعات إضافية +100%"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__overtime_hours_25
+msgid "Overtime +25%"
+msgstr "ساعات إضافية +25%"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__overtime_hours_50
+msgid "Overtime +50%"
+msgstr "ساعات إضافية +50%"
 
 #. module: algharb_payroll_ma
 #: model:ir.ui.menu,name:algharb_payroll_ma.menu_payroll_root
@@ -703,6 +784,37 @@ msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسالة القصيرة"
 
 #. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Salary Elements"
+msgstr "عناصر الأجر"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "Salary amounts and overtime hours cannot be negative."
+msgstr "لا يمكن أن تكون مبالغ الأجر أو الساعات الإضافية سالبة."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__seniority_amount
+msgid "Seniority Bonus"
+msgstr "منحة الأقدمية"
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Seniority Bonus ("
+msgstr "منحة الأقدمية ("
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__seniority_rate
+msgid "Seniority Bonus Rate"
+msgstr "نسبة منحة الأقدمية"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__ma_seniority_date
+msgid "Seniority Date"
+msgstr "تاريخ الأقدمية"
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__9
 msgid "September"
 msgstr "شتنبر"
@@ -723,21 +835,28 @@ msgid "Spouse and children giving right to the family deduction (6 at most)."
 msgstr "الزوج(ة) والأبناء الذين يخولون الخصم العائلي (6 على الأكثر)."
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_hr_employee__ma_seniority_date
+msgid ""
+"Start of the service counted for the seniority bonus. Empty: the start of "
+"the first contract."
+msgstr "بداية مدة العمل المحتسبة لمنحة الأقدمية. إذا كان فارغاً: بداية أول عقد."
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__state
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__state
 msgid "State"
 msgstr "الحالة"
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__bonuses
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Taxable Bonuses"
+msgstr "منح خاضعة للضريبة"
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__preetabli_file
 msgid "The AFFEBDS file downloaded from Damancom for this month."
 msgstr "ملف AFFEBDS المنزّل من Damancom لهذا الشهر."
-
-#. module: algharb_payroll_ma
-#. odoo-python
-#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
-msgid "The gross salary cannot be negative."
-msgstr "لا يمكن أن يكون الأجر الإجمالي سالباً."
 
 #. module: algharb_payroll_ma
 #. odoo-python
@@ -750,6 +869,12 @@ msgstr "يجب أن تكون نهاية الفترة بعد بدايتها."
 #: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
 msgid "The pre-established file cannot be read: %(error)s"
 msgstr "تعذرت قراءة الملف المُعد مسبقاً: %(error)s"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+msgid "The seniority bonus rate must be between 0% and 25%."
+msgstr "يجب أن تكون نسبة منحة الأقدمية بين 0% و25%."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__date_to

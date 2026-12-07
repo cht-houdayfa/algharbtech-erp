@@ -34,7 +34,7 @@ class TestPayslip(TransactionCase):
     def test_recompute_on_gross_change(self):
         slip = self.Payslip.create({"employee_id": self.sara.id})
         before = slip.ir
-        slip.gross = 20000
+        slip.base_salary = 20000
         self.assertGreater(slip.ir, before)
 
     def test_generate_for_month_is_idempotent(self):
@@ -51,18 +51,39 @@ class TestPayslip(TransactionCase):
         slip = self.Payslip.create({"employee_id": self.sara.id})
         slip.action_validate()
         with self.assertRaises(UserError):
-            slip.gross = 1
+            slip.base_salary = 1
         with self.assertRaises(UserError):
             slip.unlink()
         slip.action_draft()
-        slip.gross = 6000
+        slip.base_salary = 6000
         self.assertEqual(slip.gross, 6000)
 
     def test_constraints(self):
         with self.assertRaises(ValidationError):
             self.Payslip.create({"employee_id": self.sara.id, "dependents": 7})
         with self.assertRaises(ValidationError):
-            self.Payslip.create({"employee_id": self.sara.id, "gross": -1})
+            self.Payslip.create({"employee_id": self.sara.id, "base_salary": -1})
+        with self.assertRaises(ValidationError):
+            self.Payslip.create({"employee_id": self.sara.id, "seniority_rate": 0.3})
+
+    def test_salary_elements(self):
+        self.amine.ma_seniority_date = date(2020, 6, 1)  # 6 years in Nov 2026: 10 %
+        slip = self.Payslip.create({
+            "employee_id": self.amine.id, "date_from": date(2026, 11, 1), "date_to": date(2026, 11, 30),
+            "overtime_hours_25": 10, "bonuses": 500, "allowances_exempt": 500,
+        })
+        self.assertEqual(slip.seniority_rate, 0.10)
+        self.assertEqual(slip.overtime_amount, 654.45)  # 10 000 / 191 x 1.25 x 10
+        self.assertEqual(slip.seniority_amount, 1065.45)  # 10 % of (10 000 + 654.45)
+        self.assertEqual(slip.gross, 12219.90)
+        self.assertAlmostEqual(slip.net_paid, slip.net + 500)
+        self.assertAlmostEqual(slip.amo_employee, round(12219.90 * 0.0226, 2))  # exempt allowances excluded
+
+    def test_seniority_from_first_contract(self):
+        self.sara.version_id.contract_date_start = date(2024, 1, 15)
+        slip = self.Payslip.create({"employee_id": self.sara.id, "date_from": date(2026, 11, 1),
+                                    "date_to": date(2026, 11, 30)})
+        self.assertEqual(slip.seniority_rate, 0.05)
 
     def test_report_renders(self):
         slip = self.Payslip.create({"employee_id": self.amine.id})
