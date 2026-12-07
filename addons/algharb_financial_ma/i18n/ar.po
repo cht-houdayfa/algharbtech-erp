@@ -1,0 +1,744 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_financial_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 00:12+0000\n"
+"PO-Revision-Date: 2026-12-07 00:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_financial_ma
+#: model:ir.actions.report,print_report_name:algharb_financial_ma.action_report_financial_statement
+msgid "'Etats de synthese - %s' % (object.date_to.year)"
+msgstr "'القوائم التركيبية - %s' % (object.date_to.year)"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid "- ICE"
+msgstr "- ICE"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid "- IF"
+msgstr "- IF"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid ""
+"<br/>\n"
+"            Fiscal year from"
+msgstr "<br/>\n            السنة المالية من"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__unmapped_accounts
+msgid "Accounts with a balance that no line of the statements uses."
+msgstr "حسابات لها رصيد لا يدخل في أي بند من القوائم."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__amortization
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Amortization and Provisions"
+msgstr "الاهتلاكات والمؤونات"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__asset_line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__section__assets
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Assets"
+msgstr "الأصول"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Balance Sheet - Assets"
+msgstr "الميزانية - الأصول"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Balance Sheet - Liabilities"
+msgstr "الميزانية - الخصوم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__balanced
+msgid "Balanced"
+msgstr "متوازنة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_tre
+msgid "Bank overdrafts and short-term credit"
+msgstr "خزينة الخصوم (اعتمادات بنكية قصيرة الأجل)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_tre
+msgid "Cash and cash equivalents"
+msgstr "خزينة الأصول"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_713
+msgid "Change in inventories of products"
+msgstr "تغير مخزون المنتجات"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__date_to
+msgid "Closing Date"
+msgstr "تاريخ الإقفال"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Compute"
+msgstr "حساب"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement__state__computed
+msgid "Computed"
+msgstr "محسوبة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_611
+msgid "Cost of goods sold"
+msgstr "مشتريات البضائع المعاد بيعها"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.actions.act_window,help:algharb_financial_ma.action_financial_statement
+msgid "Create the balance sheet and income statement of a fiscal year"
+msgstr "أنشئ الميزانية وحساب العائدات والتكاليف لسنة مالية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__create_uid
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__create_date
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__currency_id
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_eca_c
+msgid "Currency translation adjustments (current assets)"
+msgstr "فوارق التحويل - أصول (عناصر دائرة)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ecp_c
+msgid "Currency translation adjustments (current)"
+msgstr "فوارق التحويل - خصوم (عناصر دائرة)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_eca_i
+msgid "Currency translation adjustments (fixed assets)"
+msgstr "فوارق التحويل - أصول"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ecp_i
+msgid "Currency translation adjustments (long-term)"
+msgstr "فوارق التحويل - خصوم"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Current Year"
+msgstr "السنة الحالية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_cre
+msgid "Current asset receivables"
+msgstr "ديون الأصول المتداولة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_dpc
+msgid "Current liabilities"
+msgstr "ديون الخصوم المتداولة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__display_name
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: algharb_financial_ma
+#. odoo-python
+#: code:addons/algharb_financial_ma/models/algharb_financial_statement.py:0
+msgid "Financial Statements %s"
+msgstr "القوائم التركيبية %s"
+
+#. module: algharb_financial_ma
+#: model:ir.actions.report,name:algharb_financial_ma.action_report_financial_statement
+msgid "Financial Statements (Bilan and CPC)"
+msgstr "القوائم التركيبية (الميزانية وحساب العائدات والتكاليف)"
+
+#. module: algharb_financial_ma
+#: model:ir.actions.act_window,name:algharb_financial_ma.action_financial_statement
+#: model:ir.ui.menu,name:algharb_financial_ma.menu_financial_statement
+msgid "Financial Statements (Morocco)"
+msgstr "القوائم التركيبية (المغرب)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_fin
+msgid "Financial fixed assets"
+msgstr "التثبيتات المالية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__date_from
+msgid "Fiscal Year Start"
+msgstr "بداية السنة المالية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_nv
+msgid "Fixed assets in non-values"
+msgstr "التثبيتات في غير القيم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_714
+msgid "Fixed assets produced by the company"
+msgstr "التثبيتات المنتجة من طرف المقاولة لنفسها"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__gross
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Gross"
+msgstr "الإجمالي"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__has_gross
+msgid "Has Gross"
+msgstr "له مبلغ إجمالي"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__has_message
+msgid "Has Message"
+msgstr "لديه رسالة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_i
+msgid "I - Operating income"
+msgstr "I - عائدات الاستغلال"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__id
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_ii
+msgid "II - Operating expenses"
+msgstr "II - تكاليف الاستغلال"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_iii
+msgid "III - Operating result (I - II)"
+msgstr "III - نتيجة الاستغلال (I - II)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_73
+msgid "IV - Financial income"
+msgstr "IV - العائدات المالية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_65
+msgid "IX - Non-current expenses"
+msgstr "IX - التكاليف غير الجارية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، فالرسائل الجديدة تحتاج انتباهك."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_has_error
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__income_line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__section__income
+msgid "Income Statement"
+msgstr "حساب العائدات والتكاليف"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Income Statement (CPC)"
+msgstr "حساب العائدات والتكاليف (CPC)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_inc
+msgid "Intangible fixed assets"
+msgstr "التثبيتات غير المادية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_stk
+msgid "Inventories"
+msgstr "المخزونات"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__key
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Item"
+msgstr "البند"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__write_uid
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__write_date
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_res
+msgid "Legal and other reserves"
+msgstr "الاحتياطي القانوني والاحتياطيات الأخرى"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__level
+msgid "Level"
+msgstr "المستوى"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__liability_line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__section__liabilities
+msgid "Liabilities"
+msgstr "الخصوم"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Liabilities and Equity"
+msgstr "الخصوم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__line_ids
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__level__1
+msgid "Line"
+msgstr "بند"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_df
+msgid "Long-term borrowings"
+msgstr "ديون التمويل"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_pdr
+msgid "Long-term provisions"
+msgstr "مؤونات دائمة للمخاطر والتكاليف"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_tvp
+msgid "Marketable securities"
+msgstr "سندات وقيم التوظيف"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_612
+msgid "Materials and supplies consumed"
+msgstr "مشتريات المواد واللوازم المستهلكة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: algharb_financial_ma
+#: model:ir.model,name:algharb_financial_ma.model_algharb_financial_statement
+msgid "Moroccan Financial Statements"
+msgstr "القوائم التركيبية المغربية"
+
+#. module: algharb_financial_ma
+#: model:ir.model,name:algharb_financial_ma.model_algharb_financial_statement_line
+msgid "Moroccan Financial Statements Line"
+msgstr "بند القوائم التركيبية المغربية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__amount
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Net"
+msgstr "الصافي"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__net_result
+msgid "Net Result"
+msgstr "النتيجة الصافية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_rne
+msgid "Net result for the year"
+msgstr "النتيجة الصافية للسنة المالية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_619
+msgid "Operating depreciation and provisions"
+msgstr "مخصصات الاستغلال"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_716
+msgid "Operating subsidies"
+msgstr "إعانات الاستغلال"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_719
+msgid "Operating write-backs and expense transfers"
+msgstr "استردادات الاستغلال وتحويلات التكاليف"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_613
+msgid "Other external expenses"
+msgstr "تكاليف خارجية أخرى"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_618
+msgid "Other operating expenses"
+msgstr "تكاليف استغلال أخرى"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_718
+msgid "Other operating income"
+msgstr "عائدات استغلال أخرى"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_apr
+msgid "Other provisions for risks and charges"
+msgstr "مؤونات أخرى للمخاطر والتكاليف"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_617
+msgid "Personnel expenses"
+msgstr "تكاليف المستخدمين"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.actions.act_window,help:algharb_financial_ma.action_financial_statement
+msgid ""
+"Pick the closing date and compute: amounts come from posted journal entries,"
+" with the previous year alongside."
+msgstr "اختر تاريخ الإقفال ثم احسب: المبالغ مأخوذة من القيود المرحّلة، مع أرقام السنة السابقة بجانبها."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__previous_date_to
+msgid "Previous Closing Date"
+msgstr "تاريخ الإقفال السابق"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__amount_previous
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Previous Year"
+msgstr "السنة السابقة"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_document
+msgid "Previous Year Net"
+msgstr "صافي السنة السابقة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_cpa
+msgid "Quasi-equity"
+msgstr "رؤوس الأموال الذاتية المماثلة"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Recompute"
+msgstr "إعادة الحساب"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسودة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ria
+msgid "Results pending appropriation"
+msgstr "النتائج الصافية في طور التخصيص"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ran
+msgid "Retained earnings"
+msgstr "المرحّل من جديد"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_ree
+msgid "Revaluation surplus"
+msgstr "فارق إعادة التقييم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل القصيرة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_711
+msgid "Sales of goods (as is)"
+msgstr "مبيعات البضائع (على حالها)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_712
+msgid "Sales of produced goods and services"
+msgstr "مبيعات السلع والخدمات المنتجة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__section
+msgid "Section"
+msgstr "القسم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_cap
+msgid "Share capital (less uncalled capital)"
+msgstr "رأس المال الاجتماعي (ناقص المساهمين غير المطلوب)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_pri
+msgid "Share premiums"
+msgstr "علاوات الإصدار والاندماج والمساهمة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement_line__statement_id
+msgid "Statement"
+msgstr "القوائم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_cor
+msgid "Tangible fixed assets"
+msgstr "التثبيتات المادية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_616
+msgid "Taxes and duties"
+msgstr "الضرائب والرسوم"
+
+#. module: algharb_financial_ma
+#. odoo-python
+#: code:addons/algharb_financial_ma/models/algharb_financial_statement.py:0
+msgid ""
+"The Moroccan financial statements need a company whose fiscal country is "
+"Morocco."
+msgstr "القوائم التركيبية المغربية تتطلب شركة بلدها الضريبي هو المغرب."
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid ""
+"The balance sheet is not balanced. Check the accounts listed under "
+"\"Unmapped accounts\"."
+msgstr "الميزانية غير متوازنة. راجع الحسابات المذكورة في \"حسابات غير مصنفة\"."
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__level__0
+msgid "Title"
+msgstr "عنوان"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__level__2
+msgid "Total"
+msgstr "المجموع"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__total_assets
+msgid "Total Assets"
+msgstr "مجموع الأصول"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total_i
+msgid "Total I - Fixed assets"
+msgstr "المجموع I - الأصول الثابتة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total_i
+msgid "Total I - Permanent financing"
+msgstr "المجموع I - التمويل الدائم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total_ii
+msgid "Total II - Current assets"
+msgstr "المجموع II - الأصول المتداولة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total_ii
+msgid "Total II - Current liabilities"
+msgstr "المجموع II - الخصوم المتداولة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total_iii
+msgid "Total III - Cash assets"
+msgstr "المجموع III - خزينة الأصول"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total_iii
+msgid "Total III - Cash liabilities"
+msgstr "المجموع III - خزينة الخصوم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__total_liabilities
+msgid "Total Liabilities and Equity"
+msgstr "مجموع الخصوم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__a_total
+msgid "Total assets"
+msgstr "المجموع العام للأصول"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_cp
+msgid "Total equity"
+msgstr "مجموع رؤوس الأموال الذاتية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__p_total
+msgid "Total liabilities and equity"
+msgstr "المجموع العام للخصوم"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__unmapped_accounts
+msgid "Unmapped Accounts"
+msgstr "حسابات غير مصنفة"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.view_financial_statement_form
+msgid "Unmapped accounts"
+msgstr "حسابات غير مصنفة"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_63
+msgid "V - Financial expenses"
+msgstr "V - التكاليف المالية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_vi
+msgid "VI - Financial result (IV - V)"
+msgstr "VI - النتيجة المالية (IV - V)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_vii
+msgid "VII - Current result (III + VI)"
+msgstr "VII - النتيجة الجارية (III + VI)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_75
+msgid "VIII - Non-current income"
+msgstr "VIII - العائدات غير الجارية"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,field_description:algharb_financial_ma.field_algharb_financial_statement__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_x
+msgid "X - Non-current result (VIII - IX)"
+msgstr "X - النتيجة غير الجارية (VIII - IX)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_xi
+msgid "XI - Result before tax (VII + X)"
+msgstr "XI - النتيجة قبل الضرائب (VII + X)"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_67
+msgid "XII - Income tax"
+msgstr "XII - الضرائب على النتائج"
+
+#. module: algharb_financial_ma
+#: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_xiii
+msgid "XIII - Net result (XI - XII)"
+msgstr "XIII - النتيجة الصافية (XI - XII)"
+
+#. module: algharb_financial_ma
+#: model_terms:ir.ui.view,arch_db:algharb_financial_ma.report_financial_statement_header
+msgid "to"
+msgstr "إلى"

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_financial_statement" model="ir.actions.report">
+        <field name="name">Financial Statements (Bilan and CPC)</field>
+        <field name="model">algharb.financial.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_financial_ma.report_financial_statement</field>
+        <field name="report_file">algharb_financial_ma.report_financial_statement</field>
+        <field name="print_report_name">'Etats de synthese - %s' % (object.date_to.year)</field>
+        <field name="binding_model_id" ref="model_algharb_financial_statement"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_financial_statement_rows">
+        <tr t-foreach="lines" t-as="line" t-att-class="'fw-bold border-top' if line.level == '2' else None">
+            <td><span t-field="line.key"/></td>
+            <t t-if="with_gross">
+                <td class="text-end"><span t-if="line.has_gross" t-field="line.gross" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                <td class="text-end"><span t-if="line.has_gross" t-field="line.amortization" t-options="{'widget': 'float', 'precision': 2}"/></td>
+            </t>
+            <td class="text-end"><span t-field="line.amount" t-options="{'widget': 'float', 'precision': 2}"/></td>
+            <td class="text-end"><span t-field="line.amount_previous" t-options="{'widget': 'float', 'precision': 2}"/></td>
+        </tr>
+    </template>
+
+    <template id="report_financial_statement_header">
+        <h2 t-out="title"/>
+        <p>
+            <strong t-field="o.company_id.name"/>
+            <t t-if="o.company_id.partner_id.ma_ice"> - ICE <span t-field="o.company_id.partner_id.ma_ice"/></t>
+            <t t-if="o.company_id.partner_id.ma_if"> - IF <span t-field="o.company_id.partner_id.ma_if"/></t>
+            <br/>
+            Fiscal year from <span t-field="o.date_from"/> to <span t-field="o.date_to"/>
+            - <span t-field="o.currency_id.name"/>
+        </p>
+    </template>
+
+    <template id="report_financial_statement_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <t t-call="algharb_financial_ma.report_financial_statement_header">
+                    <t t-set="title">Balance Sheet - Assets</t>
+                </t>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Assets</th>
+                            <th class="text-end">Gross</th>
+                            <th class="text-end">Amortization and Provisions</th>
+                            <th class="text-end">Net</th>
+                            <th class="text-end">Previous Year Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-call="algharb_financial_ma.report_financial_statement_rows">
+                            <t t-set="lines" t-value="o.asset_line_ids"/>
+                            <t t-set="with_gross" t-value="True"/>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page" style="page-break-before: always;">
+                <t t-call="algharb_financial_ma.report_financial_statement_header">
+                    <t t-set="title">Balance Sheet - Liabilities</t>
+                </t>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Liabilities and Equity</th>
+                            <th class="text-end">Current Year</th>
+                            <th class="text-end">Previous Year</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-call="algharb_financial_ma.report_financial_statement_rows">
+                            <t t-set="lines" t-value="o.liability_line_ids"/>
+                            <t t-set="with_gross" t-value="False"/>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <div class="page" style="page-break-before: always;">
+                <t t-call="algharb_financial_ma.report_financial_statement_header">
+                    <t t-set="title">Income Statement (CPC)</t>
+                </t>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th class="text-end">Current Year</th>
+                            <th class="text-end">Previous Year</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-call="algharb_financial_ma.report_financial_statement_rows">
+                            <t t-set="lines" t-value="o.income_line_ids"/>
+                            <t t-set="with_gross" t-value="False"/>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_financial_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="algharb_financial_ma.report_financial_statement_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

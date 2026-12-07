@@ -21,11 +21,12 @@ docker compose up -d
 # ثم افتح http://localhost:8069
 ```
 
-## الاختبارات (منطق الأجور، بدون Odoo)
+## الاختبارات (محركات الحساب، بدون Odoo)
 
 ```bash
 python3 -m unittest discover -s addons/algharb_payroll_ma/tests -t . -p "test_ma_*.py"
 python3 -m unittest discover -s addons/algharb_vat_ma/tests -t . -p "test_ma_*.py"
+python3 -m unittest discover -s addons/algharb_financial_ma/tests -t . -p "test_ma_*.py"
 ```
 
 ## اللغات
