@@ -33,7 +33,8 @@ export async function createQuote(_prev: QuoteFormState, form: FormData): Promis
         ...(input.date && input.date !== new Date().toISOString().slice(0, 10) ? { date_order: `${input.date} 08:00:00` } : {}),
         validity_date: input.dueDate || false,
         order_line: input.lines.map((l) => [0, 0, {
-          product_id: productId,
+          // A picked product (stock is delivered from it); free text uses the generic frontend product.
+          product_id: l.productId ?? productId,
           name: l.description.trim(),
           product_uom_qty: l.qty,
           price_unit: l.price,
