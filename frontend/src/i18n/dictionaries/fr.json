@@ -293,5 +293,44 @@
       "customer": "Saisissez le nom du fournisseur.",
       "generic": "Odoo a refusé la facture :"
     }
+  },
+  "bank": {
+    "title": "Rapprochement bancaire",
+    "intro": "Importez le relevé téléchargé depuis votre banque en ligne, puis rapprochez chaque opération de sa facture.",
+    "journal": "Compte bancaire",
+    "importTitle": "Importer un relevé",
+    "file": "Fichier CSV",
+    "fileHelp": "Export de toute banque marocaine : colonnes date, libellé et montant (ou débit et crédit).",
+    "import": "Importer",
+    "importing": "Import…",
+    "imported": "{created} opérations importées, {skipped} déjà présentes.",
+    "toReconcile": "À rapprocher ({count})",
+    "nothingLeft": "Toutes les opérations sont rapprochées.",
+    "reconciled": "Rapprochées récemment",
+    "noneReconciled": "Rien n'est encore rapproché.",
+    "moneyIn": "Encaissement",
+    "moneyOut": "Décaissement",
+    "left": "Reste {amount}",
+    "suggestions": "Correspondances proposées",
+    "noSuggestion": "Aucune facture de ce montant ou de ce nom.",
+    "exact": "Montant exact",
+    "due": "échéance {date}",
+    "match": "Rapprocher",
+    "matching": "Rapprochement…",
+    "bankFees": "Frais bancaires",
+    "search": "Chercher une autre facture",
+    "searchPlaceholder": "Numéro, tiers ou référence",
+    "searchButton": "Chercher",
+    "noResult": "Aucun résultat.",
+    "undo": "Annuler",
+    "bookedAs": "Comptabilisé au compte {accounts}",
+    "matchedBanner": "Opération rapprochée.",
+    "undoneBanner": "Rapprochement annulé.",
+    "errors": {
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
+      "file": "Choisissez un fichier CSV de 1 Mo au plus.",
+      "choose": "Choisissez une pièce à rapprocher.",
+      "generic": "Odoo a refusé l'action :"
+    }
   }
 }
