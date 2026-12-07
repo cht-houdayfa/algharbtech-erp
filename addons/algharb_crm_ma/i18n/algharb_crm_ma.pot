@@ -1,0 +1,49 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_crm_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 21:28+0000\n"
+"PO-Revision-Date: 2026-12-07 21:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_crm_ma
+#: model:ir.model.fields,field_description:algharb_crm_ma.field_crm_lead__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_crm_ma
+#. odoo-python
+#: code:addons/algharb_crm_ma/models/crm_lead.py:0
+msgid "Give the opportunity a title."
+msgstr ""
+
+#. module: algharb_crm_ma
+#: model:ir.model.fields,field_description:algharb_crm_ma.field_crm_lead__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_crm_ma
+#: model:ir.model,name:algharb_crm_ma.model_crm_lead
+msgid "Lead"
+msgstr ""
+
+#. module: algharb_crm_ma
+#. odoo-python
+#: code:addons/algharb_crm_ma/models/crm_lead.py:0
+msgid "This quotation does not exist."
+msgstr ""
+
+#. module: algharb_crm_ma
+#. odoo-python
+#: code:addons/algharb_crm_ma/models/crm_lead.py:0
+msgid "This stage does not exist."
+msgstr ""

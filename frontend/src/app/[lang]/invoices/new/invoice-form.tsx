@@ -19,11 +19,13 @@ type Line = { id: number; description: string; qty: number; price: number; vat: 
 const nearestRate = (vat: number) => VAT_RATES.reduce((best, r) => (Math.abs(r - vat) < Math.abs(best - vat) ? r : best), VAT_RATES[0]);
 
 /** Customer invoice and quotation form; with `bill` labels it becomes the vendor bill form. */
-export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill }: {
+export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill, initial, hidden }: {
   t: Dictionary["invoice"]; locale: Locale; today: string; due: string; action?: FormAction; labels?: FormLabels;
   bill?: Dictionary["bills"];
+  /** Prefilled customer (e.g. a quotation made from an opportunity) and extra hidden fields sent with the form. */
+  initial?: { customer?: string; ice?: string }; hidden?: Record<string, string>;
 }) {
-  const [ice, setIce] = useState("");
+  const [ice, setIce] = useState(initial?.ice ?? "");
   const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2, nature: "goods" }]);
   const iceInvalid = ice.length > 0 && !/^\d{15}$/.test(ice);
 
@@ -39,10 +41,11 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
     <form className="grid gap-6 xl:grid-cols-3" action={action}>
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="lines" value={JSON.stringify(lines)} />
+      {Object.entries(hidden ?? {}).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
       <div className="flex flex-col gap-6 xl:col-span-2">
         <Card>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t.customer}><input name="customer" required className={inputClass} placeholder={t.customerPlaceholder} /></Field>
+            <Field label={t.customer}><input name="customer" required className={inputClass} placeholder={t.customerPlaceholder} defaultValue={initial?.customer} /></Field>
             <Field label={t.ice} error={iceInvalid ? t.iceInvalid : undefined}>
               <input name="ice" className={inputClass} dir="ltr" inputMode="numeric" placeholder={t.icePlaceholder} value={ice}
                 aria-invalid={iceInvalid} onChange={(e) => setIce(e.target.value.trim())} />

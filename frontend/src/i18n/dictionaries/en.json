@@ -10,6 +10,7 @@
   },
   "nav": {
     "dashboard": "Dashboard",
+    "crm": "CRM",
     "sales": "Sales",
     "invoices": "Invoices",
     "purchases": "Purchases",
@@ -527,6 +528,68 @@
       "demo": "Odoo is not connected: this screen is in demo mode.",
       "generic": "Odoo refused the action:",
       "customer": "Enter the supplier's name."
+    }
+  },
+  "crm": {
+    "title": "Pipeline",
+    "newOpportunity": "New opportunity",
+    "newTitle": "New opportunity",
+    "search": "Opportunity, company or contact",
+    "searchButton": "Search",
+    "all": "All",
+    "mine": "Mine",
+    "count": "{count} opportunities",
+    "weighted": "Weighted forecast",
+    "empty": "Nothing here",
+    "late": "Late",
+    "back": "Back to the pipeline",
+    "notFound": "This opportunity does not exist or you cannot access it.",
+    "name": "Title",
+    "namePlaceholder": "What the customer needs, e.g. ERP for 3 depots",
+    "company": "Company",
+    "companyPlaceholder": "Company name",
+    "contact": "Contact person",
+    "email": "Email",
+    "phone": "Phone",
+    "revenue": "Expected revenue (excl. VAT)",
+    "deadline": "Expected closing",
+    "create": "Create the opportunity",
+    "creating": "Creating…",
+    "created": "Opportunity {name} created.",
+    "probability": "Probability",
+    "owner": "Salesperson",
+    "since": "Created on",
+    "stage": "Stage",
+    "won": "Mark as won",
+    "lost": "Mark as lost",
+    "lostReason": "Why was it lost?",
+    "noReason": "No reason",
+    "lostNote": "Note (optional)",
+    "confirmLost": "Confirm lost",
+    "cancel": "Cancel",
+    "reopen": "Reopen",
+    "working": "Saving…",
+    "statuses": {
+      "pending": "In progress",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "newQuote": "Create a quotation",
+    "quotations": "Quotations",
+    "noQuotations": "No quotation yet.",
+    "quoteStates": {
+      "draft": "Quotation",
+      "sent": "Quotation sent",
+      "sale": "Sales order",
+      "cancel": "Cancelled"
+    },
+    "wonBanner": "Opportunity won.",
+    "lostBanner": "Opportunity marked as lost.",
+    "notes": "Notes",
+    "errors": {
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "generic": "Odoo refused the action:",
+      "name": "Give the opportunity a title."
     }
   }
 }

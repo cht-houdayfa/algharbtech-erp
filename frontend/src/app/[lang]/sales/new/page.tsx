@@ -8,20 +8,26 @@ import { requireSession } from "@/lib/session";
 import { InvoiceForm } from "../../invoices/new/invoice-form";
 import { createQuote } from "./actions";
 
-export default async function NewQuotePage() {
+type Search = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function NewQuotePage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <Shell locale={locale} dict={dict} active="sales" path="/sales/new">
       <h1 className="mb-6 text-2xl font-bold">{dict.sales.newTitle}</h1>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
-        <DatedForm dict={dict} locale={locale} />
+        <DatedForm dict={dict} locale={locale} searchParams={searchParams} />
       </Suspense>
     </Shell>
   );
 }
 
-async function DatedForm({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+async function DatedForm({ dict, locale, searchParams }: { dict: Dictionary; locale: Locale; searchParams: Search }) {
   await connection();
+  const sp = await searchParams;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  // A quotation made from an opportunity: its company is prefilled and the quotation is tied back to it.
+  const opportunity = /^\d{1,9}$/.test(str(sp.opportunity, 9)) ? str(sp.opportunity, 9) : "";
   if (odooConfigured()) await requireSession(locale);
   const now = new Date();
   const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -30,6 +36,8 @@ async function DatedForm({ dict, locale }: { dict: Dictionary; locale: Locale })
   const s = dict.sales;
   return (
     <InvoiceForm t={dict.invoice} locale={locale} today={iso(now)} due={iso(validity)} action={createQuote}
-      labels={{ validate: s.saveConfirm, save: s.save, date: s.date, dueDate: s.validity, errors: s.errors }} />
+      labels={{ validate: s.saveConfirm, save: s.save, date: s.date, dueDate: s.validity, errors: s.errors }}
+      initial={{ customer: str(sp.customer, 200), ice: /^\d{15}$/.test(str(sp.ice, 15)) ? str(sp.ice, 15) : "" }}
+      hidden={opportunity ? { opportunity } : undefined} />
   );
 }
