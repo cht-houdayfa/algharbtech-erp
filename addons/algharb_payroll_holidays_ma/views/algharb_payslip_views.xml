@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_form_time_off" model="ir.ui.view">
+        <field name="name">algharb.payslip.form.time.off</field>
+        <field name="model">algharb.payslip</field>
+        <field name="inherit_id" ref="algharb_payroll_ma.view_payslip_form"/>
+        <field name="arch" type="xml">
+            <button name="action_validate" position="after">
+                <button name="action_load_time_off" string="Load Time Off" type="object" invisible="state != 'draft'"
+                        help="Read the validated time off of the period again."/>
+            </button>
+        </field>
+    </record>
+</odoo>

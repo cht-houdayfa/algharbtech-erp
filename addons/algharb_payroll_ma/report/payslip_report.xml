@@ -37,6 +37,8 @@
                     </thead>
                     <tbody>
                         <tr><td>Base Salary</td><td class="text-end"><span t-field="o.base_salary"/></td></tr>
+                        <tr t-if="o.absence_amount"><td>Absence Withheld (<span t-field="o.unpaid_hours" t-options="{'widget': 'float_time'}"/> + <span t-field="o.sick_hours" t-options="{'widget': 'float_time'}"/> h)</td><td class="text-end">- <span t-field="o.absence_amount"/></td></tr>
+                        <tr t-if="o.paid_leave_days" class="text-muted"><td>Paid Leave Days</td><td class="text-end"><span t-out="'%g' % o.paid_leave_days"/></td></tr>
                         <tr t-if="o.overtime_amount"><td>Overtime</td><td class="text-end"><span t-field="o.overtime_amount"/></td></tr>
                         <tr t-if="o.seniority_amount"><td>Seniority Bonus (<span t-out="'%g' % (o.seniority_rate * 100)"/> %)</td><td class="text-end"><span t-field="o.seniority_amount"/></td></tr>
                         <tr t-if="o.bonuses"><td>Taxable Bonuses</td><td class="text-end"><span t-field="o.bonuses"/></td></tr>
