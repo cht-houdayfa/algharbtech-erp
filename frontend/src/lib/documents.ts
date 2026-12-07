@@ -1,0 +1,55 @@
+import "server-only";
+import { odoo, OdooError } from "./odoo";
+
+// Shared by the invoice and quotation forms: lines typed in the frontend, the customer, the 2026 sale taxes.
+
+export type LineInput = { description: string; qty: number; price: number; vat: number };
+export type DocumentInput = { customer: string; ice: string; date: string; dueDate: string; post: boolean; lines: LineInput[] };
+
+const ICE = /^\d{15}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Reads and checks the form; returns an error key known to the dictionaries, or the input. */
+export function readDocumentForm(form: FormData): { error: string } | DocumentInput {
+  const customer = String(form.get("customer") ?? "").trim();
+  const ice = String(form.get("ice") ?? "").trim();
+  const date = String(form.get("date") ?? "");
+  const dueDate = String(form.get("dueDate") ?? "");
+  let lines: LineInput[];
+  try {
+    lines = JSON.parse(String(form.get("lines") ?? "[]"));
+  } catch {
+    return { error: "lines" };
+  }
+  if (!customer) return { error: "customer" };
+  if (ice && !ICE.test(ice)) return { error: "ice" };
+  lines = (Array.isArray(lines) ? lines : []).filter((l) => l?.description?.trim() && Number(l.qty) > 0);
+  if (!lines.length) return { error: "lines" };
+  return {
+    customer, ice, post: form.get("intent") === "post", lines,
+    date: DATE.test(date) ? date : "", dueDate: DATE.test(dueDate) ? dueDate : "",
+  };
+}
+
+/** The customer by ICE (or exact company name), created if missing. */
+export async function customerId(key: string, customer: string, ice: string): Promise<number> {
+  const found = await odoo<number[]>(key, "res.partner", "search", {
+    domain: ice ? [["ma_ice", "=", ice]] : [["name", "=ilike", customer], ["is_company", "=", true]],
+    limit: 1,
+  });
+  if (found[0]) return found[0];
+  const [id] = await odoo<number[]>(key, "res.partner", "create", {
+    vals_list: [{ name: customer, is_company: true, ...(ice ? { ma_ice: ice } : {}) }],
+  });
+  return id;
+}
+
+/** Maps a VAT rate (0.2, 0.1, 0) to the company's active 2026 sale tax. */
+export async function saleTaxes(key: string): Promise<(rate: number) => number> {
+  const taxes = await odoo<Record<string, number>>(key, "res.company", "algharb_ma_sale_taxes", { ids: [] });
+  return (rate: number) => {
+    const id = taxes[String(Math.round(rate * 100))];
+    if (!id) throw new OdooError(`No active sale tax for ${rate * 100}%.`);
+    return id;
+  };
+}

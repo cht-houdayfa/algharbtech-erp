@@ -202,5 +202,66 @@
       "generic": "Odoo a refusé l'action :",
       "pdf": "Le PDF n'a pas pu être généré."
     }
+  },
+  "sales": {
+    "title": "Ventes",
+    "newQuote": "Nouveau devis",
+    "newTitle": "Nouveau devis",
+    "search": "Numéro, client ou référence",
+    "searchButton": "Rechercher",
+    "filters": {
+      "all": "Tous",
+      "quotation": "Devis",
+      "order": "Bons de commande",
+      "toInvoice": "À facturer"
+    },
+    "columns": {
+      "number": "Numéro",
+      "customer": "Client",
+      "date": "Date",
+      "total": "Total TTC",
+      "status": "Statut",
+      "invoicing": "Facturation"
+    },
+    "statuses": {
+      "quotation": "Devis",
+      "sent": "Devis envoyé",
+      "order": "Bon de commande",
+      "cancel": "Annulé"
+    },
+    "invoiceStatuses": {
+      "toInvoice": "À facturer",
+      "invoiced": "Facturé",
+      "upselling": "Vente additionnelle",
+      "no": "—"
+    },
+    "count": "{count} documents",
+    "empty": "Aucun devis ni commande ne correspond.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {page} sur {pages}",
+    "back": "Tous les devis et commandes",
+    "notFound": "Ce devis n'existe pas ou vous n'y avez pas accès.",
+    "customer": "Client",
+    "ice": "ICE",
+    "date": "Date du devis",
+    "validity": "Valable jusqu'au",
+    "ref": "Référence client",
+    "confirm": "Confirmer la commande",
+    "confirming": "Confirmation…",
+    "createInvoice": "Créer la facture",
+    "creatingInvoice": "Création…",
+    "downloadPdf": "Télécharger le PDF",
+    "invoices": "Factures",
+    "noInvoices": "Pas encore facturé.",
+    "draftInvoice": "Facture brouillon",
+    "save": "Enregistrer le devis",
+    "saveConfirm": "Confirmer la commande",
+    "created": "Devis {name} enregistré.",
+    "confirmed": "Commande {name} confirmée.",
+    "errors": {
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
+      "generic": "Odoo a refusé l'action :"
+    }
   }
 }

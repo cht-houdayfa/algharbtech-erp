@@ -7,9 +7,15 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { formatMAD, VAT_RATES } from "@/lib/format";
 import { createInvoice, type InvoiceFormState } from "./actions";
 
+type FormAction = (state: InvoiceFormState, form: FormData) => Promise<InvoiceFormState>;
+/** Labels a quotation form uses instead of the invoice ones. */
+export type FormLabels = { validate: string; save: string; date: string; dueDate: string; errors?: Record<string, string> };
+
 type Line = { id: number; description: string; qty: number; price: number; vat: number };
 
-export function InvoiceForm({ t, locale, today, due }: { t: Dictionary["invoice"]; locale: Locale; today: string; due: string }) {
+export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels }: {
+  t: Dictionary["invoice"]; locale: Locale; today: string; due: string; action?: FormAction; labels?: FormLabels;
+}) {
   const [ice, setIce] = useState("");
   const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2 }]);
   const iceInvalid = ice.length > 0 && !/^\d{15}$/.test(ice);
@@ -18,9 +24,9 @@ export function InvoiceForm({ t, locale, today, due }: { t: Dictionary["invoice"
   const subtotal = lines.reduce((s, l) => s + l.qty * l.price, 0);
   const vat = lines.reduce((s, l) => s + l.qty * l.price * l.vat, 0);
   const money = (n: number) => formatMAD(n, locale);
-  const [state, action, pending] = useActionState<InvoiceFormState, FormData>(createInvoice, {});
-  const knownErrors = t.errors as Record<string, string>;
-  const errorText = state.error ? (knownErrors[state.error] ?? `${t.errors.generic} ${state.error}`) : null;
+  const [state, action, pending] = useActionState<InvoiceFormState, FormData>(submit, {});
+  const knownErrors = { ...(t.errors as Record<string, string>), ...labels?.errors };
+  const errorText = state.error ? (knownErrors[state.error] ?? `${knownErrors.generic} ${state.error}`) : null;
 
   return (
     <form className="grid gap-6 xl:grid-cols-3" action={action}>
@@ -34,8 +40,8 @@ export function InvoiceForm({ t, locale, today, due }: { t: Dictionary["invoice"
               <input name="ice" className={inputClass} dir="ltr" inputMode="numeric" placeholder={t.icePlaceholder} value={ice}
                 aria-invalid={iceInvalid} onChange={(e) => setIce(e.target.value.trim())} />
             </Field>
-            <Field label={t.date}><input name="date" type="date" className={inputClass} defaultValue={today} /></Field>
-            <Field label={t.dueDate}><input name="dueDate" type="date" className={inputClass} defaultValue={due} /></Field>
+            <Field label={labels?.date ?? t.date}><input name="date" type="date" className={inputClass} defaultValue={today} /></Field>
+            <Field label={labels?.dueDate ?? t.dueDate}><input name="dueDate" type="date" className={inputClass} defaultValue={due} /></Field>
           </div>
         </Card>
 
@@ -81,8 +87,8 @@ export function InvoiceForm({ t, locale, today, due }: { t: Dictionary["invoice"
         </dl>
         <div className="mt-6 flex flex-col gap-2">
           {errorText && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{errorText}</p>}
-          <Button type="submit" name="intent" value="post" disabled={iceInvalid || pending}>{pending ? t.saving : t.validate}</Button>
-          <Button type="submit" name="intent" value="draft" variant="secondary" disabled={iceInvalid || pending}>{t.save}</Button>
+          <Button type="submit" name="intent" value="post" disabled={iceInvalid || pending}>{pending ? t.saving : (labels?.validate ?? t.validate)}</Button>
+          <Button type="submit" name="intent" value="draft" variant="secondary" disabled={iceInvalid || pending}>{labels?.save ?? t.save}</Button>
         </div>
       </Card>
     </form>
