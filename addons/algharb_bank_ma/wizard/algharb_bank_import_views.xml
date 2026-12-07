@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="algharb_bank_import_view_form" model="ir.ui.view">
+        <field name="name">algharb.bank.import.form</field>
+        <field name="model">algharb.bank.import</field>
+        <field name="arch" type="xml">
+            <form string="Import a bank statement">
+                <p class="text-muted">
+                    CSV file downloaded from your online banking. Operations already imported are skipped.
+                </p>
+                <group>
+                    <field name="journal_id" options="{'no_create': True}"/>
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="algharb_bank_import_action" model="ir.actions.act_window">
+        <field name="name">Import a bank statement</field>
+        <field name="res_model">algharb.bank.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="algharb_bank_import_menu" name="Import Bank Statement" parent="account.menu_finance_entries"
+              action="algharb_bank_import_action" sequence="90" groups="account.group_account_basic"/>
+</odoo>

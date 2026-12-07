@@ -293,5 +293,44 @@
       "customer": "Enter the supplier's name.",
       "generic": "Odoo refused the bill:"
     }
+  },
+  "bank": {
+    "title": "Bank reconciliation",
+    "intro": "Import the statement downloaded from your online banking, then match each operation with its invoice or bill.",
+    "journal": "Bank account",
+    "importTitle": "Import a statement",
+    "file": "CSV file",
+    "fileHelp": "Any Moroccan bank export: date, label and amount (or debit and credit) columns.",
+    "import": "Import",
+    "importing": "Importing…",
+    "imported": "{created} operations imported, {skipped} already there.",
+    "toReconcile": "To reconcile ({count})",
+    "nothingLeft": "Every operation is reconciled.",
+    "reconciled": "Recently reconciled",
+    "noneReconciled": "Nothing reconciled yet.",
+    "moneyIn": "Money in",
+    "moneyOut": "Money out",
+    "left": "{amount} left",
+    "suggestions": "Suggested matches",
+    "noSuggestion": "No invoice or bill with this amount or name.",
+    "exact": "Exact amount",
+    "due": "due {date}",
+    "match": "Match",
+    "matching": "Matching…",
+    "bankFees": "Bank fees",
+    "search": "Search another invoice or bill",
+    "searchPlaceholder": "Number, partner or reference",
+    "searchButton": "Search",
+    "noResult": "Nothing found.",
+    "undo": "Undo",
+    "bookedAs": "Booked on account {accounts}",
+    "matchedBanner": "Operation reconciled.",
+    "undoneBanner": "Reconciliation undone.",
+    "errors": {
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "file": "Choose a CSV file of at most 1 MB.",
+      "choose": "Choose a document to match.",
+      "generic": "Odoo refused the action:"
+    }
   }
 }

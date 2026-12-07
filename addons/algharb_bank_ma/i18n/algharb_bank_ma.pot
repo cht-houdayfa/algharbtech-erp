@@ -1,0 +1,195 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_bank_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 09:47+0000\n"
+"PO-Revision-Date: 2026-12-07 09:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/wizard/algharb_bank_import.py:0
+msgid "%(created)s operations imported, %(skipped)s already there."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "An amount could not be read: %s"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__journal_id
+msgid "Bank Journal"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model,name:algharb_bank_ma.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/wizard/algharb_bank_import.py:0
+msgid "Bank operations"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model_terms:ir.ui.view,arch_db:algharb_bank_ma.algharb_bank_import_view_form
+msgid ""
+"CSV file downloaded from your online banking. Operations already imported "
+"are skipped."
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model_terms:ir.ui.view,arch_db:algharb_bank_ma.algharb_bank_import_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "Choose a bank or cash journal."
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__filename
+msgid "Filename"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,help:algharb_bank_ma.field_account_bank_statement_line__algharb_import_key
+msgid ""
+"Fingerprint of the bank file row this line was imported from; importing it "
+"again adds nothing."
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model_terms:ir.ui.view,arch_db:algharb_bank_ma.algharb_bank_import_view_form
+msgid "Import"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.ui.menu,name:algharb_bank_ma.algharb_bank_import_menu
+msgid "Import Bank Statement"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_account_bank_statement_line__algharb_import_key
+msgid "Import Key"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.actions.act_window,name:algharb_bank_ma.algharb_bank_import_action
+#: model_terms:ir.ui.view,arch_db:algharb_bank_ma.algharb_bank_import_view_form
+msgid "Import a bank statement"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model,name:algharb_bank_ma.model_algharb_bank_import
+msgid "Import a bank statement file"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "No account %s in the chart of accounts."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid ""
+"No header row with a date, a label and an amount (or debit and credit) was "
+"found."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "Nothing is left to reconcile on this bank operation."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "Only operations in the company currency can be reconciled here."
+msgstr ""
+
+#. module: algharb_bank_ma
+#: model:ir.model.fields,field_description:algharb_bank_ma.field_algharb_bank_import__file
+msgid "Statement File (CSV)"
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid ""
+"The file encoding is not supported. Export it again as CSV (UTF-8 or "
+"Windows)."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "The file has no bank operation."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "These entries cannot be matched with this bank operation."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/models/account_bank_statement_line.py:0
+msgid "This bank operation is already reconciled."
+msgstr ""
+
+#. module: algharb_bank_ma
+#. odoo-python
+#: code:addons/algharb_bank_ma/wizard/algharb_bank_import.py:0
+msgid "journal_id"
+msgstr ""
