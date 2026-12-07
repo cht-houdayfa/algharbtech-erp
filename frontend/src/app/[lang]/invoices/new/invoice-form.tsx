@@ -11,13 +11,16 @@ type FormAction = (state: InvoiceFormState, form: FormData) => Promise<InvoiceFo
 /** Labels a quotation form uses instead of the invoice ones. */
 export type FormLabels = { validate: string; save: string; date: string; dueDate: string; errors?: Record<string, string> };
 
-type Line = { id: number; description: string; qty: number; price: number; vat: number };
+type Nature = "goods" | "services";
+type Line = { id: number; description: string; qty: number; price: number; vat: number; nature: Nature };
 
-export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels }: {
+/** Customer invoice and quotation form; with `bill` labels it becomes the vendor bill form. */
+export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill }: {
   t: Dictionary["invoice"]; locale: Locale; today: string; due: string; action?: FormAction; labels?: FormLabels;
+  bill?: Dictionary["bills"];
 }) {
   const [ice, setIce] = useState("");
-  const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2 }]);
+  const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2, nature: "goods" }]);
   const iceInvalid = ice.length > 0 && !/^\d{15}$/.test(ice);
 
   const update = (id: number, patch: Partial<Line>) => setLines((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)));
@@ -42,14 +45,20 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
             </Field>
             <Field label={labels?.date ?? t.date}><input name="date" type="date" className={inputClass} defaultValue={today} /></Field>
             <Field label={labels?.dueDate ?? t.dueDate}><input name="dueDate" type="date" className={inputClass} defaultValue={due} /></Field>
+            {bill && (
+              <Field label={bill.supplierRef}>
+                <input name="ref" maxLength={64} className={inputClass} dir="ltr" placeholder={bill.supplierRefPlaceholder} />
+              </Field>
+            )}
           </div>
+          {bill && <p className="mt-3 text-xs text-ink-500">{bill.deductionHint}</p>}
         </Card>
 
         <Card>
           <h2 className="mb-4 font-semibold">{t.lines}</h2>
           <div className="flex flex-col gap-3">
             {lines.map((l) => (
-              <div key={l.id} className="grid grid-cols-2 items-end gap-3 border-b border-sand-100 pb-3 sm:grid-cols-[2fr_0.7fr_1fr_0.9fr_1fr_auto]">
+              <div key={l.id} className={`grid grid-cols-2 items-end gap-3 border-b border-sand-100 pb-3 ${bill ? "sm:grid-cols-[1.7fr_0.5fr_0.9fr_1fr_0.8fr_0.9fr_auto]" : "sm:grid-cols-[2fr_0.7fr_1fr_0.9fr_1fr_auto]"}`}>
                 <Field label={t.description}>
                   <input className={inputClass} value={l.description} onChange={(e) => update(l.id, { description: e.target.value })} />
                 </Field>
@@ -59,6 +68,14 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
                 <Field label={t.unitPrice}>
                   <input type="number" min={0} step="0.01" className={inputClass} value={l.price} onChange={(e) => update(l.id, { price: Number(e.target.value) })} />
                 </Field>
+                {bill && (
+                  <Field label={bill.nature}>
+                    <select className={inputClass} value={l.nature} onChange={(e) => update(l.id, { nature: e.target.value as Nature })}>
+                      <option value="goods">{bill.goods}</option>
+                      <option value="services">{bill.services}</option>
+                    </select>
+                  </Field>
+                )}
                 <Field label={t.vat}>
                   <select className={inputClass} value={l.vat} onChange={(e) => update(l.id, { vat: Number(e.target.value) })}>
                     {VAT_RATES.map((r) => <option key={r} value={r}>{r === 0 ? t.exempt : `${r * 100}%`}</option>)}
@@ -73,7 +90,7 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
             ))}
           </div>
           <Button type="button" variant="secondary" className="mt-4"
-            onClick={() => setLines((ls) => [...ls, { id: Math.max(0, ...ls.map((x) => x.id)) + 1, description: "", qty: 1, price: 0, vat: 0.2 }])}>
+            onClick={() => setLines((ls) => [...ls, { id: Math.max(0, ...ls.map((x) => x.id)) + 1, description: "", qty: 1, price: 0, vat: 0.2, nature: "goods" }])}>
             + {t.addLine}
           </Button>
         </Card>

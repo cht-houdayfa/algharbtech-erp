@@ -8,6 +8,14 @@ MA_STANDARD_SALE_TAXES = {
     0: "vat_out_0_30",
 }
 
+# Purchase taxes the frontend offers, by nature of the purchase and rate. Their codes are the
+# lines of the deduction statement (140 services, 146/150 goods other than fixed assets).
+MA_STANDARD_PURCHASE_TAXES = {
+    ("goods", 20): "vat_in_20_146",
+    ("goods", 10): "vat_in_10_150",
+    ("services", 20): "vat_in_20_140",
+    ("services", 10): "vat_in_10_153",
+}
 
 # Latin journal codes, so invoice numbers (e.g. FAC/2026/00001) stay valid for
 # DGI e-invoicing even when the installing user works in Arabic.
@@ -21,6 +29,7 @@ class AccountChartTemplate(models.AbstractModel):
         result = super()._post_load_data(template_code, company, template_data)
         if template_code == "ma":
             company._algharb_activate_ma_sale_taxes()
+            company._algharb_activate_ma_purchase_taxes()
             self._algharb_latin_journal_codes(company)
         return result
 

@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import type { MoveKind } from "@/lib/invoice-query";
 import type { Journal } from "@/lib/invoices";
 import { recordPayment, validateInvoice, type ActionState } from "./actions";
 
@@ -15,26 +16,28 @@ function ErrorText({ t, error }: { t: T; error?: string }) {
   return <p role="alert" className="text-sm text-danger-700">{known[error] ?? `${t.errors.generic} ${error}`}</p>;
 }
 
-export function ValidateButton({ t, locale, id }: { t: T; locale: Locale; id: number }) {
+export function ValidateButton({ t, locale, id, kind }: { t: T; locale: Locale; id: number; kind: MoveKind }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(validateInvoice, {});
   return (
     <form action={action} className="flex flex-col items-end gap-2">
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="kind" value={kind} />
       <Button disabled={pending}>{pending ? t.validating : t.validate}</Button>
       <ErrorText t={t} error={state.error} />
     </form>
   );
 }
 
-export function PaymentForm({ t, locale, id, residual, today, journals }: {
-  t: T; locale: Locale; id: number; residual: number; today: string; journals: Journal[];
+export function PaymentForm({ t, locale, id, kind, residual, today, journals }: {
+  t: T; locale: Locale; id: number; kind: MoveKind; residual: number; today: string; journals: Journal[];
 }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(recordPayment, {});
   return (
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="kind" value={kind} />
       <Field label={t.amount}>
         <input name="amount" type="number" min={0.01} step="0.01" required defaultValue={residual.toFixed(2)} dir="ltr" className={inputClass} />
       </Field>

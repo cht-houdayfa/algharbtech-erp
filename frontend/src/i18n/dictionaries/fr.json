@@ -263,5 +263,35 @@
       "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
       "generic": "Odoo a refusé l'action :"
     }
+  },
+  "bills": {
+    "title": "Factures fournisseurs",
+    "newBill": "Nouvelle facture fournisseur",
+    "newTitle": "Nouvelle facture fournisseur",
+    "search": "Numéro, fournisseur ou réf. fournisseur",
+    "count": "{count} factures fournisseurs",
+    "empty": "Aucune facture fournisseur ne correspond.",
+    "back": "Toutes les factures fournisseurs",
+    "notFound": "Cette facture fournisseur n'existe pas ou vous n'y avez pas accès.",
+    "draftNumber": "Brouillon",
+    "supplier": "Fournisseur",
+    "supplierPlaceholder": "Raison sociale du fournisseur",
+    "supplierRef": "N° facture fournisseur",
+    "supplierRefPlaceholder": "Tel qu'imprimé sur la facture du fournisseur",
+    "date": "Date de facture",
+    "lines": "Lignes de la facture",
+    "nature": "Nature",
+    "goods": "Biens",
+    "services": "Services",
+    "noVat": "Sans TVA",
+    "sampleLine": "Fournitures de bureau",
+    "validate": "Valider la facture",
+    "validated": "Facture fournisseur {name} validée.",
+    "journal": "Payé depuis",
+    "deductionHint": "L'ICE et le numéro de facture du fournisseur alimentent le relevé des déductions de TVA (SIMPL-TVA).",
+    "errors": {
+      "customer": "Saisissez le nom du fournisseur.",
+      "generic": "Odoo a refusé la facture :"
+    }
   }
 }
