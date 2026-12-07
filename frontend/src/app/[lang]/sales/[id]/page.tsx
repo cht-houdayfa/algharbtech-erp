@@ -7,7 +7,7 @@ import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { formatDate, formatMAD } from "@/lib/format";
+import { formatDate, formatMAD, formatQty } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { getOrder } from "@/lib/sales";
 import { requireSession } from "@/lib/session";
@@ -25,6 +25,7 @@ export default async function OrderPage({ params }: { params: Params }) {
       <Suspense>
         <CreatedBanner template={dict.sales.created} />
         <CreatedBanner template={dict.sales.confirmed} param="confirmed" />
+        <CreatedBanner template={dict.sales.delivered} param="delivered" />
       </Suspense>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
         <OrderView dict={dict} locale={locale} params={params} />
@@ -131,6 +132,42 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
         </Card>
       </div>
 
+      <div className="flex flex-col gap-6">
+      {order.deliveries.length > 0 && (
+        <Card>
+          <div className="mb-3 flex items-start justify-between gap-3">
+            <h2 className="font-semibold">{t.deliveries}</h2>
+            {order.deliveries.some((d) => d.state !== "done" && d.state !== "cancel") && (
+              <OrderAction t={t} locale={locale} id={order.id} kind="deliver" variant="secondary" />
+            )}
+          </div>
+          <ul className="flex flex-col gap-4 text-sm">
+            {order.deliveries.map((d) => (
+              <li key={d.id}>
+                <p className="mb-2 flex items-center justify-between gap-3">
+                  <span className="font-medium"><bdi>{d.name}</bdi></span>
+                  <Badge tone={d.state === "done" ? "success" : d.state === "cancel" ? "neutral" : "warning"}>
+                    {(t.deliveryStates as Record<string, string>)[d.state] ?? d.state}
+                  </Badge>
+                </p>
+                <ul className="flex flex-col gap-1 text-ink-500">
+                  {d.lines.map((l, i) => (
+                    <li key={i} className="flex justify-between gap-3">
+                      <span>{l.product}</span>
+                      <span className="tabular-nums">
+                        <bdi>{formatQty(d.state === "done" ? l.done : l.qty, locale)} {l.uom}</bdi>
+                        {d.state !== "done" && l.available < l.qty && (
+                          <span className="ms-2 text-danger-700">{t.shortStock.replace("{qty}", formatQty(l.available, locale))}</span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       <Card className="h-fit">
         <h2 className="mb-3 font-semibold">{t.invoices}</h2>
         {order.invoices.length === 0 ? (
@@ -151,6 +188,7 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
           </ul>
         )}
       </Card>
+      </div>
     </div>
   );
 }

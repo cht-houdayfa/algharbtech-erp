@@ -14,10 +14,21 @@ export type SaleRow = {
 export type SaleList = { source: "odoo" | "demo"; rows: SaleRow[]; total: number };
 export type SaleLine = { kind: "product" | "section" | "note"; name: string; qty: number; price: number; taxes: string; subtotal: number };
 export type SaleInvoice = { id: number; number: string; total: number; status: InvoiceStatus };
+export type DeliveryLine = { product: string; qty: number; done: number; available: number; uom: string };
+export type Delivery = { id: number; name: string; state: string; date: string | false; lines: DeliveryLine[] };
 export type SaleDetail = SaleRow & {
   source: "odoo" | "demo"; ice: string | null; validity: string | null; ref: string | null;
-  untaxed: number; tax: number; lines: SaleLine[]; invoices: SaleInvoice[];
+  untaxed: number; tax: number; lines: SaleLine[]; invoices: SaleInvoice[]; deliveries: Delivery[];
 };
+
+/** Deliveries come from the algharb_sale_stock_ma bridge; without the stock app installed there are none. */
+async function deliveries(key: string, id: number, locale: Locale): Promise<Delivery[]> {
+  try {
+    return await odoo<Delivery[]>(key, "sale.order", "algharb_deliveries", { ids: [id] }, locale);
+  } catch {
+    return [];
+  }
+}
 
 type Many2one = [number, string] | false;
 type Order = {
@@ -63,7 +74,7 @@ export async function getOrder(locale: Locale, key: string | null, id: number, n
     limit: 1,
   }, locale);
   if (!order) return null;
-  const [lines, partner, moves] = await Promise.all([
+  const [lines, partner, moves, shipped] = await Promise.all([
     odoo<OrderLine[]>(key, "sale.order.line", "search_read", {
       domain: [["order_id", "=", id]],
       fields: ["name", "product_uom_qty", "price_unit", "price_subtotal", "tax_ids", "display_type"],
@@ -77,6 +88,7 @@ export async function getOrder(locale: Locale, key: string | null, id: number, n
         ids: order.invoice_ids, fields: ["name", "amount_total", "state", "payment_state", "invoice_date_due"],
       })
       : Promise.resolve([]),
+    order.state === "sale" ? deliveries(key, id, locale) : Promise.resolve([]),
   ]);
   const taxIds = [...new Set(lines.flatMap((l) => l.tax_ids))];
   const taxes = taxIds.length
@@ -97,6 +109,7 @@ export async function getOrder(locale: Locale, key: string | null, id: number, n
     invoices: moves.filter((m) => m.state !== "cancel").map((m) => ({
       id: m.id, number: m.name && m.name !== "/" ? m.name : "", total: m.amount_total, status: invoiceStatus(m, today),
     })),
+    deliveries: shipped,
   };
 }
 
@@ -134,5 +147,6 @@ function demoDetail(id: number): SaleDetail | null {
     ...row(o), source: "demo", ice: "001525478000042", validity: null, ref: null,
     untaxed, tax: o.amount_total - untaxed, lines,
     invoices: o.invoice_status === "invoiced" ? [{ id: 3, number: "FAC/2026/0410", total: o.amount_total, status: "overdue" }] : [],
+    deliveries: [],
   };
 }

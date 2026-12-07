@@ -1,0 +1,44 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_sale_stock_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 12:44+0000\n"
+"PO-Revision-Date: 2026-12-07 12:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_sale_stock_ma
+#: model:ir.model.fields,field_description:algharb_sale_stock_ma.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: algharb_sale_stock_ma
+#: model:ir.model.fields,field_description:algharb_sale_stock_ma.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_sale_stock_ma
+#: model:ir.model,name:algharb_sale_stock_ma.model_sale_order
+msgid "Sales Order"
+msgstr "Bon de commande"
+
+#. module: algharb_sale_stock_ma
+#. odoo-python
+#: code:addons/algharb_sale_stock_ma/models/sale_order.py:0
+msgid "The delivery needs a decision in Odoo (%s)."
+msgstr "La livraison demande une décision dans Odoo (%s)."
+
+#. module: algharb_sale_stock_ma
+#. odoo-python
+#: code:addons/algharb_sale_stock_ma/models/sale_order.py:0
+msgid "There is nothing left to deliver on this order."
+msgstr "Il ne reste rien à livrer sur cette commande."

@@ -6,13 +6,17 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatMAD, VAT_RATES } from "@/lib/format";
 import { createInvoice, type InvoiceFormState } from "./actions";
+import { ProductInput } from "./product-input";
 
 type FormAction = (state: InvoiceFormState, form: FormData) => Promise<InvoiceFormState>;
 /** Labels a quotation form uses instead of the invoice ones. */
 export type FormLabels = { validate: string; save: string; date: string; dueDate: string; errors?: Record<string, string> };
 
 type Nature = "goods" | "services";
-type Line = { id: number; description: string; qty: number; price: number; vat: number; nature: Nature };
+type Line = { id: number; description: string; qty: number; price: number; vat: number; nature: Nature; productId?: number };
+
+/** The listed rate closest to a product's VAT (products may carry other rates). */
+const nearestRate = (vat: number) => VAT_RATES.reduce((best, r) => (Math.abs(r - vat) < Math.abs(best - vat) ? r : best), VAT_RATES[0]);
 
 /** Customer invoice and quotation form; with `bill` labels it becomes the vendor bill form. */
 export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill }: {
@@ -60,7 +64,12 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
             {lines.map((l) => (
               <div key={l.id} className={`grid grid-cols-2 items-end gap-3 border-b border-sand-100 pb-3 ${bill ? "sm:grid-cols-[1.7fr_0.5fr_0.9fr_1fr_0.8fr_0.9fr_auto]" : "sm:grid-cols-[2fr_0.7fr_1fr_0.9fr_1fr_auto]"}`}>
                 <Field label={t.description}>
-                  <input className={inputClass} value={l.description} onChange={(e) => update(l.id, { description: e.target.value })} />
+                  <ProductInput t={t} locale={locale} usage={bill ? "purchase" : "sale"} value={l.description} linked={Boolean(l.productId)}
+                    onText={(description) => update(l.id, { description, productId: undefined })}
+                    onPick={(p) => update(l.id, {
+                      description: p.name, productId: p.id, price: p.price, nature: p.nature,
+                      ...(p.vat === null ? {} : { vat: nearestRate(p.vat) }),
+                    })} />
                 </Field>
                 <Field label={t.qty}>
                   <input type="number" min={0} className={inputClass} value={l.qty} onChange={(e) => update(l.id, { qty: Number(e.target.value) })} />

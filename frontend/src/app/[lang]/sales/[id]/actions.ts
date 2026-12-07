@@ -45,3 +45,16 @@ export async function invoiceOrder(_prev: ActionState, form: FormData): Promise<
   // The new invoice is a draft: its page lets the user check and validate it.
   redirect(`/${ctx.lang}/invoices/${invoiceId}`);
 }
+
+export async function deliverOrder(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const ctx = await context(form);
+  if (!ctx) return { error: "Invalid request." };
+  if (!ctx.key) return { error: "demo" };
+  let names: string[];
+  try {
+    names = await odoo<string[]>(ctx.key, "sale.order", "algharb_validate_delivery", { ids: [ctx.id] }, ctx.lang);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+  redirect(`/${ctx.lang}/sales/${ctx.id}?delivered=${encodeURIComponent(names.join(", "))}`);
+}

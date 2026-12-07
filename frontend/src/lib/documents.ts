@@ -4,7 +4,7 @@ import { odoo, OdooError } from "./odoo";
 // Shared by the invoice and quotation forms: lines typed in the frontend, the customer, the 2026 sale taxes.
 
 export type Nature = "goods" | "services";
-export type LineInput = { description: string; qty: number; price: number; vat: number; nature?: Nature };
+export type LineInput = { description: string; qty: number; price: number; vat: number; nature?: Nature; productId?: number };
 export type DocumentInput = {
   customer: string; ice: string; ref: string; date: string; dueDate: string; post: boolean; lines: LineInput[];
 };
@@ -27,7 +27,9 @@ export function readDocumentForm(form: FormData): { error: string } | DocumentIn
   }
   if (!customer) return { error: "customer" };
   if (ice && !ICE.test(ice)) return { error: "ice" };
-  lines = (Array.isArray(lines) ? lines : []).filter((l) => l?.description?.trim() && Number(l.qty) > 0);
+  lines = (Array.isArray(lines) ? lines : [])
+    .filter((l) => l?.description?.trim() && Number(l.qty) > 0)
+    .map((l) => ({ ...l, productId: Number.isInteger(l.productId) && Number(l.productId) > 0 ? l.productId : undefined }));
   if (!lines.length) return { error: "lines" };
   return {
     customer, ice, ref, post: form.get("intent") === "post", lines,

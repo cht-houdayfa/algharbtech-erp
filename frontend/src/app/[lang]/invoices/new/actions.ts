@@ -31,6 +31,7 @@ export async function createInvoice(_prev: InvoiceFormState, form: FormData): Pr
         invoice_date: input.date || false,
         invoice_date_due: input.dueDate || false,
         invoice_line_ids: input.lines.map((l) => [0, 0, {
+          ...(l.productId ? { product_id: l.productId } : {}),
           name: l.description.trim(),
           quantity: l.qty,
           price_unit: l.price,

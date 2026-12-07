@@ -92,7 +92,11 @@
       "lines": "Ajoutez au moins une ligne avec une désignation et une quantité.",
       "demo": "Odoo n'est pas connecté : cet écran est en mode démonstration.",
       "generic": "Odoo a refusé la facture :"
-    }
+    },
+    "productSearch": "Tapez un nom ou un code pour choisir un article",
+    "inStock": "{qty} en stock",
+    "linked": "Article",
+    "unlink": "Délier l'article"
   },
   "ds": {
     "title": "Design system",
@@ -262,6 +266,19 @@
     "errors": {
       "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
       "generic": "Odoo a refusé l'action :"
+    },
+    "deliveries": "Livraisons",
+    "deliver": "Livrer",
+    "delivering": "Livraison…",
+    "delivered": "Livraison {name} validée : stock mis à jour.",
+    "shortStock": "seulement {qty} en stock",
+    "deliveryStates": {
+      "draft": "Brouillon",
+      "waiting": "En attente",
+      "confirmed": "En attente de stock",
+      "assigned": "Prête",
+      "done": "Livrée",
+      "cancel": "Annulée"
     }
   },
   "bills": {
