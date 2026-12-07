@@ -4,7 +4,9 @@ from datetime import date
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from ..lib.ma_payroll import FAMILY_MAX_PERSONS, build_gross, compute_payslip, seniority_rate, seniority_years
+from ..lib.ma_payroll import (
+    FAMILY_MAX_PERSONS, build_gross, compute_payslip, declared_days, seniority_rate, seniority_years,
+)
 
 _RESULT_FIELDS = (
     "cnss_employee",
@@ -64,6 +66,20 @@ class AlgharbPayslip(models.Model):
         help="Allowances outside CNSS, AMO and IR within their legal caps, e.g. transport 500 MAD a month "
         "(750 outside the urban area), meal vouchers, representation for managers.",
     )
+    paid_leave_days = fields.Float(
+        string="Paid Leave Days", tracking=True,
+        help="Paid time off taken in the period (annual leave, family events...). The salary is maintained.",
+    )
+    unpaid_hours = fields.Float(
+        string="Unpaid Absence", tracking=True,
+        help="Hours of unpaid leave or unjustified absence, withheld at the base salary / 191 h.",
+    )
+    sick_hours = fields.Float(
+        string="Sick Leave", tracking=True,
+        help="Hours of sick leave not maintained by the employer. They are withheld like an unpaid "
+        "absence; the CNSS pays daily allowances from the 4th day of the sick leave.",
+    )
+    absence_amount = fields.Monetary(string="Absence Withheld", compute="_compute_gross", store=True)
     overtime_amount = fields.Monetary(string="Overtime", compute="_compute_gross", store=True)
     seniority_amount = fields.Monetary(string="Seniority Bonus", compute="_compute_gross", store=True)
     gross = fields.Monetary(string="Gross Salary", compute="_compute_gross", store=True)
@@ -111,14 +127,15 @@ class AlgharbPayslip(models.Model):
             slip.name = " - ".join(filter(None, [slip.employee_id.name, period]))
 
     @api.depends("base_salary", "seniority_rate", "overtime_hours_25", "overtime_hours_50",
-                 "overtime_hours_100", "bonuses")
+                 "overtime_hours_100", "bonuses", "unpaid_hours", "sick_hours")
     def _compute_gross(self):
         for slip in self:
             result = build_gross(
                 slip.base_salary, slip.seniority_rate,
                 {"25": slip.overtime_hours_25, "50": slip.overtime_hours_50, "100": slip.overtime_hours_100},
-                slip.bonuses,
+                slip.bonuses, slip.unpaid_hours + slip.sick_hours,
             )
+            slip.absence_amount = float(result.absence)
             slip.overtime_amount = float(result.overtime)
             slip.seniority_amount = float(result.seniority)
             slip.gross = float(result.gross)
@@ -134,8 +151,10 @@ class AlgharbPayslip(models.Model):
             slip.total_cost = float(result.gross + result.employer_charges) + slip.allowances_exempt
 
     @api.model
-    def _employee_inputs(self, employee, date_to=None):
+    def _employee_inputs(self, employee, date_to=None, date_from=None):
         """Base wage, seniority rate and dependents from the employee's current contract version.
+
+        Other modules extend it, e.g. to read the time off of the period.
 
         The wage is only readable by HR managers, who are the only users allowed
         to manage payslips, so sudo() just avoids field-level group checks.
@@ -153,7 +172,11 @@ class AlgharbPayslip(models.Model):
     @api.onchange("employee_id")
     def _onchange_employee_id(self):
         if self.employee_id:
-            self.update(self._employee_inputs(self.employee_id, self.date_to))
+            self.update(self._employee_inputs(self.employee_id, self.date_to, self.date_from))
+
+    @api.onchange("unpaid_hours", "sick_hours")
+    def _onchange_absence(self):
+        self.cnss_days = declared_days(self.unpaid_hours + self.sick_hours)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -161,18 +184,21 @@ class AlgharbPayslip(models.Model):
             if vals.get("employee_id"):
                 employee = self.env["hr.employee"].browse(vals["employee_id"])
                 date_to = fields.Date.to_date(vals.get("date_to"))
-                for key, value in self._employee_inputs(employee, date_to).items():
+                date_from = fields.Date.to_date(vals.get("date_from"))
+                for key, value in self._employee_inputs(employee, date_to, date_from).items():
                     vals.setdefault(key, value)
         return super().create(vals_list)
 
     @api.constrains("base_salary", "bonuses", "allowances_exempt", "overtime_hours_25", "overtime_hours_50",
-                    "overtime_hours_100", "seniority_rate", "dependents", "cnss_days", "date_from", "date_to")
+                    "overtime_hours_100", "paid_leave_days", "unpaid_hours", "sick_hours", "seniority_rate",
+                    "dependents", "cnss_days", "date_from", "date_to")
     def _check_values(self):
         for slip in self:
             amounts = (slip.base_salary, slip.bonuses, slip.allowances_exempt, slip.overtime_hours_25,
-                       slip.overtime_hours_50, slip.overtime_hours_100)
+                       slip.overtime_hours_50, slip.overtime_hours_100, slip.paid_leave_days,
+                       slip.unpaid_hours, slip.sick_hours)
             if any(a < 0 for a in amounts):
-                raise ValidationError(self.env._("Salary amounts and overtime hours cannot be negative."))
+                raise ValidationError(self.env._("Salary amounts, hours and days cannot be negative."))
             if not 0 <= slip.seniority_rate <= 0.25:
                 raise ValidationError(self.env._("The seniority bonus rate must be between 0% and 25%."))
             if not 0 <= slip.dependents <= FAMILY_MAX_PERSONS:
@@ -220,7 +246,7 @@ class AlgharbPayslip(models.Model):
         ]).employee_id
         vals_list = []
         for employee in employees - existing:
-            inputs = self._employee_inputs(employee, date_to)
+            inputs = self._employee_inputs(employee, date_to, date_from)
             if inputs["base_salary"] <= 0:
                 continue
             vals_list.append({

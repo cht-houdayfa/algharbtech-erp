@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edit_holiday_status_form_payroll_ma" model="ir.ui.view">
+        <field name="name">hr.leave.type.form.payroll.ma</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <field name="time_type" position="after">
+                <field name="ma_payroll_treatment" groups="hr.group_hr_manager"/>
+            </field>
+        </field>
+    </record>
+</odoo>

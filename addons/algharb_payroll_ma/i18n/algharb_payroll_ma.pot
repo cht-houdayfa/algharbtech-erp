@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:04+0000\n"
-"PO-Revision-Date: 2026-12-07 07:04+0000\n"
+"POT-Creation-Date: 2026-12-07 07:18+0000\n"
+"PO-Revision-Date: 2026-12-07 07:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -25,6 +25,11 @@ msgstr ""
 msgid ""
 "5% after 2 years of service, 10% after 5, 15% after 12, 20% after 20 and 25%"
 " after 25 (Labour Code art. 350). Filled from the employee's seniority date."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_employee_form_inherit_payroll_ma
+msgid "<span>days a year</span>"
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -84,6 +89,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__employer_amo
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "AMO (employer)"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__absence_amount
+msgid "Absence Withheld"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Absence Withheld ("
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -591,6 +606,21 @@ msgid "Has Message"
 msgstr ""
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__sick_hours
+msgid ""
+"Hours of sick leave not maintained by the employer. They are withheld like "
+"an unpaid absence; the CNSS pays daily allowances from the 4th day of the "
+"sick leave."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__unpaid_hours
+msgid ""
+"Hours of unpaid leave or unjustified absence, withheld at the base salary / "
+"191 h."
+msgstr ""
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__overtime_hours_50
 msgid ""
 "Hours on a working day between 21:00 and 6:00, or on the weekly rest day by "
@@ -703,6 +733,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__write_date
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip_generate__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__ma_annual_leave_days
+msgid "Legal Annual Leave"
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -933,6 +968,26 @@ msgid "Overtime +50%"
 msgstr ""
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__paid_leave_days
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Paid Leave Days"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_hr_employee__ma_annual_leave_days
+msgid ""
+"Paid leave per full year of service under the Labour Code: 1.5 working days "
+"a month (2 under 18) plus 1.5 days per 5 years of service, 30 days at most."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__paid_leave_days
+msgid ""
+"Paid time off taken in the period (annual leave, family events...). The "
+"salary is maintained."
+msgstr ""
+
+#. module: algharb_payroll_ma
 #: model:ir.ui.menu,name:algharb_payroll_ma.menu_payroll_root
 msgid "Payroll"
 msgstr ""
@@ -1029,7 +1084,7 @@ msgstr ""
 #. module: algharb_payroll_ma
 #. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
-msgid "Salary amounts and overtime hours cannot be negative."
+msgid "Salary amounts, hours and days cannot be negative."
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -1060,6 +1115,11 @@ msgstr ""
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__sequence
 msgid "Sequence"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__sick_hours
+msgid "Sick Leave"
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -1145,6 +1205,11 @@ msgid "The seniority bonus rate must be between 0% and 25%."
 msgstr ""
 
 #. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_payslip_form
+msgid "Time Off"
+msgstr ""
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__date_to
 msgid "To"
 msgstr ""
@@ -1163,6 +1228,11 @@ msgstr ""
 #. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_ir_declaration_form
 msgid "Totals"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__unpaid_hours
+msgid "Unpaid Absence"
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -1243,6 +1313,11 @@ msgstr ""
 #. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_employee_form_inherit_payroll_ma
 msgid "e.g. BENNANI SALMA"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "h)"
 msgstr ""
 
 #. module: algharb_payroll_ma

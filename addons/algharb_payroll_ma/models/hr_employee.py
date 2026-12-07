@@ -1,5 +1,7 @@
 from odoo import fields, models
 
+from ..lib.ma_payroll import annual_leave_days, seniority_years
+
 
 class HrEmployee(models.Model):
     _inherit = "hr.employee"
@@ -15,6 +17,20 @@ class HrEmployee(models.Model):
         groups="hr.group_hr_user",
         help="Start of the service counted for the seniority bonus. Empty: the start of the first contract.",
     )
+    ma_annual_leave_days = fields.Float(
+        string="Legal Annual Leave",
+        compute="_compute_ma_annual_leave_days",
+        groups="hr.group_hr_user",
+        help="Paid leave per full year of service under the Labour Code: 1.5 working days a month "
+        "(2 under 18) plus 1.5 days per 5 years of service, 30 days at most.",
+    )
+
+    def _compute_ma_annual_leave_days(self):
+        today = fields.Date.context_today(self)
+        for employee in self:
+            years = seniority_years(employee._algharb_seniority_start(), today)
+            minor = bool(employee.birthday) and seniority_years(employee.birthday, today) < 18
+            employee.ma_annual_leave_days = float(annual_leave_days(years, minor))
 
     def _algharb_seniority_start(self):
         self.ensure_one()

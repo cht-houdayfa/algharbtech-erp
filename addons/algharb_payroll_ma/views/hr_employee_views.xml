@@ -8,6 +8,11 @@
             <field name="ssnid" position="after">
                 <field name="ma_cnss_name" placeholder="e.g. BENNANI SALMA"/>
                 <field name="ma_seniority_date"/>
+                <label for="ma_annual_leave_days"/>
+                <div class="o_row">
+                    <field name="ma_annual_leave_days" class="oe_inline"/>
+                    <span>days a year</span>
+                </div>
             </field>
         </field>
     </record>

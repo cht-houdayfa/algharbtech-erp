@@ -129,21 +129,49 @@ class Gross:
     bonuses: Decimal
     gross: Decimal  # subject to CNSS, AMO and IR
     hourly_rate: Decimal
+    absence: Decimal = D("0")  # unpaid absence withheld from the base salary
 
 
-def build_gross(base, seniority_rate_value=0, overtime_hours=None, bonuses=0) -> Gross:
+def build_gross(base, seniority_rate_value=0, overtime_hours=None, bonuses=0, absence_hours=0) -> Gross:
     """Taxable gross of the month.
 
     overtime_hours: {"25": h, "50": h, "100": h} for the +25 %, +50 % and +100 %
     majorations. The hourly rate is the base salary / 191 h. The seniority bonus
-    applies to the base salary and the overtime (art. 353), not to other bonuses.
+    applies to the base salary actually paid and the overtime (art. 353), not to
+    other bonuses. absence_hours (unpaid leave, unjustified absence, sick leave
+    not maintained by the employer) are withheld at the hourly rate.
     """
     base = D(str(base or 0))
     hourly = base / MONTHLY_HOURS
+    absence = min(_r(hourly * D(str(absence_hours or 0))), _r(base))
     overtime = D("0")
     for key, hours in (overtime_hours or {}).items():
         overtime += hourly * OVERTIME_RATES[key] * D(str(hours or 0))
     overtime = _r(overtime)
-    seniority = _r((base + overtime) * D(str(seniority_rate_value or 0)))
+    paid_base = _r(base) - absence
+    seniority = _r((paid_base + overtime) * D(str(seniority_rate_value or 0)))
     bonuses = _r(D(str(bonuses or 0)))
-    return Gross(_r(base), overtime, seniority, bonuses, _r(base) + overtime + seniority + bonuses, _r(hourly))
+    return Gross(_r(base), overtime, seniority, bonuses, paid_base + overtime + seniority + bonuses, _r(hourly),
+                 absence)
+
+
+# ------------------------------------------------------------ congés et absences
+CNSS_MONTH_DAYS = 26
+HOURS_PER_DAY = MONTHLY_HOURS / CNSS_MONTH_DAYS  # 7.35 h, 44 h over 6 days
+ANNUAL_LEAVE_PER_MONTH = D("1.5")  # art. 231, 2 days under 18
+ANNUAL_LEAVE_PER_MONTH_MINOR = D("2")
+ANNUAL_LEAVE_SENIORITY_STEP = D("1.5")  # art. 241: per 5 years of service
+ANNUAL_LEAVE_MAX = D("30")
+
+
+def declared_days(absence_hours, days=CNSS_MONTH_DAYS) -> int:
+    """Days declared to the CNSS once the hours not paid are taken out."""
+    off = (D(str(absence_hours or 0)) / HOURS_PER_DAY).quantize(D("1"), rounding=ROUND_HALF_UP)
+    return max(0, min(days, CNSS_MONTH_DAYS) - int(off))
+
+
+def annual_leave_days(seniority_years_value: int = 0, minor: bool = False) -> Decimal:
+    """Legal paid leave for a full year of service, in working days."""
+    monthly = ANNUAL_LEAVE_PER_MONTH_MINOR if minor else ANNUAL_LEAVE_PER_MONTH
+    extra = ANNUAL_LEAVE_SENIORITY_STEP * (max(seniority_years_value, 0) // 5)
+    return min(monthly * 12 + extra, max(ANNUAL_LEAVE_MAX, monthly * 12))

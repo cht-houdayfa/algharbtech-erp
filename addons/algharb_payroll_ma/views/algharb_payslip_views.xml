@@ -64,11 +64,19 @@
                             <field name="overtime_hours_100" widget="float_time" readonly="state == 'done'"/>
                             <field name="overtime_amount"/>
                             <field name="bonuses" readonly="state == 'done'"/>
+                            <field name="absence_amount" invisible="not absence_amount"/>
                             <field name="gross" class="fw-bold"/>
                         </group>
-                        <group string="Net">
-                            <field name="allowances_exempt" readonly="state == 'done'"/>
-                            <field name="net_paid" class="fw-bold"/>
+                        <group>
+                            <group string="Time Off" colspan="2">
+                                <field name="paid_leave_days" readonly="state == 'done'"/>
+                                <field name="unpaid_hours" widget="float_time" readonly="state == 'done'"/>
+                                <field name="sick_hours" widget="float_time" readonly="state == 'done'"/>
+                            </group>
+                            <group string="Net" colspan="2">
+                                <field name="allowances_exempt" readonly="state == 'done'"/>
+                                <field name="net_paid" class="fw-bold"/>
+                            </group>
                         </group>
                     </group>
                     <group>
