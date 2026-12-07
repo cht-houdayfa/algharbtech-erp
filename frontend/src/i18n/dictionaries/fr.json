@@ -10,6 +10,7 @@
   },
   "nav": {
     "dashboard": "Tableau de bord",
+    "crm": "CRM",
     "sales": "Ventes",
     "invoices": "Factures",
     "purchases": "Achats",
@@ -527,6 +528,68 @@
       "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
       "generic": "Odoo a refusé l'action :",
       "customer": "Saisissez le nom du fournisseur."
+    }
+  },
+  "crm": {
+    "title": "Pipeline",
+    "newOpportunity": "Nouvelle opportunité",
+    "newTitle": "Nouvelle opportunité",
+    "search": "Opportunité, société ou contact",
+    "searchButton": "Rechercher",
+    "all": "Toutes",
+    "mine": "Les miennes",
+    "count": "{count} opportunités",
+    "weighted": "Prévision pondérée",
+    "empty": "Rien ici",
+    "late": "En retard",
+    "back": "Retour au pipeline",
+    "notFound": "Cette opportunité n'existe pas ou vous n'y avez pas accès.",
+    "name": "Titre",
+    "namePlaceholder": "Le besoin du client, ex. ERP pour 3 dépôts",
+    "company": "Société",
+    "companyPlaceholder": "Raison sociale",
+    "contact": "Interlocuteur",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "revenue": "Revenu espéré (HT)",
+    "deadline": "Clôture prévue",
+    "create": "Créer l'opportunité",
+    "creating": "Création…",
+    "created": "Opportunité {name} créée.",
+    "probability": "Probabilité",
+    "owner": "Commercial",
+    "since": "Créée le",
+    "stage": "Étape",
+    "won": "Marquer gagnée",
+    "lost": "Marquer perdue",
+    "lostReason": "Pourquoi est-elle perdue ?",
+    "noReason": "Sans motif",
+    "lostNote": "Note (facultative)",
+    "confirmLost": "Confirmer la perte",
+    "cancel": "Annuler",
+    "reopen": "Rouvrir",
+    "working": "Enregistrement…",
+    "statuses": {
+      "pending": "En cours",
+      "won": "Gagnée",
+      "lost": "Perdue"
+    },
+    "newQuote": "Créer un devis",
+    "quotations": "Devis",
+    "noQuotations": "Pas encore de devis.",
+    "quoteStates": {
+      "draft": "Devis",
+      "sent": "Devis envoyé",
+      "sale": "Bon de commande",
+      "cancel": "Annulé"
+    },
+    "wonBanner": "Opportunité gagnée.",
+    "lostBanner": "Opportunité marquée perdue.",
+    "notes": "Notes",
+    "errors": {
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
+      "generic": "Odoo a refusé l'action :",
+      "name": "Donnez un titre à l'opportunité."
     }
   }
 }

@@ -42,6 +42,10 @@ export async function createQuote(_prev: QuoteFormState, form: FormData): Promis
         }]),
       }],
     });
+    const opportunity = Number(form.get("opportunity"));
+    if (Number.isInteger(opportunity) && opportunity > 0) {
+      await odoo(key, "crm.lead", "algharb_link_quotation", { ids: [opportunity], order_id: orderId });
+    }
     if (input.post) await odoo(key, "sale.order", "action_confirm", { ids: [orderId] });
     const [order] = await odoo<{ name: string }[]>(key, "sale.order", "read", { ids: [orderId], fields: ["name"] });
     name = order.name;
