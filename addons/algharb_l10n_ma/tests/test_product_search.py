@@ -1,4 +1,4 @@
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -18,6 +18,10 @@ class TestProductSearch(TransactionCase):
         self.assertEqual((sale["id"], sale["price"], sale["vat"], sale["nature"]), (product.id, 120, 0.1, "goods"))
         [buy] = Product.algharb_product_search("ALG-HONEY", "purchase")
         self.assertEqual((buy["price"], buy["vat"]), (78, 0.1))
+        # A user without accounting rights (a buyer, a salesperson) still gets the rates.
+        clerk = new_test_user(self.env, "algharb_clerk", groups="base.group_user")
+        [seen] = Product.with_user(clerk).algharb_product_search("ALG-HONEY", "purchase")
+        self.assertEqual(seen["vat"], 0.1)
         [svc] = Product.algharb_product_search("Algharb Test Audit")
         self.assertEqual((svc["nature"], svc["vat"]), ("services", None))
         product.sale_ok = False

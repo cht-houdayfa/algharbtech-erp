@@ -14,6 +14,7 @@
     "sales": "Ventes",
     "invoices": "Factures",
     "purchases": "Achats",
+    "approvals": "Approbations",
     "inventory": "Stock",
     "accounting": "Comptabilité",
     "payroll": "Paie",
@@ -500,6 +501,7 @@
     "confirming": "Confirmation…",
     "created": "Demande de prix {name} enregistrée.",
     "confirmed": "Commande fournisseur {name} confirmée.",
+    "submitted": "Commande {name} envoyée pour approbation à un responsable achats.",
     "receipts": "Réceptions",
     "receive": "Tout recevoir",
     "receiving": "Réception…",
@@ -590,6 +592,37 @@
       "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
       "generic": "Odoo a refusé l'action :",
       "name": "Donnez un titre à l'opportunité."
+    }
+  },
+  "approvals": {
+    "title": "Approbations",
+    "purchaseOrders": "Commandes fournisseurs à approuver",
+    "count": "{count} en attente",
+    "empty": "Rien n'attend votre approbation.",
+    "readOnly": "Seul un responsable achats peut approuver ou refuser ces commandes.",
+    "requestedBy": "Demandée par {name}",
+    "lines": "{count} lignes",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "reason": "Pourquoi la refuser ? (gardé dans l'historique de la commande)",
+    "confirmReject": "Confirmer le refus",
+    "cancel": "Annuler",
+    "working": "Enregistrement…",
+    "approved": "Commande {name} approuvée : elle peut partir chez le fournisseur.",
+    "rejected": "Commande {name} refusée et annulée.",
+    "saved": "Règle d'approbation enregistrée.",
+    "rule": "Règle d'approbation",
+    "ruleOn": "Les commandes de {amount} ou plus (TTC) attendent un responsable achats.",
+    "ruleOff": "Les commandes fournisseurs ne demandent pas d'approbation.",
+    "ruleToggle": "Les commandes au-delà d'un montant demandent une approbation",
+    "ruleAmount": "À partir de (MAD, TTC)",
+    "ruleHelp": "Les commandes faites par un responsable achats sont approuvées directement.",
+    "save": "Enregistrer la règle",
+    "waiting": "En attente d'approbation par un responsable achats.",
+    "errors": {
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
+      "generic": "Odoo a refusé l'action :",
+      "amount": "Saisissez le montant à partir duquel les commandes doivent être approuvées."
     }
   }
 }
