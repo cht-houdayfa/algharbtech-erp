@@ -624,5 +624,77 @@
       "generic": "Odoo a refusé l'action :",
       "amount": "Saisissez le montant à partir duquel les commandes doivent être approuvées."
     }
+  },
+  "saas": {
+    "nav": {
+      "pricing": "Tarifs",
+      "signup": "Essai gratuit",
+      "login": "Se connecter"
+    },
+    "pricing": {
+      "title": "Des formules mensuelles simples",
+      "subtitle": "Chaque société dispose de sa propre base de données privée, en arabe, français et anglais. Commencez par un essai gratuit, sans carte bancaire.",
+      "perMonth": "/ mois HT",
+      "users": "Jusqu'à {n} utilisateurs",
+      "choose": "Commencer l'essai gratuit",
+      "billing": "Facturé chaque mois avec TVA 20 %, payable par virement bancaire. Résiliable à tout moment.",
+      "empty": "Les formules ne sont pas disponibles pour le moment. Réessayez plus tard."
+    },
+    "signup": {
+      "title": "Créez l'espace de votre société",
+      "subtitle": "Votre essai gratuit commence aujourd'hui. Nous créons une base de données privée pour votre société en une minute environ.",
+      "sectionCompany": "Votre société",
+      "sectionAccount": "Votre compte administrateur",
+      "company": "Raison sociale",
+      "ice": "ICE",
+      "iceHelp": "15 chiffres, comme sur vos factures.",
+      "city": "Ville",
+      "phone": "Téléphone",
+      "address": "Votre adresse",
+      "addressHelp": "Lettres minuscules, chiffres et tirets. Vous vous connecterez sur {url}.",
+      "plan": "Formule",
+      "contact": "Nom complet",
+      "email": "E-mail professionnel",
+      "emailHelp": "Ce sera votre identifiant.",
+      "password": "Mot de passe",
+      "passwordHelp": "Au moins 10 caractères.",
+      "terms": "En créant l'espace, vous acceptez les conditions d'utilisation.",
+      "submit": "Créer mon espace",
+      "submitting": "Création de votre espace… cela peut prendre une minute",
+      "available": "Cette adresse est disponible.",
+      "haveAccount": "Déjà client ?",
+      "errors": {
+        "company": "Saisissez la raison sociale.",
+        "ice": "L'ICE comporte 15 chiffres.",
+        "contact": "Saisissez votre nom complet.",
+        "email": "Saisissez une adresse e-mail valide.",
+        "password": "Le mot de passe doit comporter au moins 10 caractères.",
+        "slug_format": "Utilisez 3 à 30 lettres minuscules, chiffres ou tirets.",
+        "slug_reserved": "Cette adresse est réservée. Choisissez-en une autre.",
+        "slug_taken": "Cette adresse est déjà prise. Choisissez-en une autre.",
+        "limited": "Trop d'inscriptions depuis votre connexion. Réessayez dans une heure.",
+        "unavailable": "Le service d'inscription est injoignable. Réessayez dans un instant."
+      }
+    },
+    "done": {
+      "title": "Votre espace est prêt",
+      "body": "La base « {db} » a été créée avec votre essai jusqu'au {date}. Connectez-vous avec votre e-mail professionnel et le mot de passe choisi.",
+      "devNote": "Ce serveur ne sert qu'une société : définissez TENANT_MODE=subdomain et ROOT_DOMAIN pour accéder à chaque société à sa propre adresse.",
+      "login": "Aller à la connexion"
+    },
+    "company": {
+      "title": "Retrouvez votre société",
+      "subtitle": "Saisissez l'adresse de votre société pour vous connecter.",
+      "address": "Adresse de la société",
+      "submit": "Continuer",
+      "invalid": "Utilisez 3 à 30 lettres minuscules, chiffres ou tirets.",
+      "noAccount": "Pas encore de compte ?"
+    },
+    "status": {
+      "welcome": "Votre espace est prêt. Connectez-vous avec votre e-mail professionnel et votre mot de passe.",
+      "trial": "Essai gratuit jusqu'au {date}.",
+      "suspended": "L'abonnement de cette société est suspendu. Réglez la facture en attente ou contactez Algharbtech pour rétablir l'accès.",
+      "cancelled": "L'abonnement de cette société a pris fin. Contactez Algharbtech pour rétablir l'accès."
+    }
   }
 }

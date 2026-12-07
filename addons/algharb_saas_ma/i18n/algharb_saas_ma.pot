@@ -1,0 +1,445 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_saas_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 23:17+0000\n"
+"PO-Revision-Date: 2026-12-07 23:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__active
+#: model:ir.model.fields.selection,name:algharb_saas_ma.selection__algharb_saas_tenant__state__active
+msgid "Active"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__slug
+msgid "Address"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:product.template,name:algharb_saas_ma.product_plan_business_product_template
+msgid "Algharb ERP subscription - Business"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:product.template,name:algharb_saas_ma.product_plan_enterprise_product_template
+msgid "Algharb ERP subscription - Enterprise"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:product.template,name:algharb_saas_ma.product_plan_starter_product_template
+msgid "Algharb ERP subscription - Starter"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.actions.server,name:algharb_saas_ma.cron_billing_ir_actions_server
+msgid "Algharb subscriptions: trials, invoices, suspensions"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:algharb.saas.plan,name:algharb_saas_ma.plan_business
+msgid "Business"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields.selection,name:algharb_saas_ma.selection__algharb_saas_tenant__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__code
+msgid "Code"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__name
+msgid "Company"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__contact_name
+msgid "Contact Name"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__create_uid
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__create_date
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__currency_id
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__partner_id
+msgid "Customer"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__slug
+msgid "Database name and sub-domain of the company's ERP."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__display_name
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__email
+msgid "Email"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:algharb.saas.plan,name:algharb_saas_ma.plan_enterprise
+msgid "Enterprise"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:algharb.saas.plan,features:algharb_saas_ma.plan_enterprise
+msgid ""
+"Everything in Business\n"
+"Purchase approvals\n"
+"Financial statements and corporate tax"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:algharb.saas.plan,features:algharb_saas_ma.plan_business
+msgid ""
+"Everything in Starter\n"
+"Purchases, stock and CRM\n"
+"Payroll with CNSS, AMO and IR"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__features
+msgid "Features"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__id
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__message_has_error
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__product_id
+msgid "Invoiced product"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__invoice_ids
+msgid "Invoices"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:algharb.saas.plan,features:algharb_saas_ma.plan_starter
+msgid ""
+"Invoicing, quotations and payments\n"
+"Moroccan VAT returns (SIMPL-TVA)\n"
+"Bank statements"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model,name:algharb_saas_ma.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__lang
+msgid "Lang"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__write_uid
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__write_date
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__price
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__monthly_price
+msgid "Monthly price (excl. VAT)"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__name
+msgid "Name"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__next_invoice_date
+msgid "Next Invoice Date"
+msgstr ""
+
+#. module: algharb_saas_ma
+#. odoo-python
+#: code:addons/algharb_saas_ma/models/saas_tenant.py:0
+msgid "No subscription plan is available."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_plan__features
+msgid "One feature per line, shown on the pricing page."
+msgstr ""
+
+#. module: algharb_saas_ma
+#. odoo-python
+#: code:addons/algharb_saas_ma/models/saas_tenant.py:0
+msgid "Only the signup service can create companies."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__phone
+msgid "Phone"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__plan_id
+msgid "Plan"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.actions.act_window,name:algharb_saas_ma.action_saas_plan
+#: model:ir.ui.menu,name:algharb_saas_ma.menu_saas_plan
+msgid "Plans"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model_terms:ir.ui.view,arch_db:algharb_saas_ma.view_saas_tenant_form
+msgid "Reactivate"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:res.groups,name:algharb_saas_ma.group_saas_signup
+msgid "Signup service"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:algharb.saas.plan,name:algharb_saas_ma.plan_starter
+msgid "Starter"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__state
+msgid "State"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.actions.act_window,name:algharb_saas_ma.action_saas_tenant
+#: model:ir.ui.menu,name:algharb_saas_ma.menu_saas_tenant
+msgid "Subscribed companies"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model,name:algharb_saas_ma.model_algharb_saas_tenant
+msgid "Subscribed company"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_account_bank_statement_line__algharb_tenant_id
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_account_move__algharb_tenant_id
+msgid "Subscription"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model,name:algharb_saas_ma.model_algharb_saas_plan
+msgid "Subscription plan"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.ui.menu,name:algharb_saas_ma.menu_saas_root
+msgid "Subscriptions"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.module.category,name:algharb_saas_ma.module_category_saas
+msgid "Subscriptions (SaaS)"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:res.groups,name:algharb_saas_ma.group_saas_manager
+msgid "Subscriptions manager"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model_terms:ir.ui.view,arch_db:algharb_saas_ma.view_saas_tenant_form
+msgid "Suspend"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields.selection,name:algharb_saas_ma.selection__algharb_saas_tenant__state__suspended
+msgid "Suspended"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields.selection,name:algharb_saas_ma.selection__algharb_saas_tenant__suspension__manual
+msgid "Suspended by hand"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__suspension
+msgid "Suspension"
+msgstr ""
+
+#. module: algharb_saas_ma
+#. odoo-python
+#: code:addons/algharb_saas_ma/models/saas_tenant.py:0
+msgid ""
+"The 20% sale VAT is missing: the control database needs the Moroccan chart."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.constraint,message:algharb_saas_ma.constraint_algharb_saas_plan_code_unique
+msgid "The plan code must be unique."
+msgstr ""
+
+#. module: algharb_saas_ma
+#. odoo-python
+#: code:addons/algharb_saas_ma/models/saas_tenant.py:0
+msgid "The template database %s is missing."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.constraint,message:algharb_saas_ma.constraint_algharb_saas_tenant_slug_unique
+msgid "This address is already taken."
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields.selection,name:algharb_saas_ma.selection__algharb_saas_tenant__state__trial
+msgid "Trial"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__trial_end
+msgid "Trial End"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields.selection,name:algharb_saas_ma.selection__algharb_saas_tenant__suspension__unpaid
+msgid "Unpaid invoices"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__max_users
+msgid "Users included"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__website_message_ids
+msgid "Website communication history"
+msgstr ""

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_saas_plan_user,saas plan user,model_algharb_saas_plan,base.group_user,1,0,0,0
+access_saas_plan_signup,saas plan signup,model_algharb_saas_plan,group_saas_signup,1,0,0,0
+access_saas_plan_manager,saas plan manager,model_algharb_saas_plan,group_saas_manager,1,1,1,1
+access_saas_tenant_signup,saas tenant signup,model_algharb_saas_tenant,group_saas_signup,1,0,0,0
+access_saas_tenant_manager,saas tenant manager,model_algharb_saas_tenant,group_saas_manager,1,1,1,0

@@ -30,6 +30,7 @@ class AlgharbFrontendAuth(http.Controller):
             "expires": expires.isoformat(),
             "uid": user.id,
             "name": user.name,
+            "company": user.company_id.name,
             "lang": user.lang,
         }
 

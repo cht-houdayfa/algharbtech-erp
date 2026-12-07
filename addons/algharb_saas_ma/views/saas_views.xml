@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_saas_tenant_list" model="ir.ui.view">
+        <field name="name">algharb.saas.tenant.list</field>
+        <field name="model">algharb.saas.tenant</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'suspended'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="slug"/>
+                <field name="plan_id"/>
+                <field name="state" widget="badge"/>
+                <field name="trial_end"/>
+                <field name="next_invoice_date"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saas_tenant_form" model="ir.ui.view">
+        <field name="name">algharb.saas.tenant.form</field>
+        <field name="model">algharb.saas.tenant</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_suspend" type="object" string="Suspend" invisible="state != 'active'"/>
+                    <button name="action_reactivate" type="object" string="Reactivate" invisible="state != 'suspended'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="trial,active,suspended"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="slug"/>
+                            <field name="partner_id"/>
+                            <field name="plan_id"/>
+                            <field name="monthly_price"/>
+                        </group>
+                        <group>
+                            <field name="trial_end"/>
+                            <field name="next_invoice_date"/>
+                            <field name="suspension" invisible="state != 'suspended'"/>
+                            <field name="contact_name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                    </group>
+                    <field name="invoice_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="invoice_date"/>
+                            <field name="invoice_date_due"/>
+                            <field name="amount_total"/>
+                            <field name="payment_state" widget="badge"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_saas_plan_list" model="ir.ui.view">
+        <field name="name">algharb.saas.plan.list</field>
+        <field name="model">algharb.saas.plan</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="price"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="max_users"/>
+                <field name="product_id"/>
+                <field name="features"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_saas_tenant" model="ir.actions.act_window">
+        <field name="name">Subscribed companies</field>
+        <field name="res_model">algharb.saas.tenant</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_saas_plan" model="ir.actions.act_window">
+        <field name="name">Plans</field>
+        <field name="res_model">algharb.saas.plan</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_saas_root" name="Subscriptions" groups="group_saas_manager" sequence="40"/>
+    <menuitem id="menu_saas_tenant" parent="menu_saas_root" action="action_saas_tenant" sequence="1"/>
+    <menuitem id="menu_saas_plan" parent="menu_saas_root" action="action_saas_plan" sequence="2"/>
+</odoo>

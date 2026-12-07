@@ -9,7 +9,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
   const session = await getSession();
   if (!session) return Response.redirect(new URL(`/${lang}/login`, request.url), 303);
   const res = await fetch(odooUrl(`/algharb/sale/${id}/pdf`), {
-    headers: { Authorization: `Bearer ${session.key}`, ...dbHeader() },
+    headers: { Authorization: `Bearer ${session.key}`, ...(await dbHeader()) },
     cache: "no-store",
   });
   if (res.status === 401) return Response.redirect(new URL(`/${lang}/login`, request.url), 303);
