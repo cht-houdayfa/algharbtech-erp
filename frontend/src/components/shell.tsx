@@ -6,7 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 const navItems = ["dashboard", "sales", "invoices", "purchases", "inventory", "accounting", "payroll", "settings"] as const;
 const hrefs: Partial<Record<(typeof navItems)[number], string>> = {
-  dashboard: "", invoices: "/invoices", sales: "/sales", purchases: "/purchases", accounting: "/bank",
+  dashboard: "", invoices: "/invoices", sales: "/sales", purchases: "/purchases", inventory: "/inventory", accounting: "/bank",
 };
 
 export function Shell({ locale, dict, active, path, children }: {

@@ -332,5 +332,90 @@
       "choose": "Choisissez une pièce à rapprocher.",
       "generic": "Odoo a refusé l'action :"
     }
+  },
+  "stock": {
+    "title": "Stock",
+    "newProduct": "Nouvel article",
+    "filters": {
+      "all": "Tous",
+      "low": "Stock bas",
+      "out": "En rupture"
+    },
+    "search": "Nom, code ou code-barres",
+    "searchButton": "Chercher",
+    "count": "{count} articles",
+    "empty": "Aucun article ne correspond.",
+    "kpis": {
+      "products": "Articles suivis",
+      "value": "Valeur du stock (au coût)",
+      "low": "Stock bas",
+      "out": "En rupture"
+    },
+    "columns": {
+      "product": "Article",
+      "code": "Code",
+      "qty": "En stock",
+      "forecast": "Prévu",
+      "min": "Minimum",
+      "cost": "Coût",
+      "price": "Prix de vente",
+      "value": "Valeur",
+      "status": "État"
+    },
+    "status": {
+      "ok": "En stock",
+      "low": "Stock bas",
+      "out": "En rupture"
+    },
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {page} sur {pages}",
+    "back": "Tous les articles",
+    "notFound": "Cet article n'existe pas ou vous n'y avez pas accès.",
+    "newTitle": "Nouvel article",
+    "name": "Nom de l'article",
+    "namePlaceholder": "ex. Huile d'olive 1L",
+    "code": "Code interne",
+    "barcode": "Code-barres",
+    "price": "Prix de vente HT",
+    "cost": "Prix de revient",
+    "vat": "TVA",
+    "exempt": "Exonéré",
+    "openingQty": "Quantité initiale",
+    "minQty": "Quantité minimale",
+    "minHelp": "En dessous de cette quantité, l'article apparaît en stock bas.",
+    "create": "Créer l'article",
+    "creating": "Création…",
+    "created": "Article {name} créé.",
+    "adjustTitle": "Compter le stock",
+    "adjustHelp": "Saisissez la quantité réellement en rayon : Odoo enregistre l'écart comme un ajustement d'inventaire.",
+    "countedQty": "Quantité comptée",
+    "adjust": "Enregistrer le comptage",
+    "adjusting": "Enregistrement…",
+    "adjusted": "Stock de {name} mis à jour.",
+    "minTitle": "Quantité minimale",
+    "saveMin": "Enregistrer le minimum",
+    "moves": "Derniers mouvements de stock",
+    "noMoves": "Aucun mouvement de stock.",
+    "moveKinds": {
+      "in": "Réception",
+      "out": "Livraison",
+      "inventory": "Ajustement d'inventaire",
+      "internal": "Transfert interne"
+    },
+    "date": "Date",
+    "reference": "Référence",
+    "quantity": "Quantité",
+    "facts": {
+      "category": "Catégorie",
+      "uom": "Unité",
+      "value": "Valeur du stock"
+    },
+    "errors": {
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
+      "name": "Saisissez le nom de l'article.",
+      "qty": "Saisissez une quantité positive ou nulle.",
+      "generic": "Odoo a refusé l'action :"
+    }
   }
 }

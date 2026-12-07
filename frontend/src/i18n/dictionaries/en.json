@@ -332,5 +332,90 @@
       "choose": "Choose a document to match.",
       "generic": "Odoo refused the action:"
     }
+  },
+  "stock": {
+    "title": "Inventory",
+    "newProduct": "New product",
+    "filters": {
+      "all": "All",
+      "low": "Low stock",
+      "out": "Out of stock"
+    },
+    "search": "Name, code or barcode",
+    "searchButton": "Search",
+    "count": "{count} products",
+    "empty": "No product matches.",
+    "kpis": {
+      "products": "Tracked products",
+      "value": "Stock value (at cost)",
+      "low": "Low stock",
+      "out": "Out of stock"
+    },
+    "columns": {
+      "product": "Product",
+      "code": "Code",
+      "qty": "On hand",
+      "forecast": "Forecast",
+      "min": "Minimum",
+      "cost": "Cost",
+      "price": "Sale price",
+      "value": "Value",
+      "status": "Status"
+    },
+    "status": {
+      "ok": "In stock",
+      "low": "Low stock",
+      "out": "Out of stock"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "back": "All products",
+    "notFound": "This product doesn't exist or you can't see it.",
+    "newTitle": "New product",
+    "name": "Product name",
+    "namePlaceholder": "e.g. Olive oil 1L",
+    "code": "Internal code",
+    "barcode": "Barcode",
+    "price": "Sale price (excl. VAT)",
+    "cost": "Cost price",
+    "vat": "VAT",
+    "exempt": "Exempt",
+    "openingQty": "Opening quantity",
+    "minQty": "Minimum quantity",
+    "minHelp": "Below this quantity the product shows as low stock.",
+    "create": "Create product",
+    "creating": "Creating…",
+    "created": "Product {name} created.",
+    "adjustTitle": "Count the stock",
+    "adjustHelp": "Enter the quantity actually on the shelf: Odoo records the difference as an inventory adjustment.",
+    "countedQty": "Counted quantity",
+    "adjust": "Save count",
+    "adjusting": "Saving…",
+    "adjusted": "Stock of {name} updated.",
+    "minTitle": "Minimum quantity",
+    "saveMin": "Save minimum",
+    "moves": "Latest stock moves",
+    "noMoves": "No stock move yet.",
+    "moveKinds": {
+      "in": "Receipt",
+      "out": "Delivery",
+      "inventory": "Inventory adjustment",
+      "internal": "Internal transfer"
+    },
+    "date": "Date",
+    "reference": "Reference",
+    "quantity": "Quantity",
+    "facts": {
+      "category": "Category",
+      "uom": "Unit",
+      "value": "Stock value"
+    },
+    "errors": {
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "name": "Enter the product name.",
+      "qty": "Enter a quantity of zero or more.",
+      "generic": "Odoo refused the action:"
+    }
   }
 }
