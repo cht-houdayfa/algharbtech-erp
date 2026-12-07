@@ -1,0 +1,55 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { isLocale } from "@/i18n/config";
+import { customerId, purchaseTaxes, readDocumentForm } from "@/lib/documents";
+import { odoo, odooConfigured } from "@/lib/odoo";
+import { getSession } from "@/lib/session";
+
+export type PoFormState = { error?: string };
+
+export async function createPurchaseOrder(_prev: PoFormState, form: FormData): Promise<PoFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "Invalid language." };
+  if (!odooConfigured()) return { error: "demo" };
+  // Every write runs as the signed-in user, so Odoo's own access rights apply.
+  const session = await getSession();
+  if (!session) redirect(`/${lang}/login`);
+  const key = session.key;
+  const input = readDocumentForm(form);
+  if ("error" in input) return input;
+
+  let orderId: number;
+  let name: string;
+  try {
+    const [taxFor, partnerId, productId] = await Promise.all([
+      purchaseTaxes(key),
+      customerId(key, input.customer, input.ice),
+      odoo<number>(key, "purchase.order", "algharb_frontend_product", { ids: [] }),
+    ]);
+    const planned = input.dueDate ? `${input.dueDate} 08:00:00` : undefined;
+    [orderId] = await odoo<number[]>(key, "purchase.order", "create", {
+      vals_list: [{
+        partner_id: partnerId,
+        partner_ref: input.ref || false,
+        // A day other than today is kept (backdated order); today keeps Odoo's own timestamp.
+        ...(input.date && input.date !== new Date().toISOString().slice(0, 10) ? { date_order: `${input.date} 08:00:00` } : {}),
+        order_line: input.lines.map((l) => [0, 0, {
+          // A picked product is received into stock; free text uses the generic frontend product.
+          product_id: l.productId ?? productId,
+          name: l.description.trim(),
+          product_qty: l.qty,
+          price_unit: l.price,
+          tax_ids: [[6, 0, taxFor(l.nature ?? "goods", l.vat)]],
+          ...(planned ? { date_planned: planned } : {}),
+        }]),
+      }],
+    });
+    if (input.post) await odoo(key, "purchase.order", "button_confirm", { ids: [orderId] });
+    const [order] = await odoo<{ name: string }[]>(key, "purchase.order", "read", { ids: [orderId], fields: ["name"] });
+    name = order.name;
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+  redirect(`/${lang}/purchases/orders/${orderId}?${input.post ? "confirmed" : "created"}=${encodeURIComponent(name)}`);
+}
