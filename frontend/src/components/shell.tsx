@@ -5,7 +5,7 @@ import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 const navItems = ["dashboard", "sales", "invoices", "purchases", "inventory", "accounting", "payroll", "settings"] as const;
-const hrefs: Partial<Record<(typeof navItems)[number], string>> = { dashboard: "", invoices: "/invoices" };
+const hrefs: Partial<Record<(typeof navItems)[number], string>> = { dashboard: "", invoices: "/invoices", sales: "/sales" };
 
 export function Shell({ locale, dict, active, path, children }: {
   locale: Locale; dict: Dictionary; active: string; path: string; children: ReactNode;

@@ -202,5 +202,66 @@
       "generic": "Odoo refused the action:",
       "pdf": "The PDF could not be produced."
     }
+  },
+  "sales": {
+    "title": "Sales",
+    "newQuote": "New quotation",
+    "newTitle": "New quotation",
+    "search": "Number, customer or reference",
+    "searchButton": "Search",
+    "filters": {
+      "all": "All",
+      "quotation": "Quotations",
+      "order": "Sales orders",
+      "toInvoice": "To invoice"
+    },
+    "columns": {
+      "number": "Number",
+      "customer": "Customer",
+      "date": "Date",
+      "total": "Total incl. VAT",
+      "status": "Status",
+      "invoicing": "Invoicing"
+    },
+    "statuses": {
+      "quotation": "Quotation",
+      "sent": "Quotation sent",
+      "order": "Sales order",
+      "cancel": "Cancelled"
+    },
+    "invoiceStatuses": {
+      "toInvoice": "To invoice",
+      "invoiced": "Invoiced",
+      "upselling": "Upselling",
+      "no": "—"
+    },
+    "count": "{count} documents",
+    "empty": "No quotation or order matches.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "back": "All quotations and orders",
+    "notFound": "This quotation doesn't exist or you can't see it.",
+    "customer": "Customer",
+    "ice": "ICE",
+    "date": "Quotation date",
+    "validity": "Valid until",
+    "ref": "Customer reference",
+    "confirm": "Confirm order",
+    "confirming": "Confirming…",
+    "createInvoice": "Create invoice",
+    "creatingInvoice": "Creating…",
+    "downloadPdf": "Download PDF",
+    "invoices": "Invoices",
+    "noInvoices": "Not invoiced yet.",
+    "draftInvoice": "Draft invoice",
+    "save": "Save quotation",
+    "saveConfirm": "Confirm order",
+    "created": "Quotation {name} saved.",
+    "confirmed": "Order {name} confirmed.",
+    "errors": {
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "generic": "Odoo refused the action:"
+    }
   }
 }

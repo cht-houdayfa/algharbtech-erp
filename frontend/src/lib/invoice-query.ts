@@ -10,7 +10,12 @@ export type Domain = (Leaf | "|" | "&")[];
 const PAID = ["paid", "in_payment"];
 
 export function parseFilter(value: unknown): InvoiceFilter {
-  return INVOICE_FILTERS.includes(value as InvoiceFilter) ? (value as InvoiceFilter) : "all";
+  return pick(INVOICE_FILTERS, value);
+}
+
+/** The value if it is one of the allowed filters, else the first one ("all"). */
+export function pick<T extends string>(allowed: readonly T[], value: unknown): T {
+  return allowed.includes(value as T) ? (value as T) : allowed[0];
 }
 
 export function parsePage(value: unknown): number {
@@ -42,7 +47,7 @@ export function invoiceDomain(filter: InvoiceFilter, query: string, today: strin
 }
 
 /** Link to the list keeping the other parameters; page 1 and the "all" filter are left out. */
-export function listHref(base: string, params: { filter?: InvoiceFilter; q?: string; page?: number }) {
+export function listHref(base: string, params: { filter?: string; q?: string; page?: number }) {
   const sp = new URLSearchParams();
   if (params.filter && params.filter !== "all") sp.set("filter", params.filter);
   if (params.q?.trim()) sp.set("q", params.q.trim());
