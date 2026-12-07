@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_list_account" model="ir.ui.view">
+        <field name="name">algharb.payslip.list.account</field>
+        <field name="model">algharb.payslip</field>
+        <field name="inherit_id" ref="algharb_payroll_ma.view_payslip_list"/>
+        <field name="arch" type="xml">
+            <list position="inside">
+                <header>
+                    <button name="action_create_entry" type="object" string="Create Payroll Entry"/>
+                </header>
+                <field name="move_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_payslip_form_account" model="ir.ui.view">
+        <field name="name">algharb.payslip.form.account</field>
+        <field name="model">algharb.payslip</field>
+        <field name="inherit_id" ref="algharb_payroll_ma.view_payslip_form"/>
+        <field name="arch" type="xml">
+            <field name="cnss_days" position="after">
+                <field name="move_id" invisible="not move_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -36,13 +36,19 @@
                         <tr><th>Item</th><th class="text-end">Amount</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Gross Salary</td><td class="text-end"><span t-field="o.gross"/></td></tr>
+                        <tr><td>Base Salary</td><td class="text-end"><span t-field="o.base_salary"/></td></tr>
+                        <tr t-if="o.overtime_amount"><td>Overtime</td><td class="text-end"><span t-field="o.overtime_amount"/></td></tr>
+                        <tr t-if="o.seniority_amount"><td>Seniority Bonus (<span t-out="'%g' % (o.seniority_rate * 100)"/> %)</td><td class="text-end"><span t-field="o.seniority_amount"/></td></tr>
+                        <tr t-if="o.bonuses"><td>Taxable Bonuses</td><td class="text-end"><span t-field="o.bonuses"/></td></tr>
+                        <tr class="fw-bold"><td>Gross Salary</td><td class="text-end"><span t-field="o.gross"/></td></tr>
                         <tr><td>CNSS (employee)</td><td class="text-end">- <span t-field="o.cnss_employee"/></td></tr>
                         <tr><td>AMO (employee)</td><td class="text-end">- <span t-field="o.amo_employee"/></td></tr>
                         <tr class="text-muted"><td>Professional Expenses</td><td class="text-end"><span t-field="o.frais_pro"/></td></tr>
                         <tr class="text-muted"><td>Net Taxable Income</td><td class="text-end"><span t-field="o.net_taxable"/></td></tr>
                         <tr><td>Income Tax (IR)</td><td class="text-end">- <span t-field="o.ir"/></td></tr>
                         <tr class="fw-bold border-top"><td>Net Salary</td><td class="text-end"><span t-field="o.net"/></td></tr>
+                        <tr t-if="o.allowances_exempt"><td>Exempt Allowances</td><td class="text-end">+ <span t-field="o.allowances_exempt"/></td></tr>
+                        <tr t-if="o.allowances_exempt" class="fw-bold"><td>Net to Pay</td><td class="text-end"><span t-field="o.net_paid"/></td></tr>
                     </tbody>
                 </table>
                 <h5 class="mt-4">Employer Contributions</h5>

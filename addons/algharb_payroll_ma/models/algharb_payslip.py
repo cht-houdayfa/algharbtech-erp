@@ -4,7 +4,7 @@ from datetime import date
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from ..lib.ma_payroll import FAMILY_MAX_PERSONS, compute_payslip
+from ..lib.ma_payroll import FAMILY_MAX_PERSONS, build_gross, compute_payslip, seniority_rate, seniority_years
 
 _RESULT_FIELDS = (
     "cnss_employee",
@@ -44,7 +44,29 @@ class AlgharbPayslip(models.Model):
     # Inputs, taken from the employee when the payslip is created.
     identification_id = fields.Char(string="CIN", related="employee_id.identification_id")
     cnss_number = fields.Char(string="CNSS Number", related="employee_id.ssnid")
-    gross = fields.Monetary(string="Gross Salary", tracking=True)
+    base_salary = fields.Monetary(string="Base Salary", tracking=True)
+    seniority_rate = fields.Float(
+        string="Seniority Bonus Rate", digits=(4, 4), tracking=True,
+        help="5% after 2 years of service, 10% after 5, 15% after 12, 20% after 20 and 25% after 25 "
+        "(Labour Code art. 350). Filled from the employee's seniority date.",
+    )
+    overtime_hours_25 = fields.Float(string="Overtime +25%", help="Hours on a working day between 6:00 and 21:00.")
+    overtime_hours_50 = fields.Float(
+        string="Overtime +50%", help="Hours on a working day between 21:00 and 6:00, or on the weekly rest day by day.",
+    )
+    overtime_hours_100 = fields.Float(string="Overtime +100%", help="Hours on the weekly rest day between 21:00 and 6:00.")
+    bonuses = fields.Monetary(
+        string="Taxable Bonuses", tracking=True,
+        help="Other bonuses subject to CNSS, AMO and IR (performance, year-end...).",
+    )
+    allowances_exempt = fields.Monetary(
+        string="Exempt Allowances", tracking=True,
+        help="Allowances outside CNSS, AMO and IR within their legal caps, e.g. transport 500 MAD a month "
+        "(750 outside the urban area), meal vouchers, representation for managers.",
+    )
+    overtime_amount = fields.Monetary(string="Overtime", compute="_compute_gross", store=True)
+    seniority_amount = fields.Monetary(string="Seniority Bonus", compute="_compute_gross", store=True)
+    gross = fields.Monetary(string="Gross Salary", compute="_compute_gross", store=True)
     cnss_days = fields.Integer(
         string="Days Declared", default=26, tracking=True,
         help="Days worked declared to the CNSS (26 at most for a full month).",
@@ -61,6 +83,7 @@ class AlgharbPayslip(models.Model):
     net_taxable = fields.Monetary(string="Net Taxable Income", compute="_compute_amounts", store=True)
     ir = fields.Monetary(string="Income Tax (IR)", compute="_compute_amounts", store=True)
     net = fields.Monetary(string="Net Salary", compute="_compute_amounts", store=True)
+    net_paid = fields.Monetary(string="Net to Pay", compute="_compute_amounts", store=True)
 
     # Employer contributions.
     employer_cnss = fields.Monetary(string="CNSS (employer)", compute="_compute_amounts", store=True)
@@ -87,49 +110,71 @@ class AlgharbPayslip(models.Model):
             period = slip.date_from.strftime("%Y/%m") if slip.date_from else ""
             slip.name = " - ".join(filter(None, [slip.employee_id.name, period]))
 
-    @api.depends("gross", "dependents")
+    @api.depends("base_salary", "seniority_rate", "overtime_hours_25", "overtime_hours_50",
+                 "overtime_hours_100", "bonuses")
+    def _compute_gross(self):
+        for slip in self:
+            result = build_gross(
+                slip.base_salary, slip.seniority_rate,
+                {"25": slip.overtime_hours_25, "50": slip.overtime_hours_50, "100": slip.overtime_hours_100},
+                slip.bonuses,
+            )
+            slip.overtime_amount = float(result.overtime)
+            slip.seniority_amount = float(result.seniority)
+            slip.gross = float(result.gross)
+
+    @api.depends("gross", "dependents", "allowances_exempt")
     def _compute_amounts(self):
         for slip in self:
             result = compute_payslip(slip.gross or 0, slip.dependents or 0)
             for fname in _RESULT_FIELDS:
                 slip[fname] = float(getattr(result, fname))
             slip.employer_total = float(result.employer_charges)
-            slip.total_cost = float(result.gross + result.employer_charges)
+            slip.net_paid = float(result.net) + slip.allowances_exempt
+            slip.total_cost = float(result.gross + result.employer_charges) + slip.allowances_exempt
 
     @api.model
-    def _employee_inputs(self, employee):
-        """Gross wage and dependents from the employee's current contract version.
+    def _employee_inputs(self, employee, date_to=None):
+        """Base wage, seniority rate and dependents from the employee's current contract version.
 
         The wage is only readable by HR managers, who are the only users allowed
         to manage payslips, so sudo() just avoids field-level group checks.
         """
         version = employee.sudo().version_id
         dependents = version.children + (1 if version.marital == "married" else 0)
+        on = date_to or self._default_period()[1]
+        years = seniority_years(employee.sudo()._algharb_seniority_start(), on)
         return {
-            "gross": version.wage,
+            "base_salary": version.wage,
+            "seniority_rate": float(seniority_rate(years)),
             "dependents": min(dependents, FAMILY_MAX_PERSONS),
         }
 
     @api.onchange("employee_id")
     def _onchange_employee_id(self):
         if self.employee_id:
-            self.update(self._employee_inputs(self.employee_id))
+            self.update(self._employee_inputs(self.employee_id, self.date_to))
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get("employee_id") and "gross" not in vals:
+            if vals.get("employee_id"):
                 employee = self.env["hr.employee"].browse(vals["employee_id"])
-                inputs = self._employee_inputs(employee)
-                vals.setdefault("gross", inputs["gross"])
-                vals.setdefault("dependents", inputs["dependents"])
+                date_to = fields.Date.to_date(vals.get("date_to"))
+                for key, value in self._employee_inputs(employee, date_to).items():
+                    vals.setdefault(key, value)
         return super().create(vals_list)
 
-    @api.constrains("gross", "dependents", "cnss_days", "date_from", "date_to")
+    @api.constrains("base_salary", "bonuses", "allowances_exempt", "overtime_hours_25", "overtime_hours_50",
+                    "overtime_hours_100", "seniority_rate", "dependents", "cnss_days", "date_from", "date_to")
     def _check_values(self):
         for slip in self:
-            if slip.gross < 0:
-                raise ValidationError(self.env._("The gross salary cannot be negative."))
+            amounts = (slip.base_salary, slip.bonuses, slip.allowances_exempt, slip.overtime_hours_25,
+                       slip.overtime_hours_50, slip.overtime_hours_100)
+            if any(a < 0 for a in amounts):
+                raise ValidationError(self.env._("Salary amounts and overtime hours cannot be negative."))
+            if not 0 <= slip.seniority_rate <= 0.25:
+                raise ValidationError(self.env._("The seniority bonus rate must be between 0% and 25%."))
             if not 0 <= slip.dependents <= FAMILY_MAX_PERSONS:
                 raise ValidationError(
                     self.env._("Dependents must be between 0 and %(max)s.", max=FAMILY_MAX_PERSONS)
@@ -139,8 +184,12 @@ class AlgharbPayslip(models.Model):
             if slip.date_to < slip.date_from:
                 raise ValidationError(self.env._("The period end must be after its start."))
 
+    def _algharb_unlocked_fields(self):
+        """Fields that may still change on a validated payslip."""
+        return {"state", "message_main_attachment_id"}
+
     def write(self, vals):
-        locked = set(vals) - {"state", "message_main_attachment_id"}
+        locked = set(vals) - self._algharb_unlocked_fields()
         if locked and any(slip.state == "done" for slip in self):
             raise UserError(self.env._("A validated payslip cannot be modified. Reset it to draft first."))
         return super().write(vals)
@@ -171,8 +220,8 @@ class AlgharbPayslip(models.Model):
         ]).employee_id
         vals_list = []
         for employee in employees - existing:
-            inputs = self._employee_inputs(employee)
-            if inputs["gross"] <= 0:
+            inputs = self._employee_inputs(employee, date_to)
+            if inputs["base_salary"] <= 0:
                 continue
             vals_list.append({
                 "employee_id": employee.id,
