@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_corporate_tax" model="ir.actions.report">
+        <field name="name">Corporate Income Tax Computation</field>
+        <field name="model">algharb.corporate.tax</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_corporate_tax_ma.report_corporate_tax</field>
+        <field name="report_file">algharb_corporate_tax_ma.report_corporate_tax</field>
+        <field name="print_report_name">'IS - %s' % (object.date_to.year)</field>
+        <field name="binding_model_id" ref="model_algharb_corporate_tax"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_corporate_tax_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2><span t-field="o.name"/></h2>
+                <p>
+                    <strong t-field="o.company_id.name"/>
+                    <t t-if="o.company_id.partner_id.ma_ice"> - ICE <span t-field="o.company_id.partner_id.ma_ice"/></t>
+                    <t t-if="o.company_id.partner_id.ma_if"> - IF <span t-field="o.company_id.partner_id.ma_if"/></t>
+                    <br/>
+                    <span t-field="o.date_from"/> - <span t-field="o.date_to"/>
+                </p>
+                <h5 class="mt-4">Taxable Profit</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr><td>Accounting Result Before Tax</td><td class="text-end"><span t-field="o.accounting_result"/></td></tr>
+                        <tr t-foreach="o.adjustment_ids" t-as="adj">
+                            <td><t t-if="adj.kind == 'add'">+ </t><t t-else="">- </t><span t-field="adj.name"/></td>
+                            <td class="text-end"><span t-field="adj.amount"/></td>
+                        </tr>
+                        <tr t-if="o.losses_carried"><td>Tax Losses Carried Forward Used</td><td class="text-end">- <span t-field="o.losses_carried"/></td></tr>
+                        <tr t-if="o.tax_loss"><td>Tax Loss of the Year</td><td class="text-end"><span t-field="o.tax_loss"/></td></tr>
+                        <tr class="fw-bold border-top"><td>Taxable Profit</td><td class="text-end"><span t-field="o.taxable_profit"/></td></tr>
+                    </tbody>
+                </table>
+                <h5 class="mt-4">Tax</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr><td>Corporate Income Tax (<span t-field="o.is_rate_display"/> %)</td><td class="text-end"><span t-field="o.is_amount"/></td></tr>
+                        <tr><td>Minimum Contribution (base <span t-field="o.turnover_base"/>)</td><td class="text-end"><span t-field="o.cm_amount"/></td></tr>
+                        <tr class="fw-bold border-top"><td>Tax Due</td><td class="text-end"><span t-field="o.tax_due"/></td></tr>
+                        <tr><td>Instalments Paid</td><td class="text-end">- <span t-field="o.instalments_paid"/></td></tr>
+                        <tr><td>Balance (tax due - instalments)</td><td class="text-end"><span t-field="o.balance"/></td></tr>
+                        <tr><td>Solidarity Contribution (<span t-field="o.css_rate_display"/> %)</td><td class="text-end"><span t-field="o.css_amount"/></td></tr>
+                        <tr class="fw-bold border-top"><td>Total to Pay</td><td class="text-end"><span t-field="o.total_to_pay"/></td></tr>
+                    </tbody>
+                </table>
+                <h5 class="mt-4">Next Year's Instalments</h5>
+                <table class="table table-sm">
+                    <thead><tr><th>Instalment</th><th>Due Date</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="o.instalment_ids" t-as="ins">
+                            <td><span t-field="ins.sequence"/></td>
+                            <td><span t-field="ins.date_due"/></td>
+                            <td class="text-end"><span t-field="ins.amount"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_corporate_tax">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="algharb_corporate_tax_ma.report_corporate_tax_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

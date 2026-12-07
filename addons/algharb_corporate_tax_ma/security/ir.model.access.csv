@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_algharb_corporate_tax_manager,algharb.corporate.tax manager,model_algharb_corporate_tax,account.group_account_manager,1,1,1,1
+access_algharb_corporate_tax_readonly,algharb.corporate.tax readonly,model_algharb_corporate_tax,account.group_account_readonly,1,0,0,0
+access_algharb_corporate_tax_adjustment_manager,algharb.corporate.tax.adjustment manager,model_algharb_corporate_tax_adjustment,account.group_account_manager,1,1,1,1
+access_algharb_corporate_tax_adjustment_readonly,algharb.corporate.tax.adjustment readonly,model_algharb_corporate_tax_adjustment,account.group_account_readonly,1,0,0,0
+access_algharb_corporate_tax_instalment_manager,algharb.corporate.tax.instalment manager,model_algharb_corporate_tax_instalment,account.group_account_manager,1,1,1,1
+access_algharb_corporate_tax_instalment_readonly,algharb.corporate.tax.instalment readonly,model_algharb_corporate_tax_instalment,account.group_account_readonly,1,0,0,0

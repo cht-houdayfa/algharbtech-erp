@@ -1,0 +1,568 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_corporate_tax_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 00:29+0000\n"
+"PO-Revision-Date: 2026-12-07 00:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.actions.report,print_report_name:algharb_corporate_tax_ma.action_report_corporate_tax
+msgid "'IS - %s' % (object.date_to.year)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "- ICE"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "- IF"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "<span>Tax Entry</span>"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.constraint,message:algharb_corporate_tax_ma.constraint_algharb_corporate_tax_year_uniq
+msgid "A corporate tax return already exists for this fiscal year."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__accounting_result
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Accounting Result Before Tax"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid ""
+"Add the non-deductible expenses and deduct the exempt income, then "
+"recompute."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields.selection,name:algharb_corporate_tax_ma.selection__algharb_corporate_tax_adjustment__kind__add
+msgid "Add-back (réintégration)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__amount
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__amount
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Amount"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__balance
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Balance (tax due - instalments)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Book Tax Entry"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__date_to
+msgid "Closing Date"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__company_id
+msgid "Company"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Compute"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.actions.act_window,help:algharb_corporate_tax_ma.action_corporate_tax
+msgid "Compute the corporate income tax of a fiscal year"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#. odoo-python
+#: code:addons/algharb_corporate_tax_ma/models/algharb_corporate_tax.py:0
+msgid "Compute the return before booking it."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields.selection,name:algharb_corporate_tax_ma.selection__algharb_corporate_tax__state__computed
+msgid "Computed"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__is_amount
+msgid "Corporate Income Tax"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#. odoo-python
+#: code:addons/algharb_corporate_tax_ma/models/algharb_corporate_tax.py:0
+msgid "Corporate Income Tax %s"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Corporate Income Tax ("
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.actions.act_window,name:algharb_corporate_tax_ma.action_corporate_tax
+#: model:ir.ui.menu,name:algharb_corporate_tax_ma.menu_corporate_tax
+msgid "Corporate Income Tax (Morocco)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model,name:algharb_corporate_tax_ma.model_algharb_corporate_tax_adjustment
+msgid "Corporate Income Tax Adjustment"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.actions.report,name:algharb_corporate_tax_ma.action_report_corporate_tax
+msgid "Corporate Income Tax Computation"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model,name:algharb_corporate_tax_ma.model_algharb_corporate_tax_instalment
+msgid "Corporate Income Tax Instalment"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#. odoo-python
+#: code:addons/algharb_corporate_tax_ma/models/algharb_corporate_tax.py:0
+msgid "Create a miscellaneous journal first."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__create_uid
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__create_uid
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__create_date
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__create_date
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields.selection,name:algharb_corporate_tax_ma.selection__algharb_corporate_tax__category__financial
+msgid "Credit institutions and insurance (40%)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__currency_id
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__currency_id
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields.selection,name:algharb_corporate_tax_ma.selection__algharb_corporate_tax_adjustment__kind__deduct
+msgid "Deduction"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__deductions
+msgid "Deductions"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__instalments_paid
+msgid ""
+"Defaults to the payments booked on account 3453 during the fiscal year."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__name
+msgid "Description"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__display_name
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__display_name
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields.selection,name:algharb_corporate_tax_ma.selection__algharb_corporate_tax__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__date_due
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Due Date"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__losses_carried
+msgid "Earlier tax losses deducted from this year's profit."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Fiscal Year"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__date_from
+msgid "Fiscal Year Start"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__id
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__id
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__category
+msgid "IS Rate"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__is_rate_display
+msgid "IS Rate (%)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_has_error
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__sequence
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Instalment"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__instalments_paid
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Instalments Paid"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__kind
+msgid "Kind"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__write_uid
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__write_uid
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__write_date
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__write_date
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__cm_amount
+msgid "Minimum Contribution"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Minimum Contribution (base"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__cm_applies
+msgid "Minimum Contribution Applies"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__turnover_base
+msgid "Minimum Contribution Base"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__cm_exempt
+msgid "Minimum Contribution Exempt"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model,name:algharb_corporate_tax_ma.model_algharb_corporate_tax
+msgid "Moroccan Corporate Income Tax Return"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__name
+msgid "Name"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__instalment_ids
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Next Year's Instalments"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#. odoo-python
+#: code:addons/algharb_corporate_tax_ma/models/algharb_corporate_tax.py:0
+msgid "No account starting with %s in the chart of accounts."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__cm_exempt
+msgid "No minimum contribution during the first 36 months of activity."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Payment"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields.selection,name:algharb_corporate_tax_ma.selection__algharb_corporate_tax__state__posted
+msgid "Posted"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Recompute"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__cm_reduced
+msgid "Reduced Minimum Contribution (0.15%)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__reintegrations
+msgid "Reintegrations"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#. odoo-python
+#: code:addons/algharb_corporate_tax_ma/models/algharb_corporate_tax.py:0
+msgid "Reset the return to draft before computing it again."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__cm_reduced
+msgid ""
+"Sales of petroleum products, gas, butter, oil, sugar, flour, water, "
+"electricity and medicines."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__turnover_base
+msgid ""
+"Sales, operating subsidies, other operating income and financial income of "
+"the year."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__css_amount
+msgid "Solidarity Contribution"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Solidarity Contribution ("
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__css_rate_display
+msgid "Solidarity Contribution Rate (%)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields.selection,name:algharb_corporate_tax_ma.selection__algharb_corporate_tax__category__standard
+msgid "Standard rates (20% / 35%)"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__state
+msgid "State"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_adjustment__tax_id
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax_instalment__tax_id
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Tax"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__adjustment_ids
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Tax Adjustments"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__tax_due
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Tax Due"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__move_id
+msgid "Tax Entry"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__tax_loss
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Tax Loss of the Year"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__losses_carried
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Tax Losses Carried Forward Used"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__taxable_profit
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.view_corporate_tax_form
+msgid "Taxable Profit"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#. odoo-python
+#: code:addons/algharb_corporate_tax_ma/models/algharb_corporate_tax.py:0
+msgid ""
+"The Moroccan corporate income tax needs a company whose fiscal country is "
+"Morocco."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.actions.act_window,help:algharb_corporate_tax_ma.action_corporate_tax
+msgid ""
+"The result before tax comes from posted entries; add your tax adjustments, "
+"then book the tax entry and get next year's instalments."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#. odoo-python
+#: code:addons/algharb_corporate_tax_ma/models/algharb_corporate_tax.py:0
+msgid "There is no tax to book."
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__total_to_pay
+msgid "Total To Pay"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model_terms:ir.ui.view,arch_db:algharb_corporate_tax_ma.report_corporate_tax_document
+msgid "Total to Pay"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,field_description:algharb_corporate_tax_ma.field_algharb_corporate_tax__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: algharb_corporate_tax_ma
+#: model:ir.model.fields,help:algharb_corporate_tax_ma.field_algharb_corporate_tax__website_message_ids
+msgid "Website communication history"
+msgstr ""
