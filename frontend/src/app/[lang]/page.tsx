@@ -92,7 +92,7 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
         <Card className="xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">{d.recentInvoices}</h2>
-            <span className="text-sm text-brand-700">{d.viewAll}</span>
+            <Link href={`/${locale}/invoices`} className="text-sm text-brand-700 hover:underline">{d.viewAll}</Link>
           </div>
           {data.invoices.length === 0 ? (
             <p className="py-6 text-center text-sm text-ink-500">{d.empty}</p>
@@ -109,7 +109,7 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
                 <tbody>
                   {data.invoices.map((inv) => (
                     <tr key={inv.id} className="border-b border-sand-100 last:border-0">
-                      <td className="py-3 pe-4 font-medium"><bdi>{inv.number}</bdi></td>
+                      <td className="py-3 pe-4 font-medium"><Link href={`/${locale}/invoices/${inv.id}`} className="text-brand-700 hover:underline"><bdi>{inv.number}</bdi></Link></td>
                       <td className="py-3 pe-4">{inv.customer}</td>
                       <td className="py-3 text-ink-500">{formatDate(inv.date, locale)}</td>
                       <td className="py-3 tabular-nums">{formatMAD(inv.amount, locale)}</td>

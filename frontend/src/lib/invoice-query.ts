@@ -1,0 +1,52 @@
+// Pure helpers for the invoice list: filters, Odoo domains and paging. No server-only code.
+
+export const INVOICE_FILTERS = ["all", "draft", "sent", "overdue", "paid"] as const;
+export type InvoiceFilter = (typeof INVOICE_FILTERS)[number];
+export const PAGE_SIZE = 20;
+
+type Leaf = [string, string, unknown];
+export type Domain = (Leaf | "|" | "&")[];
+
+const PAID = ["paid", "in_payment"];
+
+export function parseFilter(value: unknown): InvoiceFilter {
+  return INVOICE_FILTERS.includes(value as InvoiceFilter) ? (value as InvoiceFilter) : "all";
+}
+
+export function parsePage(value: unknown): number {
+  const n = Number(Array.isArray(value) ? value[0] : value);
+  return Number.isInteger(n) && n > 0 ? n : 1;
+}
+
+/** Odoo domain for customer invoices and credit notes matching a filter and a search text. */
+export function invoiceDomain(filter: InvoiceFilter, query: string, today: string): Domain {
+  const domain: Domain = [["move_type", "in", ["out_invoice", "out_refund"]], ["state", "!=", "cancel"]];
+  const open: Domain = [["state", "=", "posted"], ["payment_state", "not in", PAID]];
+  switch (filter) {
+    case "draft":
+      domain.push(["state", "=", "draft"]);
+      break;
+    case "paid":
+      domain.push(["state", "=", "posted"], ["payment_state", "in", PAID]);
+      break;
+    case "overdue":
+      domain.push(...open, ["invoice_date_due", "<", today]);
+      break;
+    case "sent":
+      domain.push(...open, "|", ["invoice_date_due", "=", false], ["invoice_date_due", ">=", today]);
+      break;
+  }
+  const q = query.trim().slice(0, 100);
+  if (q) domain.push("|", "|", ["name", "ilike", q], ["partner_id.name", "ilike", q], ["ref", "ilike", q]);
+  return domain;
+}
+
+/** Link to the list keeping the other parameters; page 1 and the "all" filter are left out. */
+export function listHref(base: string, params: { filter?: InvoiceFilter; q?: string; page?: number }) {
+  const sp = new URLSearchParams();
+  if (params.filter && params.filter !== "all") sp.set("filter", params.filter);
+  if (params.q?.trim()) sp.set("q", params.q.trim());
+  if (params.page && params.page > 1) sp.set("page", String(params.page));
+  const s = sp.toString();
+  return s ? `${base}?${s}` : base;
+}

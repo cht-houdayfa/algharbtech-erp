@@ -37,6 +37,7 @@ export async function createInvoice(_prev: InvoiceFormState, form: FormData): Pr
   if (!lines.length) return { error: "lines" };
 
   let name: string;
+  let moveId: number;
   try {
     const taxes = await odoo<Record<string, number>>(key, "res.company", "algharb_ma_sale_taxes", { ids: [] });
     const taxFor = (rate: number) => {
@@ -55,7 +56,7 @@ export async function createInvoice(_prev: InvoiceFormState, form: FormData): Pr
         vals_list: [{ name: customer, is_company: true, ...(ice ? { ma_ice: ice } : {}) }],
       }))[0];
 
-    const [moveId] = await odoo<number[]>(key, "account.move", "create", {
+    [moveId] = await odoo<number[]>(key, "account.move", "create", {
       vals_list: [{
         move_type: "out_invoice",
         partner_id: partnerId,
@@ -75,5 +76,5 @@ export async function createInvoice(_prev: InvoiceFormState, form: FormData): Pr
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }
-  redirect(`/${lang}?created=${encodeURIComponent(name)}`);
+  redirect(`/${lang}/invoices/${moveId}?created=${encodeURIComponent(name)}`);
 }
