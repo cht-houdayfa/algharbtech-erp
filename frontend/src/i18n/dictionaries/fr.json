@@ -434,5 +434,99 @@
       "qty": "Saisissez une quantité positive ou nulle.",
       "generic": "Odoo a refusé l'action :"
     }
+  },
+  "po": {
+    "title": "Achats",
+    "tabs": {
+      "orders": "Commandes fournisseurs",
+      "bills": "Factures fournisseurs"
+    },
+    "newOrder": "Nouvelle commande fournisseur",
+    "newTitle": "Nouvelle demande de prix",
+    "search": "Numéro, fournisseur ou réf. fournisseur",
+    "searchButton": "Rechercher",
+    "filters": {
+      "all": "Toutes",
+      "rfq": "Demandes de prix",
+      "order": "Commandes",
+      "toReceive": "À recevoir",
+      "toBill": "À facturer"
+    },
+    "columns": {
+      "number": "Numéro",
+      "supplier": "Fournisseur",
+      "date": "Date",
+      "total": "Total TTC",
+      "status": "Statut",
+      "receipt": "Réception",
+      "billing": "Facturation"
+    },
+    "statuses": {
+      "rfq": "Demande de prix",
+      "sent": "Demande envoyée",
+      "toApprove": "À approuver",
+      "order": "Bon de commande",
+      "cancel": "Annulée"
+    },
+    "receiptStatuses": {
+      "pending": "Non reçue",
+      "partial": "Reçue en partie",
+      "full": "Reçue"
+    },
+    "billStatuses": {
+      "toBill": "À facturer",
+      "billed": "Facturée"
+    },
+    "count": "{count} documents",
+    "empty": "Aucune demande de prix ni commande ne correspond.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {page} sur {pages}",
+    "back": "Toutes les commandes fournisseurs",
+    "notFound": "Cette commande fournisseur n'existe pas ou vous n'y avez pas accès.",
+    "supplier": "Fournisseur",
+    "ice": "ICE",
+    "date": "Date de commande",
+    "expected": "Arrivée prévue",
+    "ref": "Référence fournisseur",
+    "refPlaceholder": "Le numéro de devis du fournisseur, s'il y en a un",
+    "hint": "Les produits choisis entrent en stock à la réception ; les lignes libres (transport, services) sont facturées comme commandées.",
+    "lines": "Lignes de la commande",
+    "sampleLine": "Cartons d'emballage",
+    "save": "Enregistrer la demande de prix",
+    "saveConfirm": "Confirmer la commande",
+    "confirm": "Confirmer la commande",
+    "confirming": "Confirmation…",
+    "created": "Demande de prix {name} enregistrée.",
+    "confirmed": "Commande fournisseur {name} confirmée.",
+    "receipts": "Réceptions",
+    "receive": "Tout recevoir",
+    "receiving": "Réception…",
+    "received": "Réception {name} validée : stock mis à jour.",
+    "receiptStates": {
+      "draft": "Brouillon",
+      "waiting": "En attente",
+      "confirmed": "En attente",
+      "assigned": "Prête à recevoir",
+      "done": "Reçue",
+      "cancel": "Annulée"
+    },
+    "ordered": "Commandé",
+    "receivedQty": "Reçu",
+    "billedQty": "Facturé",
+    "bills": "Factures fournisseurs",
+    "noBills": "Pas encore facturée.",
+    "draftBill": "Facture brouillon",
+    "billTitle": "Facturer cette commande",
+    "billRef": "N° facture fournisseur",
+    "billDate": "Date de facture",
+    "createBill": "Créer la facture",
+    "creatingBill": "Création…",
+    "billHint": "Facture ce qui a été reçu, plus les lignes libres. La facture s'ouvre en brouillon pour que vous la vérifiiez.",
+    "errors": {
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
+      "generic": "Odoo a refusé l'action :",
+      "customer": "Saisissez le nom du fournisseur."
+    }
   }
 }

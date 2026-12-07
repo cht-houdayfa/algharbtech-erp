@@ -434,5 +434,99 @@
       "qty": "Enter a quantity of zero or more.",
       "generic": "Odoo refused the action:"
     }
+  },
+  "po": {
+    "title": "Purchases",
+    "tabs": {
+      "orders": "Purchase orders",
+      "bills": "Vendor bills"
+    },
+    "newOrder": "New purchase order",
+    "newTitle": "New request for quotation",
+    "search": "Number, supplier or supplier reference",
+    "searchButton": "Search",
+    "filters": {
+      "all": "All",
+      "rfq": "Requests for quotation",
+      "order": "Orders",
+      "toReceive": "To receive",
+      "toBill": "To bill"
+    },
+    "columns": {
+      "number": "Number",
+      "supplier": "Supplier",
+      "date": "Date",
+      "total": "Total incl. VAT",
+      "status": "Status",
+      "receipt": "Receipt",
+      "billing": "Billing"
+    },
+    "statuses": {
+      "rfq": "Request for quotation",
+      "sent": "RFQ sent",
+      "toApprove": "To approve",
+      "order": "Purchase order",
+      "cancel": "Cancelled"
+    },
+    "receiptStatuses": {
+      "pending": "Not received",
+      "partial": "Partly received",
+      "full": "Received"
+    },
+    "billStatuses": {
+      "toBill": "To bill",
+      "billed": "Billed"
+    },
+    "count": "{count} documents",
+    "empty": "No request for quotation or purchase order matches.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "back": "All purchase orders",
+    "notFound": "This purchase order does not exist or you cannot access it.",
+    "supplier": "Supplier",
+    "ice": "ICE",
+    "date": "Order date",
+    "expected": "Expected arrival",
+    "ref": "Supplier reference",
+    "refPlaceholder": "The supplier's quote number, if any",
+    "hint": "Picked products are received into stock; free-text lines (transport, services) are billed as ordered.",
+    "lines": "Order lines",
+    "sampleLine": "Packing boxes",
+    "save": "Save request for quotation",
+    "saveConfirm": "Confirm order",
+    "confirm": "Confirm order",
+    "confirming": "Confirming…",
+    "created": "Request for quotation {name} saved.",
+    "confirmed": "Purchase order {name} confirmed.",
+    "receipts": "Receipts",
+    "receive": "Receive everything",
+    "receiving": "Receiving…",
+    "received": "Receipt {name} validated: stock updated.",
+    "receiptStates": {
+      "draft": "Draft",
+      "waiting": "Waiting",
+      "confirmed": "Waiting",
+      "assigned": "Ready to receive",
+      "done": "Received",
+      "cancel": "Cancelled"
+    },
+    "ordered": "Ordered",
+    "receivedQty": "Received",
+    "billedQty": "Billed",
+    "bills": "Vendor bills",
+    "noBills": "Not billed yet.",
+    "draftBill": "Draft bill",
+    "billTitle": "Bill this order",
+    "billRef": "Supplier invoice no.",
+    "billDate": "Bill date",
+    "createBill": "Create the bill",
+    "creatingBill": "Creating…",
+    "billHint": "Bills what has been received, plus the free-text lines. The bill opens as a draft so you can check it.",
+    "errors": {
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "generic": "Odoo refused the action:",
+      "customer": "Enter the supplier's name."
+    }
   }
 }
