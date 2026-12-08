@@ -1009,5 +1009,108 @@
       "done": "Opening entry {name} recorded on {date}: {lines} lines, {debit} on each side."
     },
     "noRightsEmployees": "Only HR managers can import employees, because the file contains salaries."
+  },
+  "payroll": {
+    "title": "Payroll",
+    "intro": "Prepare the month's payslips, adjust overtime, bonuses and absences, validate them, then book the payroll entry.",
+    "noAccess": "Payroll is reserved for HR managers. Ask an administrator for the Employees: Administrator right.",
+    "previous": "Previous month",
+    "next": "Next month",
+    "generate": "Create {n} payslips",
+    "validateAll": "Validate {n} payslips",
+    "validateConfirm": "Validate every draft payslip of this month? Validated payslips can no longer be edited.",
+    "book": "Book the payroll entry",
+    "missingWage": "No salary is set for: {names}.",
+    "importEmployees": "Import employees",
+    "booked": "Payroll booked in entry {names}.",
+    "totals": {
+      "gross": "Gross salaries",
+      "social": "CNSS and AMO (employees)",
+      "ir": "Income tax (IR)",
+      "net": "Net to pay",
+      "cost": "Total cost"
+    },
+    "emptyGenerate": "No payslips yet for this month. Create them for all active employees.",
+    "empty": "No employee is on payroll for this month.",
+    "employee": "Employee",
+    "gross": "Gross",
+    "deductions": "Deductions",
+    "netPaid": "Net to pay",
+    "cost": "Cost",
+    "status": "Status",
+    "states": {
+      "draft": "Draft",
+      "done": "Validated"
+    },
+    "working": "Working…",
+    "errors": {
+      "generic": "The action failed:",
+      "demo": "Payroll needs a connection to Odoo.",
+      "invalid": "Check the highlighted values."
+    },
+    "done": {
+      "generated": "{n} payslips created.",
+      "validated": "Payslips validated.",
+      "booked": "Payroll booked in entry {n}.",
+      "saved": "Payslip updated.",
+      "reset": "Payslip set back to draft."
+    },
+    "back": "Back to payroll",
+    "backTo": "Back to {month}",
+    "notFound": "This payslip was not found.",
+    "period": "Period",
+    "job": "Job",
+    "department": "Department",
+    "cin": "CIN",
+    "cnss": "CNSS number",
+    "seniority": "Seniority bonus rate",
+    "bookedIn": "Booked: {name}",
+    "downloadPdf": "Download PDF",
+    "validate": "Validate",
+    "reset": "Back to draft",
+    "elements": "Elements of the month",
+    "groups": {
+      "salary": "Salary and bonuses",
+      "overtime": "Overtime hours",
+      "absences": "Leave and absences",
+      "family": "Family"
+    },
+    "inputs": {
+      "base_salary": "Base salary",
+      "bonuses": "Taxable bonuses",
+      "allowances_exempt": "Exempt allowances",
+      "overtime_hours_25": "Hours at +25 %",
+      "overtime_hours_50": "Hours at +50 %",
+      "overtime_hours_100": "Hours at +100 %",
+      "paid_leave_days": "Paid leave (days)",
+      "unpaid_hours": "Unpaid absence (hours)",
+      "sick_hours": "Sick leave (hours)",
+      "cnss_days": "Days declared to CNSS",
+      "dependents": "Dependents (max 6)"
+    },
+    "inputsHelp": "Amounts in MAD. Unpaid and sick hours are withheld at base salary ÷ 191 h and reduce the days declared to CNSS.",
+    "invalidValue": "Enter a positive number.",
+    "save": "Save and recompute",
+    "locked": "This payslip is validated. Set it back to draft to change it.",
+    "lockedBooked": "This payslip is booked in the accounts and can no longer be changed.",
+    "breakdown": "Payslip",
+    "amounts": {
+      "absence_amount": "Absences withheld",
+      "overtime_amount": "Overtime",
+      "seniority_amount": "Seniority bonus",
+      "gross": "Gross salary",
+      "cnss_employee": "CNSS",
+      "amo_employee": "AMO",
+      "ir": "Income tax (IR)",
+      "net_paid": "Net to pay",
+      "employer_cnss": "CNSS (employer)",
+      "employer_amo": "AMO (employer)",
+      "employer_family": "Family allowances",
+      "employer_tfp": "Vocational training tax",
+      "employer_total": "Employer charges",
+      "total_cost": "Total cost to the company"
+    },
+    "taxableNote": "Net taxable {taxable} (professional expenses: {frais})",
+    "employerTitle": "Employer charges"
   }
 }

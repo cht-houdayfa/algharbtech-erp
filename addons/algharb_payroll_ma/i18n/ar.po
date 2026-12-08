@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:18+0000\n"
-"PO-Revision-Date: 2026-12-07 07:18+0000\n"
+"POT-Creation-Date: 2026-12-08 19:38+0000\n"
+"PO-Revision-Date: 2026-12-08 19:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -77,6 +77,7 @@ msgstr "لا يمكن حذف بيان أجر مصادق عليه."
 #. module: algharb_payroll_ma
 #. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
 msgid "A validated payslip cannot be modified. Reset it to draft first."
 msgstr "لا يمكن تعديل بيان أجر مصادق عليه. أرجعه إلى مسودة أولاً."
 
@@ -136,6 +137,12 @@ msgstr "تعويضات خارج CNSS وAMO والضريبة على الدخل ف
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Amount"
 msgstr "المبلغ"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
+msgid "Amounts and hours cannot be negative."
+msgstr "لا يمكن أن تكون المبالغ والساعات سالبة."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.constraint,message:algharb_payroll_ma.constraint_algharb_payslip_employee_period_uniq
@@ -678,6 +685,12 @@ msgstr "إذا كان محدداً، فبعض الرسائل بها خطأ في 
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Income Tax (IR)"
 msgstr "الضريبة على الدخل (IR)"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
+msgid "Install payroll accounting to book the payroll entry."
+msgstr "ثبّت وحدة محاسبة الأجور لتسجيل قيد الأجور."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_is_follower
@@ -1246,6 +1259,12 @@ msgstr "مصادقة"
 #: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
 msgid "Validate all the payslips of %(month)s before the declaration."
 msgstr "صادق على جميع بيانات أجر %(month)s قبل التصريح."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
+msgid "Validate the payslips of the month first."
+msgstr "صادق أولًا على أوراق أداء الشهر."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip__state__done
