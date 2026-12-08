@@ -24,6 +24,16 @@ class ResUsers(models.Model):
             raise AccessDenied()
         return super()._check_credentials(credential, env)
 
+    @api.model
+    def algharb_subscription_info(self):
+        """For the frontend's Subscription page: the plan, and whether the caller may see the billing
+        (the company's administrators only)."""
+        info = self._algharb_subscription()
+        users = self.sudo().with_context(active_test=True).search_count([
+            ("share", "=", False), ("id", "!=", self.env.ref("base.user_root").id),
+        ])
+        return {**info, "users": users, "admin": self.env.user.has_group("base.group_system")}
+
     def _algharb_check_user_limit(self):
         limit = self._algharb_subscription()["maxUsers"]
         if not limit:

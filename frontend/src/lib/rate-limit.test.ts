@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { LIMITS, lockedFor, recordFailure, recordSuccess, resetRateLimits, resetSignupLimits, SIGNUP_LIMITS, takeSignupSlot } from "./rate-limit";
+import { LIMITS, lockedFor, recordFailure, recordSuccess, resetRateLimits, resetSignupLimits, SIGNUP_LIMITS, takePayLinkSlot, takeSignupSlot } from "./rate-limit";
 
 const T0 = 1_800_000_000_000;
 
@@ -46,5 +46,15 @@ describe("signup rate limit", () => {
   it("caps all signups together", () => {
     for (let i = 0; i < SIGNUP_LIMITS.all; i++) expect(takeSignupSlot(null, T0 + i)).toBe(true);
     expect(takeSignupSlot("10.9.9.9", T0 + 100)).toBe(false);
+  });
+});
+
+describe("payment link limit", () => {
+  it("allows 2 emails per company and hour", () => {
+    expect(takePayLinkSlot("souk", T0)).toBe(true);
+    expect(takePayLinkSlot("souk", T0 + 1)).toBe(true);
+    expect(takePayLinkSlot("souk", T0 + 2)).toBe(false);
+    expect(takePayLinkSlot("other", T0 + 2)).toBe(true);
+    expect(takePayLinkSlot("souk", T0 + 60 * 60 * 1000 + 1)).toBe(true);
   });
 });

@@ -19,7 +19,8 @@
     "accounting": "Accounting",
     "payroll": "Payroll",
     "settings": "Settings",
-    "designSystem": "Design system"
+    "designSystem": "Design system",
+    "subscription": "Subscription"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -695,6 +696,72 @@
       "trial": "Free trial until {date}.",
       "suspended": "This company's subscription is suspended. Settle the pending invoice or contact Algharbtech to restore access.",
       "cancelled": "This company's subscription has ended. Contact Algharbtech to restore access."
+    },
+    "pay": {
+      "title": "Invoice {number}",
+      "subtitle": "Algharb ERP subscription of {customer}",
+      "notFound": "This payment link is not valid. Use the link from your latest invoice email, or ask us for a new one.",
+      "date": "Date",
+      "due": "Due date",
+      "untaxed": "Amount excl. VAT",
+      "total": "Total incl. VAT",
+      "residual": "Left to pay",
+      "paid": "Paid",
+      "unpaid": "To pay",
+      "paidNote": "This invoice is paid. Thank you!",
+      "cardTitle": "Pay by card",
+      "cardHelp": "Visa, Mastercard or a Moroccan CMI card, on the secure 3-D Secure page of CMI. Your card details never reach us.",
+      "cardButton": "Pay {amount} by card",
+      "cardStarting": "Opening the secure payment page…",
+      "transferTitle": "Pay by bank transfer",
+      "transferHelp": "Write the invoice number as the transfer reference. Payments by transfer are recorded within 2 working days.",
+      "bank": "Bank",
+      "account": "Account (RIB)",
+      "holder": "Account holder",
+      "reference": "Reference",
+      "noBank": "Contact Algharbtech for our bank details.",
+      "resultOk": "Payment accepted by your bank. We are recording it; this page updates in a moment.",
+      "resultFail": "The card payment did not go through. No amount was taken. You can try again or pay by transfer.",
+      "errors": {
+        "card_unavailable": "Card payment is not available right now. Please pay by transfer.",
+        "already_paid": "This invoice is already paid.",
+        "not_found": "This payment link is not valid.",
+        "bad_return": "The payment could not start. Please reload the page.",
+        "unavailable": "The payment service cannot be reached. Try again in a moment."
+      }
+    },
+    "subscription": {
+      "title": "Subscription",
+      "plan": "Plan",
+      "state": "Status",
+      "users": "Users",
+      "usersOf": "{n} of {max}",
+      "nextInvoice": "Next invoice",
+      "trialUntil": "Free trial until {date}",
+      "states": {
+        "trial": "Trial",
+        "active": "Active",
+        "suspended": "Suspended",
+        "cancelled": "Ended",
+        "": "—"
+      },
+      "invoices": "Invoices",
+      "noInvoices": "No invoice yet. The first one is issued when the trial ends.",
+      "number": "Number",
+      "date": "Date",
+      "due": "Due",
+      "amount": "Amount",
+      "status": "Status",
+      "pay": "Pay",
+      "view": "View",
+      "adminOnly": "Only the company's administrator can see the subscription and its invoices.",
+      "unavailable": "The subscription details cannot be loaded right now."
+    },
+    "payLink": {
+      "button": "Email me the payment link",
+      "sent": "We sent the payment link to {email}.",
+      "none": "No unpaid invoice was found. Contact Algharbtech.",
+      "limited": "A link was sent recently. Check your inbox, or try again in an hour."
     }
   }
 }
