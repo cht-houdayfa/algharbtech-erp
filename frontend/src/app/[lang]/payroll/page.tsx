@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
+import { PayrollTabs } from "@/components/payroll-tabs";
 import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
@@ -19,6 +20,7 @@ export default async function PayrollPage({ searchParams }: { searchParams: Sear
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <Shell locale={locale} dict={dict} active="payroll" path="/payroll">
+      <PayrollTabs dict={dict} locale={locale} active="payslips" />
       <h1 className="text-2xl font-bold">{dict.payroll.title}</h1>
       <p className="mb-6 mt-1 max-w-3xl text-sm text-ink-500">{dict.payroll.intro}</p>
       <Suspense><DoneBanner t={dict.payroll} /></Suspense>

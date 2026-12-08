@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 19:38+0000\n"
-"PO-Revision-Date: 2026-12-08 19:38+0000\n"
+"POT-Creation-Date: 2026-12-08 23:07+0000\n"
+"PO-Revision-Date: 2026-12-08 23:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -268,6 +268,18 @@ msgid "Capped Salary"
 msgstr "الأجر المسقف"
 
 #. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_declarations_api.py:0
+msgid "Choose a past or current year."
+msgstr "اختر سنة سابقة أو السنة الحالية."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_declarations_api.py:0
+msgid "Choose the pre-established file downloaded from Damancom."
+msgstr "اختر الملف المعد مسبقًا الذي نزّلته من Damancom."
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_ir_declaration__commune_code
 #: model:ir.model.fields,help:algharb_payroll_ma.field_res_company__ma_dgi_commune_code
 msgid "Code of the company's commune in the DGI list, e.g. 141.01.01."
@@ -284,6 +296,12 @@ msgstr "الشركات"
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__company_id
 msgid "Company"
 msgstr "الشركة"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_declarations_api.py:0
+msgid "Complete the company details in Settings before generating the file."
+msgstr "أكمل بيانات الشركة في الإعدادات قبل إنشاء الملف."
 
 #. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_ir_declaration_form
@@ -507,6 +525,12 @@ msgstr "رقم البطاقة الوطنية للتعريف الصادر عن ا
 #: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
 msgid "Enter the name in Latin letters (field \"Name for CNSS\") for: %(names)s"
 msgstr "أدخل الاسم بالحروف اللاتينية (حقل \"الاسم لدى CNSS\") لـ: %(names)s"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_declarations_api.py:0
+msgid "Enter the name in Latin letters, as on the CIN."
+msgstr "أدخل الاسم بالحروف اللاتينية كما في البطاقة الوطنية."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_ir_declaration_line__exempt
@@ -954,6 +978,12 @@ msgstr "عدد الرسائل التي بها خطأ في التسليم"
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip_generate__month__10
 msgid "October"
 msgstr "أكتوبر"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_declarations_api.py:0
+msgid "Only new employees can be corrected here."
+msgstr "يمكن تصحيح بيانات الأجراء الجدد فقط هنا."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__bonuses
