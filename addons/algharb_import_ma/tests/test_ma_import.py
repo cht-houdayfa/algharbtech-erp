@@ -109,6 +109,49 @@ class TestProducts(unittest.TestCase):
         self.assertEqual(bad["errors"], ["kind", "price", "qty", "vat", "duplicate"])
 
 
+class TestOpening(unittest.TestCase):
+    def test_balances(self):
+        rows = [
+            ["N° compte", "Intitulé", "Solde débiteur", "Solde créditeur"],
+            ["5141", "Banque", "120 000,00", ""],
+            ["1111 0000", "Capital", "", "100000"],
+            ["4455", "TVA facturée", "500", "2 500"],
+            ["abc", "", "1", ""],
+            ["5141", "Banque bis", "-3", ""],
+        ]
+        result = mi.parse_balances(rows)
+        self.assertEqual(result["missing"], [])
+        values = [r["values"] for r in result["rows"]]
+        self.assertEqual((values[0]["code"], values[0]["debit"], values[0]["credit"]), ("5141", 120000.0, 0.0))
+        self.assertEqual((values[1]["code"], values[1]["credit"]), ("11110000", 100000.0))
+        self.assertEqual((values[2]["debit"], values[2]["credit"]), (0.0, 2000.0))
+        self.assertEqual(result["rows"][3]["errors"], ["code"])
+        self.assertEqual(result["rows"][4]["errors"], ["amount", "duplicate"])
+
+    def test_balance_column(self):
+        result = mi.parse_balances([["الحساب", "الرصيد"], ["3421", "1500"], ["4411", "-800"]])
+        self.assertEqual([(r["values"]["debit"], r["values"]["credit"]) for r in result["rows"]], [(1500, 0), (0, 800)])
+        self.assertEqual(mi.parse_balances([["Compte"], ["3421"]])["missing"], ["debit"])
+
+    def test_items(self):
+        rows = [
+            ["Tiers", "Client ou fournisseur", "N° facture", "Date facture", "Échéance", "Reste à payer"],
+            ["Atlas SARL", "Client", "FA-102", "2026-11-30", "31/12/2026", "12 000"],
+            ["Sahara Trans", "Fournisseur", "F-88", "15/11/2026", "", "3 600,50"],
+            ["", "Client", "FA-103", "", "", "100"],
+            ["Atlas SARL", "Client", "FA-102", "bad", "", "0"],
+            ["Rif", "les deux", "X", "", "", "5"],
+        ]
+        result = mi.parse_items(rows)
+        first, supplier, no_name, bad, both = result["rows"]
+        self.assertEqual(first["errors"], [])
+        self.assertEqual((first["values"]["date"], first["values"]["due"], first["values"]["amount"]), ("2026-11-30", "2026-12-31", 12000))
+        self.assertEqual((supplier["values"]["role"], supplier["values"]["date"], supplier["values"]["amount"]), ("supplier", "2026-11-15", 3600.5))
+        self.assertEqual(no_name["errors"], ["partner"])
+        self.assertEqual(bad["errors"], ["amount", "date", "duplicate"])
+        self.assertEqual(both["errors"], ["role"])
+
+
 class TestFrontendTemplates(unittest.TestCase):
     """The template the frontend offers for download must be read back without unknown columns."""
 
@@ -119,7 +162,7 @@ class TestFrontendTemplates(unittest.TestCase):
                 self.skipTest("frontend not present")
             with open(path, encoding="utf-8") as handle:
                 columns = json.load(handle)["import"]["columns"]
-            for kind in ("contacts", "products"):
+            for kind in ("contacts", "products", "balances", "items"):
                 header = list(columns[kind].values())
                 mapped, unknown, missing = mi.map_headers(header, kind)
                 self.assertEqual((unknown, missing), ([], []), f"{lang} {kind}")

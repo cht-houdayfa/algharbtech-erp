@@ -4,6 +4,7 @@ Columns are recognised by their header in Arabic, French or English, in any orde
 normalised values and a list of error codes the frontend shows in the user's language.
 """
 import csv
+import datetime
 import io
 import re
 import unicodedata
@@ -18,7 +19,7 @@ def norm(text):
     text = unicodedata.normalize("NFKD", str(text or "")).lower()
     text = "".join(c for c in text if not unicodedata.combining(c))
     text = text.replace("ـ", "")  # tatweel
-    text = re.sub(r"[\s_\-./()*:'’`]+", " ", text)
+    text = re.sub(r"[\s_\-./()*:'’`°º#]+", " ", text)
     return text.strip()
 
 
@@ -48,10 +49,33 @@ PRODUCT_FIELDS = {
             "نسبة الضريبة", "الضريبة"],
     "qty": ["quantity", "quantity on hand", "stock", "quantite", "quantite en stock", "الكمية", "الكمية في المخزون"],
 }
-KINDS = {"contacts": CONTACT_FIELDS, "products": PRODUCT_FIELDS}
+# opening balances: the trial balance at the start date, and the unpaid invoices and bills behind it
+BALANCE_FIELDS = {
+    "code": ["account", "account code", "account number", "compte", "n compte", "n de compte", "numero de compte", "code compte",
+             "رقم الحساب", "الحساب"],
+    "label": ["label", "account name", "libelle", "intitule", "intitule du compte", "اسم الحساب", "البيان"],
+    "debit": ["debit", "solde debiteur", "debit balance", "مدين", "الرصيد المدين"],
+    "credit": ["credit", "solde crediteur", "credit balance", "دائن", "الرصيد الدائن"],
+    "balance": ["balance", "solde", "الرصيد"],
+}
+OPEN_ITEM_FIELDS = {
+    "partner": ["customer or supplier name", "partner", "name", "tiers", "nom", "nom du tiers", "raison sociale",
+                "اسم العميل أو المورد", "الاسم", "الطرف"],
+    "ice": CONTACT_FIELDS["ice"],
+    "role": CONTACT_FIELDS["role"],
+    "ref": ["invoice number", "invoice", "reference", "facture", "n facture", "n de facture", "numero de facture", "piece",
+            "رقم الفاتورة", "المرجع"],
+    "date": ["invoice date", "date", "date facture", "date de la facture", "تاريخ الفاتورة", "التاريخ"],
+    "due": ["due date", "due", "echeance", "date d echeance", "تاريخ الاستحقاق"],
+    "amount": ["amount due", "amount", "remaining", "reste a payer", "montant du", "montant", "المبلغ المتبقي", "المبلغ"],
+}
+KINDS = {"contacts": CONTACT_FIELDS, "products": PRODUCT_FIELDS, "balances": BALANCE_FIELDS, "items": OPEN_ITEM_FIELDS}
 # a row needs one way to be identified: its name, or a key that can match an existing record
 # (rows without a name can only update; the import reports them when nothing matches)
-IDENTIFIERS = {"contacts": ["name", "ice"], "products": ["name", "code", "barcode"]}
+IDENTIFIERS = {"contacts": ["name", "ice"], "products": ["name", "code", "barcode"], "balances": ["code"],
+               "items": ["partner", "ice"]}
+# the column reported missing when none of the identifiers is there
+MAIN_COLUMN = {"contacts": "name", "products": "name", "balances": "code", "items": "partner"}
 
 ROLE_WORDS = {
     "customer": ["customer", "client", "cliente", "عميل", "زبون"],
@@ -78,6 +102,8 @@ ROLES, PRODUCT_KINDS = _lookup(ROLE_WORDS), _lookup(KIND_WORDS)
 def _cell(value):
     if value is None:
         return ""
+    if isinstance(value, (datetime.date, datetime.datetime)):
+        return value.strftime("%Y-%m-%d")
     if isinstance(value, float) and value.is_integer():
         return str(int(value))
     return str(value).strip()
@@ -126,7 +152,11 @@ def map_headers(header, kind):
             columns[index] = field
         elif title.strip():
             unknown.append(title.strip())
-    missing = [] if set(IDENTIFIERS[kind]) & set(columns.values()) else ["name"]
+    missing = [] if set(IDENTIFIERS[kind]) & set(columns.values()) else [MAIN_COLUMN[kind]]
+    if kind == "balances" and not {"debit", "credit", "balance"} & set(columns.values()):
+        missing.append("debit")
+    if kind == "items" and "amount" not in columns.values():
+        missing.append("amount")
     return columns, unknown, missing
 
 
@@ -251,7 +281,90 @@ def parse_products(rows):
     return {"columns": sorted(set(columns.values())), "unknown": unknown, "missing": missing, "rows": result}
 
 
-PARSERS = {"contacts": parse_contacts, "products": parse_products}
+def date_value(text):
+    """'2026-12-31', '31/12/2026', '31-12-26', '2026-12-31 00:00:00' -> '2026-12-31'; None when empty."""
+    text = (text or "").strip()
+    if not text:
+        return None
+    text = text.split(" ")[0].split("T")[0]
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d/%m/%y", "%d-%m-%y"):
+        try:
+            return datetime.datetime.strptime(text, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    raise ValueError("date")
+
+
+def account_code(text):
+    """Accounts are written '3421', '342100' or '3421 0000': digits only."""
+    return re.sub(r"[\s.\-]", "", text or "")
+
+
+def parse_balances(rows):
+    columns, unknown, missing, raw_rows = _rows(rows, "balances")
+    result, seen = [], set()
+    for line, raw in raw_rows:
+        errors, values = [], {"code": account_code(raw.get("code", ""))[:16], "label": raw.get("label", "")[:200]}
+        if not values["code"].isdigit():
+            errors.append("code")
+        try:
+            debit, credit = number(raw.get("debit", "")) or 0.0, number(raw.get("credit", "")) or 0.0
+            balance = number(raw.get("balance", ""))
+            if debit < 0 or credit < 0:
+                raise ValueError
+        except ValueError:
+            debit = credit = 0.0
+            balance = None
+            errors.append("amount")
+        if balance is not None and not (debit or credit):
+            debit, credit = max(balance, 0.0), max(-balance, 0.0)
+        # a debit and a credit on one row are netted: the opening entry carries the balance only
+        net = round(debit - credit, 2)
+        values["debit"], values["credit"] = max(net, 0.0), max(-net, 0.0)
+        if values["code"] and values["code"] in seen:
+            errors.append("duplicate")
+        seen.add(values["code"])
+        result.append({"line": line, "values": values, "errors": errors})
+    return {"columns": sorted(set(columns.values())), "unknown": unknown, "missing": missing, "rows": result}
+
+
+def parse_items(rows):
+    columns, unknown, missing, raw_rows = _rows(rows, "items")
+    result, seen = [], set()
+    for line, raw in raw_rows:
+        errors, values = [], {"partner": raw.get("partner", "")[:200], "ref": raw.get("ref", "")[:64]}
+        values["ice"] = ice(raw.get("ice", ""))
+        if values["ice"] and not ICE.match(values["ice"]):
+            errors.append("ice")
+        if not values["partner"] and not ICE.match(values["ice"]):
+            errors.append("partner")
+        role = norm(raw.get("role", ""))
+        values["role"] = ROLES.get(role, "customer" if not role else None)
+        if values["role"] not in ("customer", "supplier"):
+            errors.append("role")  # an unpaid document is either a customer invoice or a supplier bill
+            values["role"] = ""
+        try:
+            values["amount"] = number(raw.get("amount", ""))
+            if not values["amount"]:
+                raise ValueError
+        except ValueError:
+            values["amount"] = None
+            errors.append("amount")
+        for field in ("date", "due"):
+            try:
+                values[field] = date_value(raw.get(field, ""))
+            except ValueError:
+                values[field] = None
+                errors.append(field)
+        key = (values["role"], values["ice"] or norm(values["partner"]), values["ref"])
+        if values["ref"] and key in seen:
+            errors.append("duplicate")
+        seen.add(key)
+        result.append({"line": line, "values": values, "errors": errors})
+    return {"columns": sorted(set(columns.values())), "unknown": unknown, "missing": missing, "rows": result}
+
+
+PARSERS = {"contacts": parse_contacts, "products": parse_products, "balances": parse_balances, "items": parse_items}
 
 
 def parse(kind, filename, data):
