@@ -16,6 +16,7 @@
     "purchases": "Achats",
     "approvals": "Approbations",
     "inventory": "Stock",
+    "import": "Importer des données",
     "accounting": "Comptabilité",
     "payroll": "Paie",
     "settings": "Paramètres",
@@ -763,5 +764,119 @@
       "none": "Aucune facture impayée trouvée. Contactez Algharbtech.",
       "limited": "Un lien a été envoyé récemment. Vérifiez votre boîte de réception ou réessayez dans une heure."
     }
+  },
+  "import": {
+    "title": "Importer vos données",
+    "intro": "Reprenez vos clients, fournisseurs et produits depuis Excel ou un fichier CSV. Chaque ligne est vérifiée avant tout enregistrement, et réimporter le même fichier ne crée jamais de doublons.",
+    "tabs": {
+      "contacts": "Clients et fournisseurs",
+      "products": "Produits et stock"
+    },
+    "step1": "1. Préparer le fichier",
+    "templateHelp": "Téléchargez le modèle et remplissez-le dans Excel, ou utilisez votre propre fichier : les colonnes sont reconnues par leur nom en arabe, en français ou en anglais, dans n'importe quel ordre. Les autres colonnes sont ignorées.",
+    "download": "Télécharger le modèle",
+    "columnsTitle": "Colonnes reconnues",
+    "columns": {
+      "contacts": {
+        "name": "Nom ou raison sociale",
+        "role": "Client ou fournisseur",
+        "ice": "ICE",
+        "if": "Identifiant fiscal",
+        "rc": "Registre de commerce",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "street": "Adresse",
+        "city": "Ville",
+        "zip": "Code postal",
+        "country": "Pays",
+        "company": "Personne morale"
+      },
+      "products": {
+        "name": "Désignation",
+        "code": "Référence",
+        "barcode": "Code-barres",
+        "kind": "Bien ou service",
+        "price": "Prix de vente",
+        "cost": "Prix d'achat",
+        "vat": "Taux de TVA",
+        "qty": "Quantité en stock"
+      }
+    },
+    "columnHelp": {
+      "contacts": {
+        "name": "Obligatoire pour un nouveau contact",
+        "role": "Client, Fournisseur ou Les deux. Vide = client",
+        "ice": "15 chiffres. Retrouve le contact s'il existe déjà",
+        "country": "Vide = Maroc",
+        "company": "Oui ou Non. Vide = société"
+      },
+      "products": {
+        "name": "Obligatoire pour un nouveau produit",
+        "code": "Retrouve le produit s'il existe déjà",
+        "kind": "Bien ou Service. Vide = bien",
+        "vat": "20, 10 ou 0 (exonéré)",
+        "qty": "Quantité comptée, enregistrée comme ajustement d'inventaire"
+      }
+    },
+    "step2": "2. Vérifier le fichier",
+    "file": "Fichier Excel ou CSV",
+    "fileHelp": "5 Mo et 5 000 lignes au maximum. Seule la première feuille est lue.",
+    "updateExisting": "Mettre à jour les fiches qui existent déjà",
+    "check": "Vérifier le fichier",
+    "checking": "Vérification…",
+    "counts": {
+      "create": "Nouveaux",
+      "update": "À mettre à jour",
+      "skip": "Existent déjà",
+      "error": "Avec erreurs"
+    },
+    "ignored": "Colonnes ignorées : {columns}",
+    "line": "Ligne",
+    "name": "Nom",
+    "status": "Statut",
+    "details": "Détails",
+    "existing": "Correspond à {name}",
+    "showing": "{shown} lignes affichées sur {total}. Les lignes en erreur d'abord.",
+    "actions": {
+      "create": "Nouveau",
+      "update": "Mise à jour",
+      "skip": "Ignoré",
+      "error": "Erreur"
+    },
+    "rowErrors": {
+      "name": "Nom manquant",
+      "role": "Client ou fournisseur non compris",
+      "ice": "L'ICE doit avoir 15 chiffres",
+      "email": "E-mail non valide",
+      "duplicate": "Figure deux fois dans le fichier",
+      "country": "Pays non reconnu",
+      "not_found": "Introuvable, et aucun nom pour le créer",
+      "kind": "Bien ou service non compris",
+      "price": "Prix de vente non valide",
+      "cost": "Prix d'achat non valide",
+      "qty": "Quantité non valide",
+      "qty_service": "Un service n'a pas de stock",
+      "vat": "Le taux de TVA doit être 20, 10 ou 0",
+      "stock_rights": "Seuls les utilisateurs de l'inventaire peuvent fixer le stock"
+    },
+    "errors": {
+      "file": "Choisissez un fichier Excel (.xlsx) ou CSV de 5 Mo au plus.",
+      "file_type": "Ce type de fichier n'est pas pris en charge. Enregistrez-le en Excel (.xlsx) ou CSV.",
+      "file_unreadable": "Le fichier n'a pas pu être lu. Enregistrez-le de nouveau en Excel (.xlsx) ou CSV.",
+      "file_too_large": "Le fichier dépasse 5 Mo.",
+      "too_many_rows": "Le fichier dépasse 5 000 lignes. Découpez-le en plusieurs fichiers.",
+      "empty": "Le fichier est vide.",
+      "missing": "Aucune colonne de nom trouvée. Vérifiez la première ligne du fichier.",
+      "demo": "L'import nécessite une connexion à Odoo.",
+      "generic": "L'import a échoué :"
+    },
+    "step3": "3. Importer",
+    "noRights": "Votre compte ne peut pas créer ces fiches. Demandez les droits à un administrateur.",
+    "nothingToImport": "Aucune ligne ne peut être importée. Corrigez le fichier et vérifiez-le de nouveau.",
+    "importButton": "Importer {count} lignes",
+    "importing": "Import en cours…",
+    "done": "{created} créés, {updated} mis à jour, {skipped} ignorés.",
+    "failed": "Ces lignes n'ont pas pu être enregistrées :",
+    "again": "Importer un autre fichier"
   }
 }

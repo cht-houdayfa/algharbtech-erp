@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_import_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 07:01+0000\n"
+"PO-Revision-Date: 2026-12-08 07:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_import_ma
+#: model:ir.model.fields,field_description:algharb_import_ma.field_algharb_import__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: algharb_import_ma
+#: model:ir.model.fields,field_description:algharb_import_ma.field_algharb_import__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_import_ma
+#: model:ir.model,name:algharb_import_ma.model_algharb_import
+msgid "Import contacts and products from a file"
+msgstr "Importer des contacts et des produits depuis un fichier"
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_import.py:0
+msgid "Stock is not tracked for %s."
+msgstr "Le stock n'est pas suivi pour %s."
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_import.py:0
+msgid "Unexpected error"
+msgstr "Erreur inattendue"
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_import.py:0
+msgid "You are not allowed to create these records."
+msgstr "Vous n'êtes pas autorisé à créer ces fiches."
