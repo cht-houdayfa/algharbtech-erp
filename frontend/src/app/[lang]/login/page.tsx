@@ -50,8 +50,8 @@ async function LoginCard({ dict, locale, searchParams }: {
   const blocked = status?.state === "suspended" || status?.state === "cancelled";
   const notice = blocked
     ? { tone: "bg-danger-100 text-danger-700", text: s[status!.state as "suspended" | "cancelled"] }
-    : query.welcome
-      ? { tone: "bg-success-100 text-success-700", text: s.welcome }
+    : query.welcome || query.invited
+      ? { tone: "bg-success-100 text-success-700", text: query.invited ? dict.invite.ready : s.welcome }
       : status?.state === "trial" && status.trialEnd
         ? { tone: "bg-brand-50 text-brand-700", text: s.trial.replace("{date}", formatDate(status.trialEnd, locale)) }
         : null;
@@ -69,7 +69,7 @@ async function LoginCard({ dict, locale, searchParams }: {
           <p className="mt-1 mb-6 text-sm text-ink-500">{dict.login.subtitle}</p>
           {notice && <p role="status" className={`mb-5 rounded-xl px-3 py-2 text-sm ${notice.tone}`}>{notice.text}</p>}
           {status?.state === "suspended" && signupConfigured() && <PayLink t={dict.saas.payLink} />}
-          <LoginForm t={dict.login} locale={locale} />
+          <LoginForm t={dict.login} locale={locale} defaultLogin={typeof query.login === "string" ? query.login.slice(0, 200) : undefined} />
         </>
       )}
       {signupConfigured() && (

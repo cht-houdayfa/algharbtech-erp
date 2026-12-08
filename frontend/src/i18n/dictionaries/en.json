@@ -1112,5 +1112,143 @@
     },
     "taxableNote": "Net taxable {taxable} (professional expenses: {frais})",
     "employerTitle": "Employer charges"
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "Your company's details, printed on invoices and declarations, and the people who use Algharb ERP.",
+    "tabs": {
+      "company": "Company",
+      "users": "Users"
+    },
+    "readOnly": "Only the company's administrators can change these details.",
+    "working": "Working…",
+    "saved": "Saved.",
+    "invalidValue": "Check this value.",
+    "errors": {
+      "generic": "The action failed:",
+      "demo": "Settings need a connection to Odoo.",
+      "invalid": "Check the highlighted values.",
+      "logo_missing": "Choose an image.",
+      "logo_size": "The logo must be 1 MB at most.",
+      "logo_type": "The logo must be a PNG or JPEG image."
+    },
+    "company": {
+      "sections": {
+        "identity": "Company",
+        "address": "Address and contact",
+        "ids": "Moroccan identifiers",
+        "declarations": "Tax and payroll declarations"
+      },
+      "fields": {
+        "name": "Company name",
+        "ma_legal_form": "Legal form",
+        "ma_capital": "Share capital",
+        "street": "Address",
+        "street2": "Address (continued)",
+        "city": "City",
+        "zip": "Postal code",
+        "phone": "Phone",
+        "email": "Email",
+        "website": "Website",
+        "ma_ice": "ICE",
+        "ma_if": "Tax ID (IF)",
+        "ma_rc": "Trade register (RC)",
+        "ma_tp": "Business tax (TP)",
+        "ma_cnss": "CNSS affiliation number",
+        "ma_vat_regime": "VAT regime",
+        "ma_vat_periodicity": "VAT return frequency",
+        "ma_dgi_commune_code": "DGI commune code",
+        "ma_representative_last_name": "Legal representative: last name",
+        "ma_representative_first_name": "Legal representative: first name",
+        "ma_representative_cin": "Legal representative: CIN"
+      },
+      "help": {
+        "ma_ice": "15 digits, printed on every invoice.",
+        "ma_cnss": "Used for the Damancom declaration.",
+        "ma_dgi_commune_code": "Used for the annual salaries declaration (9421)."
+      },
+      "options": {
+        "cash": "Cash basis (encaissement)",
+        "accrual": "Invoice basis (débit)",
+        "monthly": "Monthly",
+        "quarterly": "Quarterly"
+      },
+      "save": "Save"
+    },
+    "logo": {
+      "title": "Logo",
+      "help": "PNG or JPEG, 1 MB at most. Printed on invoices, quotations and payslips.",
+      "upload": "Upload",
+      "remove": "Remove",
+      "none": "No logo",
+      "choose": "Choose an image",
+      "noFile": "No file chosen"
+    },
+    "users": {
+      "title": "Users",
+      "count": "{n} of {max} users",
+      "countNoLimit": "{n} active users",
+      "inviteTitle": "Invite someone",
+      "name": "Full name",
+      "email": "Work email",
+      "roles": "Roles",
+      "pickRole": "Choose at least one role.",
+      "inviteHelp": "The person gets a link to choose a password. It is valid for 6 days.",
+      "inviteButton": "Invite",
+      "linkTitle": "Invitation for {name}",
+      "linkHelp": "Send this link to the person (email, WhatsApp…). It works once.",
+      "emailed": "The invitation is emailed. You can also send this link yourself; it works once.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "status": {
+        "active": "Active",
+        "pending": "Invited",
+        "inactive": "Deactivated"
+      },
+      "you": "you",
+      "lastLogin": "Last sign-in {date}",
+      "saveRoles": "Save roles",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "newLink": "New invitation link",
+      "deactivateConfirm": "Deactivate {name}? They will be signed out and can no longer sign in.",
+      "full": "Your plan's user limit is reached.",
+      "changePlan": "Change plan"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "accountant": "Accountant",
+      "sales": "Sales",
+      "purchase": "Purchasing",
+      "stock": "Stock",
+      "hr": "HR and payroll"
+    },
+    "roleHelp": {
+      "admin": "Everything, including settings and users",
+      "accountant": "Accounting, VAT, bank, financial statements",
+      "sales": "Customers, quotations, orders and invoices",
+      "purchase": "Suppliers, purchase orders and bills",
+      "stock": "Products, stock and deliveries",
+      "hr": "Employees, payslips and declarations"
+    }
+  },
+  "invite": {
+    "title": "Invitation",
+    "hello": "Welcome, {name}",
+    "subtitle": "You are invited to use Algharb ERP for {company}.",
+    "login": "Your username:",
+    "password": "Choose a password",
+    "confirm": "Confirm the password",
+    "help": "8 characters at least.",
+    "submit": "Set my password",
+    "working": "Working…",
+    "toLogin": "Go to sign in",
+    "ready": "Your password is set. Sign in to start.",
+    "errors": {
+      "short": "The password needs 8 characters at least.",
+      "mismatch": "The two passwords are different.",
+      "invalid": "This invitation link is not valid or has expired. Ask your administrator for a new one.",
+      "unavailable": "The service is not reachable. Try again in a moment."
+    }
   }
 }

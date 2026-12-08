@@ -3,10 +3,10 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
-import { parseInputs, parsePeriod, periodKey } from "@/lib/payroll-query";
+import { parseInputs, parsePeriod, periodKey, SLIP_INPUTS } from "@/lib/payroll-query";
 import { getSession } from "@/lib/session";
 
-export type PayrollState = { error?: string; invalid?: string[] };
+export type PayrollState = { error?: string; invalid?: string[]; values?: Record<string, string> };
 const MODEL = "algharb.payslip";
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -53,12 +53,14 @@ export async function saveInputs(_p: PayrollState, form: FormData): Promise<Payr
   const ctx = await slipContext(form);
   if (!ctx) return { error: "Invalid request." };
   const { values, invalid } = parseInputs((k) => form.get(k));
-  if (invalid.length) return { error: "invalid", invalid };
+  // React resets the form after an action: send back what was typed so it is shown again.
+  const typed = Object.fromEntries(SLIP_INPUTS.map((k) => [k, String(form.get(k) ?? "").slice(0, 40)]));
+  if (invalid.length) return { error: "invalid", invalid, values: typed };
   if (!ctx.key) return { error: "demo" };
   try {
     await odoo(ctx.key, MODEL, "algharb_set_inputs", { ids: [ctx.id], vals: values }, ctx.lang);
   } catch (e) {
-    return { error: message(e) };
+    return { error: message(e), values: typed };
   }
   redirect(`/${ctx.lang}/payroll/${ctx.id}?done=saved`);
 }

@@ -1,0 +1,189 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_settings_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:05+0000\n"
+"PO-Revision-Date: 2026-12-08 21:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "%(field)s must contain digits only."
+msgstr "%(field)s ne doit contenir que des chiffres."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "%(field)s must have exactly %(digits)s digits."
+msgstr "%(field)s doit comporter exactement %(digits)s chiffres."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "%(inviter)s invites you to use Algharb ERP for %(company)s."
+msgstr "%(inviter)s vous invite à utiliser Algharb ERP pour %(company)s."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "A user with this email already exists."
+msgstr "Un utilisateur avec cet e-mail existe déjà."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Choose at least one role."
+msgstr "Choisissez au moins un rôle."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Choose your password"
+msgstr "Choisissez votre mot de passe"
+
+#. module: algharb_settings_ma
+#: model:ir.model,name:algharb_settings_ma.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: algharb_settings_ma
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_company__display_name
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_users__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Enter a valid email address."
+msgstr "Saisissez une adresse e-mail valide."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "Enter the company name."
+msgstr "Saisissez la raison sociale."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Enter the person's name."
+msgstr "Saisissez le nom de la personne."
+
+#. module: algharb_settings_ma
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_company__id
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Invalid invitation address."
+msgstr "Adresse d'invitation non valide."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "Only the company's administrators can change its settings."
+msgstr "Seuls les administrateurs de la société peuvent modifier ses paramètres."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Only the company's administrators can manage users."
+msgstr "Seuls les administrateurs de la société peuvent gérer les utilisateurs."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Reactivate this user first."
+msgstr "Réactivez d'abord cet utilisateur."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "The company must keep at least one active administrator."
+msgstr "La société doit garder au moins un administrateur actif."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The logo could not be read."
+msgstr "Le logo n'a pas pu être lu."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The logo must be 1 MB at most."
+msgstr "Le logo doit faire 1 Mo au maximum."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The logo must be a PNG or JPEG image."
+msgstr "Le logo doit être une image PNG ou JPEG."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The share capital cannot be negative."
+msgstr "Le capital social ne peut pas être négatif."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "This link is valid for 6 days."
+msgstr "Ce lien est valable 6 jours."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "This user has already signed in."
+msgstr "Cet utilisateur s'est déjà connecté."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "This user was not found."
+msgstr "Cet utilisateur est introuvable."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Unknown role: %s"
+msgstr "Rôle inconnu : %s"
+
+#. module: algharb_settings_ma
+#: model:ir.model,name:algharb_settings_ma.model_res_users
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "You cannot deactivate your own account."
+msgstr "Vous ne pouvez pas désactiver votre propre compte."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "You cannot remove your own administrator role."
+msgstr "Vous ne pouvez pas retirer votre propre rôle d'administrateur."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Your access to %(company)s on Algharb ERP"
+msgstr "Votre accès à %(company)s sur Algharb ERP"

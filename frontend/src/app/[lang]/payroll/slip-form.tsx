@@ -29,7 +29,7 @@ export function SlipForm({ t, locale, id, inputs }: { t: T; locale: Locale; id: 
           <legend className="mb-2 text-sm font-semibold text-ink-700">{t.groups[group]}</legend>
           {keys.map((key) => (
             <Field key={key} label={t.inputs[key]} error={invalid.has(key) ? t.invalidValue : undefined}>
-              <input name={key} inputMode="decimal" dir="ltr" defaultValue={String(inputs[key] ?? 0)}
+              <input name={key} inputMode="decimal" dir="ltr" defaultValue={state.values?.[key] ?? String(inputs[key] ?? 0)}
                 aria-invalid={invalid.has(key)} className={`${inputClass} tabular-nums`} />
             </Field>
           ))}

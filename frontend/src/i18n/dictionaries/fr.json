@@ -1112,5 +1112,143 @@
     },
     "taxableNote": "Net imposable {taxable} (frais professionnels : {frais})",
     "employerTitle": "Charges patronales"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "intro": "Les informations de votre société, imprimées sur les factures et les déclarations, et les personnes qui utilisent Algharb ERP.",
+    "tabs": {
+      "company": "Société",
+      "users": "Utilisateurs"
+    },
+    "readOnly": "Seuls les administrateurs de la société peuvent modifier ces informations.",
+    "working": "En cours…",
+    "saved": "Enregistré.",
+    "invalidValue": "Vérifiez cette valeur.",
+    "errors": {
+      "generic": "L'action a échoué :",
+      "demo": "Les paramètres nécessitent une connexion à Odoo.",
+      "invalid": "Vérifiez les valeurs signalées.",
+      "logo_missing": "Choisissez une image.",
+      "logo_size": "Le logo doit faire 1 Mo au maximum.",
+      "logo_type": "Le logo doit être une image PNG ou JPEG."
+    },
+    "company": {
+      "sections": {
+        "identity": "Société",
+        "address": "Adresse et contact",
+        "ids": "Identifiants marocains",
+        "declarations": "Déclarations fiscales et sociales"
+      },
+      "fields": {
+        "name": "Raison sociale",
+        "ma_legal_form": "Forme juridique",
+        "ma_capital": "Capital social",
+        "street": "Adresse",
+        "street2": "Adresse (suite)",
+        "city": "Ville",
+        "zip": "Code postal",
+        "phone": "Téléphone",
+        "email": "E-mail",
+        "website": "Site web",
+        "ma_ice": "ICE",
+        "ma_if": "Identifiant fiscal (IF)",
+        "ma_rc": "Registre du commerce (RC)",
+        "ma_tp": "Taxe professionnelle (TP)",
+        "ma_cnss": "N° d'affiliation CNSS",
+        "ma_vat_regime": "Régime de TVA",
+        "ma_vat_periodicity": "Périodicité de la déclaration de TVA",
+        "ma_dgi_commune_code": "Code commune DGI",
+        "ma_representative_last_name": "Représentant légal : nom",
+        "ma_representative_first_name": "Représentant légal : prénom",
+        "ma_representative_cin": "Représentant légal : CIN"
+      },
+      "help": {
+        "ma_ice": "15 chiffres, imprimé sur chaque facture.",
+        "ma_cnss": "Utilisé pour la déclaration Damancom.",
+        "ma_dgi_commune_code": "Utilisé pour la déclaration annuelle des salaires (9421)."
+      },
+      "options": {
+        "cash": "Encaissement",
+        "accrual": "Débit",
+        "monthly": "Mensuelle",
+        "quarterly": "Trimestrielle"
+      },
+      "save": "Enregistrer"
+    },
+    "logo": {
+      "title": "Logo",
+      "help": "PNG ou JPEG, 1 Mo au maximum. Imprimé sur les factures, devis et bulletins de paie.",
+      "upload": "Téléverser",
+      "remove": "Supprimer",
+      "none": "Aucun logo",
+      "choose": "Choisir une image",
+      "noFile": "Aucun fichier choisi"
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "count": "{n} utilisateurs sur {max}",
+      "countNoLimit": "{n} utilisateurs actifs",
+      "inviteTitle": "Inviter une personne",
+      "name": "Nom complet",
+      "email": "E-mail professionnel",
+      "roles": "Rôles",
+      "pickRole": "Choisissez au moins un rôle.",
+      "inviteHelp": "La personne reçoit un lien pour choisir son mot de passe. Il est valable 6 jours.",
+      "inviteButton": "Inviter",
+      "linkTitle": "Invitation pour {name}",
+      "linkHelp": "Envoyez ce lien à la personne (e-mail, WhatsApp…). Il ne sert qu'une fois.",
+      "emailed": "L'invitation est envoyée par e-mail. Vous pouvez aussi envoyer ce lien vous-même ; il ne sert qu'une fois.",
+      "copy": "Copier",
+      "copied": "Copié",
+      "status": {
+        "active": "Actif",
+        "pending": "Invité",
+        "inactive": "Désactivé"
+      },
+      "you": "vous",
+      "lastLogin": "Dernière connexion le {date}",
+      "saveRoles": "Enregistrer les rôles",
+      "deactivate": "Désactiver",
+      "reactivate": "Réactiver",
+      "newLink": "Nouveau lien d'invitation",
+      "deactivateConfirm": "Désactiver {name} ? La personne sera déconnectée et ne pourra plus se connecter.",
+      "full": "La limite d'utilisateurs de votre formule est atteinte.",
+      "changePlan": "Changer de formule"
+    },
+    "roles": {
+      "admin": "Administrateur",
+      "accountant": "Comptable",
+      "sales": "Ventes",
+      "purchase": "Achats",
+      "stock": "Stock",
+      "hr": "RH et paie"
+    },
+    "roleHelp": {
+      "admin": "Tout, y compris les paramètres et les utilisateurs",
+      "accountant": "Comptabilité, TVA, banque, états financiers",
+      "sales": "Clients, devis, commandes et factures",
+      "purchase": "Fournisseurs, commandes d'achat et factures fournisseurs",
+      "stock": "Produits, stock et livraisons",
+      "hr": "Salariés, bulletins de paie et déclarations"
+    }
+  },
+  "invite": {
+    "title": "Invitation",
+    "hello": "Bienvenue, {name}",
+    "subtitle": "Vous êtes invité(e) à utiliser Algharb ERP pour {company}.",
+    "login": "Votre identifiant :",
+    "password": "Choisissez un mot de passe",
+    "confirm": "Confirmez le mot de passe",
+    "help": "8 caractères au minimum.",
+    "submit": "Définir mon mot de passe",
+    "working": "En cours…",
+    "toLogin": "Aller à la connexion",
+    "ready": "Votre mot de passe est défini. Connectez-vous pour commencer.",
+    "errors": {
+      "short": "Le mot de passe doit comporter au moins 8 caractères.",
+      "mismatch": "Les deux mots de passe sont différents.",
+      "invalid": "Ce lien d'invitation n'est pas valide ou a expiré. Demandez-en un nouveau à votre administrateur.",
+      "unavailable": "Le service est injoignable. Réessayez dans un instant."
+    }
   }
 }
