@@ -69,13 +69,37 @@ OPEN_ITEM_FIELDS = {
     "due": ["due date", "due", "echeance", "date d echeance", "تاريخ الاستحقاق"],
     "amount": ["amount due", "amount", "remaining", "reste a payer", "montant du", "montant", "المبلغ المتبقي", "المبلغ"],
 }
-KINDS = {"contacts": CONTACT_FIELDS, "products": PRODUCT_FIELDS, "balances": BALANCE_FIELDS, "items": OPEN_ITEM_FIELDS}
+EMPLOYEE_FIELDS = {
+    "name": ["name", "employee", "full name", "nom", "nom et prenom", "nom complet", "salarie", "الاسم", "الاسم الكامل", "الأجير"],
+    "cnss_name": ["name for cnss", "name in latin letters", "nom cnss", "nom pour la cnss", "nom en lettres latines",
+                  "الاسم بالحروف اللاتينية", "الاسم لدى الضمان الاجتماعي"],
+    "cin": ["cin", "national id", "id card", "carte nationale", "n cin", "رقم البطاقة الوطنية", "البطاقة الوطنية"],
+    "cnss": ["cnss", "cnss number", "n cnss", "numero cnss", "immatriculation cnss", "matricule cnss", "رقم الضمان الاجتماعي",
+             "رقم التسجيل في الضمان الاجتماعي"],
+    "birthday": ["birth date", "date of birth", "birthday", "date de naissance", "تاريخ الازدياد", "تاريخ الميلاد"],
+    "gender": ["gender", "sex", "sexe", "الجنس"],
+    "job": ["job title", "job", "position", "poste", "fonction", "emploi", "المنصب", "الوظيفة"],
+    "department": ["department", "departement", "service", "القسم", "المصلحة"],
+    "email": ["work email", "email", "e mail", "e mail professionnel", "courriel", "البريد الإلكتروني"],
+    "phone": ["mobile", "phone", "telephone", "gsm", "الهاتف"],
+    "hire_date": ["hire date", "start date", "date d embauche", "date d entree", "تاريخ التشغيل", "تاريخ التوظيف"],
+    "contract": ["contract", "contract type", "type de contrat", "contrat", "نوع العقد", "العقد"],
+    "wage": ["monthly base salary", "base salary", "salary", "wage", "salaire de base", "salaire de base mensuel", "salaire",
+             "الأجر الأساسي الشهري", "الأجر الأساسي", "الأجر"],
+    "marital": ["marital status", "situation familiale", "etat civil", "الحالة العائلية"],
+    "children": ["children", "dependent children", "number of children", "enfants", "nombre d enfants", "enfants a charge",
+                 "عدد الأطفال", "الأطفال"],
+    "seniority": ["seniority date", "date d anciennete", "anciennete depuis", "تاريخ الأقدمية"],
+    "rib": ["rib", "bank account", "iban", "compte bancaire", "الحساب البنكي", "رقم الحساب البنكي"],
+}
+KINDS = {"contacts": CONTACT_FIELDS, "products": PRODUCT_FIELDS, "balances": BALANCE_FIELDS, "items": OPEN_ITEM_FIELDS,
+         "employees": EMPLOYEE_FIELDS}
 # a row needs one way to be identified: its name, or a key that can match an existing record
 # (rows without a name can only update; the import reports them when nothing matches)
 IDENTIFIERS = {"contacts": ["name", "ice"], "products": ["name", "code", "barcode"], "balances": ["code"],
-               "items": ["partner", "ice"]}
+               "items": ["partner", "ice"], "employees": ["name", "cin", "cnss"]}
 # the column reported missing when none of the identifiers is there
-MAIN_COLUMN = {"contacts": "name", "products": "name", "balances": "code", "items": "partner"}
+MAIN_COLUMN = {"contacts": "name", "products": "name", "balances": "code", "items": "partner", "employees": "name"}
 
 ROLE_WORDS = {
     "customer": ["customer", "client", "cliente", "عميل", "زبون"],
@@ -364,7 +388,88 @@ def parse_items(rows):
     return {"columns": sorted(set(columns.values())), "unknown": unknown, "missing": missing, "rows": result}
 
 
-PARSERS = {"contacts": parse_contacts, "products": parse_products, "balances": parse_balances, "items": parse_items}
+CIN = re.compile(r"^[A-Z]{1,2}\d{1,7}$")
+GENDER_WORDS = {"male": ["male", "man", "m", "homme", "h", "masculin", "ذكر", "رجل"],
+                "female": ["female", "woman", "f", "femme", "feminin", "أنثى", "امرأة"]}
+MARITAL_WORDS = {
+    "single": ["single", "celibataire", "c", "أعزب", "عازب", "عزباء"],
+    "married": ["married", "marie", "mariee", "m", "متزوج", "متزوجة"],
+    "divorced": ["divorced", "divorce", "divorcee", "d", "مطلق", "مطلقة"],
+    "widower": ["widowed", "widower", "widow", "veuf", "veuve", "v", "أرمل", "أرملة"],
+}
+CONTRACT_WORDS = {
+    "permanent": ["permanent", "cdi", "indefinite", "عقد غير محدد المدة", "غير محدد المدة", "دائم"],
+    "temporary": ["temporary", "fixed term", "cdd", "عقد محدد المدة", "محدد المدة", "مؤقت"],
+    "intern": ["intern", "internship", "stage", "stagiaire", "anapec", "idmaj", "تدريب", "متدرب", "إدماج"],
+    "interim": ["interim", "temp agency", "intérim", "مؤقت عبر وكالة", "عمل مؤقت"],
+    "seasonal": ["seasonal", "saisonnier", "موسمي"],
+    "part_time": ["part time", "temps partiel", "دوام جزئي"],
+}
+GENDERS, MARITALS, CONTRACTS = _lookup(GENDER_WORDS), _lookup(MARITAL_WORDS), _lookup(CONTRACT_WORDS)
+
+
+def parse_employees(rows):
+    columns, unknown, missing, raw_rows = _rows(rows, "employees")
+    result, seen = [], set()
+    for line, raw in raw_rows:
+        errors, values = [], {"name": raw.get("name", "")[:200], "cnss_name": raw.get("cnss_name", "")[:200]}
+        values["cin"] = re.sub(r"[\s\-]", "", raw.get("cin", "")).upper()[:16]
+        if values["cin"] and not CIN.match(values["cin"]):
+            errors.append("cin")
+        cnss = re.sub(r"[\s\-.]", "", raw.get("cnss", ""))
+        if cnss.isdigit() and 7 <= len(cnss) < 9:
+            cnss = cnss.zfill(9)  # Excel drops leading zeros
+        values["cnss"] = cnss
+        if cnss and not re.match(r"^\d{9}$", cnss):
+            errors.append("cnss")
+        if not values["name"] and not values["cin"] and not values["cnss"]:
+            errors.insert(0, "name")
+        for field, words in (("gender", GENDERS), ("marital", MARITALS), ("contract", CONTRACTS)):
+            text = norm(raw.get(field, ""))
+            values[field] = words.get(text) if text else None
+            if text and not values[field]:
+                errors.append(field)
+        for field in ("birthday", "hire_date", "seniority"):
+            try:
+                values[field] = date_value(raw.get(field, ""))
+            except ValueError:
+                values[field] = None
+                errors.append(field)
+        try:
+            values["wage"] = number(raw.get("wage", ""))
+            if values["wage"] is not None and values["wage"] < 0:
+                raise ValueError
+        except ValueError:
+            values["wage"] = None
+            errors.append("wage")
+        try:
+            children = number(raw.get("children", ""))
+            if children is not None and (children < 0 or children != int(children) or children > 30):
+                raise ValueError
+            values["children"] = int(children) if children is not None else None
+        except ValueError:
+            values["children"] = None
+            errors.append("children")
+        values["email"] = raw.get("email", "").lower()
+        if values["email"] and not EMAIL.match(values["email"]):
+            errors.append("email")
+        values["phone"] = raw.get("phone", "")[:32]
+        for field in ("job", "department"):
+            values[field] = raw.get(field, "")[:100]
+        rib = re.sub(r"[\s\-.]", "", raw.get("rib", "")).upper()
+        values["rib"] = rib
+        if rib and not re.match(r"^(MA\d{2})?\d{24}$", rib):
+            errors.append("rib")
+        keys = [k for k in ("cin:" + values["cin"] if values["cin"] else "", "cnss:" + cnss if cnss else "") if k]
+        keys = keys or ([norm(values["name"])] if values["name"] else [])
+        if any(k in seen for k in keys):
+            errors.append("duplicate")
+        seen.update(keys)
+        result.append({"line": line, "values": values, "errors": errors})
+    return {"columns": sorted(set(columns.values())), "unknown": unknown, "missing": missing, "rows": result}
+
+
+PARSERS = {"employees": parse_employees, "contacts": parse_contacts, "products": parse_products, "balances": parse_balances, "items": parse_items}
 
 
 def parse(kind, filename, data):

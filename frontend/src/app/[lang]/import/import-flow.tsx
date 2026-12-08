@@ -123,7 +123,7 @@ export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: Im
                 {preview.rows.map((row) => (
                   <tr key={row.line} className="border-t border-sand-200 align-top">
                     <td className="px-2 py-2 tabular-nums">{row.line}</td>
-                    <td className="px-2 py-2"><bdi>{String(row.values.name || row.values.code || row.values.ice || "—")}</bdi></td>
+                    <td className="px-2 py-2"><bdi>{String(row.values.name || row.values.code || row.values.ice || row.values.cin || row.values.cnss || "—")}</bdi></td>
                     <td className="px-2 py-2"><Badge tone={tones[row.action]}>{t.actions[row.action]}</Badge></td>
                     <td className="px-2 py-2 text-ink-500">
                       {row.errors.length > 0
@@ -141,7 +141,7 @@ export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: Im
           <div className="mt-5 border-t border-sand-200 pt-4">
             <h2 className="mb-2 font-semibold">{t.step3}</h2>
             {!preview.can_import ? (
-              <p className="text-sm text-warning-700">{t.noRights}</p>
+              <p className="text-sm text-warning-700">{kind === "employees" ? t.noRightsEmployees : t.noRights}</p>
             ) : toImport === 0 ? (
               <p className="text-sm text-ink-500">{t.nothingToImport}</p>
             ) : (

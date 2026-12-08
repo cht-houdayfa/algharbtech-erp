@@ -32,9 +32,12 @@ class AlgharbImport(models.AbstractModel):
             raise UserError(str(exc) if str(exc) in FILE_ERRORS else "file_unreadable")
 
     def _algharb_model(self, kind):
-        return self.env["res.partner" if kind == "contacts" else "product.product"]
+        return self.env[{"contacts": "res.partner", "products": "product.product", "employees": "hr.employee"}[kind]]
 
     def _algharb_can_import(self, kind):
+        if kind == "employees":
+            # salaries and contract dates are only readable and writable by HR managers
+            return "hr.employee" in self.env and self.env.user.has_group("hr.group_hr_manager")
         Model = self._algharb_model(kind)
         return Model.has_access("create") and Model.has_access("write")
 
@@ -70,7 +73,21 @@ class AlgharbImport(models.AbstractModel):
             return Product
         return Product.search(base + [("name", "=ilike", values["name"])], limit=1)
 
+    def _algharb_find_employee(self, values):
+        Employee = self.env["hr.employee"].with_context(active_test=False)
+        base = [("company_id", "in", [False, self.env.company.id])]
+        for field, value in (("identification_id", values["cin"]), ("ssnid", values["cnss"])):
+            if value:
+                found = Employee.search(base + [(field, "=", value)], limit=1)
+                if found:
+                    return found
+        if values["cin"] or values["cnss"] or not values["name"]:
+            return Employee.browse()
+        return Employee.search(base + [("name", "=ilike", values["name"])], limit=1)
+
     def _algharb_find(self, kind, values):
+        if kind == "employees":
+            return self._algharb_find_employee(values)
         return self._algharb_find_contact(values) if kind == "contacts" else self._algharb_find_product(values)
 
     def _algharb_country(self, text):
@@ -94,12 +111,15 @@ class AlgharbImport(models.AbstractModel):
         values = row["values"]
         if kind == "contacts" and values.get("country") and not self._algharb_country(values["country"]):
             row["errors"].append("country")
+
         if kind == "products" and values.get("qty") and not stock_user:
             row["errors"].append("stock_rights")
 
     @api.model
     def algharb_import_preview(self, kind, filename, data_b64, update_existing=True):
         """What the import would do, row by row, without writing anything."""
+        if kind == "employees" and "hr.employee" not in self.env:
+            raise UserError("kind")
         parsed = self._algharb_parse(kind, filename, data_b64)
         stock_user = self.env.user.has_group("stock.group_stock_user")
         counts = {"create": 0, "update": 0, "skip": 0, "error": 0}
@@ -169,8 +189,52 @@ class AlgharbImport(models.AbstractModel):
             others = record[field].filtered(lambda t: t.company_id != company)
             record[field] = others | (Tax.browse(tax_id) if tax_id else Tax)
 
+    def _algharb_department(self, name):
+        Department = self.env["hr.department"]
+        domain = [("name", "=ilike", name), ("company_id", "in", [False, self.env.company.id])]
+        return Department.search(domain, limit=1) or Department.create({"name": name, "company_id": self.env.company.id})
+
+    def _algharb_employee_vals(self, values, existing):
+        vals = {}
+        for field, key in (("name", "name"), ("ma_cnss_name", "cnss_name"), ("identification_id", "cin"), ("ssnid", "cnss"),
+                           ("birthday", "birthday"), ("sex", "gender"), ("job_title", "job"), ("work_email", "email"),
+                           ("mobile_phone", "phone"), ("contract_date_start", "hire_date"), ("wage", "wage"),
+                           ("marital", "marital"), ("children", "children"), ("ma_seniority_date", "seniority")):
+            if values.get(key) not in (None, ""):
+                vals[field] = values[key]
+        if values.get("department"):
+            vals["department_id"] = self._algharb_department(values["department"]).id
+        if values.get("contract"):
+            vals["contract_type_id"] = self.env.ref(f"hr.contract_type_{values['contract']}").id
+        if not existing:
+            vals.setdefault("company_id", self.env.company.id)
+        return vals
+
+    def _algharb_set_rib(self, employee, rib):
+        partner = employee.work_contact_id
+        if not partner:
+            return
+        Bank = self.env["res.partner.bank"].sudo()
+        account = Bank.search([("acc_number", "=", rib), ("partner_id", "=", partner.id)], limit=1)
+        if not account:
+            account = Bank.create({"acc_number": rib, "partner_id": partner.id, "allow_out_payment": True})
+        employee.bank_account_ids = [(4, account.id)]
+        if "primary_bank_account_id" in employee._fields and not employee.primary_bank_account_id:
+            employee.primary_bank_account_id = account
+
     def _algharb_write_row(self, kind, values, existing, taxes):
         Model = self._algharb_model(kind)
+        if kind == "employees":
+            vals = self._algharb_employee_vals(values, existing)
+            vals = {k: v for k, v in vals.items() if k in Model._fields}  # ma_* fields come with payroll
+            if existing:
+                existing.write(vals)
+                record = existing
+            else:
+                record = Model.create(vals)
+            if values.get("rib"):
+                self._algharb_set_rib(record, values["rib"])
+            return record
         if kind == "contacts":
             vals = self._algharb_contact_vals(values, existing)
         else:

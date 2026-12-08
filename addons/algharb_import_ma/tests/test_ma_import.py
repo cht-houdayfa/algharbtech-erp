@@ -152,6 +152,32 @@ class TestOpening(unittest.TestCase):
         self.assertEqual(both["errors"], ["role"])
 
 
+class TestEmployees(unittest.TestCase):
+    def test_parse(self):
+        rows = [
+            ["Nom et prénom", "CIN", "N° CNSS", "Date d'embauche", "Type de contrat", "Salaire de base", "Situation familiale",
+             "Enfants à charge", "RIB", "Sexe"],
+            ["Fatima Zahra Alaoui", "ab 123456", "1234567", "01/03/2021", "CDI", "8 500,00", "Mariée", "2",
+             "007 780 0001234567890123 45", "F"],
+            ["Youssef Amrani", "K98765", "", "2024-09-01", "ANAPEC", "3500", "célibataire", "", "", "H"],
+            ["", "", "", "", "", "", "", "", "", ""],
+            ["Omar", "123", "12AB", "31/02/2024", "freelance", "-5", "x", "1.5", "123", "?"],
+            ["Autre", "AB123456", "", "", "", "", "", "", "", ""],
+        ]
+        result = mi.parse_employees(rows)
+        self.assertEqual((result["unknown"], result["missing"]), ([], []))
+        first, second, empty, bad, dup = result["rows"]
+        self.assertEqual(first["errors"], [])
+        v = first["values"]
+        self.assertEqual((v["cin"], v["cnss"], v["hire_date"], v["contract"], v["wage"], v["marital"], v["children"], v["gender"]),
+                         ("AB123456", "001234567", "2021-03-01", "permanent", 8500.0, "married", 2, "female"))
+        self.assertEqual(v["rib"], "007780000123456789012345")
+        self.assertEqual((second["values"]["contract"], second["values"]["gender"], second["values"]["marital"]), ("intern", "male", "single"))
+        self.assertEqual(empty["errors"], ["name"])
+        self.assertEqual(bad["errors"], ["cin", "cnss", "gender", "marital", "contract", "hire_date", "wage", "children", "rib"])
+        self.assertEqual(dup["errors"], ["duplicate"])
+
+
 class TestFrontendTemplates(unittest.TestCase):
     """The template the frontend offers for download must be read back without unknown columns."""
 
@@ -162,7 +188,7 @@ class TestFrontendTemplates(unittest.TestCase):
                 self.skipTest("frontend not present")
             with open(path, encoding="utf-8") as handle:
                 columns = json.load(handle)["import"]["columns"]
-            for kind in ("contacts", "products", "balances", "items"):
+            for kind in ("contacts", "products", "balances", "items", "employees"):
                 header = list(columns[kind].values())
                 mapped, unknown, missing = mi.map_headers(header, kind)
                 self.assertEqual((unknown, missing), ([], []), f"{lang} {kind}")

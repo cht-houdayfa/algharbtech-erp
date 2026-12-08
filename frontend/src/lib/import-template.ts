@@ -1,6 +1,6 @@
 // Pure helpers for the data import page (shared by the server and the browser).
 
-export const IMPORT_KINDS = ["contacts", "products"] as const;
+export const IMPORT_KINDS = ["contacts", "products", "employees"] as const;
 export type ImportKind = (typeof IMPORT_KINDS)[number];
 /** Tabs of the import page: the two record imports, then the opening balances. */
 export const IMPORT_TABS = [...IMPORT_KINDS, "opening"] as const;

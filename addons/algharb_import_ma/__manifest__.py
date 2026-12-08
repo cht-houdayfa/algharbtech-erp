@@ -1,6 +1,6 @@
 {
-    "name": "Algharb - Import contacts, products and opening balances",
-    "version": "19.0.0.2.0",
+    "name": "Algharb - Import contacts, products, employees and opening balances",
+    "version": "19.0.0.3.0",
     "summary": "Bring a company's customers, suppliers, products and opening stock from Excel or CSV",
     "description": """
 Reads an Excel (.xlsx) or CSV file whose columns are named in Arabic, French or English, checks every
@@ -15,6 +15,10 @@ supplier bills behind it become one posted opening entry (Odoo's own company ope
 before the start). Customer and supplier balances are split per document and partner so later payments can
 be matched with them; the totals must agree with the trial balance. Accounts are found from 4, 6 or 8 digit
 codes; any difference goes to the unaffected earnings account. Accounting administrators only.
+
+Employees (when HR is installed): CIN, CNSS number, hire date, contract type (CDI, CDD, ANAPEC...),
+monthly base salary, marital status and children (used by the payslips), department, RIB. Matched by CIN,
+then CNSS number, then name. HR managers only, since the file holds salaries.
 """,
     "category": "Productivity",
     "author": "algharbtech.ma",

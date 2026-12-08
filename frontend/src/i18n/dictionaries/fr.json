@@ -767,10 +767,11 @@
   },
   "import": {
     "title": "Importer vos données",
-    "intro": "Reprenez vos clients, fournisseurs et produits depuis Excel ou un fichier CSV. Chaque ligne est vérifiée avant tout enregistrement, et réimporter le même fichier ne crée jamais de doublons.",
+    "intro": "Reprenez vos clients, fournisseurs, produits, salariés et soldes d'ouverture depuis Excel ou un fichier CSV. Chaque ligne est vérifiée avant tout enregistrement, et réimporter le même fichier ne crée jamais de doublons.",
     "tabs": {
       "contacts": "Clients et fournisseurs",
       "products": "Produits et stock",
+      "employees": "Salariés",
       "opening": "Soldes d'ouverture"
     },
     "step1": "1. Préparer le fichier",
@@ -816,6 +817,25 @@
         "date": "Date de la facture",
         "due": "Date d'échéance",
         "amount": "Reste à payer"
+      },
+      "employees": {
+        "name": "Nom et prénom",
+        "cnss_name": "Nom en lettres latines",
+        "cin": "CIN",
+        "cnss": "N° CNSS",
+        "birthday": "Date de naissance",
+        "gender": "Sexe",
+        "job": "Poste",
+        "department": "Service",
+        "email": "E-mail professionnel",
+        "phone": "GSM",
+        "hire_date": "Date d'embauche",
+        "contract": "Type de contrat",
+        "wage": "Salaire de base mensuel",
+        "marital": "Situation familiale",
+        "children": "Enfants à charge",
+        "seniority": "Date d'ancienneté",
+        "rib": "RIB"
       }
     },
     "columnHelp": {
@@ -842,6 +862,20 @@
         "role": "Client ou Fournisseur",
         "due": "Vide = date d'ouverture",
         "amount": "Ce qui reste à payer. Négatif pour un avoir ou une avance"
+      },
+      "employees": {
+        "name": "Obligatoire pour un nouveau salarié",
+        "cnss_name": "Tel qu'immatriculé à la CNSS, pour le fichier Damancom",
+        "cin": "Retrouve le salarié s'il existe déjà",
+        "cnss": "9 chiffres. Retrouve aussi le salarié",
+        "gender": "Homme ou Femme",
+        "department": "Créé s'il est nouveau",
+        "contract": "CDI, CDD, ANAPEC ou stage, intérim, saisonnier",
+        "wage": "Salaire de base brut mensuel, repris par les bulletins de paie",
+        "marital": "Célibataire, Marié, Divorcé ou Veuf",
+        "children": "Sert à la déduction pour charges de famille de l'IR",
+        "seniority": "Vide = date d'embauche",
+        "rib": "24 chiffres, pour les virements de salaire"
       }
     },
     "step2": "2. Vérifier le fichier",
@@ -883,7 +917,18 @@
       "qty": "Quantité non valide",
       "qty_service": "Un service n'a pas de stock",
       "vat": "Le taux de TVA doit être 20, 10 ou 0",
-      "stock_rights": "Seuls les utilisateurs de l'inventaire peuvent fixer le stock"
+      "stock_rights": "Seuls les utilisateurs de l'inventaire peuvent fixer le stock",
+      "cin": "CIN non valide (lettres puis chiffres)",
+      "cnss": "Le N° CNSS doit avoir 9 chiffres",
+      "gender": "Sexe non compris",
+      "marital": "Situation familiale non comprise",
+      "contract": "Type de contrat non compris",
+      "birthday": "Date de naissance non valide",
+      "hire_date": "Date d'embauche non valide",
+      "seniority": "Date d'ancienneté non valide",
+      "wage": "Salaire non valide",
+      "children": "Nombre d'enfants non valide",
+      "rib": "Le RIB doit avoir 24 chiffres"
     },
     "errors": {
       "file": "Choisissez un fichier Excel (.xlsx) ou CSV de 5 Mo au plus.",
@@ -962,6 +1007,7 @@
       "record": "Enregistrer l'écriture d'ouverture",
       "recording": "Enregistrement…",
       "done": "Écriture d'ouverture {name} enregistrée au {date} : {lines} lignes, {debit} de chaque côté."
-    }
+    },
+    "noRightsEmployees": "Seuls les responsables RH peuvent importer les salariés, car le fichier contient les salaires."
   }
 }

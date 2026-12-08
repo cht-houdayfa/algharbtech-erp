@@ -767,10 +767,11 @@
   },
   "import": {
     "title": "Import your data",
-    "intro": "Bring your customers, suppliers and products from Excel or a CSV file. Every row is checked before anything is saved, and importing the same file again never creates duplicates.",
+    "intro": "Bring your customers, suppliers, products, employees and opening balances from Excel or a CSV file. Every row is checked before anything is saved, and importing the same file again never creates duplicates.",
     "tabs": {
       "contacts": "Customers and suppliers",
       "products": "Products and stock",
+      "employees": "Employees",
       "opening": "Opening balances"
     },
     "step1": "1. Prepare the file",
@@ -816,6 +817,25 @@
         "date": "Invoice date",
         "due": "Due date",
         "amount": "Amount due"
+      },
+      "employees": {
+        "name": "Full name",
+        "cnss_name": "Name in Latin letters",
+        "cin": "CIN",
+        "cnss": "CNSS number",
+        "birthday": "Date of birth",
+        "gender": "Gender",
+        "job": "Job title",
+        "department": "Department",
+        "email": "Work email",
+        "phone": "Mobile",
+        "hire_date": "Hire date",
+        "contract": "Contract type",
+        "wage": "Monthly base salary",
+        "marital": "Marital status",
+        "children": "Dependent children",
+        "seniority": "Seniority date",
+        "rib": "RIB"
       }
     },
     "columnHelp": {
@@ -842,6 +862,20 @@
         "role": "Customer or Supplier",
         "due": "Empty means the opening date",
         "amount": "What is still unpaid. Negative for a credit note or an advance"
+      },
+      "employees": {
+        "name": "Needed for a new employee",
+        "cnss_name": "As registered at the CNSS, for the Damancom file",
+        "cin": "Finds the employee if they already exist",
+        "cnss": "9 digits. Also finds the employee",
+        "gender": "Male or Female",
+        "department": "Created if new",
+        "contract": "CDI, CDD, ANAPEC or internship, interim, seasonal",
+        "wage": "Gross monthly base, used by the payslips",
+        "marital": "Single, Married, Divorced or Widowed",
+        "children": "Used for the family deduction of income tax",
+        "seniority": "Empty means the hire date",
+        "rib": "24 digits, used for salary transfers"
       }
     },
     "step2": "2. Check the file",
@@ -883,7 +917,18 @@
       "qty": "Quantity not valid",
       "qty_service": "A service has no stock",
       "vat": "VAT rate must be 20, 10 or 0",
-      "stock_rights": "Only inventory users can set stock"
+      "stock_rights": "Only inventory users can set stock",
+      "cin": "CIN not valid (letters then digits)",
+      "cnss": "CNSS number must have 9 digits",
+      "gender": "Gender not understood",
+      "marital": "Marital status not understood",
+      "contract": "Contract type not understood",
+      "birthday": "Date of birth not valid",
+      "hire_date": "Hire date not valid",
+      "seniority": "Seniority date not valid",
+      "wage": "Salary not valid",
+      "children": "Number of children not valid",
+      "rib": "RIB must have 24 digits"
     },
     "errors": {
       "file": "Choose an Excel (.xlsx) or CSV file of 5 MB at most.",
@@ -962,6 +1007,7 @@
       "record": "Record the opening entry",
       "recording": "Recording…",
       "done": "Opening entry {name} recorded on {date}: {lines} lines, {debit} on each side."
-    }
+    },
+    "noRightsEmployees": "Only HR managers can import employees, because the file contains salaries."
   }
 }
