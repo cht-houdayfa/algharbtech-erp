@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { acceptedFile, isImportKind, templateCsv } from "./import-template";
+import { acceptedFile, isImportKind, isImportTab, isTemplateKind, templateCsv } from "./import-template";
 
 describe("import template", () => {
   it("writes a BOM and semicolon header, quoting when needed", () => {
@@ -13,5 +13,8 @@ describe("import template", () => {
     expect(acceptedFile("big.csv", 6 * 1024 * 1024)).toBe(false);
     expect(isImportKind("products")).toBe(true);
     expect(isImportKind("invoices")).toBe(false);
+    expect(isImportTab("opening")).toBe(true);
+    expect(isImportKind("opening")).toBe(false);
+    expect(isTemplateKind("balances")).toBe(true);
   });
 });

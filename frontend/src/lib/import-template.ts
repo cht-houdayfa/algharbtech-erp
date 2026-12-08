@@ -2,6 +2,20 @@
 
 export const IMPORT_KINDS = ["contacts", "products"] as const;
 export type ImportKind = (typeof IMPORT_KINDS)[number];
+/** Tabs of the import page: the two record imports, then the opening balances. */
+export const IMPORT_TABS = [...IMPORT_KINDS, "opening"] as const;
+export type ImportTab = (typeof IMPORT_TABS)[number];
+/** Downloadable templates: one per file the page reads. */
+export const TEMPLATE_KINDS = [...IMPORT_KINDS, "balances", "items"] as const;
+export type TemplateKind = (typeof TEMPLATE_KINDS)[number];
+
+export function isImportTab(value: unknown): value is ImportTab {
+  return typeof value === "string" && (IMPORT_TABS as readonly string[]).includes(value);
+}
+
+export function isTemplateKind(value: unknown): value is TemplateKind {
+  return typeof value === "string" && (TEMPLATE_KINDS as readonly string[]).includes(value);
+}
 export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 
 export function isImportKind(value: unknown): value is ImportKind {

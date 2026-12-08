@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 07:01+0000\n"
-"PO-Revision-Date: 2026-12-08 07:01+0000\n"
+"POT-Creation-Date: 2026-12-08 09:09+0000\n"
+"PO-Revision-Date: 2026-12-08 09:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -17,12 +17,26 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid "Automatic Balancing Line"
+msgstr "Ligne d'équilibrage automatique"
+
+#. module: algharb_import_ma
 #: model:ir.model.fields,field_description:algharb_import_ma.field_algharb_import__display_name
+#: model:ir.model.fields,field_description:algharb_import_ma.field_algharb_opening__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid "Fix the rows with errors first."
+msgstr "Corrigez d'abord les lignes en erreur."
+
+#. module: algharb_import_ma
 #: model:ir.model.fields,field_description:algharb_import_ma.field_algharb_import__id
+#: model:ir.model.fields,field_description:algharb_import_ma.field_algharb_opening__id
 msgid "ID"
 msgstr "ID"
 
@@ -33,9 +47,48 @@ msgstr "Importer des contacts et des produits depuis un fichier"
 
 #. module: algharb_import_ma
 #. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid "Only accounting administrators can record the opening balances."
+msgstr "Seuls les administrateurs de la comptabilité peuvent enregistrer les soldes d'ouverture."
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid "Opening balance"
+msgstr "Solde d'ouverture"
+
+#. module: algharb_import_ma
+#: model:ir.model,name:algharb_import_ma.model_algharb_opening
+msgid "Opening balances"
+msgstr "Soldes d'ouverture"
+
+#. module: algharb_import_ma
+#. odoo-python
 #: code:addons/algharb_import_ma/models/algharb_import.py:0
 msgid "Stock is not tracked for %s."
 msgstr "Le stock n'est pas suivi pour %s."
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid ""
+"The opening entry %s already has payments matched with it: it cannot be "
+"replaced."
+msgstr "L'écriture d'ouverture %s a déjà des règlements lettrés : elle ne peut pas être remplacée."
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid ""
+"The unpaid invoices and bills do not add up to the customer and supplier "
+"balances."
+msgstr "Le total des factures impayées ne correspond pas aux soldes clients et fournisseurs."
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid "There is nothing to record."
+msgstr "Il n'y a rien à enregistrer."
 
 #. module: algharb_import_ma
 #. odoo-python
@@ -48,3 +101,9 @@ msgstr "Erreur inattendue"
 #: code:addons/algharb_import_ma/models/algharb_import.py:0
 msgid "You are not allowed to create these records."
 msgstr "Vous n'êtes pas autorisé à créer ces fiches."
+
+#. module: algharb_import_ma
+#. odoo-python
+#: code:addons/algharb_import_ma/models/algharb_opening.py:0
+msgid "of %s"
+msgstr "du %s"

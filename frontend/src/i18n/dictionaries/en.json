@@ -770,7 +770,8 @@
     "intro": "Bring your customers, suppliers and products from Excel or a CSV file. Every row is checked before anything is saved, and importing the same file again never creates duplicates.",
     "tabs": {
       "contacts": "Customers and suppliers",
-      "products": "Products and stock"
+      "products": "Products and stock",
+      "opening": "Opening balances"
     },
     "step1": "1. Prepare the file",
     "templateHelp": "Download the template and fill it in Excel, or use your own file: columns are recognised by their name in Arabic, French or English, in any order. Other columns are ignored.",
@@ -800,6 +801,21 @@
         "cost": "Cost",
         "vat": "VAT rate",
         "qty": "Quantity on hand"
+      },
+      "balances": {
+        "code": "Account",
+        "label": "Account name",
+        "debit": "Debit",
+        "credit": "Credit"
+      },
+      "items": {
+        "partner": "Customer or supplier name",
+        "ice": "ICE",
+        "role": "Customer or supplier",
+        "ref": "Invoice number",
+        "date": "Invoice date",
+        "due": "Due date",
+        "amount": "Amount due"
       }
     },
     "columnHelp": {
@@ -816,6 +832,16 @@
         "kind": "Goods or Service. Empty means goods",
         "vat": "20, 10 or 0 (exempt)",
         "qty": "Counted quantity, recorded as an inventory adjustment"
+      },
+      "balances": {
+        "code": "4, 6 or 8 digits of the Moroccan chart, for example 5141 or 514100",
+        "debit": "Or a single Balance column: positive for debit, negative for credit"
+      },
+      "items": {
+        "partner": "Found by ICE, then name. Created if new",
+        "role": "Customer or Supplier",
+        "due": "Empty means the opening date",
+        "amount": "What is still unpaid. Negative for a credit note or an advance"
       }
     },
     "step2": "2. Check the file",
@@ -877,6 +903,65 @@
     "importing": "Importing…",
     "done": "{created} created, {updated} updated, {skipped} skipped.",
     "failed": "These rows could not be saved:",
-    "again": "Import another file"
+    "again": "Import another file",
+    "opening": {
+      "intro": "Start from the balances of your previous accounting: the trial balance at the start date and, if you want to match later payments, the list of unpaid invoices and bills. They become one opening entry, dated the day before.",
+      "templates": "Templates",
+      "balancesTemplate": "Trial balance",
+      "itemsTemplate": "Unpaid invoices and bills",
+      "step2": "2. Check the files",
+      "startDate": "Start date on the ERP",
+      "startHelp": "The opening entry is dated the day before.",
+      "balancesFile": "Trial balance at the start date",
+      "balancesHelp": "Excel or CSV. One row per account with its debit or credit balance.",
+      "itemsFile": "Unpaid customer invoices and supplier bills (optional)",
+      "itemsHelp": "They replace the customer and supplier account lines, one line per document, so payments can be matched with them.",
+      "debit": "Total debit",
+      "credit": "Total credit",
+      "difference": "Difference",
+      "differenceNote": "The difference of {amount} will be recorded on {account}, as in Odoo's own opening balance. It is usually the result not yet allocated.",
+      "balanced": "The entry is balanced.",
+      "entryDate": "Opening entry dated {date}",
+      "replaces": "This replaces the current opening entry {name}.",
+      "locked": "The current opening entry {name} already has payments matched with it, so it cannot be replaced.",
+      "mismatch": "{kind}: the trial balance shows {balance} but the unpaid documents add up to {detail}.",
+      "kinds": {
+        "asset_receivable": "Customers",
+        "liability_payable": "Suppliers"
+      },
+      "balancesTitle": "Trial balance",
+      "itemsTitle": "Unpaid invoices and bills",
+      "account": "Account",
+      "amount": "Amount",
+      "actions": {
+        "line": "Recorded",
+        "detail": "Detailed below",
+        "skip": "Zero",
+        "create": "New contact",
+        "error": "Error"
+      },
+      "rowErrors": {
+        "code": "Account number not valid",
+        "account": "Account not found in the chart",
+        "account_inactive": "Account archived",
+        "amount": "Amount not valid",
+        "duplicate": "Appears twice in the file",
+        "partner": "Name or ICE missing",
+        "ice": "ICE must have 15 digits",
+        "role": "Must be Customer or Supplier",
+        "date": "Date not valid",
+        "due": "Due date not valid",
+        "not_found": "Not found, and no name to create it"
+      },
+      "errors": {
+        "date": "Choose the start date.",
+        "no_file": "Choose at least one file."
+      },
+      "noRights": "Only accounting administrators can record the opening balances.",
+      "fixFirst": "Fix the rows with errors and the differences above, then check the files again.",
+      "record": "Record the opening entry",
+      "recording": "Recording…",
+      "done": "Opening entry {name} recorded on {date}: {lines} lines, {debit} on each side."
+    }
   }
 }

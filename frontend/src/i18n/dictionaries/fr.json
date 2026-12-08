@@ -770,7 +770,8 @@
     "intro": "Reprenez vos clients, fournisseurs et produits depuis Excel ou un fichier CSV. Chaque ligne est vérifiée avant tout enregistrement, et réimporter le même fichier ne crée jamais de doublons.",
     "tabs": {
       "contacts": "Clients et fournisseurs",
-      "products": "Produits et stock"
+      "products": "Produits et stock",
+      "opening": "Soldes d'ouverture"
     },
     "step1": "1. Préparer le fichier",
     "templateHelp": "Téléchargez le modèle et remplissez-le dans Excel, ou utilisez votre propre fichier : les colonnes sont reconnues par leur nom en arabe, en français ou en anglais, dans n'importe quel ordre. Les autres colonnes sont ignorées.",
@@ -800,6 +801,21 @@
         "cost": "Prix d'achat",
         "vat": "Taux de TVA",
         "qty": "Quantité en stock"
+      },
+      "balances": {
+        "code": "N° de compte",
+        "label": "Intitulé",
+        "debit": "Débit",
+        "credit": "Crédit"
+      },
+      "items": {
+        "partner": "Nom du tiers",
+        "ice": "ICE",
+        "role": "Client ou fournisseur",
+        "ref": "N° de facture",
+        "date": "Date de la facture",
+        "due": "Date d'échéance",
+        "amount": "Reste à payer"
       }
     },
     "columnHelp": {
@@ -816,6 +832,16 @@
         "kind": "Bien ou Service. Vide = bien",
         "vat": "20, 10 ou 0 (exonéré)",
         "qty": "Quantité comptée, enregistrée comme ajustement d'inventaire"
+      },
+      "balances": {
+        "code": "4, 6 ou 8 chiffres du plan comptable marocain, par exemple 5141 ou 514100",
+        "debit": "Ou une seule colonne Solde : positif au débit, négatif au crédit"
+      },
+      "items": {
+        "partner": "Retrouvé par ICE, puis par nom. Créé s'il est nouveau",
+        "role": "Client ou Fournisseur",
+        "due": "Vide = date d'ouverture",
+        "amount": "Ce qui reste à payer. Négatif pour un avoir ou une avance"
       }
     },
     "step2": "2. Vérifier le fichier",
@@ -877,6 +903,65 @@
     "importing": "Import en cours…",
     "done": "{created} créés, {updated} mis à jour, {skipped} ignorés.",
     "failed": "Ces lignes n'ont pas pu être enregistrées :",
-    "again": "Importer un autre fichier"
+    "again": "Importer un autre fichier",
+    "opening": {
+      "intro": "Repartez des soldes de votre ancienne comptabilité : la balance à la date de démarrage et, pour lettrer ensuite les règlements, la liste des factures clients et fournisseurs impayées. Elles deviennent une seule écriture d'ouverture, datée de la veille.",
+      "templates": "Modèles",
+      "balancesTemplate": "Balance générale",
+      "itemsTemplate": "Factures et achats impayés",
+      "step2": "2. Vérifier les fichiers",
+      "startDate": "Date de démarrage sur l'ERP",
+      "startHelp": "L'écriture d'ouverture est datée de la veille.",
+      "balancesFile": "Balance à la date de démarrage",
+      "balancesHelp": "Excel ou CSV. Une ligne par compte avec son solde débiteur ou créditeur.",
+      "itemsFile": "Factures clients et fournisseurs impayées (facultatif)",
+      "itemsHelp": "Elles remplacent les lignes des comptes clients et fournisseurs, une ligne par pièce, pour pouvoir y lettrer les règlements.",
+      "debit": "Total débit",
+      "credit": "Total crédit",
+      "difference": "Écart",
+      "differenceNote": "L'écart de {amount} sera passé sur {account}, comme dans le solde d'ouverture d'Odoo. C'est en général le résultat non encore affecté.",
+      "balanced": "L'écriture est équilibrée.",
+      "entryDate": "Écriture d'ouverture datée du {date}",
+      "replaces": "Elle remplace l'écriture d'ouverture actuelle {name}.",
+      "locked": "L'écriture d'ouverture actuelle {name} a déjà des règlements lettrés : elle ne peut pas être remplacée.",
+      "mismatch": "{kind} : la balance indique {balance} mais les pièces impayées totalisent {detail}.",
+      "kinds": {
+        "asset_receivable": "Clients",
+        "liability_payable": "Fournisseurs"
+      },
+      "balancesTitle": "Balance",
+      "itemsTitle": "Factures et achats impayés",
+      "account": "Compte",
+      "amount": "Montant",
+      "actions": {
+        "line": "Repris",
+        "detail": "Détaillé plus bas",
+        "skip": "Nul",
+        "create": "Nouveau tiers",
+        "error": "Erreur"
+      },
+      "rowErrors": {
+        "code": "Numéro de compte non valide",
+        "account": "Compte introuvable dans le plan",
+        "account_inactive": "Compte archivé",
+        "amount": "Montant non valide",
+        "duplicate": "Figure deux fois dans le fichier",
+        "partner": "Nom ou ICE manquant",
+        "ice": "L'ICE doit avoir 15 chiffres",
+        "role": "Doit être Client ou Fournisseur",
+        "date": "Date non valide",
+        "due": "Échéance non valide",
+        "not_found": "Introuvable, et aucun nom pour le créer"
+      },
+      "errors": {
+        "date": "Choisissez la date de démarrage.",
+        "no_file": "Choisissez au moins un fichier."
+      },
+      "noRights": "Seuls les administrateurs de la comptabilité peuvent enregistrer les soldes d'ouverture.",
+      "fixFirst": "Corrigez les lignes en erreur et les écarts ci-dessus, puis vérifiez de nouveau les fichiers.",
+      "record": "Enregistrer l'écriture d'ouverture",
+      "recording": "Enregistrement…",
+      "done": "Écriture d'ouverture {name} enregistrée au {date} : {lines} lignes, {debit} de chaque côté."
+    }
   }
 }
