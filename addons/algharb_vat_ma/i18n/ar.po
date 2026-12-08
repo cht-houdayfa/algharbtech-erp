@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:35+0000\n"
-"PO-Revision-Date: 2026-12-06 23:35+0000\n"
+"POT-Creation-Date: 2026-12-08 22:41+0000\n"
+"PO-Revision-Date: 2026-12-08 22:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -30,6 +30,7 @@ msgstr "لا يمكن حذف إقرار TVA مودع."
 #. module: algharb_vat_ma
 #. odoo-python
 #: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
 msgid "A filed VAT return cannot be modified. Reset it to draft first."
 msgstr "لا يمكن تعديل إقرار TVA مودع. أرجعه إلى مسودة أولاً."
 
@@ -107,6 +108,12 @@ msgid ""
 "Compute the VAT collected and the deductible VAT of a month or quarter, then"
 " export the deductions statement for SIMPL-TVA."
 msgstr "احسب الضريبة المحصلة والضريبة القابلة للخصم لشهر أو ربع سنة، ثم صدّر كشف الخصومات لبوابة SIMPL-TVA."
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
+msgid "Compute the VAT return first."
+msgstr "احسب التصريح أولًا."
 
 #. module: algharb_vat_ma
 #: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return__state__computed
@@ -350,6 +357,12 @@ msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
 #. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
+msgid "Only accounting administrators can prepare VAT returns."
+msgstr "وحدهم مسؤولو المحاسبة يمكنهم تحضير تصاريح الضريبة على القيمة المضافة."
+
+#. module: algharb_vat_ma
 #: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__other
 msgid "Other"
 msgstr "أخرى"
@@ -468,6 +481,12 @@ msgstr "الأساس الخاضع للضريبة"
 #: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
 msgid "The period must be a month (1-12) or a quarter (1-4)."
 msgstr "يجب أن تكون الفترة شهراً (1-12) أو ربعاً (1-4)."
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
+msgid "The previous credit cannot be negative."
+msgstr "لا يمكن أن يكون الدين الضريبي السابق سالبًا."
 
 #. module: algharb_vat_ma
 #. odoo-python

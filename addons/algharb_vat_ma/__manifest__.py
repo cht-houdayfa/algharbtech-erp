@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Morocco VAT Return",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.2.0",
     "summary": "Moroccan VAT return and SIMPL-TVA deductions statement (EDI)",
     "category": "Accounting/Localizations",
     "author": "algharbtech.ma",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { AccountingTabs } from "@/components/accounting-tabs";
 import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
@@ -17,6 +18,7 @@ export default async function BankPage({ searchParams }: { searchParams: Search 
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <Shell locale={locale} dict={dict} active="accounting" path="/bank">
+      <AccountingTabs dict={dict} locale={locale} active="bank" />
       <h1 className="text-2xl font-bold">{dict.bank.title}</h1>
       <p className="mb-6 mt-1 text-sm text-ink-500">{dict.bank.intro}</p>
       <Suspense><DoneBanner t={dict.bank} /></Suspense>
