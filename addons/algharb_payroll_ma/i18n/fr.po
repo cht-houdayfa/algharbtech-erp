@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:18+0000\n"
-"PO-Revision-Date: 2026-12-07 07:18+0000\n"
+"POT-Creation-Date: 2026-12-08 19:38+0000\n"
+"PO-Revision-Date: 2026-12-08 19:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -77,6 +77,7 @@ msgstr "Un bulletin validé ne peut pas être supprimé."
 #. module: algharb_payroll_ma
 #. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_payslip.py:0
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
 msgid "A validated payslip cannot be modified. Reset it to draft first."
 msgstr "Un bulletin validé ne peut pas être modifié. Remettez-le d'abord en brouillon."
 
@@ -136,6 +137,12 @@ msgstr "Indemnités hors CNSS, AMO et IR dans leurs plafonds légaux, par ex. tr
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Amount"
 msgstr "Montant"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
+msgid "Amounts and hours cannot be negative."
+msgstr "Les montants et les heures ne peuvent pas être négatifs."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.constraint,message:algharb_payroll_ma.constraint_algharb_payslip_employee_period_uniq
@@ -678,6 +685,12 @@ msgstr "Si coché, certains messages ont une erreur de livraison."
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Income Tax (IR)"
 msgstr "Impôt sur le revenu (IR)"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
+msgid "Install payroll accounting to book the payroll entry."
+msgstr "Installez la comptabilité de paie pour comptabiliser l'écriture de paie."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__message_is_follower
@@ -1246,6 +1259,12 @@ msgstr "Valider"
 #: code:addons/algharb_payroll_ma/models/algharb_cnss_declaration.py:0
 msgid "Validate all the payslips of %(month)s before the declaration."
 msgstr "Validez tous les bulletins de %(month)s avant la déclaration."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_payslip_api.py:0
+msgid "Validate the payslips of the month first."
+msgstr "Validez d'abord les bulletins du mois."
 
 #. module: algharb_payroll_ma
 #: model:ir.model.fields.selection,name:algharb_payroll_ma.selection__algharb_payslip__state__done

@@ -1009,5 +1009,108 @@
       "done": "Écriture d'ouverture {name} enregistrée au {date} : {lines} lignes, {debit} de chaque côté."
     },
     "noRightsEmployees": "Seuls les responsables RH peuvent importer les salariés, car le fichier contient les salaires."
+  },
+  "payroll": {
+    "title": "Paie",
+    "intro": "Préparez les bulletins du mois, ajustez heures supplémentaires, primes et absences, validez-les puis comptabilisez l'écriture de paie.",
+    "noAccess": "La paie est réservée aux responsables RH. Demandez à un administrateur le droit Employés : Administrateur.",
+    "previous": "Mois précédent",
+    "next": "Mois suivant",
+    "generate": "Créer {n} bulletins",
+    "validateAll": "Valider {n} bulletins",
+    "validateConfirm": "Valider tous les bulletins en brouillon de ce mois ? Un bulletin validé n'est plus modifiable.",
+    "book": "Comptabiliser la paie",
+    "missingWage": "Aucun salaire n'est renseigné pour : {names}.",
+    "importEmployees": "Importer les salariés",
+    "booked": "Paie comptabilisée dans l'écriture {names}.",
+    "totals": {
+      "gross": "Salaires bruts",
+      "social": "CNSS et AMO (salariés)",
+      "ir": "Impôt sur le revenu (IR)",
+      "net": "Net à payer",
+      "cost": "Coût total"
+    },
+    "emptyGenerate": "Aucun bulletin pour ce mois. Créez-les pour tous les salariés actifs.",
+    "empty": "Aucun salarié n'est en paie ce mois-ci.",
+    "employee": "Salarié",
+    "gross": "Brut",
+    "deductions": "Retenues",
+    "netPaid": "Net à payer",
+    "cost": "Coût",
+    "status": "Statut",
+    "states": {
+      "draft": "Brouillon",
+      "done": "Validé"
+    },
+    "working": "En cours…",
+    "errors": {
+      "generic": "L'action a échoué :",
+      "demo": "La paie nécessite une connexion à Odoo.",
+      "invalid": "Vérifiez les valeurs signalées."
+    },
+    "done": {
+      "generated": "{n} bulletins créés.",
+      "validated": "Bulletins validés.",
+      "booked": "Paie comptabilisée dans l'écriture {n}.",
+      "saved": "Bulletin mis à jour.",
+      "reset": "Bulletin remis en brouillon."
+    },
+    "back": "Retour à la paie",
+    "backTo": "Retour à {month}",
+    "notFound": "Ce bulletin est introuvable.",
+    "period": "Période",
+    "job": "Poste",
+    "department": "Département",
+    "cin": "CIN",
+    "cnss": "N° CNSS",
+    "seniority": "Taux de prime d'ancienneté",
+    "bookedIn": "Comptabilisé : {name}",
+    "downloadPdf": "Télécharger le PDF",
+    "validate": "Valider",
+    "reset": "Remettre en brouillon",
+    "elements": "Éléments du mois",
+    "groups": {
+      "salary": "Salaire et primes",
+      "overtime": "Heures supplémentaires",
+      "absences": "Congés et absences",
+      "family": "Famille"
+    },
+    "inputs": {
+      "base_salary": "Salaire de base",
+      "bonuses": "Primes imposables",
+      "allowances_exempt": "Indemnités exonérées",
+      "overtime_hours_25": "Heures à +25 %",
+      "overtime_hours_50": "Heures à +50 %",
+      "overtime_hours_100": "Heures à +100 %",
+      "paid_leave_days": "Congés payés (jours)",
+      "unpaid_hours": "Absences non payées (heures)",
+      "sick_hours": "Maladie (heures)",
+      "cnss_days": "Jours déclarés à la CNSS",
+      "dependents": "Personnes à charge (6 max.)"
+    },
+    "inputsHelp": "Montants en MAD. Les heures d'absence et de maladie sont retenues au taux salaire de base ÷ 191 h et réduisent les jours déclarés à la CNSS.",
+    "invalidValue": "Saisissez un nombre positif.",
+    "save": "Enregistrer et recalculer",
+    "locked": "Ce bulletin est validé. Remettez-le en brouillon pour le modifier.",
+    "lockedBooked": "Ce bulletin est comptabilisé et ne peut plus être modifié.",
+    "breakdown": "Bulletin",
+    "amounts": {
+      "absence_amount": "Retenue pour absences",
+      "overtime_amount": "Heures supplémentaires",
+      "seniority_amount": "Prime d'ancienneté",
+      "gross": "Salaire brut",
+      "cnss_employee": "CNSS",
+      "amo_employee": "AMO",
+      "ir": "Impôt sur le revenu (IR)",
+      "net_paid": "Net à payer",
+      "employer_cnss": "CNSS (patronale)",
+      "employer_amo": "AMO (patronale)",
+      "employer_family": "Allocations familiales",
+      "employer_tfp": "Taxe de formation professionnelle",
+      "employer_total": "Charges patronales",
+      "total_cost": "Coût total pour l'entreprise"
+    },
+    "taxableNote": "Net imposable {taxable} (frais professionnels : {frais})",
+    "employerTitle": "Charges patronales"
   }
 }
