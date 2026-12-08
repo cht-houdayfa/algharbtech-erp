@@ -16,6 +16,7 @@
     "purchases": "Purchases",
     "approvals": "Approvals",
     "inventory": "Inventory",
+    "import": "Import data",
     "accounting": "Accounting",
     "payroll": "Payroll",
     "settings": "Settings",
@@ -763,5 +764,119 @@
       "none": "No unpaid invoice was found. Contact Algharbtech.",
       "limited": "A link was sent recently. Check your inbox, or try again in an hour."
     }
+  },
+  "import": {
+    "title": "Import your data",
+    "intro": "Bring your customers, suppliers and products from Excel or a CSV file. Every row is checked before anything is saved, and importing the same file again never creates duplicates.",
+    "tabs": {
+      "contacts": "Customers and suppliers",
+      "products": "Products and stock"
+    },
+    "step1": "1. Prepare the file",
+    "templateHelp": "Download the template and fill it in Excel, or use your own file: columns are recognised by their name in Arabic, French or English, in any order. Other columns are ignored.",
+    "download": "Download the template",
+    "columnsTitle": "Recognised columns",
+    "columns": {
+      "contacts": {
+        "name": "Name",
+        "role": "Customer or supplier",
+        "ice": "ICE",
+        "if": "Tax ID",
+        "rc": "Trade register",
+        "email": "Email",
+        "phone": "Phone",
+        "street": "Address",
+        "city": "City",
+        "zip": "Postal code",
+        "country": "Country",
+        "company": "Is a company"
+      },
+      "products": {
+        "name": "Product name",
+        "code": "Reference",
+        "barcode": "Barcode",
+        "kind": "Goods or service",
+        "price": "Sale price",
+        "cost": "Cost",
+        "vat": "VAT rate",
+        "qty": "Quantity on hand"
+      }
+    },
+    "columnHelp": {
+      "contacts": {
+        "name": "Needed for a new contact",
+        "role": "Customer, Supplier or Both. Empty means customer",
+        "ice": "15 digits. Finds the contact if it already exists",
+        "country": "Empty means Morocco",
+        "company": "Yes or No. Empty means a company"
+      },
+      "products": {
+        "name": "Needed for a new product",
+        "code": "Finds the product if it already exists",
+        "kind": "Goods or Service. Empty means goods",
+        "vat": "20, 10 or 0 (exempt)",
+        "qty": "Counted quantity, recorded as an inventory adjustment"
+      }
+    },
+    "step2": "2. Check the file",
+    "file": "Excel or CSV file",
+    "fileHelp": "Up to 5 MB and 5,000 rows. Only the first sheet is read.",
+    "updateExisting": "Update the records that already exist",
+    "check": "Check the file",
+    "checking": "Checking…",
+    "counts": {
+      "create": "New",
+      "update": "To update",
+      "skip": "Already exist",
+      "error": "With errors"
+    },
+    "ignored": "Columns ignored: {columns}",
+    "line": "Line",
+    "name": "Name",
+    "status": "Status",
+    "details": "Details",
+    "existing": "Matches {name}",
+    "showing": "Showing {shown} of {total} rows. Rows with errors come first.",
+    "actions": {
+      "create": "New",
+      "update": "Update",
+      "skip": "Skipped",
+      "error": "Error"
+    },
+    "rowErrors": {
+      "name": "Name missing",
+      "role": "Customer or supplier not understood",
+      "ice": "ICE must have 15 digits",
+      "email": "Email not valid",
+      "duplicate": "Appears twice in the file",
+      "country": "Country not recognised",
+      "not_found": "Not found, and no name to create it",
+      "kind": "Goods or service not understood",
+      "price": "Sale price not valid",
+      "cost": "Cost not valid",
+      "qty": "Quantity not valid",
+      "qty_service": "A service has no stock",
+      "vat": "VAT rate must be 20, 10 or 0",
+      "stock_rights": "Only inventory users can set stock"
+    },
+    "errors": {
+      "file": "Choose an Excel (.xlsx) or CSV file of 5 MB at most.",
+      "file_type": "This file type is not supported. Save it as Excel (.xlsx) or CSV.",
+      "file_unreadable": "The file could not be read. Save it again as Excel (.xlsx) or CSV.",
+      "file_too_large": "The file is larger than 5 MB.",
+      "too_many_rows": "The file has more than 5,000 rows. Split it into several files.",
+      "empty": "The file is empty.",
+      "missing": "No name column was found. Check the first row of the file.",
+      "demo": "Importing needs a connection to Odoo.",
+      "generic": "The import failed:"
+    },
+    "step3": "3. Import",
+    "noRights": "Your account cannot create these records. Ask an administrator for the rights.",
+    "nothingToImport": "No row can be imported. Fix the file and check it again.",
+    "importButton": "Import {count} rows",
+    "importing": "Importing…",
+    "done": "{created} created, {updated} updated, {skipped} skipped.",
+    "failed": "These rows could not be saved:",
+    "again": "Import another file"
   }
 }

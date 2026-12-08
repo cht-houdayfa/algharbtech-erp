@@ -4,9 +4,9 @@ import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-const navItems = ["dashboard", "crm", "sales", "invoices", "purchases", "approvals", "inventory", "accounting", "payroll", "subscription", "settings"] as const;
+const navItems = ["dashboard", "crm", "sales", "invoices", "purchases", "approvals", "inventory", "import", "accounting", "payroll", "subscription", "settings"] as const;
 const hrefs: Partial<Record<(typeof navItems)[number], string>> = {
-  dashboard: "", crm: "/crm", invoices: "/invoices", sales: "/sales", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", accounting: "/bank", subscription: "/subscription",
+  dashboard: "", crm: "/crm", invoices: "/invoices", sales: "/sales", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", import: "/import", accounting: "/bank", subscription: "/subscription",
 };
 
 export function Shell({ locale, dict, active, path, children }: {
