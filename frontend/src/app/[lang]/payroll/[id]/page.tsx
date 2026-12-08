@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
+import { PayrollTabs } from "@/components/payroll-tabs";
 import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
@@ -20,6 +21,7 @@ export default async function PayslipPage({ params }: { params: Params }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <Shell locale={locale} dict={dict} active="payroll" path="/payroll">
+      <PayrollTabs dict={dict} locale={locale} active="payslips" />
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
         <SlipView dict={dict} locale={locale} params={params} />
       </Suspense>

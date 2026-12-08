@@ -1,3 +1,5 @@
+import base64
+
 from odoo import http
 from odoo.http import request
 
@@ -16,4 +18,24 @@ class AlgharbPayslipPdf(http.Controller):
             ("Content-Type", "application/pdf"),
             ("Content-Length", str(len(pdf))),
             ("Content-Disposition", http.content_disposition(filename)),
+        ])
+
+
+class AlgharbDeclarationFiles(http.Controller):
+    MODELS = {"cnss": "algharb.cnss.declaration", "ir": "algharb.ir.declaration"}
+
+    @http.route("/algharb/declaration/<string:kind>/<int:decl_id>/file", type="http", auth="bearer", methods=["GET"])
+    def declaration_file(self, kind, decl_id):
+        """Damancom DS file or SIMPL-IR XML, with the caller's own access rights (HR managers)."""
+        model = self.MODELS.get(kind)
+        if not model:
+            raise request.not_found()
+        decl = request.env[model].search([("id", "=", decl_id)], limit=1)
+        if not decl or not decl.declaration_file:
+            raise request.not_found()
+        data = base64.b64decode(decl.declaration_file)
+        kind_type = "text/plain; charset=iso-8859-1" if kind == "cnss" else "application/xml"
+        return request.make_response(data, headers=[
+            ("Content-Type", kind_type),
+            ("Content-Disposition", http.content_disposition(decl.declaration_filename or f"{kind}.txt")),
         ])
