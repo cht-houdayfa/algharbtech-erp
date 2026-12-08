@@ -1250,5 +1250,104 @@
       "invalid": "This invitation link is not valid or has expired. Ask your administrator for a new one.",
       "unavailable": "The service is not reachable. Try again in a moment."
     }
+  },
+  "accountingTabs": {
+    "bank": "Bank",
+    "vat": "VAT returns"
+  },
+  "vat": {
+    "title": "VAT returns",
+    "intro": "Prepare each period's VAT return from your posted invoices and bills, check the deductions, download the SIMPL-TVA deductions statement, then mark the return as filed.",
+    "noAccess": "VAT returns are reserved for accounting users. Ask an administrator for the Accountant role.",
+    "toDeclare": "Period to declare now",
+    "notPrepared": "Not prepared yet.",
+    "deadline": "File and pay by {date}",
+    "deadlineCol": "Deadline",
+    "dueIs": "VAT payable:",
+    "creditIs": "Credit:",
+    "open": "Open",
+    "settings": "Company settings",
+    "changeSettings": "Change in Settings",
+    "regimes": {
+      "cash": "Cash basis (encaissement)",
+      "accrual": "Invoice basis (débit)"
+    },
+    "periodicities": {
+      "monthly": "Monthly returns",
+      "quarterly": "Quarterly returns"
+    },
+    "quarter": "Q{q} {year}",
+    "prepareTitle": "Prepare a return",
+    "period": "Period",
+    "prepare": "Prepare",
+    "prepareHelp": "Computes the return from posted invoices and bills. You can prepare it again until it is marked as filed.",
+    "empty": "No VAT return yet.",
+    "collected": "VAT collected",
+    "deductible": "Deductible VAT",
+    "balance": "Payable / credit",
+    "creditShort": "Credit",
+    "status": "Status",
+    "states": {
+      "draft": "Draft",
+      "computed": "Computed",
+      "done": "Filed"
+    },
+    "working": "Working…",
+    "invalidValue": "Check this value.",
+    "errors": {
+      "generic": "The action failed:",
+      "demo": "VAT returns need a connection to Odoo.",
+      "invalid": "Choose a period."
+    },
+    "done": {
+      "computed": "Return computed.",
+      "exported": "Deductions statement ready to download.",
+      "filed": "Return marked as filed. It is now locked.",
+      "reopened": "Return back to draft.",
+      "saved": "Corrections saved."
+    },
+    "back": "Back to VAT returns",
+    "notFound": "This VAT return was not found.",
+    "recompute": "Recompute",
+    "export": "Create the SIMPL-TVA file",
+    "exportAgain": "Create the file again",
+    "markFiled": "Mark as filed",
+    "fileConfirm": "Mark this return as filed on SIMPL-TVA? It will be locked.",
+    "reopen": "Back to draft",
+    "deductibleProrata": "Deductible VAT ({p} %)",
+    "previousCredit": "Credit from the previous return",
+    "vatDue": "VAT payable",
+    "creditCarried": "Credit carried forward",
+    "ediHelp": "Upload this file in SIMPL-TVA as the deductions statement (relevé des déductions).",
+    "missingIds": "Add the IF or ICE of these suppliers before creating the file: {names}.",
+    "deductionsTitle": "Deductions ({n})",
+    "deductionsHelp": "Purchase VAT is deductible in the month the bill is paid (CGI art. 101).",
+    "noDeductions": "No bill paid in this period.",
+    "supplier": "Supplier",
+    "invoice": "Invoice",
+    "paid": "Paid",
+    "rate": "Rate",
+    "base": "Base",
+    "tax": "VAT",
+    "noId": "No IF or ICE",
+    "modes": {
+      "transfer": "Bank transfer",
+      "check": "Cheque",
+      "cash": "Cash",
+      "bill": "Bill of exchange (LCN)",
+      "direct_debit": "Direct debit",
+      "compensation": "Offset",
+      "other": "Other"
+    },
+    "collectedTitle": "VAT collected by rate",
+    "noSales": "No taxable sales in this period.",
+    "collectedCashHelp": "Cash basis: VAT on the customer payments received in the period.",
+    "collectedAccrualHelp": "Invoice basis: VAT on the invoices dated in the period.",
+    "corrections": "Corrections",
+    "previousCreditHelp": "Filled from the last filed return; correct it if needed.",
+    "prorata": "Deduction prorata (%)",
+    "prorataHelp": "100 unless the company also has exempt sales.",
+    "saveCorrections": "Save",
+    "disclaimer": "The SIMPL-TVA file layout follows public documentation: check it on your first upload."
   }
 }

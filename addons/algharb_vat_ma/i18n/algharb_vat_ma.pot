@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:35+0000\n"
-"PO-Revision-Date: 2026-12-06 23:35+0000\n"
+"POT-Creation-Date: 2026-12-08 22:41+0000\n"
+"PO-Revision-Date: 2026-12-08 22:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -29,6 +29,7 @@ msgstr ""
 #. module: algharb_vat_ma
 #. odoo-python
 #: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
 msgid "A filed VAT return cannot be modified. Reset it to draft first."
 msgstr ""
 
@@ -105,6 +106,12 @@ msgstr ""
 msgid ""
 "Compute the VAT collected and the deductible VAT of a month or quarter, then"
 " export the deductions statement for SIMPL-TVA."
+msgstr ""
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
+msgid "Compute the VAT return first."
 msgstr ""
 
 #. module: algharb_vat_ma
@@ -349,6 +356,12 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
+msgid "Only accounting administrators can prepare VAT returns."
+msgstr ""
+
+#. module: algharb_vat_ma
 #: model:ir.model.fields.selection,name:algharb_vat_ma.selection__algharb_vat_return_deduction__payment_mode__other
 msgid "Other"
 msgstr ""
@@ -466,6 +479,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_vat_ma/models/algharb_vat_return.py:0
 msgid "The period must be a month (1-12) or a quarter (1-4)."
+msgstr ""
+
+#. module: algharb_vat_ma
+#. odoo-python
+#: code:addons/algharb_vat_ma/models/algharb_vat_return_api.py:0
+msgid "The previous credit cannot be negative."
 msgstr ""
 
 #. module: algharb_vat_ma

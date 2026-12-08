@@ -5,7 +5,9 @@ from datetime import date
 from decimal import Decimal as D
 from xml.etree import ElementTree as ET
 
-from ..lib.simpl_tva import Deduction, SimplTvaError, period_bounds, releve_xml, vat_balance, zip_file
+from ..lib.simpl_tva import (
+    Deduction, SimplTvaError, filing_deadline, period_bounds, previous_period, releve_xml, vat_balance, zip_file,
+)
 
 
 def row(**kw):
@@ -64,3 +66,19 @@ class TestReleve(unittest.TestCase):
         data = zip_file("releve.xml", b"<x/>")
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             self.assertEqual(z.read("releve.xml"), b"<x/>")
+
+
+class TestDeadlines(unittest.TestCase):
+    def test_filing_deadline(self):
+        from datetime import date
+        self.assertEqual(filing_deadline(date(2026, 11, 30)), date(2026, 12, 31))
+        self.assertEqual(filing_deadline(date(2026, 12, 31)), date(2027, 1, 31))
+        self.assertEqual(filing_deadline(date(2027, 1, 31)), date(2027, 2, 28))
+        self.assertEqual(filing_deadline(date(2026, 3, 31)), date(2026, 4, 30))
+
+    def test_previous_period(self):
+        from datetime import date
+        self.assertEqual(previous_period(date(2026, 12, 8), False), (2026, 11))
+        self.assertEqual(previous_period(date(2027, 1, 3), False), (2026, 12))
+        self.assertEqual(previous_period(date(2026, 12, 8), True), (2026, 3))
+        self.assertEqual(previous_period(date(2026, 2, 8), True), (2025, 4))

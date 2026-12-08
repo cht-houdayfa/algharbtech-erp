@@ -124,3 +124,18 @@ def zip_file(name: str, content: bytes) -> bytes:
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(name, content)
     return buffer.getvalue()
+
+
+def filing_deadline(period_end: date) -> date:
+    """Last day to file and pay: the end of the month after the period (CGI art. 110)."""
+    first_next = date(period_end.year + (period_end.month == 12), period_end.month % 12 + 1, 1)
+    after = date(first_next.year + (first_next.month == 12), first_next.month % 12 + 1, 1)
+    return after - timedelta(days=1)
+
+
+def previous_period(today: date, quarterly: bool):
+    """(year, period) of the last complete month or quarter before `today`: the one to declare now."""
+    if quarterly:
+        quarter = (today.month - 1) // 3 + 1
+        return (today.year - 1, 4) if quarter == 1 else (today.year, quarter - 1)
+    return (today.year - 1, 12) if today.month == 1 else (today.year, today.month - 1)

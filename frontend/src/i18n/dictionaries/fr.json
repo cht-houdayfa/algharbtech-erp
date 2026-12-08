@@ -1250,5 +1250,104 @@
       "invalid": "Ce lien d'invitation n'est pas valide ou a expiré. Demandez-en un nouveau à votre administrateur.",
       "unavailable": "Le service est injoignable. Réessayez dans un instant."
     }
+  },
+  "accountingTabs": {
+    "bank": "Banque",
+    "vat": "Déclarations de TVA"
+  },
+  "vat": {
+    "title": "Déclarations de TVA",
+    "intro": "Préparez la déclaration de chaque période à partir des factures et factures fournisseurs comptabilisées, vérifiez les déductions, téléchargez le relevé des déductions SIMPL-TVA, puis marquez la déclaration comme déposée.",
+    "noAccess": "Les déclarations de TVA sont réservées à la comptabilité. Demandez le rôle Comptable à un administrateur.",
+    "toDeclare": "Période à déclarer",
+    "notPrepared": "Pas encore préparée.",
+    "deadline": "À déposer et payer avant le {date}",
+    "deadlineCol": "Échéance",
+    "dueIs": "TVA à payer :",
+    "creditIs": "Crédit :",
+    "open": "Ouvrir",
+    "settings": "Paramètres de la société",
+    "changeSettings": "Modifier dans Paramètres",
+    "regimes": {
+      "cash": "Encaissement",
+      "accrual": "Débit"
+    },
+    "periodicities": {
+      "monthly": "Déclarations mensuelles",
+      "quarterly": "Déclarations trimestrielles"
+    },
+    "quarter": "T{q} {year}",
+    "prepareTitle": "Préparer une déclaration",
+    "period": "Période",
+    "prepare": "Préparer",
+    "prepareHelp": "Calcule la déclaration à partir des factures comptabilisées. Vous pouvez la recalculer tant qu'elle n'est pas marquée comme déposée.",
+    "empty": "Aucune déclaration de TVA.",
+    "collected": "TVA collectée",
+    "deductible": "TVA déductible",
+    "balance": "À payer / crédit",
+    "creditShort": "Crédit",
+    "status": "Statut",
+    "states": {
+      "draft": "Brouillon",
+      "computed": "Calculée",
+      "done": "Déposée"
+    },
+    "working": "En cours…",
+    "invalidValue": "Vérifiez cette valeur.",
+    "errors": {
+      "generic": "L'action a échoué :",
+      "demo": "Les déclarations de TVA nécessitent une connexion à Odoo.",
+      "invalid": "Choisissez une période."
+    },
+    "done": {
+      "computed": "Déclaration calculée.",
+      "exported": "Relevé des déductions prêt à télécharger.",
+      "filed": "Déclaration marquée comme déposée. Elle est verrouillée.",
+      "reopened": "Déclaration remise en brouillon.",
+      "saved": "Corrections enregistrées."
+    },
+    "back": "Retour aux déclarations de TVA",
+    "notFound": "Cette déclaration de TVA est introuvable.",
+    "recompute": "Recalculer",
+    "export": "Créer le fichier SIMPL-TVA",
+    "exportAgain": "Recréer le fichier",
+    "markFiled": "Marquer comme déposée",
+    "fileConfirm": "Marquer cette déclaration comme déposée sur SIMPL-TVA ? Elle sera verrouillée.",
+    "reopen": "Remettre en brouillon",
+    "deductibleProrata": "TVA déductible ({p} %)",
+    "previousCredit": "Crédit de la déclaration précédente",
+    "vatDue": "TVA à payer",
+    "creditCarried": "Crédit à reporter",
+    "ediHelp": "Déposez ce fichier dans SIMPL-TVA comme relevé des déductions.",
+    "missingIds": "Renseignez l'IF ou l'ICE de ces fournisseurs avant de créer le fichier : {names}.",
+    "deductionsTitle": "Déductions ({n})",
+    "deductionsHelp": "La TVA sur achats est déductible le mois du paiement de la facture (CGI art. 101).",
+    "noDeductions": "Aucune facture fournisseur payée sur la période.",
+    "supplier": "Fournisseur",
+    "invoice": "Facture",
+    "paid": "Payée",
+    "rate": "Taux",
+    "base": "Base",
+    "tax": "TVA",
+    "noId": "Ni IF ni ICE",
+    "modes": {
+      "transfer": "Virement",
+      "check": "Chèque",
+      "cash": "Espèces",
+      "bill": "Effet (LCN)",
+      "direct_debit": "Prélèvement",
+      "compensation": "Compensation",
+      "other": "Autre"
+    },
+    "collectedTitle": "TVA collectée par taux",
+    "noSales": "Aucune vente taxable sur la période.",
+    "collectedCashHelp": "Encaissement : TVA sur les paiements clients reçus pendant la période.",
+    "collectedAccrualHelp": "Débit : TVA sur les factures datées de la période.",
+    "corrections": "Corrections",
+    "previousCreditHelp": "Repris de la dernière déclaration déposée ; corrigez-le si besoin.",
+    "prorata": "Prorata de déduction (%)",
+    "prorataHelp": "100 sauf si la société réalise aussi des opérations exonérées.",
+    "saveCorrections": "Enregistrer",
+    "disclaimer": "Le format du fichier SIMPL-TVA suit la documentation publique : vérifiez-le lors du premier dépôt."
   }
 }

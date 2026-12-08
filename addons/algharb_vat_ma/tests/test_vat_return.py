@@ -110,3 +110,27 @@ class TestVatReturn(AccountTestInvoicingCommon):
         ret.action_compute()
         line = ret.deduction_line_ids.filtered(lambda l: l.move_id == bill)
         self.assertEqual((line.payment_date, line.tax), (d("2026-11-20"), 20.0))
+
+    def test_api_flow(self):
+        Return = self.env["algharb.vat.return"].with_company(self.company)
+        self.company.ma_vat_periodicity = "monthly"
+        rid = Return.algharb_vat_prepare(2026, 11)
+        self.assertEqual(Return.algharb_vat_prepare(2026, 11), rid, "the same period is reopened, not duplicated")
+        ret = Return.browse(rid)
+        detail = ret.algharb_vat_detail()
+        self.assertEqual(detail["state"], "computed")
+        self.assertEqual(detail["deadline"], "2026-12-31")
+        self.assertEqual(len(detail["deductions"]), 1)
+        self.assertEqual(detail["deductions"][0]["number"], "FS-118")
+        self.assertEqual(detail["missing_ids"], [])
+        ret.algharb_vat_set(previous_credit=50, prorata=100)
+        self.assertEqual(ret.algharb_vat_detail()["previous_credit"], 50)
+        self.assertTrue(ret.algharb_vat_export().endswith(".zip"))
+        ret.algharb_vat_file()
+        with self.assertRaises(UserError):
+            ret.algharb_vat_recompute()
+        ret.algharb_vat_reopen()
+        self.assertEqual(ret.state, "draft")
+        overview = Return.algharb_vat_overview()
+        self.assertIn(rid, [r["id"] for r in overview["returns"]])
+        self.assertTrue(overview["can_edit"])
