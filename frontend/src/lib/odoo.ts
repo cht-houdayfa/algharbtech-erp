@@ -5,7 +5,7 @@ import { currentDb, routeHeaders } from "./tenant";
 // Server-side client for Odoo 19's JSON-2 API (POST /json/2/<model>/<method>).
 // Every call runs as the signed-in user, with that user's own short-lived key.
 
-const odooLang: Record<Locale, string> = { ar: "ar_001", fr: "fr_FR", en: "en_US" };
+export const odooLang: Record<Locale, string> = { ar: "ar_001", fr: "fr_FR", en: "en_US" };
 
 export class OdooError extends Error {
   constructor(message: string, readonly status = 0) {

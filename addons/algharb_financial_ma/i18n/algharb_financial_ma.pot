@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 00:12+0000\n"
-"PO-Revision-Date: 2026-12-07 00:12+0000\n"
+"POT-Creation-Date: 2026-12-08 23:25+0000\n"
+"PO-Revision-Date: 2026-12-08 23:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -95,6 +95,12 @@ msgstr ""
 #. module: algharb_financial_ma
 #: model:ir.model.fields.selection,name:algharb_financial_ma.selection__algharb_financial_statement_line__key__c_713
 msgid "Change in inventories of products"
+msgstr ""
+
+#. module: algharb_financial_ma
+#. odoo-python
+#: code:addons/algharb_financial_ma/models/algharb_financial_statement_api.py:0
+msgid "Choose the closing date of one of the last fiscal years."
 msgstr ""
 
 #. module: algharb_financial_ma
@@ -447,6 +453,12 @@ msgstr ""
 #. module: algharb_financial_ma
 #: model:ir.model.fields,help:algharb_financial_ma.field_algharb_financial_statement__message_has_error_counter
 msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: algharb_financial_ma
+#. odoo-python
+#: code:addons/algharb_financial_ma/models/algharb_financial_statement_api.py:0
+msgid "Only accounting administrators can compute the financial statements."
 msgstr ""
 
 #. module: algharb_financial_ma
