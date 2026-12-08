@@ -6,8 +6,8 @@ import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-export function LoginForm({ t, locale }: { t: Dictionary["login"]; locale: Locale }) {
-  const [state, action, pending] = useActionState<LoginState, FormData>(login, {});
+export function LoginForm({ t, locale, defaultLogin }: { t: Dictionary["login"]; locale: Locale; defaultLogin?: string }) {
+  const [state, action, pending] = useActionState<LoginState, FormData>(login, defaultLogin ? { login: defaultLogin } : {});
   const totp = state.step === "totp";
   const error = state.error
     ? t.errors[state.error].replace("{minutes}", String(state.minutes ?? ""))

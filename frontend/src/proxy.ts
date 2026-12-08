@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (hasLocale) {
     // Fast gate only: pages re-check (and decrypt) the session on the server.
-    const isPublic = /^\/[a-z]{2}\/(login|pricing|signup(\/done)?|pay\/\d+(\/return)?)\/?$/.test(pathname);
+    const isPublic = /^\/[a-z]{2}\/(login|invite|pricing|signup(\/done)?|pay\/\d+(\/return)?)\/?$/.test(pathname);
     if (process.env.ODOO_URL && !isPublic && !request.cookies.has("algharb_session")) {
       const lang = pathname.split("/")[1];
       return NextResponse.redirect(new URL(`/${lang}/login`, request.url));

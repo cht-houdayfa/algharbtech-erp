@@ -1,0 +1,189 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_settings_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:05+0000\n"
+"PO-Revision-Date: 2026-12-08 21:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "%(field)s must contain digits only."
+msgstr "يجب أن يحتوي %(field)s على أرقام فقط."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "%(field)s must have exactly %(digits)s digits."
+msgstr "يجب أن يتكون %(field)s من %(digits)s رقمًا بالضبط."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "%(inviter)s invites you to use Algharb ERP for %(company)s."
+msgstr "يدعوك %(inviter)s لاستعمال الغرب ERP لدى %(company)s."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "A user with this email already exists."
+msgstr "يوجد مستخدم بهذا البريد الإلكتروني."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Choose at least one role."
+msgstr "اختر دورًا واحدًا على الأقل."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Choose your password"
+msgstr "اختر كلمة المرور"
+
+#. module: algharb_settings_ma
+#: model:ir.model,name:algharb_settings_ma.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: algharb_settings_ma
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_company__display_name
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_users__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Enter a valid email address."
+msgstr "أدخل بريدًا إلكترونيًا صحيحًا."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "Enter the company name."
+msgstr "أدخل اسم الشركة."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Enter the person's name."
+msgstr "أدخل اسم الشخص."
+
+#. module: algharb_settings_ma
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_company__id
+#: model:ir.model.fields,field_description:algharb_settings_ma.field_res_users__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Invalid invitation address."
+msgstr "عنوان الدعوة غير صالح."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "Only the company's administrators can change its settings."
+msgstr "وحدهم مسؤولو الشركة يمكنهم تعديل إعداداتها."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Only the company's administrators can manage users."
+msgstr "وحدهم مسؤولو الشركة يمكنهم إدارة المستخدمين."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Reactivate this user first."
+msgstr "أعد تفعيل هذا المستخدم أولًا."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "The company must keep at least one active administrator."
+msgstr "يجب أن يبقى للشركة مسؤول نشط واحد على الأقل."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The logo could not be read."
+msgstr "تعذّرت قراءة الشعار."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The logo must be 1 MB at most."
+msgstr "يجب ألا يتجاوز الشعار 1 ميغابايت."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The logo must be a PNG or JPEG image."
+msgstr "يجب أن يكون الشعار صورة PNG أو JPEG."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_company.py:0
+msgid "The share capital cannot be negative."
+msgstr "لا يمكن أن يكون رأس المال سالبًا."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "This link is valid for 6 days."
+msgstr "هذا الرابط صالح لمدة 6 أيام."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "This user has already signed in."
+msgstr "سبق لهذا المستخدم تسجيل الدخول."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "This user was not found."
+msgstr "هذا المستخدم غير موجود."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Unknown role: %s"
+msgstr "دور غير معروف: %s"
+
+#. module: algharb_settings_ma
+#: model:ir.model,name:algharb_settings_ma.model_res_users
+msgid "User"
+msgstr "المستخدم"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "You cannot deactivate your own account."
+msgstr "لا يمكنك تعطيل حسابك."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "You cannot remove your own administrator role."
+msgstr "لا يمكنك إزالة دور المسؤول عن نفسك."
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "Your access to %(company)s on Algharb ERP"
+msgstr "حسابك لدى %(company)s على الغرب ERP"

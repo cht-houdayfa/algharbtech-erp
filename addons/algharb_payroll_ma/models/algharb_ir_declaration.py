@@ -127,7 +127,7 @@ class AlgharbIrDeclaration(models.Model):
             address=address, representative_last_name=self.representative_last_name or "",
             representative_first_name=self.representative_first_name or "",
             representative_cin=self.representative_cin or "", cnss_number=self.cnss_number or "",
-            rc_number=company.company_registry or "", phone=partner.phone or "", email=partner.email or "",
+            rc_number=(partner["ma_rc"] if "ma_rc" in partner._fields else "") or company.company_registry or "", phone=partner.phone or "", email=partner.email or "",
         )
         D = lambda v: Decimal(str(v or 0))  # noqa: E731
         people = [Employee(
