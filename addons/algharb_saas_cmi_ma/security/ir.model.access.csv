@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cmi_transaction_manager,cmi transaction manager,model_algharb_cmi_transaction,algharb_saas_ma.group_saas_manager,1,0,0,0

@@ -58,3 +58,13 @@ export function takeSignupSlot(ip: string | null, now = Date.now()): boolean {
 export function resetSignupLimits() {
   signups.clear();
 }
+
+// Payment links emailed from a suspended company's sign-in page: 2 per company and hour.
+const payLinks = new Map<string, number[]>();
+
+export function takePayLinkSlot(db: string, now = Date.now(), limit = 2, windowMs = 60 * 60 * 1000): boolean {
+  const list = (payLinks.get(db) ?? []).filter((t) => now - t < windowMs);
+  if (list.length >= limit) return false;
+  payLinks.set(db, [...list, now]);
+  return true;
+}

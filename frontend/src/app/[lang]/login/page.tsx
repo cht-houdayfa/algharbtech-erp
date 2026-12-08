@@ -7,6 +7,7 @@ import { signupConfigured, subscriptionStatus } from "@/lib/saas";
 import { currentDb, onRootDomain } from "@/lib/tenant";
 import { CompanyForm } from "./company-form";
 import { LoginForm } from "./login-form";
+import { PayLink } from "./pay-link";
 
 export default async function LoginPage({ searchParams }: PageProps<"/[lang]/login">) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -67,6 +68,7 @@ async function LoginCard({ dict, locale, searchParams }: {
           <h1 className="text-2xl font-bold">{dict.login.title}</h1>
           <p className="mt-1 mb-6 text-sm text-ink-500">{dict.login.subtitle}</p>
           {notice && <p role="status" className={`mb-5 rounded-xl px-3 py-2 text-sm ${notice.tone}`}>{notice.text}</p>}
+          {status?.state === "suspended" && signupConfigured() && <PayLink t={dict.saas.payLink} />}
           <LoginForm t={dict.login} locale={locale} />
         </>
       )}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Merchant settings from CMI: algharb_cmi.client_id and algharb_cmi.store_key (System
+             Parameters). Without them, card payment stays hidden and only bank transfer is offered. -->
+        <record id="param_gateway" model="ir.config_parameter">
+            <field name="key">algharb_cmi.gateway_url</field>
+            <field name="value">https://testpayment.cmi.co.ma/fim/est3Dgate</field>
+        </record>
+        <!-- Public addresses: CMI posts its result to the callback (this database, reachable from the
+             internet); payment pages and links live on the public site. -->
+        <record id="param_callback" model="ir.config_parameter">
+            <field name="key">algharb_cmi.callback_url</field>
+            <field name="value">https://control.algharb.ma/algharb/cmi/callback</field>
+        </record>
+        <record id="param_public_url" model="ir.config_parameter">
+            <field name="key">algharb_saas.public_url</field>
+            <field name="value">https://algharb.ma</field>
+        </record>
+    </data>
+</odoo>

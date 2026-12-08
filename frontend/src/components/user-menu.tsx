@@ -17,8 +17,8 @@ export async function UserMenu({ locale, dict }: { locale: Locale; dict: Diction
   );
 }
 
-/** The signed-in company's name (the demo name without Odoo or before the next sign-in). */
+/** The signed-in company's name (the demo name only when no Odoo is connected). */
 export async function CompanyName({ fallback }: { fallback: string }) {
   const session = await getSession();
-  return session?.company || fallback;
+  return session?.company || (process.env.ODOO_URL ? "" : fallback);
 }

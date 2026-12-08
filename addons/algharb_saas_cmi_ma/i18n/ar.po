@@ -1,0 +1,187 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_saas_cmi_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 06:39+0000\n"
+"PO-Revision-Date: 2026-12-08 06:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_saas_cmi_ma
+#. odoo-python
+#: code:addons/algharb_saas_cmi_ma/models/saas_tenant.py:0
+msgid "Algharb ERP invoice %s"
+msgstr "فاتورة Algharb ERP رقم %s"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__cmi_trans_id
+msgid "CMI transaction"
+msgstr "معاملة CMI"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__card_pan
+msgid "Card"
+msgstr "البطاقة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model,name:algharb_saas_cmi_ma.model_algharb_cmi_transaction
+msgid "Card payment (CMI)"
+msgstr "أداء بالبطاقة (CMI)"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.actions.act_window,name:algharb_saas_cmi_ma.action_cmi_transaction
+#: model:ir.ui.menu,name:algharb_saas_cmi_ma.menu_cmi_transaction
+msgid "Card payments"
+msgstr "الأداءات بالبطاقة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields.selection,name:algharb_saas_cmi_ma.selection__algharb_cmi_transaction__state__declined
+msgid "Declined"
+msgstr "مرفوض"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__display_name
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_saas_tenant__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_saas_cmi_ma
+#. odoo-python
+#: code:addons/algharb_saas_cmi_ma/models/saas_tenant.py:0
+msgid "Due date: %s"
+msgstr "تاريخ الاستحقاق: %s"
+
+#. module: algharb_saas_cmi_ma
+#. odoo-python
+#: code:addons/algharb_saas_cmi_ma/models/saas_tenant.py:0
+msgid "Hello %s,"
+msgstr "مرحبًا %s،"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__id
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_saas_tenant__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__move_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model,name:algharb_saas_cmi_ma.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__cmi_error
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields.selection,name:algharb_saas_cmi_ma.selection__algharb_cmi_transaction__state__failed
+msgid "Not recorded"
+msgstr "غير مسجل"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__name
+msgid "Order reference"
+msgstr "مرجع الطلب"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields.selection,name:algharb_saas_cmi_ma.selection__algharb_cmi_transaction__state__done
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__payment_id
+msgid "Payment"
+msgstr "الأداء"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__cmi_response
+msgid "Response"
+msgstr "الرد"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__cmi_code
+msgid "Return code"
+msgstr "رمز الرد"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model,name:algharb_saas_cmi_ma.model_algharb_saas_tenant
+msgid "Subscribed company"
+msgstr "شركة مشتركة"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields,field_description:algharb_saas_cmi_ma.field_algharb_cmi_transaction__tenant_id
+msgid "Subscription"
+msgstr "الاشتراك"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.constraint,message:algharb_saas_cmi_ma.constraint_algharb_cmi_transaction_name_unique
+msgid "The order reference must be unique."
+msgstr "يجب أن يكون مرجع الطلب فريدًا."
+
+#. module: algharb_saas_cmi_ma
+#. odoo-python
+#: code:addons/algharb_saas_cmi_ma/models/saas_tenant.py:0
+msgid "View and pay the invoice (card or bank transfer)"
+msgstr "عرض الفاتورة وأداؤها (بطاقة أو تحويل بنكي)"
+
+#. module: algharb_saas_cmi_ma
+#: model:ir.model.fields.selection,name:algharb_saas_cmi_ma.selection__algharb_cmi_transaction__state__pending
+msgid "Waiting for CMI"
+msgstr "في انتظار CMI"
+
+#. module: algharb_saas_cmi_ma
+#. odoo-python
+#: code:addons/algharb_saas_cmi_ma/models/saas_tenant.py:0
+msgid "Your Algharb ERP invoice %(number)s of %(amount)s is available."
+msgstr "فاتورتك من Algharb ERP رقم %(number)s بمبلغ %(amount)s متاحة."

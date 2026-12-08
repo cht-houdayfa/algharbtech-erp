@@ -33,3 +33,11 @@ class TestTenantLimits(TransactionCase):
         self._set(state="suspended")
         with self.assertRaises(AccessDenied):
             user.with_user(user)._check_credentials({"type": "password", "password": "Souk-user-2026"}, {"interactive": True})
+
+    def test_subscription_info(self):
+        self._set(state="trial", max_users="10")
+        user = new_test_user(self.env, "plain_user")
+        info = self.env["res.users"].with_user(user).algharb_subscription_info()
+        self.assertEqual((info["state"], info["maxUsers"], info["admin"]), ("trial", 10, False))
+        self.assertGreaterEqual(info["users"], 2)
+        self.assertTrue(self.env["res.users"].with_user(self.env.ref("base.user_admin")).algharb_subscription_info()["admin"])

@@ -8,7 +8,10 @@ import { checkSlug, signup, signupConfigured, type SignupErrorCode, type SignupI
 import { companyUrl, tenantMode } from "@/lib/tenant";
 import { SLUG } from "@/lib/tenant-host";
 
-export type SignupError = SignupErrorCode | "limited";
+type PaymentOnly = "not_found" | "card_unavailable" | "already_paid" | "bad_return";
+export type SignupError = Exclude<SignupErrorCode, PaymentOnly> | "limited";
+const PAYMENT_ONLY: readonly string[] = ["not_found", "card_unavailable", "already_paid", "bad_return"];
+const asSignupError = (code: SignupErrorCode): SignupError => (PAYMENT_ONLY.includes(code) ? "unavailable" : (code as SignupError));
 export type SignupState = { error?: SignupError; values?: Omit<SignupInput, "password"> };
 
 const FIELDS = ["company", "ice", "contact", "email", "slug", "plan", "phone", "city"] as const;
@@ -39,7 +42,7 @@ export async function submitSignup(_prev: SignupState, form: FormData): Promise<
   if (!takeSignupSlot((await requestOrigin()).ip)) return { error: "limited", values: input };
 
   const result = await signup(values, lang);
-  if ("error" in result) return { error: result.error, values: input };
+  if ("error" in result) return { error: asSignupError(result.error), values: input };
   if (tenantMode()) redirect(companyUrl(result.db, `/${lang}/login?welcome=1`));
   redirect(`/${lang}/signup/done?db=${encodeURIComponent(result.db)}&until=${encodeURIComponent(result.trialEnd)}`);
 }
@@ -48,5 +51,6 @@ export async function submitSignup(_prev: SignupState, form: FormData): Promise<
 export async function checkAddress(slug: string): Promise<{ ok: boolean; error: SignupError | null }> {
   if (!SLUG.test(slug)) return { ok: false, error: "slug_format" };
   if (!signupConfigured()) return { ok: false, error: "unavailable" };
-  return checkSlug(slug);
+  const result = await checkSlug(slug);
+  return { ok: result.ok, error: result.error ? asSignupError(result.error) : null };
 }

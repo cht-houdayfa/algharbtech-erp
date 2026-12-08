@@ -4,9 +4,9 @@ import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-const navItems = ["dashboard", "crm", "sales", "invoices", "purchases", "approvals", "inventory", "accounting", "payroll", "settings"] as const;
+const navItems = ["dashboard", "crm", "sales", "invoices", "purchases", "approvals", "inventory", "accounting", "payroll", "subscription", "settings"] as const;
 const hrefs: Partial<Record<(typeof navItems)[number], string>> = {
-  dashboard: "", crm: "/crm", invoices: "/invoices", sales: "/sales", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", accounting: "/bank",
+  dashboard: "", crm: "/crm", invoices: "/invoices", sales: "/sales", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", accounting: "/bank", subscription: "/subscription",
 };
 
 export function Shell({ locale, dict, active, path, children }: {
@@ -20,7 +20,7 @@ export function Shell({ locale, dict, active, path, children }: {
           <div>
             <p className="font-bold text-white">{dict.app.name}</p>
             <p className="text-xs text-brand-100/70">
-              <Suspense fallback={dict.app.company}><CompanyName fallback={dict.app.company} /></Suspense>
+              <Suspense fallback={null}><CompanyName fallback={dict.app.company} /></Suspense>
             </p>
           </div>
         </div>

@@ -19,7 +19,8 @@
     "accounting": "Comptabilité",
     "payroll": "Paie",
     "settings": "Paramètres",
-    "designSystem": "Design system"
+    "designSystem": "Design system",
+    "subscription": "Abonnement"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -695,6 +696,72 @@
       "trial": "Essai gratuit jusqu'au {date}.",
       "suspended": "L'abonnement de cette société est suspendu. Réglez la facture en attente ou contactez Algharbtech pour rétablir l'accès.",
       "cancelled": "L'abonnement de cette société a pris fin. Contactez Algharbtech pour rétablir l'accès."
+    },
+    "pay": {
+      "title": "Facture {number}",
+      "subtitle": "Abonnement Algharb ERP de {customer}",
+      "notFound": "Ce lien de paiement n'est pas valide. Utilisez le lien de votre dernier e-mail de facture, ou demandez-nous un nouveau lien.",
+      "date": "Date",
+      "due": "Échéance",
+      "untaxed": "Montant HT",
+      "total": "Total TTC",
+      "residual": "Reste à payer",
+      "paid": "Payée",
+      "unpaid": "À payer",
+      "paidNote": "Cette facture est payée. Merci !",
+      "cardTitle": "Payer par carte",
+      "cardHelp": "Visa, Mastercard ou carte marocaine CMI, sur la page sécurisée 3-D Secure du CMI. Vos données de carte ne nous parviennent jamais.",
+      "cardButton": "Payer {amount} par carte",
+      "cardStarting": "Ouverture de la page de paiement sécurisée…",
+      "transferTitle": "Payer par virement",
+      "transferHelp": "Indiquez le numéro de facture en référence du virement. Les virements sont enregistrés sous 2 jours ouvrés.",
+      "bank": "Banque",
+      "account": "Compte (RIB)",
+      "holder": "Titulaire",
+      "reference": "Référence",
+      "noBank": "Contactez Algharbtech pour nos coordonnées bancaires.",
+      "resultOk": "Paiement accepté par votre banque. Nous l'enregistrons ; cette page se met à jour dans un instant.",
+      "resultFail": "Le paiement par carte n'a pas abouti. Aucun montant n'a été débité. Vous pouvez réessayer ou payer par virement.",
+      "errors": {
+        "card_unavailable": "Le paiement par carte n'est pas disponible pour le moment. Merci de payer par virement.",
+        "already_paid": "Cette facture est déjà payée.",
+        "not_found": "Ce lien de paiement n'est pas valide.",
+        "bad_return": "Le paiement n'a pas pu démarrer. Rechargez la page.",
+        "unavailable": "Le service de paiement est injoignable. Réessayez dans un instant."
+      }
+    },
+    "subscription": {
+      "title": "Abonnement",
+      "plan": "Formule",
+      "state": "Statut",
+      "users": "Utilisateurs",
+      "usersOf": "{n} sur {max}",
+      "nextInvoice": "Prochaine facture",
+      "trialUntil": "Essai gratuit jusqu'au {date}",
+      "states": {
+        "trial": "Essai",
+        "active": "Actif",
+        "suspended": "Suspendu",
+        "cancelled": "Terminé",
+        "": "—"
+      },
+      "invoices": "Factures",
+      "noInvoices": "Aucune facture pour le moment. La première est émise à la fin de l'essai.",
+      "number": "Numéro",
+      "date": "Date",
+      "due": "Échéance",
+      "amount": "Montant",
+      "status": "Statut",
+      "pay": "Payer",
+      "view": "Voir",
+      "adminOnly": "Seul l'administrateur de la société peut voir l'abonnement et ses factures.",
+      "unavailable": "Les informations d'abonnement ne peuvent pas être chargées pour le moment."
+    },
+    "payLink": {
+      "button": "M'envoyer le lien de paiement",
+      "sent": "Nous avons envoyé le lien de paiement à {email}.",
+      "none": "Aucune facture impayée trouvée. Contactez Algharbtech.",
+      "limited": "Un lien a été envoyé récemment. Vérifiez votre boîte de réception ou réessayez dans une heure."
     }
   }
 }
