@@ -16,3 +16,9 @@ export async function UserMenu({ locale, dict }: { locale: Locale; dict: Diction
     </form>
   );
 }
+
+/** The signed-in company's name (the demo name without Odoo or before the next sign-in). */
+export async function CompanyName({ fallback }: { fallback: string }) {
+  const session = await getSession();
+  return session?.company || fallback;
+}

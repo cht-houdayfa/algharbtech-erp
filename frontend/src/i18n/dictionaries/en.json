@@ -624,5 +624,77 @@
       "generic": "Odoo refused the action:",
       "amount": "Enter the amount from which orders need approval."
     }
+  },
+  "saas": {
+    "nav": {
+      "pricing": "Pricing",
+      "signup": "Start free trial",
+      "login": "Sign in"
+    },
+    "pricing": {
+      "title": "Simple monthly plans",
+      "subtitle": "Each company gets its own private database, in Arabic, French and English. Start with a free trial, no card needed.",
+      "perMonth": "/ month excl. VAT",
+      "users": "Up to {n} users",
+      "choose": "Start free trial",
+      "billing": "Invoiced monthly with 20% VAT, payable by bank transfer. Cancel any time.",
+      "empty": "Plans are not available right now. Please try again later."
+    },
+    "signup": {
+      "title": "Create your company's space",
+      "subtitle": "Your free trial starts today. We create a private database for your company in about a minute.",
+      "sectionCompany": "Your company",
+      "sectionAccount": "Your administrator account",
+      "company": "Company name",
+      "ice": "ICE",
+      "iceHelp": "15 digits, as on your invoices.",
+      "city": "City",
+      "phone": "Phone",
+      "address": "Your address",
+      "addressHelp": "Lowercase letters, digits and hyphens. You will sign in at {url}.",
+      "plan": "Plan",
+      "contact": "Your full name",
+      "email": "Work email",
+      "emailHelp": "This is your sign-in.",
+      "password": "Password",
+      "passwordHelp": "At least 10 characters.",
+      "terms": "By creating the space you accept the terms of service.",
+      "submit": "Create my space",
+      "submitting": "Creating your space… this can take a minute",
+      "available": "This address is available.",
+      "haveAccount": "Already a customer?",
+      "errors": {
+        "company": "Enter your company name.",
+        "ice": "The ICE has 15 digits.",
+        "contact": "Enter your full name.",
+        "email": "Enter a valid email address.",
+        "password": "The password needs at least 10 characters.",
+        "slug_format": "Use 3 to 30 lowercase letters, digits or hyphens.",
+        "slug_reserved": "This address is reserved. Choose another one.",
+        "slug_taken": "This address is already taken. Choose another one.",
+        "limited": "Too many signups from your connection. Try again in an hour.",
+        "unavailable": "The signup service cannot be reached. Try again in a moment."
+      }
+    },
+    "done": {
+      "title": "Your space is ready",
+      "body": "The database “{db}” was created with your trial until {date}. Sign in with your work email and the password you chose.",
+      "devNote": "This server serves a single company: set TENANT_MODE=subdomain and ROOT_DOMAIN to reach each company at its own address.",
+      "login": "Go to sign in"
+    },
+    "company": {
+      "title": "Find your company",
+      "subtitle": "Enter your company's address to sign in.",
+      "address": "Company address",
+      "submit": "Continue",
+      "invalid": "Use 3 to 30 lowercase letters, digits or hyphens.",
+      "noAccount": "No account yet?"
+    },
+    "status": {
+      "welcome": "Your space is ready. Sign in with your work email and password.",
+      "trial": "Free trial until {date}.",
+      "suspended": "This company's subscription is suspended. Settle the pending invoice or contact Algharbtech to restore access.",
+      "cancelled": "This company's subscription has ended. Contact Algharbtech to restore access."
+    }
   }
 }

@@ -40,3 +40,21 @@ export function recordSuccess(login: string) {
 export function resetRateLimits() {
   failures.clear();
 }
+
+// Signups create a whole database: a few per visitor and hour, and a ceiling for everyone
+// together (without TRUST_PROXY the visitor's address is unknown and only the ceiling applies).
+export const SIGNUP_LIMITS = { ip: 3, all: 30, windowMs: 60 * 60 * 1000 } as const;
+const signups = new Map<string, number[]>();
+
+/** Reserves a signup slot; false when the limit is reached. */
+export function takeSignupSlot(ip: string | null, now = Date.now()): boolean {
+  const slots = [["all", SIGNUP_LIMITS.all], ...(ip ? [[`ip:${ip}`, SIGNUP_LIMITS.ip] as const] : [])] as const;
+  const lists = slots.map(([key]) => (signups.get(key) ?? []).filter((t) => now - t < SIGNUP_LIMITS.windowMs));
+  if (slots.some(([, limit], i) => lists[i].length >= limit)) return false;
+  slots.forEach(([key], i) => signups.set(key, [...lists[i], now]));
+  return true;
+}
+
+export function resetSignupLimits() {
+  signups.clear();
+}

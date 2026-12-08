@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { UserMenu } from "./user-menu";
+import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -19,7 +19,9 @@ export function Shell({ locale, dict, active, path, children }: {
           <div className="grid size-10 place-items-center rounded-xl bg-accent-500 text-lg font-bold text-white">غ</div>
           <div>
             <p className="font-bold text-white">{dict.app.name}</p>
-            <p className="text-xs text-brand-100/70">{dict.app.company}</p>
+            <p className="text-xs text-brand-100/70">
+              <Suspense fallback={dict.app.company}><CompanyName fallback={dict.app.company} /></Suspense>
+            </p>
           </div>
         </div>
         {navItems.map((key) => {

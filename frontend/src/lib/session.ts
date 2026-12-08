@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 // The user's short-lived Odoo API key lives only in this encrypted, httpOnly cookie.
 export const SESSION_COOKIE = "algharb_session";
 
-export type Session = { key: string; keyId: number; uid: number; name: string; expires: string };
+export type Session = { key: string; keyId: number; uid: number; name: string; company?: string; expires: string };
 
 function secretKey() {
   const secret = process.env.SESSION_SECRET;

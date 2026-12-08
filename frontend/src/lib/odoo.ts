@@ -1,5 +1,6 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
+import { currentDb, routeHeaders } from "./tenant";
 
 // Server-side client for Odoo 19's JSON-2 API (POST /json/2/<model>/<method>).
 // Every call runs as the signed-in user, with that user's own short-lived key.
@@ -22,8 +23,9 @@ export function odooUrl(path: string) {
   return `${url.replace(/\/$/, "")}${path}`;
 }
 
-export function dbHeader(): Record<string, string> {
-  return process.env.ODOO_DB ? { "X-Odoo-Database": process.env.ODOO_DB } : {};
+/** Routes a Bearer call to this request's database (see tenant.ts). */
+export async function dbHeader(): Promise<Record<string, string>> {
+  return routeHeaders(await currentDb());
 }
 
 export async function odoo<T>(
@@ -36,7 +38,7 @@ export async function odoo<T>(
   const body = locale ? { ...params, context: { lang: odooLang[locale], ...(params.context as object) } } : params;
   const res = await fetch(odooUrl(`/json/2/${model}/${method}`), {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...dbHeader() },
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(await dbHeader()) },
     body: JSON.stringify(body),
     cache: "no-store",
   });

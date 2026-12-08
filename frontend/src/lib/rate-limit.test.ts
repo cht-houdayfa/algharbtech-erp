@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { LIMITS, lockedFor, recordFailure, recordSuccess, resetRateLimits } from "./rate-limit";
+import { LIMITS, lockedFor, recordFailure, recordSuccess, resetRateLimits, resetSignupLimits, SIGNUP_LIMITS, takeSignupSlot } from "./rate-limit";
 
 const T0 = 1_800_000_000_000;
 
@@ -30,5 +30,21 @@ describe("login rate limit", () => {
     recordSuccess("a@x.ma");
     recordFailure("a@x.ma", null, T0 + 1);
     expect(lockedFor("a@x.ma", null, T0 + 2)).toBe(0);
+  });
+});
+
+describe("signup rate limit", () => {
+  beforeEach(resetSignupLimits);
+
+  it("allows 3 signups per address and hour", () => {
+    for (let i = 0; i < SIGNUP_LIMITS.ip; i++) expect(takeSignupSlot("10.0.0.1", T0 + i)).toBe(true);
+    expect(takeSignupSlot("10.0.0.1", T0 + 10)).toBe(false);
+    expect(takeSignupSlot("10.0.0.2", T0 + 10)).toBe(true);
+    expect(takeSignupSlot("10.0.0.1", T0 + SIGNUP_LIMITS.windowMs + 5)).toBe(true);
+  });
+
+  it("caps all signups together", () => {
+    for (let i = 0; i < SIGNUP_LIMITS.all; i++) expect(takeSignupSlot(null, T0 + i)).toBe(true);
+    expect(takeSignupSlot("10.9.9.9", T0 + 100)).toBe(false);
   });
 });

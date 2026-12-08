@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_template_db" model="ir.config_parameter">
+            <field name="key">algharb_saas.template_db</field>
+            <field name="value">algharb_template</field>
+        </record>
+        <record id="param_trial_days" model="ir.config_parameter">
+            <field name="key">algharb_saas.trial_days</field>
+            <field name="value">14</field>
+        </record>
+        <record id="param_grace_days" model="ir.config_parameter">
+            <field name="key">algharb_saas.grace_days</field>
+            <field name="value">15</field>
+        </record>
+
+        <!-- Starting prices: edit them in Subscriptions > Plans. -->
+        <record id="product_plan_starter" model="product.product">
+            <field name="name">Algharb ERP subscription - Starter</field>
+            <field name="type">service</field>
+            <field name="list_price">390</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+        <record id="product_plan_business" model="product.product">
+            <field name="name">Algharb ERP subscription - Business</field>
+            <field name="type">service</field>
+            <field name="list_price">890</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+        <record id="product_plan_enterprise" model="product.product">
+            <field name="name">Algharb ERP subscription - Enterprise</field>
+            <field name="type">service</field>
+            <field name="list_price">1990</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+        <record id="plan_starter" model="algharb.saas.plan">
+            <field name="name">Starter</field>
+            <field name="code">starter</field>
+            <field name="sequence">1</field>
+            <field name="price">390</field>
+            <field name="max_users">3</field>
+            <field name="product_id" ref="product_plan_starter"/>
+            <field name="features">Invoicing, quotations and payments
+Moroccan VAT returns (SIMPL-TVA)
+Bank statements</field>
+        </record>
+        <record id="plan_business" model="algharb.saas.plan">
+            <field name="name">Business</field>
+            <field name="code">business</field>
+            <field name="sequence">2</field>
+            <field name="price">890</field>
+            <field name="max_users">10</field>
+            <field name="product_id" ref="product_plan_business"/>
+            <field name="features">Everything in Starter
+Purchases, stock and CRM
+Payroll with CNSS, AMO and IR</field>
+        </record>
+        <record id="plan_enterprise" model="algharb.saas.plan">
+            <field name="name">Enterprise</field>
+            <field name="code">enterprise</field>
+            <field name="sequence">3</field>
+            <field name="price">1990</field>
+            <field name="max_users">40</field>
+            <field name="product_id" ref="product_plan_enterprise"/>
+            <field name="features">Everything in Business
+Purchase approvals
+Financial statements and corporate tax</field>
+        </record>
+
+        <record id="cron_billing" model="ir.cron">
+            <field name="name">Algharb subscriptions: trials, invoices, suspensions</field>
+            <field name="model_id" ref="model_algharb_saas_tenant"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_billing()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+</odoo>
