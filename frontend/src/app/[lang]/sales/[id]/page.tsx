@@ -145,7 +145,12 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
             {order.deliveries.map((d) => (
               <li key={d.id}>
                 <p className="mb-2 flex items-center justify-between gap-3">
-                  <span className="font-medium"><bdi>{d.name}</bdi></span>
+                  <span className="flex flex-wrap items-center gap-3">
+                    <span className="font-medium"><bdi>{d.name}</bdi></span>
+                    {d.state !== "done" && d.state !== "cancel" && order.source === "odoo" && (
+                      <Link href={`/${locale}/inventory/operations/${d.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.partialDeliver}</Link>
+                    )}
+                  </span>
                   <Badge tone={d.state === "done" ? "success" : d.state === "cancel" ? "neutral" : "warning"}>
                     {(t.deliveryStates as Record<string, string>)[d.state] ?? d.state}
                   </Badge>

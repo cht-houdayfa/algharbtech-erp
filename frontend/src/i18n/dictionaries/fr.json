@@ -311,7 +311,8 @@
       "assigned": "Prête",
       "done": "Livrée",
       "cancel": "Annulée"
-    }
+    },
+    "partialDeliver": "Livraison partielle"
   },
   "bills": {
     "title": "Factures fournisseurs",
@@ -598,7 +599,8 @@
       "paid": "Payée",
       "toPay": "À payer",
       "another": "Ajouter une autre DUM"
-    }
+    },
+    "partialReceive": "Réception partielle"
   },
   "crm": {
     "title": "Pipeline",
@@ -2031,6 +2033,97 @@
       "disposalDate": "Saisissez une date, pas dans le futur.",
       "price": "Saisissez un prix de cession (0 pour une mise au rebut).",
       "demo": "Mode démo : connectez Odoo pour enregistrer."
+    }
+  },
+  "inventoryTabs": {
+    "products": "Articles",
+    "receipts": "Réceptions",
+    "deliveries": "Livraisons"
+  },
+  "operations": {
+    "noAccess": "Votre compte ne peut pas consulter les réceptions et livraisons. Demandez les droits Stock à un administrateur.",
+    "statuses": {
+      "todo": "À traiter",
+      "done": "Validées",
+      "all": "Toutes"
+    },
+    "search": "Numéro, commande ou partenaire",
+    "searchButton": "Chercher",
+    "count": "{count} opérations",
+    "empty": "Aucune opération ne correspond.",
+    "number": "Numéro",
+    "origin": "Commande",
+    "scheduled": "Prévue le",
+    "doneAt": "Validée le",
+    "lines": "Lignes",
+    "status": "Statut",
+    "backorderOf": "Reliquat de {name}",
+    "backorderOfLabel": "Reliquat de",
+    "backorder": "Reliquat",
+    "backorderCreated": "Le reste est attendu sur {name}.",
+    "states": {
+      "draft": "Brouillon",
+      "waiting": "En attente",
+      "confirmed": "En attente de stock",
+      "assigned": "Prête",
+      "done": "Validée",
+      "cancel": "Annulée"
+    },
+    "product": "Article",
+    "expected": "Attendu",
+    "onHand": "En stock",
+    "tracked": "Suivi par lot ou numéro de série : à valider dans Odoo.",
+    "belowZero": "Plus que le stock : le stock deviendra négatif.",
+    "restTitle": "Le reste",
+    "rest": "{qty} restent attendus après cette validation.",
+    "working": "En cours…",
+    "cancelConfirm": "Annuler ce qui reste attendu sur cette opération ?",
+    "noValidate": "Seuls les utilisateurs Stock peuvent valider cette opération.",
+    "done": {
+      "validated": "Opération validée, stock mis à jour.",
+      "cancelled": "Opération annulée."
+    },
+    "errors": {
+      "generic": "Odoo a refusé :",
+      "qty": "Saisissez des quantités positives (3 décimales au plus).",
+      "empty": "Saisissez la quantité d'au moins une ligne.",
+      "demo": "Mode démo : connectez Odoo pour valider."
+    },
+    "kinds": {
+      "incoming": {
+        "title": "Réceptions",
+        "intro": "Marchandises attendues des fournisseurs. Réceptionnez ce qui est arrivé, en totalité ou en partie : le reste reste attendu sur un reliquat.",
+        "emptyTodo": "Rien à réceptionner.",
+        "partner": "Fournisseur",
+        "qtyNow": "Reçu maintenant",
+        "qtyDone": "Reçu",
+        "keepRest": "Garder le reste en attente (reliquat)",
+        "dropRest": "Le reste ne viendra pas",
+        "validatePartial": "Valider la réception partielle",
+        "validateAll": "Valider la réception",
+        "back": "Toutes les réceptions",
+        "pdf": "Bon de réception (PDF)",
+        "cancelTitle": "Plus rien ne viendra ?",
+        "cancelHelp": "Annule cette réception ; la commande ne facture alors que ce qui a été reçu.",
+        "cancel": "Annuler la réception"
+      },
+      "outgoing": {
+        "title": "Livraisons",
+        "intro": "Marchandises à livrer aux clients. Livrez ce qui quitte l'entrepôt, en totalité ou en partie, et imprimez le bon de livraison.",
+        "emptyTodo": "Rien à livrer.",
+        "partner": "Client",
+        "qtyNow": "Livré maintenant",
+        "qtyDone": "Livré",
+        "keepRest": "Livrer le reste plus tard (reliquat)",
+        "dropRest": "Le reste ne sera pas livré",
+        "validatePartial": "Valider la livraison partielle",
+        "validateAll": "Valider la livraison",
+        "back": "Toutes les livraisons",
+        "pdf": "Bon de livraison (PDF)",
+        "cancelTitle": "Plus rien à livrer ?",
+        "cancelHelp": "Annule cette livraison ; la commande ne facture alors que ce qui a été livré.",
+        "cancel": "Annuler la livraison"
+      }
     }
   }
 }

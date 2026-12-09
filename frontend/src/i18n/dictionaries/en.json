@@ -311,7 +311,8 @@
       "assigned": "Ready",
       "done": "Delivered",
       "cancel": "Cancelled"
-    }
+    },
+    "partialDeliver": "Deliver in part"
   },
   "bills": {
     "title": "Vendor bills",
@@ -598,7 +599,8 @@
       "paid": "Paid",
       "toPay": "To pay",
       "another": "Add another DUM"
-    }
+    },
+    "partialReceive": "Receive in part"
   },
   "crm": {
     "title": "Pipeline",
@@ -2031,6 +2033,97 @@
       "disposalDate": "Enter a date, not in the future.",
       "price": "Enter a sale price (0 for scrapping).",
       "demo": "Demo mode: connect Odoo to save."
+    }
+  },
+  "inventoryTabs": {
+    "products": "Products",
+    "receipts": "Receipts",
+    "deliveries": "Deliveries"
+  },
+  "operations": {
+    "noAccess": "Your account cannot see receipts and deliveries. Ask an administrator for inventory rights.",
+    "statuses": {
+      "todo": "To do",
+      "done": "Done",
+      "all": "All"
+    },
+    "search": "Number, order or partner",
+    "searchButton": "Search",
+    "count": "{count} operations",
+    "empty": "No operation matches.",
+    "number": "Number",
+    "origin": "Order",
+    "scheduled": "Expected on",
+    "doneAt": "Done on",
+    "lines": "Lines",
+    "status": "Status",
+    "backorderOf": "Backorder of {name}",
+    "backorderOfLabel": "Backorder of",
+    "backorder": "Backorder",
+    "backorderCreated": "The rest is expected on {name}.",
+    "states": {
+      "draft": "Draft",
+      "waiting": "Waiting",
+      "confirmed": "Waiting for stock",
+      "assigned": "Ready",
+      "done": "Done",
+      "cancel": "Cancelled"
+    },
+    "product": "Product",
+    "expected": "Expected",
+    "onHand": "On hand",
+    "tracked": "Tracked by lot or serial number: validate in Odoo.",
+    "belowZero": "More than on hand: stock will go below zero.",
+    "restTitle": "What remains",
+    "rest": "{qty} still expected after this validation.",
+    "working": "Working…",
+    "cancelConfirm": "Cancel what is still expected on this operation?",
+    "noValidate": "Only inventory users can validate this operation.",
+    "done": {
+      "validated": "Operation validated, stock updated.",
+      "cancelled": "Operation cancelled."
+    },
+    "errors": {
+      "generic": "Odoo refused:",
+      "qty": "Enter positive quantities (up to 3 decimals).",
+      "empty": "Enter the quantity of at least one line.",
+      "demo": "Demo mode: connect Odoo to validate."
+    },
+    "kinds": {
+      "incoming": {
+        "title": "Receipts",
+        "intro": "Goods expected from suppliers. Receive what arrived, in full or in part: the rest stays expected on a backorder.",
+        "emptyTodo": "Nothing to receive.",
+        "partner": "Supplier",
+        "qtyNow": "Received now",
+        "qtyDone": "Received",
+        "keepRest": "Keep the rest expected (backorder)",
+        "dropRest": "The rest will not come",
+        "validatePartial": "Validate the partial receipt",
+        "validateAll": "Validate the receipt",
+        "back": "All receipts",
+        "pdf": "Receipt sheet (PDF)",
+        "cancelTitle": "Nothing more will come?",
+        "cancelHelp": "Cancels this receipt; the order then bills only what was received.",
+        "cancel": "Cancel the receipt"
+      },
+      "outgoing": {
+        "title": "Deliveries",
+        "intro": "Goods to deliver to customers. Deliver what leaves the warehouse, in full or in part, and print the delivery slip.",
+        "emptyTodo": "Nothing to deliver.",
+        "partner": "Customer",
+        "qtyNow": "Delivered now",
+        "qtyDone": "Delivered",
+        "keepRest": "Deliver the rest later (backorder)",
+        "dropRest": "The rest will not be delivered",
+        "validatePartial": "Validate the partial delivery",
+        "validateAll": "Validate the delivery",
+        "back": "All deliveries",
+        "pdf": "Delivery slip (PDF)",
+        "cancelTitle": "Nothing more to deliver?",
+        "cancelHelp": "Cancels this delivery; the order then invoices only what was delivered.",
+        "cancel": "Cancel the delivery"
+      }
     }
   }
 }
