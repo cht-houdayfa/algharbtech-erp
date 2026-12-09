@@ -10,12 +10,12 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMoney, formatQty } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { approvalRule } from "@/lib/approvals";
-import { getPurchaseOrder } from "@/lib/purchases";
+import { getCustomsOverview, getPurchaseOrder } from "@/lib/purchases";
 import { requireSession } from "@/lib/session";
 import { Decision } from "../../../approvals/approval-actions";
 import { CreatedBanner } from "../../../created-banner";
 import { PoBadge, PoBillBadge, PoReceiptBadge } from "../po-badges";
-import { BillForm, PoAction } from "./order-actions";
+import { BillForm, CustomsForm, PoAction } from "./order-actions";
 
 type Params = Promise<{ id: string }>;
 
@@ -29,6 +29,7 @@ export default async function PurchaseOrderPage({ params }: { params: Params }) 
         <CreatedBanner template={dict.po.confirmed} param="confirmed" />
         <CreatedBanner template={dict.po.submitted} param="submitted" />
         <CreatedBanner template={dict.po.received} param="received" />
+        <CreatedBanner template={dict.po.customs.cleared} param="cleared" />
         <CreatedBanner template={dict.approvals.approved} param="approved" />
         <CreatedBanner template={dict.approvals.rejected} param="rejected" />
       </Suspense>
@@ -70,6 +71,8 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
   const confirmed = order.status === "order";
   const inv = dict.invoices;
   const toReceive = order.receipts.some((r) => r.state !== "done" && r.state !== "cancel");
+  const customs = order.source === "odoo" && confirmed ? await getCustomsOverview(locale, session?.key ?? null, order.id) : null;
+  const mad = (n: number) => <bdi>{formatMoney(n, "MAD", locale)}</bdi>;
 
   return (
     <div className="grid gap-6 xl:grid-cols-3">
@@ -175,6 +178,46 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
           <Card>
             <h2 className="mb-3 font-semibold">{t.billTitle}</h2>
             <BillForm t={t} locale={locale} id={order.id} today={new Date().toISOString().slice(0, 10)} />
+          </Card>
+        )}
+        {customs && (customs.can_clear || customs.clearances.length > 0) && (
+          <Card>
+            <h2 className="mb-3 font-semibold">{t.customs.title}</h2>
+            {customs.clearances.length > 0 && (
+              <ul className="mb-4 flex flex-col gap-3 text-sm">
+                {customs.clearances.map((c) => (
+                  <li key={c.bill_id} className="rounded-xl bg-sand-100 px-3 py-2">
+                    <p className="flex items-center justify-between gap-3">
+                      <span className="font-medium">DUM <bdi dir="ltr">{c.dum}</bdi></span>
+                      <Badge tone={c.payment_state === "paid" || c.payment_state === "in_payment" ? "success" : "warning"}>
+                        {c.payment_state === "paid" || c.payment_state === "in_payment" ? t.customs.paid : t.customs.toPay}
+                      </Badge>
+                    </p>
+                    <p className="mt-1 text-ink-500">
+                      {formatDate(c.date, locale)} · <Link href={`/${locale}/purchases/${c.bill_id}`} className="text-brand-700 hover:underline">{t.customs.bill} <bdi>{c.bill}</bdi></Link>
+                    </p>
+                    <dl className="mt-2 grid grid-cols-3 gap-2 text-xs">
+                      <div><dt className="text-ink-500">{t.customs.costs}</dt><dd className="tabular-nums">{mad(c.duty)}</dd></div>
+                      <div><dt className="text-ink-500">{t.customs.vatShort}</dt><dd className="tabular-nums">{mad(c.vat)}</dd></div>
+                      <div><dt className="text-ink-500">{dict.invoices.total}</dt><dd className="font-semibold tabular-nums">{mad(c.total)}</dd></div>
+                    </dl>
+                    {c.landed_cost && <p className="mt-1 text-xs text-ink-500">{t.customs.spread.replace("{name}", c.landed_cost)}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {customs.can_clear && (customs.clearances.length === 0 ? (
+              <CustomsForm t={t} locale={locale} id={order.id} today={new Date().toISOString().slice(0, 10)} suggested={customs.suggested_value} />
+            ) : (
+              // A second DUM is rare (split shipment): keep the form folded so the same one is not recorded twice.
+              <details>
+                <summary className="cursor-pointer text-sm font-semibold text-brand-700">{t.customs.another}</summary>
+                <div className="mt-3">
+                  <CustomsForm t={t} locale={locale} id={order.id} today={new Date().toISOString().slice(0, 10)} suggested={customs.suggested_value} />
+                </div>
+              </details>
+            ))}
+            {!customs.can_clear && customs.clearances.length === 0 && <p className="text-sm text-ink-500">{t.customs.none}</p>}
           </Card>
         )}
         <Card className="h-fit">

@@ -1,0 +1,204 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_customs_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 10:23+0000\n"
+"PO-Revision-Date: 2026-12-09 10:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "%(field)s cannot be negative."
+msgstr "%(field)s: لا يُقبل مبلغ سالب."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "%(field)s must be a number."
+msgstr "%(field)s: أدخل رقمًا."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "%(field)s must be greater than zero."
+msgstr "%(field)s: أدخل مبلغًا أكبر من الصفر."
+
+#. module: algharb_customs_ma
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_account_bank_statement_line__algharb_customs_po_id
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_account_move__algharb_customs_po_id
+msgid "Cleared Purchase Order"
+msgstr "طلب الشراء المعشَّر"
+
+#. module: algharb_customs_ma
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_purchase_order__algharb_customs_bill_ids
+msgid "Customs Bills"
+msgstr "فواتير الجمارك"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Customs clearance DUM %(dum)s recorded: bill %(bill)s."
+msgstr "سُجّل التعشير DUM %(dum)s: الفاتورة %(bill)s."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid ""
+"Customs costs can only be added to the cost of products valued at average "
+"cost (CMUP) or FIFO. Change the costing method of: %(categories)s."
+msgstr ""
+"لا تُضاف مصاريف الجمارك إلا إلى تكلفة المنتجات المقيّمة بالتكلفة المتوسطة "
+"المرجحة (CMUP) أو FIFO. غيّر طريقة التكلفة لـ: %(categories)s."
+
+#. module: algharb_customs_ma
+#: model:ir.model.fields,help:algharb_customs_ma.field_account_bank_statement_line__algharb_dum
+#: model:ir.model.fields,help:algharb_customs_ma.field_account_move__algharb_dum
+msgid "Customs declaration (Déclaration Unique de Marchandises)."
+msgstr "التصريح الوحيد بالبضائع (DUM)."
+
+#. module: algharb_customs_ma
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_account_bank_statement_line__algharb_dum
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_account_move__algharb_dum
+msgid "DUM Number"
+msgstr "رقم DUM"
+
+#. module: algharb_customs_ma
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_purchase_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Enter the DUM number of the customs declaration."
+msgstr "أدخل رقم التصريح الجمركي DUM."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Enter the import duty, the fees or the import VAT."
+msgstr "أدخل رسوم الاستيراد أو المصاريف أو الضريبة عند الاستيراد."
+
+#. module: algharb_customs_ma
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_customs_ma.field_purchase_order__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: algharb_customs_ma
+#: model:product.template,name:algharb_customs_ma.product_import_duty_product_template
+msgid "Import Duty"
+msgstr "رسوم الاستيراد"
+
+#. module: algharb_customs_ma
+#: model:product.template,name:algharb_customs_ma.product_import_vat_base_product_template
+msgid "Import VAT Base"
+msgstr "أساس الضريبة عند الاستيراد"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Import VAT base (customs value + duty) - DUM %(dum)s"
+msgstr ""
+"أساس الضريبة عند الاستيراد (القيمة لدى الجمارك + الرسوم) - DUM %(dum)s"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Import duty - DUM %(dum)s"
+msgstr "رسوم الاستيراد - DUM %(dum)s"
+
+#. module: algharb_customs_ma
+#: model:ir.model.fields,help:algharb_customs_ma.field_account_bank_statement_line__algharb_customs_po_id
+#: model:ir.model.fields,help:algharb_customs_ma.field_account_move__algharb_customs_po_id
+msgid ""
+"Import purchase order whose customs clearance (DUM) this bill to customs "
+"records."
+msgstr "طلب الاستيراد الذي تسجّل فاتورة الجمارك هذه تعشيره (DUM)."
+
+#. module: algharb_customs_ma
+#: model:ir.model,name:algharb_customs_ma.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Only confirmed purchase orders can be cleared through customs."
+msgstr "لا يمكن تعشير إلا طلبات الشراء المؤكدة."
+
+#. module: algharb_customs_ma
+#: model:ir.model,name:algharb_customs_ma.model_purchase_order
+msgid "Purchase Order"
+msgstr "طلب الشراء"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Receive the goods before recording their customs clearance."
+msgstr "استلم البضائع قبل تسجيل تعشيرها."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Recording a customs clearance needs purchase and billing rights."
+msgstr "يتطلب تسجيل التعشير صلاحيات المشتريات والفوترة."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "The %(rate)s%% purchase VAT on goods is not active in this company."
+msgstr ""
+"الضريبة القابلة للخصم %(rate)s%% على البضائع غير مفعّلة في هذه الشركة."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "The clearance date cannot be in the future."
+msgstr "لا يمكن أن يكون تاريخ التعشير في المستقبل."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "The customs value"
+msgstr "القيمة لدى الجمارك"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "The import VAT rate must be 0%, 10% or 20%."
+msgstr "يجب أن تكون نسبة الضريبة عند الاستيراد 0% أو 10% أو 20%."
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "The import duty"
+msgstr "رسوم الاستيراد"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "The transit fees"
+msgstr "مصاريف العبور"
+
+#. module: algharb_customs_ma
+#: model:product.template,name:algharb_customs_ma.product_import_fees_product_template
+msgid "Transit and Clearance Fees"
+msgstr "مصاريف العبور والتعشير"
+
+#. module: algharb_customs_ma
+#. odoo-python
+#: code:addons/algharb_customs_ma/models/purchase_order.py:0
+msgid "Transit and clearance fees - DUM %(dum)s"
+msgstr "مصاريف العبور والتعشير - DUM %(dum)s"
