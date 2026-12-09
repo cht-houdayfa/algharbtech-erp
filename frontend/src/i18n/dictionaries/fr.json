@@ -1253,7 +1253,8 @@
   },
   "accountingTabs": {
     "bank": "Banque",
-    "vat": "Déclarations de TVA"
+    "vat": "Déclarations de TVA",
+    "statements": "États de synthèse"
   },
   "vat": {
     "title": "Déclarations de TVA",
@@ -1460,5 +1461,47 @@
       "lineWarning": "Manquant : {fields}",
       "disclaimer": "Format XML reconstitué à partir de descriptions publiques de SIMPL-IR : vérifiez le premier dépôt sur le portail de la DGI. La régularisation annuelle de l’IR n’est pas calculée."
     }
+  },
+  "statements": {
+    "title": "États de synthèse (Bilan et CPC)",
+    "intro": "Le bilan et le compte de produits et charges du modèle normal marocain, avec l’exercice précédent, calculés à partir des écritures comptabilisées. Ils accompagnent la déclaration annuelle de l’IS.",
+    "noAccess": "Les états de synthèse sont réservés aux utilisateurs de la comptabilité. Demandez un droit Comptabilité à un administrateur.",
+    "prepareTitle": "Calculer un exercice",
+    "closing": "Exercice",
+    "closingOn": "Clôture au {date}",
+    "compute": "Calculer",
+    "prepareHelp": "Un nouveau calcul remplace les montants précédents. Seules les écritures comptabilisées sont utilisées.",
+    "empty": "Aucun état calculé.",
+    "fiscalYear": "Exercice",
+    "yearLabel": "Exercice {year}",
+    "totalAssets": "Total actif",
+    "totalLiabilities": "Total passif",
+    "netResult": "Résultat net",
+    "computedOn": "Calculé le",
+    "check": "Contrôle",
+    "balanced": "Équilibré",
+    "unbalanced": "Non équilibré",
+    "draft": "Non calculé",
+    "disclaimer": "Établis à partir de descriptions publiques du modèle normal du CGNC : faites-les vérifier par votre comptable avant tout dépôt. Les annexes (ESG, tableau de financement, ETIC) ne sont pas encore produites.",
+    "working": "En cours…",
+    "errors": {
+      "generic": "L’action a échoué :",
+      "demo": "Les états nécessitent une connexion à Odoo.",
+      "invalid": "Choisissez un exercice."
+    },
+    "computedDone": "États calculés à partir des écritures comptabilisées.",
+    "back": "Retour aux états de synthèse",
+    "notFound": "Ces états sont introuvables.",
+    "recompute": "Recalculer",
+    "pdf": "Télécharger le PDF",
+    "unmappedTitle": "Comptes soldés repris par aucune ligne (vérifiez le plan comptable) :",
+    "assets": "Bilan : actif",
+    "liabilities": "Bilan : passif",
+    "income": "Compte de produits et charges (CPC)",
+    "item": "Poste",
+    "gross": "Brut",
+    "amortization": "Amortissements et provisions",
+    "netYear": "Net {year}",
+    "yearCol": "{year}"
   }
 }

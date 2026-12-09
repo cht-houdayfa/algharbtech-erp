@@ -1253,7 +1253,8 @@
   },
   "accountingTabs": {
     "bank": "Bank",
-    "vat": "VAT returns"
+    "vat": "VAT returns",
+    "statements": "Financial statements"
   },
   "vat": {
     "title": "VAT returns",
@@ -1460,5 +1461,47 @@
       "lineWarning": "Missing: {fields}",
       "disclaimer": "XML layout rebuilt from public SIMPL-IR descriptions: check the first upload on the DGI portal. Annual IR regularization is not computed."
     }
+  },
+  "statements": {
+    "title": "Financial statements (Bilan and CPC)",
+    "intro": "The balance sheet and income statement of the Moroccan normal model, with the previous year, computed from posted entries. They go with the annual corporate tax return.",
+    "noAccess": "The financial statements are reserved for accounting users. Ask an administrator for an Accounting right.",
+    "prepareTitle": "Compute a fiscal year",
+    "closing": "Fiscal year",
+    "closingOn": "Closing on {date}",
+    "compute": "Compute",
+    "prepareHelp": "Computing again replaces the previous figures. Only posted entries are used.",
+    "empty": "No statements computed yet.",
+    "fiscalYear": "Fiscal year",
+    "yearLabel": "Fiscal year {year}",
+    "totalAssets": "Total assets",
+    "totalLiabilities": "Total liabilities and equity",
+    "netResult": "Net result",
+    "computedOn": "Computed on",
+    "check": "Check",
+    "balanced": "Balanced",
+    "unbalanced": "Not balanced",
+    "draft": "Not computed",
+    "disclaimer": "Built from public descriptions of the CGNC normal model: have your accountant check them before filing. Annex tables (ESG, financing table, ETIC) are not produced yet.",
+    "working": "Working…",
+    "errors": {
+      "generic": "The action failed:",
+      "demo": "The statements need a connection to Odoo.",
+      "invalid": "Choose a fiscal year."
+    },
+    "computedDone": "Statements computed from the posted entries.",
+    "back": "Back to financial statements",
+    "notFound": "These statements were not found.",
+    "recompute": "Compute again",
+    "pdf": "Download PDF",
+    "unmappedTitle": "Accounts with a balance that no line uses (check the chart of accounts):",
+    "assets": "Balance sheet: assets",
+    "liabilities": "Balance sheet: liabilities and equity",
+    "income": "Income statement (CPC)",
+    "item": "Item",
+    "gross": "Gross",
+    "amortization": "Amortization and provisions",
+    "netYear": "Net {year}",
+    "yearCol": "{year}"
   }
 }
