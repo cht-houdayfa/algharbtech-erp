@@ -14,8 +14,10 @@ type FormAction = (state: InvoiceFormState, form: FormData) => Promise<InvoiceFo
 /** Labels a quotation form uses instead of the invoice ones. */
 export type FormLabels = { validate: string; save: string; date: string; dueDate: string; errors?: Record<string, string> };
 
-type Nature = "goods" | "services";
-type Line = { id: number; description: string; qty: number; price: number; vat: number; nature: Nature; productId?: number };
+type Nature = "goods" | "services" | "assets";
+type Line = { id: number; description: string; qty: number; price: number; vat: number; nature: Nature; productId?: number; assetCategory?: number };
+/** Fixed asset categories offered on vendor bill lines (algharb_assets_ma). */
+export type BillAssetCategory = { id: number; name: string; passenger_car: boolean };
 
 /** The listed rate closest to a product's VAT (products may carry other rates). */
 const nearestRate = (vat: number) => VAT_RATES.reduce((best, r) => (Math.abs(r - vat) < Math.abs(best - vat) ? r : best), VAT_RATES[0]);
@@ -26,13 +28,14 @@ const ABROAD = ["FR", "ES", "BE", "DE", "IT", "NL", "PT", "GB", "CH", "US", "CA"
 export type InvoiceCurrency = { code: string; rate: number | null; date: string | false };
 
 /** Customer invoice and quotation form; with `bill` labels it becomes the vendor bill form. */
-export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill, initial, hidden, currencies }: {
+export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill, initial, hidden, currencies, assetCategories }: {
   t: Dictionary["invoice"]; locale: Locale; today: string; due: string; action?: FormAction; labels?: FormLabels;
   bill?: Dictionary["bills"];
   /** Prefilled customer (e.g. a quotation made from an opportunity) and extra hidden fields sent with the form. */
   initial?: { customer?: string; ice?: string }; hidden?: Record<string, string>;
   /** Foreign currencies a customer invoice may be issued in, with their latest Bank Al-Maghrib rate. */
   currencies?: InvoiceCurrency[];
+  assetCategories?: BillAssetCategory[];
 }) {
   const [currency, setCurrency] = useState("MAD");
   const [country, setCountry] = useState("");
@@ -118,9 +121,13 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
                 </Field>
                 {bill && (
                   <Field label={bill.nature}>
-                    <select className={inputClass} value={l.nature} onChange={(e) => update(l.id, { nature: e.target.value as Nature })}>
+                    <select className={inputClass} value={l.nature} onChange={(e) => {
+                      const nature = e.target.value as Nature;
+                      update(l.id, { nature, assetCategory: nature === "assets" ? (l.assetCategory ?? assetCategories?.[0]?.id) : undefined });
+                    }}>
                       <option value="goods">{bill.goods}</option>
                       <option value="services">{bill.services}</option>
+                      {assetCategories && assetCategories.length > 0 && <option value="assets">{bill.assets}</option>}
                     </select>
                   </Field>
                 )}
@@ -134,6 +141,21 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
                   <span className="py-2.5 font-semibold tabular-nums">{money(l.qty * l.price)}</span>
                 </div>
                 <Button type="button" variant="ghost" aria-label={t.remove} onClick={() => setLines((ls) => ls.filter((x) => x.id !== l.id))}>✕</Button>
+                {bill && l.nature === "assets" && assetCategories && (
+                  <div className="col-span-full flex flex-wrap items-end gap-3 rounded-xl bg-sand-50 p-3">
+                    <Field label={bill.assetCategory}>
+                      <select className={`${inputClass} min-w-64`} value={l.assetCategory ?? ""} onChange={(e) => {
+                        const id = Number(e.target.value);
+                        update(l.id, { assetCategory: id, ...(assetCategories.find((c) => c.id === id)?.passenger_car ? { vat: 0 } : {}) });
+                      }}>
+                        {assetCategories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                      </select>
+                    </Field>
+                    <p className="max-w-md text-xs text-ink-500">
+                      {assetCategories.find((c) => c.id === l.assetCategory)?.passenger_car ? bill.carHint : bill.assetHint}
+                    </p>
+                  </div>
+                )}
               </div>
             ))}
           </div>

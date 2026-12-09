@@ -342,8 +342,13 @@
     "deductionHint": "The supplier's ICE and invoice number feed the VAT deduction statement (SIMPL-TVA).",
     "errors": {
       "customer": "Enter the supplier's name.",
-      "generic": "Odoo refused the bill:"
-    }
+      "generic": "Odoo refused the bill:",
+      "assetCategory": "Choose a fixed asset category for each fixed asset line."
+    },
+    "assets": "Fixed asset",
+    "assetCategory": "Fixed asset category",
+    "assetHint": "Booked on the category's 2xxx account with the VAT on fixed assets; the asset and its depreciation schedule are created when the bill is validated.",
+    "carHint": "Passenger car: VAT is not recoverable, enter the price including VAT."
   },
   "bank": {
     "title": "Bank reconciliation",
@@ -1318,7 +1323,8 @@
     "statements": "Financial statements",
     "corporateTax": "Corporate tax",
     "paymentDelays": "Payment delays",
-    "exchangeRates": "Exchange rates"
+    "exchangeRates": "Exchange rates",
+    "assets": "Fixed assets"
   },
   "vat": {
     "title": "VAT returns",
@@ -1921,6 +1927,110 @@
       "fetchFailed": "The rates could not be fetched: see the details below.",
       "keySaved": "Subscription key saved.",
       "keyCleared": "Subscription key removed."
+    }
+  },
+  "assets": {
+    "title": "Fixed assets",
+    "intro": "Register of fixed assets and their depreciation: straight-line or declining balance from the first day of the month of acquisition, booked at each year end (CGI art. 10).",
+    "noAccess": "Your account cannot see the fixed assets register. Ask an accounting administrator.",
+    "noManage": "Only accounting administrators can add fixed assets.",
+    "totals": {
+      "gross": "Gross value",
+      "depreciated": "Depreciation booked",
+      "net": "Net book value"
+    },
+    "bookTitle": "Book the year's depreciation",
+    "bookHelp": "One entry 619 / 28 per closing date, a pair of lines per asset. Depreciation not booked for a year is lost for tax purposes.",
+    "bookUpTo": "Up to",
+    "book": "Book depreciation",
+    "bookConfirm": "Book the depreciation entries up to this date?",
+    "bookSummary": "{count} assets, {amount} to book.",
+    "nothingToBook": "All depreciation is booked up to the current year end.",
+    "addTitle": "Add a fixed asset",
+    "addHelp": "A new purchase: record the vendor bill with the nature \"Fixed asset\". An asset already in your balances: enter it with the depreciation already booked.",
+    "fromBill": "From a vendor bill",
+    "existing": "Existing asset",
+    "carAddback": "Passenger cars: {amount} of depreciation for the year ending {date} is above the {cap} cap and must be added back to the taxable profit.",
+    "empty": "No fixed assets yet.",
+    "asset": "Asset",
+    "category": "Category",
+    "acquisitionDate": "Acquisition date",
+    "startDate": "Depreciation start",
+    "grossValue": "Value",
+    "depreciated": "Depreciation",
+    "netValue": "Net value",
+    "status": "Status",
+    "states": {
+      "running": "Running",
+      "closed": "Fully depreciated",
+      "disposed": "Disposed"
+    },
+    "disclaimer": "Useful lives are the customary ones and can be changed per asset; have your accountant check them.",
+    "back": "All fixed assets",
+    "newTitle": "Existing fixed asset",
+    "newIntro": "For an asset already in your balances (2xxx and 28xx accounts), for instance when starting on the system. New purchases are recorded from the vendor bill.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Isuzu NPR truck",
+    "startHelp": "Depreciation starts on the first day of this month.",
+    "grossHelp": "Cost excluding recoverable VAT, accessory costs and customs duties included.",
+    "carHint": "Passenger car: VAT is not recoverable, enter the price including VAT.",
+    "years": "Useful life (years)",
+    "yearsCount": "{years} years",
+    "method": "Method",
+    "methods": {
+      "linear": "Straight-line",
+      "degressive": "Declining balance"
+    },
+    "noDegressive": "Declining balance is not allowed for buildings and passenger cars.",
+    "openingDate": "Depreciation booked up to",
+    "openingHelp": "Usually your last closing; leave empty if none was booked.",
+    "openingDepreciation": "Depreciation already booked",
+    "rateLinear": "Yearly rate {rate}%.",
+    "rateDegressive": "Yearly rate {rate}% (coefficient {coef}) on the net value, then straight-line when it gives more.",
+    "create": "Add the asset",
+    "working": "Working…",
+    "recompute": "Recompute",
+    "scheduleTitle": "Useful life and method",
+    "disposeTitle": "Sale or scrapping",
+    "disposeHelp": "Books the depreciation up to the date, then takes the asset out: net value to 651, sale price to 751 against 3481.",
+    "disposalDate": "Date",
+    "salePrice": "Sale price",
+    "salePriceHelp": "0 for scrapping. Excluding VAT.",
+    "dispose": "Take out of the books",
+    "disposeConfirm": "Take this asset out of the books? The entries are posted.",
+    "disposedTitle": "Out of the books",
+    "disposedOn": "On {date}",
+    "supplier": "Supplier",
+    "bill": "Vendor bill",
+    "carNote": "Passenger car: depreciation is deductible on {cap} including VAT at most; the rest is added back for corporate tax.",
+    "board": "Depreciation schedule",
+    "periodEnd": "Period end",
+    "months": "Months",
+    "charge": "Depreciation",
+    "cumulative": "Cumulative",
+    "nonDeductible": "To add back",
+    "entry": "Entry",
+    "planned": "Planned",
+    "done": {
+      "created": "Fixed asset added with its depreciation schedule.",
+      "updated": "Schedule recomputed.",
+      "booked": "Depreciation booked.",
+      "disposed": "The asset is out of the books; the entries are posted."
+    },
+    "errors": {
+      "generic": "Odoo refused:",
+      "name": "Enter the name of the asset.",
+      "category": "Choose a category.",
+      "acquisition": "Enter an acquisition date, not in the future.",
+      "gross": "Enter a value greater than zero.",
+      "years": "Enter a useful life from 1 to 100 years.",
+      "method": "Declining balance needs equipment with a useful life of 3 years or more.",
+      "opening": "This date must be on or after the acquisition date.",
+      "openingDepreciation": "Enter an amount between zero and the value.",
+      "date": "Choose a closing date.",
+      "disposalDate": "Enter a date, not in the future.",
+      "price": "Enter a sale price (0 for scrapping).",
+      "demo": "Demo mode: connect Odoo to save."
     }
   }
 }

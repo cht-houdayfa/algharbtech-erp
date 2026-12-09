@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { currencyId, customerId, purchaseTaxes, readDocumentForm, readForeign } from "@/lib/documents";
+import { getAssetCategories } from "@/lib/assets";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
@@ -20,6 +21,11 @@ export async function createBill(_prev: BillFormState, form: FormData): Promise<
   if ("error" in input) return input;
   // A supplier abroad (imports): billed in its currency, with no Moroccan ICE.
   const { currency, country } = readForeign(form);
+  // Fixed asset lines go to their category's asset account (2xxx); the asset is created when the bill is posted.
+  const assetLines = input.lines.filter((l) => l.nature === "assets");
+  const categories = assetLines.length ? await getAssetCategories(lang, key) : [];
+  const categoryOf = (l: (typeof input.lines)[number]) => categories.find((c) => c.id === l.assetCategory);
+  if (assetLines.some((l) => !categoryOf(l))) return { error: "assetCategory" };
 
   let name: string;
   let moveId: number;
@@ -43,6 +49,7 @@ export async function createBill(_prev: BillFormState, form: FormData): Promise<
           quantity: l.qty,
           price_unit: l.price,
           tax_ids: [[6, 0, taxFor(l.nature ?? "goods", l.vat)]],
+          ...(l.nature === "assets" ? { account_id: categoryOf(l)!.account_id, algharb_asset_category_id: categoryOf(l)!.id } : {}),
         }]),
       }],
     });

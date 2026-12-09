@@ -4,8 +4,12 @@ import { odoo, OdooError } from "./odoo";
 
 // Shared by the invoice and quotation forms: lines typed in the frontend, the customer, the 2026 sale taxes.
 
-export type Nature = "goods" | "services";
-export type LineInput = { description: string; qty: number; price: number; vat: number; nature?: Nature; productId?: number };
+export type Nature = "goods" | "services" | "assets";
+export type LineInput = {
+  description: string; qty: number; price: number; vat: number; nature?: Nature; productId?: number;
+  /** Fixed asset category of a vendor bill line booked as a fixed asset. */
+  assetCategory?: number;
+};
 export type DocumentInput = {
   customer: string; ice: string; ref: string; date: string; dueDate: string; post: boolean; lines: LineInput[];
 };
@@ -30,7 +34,11 @@ export function readDocumentForm(form: FormData): { error: string } | DocumentIn
   if (ice && !ICE.test(ice)) return { error: "ice" };
   lines = (Array.isArray(lines) ? lines : [])
     .filter((l) => l?.description?.trim() && Number(l.qty) > 0)
-    .map((l) => ({ ...l, productId: Number.isInteger(l.productId) && Number(l.productId) > 0 ? l.productId : undefined }));
+    .map((l) => ({
+      ...l,
+      productId: Number.isInteger(l.productId) && Number(l.productId) > 0 ? l.productId : undefined,
+      assetCategory: l.nature === "assets" && Number.isInteger(l.assetCategory) && Number(l.assetCategory) > 0 ? l.assetCategory : undefined,
+    }));
   if (!lines.length) return { error: "lines" };
   return {
     customer, ice, ref, post: form.get("intent") === "post", lines,
@@ -88,15 +96,16 @@ export async function saleTaxes(key: string): Promise<(rate: number) => number> 
 }
 
 /**
- * Maps a bill line (goods or services, rate 0.2 / 0.1 / 0) to the company's Moroccan purchase tax.
- * The nature matters: goods and services land on different lines of the VAT deduction statement.
+ * Maps a bill line (goods, services or fixed assets, rate 0.2 / 0.1 / 0) to the company's Moroccan purchase tax.
+ * The nature matters: goods, services and fixed assets land on different lines of the VAT deduction statement.
  * A 0 rate means no VAT on the line.
  */
 export async function purchaseTaxes(key: string): Promise<(nature: Nature, rate: number) => number[]> {
   const taxes = await odoo<Record<string, number>>(key, "res.company", "algharb_ma_purchase_taxes", { ids: [] });
   return (nature: Nature, rate: number) => {
     if (!rate) return [];
-    const id = taxes[`${nature === "services" ? "services" : "goods"}_${Math.round(rate * 100)}`];
+    const kind = nature === "services" || nature === "assets" ? nature : "goods";
+    const id = taxes[`${kind}_${Math.round(rate * 100)}`];
     if (!id) throw new OdooError(`No active purchase tax for ${nature} at ${rate * 100}%.`);
     return [id];
   };

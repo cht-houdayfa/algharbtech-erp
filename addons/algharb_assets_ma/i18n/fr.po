@@ -1,0 +1,641 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_assets_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 10:59+0000\n"
+"PO-Revision-Date: 2026-12-09 10:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_assets_ma
+#: model:ir.model.constraint,message:algharb_assets_ma.constraint_algharb_asset_category_key_company_unique
+msgid "A default category exists once per company."
+msgstr "Une catégorie par défaut n'existe qu'une fois par société."
+
+#. module: algharb_assets_ma
+#: model:ir.model,name:algharb_assets_ma.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Modèle de plan comptable"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__acquisition_date
+msgid "Acquisition Date"
+msgstr "Date d'acquisition"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_needaction
+msgid "Action Needed"
+msgstr "Nécessite une action"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "Amounts must be positive numbers."
+msgstr "Les montants doivent être des nombres positifs."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "An asset with booked depreciation cannot be deleted."
+msgstr ""
+"Une immobilisation dont des amortissements sont comptabilisés ne peut pas "
+"être supprimée."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__asset_id
+msgid "Asset"
+msgstr "Immobilisation"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__account_asset_id
+msgid "Asset account"
+msgstr "Compte d'immobilisation"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__opening_date
+msgid ""
+"Asset brought over from earlier books: depreciation already booked up to "
+"this date."
+msgstr ""
+"Immobilisation reprise d'une comptabilité antérieure : amortissements déjà "
+"comptabilisés jusqu'à cette date."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__bill_line_id
+msgid "Bill Line"
+msgstr "Ligne de facture"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__category_id
+msgid "Category"
+msgstr "Catégorie"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "Choose a category."
+msgstr "Choisissez une catégorie."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__code
+msgid "Code"
+msgstr "Code"
+
+#. module: algharb_assets_ma
+#: model:ir.model,name:algharb_assets_ma.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__company_id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__company_id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__create_uid
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__create_uid
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__create_date
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__create_date
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__cumulative
+msgid "Cumulative depreciation"
+msgstr "Amortissements cumulés"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__currency_id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__date
+msgid "Date"
+msgstr "Date"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields.selection,name:algharb_assets_ma.selection__algharb_asset__method__degressive
+msgid "Declining balance"
+msgstr "Dégressif"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__degressive_allowed
+msgid "Declining balance allowed"
+msgstr "Dégressif admis"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid ""
+"Declining balance is only for equipment with a useful life of 3 years or "
+"more (not buildings or passenger cars)."
+msgstr ""
+"Le dégressif est réservé aux biens d'équipement d'une durée d'au moins 3 ans"
+" (hors constructions et voitures de tourisme)."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "Declining balance needs a useful life of 3 years or more."
+msgstr "Le dégressif exige une durée d'au moins 3 ans."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__amount
+msgid "Depreciation"
+msgstr "Dotation"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "Depreciation %(date)s"
+msgstr "Dotations aux amortissements %(date)s"
+
+#. module: algharb_assets_ma
+#: model:ir.model,name:algharb_assets_ma.model_algharb_asset_line
+msgid "Depreciation Line"
+msgstr "Ligne d'amortissement"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset_category__passenger_car
+msgid "Depreciation above the company's cap is not deductible."
+msgstr ""
+"L'amortissement au-delà du plafond de la société n'est pas déductible."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__account_depreciation_id
+msgid "Depreciation account"
+msgstr "Compte d'amortissement"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__opening_depreciation
+msgid "Depreciation already booked"
+msgstr "Amortissements déjà comptabilisés"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__line_ids
+msgid "Depreciation board"
+msgstr "Plan d'amortissement"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__depreciated
+msgid "Depreciation booked"
+msgstr "Amortissements comptabilisés"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__account_expense_id
+msgid "Depreciation expense account"
+msgstr "Compte de dotation"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "Depreciation is already booked after this date: reverse it first."
+msgstr ""
+"Des amortissements sont déjà comptabilisés après cette date : extournez-les "
+"d'abord."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid ""
+"Depreciation is already booked for this asset: its schedule can no longer "
+"change."
+msgstr ""
+"Des amortissements sont déjà comptabilisés pour cette immobilisation : son "
+"plan ne peut plus changer."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_res_company__algharb_car_cap
+msgid ""
+"Depreciation of a passenger car is deductible on this value at most (CGI "
+"art. 10, as amended by the 2025 finance law)."
+msgstr ""
+"L'amortissement d'une voiture de tourisme n'est déductible que dans la "
+"limite de cette valeur (CGI art. 10, modifié par la loi de finances 2025)."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__start_date
+msgid "Depreciation runs from the first day of this month."
+msgstr "L'amortissement court à partir du premier jour de ce mois."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__start_date
+msgid "Depreciation start"
+msgstr "Début d'amortissement"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__display_name
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__display_name
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__display_name
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "Disposal %(code)s %(name)s"
+msgstr "Sortie %(code)s %(name)s"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__disposal_date
+msgid "Disposal Date"
+msgstr "Date de sortie"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__disposal_move_id
+msgid "Disposal Move"
+msgstr "Écriture de sortie"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__disposal_price
+msgid "Disposal Price"
+msgstr "Prix de cession"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields.selection,name:algharb_assets_ma.selection__algharb_asset__state__disposed
+msgid "Disposed"
+msgstr "Cédée / sortie"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "Enter a valid date."
+msgstr "Saisissez une date valide."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "Enter the name of the asset."
+msgstr "Saisissez la désignation de l'immobilisation."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__move_id
+msgid "Entry"
+msgstr "Écriture"
+
+#. module: algharb_assets_ma
+#: model:ir.model,name:algharb_assets_ma.model_algharb_asset
+msgid "Fixed Asset"
+msgstr "Immobilisation"
+
+#. module: algharb_assets_ma
+#: model:ir.model,name:algharb_assets_ma.model_algharb_asset_category
+msgid "Fixed Asset Category"
+msgstr "Catégorie d'immobilisation"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_move_line__algharb_asset_category_id
+msgid "Fixed asset category"
+msgstr "Catégorie d'immobilisation"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_bank_statement_line__algharb_asset_ids
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_move__algharb_asset_ids
+msgid "Fixed assets"
+msgstr "Immobilisations"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (Partenaires)"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields.selection,name:algharb_assets_ma.selection__algharb_asset__state__closed
+msgid "Fully depreciated"
+msgstr "Totalement amortie"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_chart_template__id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_account_move_line__id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__id
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__message_has_error
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: algharb_assets_ma
+#: model:ir.model,name:algharb_assets_ma.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: algharb_assets_ma
+#: model:ir.model,name:algharb_assets_ma.model_account_move_line
+msgid "Journal Item"
+msgstr "Écriture comptable"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__key
+msgid "Key"
+msgstr "Clé"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__write_uid
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__write_uid
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__write_date
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__write_date
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__method
+msgid "Method"
+msgstr "Mode"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__months
+msgid "Months"
+msgstr "Mois"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__name
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__net_value
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__net_value
+msgid "Net book value"
+msgstr "Valeur nette comptable"
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "No depreciation left to book up to this date."
+msgstr "Aucune dotation à comptabiliser jusqu'à cette date."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "No miscellaneous journal to book the depreciation."
+msgstr "Aucun journal d'opérations diverses pour comptabiliser les dotations."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_line__non_deductible
+msgid "Non Deductible"
+msgstr "Non déductible"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec des erreurs d'envoi"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_account_move_line__algharb_asset_category_id
+msgid ""
+"On a vendor bill line: the fixed asset created for this line when the bill "
+"is posted."
+msgstr ""
+"Sur une ligne de facture fournisseur : l'immobilisation créée pour cette "
+"ligne à la validation de la facture."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "Only accounting administrators can manage fixed assets."
+msgstr ""
+"Seuls les administrateurs comptables peuvent gérer les immobilisations."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__opening_date
+msgid "Opening Date"
+msgstr "Date de reprise"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__passenger_car
+msgid "Passenger Car"
+msgstr "Voiture de tourisme"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_res_company__algharb_car_cap
+msgid "Passenger car deductible cap (TTC)"
+msgstr "Plafond déductible voitures de tourisme (TTC)"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset_line__non_deductible
+msgid "Passenger cars: depreciation above the deductible cap."
+msgstr "Voitures de tourisme : amortissement au-delà du plafond déductible."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields.selection,name:algharb_assets_ma.selection__algharb_asset__state__running
+msgid "Running"
+msgstr "En cours"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi SMS"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__state
+msgid "State"
+msgstr "État"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields.selection,name:algharb_assets_ma.selection__algharb_asset__method__linear
+msgid "Straight-line"
+msgstr "Linéaire"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__partner_id
+msgid "Supplier"
+msgstr "Fournisseur"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset_category__key
+msgid "Technical key of a default category."
+msgstr "Clé technique d'une catégorie par défaut."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "The depreciation already booked must be between zero and the value."
+msgstr ""
+"Les amortissements déjà comptabilisés doivent être compris entre zéro et la "
+"valeur."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid ""
+"The disposal accounts (651, 751, 3481) are missing from the chart of "
+"accounts."
+msgstr "Les comptes de cession (651, 751, 3481) manquent au plan comptable."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "The disposal date cannot be before the start of depreciation."
+msgstr "La date de sortie ne peut pas précéder le début de l'amortissement."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/account_move.py:0
+msgid ""
+"The fixed assets of this bill already have depreciation booked or were "
+"disposed: the bill can no longer be reset to draft."
+msgstr ""
+"Les immobilisations de cette facture ont déjà des amortissements "
+"comptabilisés ou ont été sorties : la facture ne peut plus être remise en "
+"brouillon."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "The opening date cannot be before the start of depreciation."
+msgstr "La date de reprise ne peut pas précéder le début de l'amortissement."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "The useful life must be a whole number of years from 1 to 100."
+msgstr "La durée doit être un nombre entier d'années de 1 à 100."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "The value must be greater than zero."
+msgstr "La valeur doit être supérieure à zéro."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+msgid "This asset was already disposed."
+msgstr "Cette immobilisation est déjà sortie de l'actif."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "This fixed asset no longer exists."
+msgstr "Cette immobilisation n'existe plus."
+
+#. module: algharb_assets_ma
+#. odoo-python
+#: code:addons/algharb_assets_ma/models/algharb_asset.py:0
+#: code:addons/algharb_assets_ma/models/algharb_asset_api.py:0
+msgid "Unknown depreciation method."
+msgstr "Mode d'amortissement inconnu."
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__years
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset_category__years
+msgid "Useful life (years)"
+msgstr "Durée (années)"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__gross_value
+msgid "Value"
+msgstr "Valeur d'origine"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__bill_id
+msgid "Vendor bill"
+msgstr "Facture fournisseur"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,field_description:algharb_assets_ma.field_algharb_asset__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: algharb_assets_ma
+#: model:ir.model.fields,help:algharb_assets_ma.field_algharb_asset__website_message_ids
+msgid "Website communication history"
+msgstr "Historique de communication du site web"

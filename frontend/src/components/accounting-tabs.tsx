@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-const TABS = [["bank", "/bank"], ["vat", "/vat"], ["statements", "/statements"], ["corporateTax", "/corporate-tax"], ["paymentDelays", "/payment-delays"], ["exchangeRates", "/exchange-rates"]] as const;
+const TABS = [["bank", "/bank"], ["vat", "/vat"], ["statements", "/statements"], ["corporateTax", "/corporate-tax"], ["paymentDelays", "/payment-delays"], ["assets", "/assets"], ["exchangeRates", "/exchange-rates"]] as const;
 
 /** Sub-navigation of the Accounting area. */
 export function AccountingTabs({ dict, locale, active }: { dict: Dictionary; locale: Locale; active: (typeof TABS)[number][0] }) {

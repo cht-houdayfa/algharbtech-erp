@@ -342,8 +342,13 @@
     "deductionHint": "L'ICE et le numéro de facture du fournisseur alimentent le relevé des déductions de TVA (SIMPL-TVA).",
     "errors": {
       "customer": "Saisissez le nom du fournisseur.",
-      "generic": "Odoo a refusé la facture :"
-    }
+      "generic": "Odoo a refusé la facture :",
+      "assetCategory": "Choisissez une catégorie pour chaque ligne d'immobilisation."
+    },
+    "assets": "Immobilisation",
+    "assetCategory": "Catégorie d'immobilisation",
+    "assetHint": "Comptabilisée au compte 2xxx de la catégorie avec la TVA sur immobilisations ; l'immobilisation et son plan d'amortissement sont créés à la validation.",
+    "carHint": "Voiture de tourisme : la TVA n'est pas récupérable, saisissez le prix TTC."
   },
   "bank": {
     "title": "Rapprochement bancaire",
@@ -1318,7 +1323,8 @@
     "statements": "États de synthèse",
     "corporateTax": "Impôt sur les sociétés",
     "paymentDelays": "Délais de paiement",
-    "exchangeRates": "Taux de change"
+    "exchangeRates": "Taux de change",
+    "assets": "Immobilisations"
   },
   "vat": {
     "title": "Déclarations de TVA",
@@ -1921,6 +1927,110 @@
       "fetchFailed": "Les cours n'ont pas pu être récupérés : voir le détail ci-dessous.",
       "keySaved": "Clé d'abonnement enregistrée.",
       "keyCleared": "Clé d'abonnement supprimée."
+    }
+  },
+  "assets": {
+    "title": "Immobilisations",
+    "intro": "Registre des immobilisations et de leurs amortissements : linéaire ou dégressif à partir du premier jour du mois d'acquisition, comptabilisés à chaque clôture (CGI art. 10).",
+    "noAccess": "Votre compte ne peut pas consulter le registre des immobilisations. Demandez à un administrateur comptable.",
+    "noManage": "Seuls les administrateurs comptables peuvent ajouter des immobilisations.",
+    "totals": {
+      "gross": "Valeur brute",
+      "depreciated": "Amortissements cumulés",
+      "net": "Valeur nette comptable"
+    },
+    "bookTitle": "Comptabiliser les dotations de l'exercice",
+    "bookHelp": "Une écriture 619 / 28 par date de clôture, deux lignes par immobilisation. Un amortissement non comptabilisé sur un exercice est définitivement perdu fiscalement.",
+    "bookUpTo": "Jusqu'au",
+    "book": "Comptabiliser",
+    "bookConfirm": "Comptabiliser les dotations jusqu'à cette date ?",
+    "bookSummary": "{count} immobilisations, {amount} à comptabiliser.",
+    "nothingToBook": "Toutes les dotations sont comptabilisées jusqu'à la clôture en cours.",
+    "addTitle": "Ajouter une immobilisation",
+    "addHelp": "Un nouvel achat : saisissez la facture fournisseur avec la nature « Immobilisation ». Une immobilisation déjà dans vos soldes : saisissez-la avec les amortissements déjà comptabilisés.",
+    "fromBill": "Depuis une facture fournisseur",
+    "existing": "Immobilisation existante",
+    "carAddback": "Voitures de tourisme : {amount} de dotations de l'exercice clos le {date} dépassent le plafond de {cap} et sont à réintégrer au résultat fiscal.",
+    "empty": "Aucune immobilisation pour l'instant.",
+    "asset": "Immobilisation",
+    "category": "Catégorie",
+    "acquisitionDate": "Date d'acquisition",
+    "startDate": "Début d'amortissement",
+    "grossValue": "Valeur d'origine",
+    "depreciated": "Amortissements",
+    "netValue": "VNC",
+    "status": "Statut",
+    "states": {
+      "running": "En cours",
+      "closed": "Totalement amortie",
+      "disposed": "Cédée / sortie"
+    },
+    "disclaimer": "Les durées proposées sont les durées d'usage ; elles se modifient par immobilisation. À faire valider par votre comptable.",
+    "back": "Toutes les immobilisations",
+    "newTitle": "Immobilisation existante",
+    "newIntro": "Pour une immobilisation déjà dans vos soldes (comptes 2xxx et 28xx), par exemple au démarrage sur le système. Les nouveaux achats se saisissent depuis la facture fournisseur.",
+    "name": "Désignation",
+    "namePlaceholder": "ex. Camion Isuzu NPR",
+    "startHelp": "L'amortissement commence le premier jour de ce mois.",
+    "grossHelp": "Coût hors TVA récupérable, frais accessoires et droits de douane compris.",
+    "carHint": "Voiture de tourisme : la TVA n'est pas récupérable, saisissez le prix TTC.",
+    "years": "Durée (années)",
+    "yearsCount": "{years} ans",
+    "method": "Mode",
+    "methods": {
+      "linear": "Linéaire",
+      "degressive": "Dégressif"
+    },
+    "noDegressive": "Le dégressif n'est pas admis pour les constructions et les voitures de tourisme.",
+    "openingDate": "Amortissements comptabilisés au",
+    "openingHelp": "En général votre dernière clôture ; laissez vide si aucun n'a été comptabilisé.",
+    "openingDepreciation": "Amortissements déjà comptabilisés",
+    "rateLinear": "Taux annuel {rate} %.",
+    "rateDegressive": "Taux annuel {rate} % (coefficient {coef}) sur la VNC, puis linéaire lorsqu'il devient supérieur.",
+    "create": "Ajouter l'immobilisation",
+    "working": "En cours…",
+    "recompute": "Recalculer",
+    "scheduleTitle": "Durée et mode",
+    "disposeTitle": "Cession ou mise au rebut",
+    "disposeHelp": "Comptabilise les dotations jusqu'à la date, puis sort l'immobilisation : VNC en 651, prix de cession en 751 contre 3481.",
+    "disposalDate": "Date",
+    "salePrice": "Prix de cession",
+    "salePriceHelp": "0 pour une mise au rebut. Hors TVA.",
+    "dispose": "Sortir de l'actif",
+    "disposeConfirm": "Sortir cette immobilisation de l'actif ? Les écritures seront comptabilisées.",
+    "disposedTitle": "Sortie de l'actif",
+    "disposedOn": "Le {date}",
+    "supplier": "Fournisseur",
+    "bill": "Facture fournisseur",
+    "carNote": "Voiture de tourisme : l'amortissement n'est déductible que sur {cap} TTC au plus ; le reste est réintégré pour l'IS.",
+    "board": "Plan d'amortissement",
+    "periodEnd": "Fin de période",
+    "months": "Mois",
+    "charge": "Dotation",
+    "cumulative": "Cumul",
+    "nonDeductible": "À réintégrer",
+    "entry": "Écriture",
+    "planned": "Prévue",
+    "done": {
+      "created": "Immobilisation ajoutée avec son plan d'amortissement.",
+      "updated": "Plan recalculé.",
+      "booked": "Dotations comptabilisées.",
+      "disposed": "L'immobilisation est sortie de l'actif ; les écritures sont comptabilisées."
+    },
+    "errors": {
+      "generic": "Odoo a refusé :",
+      "name": "Saisissez la désignation.",
+      "category": "Choisissez une catégorie.",
+      "acquisition": "Saisissez une date d'acquisition, pas dans le futur.",
+      "gross": "Saisissez une valeur supérieure à zéro.",
+      "years": "Saisissez une durée de 1 à 100 ans.",
+      "method": "Le dégressif exige un bien d'équipement d'une durée d'au moins 3 ans.",
+      "opening": "Cette date doit être postérieure ou égale à la date d'acquisition.",
+      "openingDepreciation": "Saisissez un montant entre zéro et la valeur d'origine.",
+      "date": "Choisissez une date de clôture.",
+      "disposalDate": "Saisissez une date, pas dans le futur.",
+      "price": "Saisissez un prix de cession (0 pour une mise au rebut).",
+      "demo": "Mode démo : connectez Odoo pour enregistrer."
     }
   }
 }
