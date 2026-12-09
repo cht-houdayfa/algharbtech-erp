@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
-import { readQuantities } from "@/lib/operations-query";
+import { creditNotePath, readQuantities, readReturn } from "@/lib/operations-query";
 import { getSession } from "@/lib/session";
 
 export type OperationActionState = { error?: string; values?: Record<string, string>; move?: number };
@@ -53,4 +53,42 @@ export async function cancelOperation(_p: OperationActionState, form: FormData):
     return { error: message(e) };
   }
   redirect(`/${ctx.lang}/inventory/operations/${ctx.id}?done=cancelled`);
+}
+
+export async function returnOperation(_p: OperationActionState, form: FormData): Promise<OperationActionState> {
+  const ctx = await context(form);
+  if (!ctx) return { error: "Invalid request." };
+  const lines = String(form.get("moves") ?? "").split(",").map((part) => {
+    const [move, max] = part.split(":").map(Number);
+    return { move_id: move, returnable: max };
+  }).filter((l) => Number.isInteger(l.move_id) && l.move_id > 0 && Number.isFinite(l.returnable));
+  const reason = String(form.get("reason") ?? "").slice(0, 500);
+  const values: Record<string, string> = Object.fromEntries(lines.map((l) => [`ret_${l.move_id}`, String(form.get(`qty_${l.move_id}`) ?? "").slice(0, 20)]));
+  values.reason = reason;
+  const read = readReturn(form, lines);
+  if ("error" in read) return { error: read.error, values, move: "move" in read ? read.move : undefined };
+  if (!ctx.key) return { error: "demo", values };
+  let result: { id: number; name: string };
+  try {
+    // Odoo checks the quantities again against what can still be returned.
+    result = await odoo(ctx.key, MODEL, "algharb_picking_return", { ids: [ctx.id], quantities: read.quantities, reason }, ctx.lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${ctx.lang}/inventory/operations/${result.id}?done=returned`);
+}
+
+export async function makeCreditNote(_p: OperationActionState, form: FormData): Promise<OperationActionState> {
+  const ctx = await context(form);
+  if (!ctx) return { error: "Invalid request." };
+  if (!ctx.key) return { error: "demo" };
+  // A return from a customer comes in (customer credit note); a return to a supplier goes out.
+  const moveType = form.get("kind") === "outgoing" ? "in_refund" : "out_refund";
+  let id: number;
+  try {
+    id = await odoo<number>(ctx.key, MODEL, "algharb_return_credit_note", { ids: [ctx.id] }, ctx.lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${ctx.lang}${creditNotePath({ id, move_type: moveType })}`);
 }

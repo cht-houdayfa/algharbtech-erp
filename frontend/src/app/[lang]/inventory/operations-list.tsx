@@ -87,6 +87,7 @@ export async function OperationsList({ dict, locale, kind, searchParams }: { dic
                     <td className="py-3 pe-4">
                       <Link href={`/${locale}/inventory/operations/${r.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{r.name}</bdi></Link>
                       {r.backorder_of && <span className="block text-xs text-ink-500">{t.backorderOf.replace("{name}", r.backorder_of.name)}</span>}
+                      {r.return_of && <span className="block text-xs text-warning-700">{t.returnOf.replace("{name}", r.return_of.name)}</span>}
                     </td>
                     <td className="py-3 pe-4">{r.partner || "—"}</td>
                     <td className="py-3 pe-4"><bdi>{r.origin || "—"}</bdi></td>

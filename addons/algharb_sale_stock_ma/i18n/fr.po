@@ -18,11 +18,13 @@ msgstr ""
 
 #. module: algharb_sale_stock_ma
 #: model:ir.model.fields,field_description:algharb_sale_stock_ma.field_sale_order__display_name
+#: model:ir.model.fields,field_description:algharb_sale_stock_ma.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: algharb_sale_stock_ma
 #: model:ir.model.fields,field_description:algharb_sale_stock_ma.field_sale_order__id
+#: model:ir.model.fields,field_description:algharb_sale_stock_ma.field_stock_picking__id
 msgid "ID"
 msgstr "ID"
 
@@ -42,3 +44,22 @@ msgstr "La livraison demande une décision dans Odoo (%s)."
 #: code:addons/algharb_sale_stock_ma/models/sale_order.py:0
 msgid "There is nothing left to deliver on this order."
 msgstr "Il ne reste rien à livrer sur cette commande."
+
+#. module: algharb_sale_stock_ma
+#. odoo-python
+#: code:addons/algharb_sale_stock_ma/models/stock_picking.py:0
+msgid "Only salespeople and billing users can make a customer credit note."
+msgstr ""
+"Seuls les commerciaux et les utilisateurs facturation peuvent créer un avoir"
+" client."
+
+#. module: algharb_sale_stock_ma
+#. odoo-python
+#: code:addons/algharb_sale_stock_ma/models/stock_picking.py:0
+msgid "Return %s"
+msgstr "Retour %s"
+
+#. module: algharb_sale_stock_ma
+#: model:ir.model,name:algharb_sale_stock_ma.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"

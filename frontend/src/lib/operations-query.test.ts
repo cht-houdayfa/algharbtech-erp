@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { operationsPath, parseQty, parseStatus, readQuantities, remaining } from "./operations-query";
+import { creditNotePath, operationsPath, parseQty, parseStatus, readQuantities, readReturn, remaining } from "./operations-query";
 
 const form = (entries: Record<string, string>) => {
   const f = new FormData();
@@ -27,5 +27,14 @@ describe("receipts and deliveries", () => {
   it("computes what remains", () => {
     expect(remaining([{ move_id: 7, ordered: 100 }, { move_id: 8, ordered: 50 }], { "7": 60 })).toBe(90);
     expect(remaining([{ move_id: 7, ordered: 10 }], { "7": 12 })).toBe(0);
+  });
+  it("reads returned quantities and links credit notes", () => {
+    const lines = [{ move_id: 7, returnable: 80 }, { move_id: 8, returnable: 0 }];
+    expect(readReturn(form({ qty_7: "5" }), lines)).toEqual({ quantities: { "7": 5 } });
+    expect(readReturn(form({ qty_7: "81" }), lines)).toEqual({ error: "tooMuch", move: 7 });
+    expect(readReturn(form({ qty_8: "1" }), lines)).toEqual({ error: "tooMuch", move: 8 });
+    expect(readReturn(form({}), lines)).toEqual({ error: "empty" });
+    expect(creditNotePath({ id: 4, move_type: "out_refund" })).toBe("/invoices/4");
+    expect(creditNotePath({ id: 5, move_type: "in_refund" })).toBe("/purchases/5");
   });
 });

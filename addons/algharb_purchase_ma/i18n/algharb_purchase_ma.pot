@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:28+0000\n"
-"PO-Revision-Date: 2026-12-07 14:28+0000\n"
+"POT-Creation-Date: 2026-12-09 12:00+0000\n"
+"PO-Revision-Date: 2026-12-09 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,12 +18,14 @@ msgstr ""
 #. module: algharb_purchase_ma
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: algharb_purchase_ma
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__id
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
@@ -31,6 +33,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_purchase_ma/models/purchase_order.py:0
 msgid "Only confirmed purchase orders can be billed."
+msgstr ""
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_picking.py:0
+msgid "Only purchase and billing users can make a supplier credit note."
 msgstr ""
 
 #. module: algharb_purchase_ma
@@ -46,6 +54,12 @@ msgstr ""
 #. module: algharb_purchase_ma
 #: model:product.template,name:algharb_purchase_ma.product_purchase_line_product_template
 msgid "Purchased Goods or Services"
+msgstr ""
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_picking.py:0
+msgid "Return %s"
 msgstr ""
 
 #. module: algharb_purchase_ma
@@ -72,4 +86,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_purchase_ma/models/purchase_order.py:0
 msgid "There is nothing to bill on this order yet: receive the goods first."
+msgstr ""
+
+#. module: algharb_purchase_ma
+#: model:ir.model,name:algharb_purchase_ma.model_stock_picking
+msgid "Transfer"
 msgstr ""

@@ -58,3 +58,23 @@ class TestPurchaseFlow(TransactionCase):
         order.button_confirm()
         with self.assertRaises(UserError):
             order.algharb_create_bill()
+
+    def test_return_after_bill_gives_supplier_credit_note(self):
+        order = self._order()
+        order.button_confirm()
+        order.algharb_validate_receipt()
+        [bill] = self.env["account.move"].browse(order.algharb_create_bill(ref="FA-2026-119", bill_date="2026-12-05"))
+        bill.action_post()
+        receipt = order.picking_ids.filtered(lambda p: p.picking_type_code == "incoming")
+        result = receipt.algharb_picking_return({str(receipt.move_ids.id): 10}, reason="Cartons abîmés")
+        back = self.env["stock.picking"].browse(result["id"])
+        self.assertEqual(self.product.qty_available, 40)
+        self.assertTrue(back.algharb_picking_detail()["can_credit_note"])
+        refund = self.env["account.move"].browse(back.algharb_return_credit_note())
+        self.assertEqual(refund.move_type, "in_refund")
+        self.assertEqual(refund.partner_id, self.supplier)
+        self.assertEqual(refund.invoice_line_ids.quantity, 10)
+        self.assertAlmostEqual(refund.amount_untaxed, 120)
+        self.assertEqual(back.algharb_picking_detail()["credit_note"]["move_type"], "in_refund")
+        # The receipt itself (not a return) never offers a credit note.
+        self.assertFalse(receipt.algharb_picking_detail()["can_credit_note"])

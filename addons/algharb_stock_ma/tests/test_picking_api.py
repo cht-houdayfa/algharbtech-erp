@@ -74,3 +74,23 @@ class TestPickingApi(TransactionCase):
             receipt.algharb_picking_validate({str(move.id): 1})
         with self.assertRaises(UserError):
             receipt.algharb_picking_cancel()
+
+    def test_return_to_supplier(self):
+        receipt = self._picking("incoming", [(self.oil, 30)])
+        receipt.algharb_picking_validate({str(receipt.move_ids.id): 30})
+        self.assertEqual(self.oil.qty_available, 40)
+        self.assertEqual(receipt.algharb_picking_detail()["lines"][0]["returnable"], 30)
+        for bad in ({}, {str(receipt.move_ids.id): 31}, {str(receipt.move_ids.id): -1}, {"999999": 1}):
+            with self.assertRaises(UserError):
+                receipt.algharb_picking_return(bad)
+        result = receipt.algharb_picking_return({str(receipt.move_ids.id): 12}, reason="Huile rance")
+        back = self.Picking.browse(result["id"])
+        self.assertEqual((back.state, back.picking_type_code, back.return_id), ("done", "outgoing", receipt))
+        self.assertEqual(self.oil.qty_available, 28)
+        detail = receipt.algharb_picking_detail()
+        self.assertEqual(detail["lines"][0]["returnable"], 18)
+        self.assertEqual([r["id"] for r in detail["returns"]], [back.id])
+        self.assertEqual(back.algharb_picking_detail()["return_of"]["id"], receipt.id)
+        # An open operation cannot be returned.
+        with self.assertRaises(UserError):
+            self._picking("incoming", [(self.oil, 1)]).algharb_picking_return({"1": 1})
