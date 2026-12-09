@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Morocco Corporate Income Tax",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.2.0",
     "summary": "Moroccan corporate income tax (IS), cotisation minimale, solidarity contribution and instalments",
     "category": "Accounting/Localizations",
     "author": "algharbtech.ma",
