@@ -5,7 +5,7 @@ import { isLocale } from "@/i18n/config";
 import { purchaseTaxes, saleTaxes } from "@/lib/documents";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
-import { parseQty } from "@/lib/stock-query";
+import { parseQty, parseTracking } from "@/lib/stock-query";
 
 export type ProductFormState = { error?: string };
 
@@ -25,6 +25,12 @@ export async function createProduct(_prev: ProductFormState, form: FormData): Pr
   const minQty = parseQty(form.get("minQty") || "0");
   if (qty === null || minQty === null) return { error: "qty" };
   const vat = Number(form.get("vat"));
+  const tracking = parseTracking(form.get("tracking"));
+  const useExpiry = tracking !== "none" && form.get("useExpiry") === "1";
+  const lot = String(form.get("lot") ?? "").trim().slice(0, 64);
+  const lotExpiry = String(form.get("lotExpiry") ?? "").trim();
+  if (tracking !== "none" && qty && !lot) return { error: "lot" };
+  if (lotExpiry && !/^\d{4}-\d{2}-\d{2}$/.test(lotExpiry)) return { error: "expiry" };
   let id: number;
   try {
     const [saleTax, purchaseTax] = await Promise.all([saleTaxes(key), purchaseTaxes(key)]);
@@ -39,6 +45,12 @@ export async function createProduct(_prev: ProductFormState, form: FormData): Pr
         purchase_tax_id: purchaseTax("goods", vat)[0] ?? false,
         qty,
         min_qty: minQty,
+        tracking,
+        use_expiry: useExpiry,
+        expiry_days: Math.round(parseQty(form.get("expiryDays")) ?? 0),
+        alert_days: Math.round(parseQty(form.get("alertDays")) ?? 0),
+        lot,
+        lot_expiry: lotExpiry,
       },
     }, lang);
   } catch (e) {

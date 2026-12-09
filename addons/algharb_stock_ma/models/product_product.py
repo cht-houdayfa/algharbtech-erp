@@ -2,6 +2,8 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
 
+from .stock_picking import _expiry
+
 STOCK_FILTERS = ("all", "low", "out")
 
 
@@ -52,6 +54,10 @@ class ProductProduct(models.Model):
             "cost": self.standard_price,
             "value": qty * self.standard_price if qty > 0 else 0.0,
             "status": self._algharb_status(qty, min_qty),
+            "tracking": self.tracking,
+            "use_expiry": bool(self.use_expiration_date),
+            "expiry_days": self.expiration_time if self.use_expiration_date else 0,
+            "alert_days": self.alert_time if self.use_expiration_date else 0,
         }
 
     @api.model
@@ -93,13 +99,27 @@ class ProductProduct(models.Model):
                 "qty": line.quantity if incoming else -line.quantity if outgoing else line.quantity,
                 "from": line.location_id.display_name, "to": line.location_dest_id.display_name,
             })
-        return {**row, "taxes": [t.amount for t in self.taxes_id if t.amount_type == "percent"], "moves": moves}
+        location = self._algharb_warehouse().lot_stock_id
+        by_lot = {}
+        for quant in self.env["stock.quant"].search([("product_id", "=", self.id), ("lot_id", "!=", False),
+                                                     ("location_id", "child_of", location.id)]):
+            by_lot[quant.lot_id] = by_lot.get(quant.lot_id, 0.0) + quant.quantity
+        now = fields.Datetime.now()
+        lots = [{
+            "id": lot.id, "name": lot.name, "qty": qty,
+            "expiry": fields.Datetime.to_string(lot.expiration_date) if lot.expiration_date else False,
+            "status": lot._algharb_status(now),
+        } for lot, qty in sorted(by_lot.items(), key=lambda i: (not i[0].expiration_date, i[0].expiration_date or now, i[0].name))
+            if qty > 0]
+        return {**row, "taxes": [t.amount for t in self.taxes_id if t.amount_type == "percent"], "moves": moves, "lots": lots}
 
     def algharb_set_quantity(self, quantity):
         """Sets the counted quantity in the main warehouse stock location: a standard inventory adjustment."""
         self.ensure_one()
         if not self.is_storable:
             raise UserError(_("Stock is not tracked for %s.", self.display_name))
+        if self.tracking != "none":
+            raise UserError(_("%s is counted lot by lot.", self.display_name))
         quantity = float(quantity)
         if quantity < 0:
             raise UserError(_("The counted quantity cannot be negative."))
@@ -117,6 +137,45 @@ class ProductProduct(models.Model):
             })
         quant._apply_inventory()
         return self.qty_available
+
+    def algharb_set_lot_quantity(self, lot_name, quantity, expiry=""):
+        """Sets the counted quantity of one lot or serial number in the main warehouse (an inventory
+        adjustment by lot); a new lot is created with its expiry date."""
+        self.ensure_one()
+        if self.tracking == "none":
+            raise UserError(_("%s is not tracked by lot or serial number.", self.display_name))
+        if not self.env.user.has_group("stock.group_stock_user"):
+            raise UserError(_("Only inventory users can adjust stock."))
+        name = (lot_name or "").strip()[:64]
+        if not name:
+            raise UserError(_("Enter the lot or serial number of %s.", self.display_name))
+        quantity = float(quantity)
+        if quantity < 0:
+            raise UserError(_("The counted quantity cannot be negative."))
+        if self.tracking == "serial" and quantity > 1:
+            raise UserError(_("Each serial number of %s counts for exactly one unit.", self.display_name))
+        expiry = _expiry(self.env, expiry)
+        company = self.env.company
+        Lot = self.env["stock.lot"]
+        lot = Lot.search([("name", "=", name), ("product_id", "=", self.id), ("company_id", "in", [company.id, False])], limit=1)
+        if not lot:
+            vals = {"name": name, "product_id": self.id, "company_id": company.id}
+            if expiry and self.use_expiration_date:
+                vals["expiration_date"] = expiry
+            lot = Lot.create(vals)
+        elif expiry and self.use_expiration_date:
+            lot.expiration_date = expiry
+        location = self._algharb_warehouse().lot_stock_id
+        Quant = self.env["stock.quant"].with_context(inventory_mode=True)
+        quant = Quant.search([("product_id", "=", self.id), ("location_id", "=", location.id), ("lot_id", "=", lot.id),
+                              ("package_id", "=", False), ("owner_id", "=", False)], limit=1)
+        if quant:
+            quant.inventory_quantity = quantity
+        else:
+            quant = Quant.create({"product_id": self.id, "location_id": location.id, "lot_id": lot.id,
+                                  "inventory_quantity": quantity})
+        quant._apply_inventory()
+        return lot.id
 
     def algharb_set_min_qty(self, min_qty):
         """Sets (or removes, with 0) the minimum quantity of the main warehouse: a standard reordering rule."""
@@ -138,15 +197,31 @@ class ProductProduct(models.Model):
         return True
 
     @api.model
+    def _algharb_enable_lots(self):
+        """Turns on lots and serial numbers for all users (the Inventory setting), once."""
+        group = self.env.ref("stock.group_production_lot")
+        user_group = self.env.ref("base.group_user")
+        if group not in user_group.implied_ids:
+            user_group.sudo().write({"implied_ids": [(4, group.id)]})
+
+    @api.model
     def algharb_create_stock_product(self, vals):
         """Creates a tracked product from the frontend form, with its opening quantity and minimum."""
         name = (vals.get("name") or "").strip()
         if not name:
             raise UserError(_("Enter the product name."))
+        tracking = vals.get("tracking") if vals.get("tracking") in ("lot", "serial") else "none"
+        use_expiry = bool(vals.get("use_expiry")) and tracking != "none"
+        if tracking != "none":
+            self._algharb_enable_lots()
         product = self.create({
             "name": name,
             "type": "consu",
             "is_storable": True,
+            "tracking": tracking,
+            "use_expiration_date": use_expiry,
+            **({"expiration_time": max(int(vals.get("expiry_days") or 0), 0),
+                "alert_time": max(int(vals.get("alert_days") or 0), 0)} if use_expiry else {}),
             "default_code": (vals.get("code") or "").strip() or False,
             "barcode": (vals.get("barcode") or "").strip() or False,
             "list_price": float(vals.get("price") or 0),
@@ -155,7 +230,10 @@ class ProductProduct(models.Model):
             "supplier_taxes_id": [(6, 0, [vals["purchase_tax_id"]])] if vals.get("purchase_tax_id") else [(5, 0, 0)],
         })
         if float(vals.get("qty") or 0) > 0:
-            product.algharb_set_quantity(vals["qty"])
+            if tracking == "none":
+                product.algharb_set_quantity(vals["qty"])
+            else:
+                product.algharb_set_lot_quantity(vals.get("lot") or "", vals["qty"], vals.get("lot_expiry") or "")
         if float(vals.get("min_qty") or 0) > 0:
             product.algharb_set_min_qty(vals["min_qty"])
         return product.id

@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { adjustQuantity, setMinimum, type StockActionState } from "./actions";
+import { adjustQuantity, countLot, setMinimum, type StockActionState } from "./actions";
 
 type T = Dictionary["stock"];
 type Props = { t: T; locale: Locale; id: number; name: string; value: number };
@@ -36,6 +36,28 @@ function QtyForm({ t, locale, id, name, value, action: submit, field, label, but
 export function AdjustForm(props: Props) {
   const { t } = props;
   return <QtyForm {...props} action={adjustQuantity} field="qty" label={t.countedQty} button={t.adjust} busy={t.adjusting} />;
+}
+
+/** Counted quantity of one lot or serial number (a new one is created, with its expiry date). */
+export function LotCountForm({ t, locale, id, name, useExpiry, serial }: { t: T; locale: Locale; id: number; name: string; useExpiry: boolean; serial: boolean }) {
+  const [state, action, pending] = useActionState<StockActionState, FormData>(countLot, {});
+  const known = t.errors as Record<string, string>;
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="name" value={name} />
+      <Field label={serial ? t.lots.serial : t.lots.lot}><input name="lot" required maxLength={64} dir="ltr" className={inputClass} /></Field>
+      <Field label={t.countedQty}><input name="qty" type="number" min={0} max={serial ? 1 : undefined} step="any" required defaultValue={serial ? 1 : 0} dir="ltr" className={inputClass} /></Field>
+      {useExpiry && <Field label={t.lots.expiry} help={t.lots.expiryHelp}><input name="expiry" type="date" dir="ltr" className={inputClass} /></Field>}
+      <Button disabled={pending}>{pending ? t.adjusting : t.adjust}</Button>
+      {state.error && (
+        <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">
+          {known[state.error] ?? `${t.errors.generic} ${state.error}`}
+        </p>
+      )}
+    </form>
+  );
 }
 
 export function MinimumForm(props: Props) {

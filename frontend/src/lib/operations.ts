@@ -17,7 +17,11 @@ export type OperationRow = {
 export type OperationList = { source: "odoo" | "demo"; rows: OperationRow[]; total: number; waiting: Record<OperationKind, number> };
 export type OperationLine = {
   move_id: number; product: string; uom: string; ordered: number; done: number; available: number; tracked: boolean; returnable: number;
+  tracking: Tracking; use_expiry: boolean; lots: LotLine[]; available_lots: AvailableLot[]; returnable_lots: LotLine[];
 };
+export type Tracking = "none" | "lot" | "serial";
+export type LotLine = { lot_id: number; name: string; qty: number; expiry: string | false };
+export type AvailableLot = LotLine & { expired: boolean };
 export type CreditNoteRef = { id: number; name: string | false; move_type: "out_refund" | "in_refund" };
 export type OperationDetail = OperationRow & {
   source: "odoo" | "demo"; can_validate: boolean; backorders: { id: number; name: string; state: OperationState }[]; lines: OperationLine[];
@@ -52,7 +56,7 @@ const DEMO_ROWS: OperationRow[] = [
 const DEMO_DETAIL: OperationDetail = {
   ...DEMO_ROWS[0], source: "demo", can_validate: true, backorders: [], returns: [], credit_note: false, can_credit_note: false, can_return: false,
   lines: [
-    { move_id: 1, product: "[HUI-1L] Huile d'olive extra vierge 1L", uom: "Unités", ordered: 100, done: 0, available: 140, tracked: false, returnable: 0 },
-    { move_id: 2, product: "[THE-500] Thé vert Gunpowder 500g", uom: "Unités", ordered: 50, done: 0, available: 18, tracked: false, returnable: 0 },
+    { move_id: 1, product: "[HUI-1L] Huile d'olive extra vierge 1L", uom: "Unités", ordered: 100, done: 0, available: 140, tracked: false, returnable: 0, tracking: "none", use_expiry: false, lots: [], available_lots: [], returnable_lots: [] },
+    { move_id: 2, product: "[THE-500] Thé vert Gunpowder 500g", uom: "Unités", ordered: 50, done: 0, available: 18, tracked: false, returnable: 0, tracking: "none", use_expiry: false, lots: [], available_lots: [], returnable_lots: [] },
   ],
 };

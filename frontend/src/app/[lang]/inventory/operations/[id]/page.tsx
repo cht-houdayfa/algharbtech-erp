@@ -79,7 +79,19 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
               <tbody>
                 {op.lines.map((l) => (
                   <tr key={l.move_id} className="border-b border-sand-100 last:border-0">
-                    <td className="py-3 pe-4">{l.product}</td>
+                    <td className="py-3 pe-4">
+                      {l.product}
+                      {l.lots.length > 0 && (
+                        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500">
+                          {l.lots.map((lot) => (
+                            <li key={lot.lot_id}>
+                              <bdi dir="ltr" className="font-semibold text-ink-700">{lot.name}</bdi> · {formatQty(lot.qty, locale)}
+                              {lot.expiry && <> · {t.lots.expiry} {formatDate(lot.expiry.slice(0, 10), locale)}</>}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </td>
                     <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatQty(l.ordered, locale)} {l.uom}</bdi></td>
                     <td className="py-3 text-end font-semibold tabular-nums"><bdi>{formatQty(l.done, locale)} {l.uom}</bdi></td>
                   </tr>

@@ -472,7 +472,51 @@
       "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
       "name": "Saisissez le nom de l'article.",
       "qty": "Saisissez une quantité positive ou nulle.",
-      "generic": "Odoo a refusé l'action :"
+      "generic": "Odoo a refusé l'action :",
+      "lot": "Saisissez le numéro de lot ou de série.",
+      "expiry": "Date de péremption invalide."
+    },
+    "lots": {
+      "title": "Lots en stock",
+      "empty": "Aucun lot en stock.",
+      "lot": "Lot",
+      "serial": "Numéro de série",
+      "expiry": "Péremption",
+      "expiryHelp": "Pour un nouveau lot ; vide = durée de conservation de l'article.",
+      "trackingLabel": "Traçabilité",
+      "trackingHelp": "Lot (ex. date de production) ou numéro de série (une pièce par numéro).",
+      "tracking": {
+        "none": "Sans suivi",
+        "lot": "Par lot",
+        "serial": "Par numéro de série"
+      },
+      "useExpiry": "Gérer les dates de péremption",
+      "shelfLife": "Durée de conservation",
+      "shelfLifeHelp": "Jours entre la réception et la péremption, si le lot n'en indique pas.",
+      "alertDays": "Alerte avant péremption",
+      "alertDaysHelp": "Jours avant la péremption où le lot passe « à écouler ».",
+      "days": "{days} jours",
+      "openingLotHelp": "Lot du stock d'ouverture.",
+      "status": {
+        "ok": "Valide",
+        "expiring": "À écouler",
+        "expired": "Périmé"
+      },
+      "pageTitle": "Lots et numéros de série",
+      "intro": "Stock par lot, du plus proche de la péremption au plus lointain. Les lots périmés ne peuvent plus être livrés.",
+      "kpis": {
+        "count": "Lots en stock",
+        "expiring": "À écouler bientôt",
+        "expired": "Périmés"
+      },
+      "filters": {
+        "all": "Tous",
+        "expiring": "À écouler",
+        "expired": "Périmés"
+      },
+      "search": "Lot ou article",
+      "count": "{count} lots",
+      "emptyList": "Aucun lot ne correspond."
     }
   },
   "po": {
@@ -2037,6 +2081,7 @@
   },
   "inventoryTabs": {
     "products": "Articles",
+    "lots": "Lots",
     "receipts": "Réceptions",
     "deliveries": "Livraisons"
   },
@@ -2089,7 +2134,9 @@
       "qty": "Saisissez des quantités positives (3 décimales au plus).",
       "empty": "Saisissez la quantité d'au moins une ligne.",
       "demo": "Mode démo : connectez Odoo pour valider.",
-      "tooMuch": "Vous ne pouvez pas retourner plus que la quantité retournable."
+      "tooMuch": "Vous ne pouvez pas retourner plus que la quantité retournable.",
+      "lot": "Saisissez le numéro de chaque lot.",
+      "expiry": "Date de péremption invalide."
     },
     "kinds": {
       "incoming": {
@@ -2149,6 +2196,25 @@
     "creditNoteTitle": "Avoir",
     "creditNoteButton": "Créer l'avoir",
     "creditNoteLabel": "Avoir",
-    "creditNoteDraft": "Avoir brouillon"
+    "creditNoteDraft": "Avoir brouillon",
+    "lots": {
+      "tracking": {
+        "none": "",
+        "lot": "Suivi par lot",
+        "serial": "Suivi par numéro de série"
+      },
+      "noneInStock": "Aucun lot en stock pour cet article.",
+      "pickHelp": "Lots proposés du plus proche de la péremption au plus lointain ; ajustez au besoin.",
+      "expiry": "Péremption",
+      "noExpiry": "Sans péremption",
+      "expired": "Périmé",
+      "inStock": "{qty} en stock",
+      "take": "À prendre du lot",
+      "serialsHelp": "Numéros de série reçus, un par ligne",
+      "lot": "Lot",
+      "qty": "Quantité",
+      "remove": "Retirer",
+      "add": "+ Ajouter un lot"
+    }
   }
 }
