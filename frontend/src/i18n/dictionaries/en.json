@@ -113,12 +113,18 @@
       "ice": "The ICE must contain exactly 15 digits.",
       "lines": "Add at least one line with a description and quantity.",
       "demo": "Odoo is not connected: this screen is in demo mode.",
-      "generic": "Odoo refused the invoice:"
+      "generic": "Odoo refused the invoice:",
+      "currency": "This currency is not active. Activate it in Accounting, Exchange rates."
     },
     "productSearch": "Type a name or code to pick a product",
     "inStock": "{qty} in stock",
     "linked": "Product",
-    "unlink": "Unlink product"
+    "unlink": "Unlink product",
+    "currency": "Currency",
+    "country": "Customer country",
+    "rateOf": "Bank Al-Maghrib rate of {date}",
+    "abroadNoIce": "Customer abroad: no ICE needed.",
+    "inMadShort": "In dirhams (indicative)"
   },
   "ds": {
     "title": "Design system",
@@ -227,7 +233,8 @@
       "amount": "Enter an amount greater than zero.",
       "generic": "Odoo refused the action:",
       "pdf": "The PDF could not be produced."
-    }
+    },
+    "inMad": "In dirhams: {amount}"
   },
   "sales": {
     "title": "Sales",
@@ -1274,7 +1281,8 @@
     "vat": "VAT returns",
     "statements": "Financial statements",
     "corporateTax": "Corporate tax",
-    "paymentDelays": "Payment delays"
+    "paymentDelays": "Payment delays",
+    "exchangeRates": "Exchange rates"
   },
   "vat": {
     "title": "VAT returns",
@@ -1807,5 +1815,73 @@
     "pdfHelp": "Each overdue invoice is attached to the email as a PDF.",
     "autoOn": "Automatic reminders on",
     "autoOff": "Reminders are sent by hand."
+  },
+  "fx": {
+    "title": "Exchange rates",
+    "intro": "Bank Al-Maghrib's reference rates of the dirham, used to book invoices and payments in foreign currency. Fetched every working day after the bank publishes them, or entered by hand.",
+    "noAccess": "Exchange rates are reserved for accounting users.",
+    "ratesTitle": "Active currencies",
+    "expected": "Latest expected rate: {date}",
+    "ratesHelp": "Dirhams for one unit of currency. Odoo converts each invoice at the rate of its date.",
+    "empty": "No foreign currency is active yet.",
+    "currency": "Currency",
+    "rate": "Rate",
+    "date": "Date",
+    "change": "Change",
+    "manual": "Enter a rate",
+    "source": "Source",
+    "noRate": "No rate yet",
+    "stale": "Not up to date",
+    "sources": {
+      "bam": "Bank Al-Maghrib",
+      "manual": "By hand",
+      "other": "Other"
+    },
+    "rateFor": "Rate for {code}",
+    "ratePlaceholder": "10.7542",
+    "rateDay": "Day (today when empty)",
+    "saveRate": "Save",
+    "working": "Working…",
+    "addCurrency": "Add a currency",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "deactivateConfirm": "Deactivate {code}? Invoices can no longer be issued in it.",
+    "bamTitle": "Bank Al-Maghrib",
+    "bamHelp": "The bank publishes its reference rates every working day around 12:30. With a subscription key from its API portal, the rates are fetched every day at 13:15.",
+    "autoOn": "Daily fetch on",
+    "autoOff": "No key: rates by hand",
+    "lastOk": "Last fetch: rates of {date}, {n} currencies updated.",
+    "lastFailed": "Last fetch failed:",
+    "fetchErrors": { "refused": "Bank Al-Maghrib refused the subscription key.", "unreachable": "Bank Al-Maghrib could not be reached. Try again later or enter the rates by hand." },
+    "missing": "Not published by the bank: {codes}.",
+    "fetchNow": "Fetch today's rates",
+    "fetching": "Fetching…",
+    "apiKey": "Subscription key",
+    "apiKeyPlaceholder": "Key from apihelpdesk.centralbankofmorocco.ma",
+    "apiKeyKept": "Key saved (hidden). Type a new one to replace it.",
+    "apiKeyHelp": "Stored in Odoo and never shown again. Only accounting administrators can change it.",
+    "saveKey": "Save the key",
+    "clearKey": "Remove the key",
+    "disclaimer": "Rates are those of Bank Al-Maghrib (average of the interbank market). The connection to the bank's API must be confirmed with a real subscription key; until then, enter the rates by hand.",
+    "back": "Back to exchange rates",
+    "notFound": "This currency was not found.",
+    "historyTitle": "Last 30 rates",
+    "errors": {
+      "generic": "The action failed:",
+      "demo": "Exchange rates need a connection to Odoo.",
+      "rate": "Enter a rate in dirhams between 0.0001 and 100,000.",
+      "day": "Choose today or an earlier day.",
+      "code": "Choose a currency.",
+      "key": "Enter the subscription key."
+    },
+    "done": {
+      "rate": "Rate of {code} saved.",
+      "activated": "{code} activated: invoices can now be issued in it.",
+      "deactivated": "{code} deactivated.",
+      "fetched": "Bank Al-Maghrib rates fetched.",
+      "fetchFailed": "The rates could not be fetched: see the details below.",
+      "keySaved": "Subscription key saved.",
+      "keyCleared": "Subscription key removed."
+    }
   }
 }

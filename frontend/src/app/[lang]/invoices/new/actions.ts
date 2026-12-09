@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
+import { parseCurrencyCode } from "@/lib/currency-query";
 import { customerId, readDocumentForm, saleTaxes } from "@/lib/documents";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
@@ -18,16 +19,26 @@ export async function createInvoice(_prev: InvoiceFormState, form: FormData): Pr
   const key = session.key;
   const input = readDocumentForm(form);
   if ("error" in input) return input;
+  const currency = parseCurrencyCode(form.get("currency")) ?? "MAD";
+  // A customer abroad (export invoice): its country, so Odoo does not ask for a Moroccan ICE.
+  const rawCountry = String(form.get("country") ?? "").trim().toUpperCase();
+  const country = currency !== "MAD" && /^[A-Z]{2}$/.test(rawCountry) ? rawCountry : null;
 
   let name: string;
   let moveId: number;
   try {
     const taxFor = await saleTaxes(key);
-    const partnerId = await customerId(key, input.customer, input.ice);
+    const partnerId = await customerId(key, input.customer, input.ice, country);
+    let currencyId: number | null = null;
+    if (currency !== "MAD") {
+      [currencyId] = await odoo<number[]>(key, "res.currency", "search", { domain: [["name", "=", currency]], limit: 1 });
+      if (!currencyId) return { error: "currency" };
+    }
     [moveId] = await odoo<number[]>(key, "account.move", "create", {
       vals_list: [{
         move_type: "out_invoice",
         partner_id: partnerId,
+        ...(currencyId ? { currency_id: currencyId } : {}),
         invoice_date: input.date || false,
         invoice_date_due: input.dueDate || false,
         invoice_line_ids: input.lines.map((l) => [0, 0, {

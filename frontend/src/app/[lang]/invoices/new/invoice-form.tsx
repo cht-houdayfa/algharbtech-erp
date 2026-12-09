@@ -4,7 +4,9 @@ import { useActionState, useState } from "react";
 import { Button, Card, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { formatMAD, VAT_RATES } from "@/lib/format";
+import { localeMeta } from "@/i18n/config";
+import { toMAD } from "@/lib/currency-query";
+import { formatDate, formatMAD, formatMoney, formatRate, VAT_RATES } from "@/lib/format";
 import { createInvoice, type InvoiceFormState } from "./actions";
 import { ProductInput } from "./product-input";
 
@@ -18,13 +20,24 @@ type Line = { id: number; description: string; qty: number; price: number; vat: 
 /** The listed rate closest to a product's VAT (products may carry other rates). */
 const nearestRate = (vat: number) => VAT_RATES.reduce((best, r) => (Math.abs(r - vat) < Math.abs(best - vat) ? r : best), VAT_RATES[0]);
 
+/** Countries of customers abroad offered with a foreign currency (export invoices need no ICE). */
+const ABROAD = ["FR", "ES", "BE", "DE", "IT", "NL", "PT", "GB", "CH", "US", "CA", "AE", "SA", "QA", "SN", "CI", "MR", "TN", "DZ", "CN", "TR"];
+
+export type InvoiceCurrency = { code: string; rate: number | null; date: string | false };
+
 /** Customer invoice and quotation form; with `bill` labels it becomes the vendor bill form. */
-export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill, initial, hidden }: {
+export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill, initial, hidden, currencies }: {
   t: Dictionary["invoice"]; locale: Locale; today: string; due: string; action?: FormAction; labels?: FormLabels;
   bill?: Dictionary["bills"];
   /** Prefilled customer (e.g. a quotation made from an opportunity) and extra hidden fields sent with the form. */
   initial?: { customer?: string; ice?: string }; hidden?: Record<string, string>;
+  /** Foreign currencies a customer invoice may be issued in, with their latest Bank Al-Maghrib rate. */
+  currencies?: InvoiceCurrency[];
 }) {
+  const [currency, setCurrency] = useState("MAD");
+  const [country, setCountry] = useState("");
+  const fx = currencies?.find((c) => c.code === currency);
+  const regions = new Intl.DisplayNames([localeMeta[locale].intl], { type: "region" });
   const [ice, setIce] = useState(initial?.ice ?? "");
   const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2, nature: "goods" }]);
   const iceInvalid = ice.length > 0 && !/^\d{15}$/.test(ice);
@@ -32,7 +45,7 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
   const update = (id: number, patch: Partial<Line>) => setLines((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)));
   const subtotal = lines.reduce((s, l) => s + l.qty * l.price, 0);
   const vat = lines.reduce((s, l) => s + l.qty * l.price * l.vat, 0);
-  const money = (n: number) => formatMAD(n, locale);
+  const money = (n: number) => formatMoney(n, currency, locale);
   const [state, action, pending] = useActionState<InvoiceFormState, FormData>(submit, {});
   const knownErrors = { ...(t.errors as Record<string, string>), ...labels?.errors };
   const errorText = state.error ? (knownErrors[state.error] ?? `${knownErrors.generic} ${state.error}`) : null;
@@ -52,6 +65,22 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
             </Field>
             <Field label={labels?.date ?? t.date}><input name="date" type="date" className={inputClass} defaultValue={today} /></Field>
             <Field label={labels?.dueDate ?? t.dueDate}><input name="dueDate" type="date" className={inputClass} defaultValue={due} /></Field>
+            {currencies && currencies.length > 0 && (
+              <Field label={t.currency}>
+                <select name="currency" value={currency} onChange={(e) => setCurrency(e.target.value)} className={inputClass}>
+                  <option value="MAD">MAD</option>
+                  {currencies.map((c) => <option key={c.code} value={c.code} disabled={!c.rate}>{c.code}</option>)}
+                </select>
+              </Field>
+            )}
+            {currency !== "MAD" && (
+              <Field label={t.country}>
+                <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} className={inputClass}>
+                  <option value="">{regions.of("MA")}</option>
+                  {ABROAD.map((c) => <option key={c} value={c}>{regions.of(c)}</option>)}
+                </select>
+              </Field>
+            )}
             {bill && (
               <Field label={bill.supplierRef}>
                 <input name="ref" maxLength={64} className={inputClass} dir="ltr" placeholder={bill.supplierRefPlaceholder} />
@@ -59,6 +88,13 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
             )}
           </div>
           {bill && <p className="mt-3 text-xs text-ink-500">{bill.deductionHint}</p>}
+          {fx?.rate && (
+            <p className="mt-3 rounded-xl bg-sand-100 px-3 py-2 text-xs text-ink-700">
+              <span dir="ltr">1 {fx.code} = {formatRate(fx.rate, locale)} MAD</span>
+              {fx.date && ` · ${t.rateOf.replace("{date}", formatDate(fx.date, locale))}`}
+              {country && <span className="block text-ink-500">{t.abroadNoIce}</span>}
+            </p>
+          )}
         </Card>
 
         <Card>
@@ -113,6 +149,9 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
           <div className="flex justify-between"><dt className="text-ink-500">{t.subtotal}</dt><dd className="tabular-nums">{money(subtotal)}</dd></div>
           <div className="flex justify-between"><dt className="text-ink-500">{t.vatTotal}</dt><dd className="tabular-nums">{money(vat)}</dd></div>
           <div className="flex justify-between border-t border-sand-200 pt-3 text-base font-bold"><dt>{t.grandTotal}</dt><dd className="tabular-nums">{money(subtotal + vat)}</dd></div>
+          {fx?.rate && (
+            <div className="flex justify-between text-xs text-ink-500"><dt>{t.inMadShort}</dt><dd className="tabular-nums">{formatMAD(toMAD(subtotal + vat, fx.rate), locale)}</dd></div>
+          )}
         </dl>
         <div className="mt-6 flex flex-col gap-2">
           {errorText && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{errorText}</p>}
