@@ -48,12 +48,6 @@
       "draft": "Draft",
       "overdue": "Overdue"
     },
-    "deadlines": "Upcoming deadlines",
-    "deadlineItems": {
-      "vat": "Monthly VAT return",
-      "cnss": "CNSS Damancom declaration",
-      "ir": "Payroll tax (IR) payment"
-    },
     "newInvoice": "New invoice",
     "einvoice": {
       "title": "DGI e-invoicing",
@@ -63,7 +57,29 @@
     "liveData": "Live data from Odoo",
     "created": "Invoice {name} saved in Odoo.",
     "empty": "No invoices yet.",
-    "noAccess": "Your account doesn't have access to invoicing. Ask your administrator to grant it in Odoo."
+    "noAccess": "Your account doesn't have access to invoicing. Ask your administrator to grant it in Odoo.",
+    "obligations": {
+      "title": "Filings and payments",
+      "open": "{n} to do",
+      "allDone": "Up to date",
+      "none": "Nothing to show for your access rights.",
+      "items": {
+        "vat": "VAT return, {period}",
+        "cnss": "CNSS declaration (Damancom), {period}",
+        "payroll": "Payroll and IR withholding, {period}",
+        "isInstalment": "Corporate tax instalment",
+        "ir9421": "Annual salaries declaration (9421), {period}"
+      },
+      "statuses": {
+        "done": "Done",
+        "todo": "To do",
+        "overdue": "Late",
+        "upcoming": "Coming up"
+      },
+      "dueBy": "Due by {date}",
+      "doneBy": "Deadline {date}",
+      "quarter": "Q{q} {year}"
+    }
   },
   "invoice": {
     "title": "New invoice",

@@ -48,12 +48,6 @@
       "draft": "Brouillon",
       "overdue": "En retard"
     },
-    "deadlines": "Échéances à venir",
-    "deadlineItems": {
-      "vat": "Déclaration de TVA mensuelle",
-      "cnss": "Déclaration CNSS (Damancom)",
-      "ir": "Versement de l'IR sur salaires"
-    },
     "newInvoice": "Nouvelle facture",
     "einvoice": {
       "title": "Facturation électronique DGI",
@@ -63,7 +57,29 @@
     "liveData": "Données en direct depuis Odoo",
     "created": "Facture {name} enregistrée dans Odoo.",
     "empty": "Aucune facture pour l'instant.",
-    "noAccess": "Votre compte n'a pas accès à la facturation. Demandez à votre administrateur de l'activer dans Odoo."
+    "noAccess": "Votre compte n'a pas accès à la facturation. Demandez à votre administrateur de l'activer dans Odoo.",
+    "obligations": {
+      "title": "Déclarations et paiements",
+      "open": "{n} à faire",
+      "allDone": "À jour",
+      "none": "Rien à afficher pour vos droits d’accès.",
+      "items": {
+        "vat": "Déclaration de TVA, {period}",
+        "cnss": "Déclaration CNSS (Damancom), {period}",
+        "payroll": "Paie et versement de l’IR retenu, {period}",
+        "isInstalment": "Acompte d’IS",
+        "ir9421": "Déclaration annuelle des salaires (9421), {period}"
+      },
+      "statuses": {
+        "done": "Fait",
+        "todo": "À faire",
+        "overdue": "En retard",
+        "upcoming": "À venir"
+      },
+      "dueBy": "Avant le {date}",
+      "doneBy": "Échéance {date}",
+      "quarter": "T{q} {year}"
+    }
   },
   "invoice": {
     "title": "Nouvelle facture",

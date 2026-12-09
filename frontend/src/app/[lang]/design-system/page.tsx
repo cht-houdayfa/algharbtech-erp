@@ -54,7 +54,7 @@ export default async function DesignSystemPage() {
             <Badge tone="brand">{dict.dashboard.statuses.sent}</Badge>
             <Badge tone="neutral">{dict.dashboard.statuses.draft}</Badge>
             <Badge tone="danger">{dict.dashboard.statuses.overdue}</Badge>
-            <Badge tone="warning">{dict.dashboard.deadlines}</Badge>
+            <Badge tone="warning">{dict.dashboard.obligations.statuses.todo}</Badge>
           </div>
         </Card>
         <Card>
