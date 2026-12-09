@@ -1,0 +1,564 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_payment_delays_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 06:42+0000\n"
+"PO-Revision-Date: 2026-12-09 06:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.actions.report,print_report_name:algharb_payment_delays_ma.action_report_payment_delay
+msgid "'Delais-T%s-%s' % (object.quarter, object.year)"
+msgstr "'Delais-T%s-%s' % (object.quarter, object.year)"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "(<span>disputed</span>)"
+msgstr "(<span>litigieuse</span>)"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "- ICE"
+msgstr "- ICE"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "- IF"
+msgstr "- IF"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_account_bank_statement_line__algharb_payment_disputed
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_account_move__algharb_payment_disputed
+msgid ""
+"A bill disputed in court: no late-payment fine until the final judgment."
+msgstr "Facture en litige devant le tribunal : pas d'amende de retard jusqu'au jugement définitif."
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay.py:0
+msgid ""
+"A later declaration is filed: its fines depend on this one. Reopen it first."
+msgstr "Une déclaration ultérieure est déposée : ses amendes dépendent de celle-ci. Rouvrez-la d'abord."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.constraint,message:algharb_payment_delays_ma.constraint_algharb_payment_delay_quarter_uniq
+msgid "A payment delays declaration already exists for this quarter."
+msgstr "Une déclaration des délais de paiement existe déjà pour ce trimestre."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_needaction
+msgid "Action Needed"
+msgstr "Action requise"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__amount_total
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Amount (incl. VAT)"
+msgstr "Montant TTC"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_res_company__algharb_policy_rate
+msgid "Bank Al-Maghrib Policy Rate (%)"
+msgstr "Taux directeur de Bank Al-Maghrib (%)"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__move_id
+msgid "Bill"
+msgstr "Facture fournisseur"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__invoice_date
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Bill Date"
+msgstr "Date de facture"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__reference
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Bill Number"
+msgstr "N° de facture"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__line_ids
+msgid "Bills Paid Late or Unpaid"
+msgstr "Factures payées en retard ou impayées"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__total_amount
+msgid "Bills Total (incl. VAT)"
+msgstr "Total des factures TTC"
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay_api.py:0
+msgid "Choose one of the last four quarters."
+msgstr "Choisissez l'un des quatre derniers trimestres."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model,name:algharb_payment_delays_ma.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.view_payment_delay_form
+msgid "Compute"
+msgstr "Calculer"
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay.py:0
+msgid "Compute the declaration before marking it as filed."
+msgstr "Calculez la déclaration avant de la marquer comme déposée."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields.selection,name:algharb_payment_delays_ma.selection__algharb_payment_delay__state__computed
+msgid "Computed"
+msgstr "Calculée"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__create_uid
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__create_date
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__currency_id
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__date_from
+msgid "Date From"
+msgstr "Date de début"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__date_to
+msgid "Date To"
+msgstr "Date de fin"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__declaration_id
+msgid "Declaration"
+msgstr "Déclaration"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__declaration_required
+msgid "Declaration Required"
+msgstr "Déclaration obligatoire"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__display_name
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__display_name
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__disputed
+msgid "Disputed"
+msgstr "Litigieuse"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_account_bank_statement_line__algharb_payment_disputed
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_account_move__algharb_payment_disputed
+msgid "Disputed (payment delays)"
+msgstr "Litigieuse (délais de paiement)"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields.selection,name:algharb_payment_delays_ma.selection__algharb_payment_delay__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay_api.py:0
+msgid "Enter the policy rate as a percentage, for example 2.25."
+msgstr "Saisissez le taux directeur en pourcentage, par exemple 2,25."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields.selection,name:algharb_payment_delays_ma.selection__algharb_payment_delay__state__filed
+msgid "Filed"
+msgstr "Déposée"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__filed_date
+msgid "Filed Date"
+msgstr "Date de dépôt"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__deadline
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Filing Deadline"
+msgstr "Date limite de dépôt"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__fine_total
+msgid "Fine Accrued"
+msgstr "Amende cumulée"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__fine_previous
+msgid "Fine Already Declared"
+msgstr "Amende déjà déclarée"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__total_fine
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__fine
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Fine to Pay"
+msgstr "Amende à payer"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid ""
+"Fine: policy rate for the first month of delay, plus 0.85% for each further "
+"month or fraction of a month, on the amount including VAT (law 69-21)."
+msgstr "Amende : taux directeur pour le premier mois de retard, majoré de 0,85 % par mois ou fraction de mois supplémentaire, sur le montant TTC (loi 69-21)."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "ICE"
+msgstr "ICE"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__id
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__id
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__message_has_error
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de distribution."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_is_follower
+msgid "Is Follower"
+msgstr "Est abonné"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model,name:algharb_payment_delays_ma.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__write_uid
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__write_date
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__due_date
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Legal Due Date"
+msgstr "Échéance légale"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__line_count
+msgid "Line Count"
+msgstr "Nombre de factures"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.actions.act_window,help:algharb_payment_delays_ma.action_payment_delay
+msgid ""
+"Lists the vendor bills paid after the legal term or still unpaid, with the "
+"fine to pay."
+msgstr "Liste les factures fournisseurs payées après le délai légal ou impayées, avec l'amende à payer."
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.view_payment_delay_form
+msgid "Mark as Filed"
+msgstr "Marquer comme déposée"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur de distribution du message"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__months_late
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Months Late"
+msgstr "Mois de retard"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model,name:algharb_payment_delays_ma.model_algharb_payment_delay
+msgid "Moroccan Payment Delays Declaration"
+msgstr "Déclaration des délais de paiement (Maroc)"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages demandant une action"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur de distribution"
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay_api.py:0
+msgid ""
+"Only accounting administrators can prepare the payment delays declaration."
+msgstr "Seuls les administrateurs comptables peuvent préparer la déclaration des délais de paiement."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__total_paid_late
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__paid_late
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Paid Late This Quarter"
+msgstr "Payé en retard ce trimestre"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__paid_in_term
+msgid "Paid on Time"
+msgstr "Payé dans les délais"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.actions.report,name:algharb_payment_delays_ma.action_report_payment_delay
+msgid "Payment Delays Declaration"
+msgstr "Déclaration des délais de paiement"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model,name:algharb_payment_delays_ma.model_algharb_payment_delay_line
+msgid "Payment Delays Declaration Line"
+msgstr "Ligne de déclaration des délais de paiement"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.actions.act_window,name:algharb_payment_delays_ma.action_payment_delay
+#: model:ir.ui.menu,name:algharb_payment_delays_ma.menu_payment_delay
+msgid "Payment Delays Declarations"
+msgstr "Déclarations des délais de paiement"
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay.py:0
+msgid "Payment Delays Q%(quarter)s %(year)s"
+msgstr "Délais de paiement T%(quarter)s %(year)s"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__policy_rate
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Policy Rate (%)"
+msgstr "Taux directeur (%)"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.actions.act_window,help:algharb_payment_delays_ma.action_payment_delay
+msgid "Prepare your quarterly payment delays declaration"
+msgstr "Préparez votre déclaration trimestrielle des délais de paiement"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__turnover_previous
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Previous Year Turnover (excl. VAT)"
+msgstr "Chiffre d'affaires HT de l'exercice précédent"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields.selection,name:algharb_payment_delays_ma.selection__algharb_payment_delay__quarter__1
+msgid "Q1"
+msgstr "T1"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields.selection,name:algharb_payment_delays_ma.selection__algharb_payment_delay__quarter__2
+msgid "Q2"
+msgstr "T2"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields.selection,name:algharb_payment_delays_ma.selection__algharb_payment_delay__quarter__3
+msgid "Q3"
+msgstr "T3"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields.selection,name:algharb_payment_delays_ma.selection__algharb_payment_delay__quarter__4
+msgid "Q4"
+msgstr "T4"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__quarter
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.view_payment_delay_form
+msgid "Quarter"
+msgstr "Trimestre"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_res_company__algharb_policy_rate
+msgid ""
+"Rate of the first month of a late-payment fine. Update it when Bank Al-"
+"Maghrib changes its policy rate."
+msgstr "Taux du premier mois de l'amende de retard. Mettez-le à jour quand Bank Al-Maghrib change son taux directeur."
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.view_payment_delay_form
+msgid "Recompute"
+msgstr "Recalculer"
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.view_payment_delay_form
+msgid "Reopen"
+msgstr "Rouvrir"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__declaration_required
+msgid "Required when the previous year's turnover is above 2,000,000 MAD."
+msgstr "Obligatoire si le chiffre d'affaires de l'exercice précédent dépasse 2 000 000 MAD."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur de distribution SMS"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__turnover_previous
+msgid ""
+"Sales of goods and services (accounts 711 and 712) of the previous fiscal "
+"year."
+msgstr "Ventes de marchandises et de biens et services (comptes 711 et 712) de l'exercice précédent."
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__state
+msgid "State"
+msgstr "État"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__partner_id
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Supplier"
+msgstr "Fournisseur"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__partner_ice
+msgid "Supplier ICE"
+msgstr "ICE du fournisseur"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__partner_if
+msgid "Supplier IF"
+msgstr "IF du fournisseur"
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay_api.py:0
+msgid "The filing date must be after the quarter and not in the future."
+msgstr "La date de dépôt doit être postérieure au trimestre et non future."
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay_api.py:0
+msgid "This bill is not in the declaration."
+msgstr "Cette facture ne figure pas dans la déclaration."
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay_api.py:0
+msgid "This declaration is filed. Reopen it before changing it."
+msgstr "Cette déclaration est déposée. Rouvrez-la avant de la modifier."
+
+#. module: algharb_payment_delays_ma
+#. odoo-python
+#: code:addons/algharb_payment_delays_ma/models/algharb_payment_delay.py:0
+msgid "This declaration is filed. Reopen it before computing it again."
+msgstr "Cette déclaration est déposée. Rouvrez-la avant de la recalculer."
+
+#. module: algharb_payment_delays_ma
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.view_payment_delay_form
+msgid "Totals"
+msgstr "Totaux"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__total_unpaid
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay_line__unpaid
+#: model_terms:ir.ui.view,arch_db:algharb_payment_delays_ma.report_payment_delay_document
+msgid "Unpaid at Quarter End"
+msgstr "Impayé en fin de trimestre"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,help:algharb_payment_delays_ma.field_algharb_payment_delay__website_message_ids
+msgid "Website communication history"
+msgstr "Historique des communications du site web"
+
+#. module: algharb_payment_delays_ma
+#: model:ir.model.fields,field_description:algharb_payment_delays_ma.field_algharb_payment_delay__year
+msgid "Year"
+msgstr "Année"

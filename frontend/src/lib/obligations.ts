@@ -2,7 +2,7 @@
 // built from what each module reports. A module the user cannot read gives null and its items are left out.
 
 export type ObligationStatus = "done" | "todo" | "overdue" | "upcoming";
-export type ObligationKey = "vat" | "cnss" | "payroll" | "isInstalment" | "ir9421";
+export type ObligationKey = "vat" | "cnss" | "payroll" | "isInstalment" | "ir9421" | "paymentDelays";
 export type Obligation = {
   key: ObligationKey; due: string; status: ObligationStatus; href: string; amount?: number;
   /** "YYYY-MM" month, "YYYY-Qn" quarter or "YYYY" year the obligation is about. */
@@ -18,6 +18,8 @@ export type ObligationInputs = {
   payroll: null | { counts: { draft: number; done: number; to_create: number }; totalIr: number };
   isReturn: null | { id: number; instalments: { date_due: string; amount: number }[] };
   ir9421: null | { year: number; state: string; id: number }[];
+  /** Quarterly payment delays declarations (law 69-21); left out when the module is not there. */
+  paymentDelays?: null | { id: number; year: number; quarter: number; state: string; total_fine: number; declaration_required: boolean }[];
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -87,6 +89,19 @@ export function buildObligations(input: ObligationInputs, today: string): Obliga
     if (!(generated && m === 3)) {
       items.push({ key: "ir9421", due, status: status(generated, due, today),
         href: row ? `/payroll/ir/${row.id}` : "/payroll/ir", period: String(y - 1) });
+    }
+  }
+
+  // Payment delays of the last ended quarter: shown during its filing month, and afterwards while a required one is not filed.
+  if (input.paymentDelays) {
+    const q = Math.floor((m - 1) / 3);
+    const quarter = q === 0 ? { year: y - 1, q: 4 } : { year: y, q };
+    const due = monthEnd(quarter.year, quarter.q * 3 + 1);
+    const row = input.paymentDelays.find((r) => r.year === quarter.year && r.quarter === quarter.q);
+    const filed = row?.state === "filed";
+    if (today <= due || (row?.declaration_required && !filed)) {
+      items.push({ key: "paymentDelays", due, status: status(filed, due, today), amount: row?.total_fine,
+        href: row ? `/payment-delays/${row.id}` : "/payment-delays", period: `${quarter.year}-Q${quarter.q}` });
     }
   }
 

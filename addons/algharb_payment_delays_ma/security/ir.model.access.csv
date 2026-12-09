@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_algharb_payment_delay_manager,algharb.payment.delay manager,model_algharb_payment_delay,account.group_account_manager,1,1,1,1
+access_algharb_payment_delay_readonly,algharb.payment.delay readonly,model_algharb_payment_delay,account.group_account_readonly,1,0,0,0
+access_algharb_payment_delay_line_manager,algharb.payment.delay.line manager,model_algharb_payment_delay_line,account.group_account_manager,1,1,1,1
+access_algharb_payment_delay_line_readonly,algharb.payment.delay.line readonly,model_algharb_payment_delay_line,account.group_account_readonly,1,0,0,0

@@ -68,7 +68,8 @@
         "cnss": "CNSS declaration (Damancom), {period}",
         "payroll": "Payroll and IR withholding, {period}",
         "isInstalment": "Corporate tax instalment",
-        "ir9421": "Annual salaries declaration (9421), {period}"
+        "ir9421": "Annual salaries declaration (9421), {period}",
+        "paymentDelays": "Payment delays declaration, {period}"
       },
       "statuses": {
         "done": "Done",
@@ -1271,7 +1272,8 @@
     "bank": "Bank",
     "vat": "VAT returns",
     "statements": "Financial statements",
-    "corporateTax": "Corporate tax"
+    "corporateTax": "Corporate tax",
+    "paymentDelays": "Payment delays"
   },
   "vat": {
     "title": "VAT returns",
@@ -1608,5 +1610,78 @@
     "instalmentsNextHelp": "Each 25% of this year's tax, before the end of the 3rd, 6th, 9th and 12th months.",
     "noInstalments": "No instalment to pay.",
     "instalmentN": "Instalment {n}"
+  },
+  "paymentDelays": {
+    "title": "Payment delays (law 69-21)",
+    "intro": "Supplier bills paid after the legal term, or still unpaid when it has passed, and the fine your company owes for each quarter. Without an agreed term a bill is due 60 days after its date; an agreed term may not exceed 120 days.",
+    "noAccess": "Payment delays are reserved for accounting users. Ask an administrator for an Accounting right.",
+    "prepareTitle": "Compute a quarter",
+    "quarter": "Quarter",
+    "compute": "Compute",
+    "prepareHelp": "Reads posted supplier bills and the payments matched with them. Mark a bill as disputed in court to suspend its fine.",
+    "empty": "No declaration yet.",
+    "bills": "Bills",
+    "paidLate": "Paid late this quarter",
+    "unpaid": "Unpaid at quarter end",
+    "fine": "Fine",
+    "deadlineCol": "Deadline",
+    "status": "Status",
+    "states": {
+      "draft": "Draft",
+      "computed": "Computed",
+      "filed": "Filed"
+    },
+    "disclaimer": "Rules from public sources (law 69-21, decree 2-23-1059, DGI notes): fine = Bank Al-Maghrib policy rate for the first month, + 0.85% per further month, on the amount incl. VAT. Sector-specific terms are not handled. Have your accountant check the declaration before filing it on the DGI portal.",
+    "working": "Working…",
+    "errors": {
+      "generic": "The action failed:",
+      "demo": "Payment delays need a connection to Odoo.",
+      "invalid": "Choose one of the quarters in the list.",
+      "rate": "Enter the rate as a percentage between 0 and 20, for example 2.25.",
+      "filedDate": "Enter a filing date that is not in the future."
+    },
+    "done": {
+      "computed": "Declaration computed from the bills and their payments.",
+      "rate": "Policy rate saved. Compute the declarations again to apply it.",
+      "disputed": "Bill marked as disputed: no fine until the judgment.",
+      "undisputed": "Bill no longer disputed: its fine is counted again.",
+      "filed": "Declaration marked as filed.",
+      "reopened": "Declaration reopened: it can be computed again."
+    },
+    "back": "Back to payment delays",
+    "notFound": "This declaration was not found.",
+    "heading": "Payment delays {quarter}",
+    "deadline": "to file by {date}",
+    "filedOnDate": "filed on {date}",
+    "recompute": "Compute again",
+    "reopen": "Reopen",
+    "reopenConfirm": "Reopen this filed declaration?",
+    "pdf": "Download PDF",
+    "csv": "Download CSV",
+    "turnoverPrevious": "Previous year turnover (excl. VAT)",
+    "totalAmount": "Bills concerned (incl. VAT)",
+    "fineToPay": "Fine to pay",
+    "required": "Turnover above 2,000,000 MAD: this declaration must be filed every quarter, even with no late payment.",
+    "notRequired": "Turnover up to 2,000,000 MAD: no quarterly declaration required, but late-payment rules still apply.",
+    "rateUsed": "Computed with a policy rate of {rate} for the first month.",
+    "linesTitle": "Bills paid late or unpaid",
+    "linesHelp": "The fine runs from the legal due date to the payment, or to the quarter end for what is still unpaid. Fines already declared in earlier quarters are deducted.",
+    "noLines": "No bill paid late or overdue this quarter.",
+    "supplier": "Supplier",
+    "billNumber": "Bill",
+    "dueDate": "Legal due date",
+    "amount": "Amount (incl. VAT)",
+    "months": "Months late",
+    "disputedBadge": "Disputed",
+    "alreadyDeclared": "{amount} already declared",
+    "quarterLabel": "Q{quarter} {year}",
+    "policyRate": "Bank Al-Maghrib policy rate (%)",
+    "policyRateHelp": "Rate of the first month of delay. 2.25% since March 2025.",
+    "saveRate": "Save",
+    "dispute": "Mark disputed",
+    "undispute": "Not disputed",
+    "fileConfirm": "Mark this declaration as filed? It will be locked.",
+    "filedOn": "Filed on",
+    "markFiled": "Mark as filed"
   }
 }
