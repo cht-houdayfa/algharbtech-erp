@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -50,3 +50,27 @@ class TestFrontendSale(AccountTestInvoicingCommon, HttpCase):
         self.assertEqual(self.url_open(f"/algharb/sale/{order.id}/pdf").status_code, 401)
         res = self.url_open("/algharb/sale/999999/pdf", headers={"Authorization": f"Bearer {key}"})
         self.assertEqual(res.status_code, 404)
+
+    def test_export_quotation_in_euros(self):
+        eur = self.setup_other_currency("EUR", rates=[("2000-01-01", 0.093)])
+        Order = self.env["sale.order"]
+        pricelist_id = Order.algharb_currency_pricelist("EUR")
+        self.assertEqual(Order.algharb_currency_pricelist("EUR"), pricelist_id, "one pricelist per currency")
+        self.assertFalse(Order.algharb_currency_pricelist("MAD"))
+        abroad = self.env["res.partner"].create({"name": "Client Lyon SAS", "is_company": True, "country_id": self.env.ref("base.fr").id})
+        order = Order.create({
+            "partner_id": abroad.id, "pricelist_id": pricelist_id,
+            "order_line": [(0, 0, {"product_id": Order.algharb_frontend_product(), "name": "Huile d'argan", "product_uom_qty": 40, "price_unit": 18.5})],
+        })
+        self.assertEqual(order.currency_id, eur)
+        self.assertEqual(order.amount_untaxed, 740)
+        order.action_confirm()
+        invoice = self.env["account.move"].browse(order.algharb_create_invoice())
+        self.assertEqual(invoice.currency_id, eur)
+        self.assertEqual(invoice.amount_untaxed, 740)
+        invoice.action_post()  # a customer abroad needs no ICE
+
+    def test_currency_pricelist_needs_sales_rights(self):
+        user = self.env["res.users"].create({"name": "Comptable", "login": "compta@x.ma", "group_ids": [(6, 0, [self.env.ref("base.group_user").id])]})
+        with self.assertRaises(AccessError):
+            self.env["sale.order"].with_user(user).algharb_currency_pricelist("EUR")

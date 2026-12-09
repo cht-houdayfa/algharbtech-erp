@@ -5,7 +5,7 @@ import { Shell } from "@/components/shell";
 import { Badge, Card, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { formatDate, formatMAD } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import { listHref, PAGE_SIZE, parsePage } from "@/lib/invoice-query";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { parsePoFilter, PO_FILTERS } from "@/lib/purchase-query";
@@ -95,7 +95,7 @@ async function PoList({ dict, locale, searchParams }: { dict: Dictionary; locale
                   </td>
                   <td className="py-3 pe-4">{r.supplier}</td>
                   <td className="py-3 pe-4 text-ink-500">{r.date ? formatDate(r.date, locale) : "—"}</td>
-                  <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatMAD(r.total, locale)}</bdi></td>
+                  <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatMoney(r.total, r.currency, locale)}</bdi></td>
                   <td className="py-3 pe-4"><PoBadge status={r.status} dict={dict} /></td>
                   <td className="py-3 pe-4"><PoReceiptBadge status={r.receiptStatus} dict={dict} /></td>
                   <td className="py-3"><PoBillBadge status={r.billStatus} dict={dict} /></td>

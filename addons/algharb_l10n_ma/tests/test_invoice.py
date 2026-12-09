@@ -61,3 +61,11 @@ class TestMoroccanInvoice(AccountTestInvoicingCommon):
         html = self.env["ir.actions.report"]._render_qweb_html("account.report_invoice", invoice.ids)[0].decode()
         for text in ("003456789000056", "001234567000089", "40123456", "SARL", "Check"):
             self.assertIn(text, html)
+
+    def test_total_in_words(self):
+        invoice = self._invoice()
+        self.assertTrue(self.company.display_invoice_amount_total_words)
+        self.assertEqual(invoice.with_context(lang="en_US").amount_total_words, "one thousand two hundred dirhams")
+        invoice.action_post()
+        html = self.env["ir.actions.report"]._render_qweb_html("account.report_invoice", invoice.ids)[0].decode()
+        self.assertIn("one thousand two hundred dirhams", html)

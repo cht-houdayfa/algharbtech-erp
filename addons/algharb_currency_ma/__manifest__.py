@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Morocco Exchange Rates",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.2.0",
     "summary": "Bank Al-Maghrib reference exchange rates, fetched every day or entered by hand, for invoices in foreign currency",
     "category": "Accounting/Localizations",
     "author": "algharbtech.ma",

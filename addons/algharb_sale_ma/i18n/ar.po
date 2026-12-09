@@ -6,11 +6,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 08:38+0000\n"
-"PO-Revision-Date: 2026-12-07 08:38+0000\n"
+"POT-Creation-Date: 2026-12-09 09:45+0000\n"
+"PO-Revision-Date: 2026-12-09 09:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -31,7 +30,7 @@ msgstr "سلع أو خدمات"
 #: model:ir.model.fields,field_description:algharb_sale_ma.field_sale_order__id
 #: model:ir.model.fields,field_description:algharb_sale_ma.field_sale_order_line__id
 msgid "ID"
-msgstr "المعرّف"
+msgstr "المُعرف"
 
 #. module: algharb_sale_ma
 #. odoo-python
@@ -40,14 +39,28 @@ msgid "Only confirmed orders can be invoiced."
 msgstr "لا يمكن فوترة إلا الطلبيات المؤكدة."
 
 #. module: algharb_sale_ma
+#. odoo-python
+#: code:addons/algharb_sale_ma/models/sale_order.py:0
+msgid "Only salespeople can prepare quotations."
+msgstr "وحدهم مسؤولو المبيعات يمكنهم إعداد عروض الأسعار."
+
+#. module: algharb_sale_ma
 #: model:ir.model,name:algharb_sale_ma.model_sale_order
 msgid "Sales Order"
-msgstr "طلبية بيع"
+msgstr "أمر البيع"
 
 #. module: algharb_sale_ma
 #: model:ir.model,name:algharb_sale_ma.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "بند طلبية البيع"
+msgstr "بند أمر المبيعات"
+
+#. module: algharb_sale_ma
+#. odoo-python
+#: code:addons/algharb_sale_ma/models/sale_order.py:0
+msgid ""
+"The currency %(code)s is not active. Activate it on the exchange rates "
+"screen first."
+msgstr "العملة %(code)s غير مفعّلة. فعّلها أولًا في شاشة أسعار الصرف."
 
 #. module: algharb_sale_ma
 #. odoo-python

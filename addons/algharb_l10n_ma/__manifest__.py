@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Morocco Accounting & Tax",
-    "version": "19.0.0.5.0",
+    "version": "19.0.0.6.0",
     "summary": "Moroccan identifiers (ICE, IF, RC, TP, CNSS), 2026 taxes and compliant invoices",
     "category": "Accounting/Localizations",
     "author": "algharbtech.ma",

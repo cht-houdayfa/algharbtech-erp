@@ -1,5 +1,5 @@
 from odoo import api, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 
 class SaleOrder(models.Model):
@@ -12,6 +12,30 @@ class SaleOrder(models.Model):
         if not product:
             raise UserError(self.env._("The product for frontend lines is missing. Update the Algharb Sales module."))
         return product.id
+
+    @api.model
+    def algharb_currency_pricelist(self, code):
+        """Pricelist that puts a quotation in the given currency (export sales).
+
+        Odoo takes an order's currency from its pricelist. Salespeople may not create pricelists,
+        so one per currency is created here, without price rules: prices are typed on the lines.
+        Returns False for the company's own currency.
+        """
+        if not self.env.user.has_group("sales_team.group_sale_salesman"):
+            raise AccessError(self.env._("Only salespeople can prepare quotations."))
+        company = self.env.company
+        currency = self.env["res.currency"].search([("name", "=", str(code or "").upper())], limit=1)
+        if not currency:
+            raise UserError(self.env._("The currency %(code)s is not active. Activate it on the exchange rates screen first.", code=code))
+        if currency == company.currency_id:
+            return False
+        Pricelist = self.env["product.pricelist"].sudo().with_company(company)
+        pricelist = Pricelist.search([
+            ("currency_id", "=", currency.id), ("company_id", "in", [company.id, False]),
+        ], order="company_id desc, id", limit=1)
+        if not pricelist:
+            pricelist = Pricelist.create({"name": currency.name, "currency_id": currency.id, "company_id": company.id})
+        return pricelist.id
 
     def algharb_create_invoice(self):
         """Invoice what can be invoiced on confirmed orders; returns the new invoice ids.

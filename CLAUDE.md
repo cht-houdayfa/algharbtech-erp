@@ -21,6 +21,7 @@
 - Corporate tax engine: `python3 -m unittest discover -s addons/algharb_corporate_tax_ma/tests -t . -p "test_ma_*.py"`
 - Payment delays engine: `python3 -m unittest discover -s addons/algharb_payment_delays_ma/tests -t . -p "test_ma_*.py"`
 - Receivables collection engine: `python3 -m unittest discover -s addons/algharb_collection_ma/tests -t . -p "test_ma_*.py"`
+- Invoice total in words: `python3 -m unittest discover -s addons/algharb_l10n_ma/tests -t . -p "test_ma_*.py"` (needs num2words, an Odoo requirement, or those tests skip)
 - Exchange rates (Bank Al-Maghrib) reader: `python3 -m unittest discover -s addons/algharb_currency_ma/tests -t . -p "test_ma_*.py"`
 - Subscriptions helpers: `python3 -m unittest discover -s addons/algharb_saas_ma/tests -t . -p "test_ma_*.py"`
 - Card payments (CMI signature): `python3 -m unittest discover -s addons/algharb_saas_cmi_ma/tests -t . -p "test_ma_*.py"`

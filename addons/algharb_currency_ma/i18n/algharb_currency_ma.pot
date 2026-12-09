@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 08:11+0000\n"
-"PO-Revision-Date: 2026-12-09 08:11+0000\n"
+"POT-Creation-Date: 2026-12-09 09:45+0000\n"
+"PO-Revision-Date: 2026-12-09 09:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -64,6 +64,7 @@ msgid "Currency Rate"
 msgstr ""
 
 #. module: algharb_currency_ma
+#: model:ir.model.fields,field_description:algharb_currency_ma.field_account_move__display_name
 #: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency__display_name
 #: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency_rate__display_name
 msgid "Display Name"
@@ -76,8 +77,20 @@ msgid "Enter a rate in dirhams between 0.0001 and 100,000."
 msgstr ""
 
 #. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/account_move.py:0
+msgid "Enter the amount received."
+msgstr ""
+
+#. module: algharb_currency_ma
 #: model:ir.model.fields.selection,name:algharb_currency_ma.selection__res_currency_rate__algharb_source__manual
 msgid "Entered by hand"
+msgstr ""
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/account_move.py:0
+msgid "Exchange difference"
 msgstr ""
 
 #. module: algharb_currency_ma
@@ -94,9 +107,15 @@ msgid "Exchange rates: Bank Al-Maghrib daily rates"
 msgstr ""
 
 #. module: algharb_currency_ma
+#: model:ir.model.fields,field_description:algharb_currency_ma.field_account_move__id
 #: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency__id
 #: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency_rate__id
 msgid "ID"
+msgstr ""
+
+#. module: algharb_currency_ma
+#: model:ir.model,name:algharb_currency_ma.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: algharb_currency_ma
@@ -119,8 +138,20 @@ msgstr ""
 
 #. module: algharb_currency_ma
 #. odoo-python
+#: code:addons/algharb_currency_ma/models/account_move.py:0
+msgid "Set the exchange gain and loss accounts of the company first."
+msgstr ""
+
+#. module: algharb_currency_ma
+#. odoo-python
 #: code:addons/algharb_currency_ma/models/res_currency.py:0
 msgid "The address must start with https://."
+msgstr ""
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/account_move.py:0
+msgid "The currency %(code)s is not active."
 msgstr ""
 
 #. module: algharb_currency_ma

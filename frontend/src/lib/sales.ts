@@ -9,6 +9,8 @@ import {
 
 export type SaleRow = {
   id: number; number: string; customer: string; date: string | null; total: number;
+  /** Currency of the amounts: MAD, or the foreign currency of an export or import order. */
+  currency: string;
   status: SaleStatus; invoiceStatus: SaleInvoiceStatus;
 };
 export type SaleList = { source: "odoo" | "demo"; rows: SaleRow[]; total: number };
@@ -32,7 +34,7 @@ async function deliveries(key: string, id: number, locale: Locale): Promise<Deli
 
 type Many2one = [number, string] | false;
 type Order = {
-  id: number; name: string; partner_id: Many2one; date_order: string | false; amount_total: number;
+  id: number; name: string; partner_id: Many2one; date_order: string | false; amount_total: number; currency_id?: Many2one;
   state: string; invoice_status: string;
 };
 type OrderDetail = Order & {
@@ -43,13 +45,13 @@ type Move = {
   id: number; name: string | false; amount_total: number; state: string; payment_state: string; invoice_date_due: string | false;
 };
 
-const LIST_FIELDS = ["name", "partner_id", "date_order", "amount_total", "state", "invoice_status"];
+const LIST_FIELDS = ["name", "partner_id", "date_order", "amount_total", "state", "invoice_status", "currency_id"];
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 function row(o: Order): SaleRow {
   return {
     id: o.id, number: o.name, customer: o.partner_id ? o.partner_id[1] : "—",
-    date: o.date_order ? o.date_order.slice(0, 10) : null, total: o.amount_total,
+    date: o.date_order ? o.date_order.slice(0, 10) : null, total: o.amount_total, currency: o.currency_id ? o.currency_id[1] : "MAD",
     status: saleStatus(o.state), invoiceStatus: saleInvoiceStatus(o.invoice_status),
   };
 }

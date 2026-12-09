@@ -7,6 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { moveLabels } from "@/i18n/move-labels";
 import { formatDate, formatMAD, formatMoney, formatRate } from "@/lib/format";
 import type { MoveKind } from "@/lib/invoice-query";
+import { invoiceCurrencies } from "@/lib/currency";
 import { getInvoice, paymentJournals } from "@/lib/invoices";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
@@ -37,6 +38,10 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
 
   const money = (n: number) => <bdi>{formatMoney(n, inv.currency, locale)}</bdi>;
   const foreign = inv.currency !== "MAD";
+  // Today's rate, so a foreign-currency document can be paid in dirhams.
+  const todayRate = foreign && journals.length > 0
+    ? (await invoiceCurrencies(locale, key)).find((c) => c.code === inv.currency)?.rate ?? null
+    : null;
   const today = new Date().toISOString().slice(0, 10);
   const facts: [string, React.ReactNode][] = [
     [t.customer, inv.customer],
@@ -126,7 +131,7 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
         {inv.state === "posted" && inv.residual > 0 && !inv.refund && (
           <Card>
             <h2 className="mb-4 font-semibold">{t.recordPayment}</h2>
-            <PaymentForm t={t} locale={locale} id={inv.id} kind={kind} residual={inv.residual} currency={inv.currency} today={today} journals={journals} />
+            <PaymentForm t={t} locale={locale} id={inv.id} kind={kind} residual={inv.residual} currency={inv.currency} rate={todayRate} today={today} journals={journals} />
           </Card>
         )}
         <Card>
@@ -141,7 +146,7 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
                     <p className="font-medium">{p.journal}</p>
                     <p className="text-ink-500">{formatDate(p.date, locale)} · <bdi>{p.ref}</bdi></p>
                   </div>
-                  <span className="tabular-nums">{money(p.amount)}</span>
+                  <span className="tabular-nums">{p.exchange ? <bdi>{formatMoney(p.amount, "MAD", locale)}</bdi> : money(p.amount)}</span>
                 </li>
               ))}
             </ul>

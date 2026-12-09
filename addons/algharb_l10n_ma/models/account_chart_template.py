@@ -30,6 +30,7 @@ class AccountChartTemplate(models.AbstractModel):
         if template_code == "ma":
             company._algharb_activate_ma_sale_taxes()
             company._algharb_activate_ma_purchase_taxes()
+            company.display_invoice_amount_total_words = True  # customary on Moroccan invoices
             self._algharb_latin_journal_codes(company)
         return result
 

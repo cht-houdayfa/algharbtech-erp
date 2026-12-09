@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 08:38+0000\n"
-"PO-Revision-Date: 2026-12-07 08:38+0000\n"
+"POT-Creation-Date: 2026-12-09 09:45+0000\n"
+"PO-Revision-Date: 2026-12-09 09:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,12 @@ msgid "Only confirmed orders can be invoiced."
 msgstr ""
 
 #. module: algharb_sale_ma
+#. odoo-python
+#: code:addons/algharb_sale_ma/models/sale_order.py:0
+msgid "Only salespeople can prepare quotations."
+msgstr ""
+
+#. module: algharb_sale_ma
 #: model:ir.model,name:algharb_sale_ma.model_sale_order
 msgid "Sales Order"
 msgstr ""
@@ -46,6 +52,14 @@ msgstr ""
 #. module: algharb_sale_ma
 #: model:ir.model,name:algharb_sale_ma.model_sale_order_line
 msgid "Sales Order Line"
+msgstr ""
+
+#. module: algharb_sale_ma
+#. odoo-python
+#: code:addons/algharb_sale_ma/models/sale_order.py:0
+msgid ""
+"The currency %(code)s is not active. Activate it on the exchange rates "
+"screen first."
 msgstr ""
 
 #. module: algharb_sale_ma
