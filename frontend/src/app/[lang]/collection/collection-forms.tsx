@@ -22,10 +22,15 @@ export function DoneBanner({ t }: { t: T }) {
   return <p role="status" className="mb-4 rounded-xl bg-success-100 px-4 py-3 text-sm font-medium text-success-700">{texts[done]}</p>;
 }
 
-/** The three reminder thresholds, in days after the due date. Controlled, so typed values survive an error. */
-export function CalendarForm({ t, locale, days }: { t: T; locale: Locale; days: [number, number, number] }) {
+/** The three reminder thresholds (days after the due date), automatic sending and attached PDFs.
+ * Controlled, so typed values survive an error. */
+export function CalendarForm({ t, locale, days, auto, attachPdf }: {
+  t: T; locale: Locale; days: [number, number, number]; auto: boolean; attachPdf: boolean;
+}) {
   const [state, action, pending] = useActionState<CollectionState, FormData>(saveCalendar, {});
   const [values, setValues] = useState(days.map(String));
+  const [isAuto, setAuto] = useState(auto);
+  const [pdf, setPdf] = useState(attachPdf);
   const set = (i: number, v: string) => setValues(values.map((x, j) => (j === i ? v : x)));
   return (
     <form action={action} className="flex flex-col gap-3">
@@ -40,6 +45,14 @@ export function CalendarForm({ t, locale, days }: { t: T; locale: Locale; days: 
         ))}
       </div>
       <p className="text-xs text-ink-500">{t.calendarHelp}</p>
+      <label className="flex items-start gap-2 text-sm">
+        <input type="checkbox" name="auto" checked={isAuto} onChange={(e) => setAuto(e.target.checked)} className="mt-0.5 size-4 accent-brand-700" />
+        <span><span className="font-medium">{t.autoLabel}</span><span className="block text-xs text-ink-500">{t.autoHelp}</span></span>
+      </label>
+      <label className="flex items-start gap-2 text-sm">
+        <input type="checkbox" name="attach_pdf" checked={pdf} onChange={(e) => setPdf(e.target.checked)} className="mt-0.5 size-4 accent-brand-700" />
+        <span><span className="font-medium">{t.pdfLabel}</span><span className="block text-xs text-ink-500">{t.pdfHelp}</span></span>
+      </label>
       <ErrorText t={t} error={state.error} />
       <div><Button variant="secondary" disabled={pending}>{pending ? t.working : t.save}</Button></div>
     </form>

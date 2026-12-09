@@ -61,12 +61,17 @@ export async function savePromise(_p: CollectionState, form: FormData): Promise<
 export async function saveCalendar(_p: CollectionState, form: FormData): Promise<CollectionState> {
   const ctx = await context(form);
   if (!ctx) return { error: "Invalid request." };
-  const typed = { d1: String(form.get("d1") ?? ""), d2: String(form.get("d2") ?? ""), d3: String(form.get("d3") ?? "") };
+  const typed = {
+    d1: String(form.get("d1") ?? ""), d2: String(form.get("d2") ?? ""), d3: String(form.get("d3") ?? ""),
+    auto: form.get("auto") === "on" ? "on" : "", attach_pdf: form.get("attach_pdf") === "on" ? "on" : "",
+  };
   const days = parseLevelDays([typed.d1, typed.d2, typed.d3]);
   if (!days) return { error: "days", values: typed };
   if (!ctx.key) return { error: "demo", values: typed };
   try {
-    await odoo(ctx.key, MODEL, "algharb_collection_settings", { days_1: days[0], days_2: days[1], days_3: days[2] }, ctx.lang);
+    await odoo(ctx.key, MODEL, "algharb_collection_settings", {
+      days_1: days[0], days_2: days[1], days_3: days[2], auto: typed.auto === "on", attach_pdf: typed.attach_pdf === "on",
+    }, ctx.lang);
   } catch (e) {
     return { error: message(e), values: typed };
   }

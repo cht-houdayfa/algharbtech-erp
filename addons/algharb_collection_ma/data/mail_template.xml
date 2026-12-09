@@ -4,12 +4,12 @@
     <record id="mail_template_payment_reminder_1" model="mail.template">
         <field name="name">Payment reminder (level 1)</field>
         <field name="model_id" ref="base.model_res_partner"/>
-        <field name="subject">Payment reminder - {{ user.company_id.name }}</field>
-        <field name="email_from">{{ user.email_formatted or user.company_id.email_formatted }}</field>
+        <field name="subject">Payment reminder - {{ ctx.get('algharb_company') or user.company_id.name }}</field>
+        <field name="email_from">{{ ctx.get('algharb_email_from') or user.email_formatted or user.company_id.email_formatted }}</field>
         <field name="partner_to">{{ object.id }}</field>
         <field name="lang">{{ object.lang }}</field>
         <field name="auto_delete" eval="False"/>
-        <field name="description">Overdue invoices reminder sent from the collection screen</field>
+        <field name="description">Overdue invoices reminder, sent from the collection screen or every morning</field>
         <field name="body_html" type="html">
 <div style="margin: 0px; padding: 0px; font-size: 13px;">
     <p>Dear <t t-out="object.name or ''">customer</t>,</p>
@@ -31,8 +31,25 @@
         </tr>
     </table>
     <p><strong>Total due: <t t-out="ctx.get('algharb_total') or ''"/></strong></p>
+    <t t-if="ctx.get('algharb_credits')">
+        <p>The following credits in your favour are deducted:</p>
+        <table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+            <tr style="border-bottom: 1px solid #ccc;">
+                <th style="text-align: start; padding: 4px;">Document</th>
+                <th style="text-align: start; padding: 4px;">Date</th>
+                <th style="text-align: end; padding: 4px;">Amount</th>
+            </tr>
+            <tr t-foreach="ctx.get('algharb_credits')" t-as="credit" style="border-bottom: 1px solid #eee;">
+                <td style="padding: 4px;"><t t-if="credit['refund']">Credit note</t><t t-else="">Payment</t> <t t-out="credit['name']"/></td>
+                <td style="padding: 4px;" t-out="credit['date']"/>
+                <td style="text-align: end; padding: 4px;">- <t t-out="credit['amount']"/></td>
+            </tr>
+        </table>
+        <p><strong>Net amount to pay: <t t-out="ctx.get('algharb_net') or ''"/></strong></p>
+    </t>
+    <p t-if="ctx.get('algharb_attached')">The invoices are attached to this email.</p>
     <p>Thank you for settling this amount at your earliest convenience.</p>
-    <p>Best regards,<br/><t t-out="user.name or ''"/><br/><t t-out="user.company_id.name or ''"/></p>
+    <p>Best regards,<br/><t t-out="ctx.get('algharb_signature') or user.name or ''"/><br/><t t-out="ctx.get('algharb_company') or user.company_id.name or ''"/></p>
 </div>
         </field>
     </record>
@@ -40,12 +57,12 @@
     <record id="mail_template_payment_reminder_2" model="mail.template">
         <field name="name">Payment reminder (level 2)</field>
         <field name="model_id" ref="base.model_res_partner"/>
-        <field name="subject">Second reminder: overdue invoices - {{ user.company_id.name }}</field>
-        <field name="email_from">{{ user.email_formatted or user.company_id.email_formatted }}</field>
+        <field name="subject">Second reminder: overdue invoices - {{ ctx.get('algharb_company') or user.company_id.name }}</field>
+        <field name="email_from">{{ ctx.get('algharb_email_from') or user.email_formatted or user.company_id.email_formatted }}</field>
         <field name="partner_to">{{ object.id }}</field>
         <field name="lang">{{ object.lang }}</field>
         <field name="auto_delete" eval="False"/>
-        <field name="description">Overdue invoices reminder sent from the collection screen</field>
+        <field name="description">Overdue invoices reminder, sent from the collection screen or every morning</field>
         <field name="body_html" type="html">
 <div style="margin: 0px; padding: 0px; font-size: 13px;">
     <p>Dear <t t-out="object.name or ''">customer</t>,</p>
@@ -67,8 +84,25 @@
         </tr>
     </table>
     <p><strong>Total due: <t t-out="ctx.get('algharb_total') or ''"/></strong></p>
+    <t t-if="ctx.get('algharb_credits')">
+        <p>The following credits in your favour are deducted:</p>
+        <table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+            <tr style="border-bottom: 1px solid #ccc;">
+                <th style="text-align: start; padding: 4px;">Document</th>
+                <th style="text-align: start; padding: 4px;">Date</th>
+                <th style="text-align: end; padding: 4px;">Amount</th>
+            </tr>
+            <tr t-foreach="ctx.get('algharb_credits')" t-as="credit" style="border-bottom: 1px solid #eee;">
+                <td style="padding: 4px;"><t t-if="credit['refund']">Credit note</t><t t-else="">Payment</t> <t t-out="credit['name']"/></td>
+                <td style="padding: 4px;" t-out="credit['date']"/>
+                <td style="text-align: end; padding: 4px;">- <t t-out="credit['amount']"/></td>
+            </tr>
+        </table>
+        <p><strong>Net amount to pay: <t t-out="ctx.get('algharb_net') or ''"/></strong></p>
+    </t>
+    <p t-if="ctx.get('algharb_attached')">The invoices are attached to this email.</p>
     <p>Please settle this amount within 8 days or contact us to agree on a payment date.</p>
-    <p>Best regards,<br/><t t-out="user.name or ''"/><br/><t t-out="user.company_id.name or ''"/></p>
+    <p>Best regards,<br/><t t-out="ctx.get('algharb_signature') or user.name or ''"/><br/><t t-out="ctx.get('algharb_company') or user.company_id.name or ''"/></p>
 </div>
         </field>
     </record>
@@ -76,12 +110,12 @@
     <record id="mail_template_payment_reminder_3" model="mail.template">
         <field name="name">Payment reminder (level 3)</field>
         <field name="model_id" ref="base.model_res_partner"/>
-        <field name="subject">Formal notice to pay - {{ user.company_id.name }}</field>
-        <field name="email_from">{{ user.email_formatted or user.company_id.email_formatted }}</field>
+        <field name="subject">Formal notice to pay - {{ ctx.get('algharb_company') or user.company_id.name }}</field>
+        <field name="email_from">{{ ctx.get('algharb_email_from') or user.email_formatted or user.company_id.email_formatted }}</field>
         <field name="partner_to">{{ object.id }}</field>
         <field name="lang">{{ object.lang }}</field>
         <field name="auto_delete" eval="False"/>
-        <field name="description">Overdue invoices reminder sent from the collection screen</field>
+        <field name="description">Overdue invoices reminder, sent from the collection screen or every morning</field>
         <field name="body_html" type="html">
 <div style="margin: 0px; padding: 0px; font-size: 13px;">
     <p>Dear <t t-out="object.name or ''">customer</t>,</p>
@@ -103,8 +137,25 @@
         </tr>
     </table>
     <p><strong>Total due: <t t-out="ctx.get('algharb_total') or ''"/></strong></p>
+    <t t-if="ctx.get('algharb_credits')">
+        <p>The following credits in your favour are deducted:</p>
+        <table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+            <tr style="border-bottom: 1px solid #ccc;">
+                <th style="text-align: start; padding: 4px;">Document</th>
+                <th style="text-align: start; padding: 4px;">Date</th>
+                <th style="text-align: end; padding: 4px;">Amount</th>
+            </tr>
+            <tr t-foreach="ctx.get('algharb_credits')" t-as="credit" style="border-bottom: 1px solid #eee;">
+                <td style="padding: 4px;"><t t-if="credit['refund']">Credit note</t><t t-else="">Payment</t> <t t-out="credit['name']"/></td>
+                <td style="padding: 4px;" t-out="credit['date']"/>
+                <td style="text-align: end; padding: 4px;">- <t t-out="credit['amount']"/></td>
+            </tr>
+        </table>
+        <p><strong>Net amount to pay: <t t-out="ctx.get('algharb_net') or ''"/></strong></p>
+    </t>
+    <p t-if="ctx.get('algharb_attached')">The invoices are attached to this email.</p>
     <p>Without payment within 8 days of this notice, we will be obliged to take the legal steps available to us to recover this debt.</p>
-    <p>Best regards,<br/><t t-out="user.name or ''"/><br/><t t-out="user.company_id.name or ''"/></p>
+    <p>Best regards,<br/><t t-out="ctx.get('algharb_signature') or user.name or ''"/><br/><t t-out="ctx.get('algharb_company') or user.company_id.name or ''"/></p>
 </div>
         </field>
     </record>

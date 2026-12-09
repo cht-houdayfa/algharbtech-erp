@@ -83,6 +83,20 @@ def ageing(rows, today):
     return result
 
 
+def net_overdue(overdue, credits):
+    """Overdue amount once the customer's open credits (credit notes, payments not yet matched) are deducted."""
+    return max(_d(overdue) - _d(credits), Decimal("0"))
+
+
+def customer_level(levels, overdue, credits=0):
+    """Level of the reminder a customer now calls for: the highest its invoices call for,
+    none when its open credits already cover the overdue amount."""
+    levels = [level for level in levels if level]
+    if not levels or net_overdue(overdue, credits) <= 0:
+        return None
+    return max(levels)
+
+
 def promise_is_valid(promise, today, max_days=120):
     """A promised payment date: from today, at most four months ahead."""
     return isinstance(promise, date) and today <= promise <= today + timedelta(days=max_days)

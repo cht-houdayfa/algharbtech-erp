@@ -10,6 +10,10 @@ class ResCompany(models.Model):
     algharb_reminder_days_1 = fields.Integer(string="Friendly Reminder After (days)", default=7)
     algharb_reminder_days_2 = fields.Integer(string="Firm Reminder After (days)", default=30)
     algharb_reminder_days_3 = fields.Integer(string="Formal Notice After (days)", default=60)
+    algharb_reminder_auto = fields.Boolean(
+        string="Automatic Payment Reminders",
+        help="Every morning, email each customer the reminder now due, in the customer's language.")
+    algharb_reminder_attach_pdf = fields.Boolean(string="Attach Invoice PDFs to Reminders", default=True)
 
     def _algharb_level_days(self):
         self.ensure_one()
