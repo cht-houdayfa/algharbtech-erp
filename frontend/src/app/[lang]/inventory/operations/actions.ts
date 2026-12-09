@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
-import { creditNotePath, readQuantities, readReturn } from "@/lib/operations-query";
+import { creditNotePath, readLots, readQuantities, readReturn, readReturnLots } from "@/lib/operations-query";
 import { getSession } from "@/lib/session";
 
 export type OperationActionState = { error?: string; values?: Record<string, string>; move?: number };
@@ -29,12 +29,19 @@ export async function validateOperation(_p: OperationActionState, form: FormData
   const values: Record<string, string> = Object.fromEntries(moves.map((m) => [`qty_${m}`, String(form.get(`qty_${m}`) ?? "").slice(0, 20)]));
   const backorder = form.get("backorder") === "1";
   values.backorder = backorder ? "1" : "0";
-  const read = readQuantities(form, moves);
-  if ("error" in read) return { error: read.error, values, move: "move" in read ? read.move : undefined };
+  values.lots = String(form.get("lots") ?? "").slice(0, 100000);
+  const tracked = String(form.get("tracked") ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0);
+  const lots = readLots(values.lots, tracked);
+  if ("error" in lots) return { error: lots.error, values, move: lots.move };
+  const plain = moves.filter((m) => !tracked.includes(m));
+  const read = readQuantities(form, plain);
+  const lotCount = Object.values(lots.lots).reduce((n, l) => n + l.length, 0);
+  if ("error" in read && !(read.error === "empty" && lotCount)) return { error: read.error, values, move: "move" in read ? read.move : undefined };
+  const quantities = "quantities" in read ? read.quantities : {};
   if (!ctx.key) return { error: "demo", values };
   let result: { name: string; backorder: { id: number; name: string } | false };
   try {
-    result = await odoo(ctx.key, MODEL, "algharb_picking_validate", { ids: [ctx.id], quantities: read.quantities, backorder }, ctx.lang);
+    result = await odoo(ctx.key, MODEL, "algharb_picking_validate", { ids: [ctx.id], quantities, backorder, lots: lots.lots }, ctx.lang);
   } catch (e) {
     return { error: message(e), values };
   }
@@ -65,13 +72,18 @@ export async function returnOperation(_p: OperationActionState, form: FormData):
   const reason = String(form.get("reason") ?? "").slice(0, 500);
   const values: Record<string, string> = Object.fromEntries(lines.map((l) => [`ret_${l.move_id}`, String(form.get(`qty_${l.move_id}`) ?? "").slice(0, 20)]));
   values.reason = reason;
+  for (const key of form.keys()) if (key.startsWith("lot_")) values[key] = String(form.get(key) ?? "").slice(0, 20);
+  const lots = readReturnLots(form);
+  if ("error" in lots) return { error: lots.error, values, move: lots.move };
   const read = readReturn(form, lines);
-  if ("error" in read) return { error: read.error, values, move: "move" in read ? read.move : undefined };
+  const lotCount = Object.values(lots.lots).reduce((n, l) => n + Object.keys(l).length, 0);
+  if ("error" in read && !(read.error === "empty" && lotCount)) return { error: read.error, values, move: "move" in read ? read.move : undefined };
+  const quantities = "quantities" in read ? read.quantities : {};
   if (!ctx.key) return { error: "demo", values };
   let result: { id: number; name: string };
   try {
     // Odoo checks the quantities again against what can still be returned.
-    result = await odoo(ctx.key, MODEL, "algharb_picking_return", { ids: [ctx.id], quantities: read.quantities, reason }, ctx.lang);
+    result = await odoo(ctx.key, MODEL, "algharb_picking_return", { ids: [ctx.id], quantities, reason, lots: lots.lots }, ctx.lang);
   } catch (e) {
     return { error: message(e), values };
   }

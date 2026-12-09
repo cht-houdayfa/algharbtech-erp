@@ -54,3 +54,83 @@ export function readReturn(form: FormData, lines: { move_id: number; returnable:
   }
   return read;
 }
+
+// ---------------------------------------------------------------------- lots and serial numbers
+export type LotEntry = { name: string; qty: number; expiry: string } | { lot_id: number; qty: number };
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Lots typed on the tracked lines of a receipt or delivery: JSON {move id: entries} from the
+ * `lots` field. Keeps only the moves listed, drops empty entries; returns the lots or the move of
+ * the first invalid entry.
+ */
+export function readLots(raw: unknown, moves: number[]): { lots: Record<string, LotEntry[]> } | { error: "lot" | "qty" | "expiry"; move: number } {
+  let data: unknown;
+  try {
+    data = JSON.parse(String(raw || "{}"));
+  } catch {
+    return { lots: {} };
+  }
+  const lots: Record<string, LotEntry[]> = {};
+  if (!data || typeof data !== "object") return { lots };
+  for (const move of moves) {
+    const entries = (data as Record<string, unknown>)[String(move)];
+    if (!Array.isArray(entries)) continue;
+    const out: LotEntry[] = [];
+    for (const e of entries.slice(0, 500)) {
+      if (!e || typeof e !== "object") continue;
+      const entry = e as Record<string, unknown>;
+      const qty = parseQty(entry.qty);
+      if (qty === null) return { error: "qty", move };
+      if (!qty) continue;
+      if (entry.lot_id !== undefined) {
+        const id = Number(entry.lot_id);
+        if (!Number.isInteger(id) || id <= 0) return { error: "lot", move };
+        out.push({ lot_id: id, qty });
+        continue;
+      }
+      const name = String(entry.name ?? "").trim().slice(0, 64);
+      if (!name) return { error: "lot", move };
+      const expiry = String(entry.expiry ?? "").trim();
+      if (expiry && !DAY.test(expiry)) return { error: "expiry", move };
+      out.push({ name, qty, expiry });
+    }
+    lots[String(move)] = out;
+  }
+  return { lots };
+}
+
+/** Serial numbers typed one per line (or separated by commas): each counts for one unit, no repeats. */
+export function serialEntries(text: string, expiry: string) {
+  const names = [...new Set(text.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean))];
+  return names.map((name) => ({ name, qty: 1, expiry }));
+}
+
+/** First-to-expire-first lots to cover a quantity, never from an expired lot. */
+export function fefo(lots: { lot_id: number; qty: number; expired?: boolean }[], wanted: number): Record<number, number> {
+  const out: Record<number, number> = {};
+  let left = wanted;
+  for (const l of lots) {
+    if (left <= 0) break;
+    if (l.expired || l.qty <= 0) continue;
+    const take = Math.min(l.qty, left);
+    out[l.lot_id] = Math.round(take * 1000) / 1000;
+    left -= take;
+  }
+  return out;
+}
+
+/** Lots to return, from fields `lot_<move>_<lot>`; `lotlines` lists "move:lot:max" entries. */
+export function readReturnLots(form: FormData): { lots: Record<string, Record<string, number>> } | { error: "qty" | "tooMuch"; move: number } {
+  const lots: Record<string, Record<string, number>> = {};
+  for (const part of String(form.get("lotlines") ?? "").split(",").filter(Boolean)) {
+    const [move, lot, max] = part.split(":").map(Number);
+    if (![move, lot].every((n) => Number.isInteger(n) && n > 0) || !Number.isFinite(max)) continue;
+    const qty = parseQty(form.get(`lot_${move}_${lot}`));
+    if (qty === null) return { error: "qty", move };
+    if (qty > max + 1e-6) return { error: "tooMuch", move };
+    lots[String(move)] ??= {};
+    if (qty) lots[String(move)][String(lot)] = qty;
+  }
+  return { lots };
+}

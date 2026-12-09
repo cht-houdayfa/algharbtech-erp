@@ -472,7 +472,51 @@
       "demo": "Odoo is not connected: this screen is in demo mode.",
       "name": "Enter the product name.",
       "qty": "Enter a quantity of zero or more.",
-      "generic": "Odoo refused the action:"
+      "generic": "Odoo refused the action:",
+      "lot": "Enter the lot or serial number.",
+      "expiry": "Invalid expiry date."
+    },
+    "lots": {
+      "title": "Lots in stock",
+      "empty": "No lot in stock.",
+      "lot": "Lot",
+      "serial": "Serial number",
+      "expiry": "Expiry",
+      "expiryHelp": "For a new lot; empty = the product's shelf life.",
+      "trackingLabel": "Traceability",
+      "trackingHelp": "Lot (e.g. production batch) or serial number (one item per number).",
+      "tracking": {
+        "none": "Not tracked",
+        "lot": "By lot",
+        "serial": "By serial number"
+      },
+      "useExpiry": "Manage expiry dates",
+      "shelfLife": "Shelf life",
+      "shelfLifeHelp": "Days from receipt to expiry, when the lot gives none.",
+      "alertDays": "Alert before expiry",
+      "alertDaysHelp": "Days before expiry when the lot becomes \"sell soon\".",
+      "days": "{days} days",
+      "openingLotHelp": "Lot of the opening stock.",
+      "status": {
+        "ok": "Valid",
+        "expiring": "Sell soon",
+        "expired": "Expired"
+      },
+      "pageTitle": "Lots and serial numbers",
+      "intro": "Stock by lot, from the nearest expiry to the furthest. Expired lots can no longer be delivered.",
+      "kpis": {
+        "count": "Lots in stock",
+        "expiring": "Sell soon",
+        "expired": "Expired"
+      },
+      "filters": {
+        "all": "All",
+        "expiring": "Sell soon",
+        "expired": "Expired"
+      },
+      "search": "Lot or product",
+      "count": "{count} lots",
+      "emptyList": "No lot matches."
     }
   },
   "po": {
@@ -2037,6 +2081,7 @@
   },
   "inventoryTabs": {
     "products": "Products",
+    "lots": "Lots",
     "receipts": "Receipts",
     "deliveries": "Deliveries"
   },
@@ -2089,7 +2134,9 @@
       "qty": "Enter positive quantities (up to 3 decimals).",
       "empty": "Enter the quantity of at least one line.",
       "demo": "Demo mode: connect Odoo to validate.",
-      "tooMuch": "You cannot return more than the returnable quantity."
+      "tooMuch": "You cannot return more than the returnable quantity.",
+      "lot": "Enter the number of each lot.",
+      "expiry": "Invalid expiry date."
     },
     "kinds": {
       "incoming": {
@@ -2149,6 +2196,25 @@
     "creditNoteTitle": "Credit note",
     "creditNoteButton": "Create the credit note",
     "creditNoteLabel": "Credit note",
-    "creditNoteDraft": "Draft credit note"
+    "creditNoteDraft": "Draft credit note",
+    "lots": {
+      "tracking": {
+        "none": "",
+        "lot": "Tracked by lot",
+        "serial": "Tracked by serial number"
+      },
+      "noneInStock": "No lot of this product in stock.",
+      "pickHelp": "Lots suggested from the nearest expiry; adjust if needed.",
+      "expiry": "Expiry",
+      "noExpiry": "No expiry",
+      "expired": "Expired",
+      "inStock": "{qty} in stock",
+      "take": "To take from lot",
+      "serialsHelp": "Serial numbers received, one per line",
+      "lot": "Lot",
+      "qty": "Quantity",
+      "remove": "Remove",
+      "add": "+ Add a lot"
+    }
   }
 }

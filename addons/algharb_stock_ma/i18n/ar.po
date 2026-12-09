@@ -17,6 +17,8 @@ msgstr ""
 
 #. module: algharb_stock_ma
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_product_product__display_name
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__display_name
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
@@ -35,6 +37,8 @@ msgstr "أدخل كمية سطر واحد على الأقل."
 
 #. module: algharb_stock_ma
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_product_product__id
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__id
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__id
 msgid "ID"
 msgstr "المُعرف"
@@ -67,13 +71,6 @@ msgstr "تُعالج هنا الاستلامات والتسليمات فقط."
 #: model:ir.model,name:algharb_stock_ma.model_product_product
 msgid "Product Variant"
 msgstr "متغير المنتج"
-
-#. module: algharb_stock_ma
-#. odoo-python
-#: code:addons/algharb_stock_ma/models/stock_picking.py:0
-msgid "Products tracked by lot or serial number are validated in Odoo."
-msgstr ""
-"المنتجات المتتبَّعة بالحصة أو الرقم التسلسلي تتم المصادقة عليها في Odoo."
 
 #. module: algharb_stock_ma
 #. odoo-python
@@ -175,3 +172,92 @@ msgstr "الإشعار الدائن لهذا الإرجاع موجود بالف�
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "You cannot return more than was received or delivered."
 msgstr "لا يمكن إرجاع أكثر مما استُلم أو سُلّم."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "%s is counted lot by lot."
+msgstr "يُجرد %s حصةً بحصة."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "%s is not tracked by lot or serial number."
+msgstr "%s غير متتبَّع بالحصة أو بالرقم التسلسلي."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose the lots of %s from the stock."
+msgstr "اختر حصص %s من المخزون."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose the lots or serial numbers to return."
+msgstr "اختر الحصص أو الأرقام التسلسلية المرجعة."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Each serial number of %s counts for exactly one unit."
+msgstr "كل رقم تسلسلي لـ %s يساوي وحدة واحدة."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Enter expiry dates as YYYY-MM-DD."
+msgstr "أدخل تواريخ انتهاء الصلاحية بالصيغة YYYY-MM-DD."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Enter the lot or serial number of %s."
+msgstr "أدخل الحصة أو الرقم التسلسلي لـ %s."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Lot %(lot)s of %(product)s is expired: it cannot be delivered."
+msgstr "الحصة %(lot)s من %(product)s منتهية الصلاحية: لا يمكن تسليمها."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Lot %s is entered twice."
+msgstr "الحصة %s مُدخلة مرتين."
+
+#. module: algharb_stock_ma
+#: model:ir.model,name:algharb_stock_ma.model_stock_lot
+msgid "Lot/Serial"
+msgstr "الحصة/الرقم التسلسلي"
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only %(qty)s of lot %(lot)s is in stock."
+msgstr "لا يوجد في المخزون من الحصة %(lot)s إلا %(qty)s."
+
+#. module: algharb_stock_ma
+#: model:ir.model,name:algharb_stock_ma.model_stock_move
+msgid "Stock Move"
+msgstr "حركة مخزون"
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "This lot is not a lot of %s."
+msgstr "هذه الحصة ليست من %s."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "This lot is not part of the line."
+msgstr "هذه الحصة ليست ضمن السطر."
+
+#~ msgid "Products tracked by lot or serial number are validated in Odoo."
+#~ msgstr ""
+#~ "المنتجات المتتبَّعة بالحصة أو الرقم التسلسلي تتم المصادقة عليها في Odoo."

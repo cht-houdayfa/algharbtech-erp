@@ -2,18 +2,25 @@ import "server-only";
 import type { Locale } from "@/i18n/config";
 import { PAGE_SIZE } from "./invoice-query";
 import { odoo, odooConfigured } from "./odoo";
-import type { StockFilter, StockStatus } from "./stock-query";
+import type { LotFilter, LotStatus, StockFilter, StockStatus, Tracking } from "./stock-query";
 
 // Inventory screens, served by the algharb_stock_ma addon (Odoo's own stock underneath).
 
 export type StockRow = {
   id: number; name: string; code: string; barcode: string; uom: string; category: string;
   qty: number; forecast: number; min_qty: number; price: number; cost: number; value: number; status: StockStatus;
+  tracking: Tracking; use_expiry: boolean; expiry_days: number; alert_days: number;
 };
+export type ProductLot = { id: number; name: string; qty: number; expiry: string | false; status: LotStatus };
+export type LotRow = {
+  id: number; name: string; product_id: number; product: string; tracking: Tracking; qty: number; uom: string;
+  expiry: string | false; alert: string | false; status: LotStatus;
+};
+export type LotList = { source: "odoo" | "demo"; rows: LotRow[]; total: number; totals: { count: number; expired: number; expiring: number } };
 export type StockTotals = { count: number; value: number; low: number; out: number };
 export type StockList = { source: "odoo" | "demo"; rows: StockRow[]; total: number; totals: StockTotals };
 export type StockMove = { date: string; reference: string; kind: "in" | "out" | "inventory" | "internal"; qty: number; from: string; to: string };
-export type StockDetail = StockRow & { source: "odoo" | "demo"; taxes: number[]; moves: StockMove[] };
+export type StockDetail = StockRow & { source: "odoo" | "demo"; taxes: number[]; moves: StockMove[]; lots: ProductLot[] };
 
 const MODEL = "product.product";
 
@@ -30,7 +37,7 @@ export async function listStock(
 export async function getStockProduct(locale: Locale, key: string | null, id: number): Promise<StockDetail | null> {
   if (!odooConfigured() || !key) {
     const row = DEMO.find((r) => r.id === id);
-    return row ? { ...row, source: "demo", taxes: [20], moves: [
+    return row ? { ...row, source: "demo", taxes: [20], lots: [], moves: [
       { date: "2026-12-01 09:00:00", reference: "Quantité mise à jour", kind: "inventory", qty: row.qty, from: "Virtual Locations/Inventory adjustment", to: "WH/Stock" },
     ] } : null;
   }
@@ -42,10 +49,28 @@ export async function getStockProduct(locale: Locale, key: string | null, id: nu
   return { source: "odoo", ...detail };
 }
 
+export async function listLots(locale: Locale, key: string | null, filter: LotFilter, query: string, page: number): Promise<LotList> {
+  if (!odooConfigured() || !key) {
+    const rows = DEMO_LOTS.filter((r) => filter === "all" || r.status === filter);
+    return { source: "demo", rows, total: rows.length, totals: { count: DEMO_LOTS.length, expired: 1, expiring: 1 } };
+  }
+  const data = await odoo<Omit<LotList, "source">>(key, "stock.lot", "algharb_lots", {
+    lot_filter: filter, query: query.slice(0, 100), offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE,
+  }, locale);
+  return { source: "odoo", ...data };
+}
+
 // ------------------------------------------------------------------ demo data
+const DEMO_LOTS: LotRow[] = [
+  { id: 1, name: "L2611-07", product_id: 9, product: "[LAIT-1L] Lait UHT 1L", tracking: "lot", qty: 48, uom: "Unités",
+    expiry: "2026-12-05 12:00:00", alert: "2026-11-25 12:00:00", status: "expired" },
+  { id: 2, name: "L2612-02", product_id: 9, product: "[LAIT-1L] Lait UHT 1L", tracking: "lot", qty: 240, uom: "Unités",
+    expiry: "2026-12-15 12:00:00", alert: "2026-12-05 12:00:00", status: "expiring" },
+];
 const demoRow = (id: number, name: string, code: string, qty: number, min_qty: number, cost: number, price: number): StockRow => ({
   id, name, code, barcode: "", uom: "Unités", category: "All", qty, forecast: qty, min_qty, price, cost,
   value: Math.max(qty, 0) * cost, status: qty <= 0 ? "out" : qty <= min_qty ? "low" : "ok",
+  tracking: "none", use_expiry: false, expiry_days: 0, alert_days: 0,
 });
 const DEMO: StockRow[] = [
   demoRow(1, "Huile d'olive extra vierge 1L", "HUI-1L", 140, 40, 58, 85),

@@ -6,13 +6,14 @@ import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { formatMAD, formatQty } from "@/lib/format";
+import { formatDate as formatDay, formatMAD, formatQty } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
 import { getStockProduct } from "@/lib/stock";
 import { CreatedBanner } from "../../created-banner";
 import { StockBadge } from "../stock-badge";
-import { AdjustForm, MinimumForm } from "./stock-actions";
+import { LotBadge } from "../lot-badge";
+import { AdjustForm, LotCountForm, MinimumForm } from "./stock-actions";
 
 type Params = Promise<{ id: string }>;
 
@@ -59,6 +60,8 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
     [t.code, p.code ? <bdi key="code" dir="ltr">{p.code}</bdi> : "—"],
     [t.barcode, p.barcode ? <bdi key="bc" dir="ltr">{p.barcode}</bdi> : "—"],
     [t.facts.category, p.category || "—"],
+    [t.lots.trackingLabel, t.lots.tracking[p.tracking]],
+    ...(p.use_expiry ? [[t.lots.shelfLife, t.lots.days.replace("{days}", String(p.expiry_days))] as [string, React.ReactNode]] : []),
   ];
   const common = { t, locale, id: p.id, name: p.name };
 
@@ -82,6 +85,38 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
             ))}
           </dl>
         </Card>
+        {p.tracking !== "none" && (
+          <Card>
+            <h2 className="mb-4 font-semibold">{t.lots.title}</h2>
+            {p.lots.length === 0 ? (
+              <p className="text-sm text-ink-500">{t.lots.empty}</p>
+            ) : (
+              <table className="w-full text-sm">
+                <thead className="text-ink-500">
+                  <tr className="border-b border-sand-200">
+                    <th className="py-2 pe-4 text-start font-medium">{t.lots.lot}</th>
+                    <th className="py-2 pe-4 text-start font-medium">{t.lots.expiry}</th>
+                    <th className="py-2 text-end font-medium">{t.quantity}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {p.lots.map((l) => (
+                    <tr key={l.id} className="border-b border-sand-100 last:border-0">
+                      <td className="py-3 pe-4 font-medium"><bdi dir="ltr">{l.name}</bdi></td>
+                      <td className="py-3 pe-4">
+                        <span className="flex flex-wrap items-center gap-2">
+                          {l.expiry ? formatDay(l.expiry.slice(0, 10), locale) : "—"}
+                          <LotBadge status={l.status} t={t} />
+                        </span>
+                      </td>
+                      <td className="py-3 text-end font-semibold tabular-nums">{formatQty(l.qty, locale)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </Card>
+        )}
         <Card>
           <h2 className="mb-4 font-semibold">{t.moves}</h2>
           {p.moves.length === 0 ? (
@@ -119,7 +154,11 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
         <Card>
           <h2 className="mb-1 font-semibold">{t.adjustTitle}</h2>
           <p className="mb-4 text-sm text-ink-500">{t.adjustHelp}</p>
-          <AdjustForm {...common} value={p.qty} />
+          {p.tracking === "none" ? (
+            <AdjustForm {...common} value={p.qty} />
+          ) : (
+            <LotCountForm {...common} useExpiry={p.use_expiry} serial={p.tracking === "serial"} />
+          )}
         </Card>
         <Card>
           <h2 className="mb-4 font-semibold">{t.minTitle}</h2>
