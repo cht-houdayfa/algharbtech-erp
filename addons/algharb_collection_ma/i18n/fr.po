@@ -1,13 +1,10 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* algharb_collection_ma
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 07:03+0000\n"
-"PO-Revision-Date: 2026-12-09 07:03+0000\n"
+"POT-Creation-Date: 2026-12-09 07:39+0000\n"
+"PO-Revision-Date: 2026-12-09 07:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -39,11 +36,69 @@ msgid ""
 "        </tr>\n"
 "    </table>\n"
 "    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>The following credits in your favour are deducted:</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Amount</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Credit note</t><t t-else=\"\">Payment</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net amount to pay: <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">The invoices are attached to this email.</p>\n"
 "    <p>Please settle this amount within 8 days or contact us to agree on a payment date.</p>\n"
-"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"    <p>Best regards,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
 "</div>\n"
 "        "
-msgstr "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n    <p>Malgré notre précédente relance, les factures suivantes sont toujours impayées.</p>\n    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n        <tr style=\"border-bottom: 1px solid #ccc;\">\n            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n            <th style=\"text-align: start; padding: 4px;\">Date</th>\n            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n        </tr>\n        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n        </tr>\n    </table>\n    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n    <p>Merci de régler ce montant sous 8 jours ou de nous contacter pour convenir d'une date de paiement.</p>\n    <p>Cordialement,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n</div>\n        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n"
+"    <p>Malgré notre précédente relance, les factures suivantes restent impayées.</p>\n"
+"    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"        <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n"
+"        </tr>\n"
+"        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n"
+"            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>Les avoirs et règlements suivants en votre faveur sont déduits :</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Montant</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Avoir</t><t t-else=\"\">Règlement</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net à payer : <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">Les factures sont jointes à ce message.</p>\n"
+"    <p>Merci de régler ce montant sous 8 jours ou de nous contacter pour convenir d'une date de paiement.</p>\n"
+"    <p>Cordialement,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
 
 #. module: algharb_collection_ma
 #: model:mail.template,body_html:algharb_collection_ma.mail_template_payment_reminder_3
@@ -68,11 +123,69 @@ msgid ""
 "        </tr>\n"
 "    </table>\n"
 "    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>The following credits in your favour are deducted:</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Amount</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Credit note</t><t t-else=\"\">Payment</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net amount to pay: <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">The invoices are attached to this email.</p>\n"
 "    <p>Without payment within 8 days of this notice, we will be obliged to take the legal steps available to us to recover this debt.</p>\n"
-"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"    <p>Best regards,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
 "</div>\n"
 "        "
-msgstr "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n    <p>Malgré nos relances précédentes, les factures suivantes restent impayées. La présente vaut mise en demeure de payer le montant ci-dessous.</p>\n    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n        <tr style=\"border-bottom: 1px solid #ccc;\">\n            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n            <th style=\"text-align: start; padding: 4px;\">Date</th>\n            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n        </tr>\n        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n        </tr>\n    </table>\n    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n    <p>À défaut de paiement dans un délai de 8 jours à compter de la présente, nous serons contraints d'engager les voies de droit à notre disposition pour recouvrer cette créance.</p>\n    <p>Cordialement,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n</div>\n        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n"
+"    <p>Malgré nos relances, les factures suivantes demeurent impayées. Le présent courrier vaut mise en demeure de payer le montant ci-dessous.</p>\n"
+"    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"        <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n"
+"        </tr>\n"
+"        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n"
+"            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>Les avoirs et règlements suivants en votre faveur sont déduits :</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Montant</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Avoir</t><t t-else=\"\">Règlement</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net à payer : <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">Les factures sont jointes à ce message.</p>\n"
+"    <p>À défaut de paiement dans un délai de 8 jours à compter de la présente, nous serons contraints d'engager les voies de droit à notre disposition pour recouvrer cette créance.</p>\n"
+"    <p>Cordialement,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
 
 #. module: algharb_collection_ma
 #: model:mail.template,body_html:algharb_collection_ma.mail_template_payment_reminder_1
@@ -97,11 +210,69 @@ msgid ""
 "        </tr>\n"
 "    </table>\n"
 "    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>The following credits in your favour are deducted:</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Amount</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Credit note</t><t t-else=\"\">Payment</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net amount to pay: <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">The invoices are attached to this email.</p>\n"
 "    <p>Thank you for settling this amount at your earliest convenience.</p>\n"
-"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"    <p>Best regards,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
 "</div>\n"
 "        "
-msgstr "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n    <p>Nous nous permettons de vous rappeler que les factures suivantes ont dépassé leur échéance. Si vous les avez déjà réglées, merci de ne pas tenir compte de ce message.</p>\n    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n        <tr style=\"border-bottom: 1px solid #ccc;\">\n            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n            <th style=\"text-align: start; padding: 4px;\">Date</th>\n            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n        </tr>\n        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n        </tr>\n    </table>\n    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n    <p>Merci de bien vouloir régler ce montant dans les meilleurs délais.</p>\n    <p>Cordialement,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n</div>\n        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n"
+"    <p>Nous nous permettons de vous rappeler que les factures suivantes ont dépassé leur échéance. Si vous les avez déjà réglées, merci de ne pas tenir compte de ce message.</p>\n"
+"    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"        <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n"
+"        </tr>\n"
+"        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n"
+"            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>Les avoirs et règlements suivants en votre faveur sont déduits :</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Montant</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Avoir</t><t t-else=\"\">Règlement</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net à payer : <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">Les factures sont jointes à ce message.</p>\n"
+"    <p>Merci de bien vouloir régler ce montant dans les meilleurs délais.</p>\n"
+"    <p>Cordialement,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
 
 #. module: algharb_collection_ma
 #. odoo-python
@@ -114,6 +285,38 @@ msgstr "Une relance a déjà été envoyée à ce client aujourd'hui."
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Add an email address to this customer first."
 msgstr "Ajoutez d'abord une adresse e-mail à ce client."
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__amount
+msgid "Amount Claimed"
+msgstr "Montant réclamé"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_attach_pdf
+msgid "Attach Invoice PDFs to Reminders"
+msgstr "Joindre les factures PDF aux relances"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__auto
+msgid "Automatic"
+msgstr "Automatique"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_auto
+msgid "Automatic Payment Reminders"
+msgstr "Relances automatiques"
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Automatic payment reminder (level %(level)s) emailed to %(email)s."
+msgstr ""
+"Relance automatique (niveau %(level)s) envoyée par e-mail à %(email)s."
+
+#. module: algharb_collection_ma
+#: model:ir.actions.server,name:algharb_collection_ma.ir_cron_payment_reminders_ir_actions_server
+msgid "Collection: automatic payment reminders"
+msgstr "Recouvrement : relances automatiques"
 
 #. module: algharb_collection_ma
 #: model:ir.model,name:algharb_collection_ma.model_res_company
@@ -141,6 +344,11 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__credits
+msgid "Credits Deducted"
+msgstr "Avoirs déduits"
+
+#. module: algharb_collection_ma
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__currency_id
 msgid "Currency"
 msgstr "Devise"
@@ -165,9 +373,20 @@ msgstr "Nom d'affichage"
 
 #. module: algharb_collection_ma
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__email
-#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__mail_id
 msgid "Email"
 msgstr "E-mail"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__mail_id
+msgid "Email Message"
+msgstr "Message e-mail"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_res_company__algharb_reminder_auto
+msgid ""
+"Every morning, email each customer the reminder now due, in the customer's "
+"language."
+msgstr "Chaque matin, envoyer à chaque client la relance due, dans sa langue."
 
 #. module: algharb_collection_ma
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_days_2
@@ -191,8 +410,12 @@ msgstr "Mise en demeure"
 
 #. module: algharb_collection_ma
 #: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_3
-msgid "Formal notice to pay - {{ user.company_id.name }}"
-msgstr "Mise en demeure de payer - {{ user.company_id.name }}"
+msgid ""
+"Formal notice to pay - {{ ctx.get('algharb_company') or user.company_id.name"
+" }}"
+msgstr ""
+"Mise en demeure de payer - {{ ctx.get('algharb_company') or "
+"user.company_id.name }}"
 
 #. module: algharb_collection_ma
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_days_1
@@ -211,6 +434,11 @@ msgstr "Relance amiable"
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_res_partner__id
 msgid "ID"
 msgstr "ID"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__pdf_count
+msgid "Invoice PDFs"
+msgstr "Factures PDF"
 
 #. module: algharb_collection_ma
 #. odoo-python
@@ -259,25 +487,46 @@ msgstr "Niveau"
 #. odoo-python
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Only accounting administrators can change the reminder calendar."
-msgstr "Seuls les administrateurs comptables peuvent modifier le calendrier des relances."
+msgstr ""
+"Seuls les administrateurs comptables peuvent modifier le calendrier des "
+"relances."
 
 #. module: algharb_collection_ma
 #. odoo-python
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Only billing users can send payment reminders."
-msgstr "Seuls les utilisateurs de la facturation peuvent envoyer des relances."
+msgstr ""
+"Seuls les utilisateurs de la facturation peuvent envoyer des relances."
 
 #. module: algharb_collection_ma
-#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__amount
-msgid "Overdue Amount"
-msgstr "Montant échu"
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid ""
+"Open credit notes and payments already cover the overdue amount: match them "
+"with the invoices first."
+msgstr ""
+"Les avoirs et règlements non lettrés couvrent déjà le montant échu : "
+"lettrez-les d'abord avec les factures."
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_algharb_collection_reminder__credits
+msgid "Open credit notes and payments not yet matched."
+msgstr "Avoirs et règlements pas encore lettrés."
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_algharb_collection_reminder__amount
+msgid "Overdue invoices less the customer's open credits."
+msgstr "Factures échues moins les avoirs ouverts du client."
 
 #. module: algharb_collection_ma
 #: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_1
 #: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_2
 #: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_3
-msgid "Overdue invoices reminder sent from the collection screen"
-msgstr "Relance des factures échues envoyée depuis l'écran de recouvrement"
+msgid ""
+"Overdue invoices reminder, sent from the collection screen or every morning"
+msgstr ""
+"Relance des factures échues, envoyée depuis l'écran de recouvrement ou "
+"chaque matin"
 
 #. module: algharb_collection_ma
 #: model:ir.actions.act_window,name:algharb_collection_ma.action_collection_reminder
@@ -308,8 +557,11 @@ msgstr "Relance (niveau 3)"
 
 #. module: algharb_collection_ma
 #: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_1
-msgid "Payment reminder - {{ user.company_id.name }}"
-msgstr "Rappel de paiement - {{ user.company_id.name }}"
+msgid ""
+"Payment reminder - {{ ctx.get('algharb_company') or user.company_id.name }}"
+msgstr ""
+"Rappel de paiement - {{ ctx.get('algharb_company') or user.company_id.name "
+"}}"
 
 #. module: algharb_collection_ma
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_account_bank_statement_line__algharb_promise_note
@@ -334,12 +586,18 @@ msgstr "Niveau de relance"
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 #: code:addons/algharb_collection_ma/models/res_company.py:0
 msgid "Reminder days must be three increasing numbers, the first at least 1."
-msgstr "Les jours de relance doivent être trois nombres croissants, le premier au moins égal à 1."
+msgstr ""
+"Les jours de relance doivent être trois nombres croissants, le premier au "
+"moins égal à 1."
 
 #. module: algharb_collection_ma
 #: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_2
-msgid "Second reminder: overdue invoices - {{ user.company_id.name }}"
-msgstr "Deuxième relance : factures échues - {{ user.company_id.name }}"
+msgid ""
+"Second reminder: overdue invoices - {{ ctx.get('algharb_company') or "
+"user.company_id.name }}"
+msgstr ""
+"Deuxième relance : factures échues - {{ ctx.get('algharb_company') or "
+"user.company_id.name }}"
 
 #. module: algharb_collection_ma
 #: model_terms:ir.ui.view,arch_db:algharb_collection_ma.view_collection_reminder_list
@@ -352,10 +610,16 @@ msgid "Sent On"
 msgstr "Envoyée le"
 
 #. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_algharb_collection_reminder__auto
+msgid "Sent by the daily run, not by a user."
+msgstr "Envoyée par l'exécution quotidienne, pas par un utilisateur."
+
+#. module: algharb_collection_ma
 #. odoo-python
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "The promised date must be between today and four months from now."
-msgstr "La date promise doit être comprise entre aujourd'hui et dans quatre mois."
+msgstr ""
+"La date promise doit être comprise entre aujourd'hui et dans quatre mois."
 
 #. module: algharb_collection_ma
 #. odoo-python
@@ -368,3 +632,8 @@ msgstr "Ce client n'a aucune facture échue."
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Unknown reminder level."
 msgstr "Niveau de relance inconnu."
+
+#. module: algharb_collection_ma
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Accounts Receivable"
+msgstr "Service recouvrement"

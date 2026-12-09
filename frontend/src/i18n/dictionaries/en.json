@@ -1720,7 +1720,7 @@
       "sent": "Reminder queued for sending by email.",
       "promise": "Payment promise saved: no reminder for this invoice until that date.",
       "promiseCleared": "Payment promise removed.",
-      "calendar": "Reminder calendar saved."
+      "calendar": "Reminder settings saved."
     },
     "customersTitle": "Customers with open invoices",
     "toRemind": "{n} of {total} to remind",
@@ -1736,7 +1736,7 @@
     "waiting": "Wait",
     "nothing": "Nothing to do",
     "noEmail": "No email address",
-    "disclaimer": "Reminders list overdue customer invoices only; open credit notes and unapplied payments are not deducted. Emails are queued and sent by the mail server set up in Odoo.",
+    "disclaimer": "Open credit notes and payments not yet matched are deducted from the amount claimed. Emails are queued and sent by the mail server set up in Odoo.",
     "back": "Back to collection",
     "notFound": "This customer was not found.",
     "langs": {
@@ -1778,6 +1778,34 @@
     "promiseNote": "Note",
     "savePromise": "Save",
     "notDue": "Not due",
-    "daysLate": "{n} days late"
+    "daysLate": "{n} days late",
+    "creditsLabel": "Credits",
+    "netShort": "net",
+    "coveredByCredits": "Covered by credits",
+    "netLabel": "Net to claim",
+    "creditsTitle": "Credits in the customer's favour",
+    "creditsHelp": "Open credit notes and payments not yet matched with an invoice. They are deducted from the amount claimed and listed in the reminder; match them in Accounting to close the invoices.",
+    "document": "Document",
+    "date": "Date",
+    "amount": "Amount",
+    "creditKinds": {
+      "refund": "Credit note",
+      "payment": "Payment"
+    },
+    "coveredHelp": "The customer's credits cover the overdue amount: match them with the invoices instead of sending a reminder.",
+    "netClaim": "The reminder claims {amount}, after deducting the customer's credits.",
+    "pdfOn": "The invoice PDFs are attached to the email.",
+    "pdfOff": "Invoice PDFs are not attached.",
+    "autoOnHelp": "Automatic reminders are on: this customer is reminded every morning when a level is due.",
+    "autoBadge": "Automatic",
+    "autoUser": "the daily run",
+    "creditsDeducted": "{amount} of credits deducted",
+    "pdfCount": "{n} PDF",
+    "autoLabel": "Send reminders automatically",
+    "autoHelp": "Every morning, each customer with an email address gets the reminder now due, in their language, signed by the company.",
+    "pdfLabel": "Attach invoice PDFs",
+    "pdfHelp": "Each overdue invoice is attached to the email as a PDF.",
+    "autoOn": "Automatic reminders on",
+    "autoOff": "Reminders are sent by hand."
   }
 }

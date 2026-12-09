@@ -53,6 +53,7 @@ async function Overview({ dict, locale }: { dict: Dictionary; locale: Locale }) 
             <p className="text-sm text-ink-500">
               {t.totalLabel} <strong className="text-ink-900">{money(data.totals.total)}</strong>
               {" · "}{t.overdueLabel} <strong className="text-danger-700">{money(data.totals.overdue)}</strong>
+              {data.totals.credits > 0 && <>{" · "}{t.creditsLabel} <strong className="text-success-700">{money(data.totals.credits)}</strong></>}
             </p>
           </div>
           <div className="grid grid-cols-5 gap-3">
@@ -69,11 +70,14 @@ async function Overview({ dict, locale }: { dict: Dictionary; locale: Locale }) 
           </div>
         </Card>
         <Card>
-          {data.can_configure ? <CalendarForm t={t} locale={locale} days={data.level_days} /> : (
+          {data.can_configure ? (
+            <CalendarForm t={t} locale={locale} days={data.level_days} auto={data.auto} attachPdf={data.attach_pdf} />
+          ) : (
             <>
               <h2 className="mb-2 font-semibold">{t.calendarTitle}</h2>
               <p className="text-sm text-ink-500">{t.calendarRead.replace("{d1}", String(data.level_days[0]))
                 .replace("{d2}", String(data.level_days[1])).replace("{d3}", String(data.level_days[2]))}</p>
+              <p className="mt-2 text-sm text-ink-500">{data.auto ? t.autoOn : t.autoOff}</p>
             </>
           )}
         </Card>
@@ -82,6 +86,7 @@ async function Overview({ dict, locale }: { dict: Dictionary; locale: Locale }) 
       <Card className="p-0">
         <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 pt-5">
           <h2 className="font-semibold">{t.customersTitle}</h2>
+          {data.auto && <Badge tone="brand">{t.autoOn}</Badge>}
           <p className="text-sm text-ink-500">{t.toRemind.replace("{n}", String(data.to_remind)).replace("{total}", String(data.count))}</p>
         </div>
         {data.customers.length === 0 ? (
@@ -94,6 +99,7 @@ async function Overview({ dict, locale }: { dict: Dictionary; locale: Locale }) 
                   <th className="px-4 py-3 text-start font-medium">{t.customer}</th>
                   <th className="px-4 py-3 text-end font-medium">{t.totalLabel}</th>
                   <th className="px-4 py-3 text-end font-medium">{t.overdueLabel}</th>
+                  <th className="px-4 py-3 text-end font-medium">{t.creditsLabel}</th>
                   <th className="px-4 py-3 text-end font-medium">{t.oldest}</th>
                   <th className="px-4 py-3 text-start font-medium">{t.lastReminder}</th>
                   <th className="px-4 py-3 text-start font-medium">{t.nextStep}</th>
@@ -108,6 +114,10 @@ async function Overview({ dict, locale }: { dict: Dictionary; locale: Locale }) 
                     </td>
                     <td className="px-4 py-3 text-end tabular-nums">{money(c.total)}</td>
                     <td className="px-4 py-3 text-end font-semibold tabular-nums">{money(c.overdue)}</td>
+                    <td className="px-4 py-3 text-end tabular-nums">
+                      {c.credits ? <><span className="text-success-700">−{money(c.credits)}</span>
+                        <span className="block text-xs text-ink-500">{t.netShort} {money(c.net_overdue)}</span></> : "—"}
+                    </td>
                     <td className="px-4 py-3 text-end tabular-nums">{c.oldest_days ? t.daysShort.replace("{n}", String(c.oldest_days)) : "—"}</td>
                     <td className="px-4 py-3">
                       <LevelBadge t={t} level={c.level} />
@@ -119,7 +129,9 @@ async function Overview({ dict, locale }: { dict: Dictionary; locale: Locale }) 
                           <Link href={`/${locale}/collection/${c.id}`} className="whitespace-nowrap text-sm font-semibold text-danger-700 hover:underline">
                             {t.sendLevel.replace("{level}", t.levels[String(c.suggested_level) as "1" | "2" | "3"])}
                           </Link>
-                        ) : <span className="text-xs text-ink-500">{c.overdue ? t.waiting : t.nothing}</span>}
+                        ) : <span className="text-xs text-ink-500">
+                          {c.overdue && c.credits && !c.net_overdue ? t.coveredByCredits : c.overdue ? t.waiting : t.nothing}
+                        </span>}
                       {c.suggested_level && !c.email && <span className="block text-xs text-warning-700">{t.noEmail}</span>}
                     </td>
                   </tr>

@@ -2,7 +2,8 @@ import unittest
 from datetime import date
 from decimal import Decimal as D
 
-from ..lib.collection import CollectionError, ageing, bucket, check_level_days, next_level, promise_is_valid
+from ..lib.collection import (CollectionError, ageing, bucket, check_level_days, customer_level, net_overdue, next_level,
+                              promise_is_valid)
 
 TODAY = date(2026, 12, 9)
 
@@ -49,6 +50,20 @@ class TestLevels(unittest.TestCase):
         self.assertTrue(promise_is_valid(date(2026, 12, 20), TODAY))
         self.assertFalse(promise_is_valid(date(2026, 12, 1), TODAY))
         self.assertFalse(promise_is_valid(date(2027, 6, 1), TODAY))
+
+
+class TestCredits(unittest.TestCase):
+    def test_net_overdue(self):
+        self.assertEqual(net_overdue(1500, 400), D("1100"))
+        self.assertEqual(net_overdue(1500, 2000), D("0"))
+        self.assertEqual(net_overdue("99.99", 0), D("99.99"))
+
+    def test_customer_level(self):
+        self.assertEqual(customer_level([None, 1, 2], 1500), 2)
+        self.assertEqual(customer_level([1, None], 1500, 400), 1)
+        self.assertIsNone(customer_level([1, 2], 1500, 1500))  # a credit note covers it all
+        self.assertIsNone(customer_level([None, None], 1500))
+        self.assertIsNone(customer_level([], 0))
 
 
 if __name__ == "__main__":

@@ -64,7 +64,11 @@ async function CustomerView({ dict, locale, params }: { dict: Dictionary; locale
             <div><dt className="text-xs text-ink-500">{t.totalLabel}</dt><dd className="text-lg font-bold tabular-nums">{money(c.total)}</dd></div>
             <div><dt className="text-xs text-ink-500">{t.overdueLabel}</dt><dd className="text-lg font-bold tabular-nums text-danger-700">{money(c.overdue)}</dd></div>
             <div><dt className="text-xs text-ink-500">{t.oldest}</dt><dd className="text-lg font-bold tabular-nums">{c.oldest_days ? t.daysShort.replace("{n}", String(c.oldest_days)) : "—"}</dd></div>
-            <div><dt className="text-xs text-ink-500">{t.buckets.d90_plus}</dt><dd className="text-lg font-bold tabular-nums">{money(c.buckets.d90_plus)}</dd></div>
+            {c.credits > 0 ? (
+              <div><dt className="text-xs text-ink-500">{t.netLabel}</dt><dd className="text-lg font-bold tabular-nums">{money(c.net_overdue)}</dd></div>
+            ) : (
+              <div><dt className="text-xs text-ink-500">{t.buckets.d90_plus}</dt><dd className="text-lg font-bold tabular-nums">{money(c.buckets.d90_plus)}</dd></div>
+            )}
           </dl>
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             {BUCKETS.filter((b) => c.buckets[b]).map((b) => (
@@ -116,6 +120,39 @@ async function CustomerView({ dict, locale, params }: { dict: Dictionary; locale
             </div>
           )}
         </Card>
+
+        {c.credit_lines.length > 0 && (
+          <Card className="p-0">
+            <h2 className="px-5 pt-5 font-semibold">{t.creditsTitle}</h2>
+            <p className="px-5 pb-3 text-xs text-ink-500">{t.creditsHelp}</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-xs text-ink-500">
+                  <tr className="border-y border-sand-200">
+                    <th className="px-4 py-3 text-start font-medium">{t.document}</th>
+                    <th className="px-4 py-3 text-start font-medium">{t.date}</th>
+                    <th className="px-4 py-3 text-end font-medium">{t.amount}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.credit_lines.map((l) => (
+                    <tr key={`${l.id}-${l.date}`} className="border-b border-sand-200 last:border-0">
+                      <td className="px-4 py-3">
+                        <Badge tone={l.kind === "refund" ? "brand" : "success"}>{t.creditKinds[l.kind]}</Badge>{" "}
+                        {l.kind === "refund" ? (
+                          <Link href={`/${locale}/invoices/${l.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{l.name}</bdi></Link>
+                        ) : <bdi className="font-medium">{l.name}</bdi>}
+                        {l.ref && <span className="block text-xs text-ink-500"><bdi>{l.ref}</bdi></span>}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">{formatDate(l.date, locale)}</td>
+                      <td className="px-4 py-3 text-end font-semibold tabular-nums text-success-700">−{money(l.amount)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        )}
       </div>
 
       <div className="flex flex-col gap-6">
@@ -123,8 +160,13 @@ async function CustomerView({ dict, locale, params }: { dict: Dictionary; locale
           <Card>
             <h2 className="mb-1 font-semibold">{t.sendTitle}</h2>
             <p className="mb-3 text-xs text-ink-500">
-              {c.suggested_level ? t.suggested.replace("{level}", t.levels[String(c.suggested_level) as "1" | "2" | "3"]) : t.noSuggestion}
+              {c.suggested_level ? t.suggested.replace("{level}", t.levels[String(c.suggested_level) as "1" | "2" | "3"])
+                : c.credits > 0 && !c.net_overdue ? t.coveredHelp : t.noSuggestion}
             </p>
+            {c.credits > 0 && c.net_overdue > 0 && (
+              <p className="mb-3 rounded-xl bg-sand-100 px-3 py-2 text-xs">{t.netClaim.replace("{amount}", formatMAD(c.net_overdue, locale))}</p>
+            )}
+            <p className="mb-3 text-xs text-ink-500">{c.attach_pdf ? t.pdfOn : t.pdfOff}{c.auto && ` ${t.autoOnHelp}`}</p>
             {c.email ? <SendForm t={t} locale={locale} id={c.id} suggested={c.suggested_level} lastLevel={lastLevel} email={c.email} />
               : <p className="rounded-xl bg-warning-100 px-3 py-2 text-sm text-warning-700">{t.noEmailHelp}</p>}
           </Card>
@@ -136,11 +178,16 @@ async function CustomerView({ dict, locale, params }: { dict: Dictionary; locale
               {c.reminders.map((r) => (
                 <li key={r.id} className="border-t border-sand-200 pt-3 first:border-0 first:pt-0">
                   <div className="flex items-center justify-between gap-2">
-                    <LevelBadge t={t} level={r.level} />
+                    <span className="flex flex-wrap items-center gap-1.5">
+                      <LevelBadge t={t} level={r.level} />
+                      {r.auto && <Badge tone="neutral">{t.autoBadge}</Badge>}
+                    </span>
                     <span className="text-xs text-ink-500">{formatDate(r.date.slice(0, 10), locale)}</span>
                   </div>
                   <p className="mt-1 text-xs text-ink-500">
-                    {t.historyLine.replace("{amount}", formatMAD(r.amount, locale)).replace("{n}", String(r.invoices.length)).replace("{user}", r.user)}
+                    {t.historyLine.replace("{amount}", formatMAD(r.amount, locale)).replace("{n}", String(r.invoices.length)).replace("{user}", r.auto ? t.autoUser : r.user)}
+                    {r.credits > 0 && ` · ${t.creditsDeducted.replace("{amount}", formatMAD(r.credits, locale))}`}
+                    {r.pdf > 0 && ` · ${t.pdfCount.replace("{n}", String(r.pdf))}`}
                   </p>
                   <p className="text-xs text-ink-500" dir="ltr">{r.email} · {t.mailStates[r.state as keyof typeof t.mailStates] ?? r.state}</p>
                 </li>

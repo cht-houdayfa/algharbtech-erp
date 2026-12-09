@@ -1720,7 +1720,7 @@
       "sent": "Relance mise en file d'envoi par e-mail.",
       "promise": "Promesse de paiement enregistrée : pas de relance pour cette facture jusqu'à cette date.",
       "promiseCleared": "Promesse de paiement retirée.",
-      "calendar": "Calendrier des relances enregistré."
+      "calendar": "Paramètres des relances enregistrés."
     },
     "customersTitle": "Clients avec factures ouvertes",
     "toRemind": "{n} sur {total} à relancer",
@@ -1736,7 +1736,7 @@
     "waiting": "Attendre",
     "nothing": "Rien à faire",
     "noEmail": "Pas d'adresse e-mail",
-    "disclaimer": "Les relances ne listent que les factures clients échues ; les avoirs ouverts et les paiements non lettrés ne sont pas déduits. Les e-mails sont mis en file et envoyés par le serveur de messagerie configuré dans Odoo.",
+    "disclaimer": "Les avoirs ouverts et les règlements non lettrés sont déduits du montant réclamé. Les e-mails sont mis en file d'attente et envoyés par le serveur de messagerie configuré dans Odoo.",
     "back": "Retour au recouvrement",
     "notFound": "Ce client est introuvable.",
     "langs": {
@@ -1778,6 +1778,34 @@
     "promiseNote": "Note",
     "savePromise": "Enregistrer",
     "notDue": "Non échue",
-    "daysLate": "{n} jours de retard"
+    "daysLate": "{n} jours de retard",
+    "creditsLabel": "Avoirs",
+    "netShort": "net",
+    "coveredByCredits": "Couvert par les avoirs",
+    "netLabel": "Net à réclamer",
+    "creditsTitle": "Avoirs en faveur du client",
+    "creditsHelp": "Avoirs ouverts et règlements pas encore lettrés avec une facture. Ils sont déduits du montant réclamé et listés dans la relance ; lettrez-les en comptabilité pour solder les factures.",
+    "document": "Document",
+    "date": "Date",
+    "amount": "Montant",
+    "creditKinds": {
+      "refund": "Avoir",
+      "payment": "Règlement"
+    },
+    "coveredHelp": "Les avoirs du client couvrent le montant échu : lettrez-les avec les factures au lieu d'envoyer une relance.",
+    "netClaim": "La relance réclame {amount}, après déduction des avoirs du client.",
+    "pdfOn": "Les factures PDF sont jointes à l'e-mail.",
+    "pdfOff": "Les factures PDF ne sont pas jointes.",
+    "autoOnHelp": "Relances automatiques activées : ce client est relancé chaque matin quand un niveau est dû.",
+    "autoBadge": "Automatique",
+    "autoUser": "l'envoi quotidien",
+    "creditsDeducted": "{amount} d'avoirs déduits",
+    "pdfCount": "{n} PDF",
+    "autoLabel": "Envoyer les relances automatiquement",
+    "autoHelp": "Chaque matin, chaque client ayant une adresse e-mail reçoit la relance due, dans sa langue, signée par la société.",
+    "pdfLabel": "Joindre les factures PDF",
+    "pdfHelp": "Chaque facture échue est jointe à l'e-mail en PDF.",
+    "autoOn": "Relances automatiques activées",
+    "autoOff": "Les relances sont envoyées à la main."
   }
 }

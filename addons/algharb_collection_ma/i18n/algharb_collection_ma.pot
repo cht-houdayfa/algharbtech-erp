@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 07:03+0000\n"
-"PO-Revision-Date: 2026-12-09 07:03+0000\n"
+"POT-Creation-Date: 2026-12-09 07:39+0000\n"
+"PO-Revision-Date: 2026-12-09 07:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -38,8 +38,25 @@ msgid ""
 "        </tr>\n"
 "    </table>\n"
 "    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>The following credits in your favour are deducted:</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Amount</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Credit note</t><t t-else=\"\">Payment</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net amount to pay: <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">The invoices are attached to this email.</p>\n"
 "    <p>Please settle this amount within 8 days or contact us to agree on a payment date.</p>\n"
-"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"    <p>Best regards,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
 "</div>\n"
 "        "
 msgstr ""
@@ -67,8 +84,25 @@ msgid ""
 "        </tr>\n"
 "    </table>\n"
 "    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>The following credits in your favour are deducted:</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Amount</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Credit note</t><t t-else=\"\">Payment</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net amount to pay: <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">The invoices are attached to this email.</p>\n"
 "    <p>Without payment within 8 days of this notice, we will be obliged to take the legal steps available to us to recover this debt.</p>\n"
-"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"    <p>Best regards,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
 "</div>\n"
 "        "
 msgstr ""
@@ -96,8 +130,25 @@ msgid ""
 "        </tr>\n"
 "    </table>\n"
 "    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <t t-if=\"ctx.get('algharb_credits')\">\n"
+"        <p>The following credits in your favour are deducted:</p>\n"
+"        <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"            <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"                <th style=\"text-align: start; padding: 4px;\">Document</th>\n"
+"                <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"                <th style=\"text-align: end; padding: 4px;\">Amount</th>\n"
+"            </tr>\n"
+"            <tr t-foreach=\"ctx.get('algharb_credits')\" t-as=\"credit\" style=\"border-bottom: 1px solid #eee;\">\n"
+"                <td style=\"padding: 4px;\"><t t-if=\"credit['refund']\">Credit note</t><t t-else=\"\">Payment</t> <t t-out=\"credit['name']\"/></td>\n"
+"                <td style=\"padding: 4px;\" t-out=\"credit['date']\"/>\n"
+"                <td style=\"text-align: end; padding: 4px;\">- <t t-out=\"credit['amount']\"/></td>\n"
+"            </tr>\n"
+"        </table>\n"
+"        <p><strong>Net amount to pay: <t t-out=\"ctx.get('algharb_net') or ''\"/></strong></p>\n"
+"    </t>\n"
+"    <p t-if=\"ctx.get('algharb_attached')\">The invoices are attached to this email.</p>\n"
 "    <p>Thank you for settling this amount at your earliest convenience.</p>\n"
-"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"    <p>Best regards,<br/><t t-out=\"ctx.get('algharb_signature') or user.name or ''\"/><br/><t t-out=\"ctx.get('algharb_company') or user.company_id.name or ''\"/></p>\n"
 "</div>\n"
 "        "
 msgstr ""
@@ -112,6 +163,37 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Add an email address to this customer first."
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__amount
+msgid "Amount Claimed"
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_attach_pdf
+msgid "Attach Invoice PDFs to Reminders"
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__auto
+msgid "Automatic"
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_auto
+msgid "Automatic Payment Reminders"
+msgstr ""
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Automatic payment reminder (level %(level)s) emailed to %(email)s."
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.actions.server,name:algharb_collection_ma.ir_cron_payment_reminders_ir_actions_server
+msgid "Collection: automatic payment reminders"
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -140,6 +222,11 @@ msgid "Created on"
 msgstr ""
 
 #. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__credits
+msgid "Credits Deducted"
+msgstr ""
+
+#. module: algharb_collection_ma
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__currency_id
 msgid "Currency"
 msgstr ""
@@ -164,8 +251,19 @@ msgstr ""
 
 #. module: algharb_collection_ma
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__email
-#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__mail_id
 msgid "Email"
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__mail_id
+msgid "Email Message"
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_res_company__algharb_reminder_auto
+msgid ""
+"Every morning, email each customer the reminder now due, in the customer's "
+"language."
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -190,7 +288,9 @@ msgstr ""
 
 #. module: algharb_collection_ma
 #: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_3
-msgid "Formal notice to pay - {{ user.company_id.name }}"
+msgid ""
+"Formal notice to pay - {{ ctx.get('algharb_company') or user.company_id.name"
+" }}"
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -209,6 +309,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__id
 #: model:ir.model.fields,field_description:algharb_collection_ma.field_res_partner__id
 msgid "ID"
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__pdf_count
+msgid "Invoice PDFs"
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -267,15 +372,29 @@ msgid "Only billing users can send payment reminders."
 msgstr ""
 
 #. module: algharb_collection_ma
-#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__amount
-msgid "Overdue Amount"
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid ""
+"Open credit notes and payments already cover the overdue amount: match them "
+"with the invoices first."
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_algharb_collection_reminder__credits
+msgid "Open credit notes and payments not yet matched."
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_algharb_collection_reminder__amount
+msgid "Overdue invoices less the customer's open credits."
 msgstr ""
 
 #. module: algharb_collection_ma
 #: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_1
 #: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_2
 #: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_3
-msgid "Overdue invoices reminder sent from the collection screen"
+msgid ""
+"Overdue invoices reminder, sent from the collection screen or every morning"
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -307,7 +426,8 @@ msgstr ""
 
 #. module: algharb_collection_ma
 #: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_1
-msgid "Payment reminder - {{ user.company_id.name }}"
+msgid ""
+"Payment reminder - {{ ctx.get('algharb_company') or user.company_id.name }}"
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -337,7 +457,9 @@ msgstr ""
 
 #. module: algharb_collection_ma
 #: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_2
-msgid "Second reminder: overdue invoices - {{ user.company_id.name }}"
+msgid ""
+"Second reminder: overdue invoices - {{ ctx.get('algharb_company') or "
+"user.company_id.name }}"
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -348,6 +470,11 @@ msgstr ""
 #. module: algharb_collection_ma
 #: model_terms:ir.ui.view,arch_db:algharb_collection_ma.view_collection_reminder_list
 msgid "Sent On"
+msgstr ""
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_algharb_collection_reminder__auto
+msgid "Sent by the daily run, not by a user."
 msgstr ""
 
 #. module: algharb_collection_ma
@@ -366,4 +493,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Unknown reminder level."
+msgstr ""
+
+#. module: algharb_collection_ma
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Accounts Receivable"
 msgstr ""
