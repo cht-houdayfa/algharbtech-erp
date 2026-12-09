@@ -6,11 +6,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:59+0000\n"
-"PO-Revision-Date: 2026-12-07 10:59+0000\n"
+"POT-Creation-Date: 2026-12-09 11:19+0000\n"
+"PO-Revision-Date: 2026-12-09 11:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -18,8 +17,9 @@ msgstr ""
 
 #. module: algharb_stock_ma
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_product_product__display_name
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__display_name
 msgid "Display Name"
-msgstr "الاسم المعروض"
+msgstr "اسم العرض"
 
 #. module: algharb_stock_ma
 #. odoo-python
@@ -28,9 +28,16 @@ msgid "Enter the product name."
 msgstr "أدخل اسم المادة."
 
 #. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Enter the quantity of at least one line."
+msgstr "أدخل كمية سطر واحد على الأقل."
+
+#. module: algharb_stock_ma
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_product_product__id
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__id
 msgid "ID"
-msgstr "المعرف"
+msgstr "المُعرف"
 
 #. module: algharb_stock_ma
 #. odoo-python
@@ -45,9 +52,34 @@ msgid "Only inventory users can adjust stock."
 msgstr "لا يعدّل المخزون إلا مستخدمو المخزون."
 
 #. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only inventory users can cancel an operation."
+msgstr "يمكن لمستخدمي المخزون فقط إلغاء عملية."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only receipts and deliveries are handled here."
+msgstr "تُعالج هنا الاستلامات والتسليمات فقط."
+
+#. module: algharb_stock_ma
 #: model:ir.model,name:algharb_stock_ma.model_product_product
 msgid "Product Variant"
 msgstr "متغير المنتج"
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Products tracked by lot or serial number are validated in Odoo."
+msgstr ""
+"المنتجات المتتبَّعة بالحصة أو الرقم التسلسلي تتم المصادقة عليها في Odoo."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Quantities must be positive numbers."
+msgstr "يجب أن تكون الكميات أرقاماً موجبة."
 
 #. module: algharb_stock_ma
 #. odoo-python
@@ -60,3 +92,26 @@ msgstr "المخزون غير متتبَّع للمادة %s."
 #: code:addons/algharb_stock_ma/models/product_product.py:0
 msgid "The counted quantity cannot be negative."
 msgstr "لا يمكن أن تكون الكمية المعدودة سالبة."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "The operation could not be validated: open it in Odoo."
+msgstr "تعذرت المصادقة على العملية: افتحها في Odoo."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "This line is not part of the operation."
+msgstr "هذا السطر ليس جزءاً من العملية."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "This operation is already validated or cancelled."
+msgstr "هذه العملية مُصادق عليها أو ملغاة مسبقاً."
+
+#. module: algharb_stock_ma
+#: model:ir.model,name:algharb_stock_ma.model_stock_picking
+msgid "Transfer"
+msgstr "تحويل"

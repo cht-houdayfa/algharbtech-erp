@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { InventoryTabs } from "@/components/inventory-tabs";
 import { Shell } from "@/components/shell";
 import { Badge, Card, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
@@ -20,6 +21,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Se
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <Shell locale={locale} dict={dict} active="inventory" path="/inventory">
+      <InventoryTabs dict={dict} locale={locale} active="products" />
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-2xl font-bold">{dict.stock.title}</h1>
         <Link href={`/${locale}/inventory/new`} className="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">

@@ -1,1 +1,1 @@
-from . import test_stock_api
+from . import test_picking_api, test_stock_api
