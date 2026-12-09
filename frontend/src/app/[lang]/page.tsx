@@ -5,7 +5,9 @@ import { Shell } from "@/components/shell";
 import { Badge, Card, type Tone } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { getDashboard, upcomingDeadlines } from "@/lib/data";
+import { getDashboard, getObligations } from "@/lib/data";
+import type { Obligation, ObligationStatus } from "@/lib/obligations";
+import { monthLabel } from "@/lib/payroll-query";
 import { formatDate, formatMAD } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { redirect } from "next/navigation";
@@ -50,9 +52,12 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
   await connection();
   const d = dict.dashboard;
   const session = odooConfigured() ? await requireSession(locale) : null;
-  let data;
+  let data, obligations;
   try {
-    data = await getDashboard(locale, session?.key ?? null);
+    [data, obligations] = await Promise.all([
+      getDashboard(locale, session?.key ?? null),
+      getObligations(locale, session?.key ?? null),
+    ]);
   } catch (e) {
     // Key revoked or expired on the Odoo side: sign in again.
     if (e instanceof OdooError && e.status === 401) redirect(`/${locale}/login`);
@@ -61,17 +66,11 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
     }
     throw e;
   }
-  const due = upcomingDeadlines();
   const kpis = [
     { label: d.kpis.revenue, value: formatMAD(data.revenue, locale) },
     { label: d.kpis.receivables, value: formatMAD(data.receivables, locale) },
     { label: d.kpis.vatDue, value: formatMAD(data.outputVat, locale) },
     { label: d.kpis.employees, value: String(data.employees) },
-  ];
-  const deadlines = [
-    { label: d.deadlineItems.cnss, date: due.cnss },
-    { label: d.deadlineItems.ir, date: due.ir },
-    { label: d.deadlineItems.vat, date: due.vat },
   ];
 
   return (
@@ -123,17 +122,7 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
         </Card>
 
         <div className="flex flex-col gap-6">
-          <Card>
-            <h2 className="mb-3 font-semibold">{d.deadlines}</h2>
-            <ul className="flex flex-col gap-3 text-sm">
-              {deadlines.map((x) => (
-                <li key={x.label} className="flex items-center justify-between gap-3">
-                  <span>{x.label}</span>
-                  <Badge tone="warning">{formatDate(x.date, locale)}</Badge>
-                </li>
-              ))}
-            </ul>
-          </Card>
+          <ObligationsCard d={d} locale={locale} items={obligations} />
           <Card className="bg-brand-50 ring-brand-100">
             <h2 className="font-semibold text-brand-900">{d.einvoice.title}</h2>
             <p className="mt-2 text-sm text-brand-700">{d.einvoice.body}</p>
@@ -141,5 +130,49 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
         </div>
       </div>
     </>
+  );
+}
+
+const obligationTone: Record<ObligationStatus, Tone> = { done: "success", todo: "warning", overdue: "danger", upcoming: "brand" };
+
+function periodText(period: string, locale: Locale, d: Dictionary["dashboard"]) {
+  const quarter = /^(\d{4})-Q(\d)$/.exec(period);
+  if (quarter) return d.obligations.quarter.replace("{q}", quarter[2]).replace("{year}", quarter[1]);
+  const month = /^(\d{4})-(\d{2})$/.exec(period);
+  if (month) return monthLabel({ year: Number(month[1]), month: Number(month[2]) }, locale);
+  return period;
+}
+
+/** What the company must file or pay, with the status read from each module. */
+function ObligationsCard({ d, locale, items }: { d: Dictionary["dashboard"]; locale: Locale; items: Obligation[] }) {
+  const o = d.obligations;
+  const open = items.filter((i) => i.status === "overdue" || i.status === "todo").length;
+  return (
+    <Card>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 className="font-semibold">{o.title}</h2>
+        {items.length > 0 && <Badge tone={open ? "warning" : "success"}>{open ? o.open.replace("{n}", String(open)) : o.allDone}</Badge>}
+      </div>
+      {items.length === 0 ? <p className="text-sm text-ink-500">{o.none}</p> : (
+        <ul className="flex flex-col divide-y divide-sand-200 text-sm">
+          {items.map((x) => (
+            <li key={x.key} className="py-2.5 first:pt-0 last:pb-0">
+              <Link href={`/${locale}${x.href}`} className="group flex items-start justify-between gap-3">
+                <span>
+                  <span className="font-medium group-hover:text-brand-700 group-hover:underline">
+                    {o.items[x.key].replace("{period}", periodText(x.period, locale, d))}
+                  </span>
+                  <span className="block text-xs text-ink-500">
+                    {(x.status === "done" ? o.doneBy : o.dueBy).replace("{date}", formatDate(x.due, locale))}
+                    {x.amount ? <> · <bdi>{formatMAD(x.amount, locale)}</bdi></> : null}
+                  </span>
+                </span>
+                <span className="shrink-0 whitespace-nowrap"><Badge tone={obligationTone[x.status]}>{o.statuses[x.status]}</Badge></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
   );
 }

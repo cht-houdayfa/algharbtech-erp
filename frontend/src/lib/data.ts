@@ -1,5 +1,6 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
+import { buildObligations, type Obligation, type ObligationInputs } from "./obligations";
 import { odoo, odooConfigured } from "./odoo";
 
 export type InvoiceStatus = "paid" | "sent" | "draft" | "overdue";
@@ -89,12 +90,39 @@ export async function getDashboard(locale: Locale, key: string | null, now = new
   };
 }
 
-/** Moroccan fiscal deadlines that follow from a given day. */
-export function upcomingDeadlines(now = new Date()) {
-  const y = now.getUTCFullYear();
-  const m = now.getUTCMonth();
-  const cnss = new Date(Date.UTC(y, m, 10));
-  if (now.getUTCDate() > 10) cnss.setUTCMonth(m + 1);
-  const endOfMonth = new Date(Date.UTC(y, m + 1, 0));
-  return { cnss: iso(cnss), ir: iso(endOfMonth), vat: iso(endOfMonth) };
+/** Filing and payment obligations with their status, read from each module the user can see. */
+export async function getObligations(locale: Locale, key: string | null, now = new Date()): Promise<Obligation[]> {
+  const today = iso(now);
+  if (!odooConfigured() || !key) return buildObligations(DEMO_OBLIGATIONS, today);
+  const month = now.getUTCMonth() + 1;
+  const prev = month === 1 ? { year: now.getUTCFullYear() - 1, month: 12 } : { year: now.getUTCFullYear(), month: month - 1 };
+  // A module that is missing, or that this user may not read, simply gives no item.
+  const call = <T,>(model: string, method: string, params: Record<string, unknown> = {}) =>
+    odoo<T>(key, model, method, params, locale).catch(() => null);
+
+  type IsList = { returns: { id: number; date_to: string; state: string }[] };
+  const [vat, cnss, payroll, isList, ir] = await Promise.all([
+    call<NonNullable<ObligationInputs["vat"]>>("algharb.vat.return", "algharb_vat_overview"),
+    call<NonNullable<ObligationInputs["cnss"]>>("algharb.cnss.declaration", "algharb_cnss_list"),
+    call<{ counts: { draft: number; done: number; to_create: number }; totals: { ir: number } }>("algharb.payslip", "algharb_month", prev),
+    call<IsList>("algharb.corporate.tax", "algharb_is_list"),
+    month <= 3 ? call<{ declarations: NonNullable<ObligationInputs["ir9421"]> }>("algharb.ir.declaration", "algharb_ir_list") : null,
+  ]);
+  const lastIs = isList?.returns.find((r) => r.date_to < today && r.state !== "draft");
+  const isReturn = lastIs
+    ? await call<{ id: number; instalments: { date_due: string; amount: number }[] }>("algharb.corporate.tax", "algharb_is_detail", { ids: [lastIs.id] })
+    : null;
+  return buildObligations({
+    vat, cnss,
+    payroll: payroll ? { counts: payroll.counts, totalIr: payroll.totals.ir } : null,
+    isReturn, ir9421: ir?.declarations ?? null,
+  }, today);
 }
+
+const DEMO_OBLIGATIONS: ObligationInputs = {
+  vat: { periodicity: "monthly", suggested: { year: 2026, period: 11, id: 1 }, returns: [{ id: 1, state: "computed", deadline: "2026-12-31", due: 12150 }] },
+  cnss: [{ month: "2026-11-01", state: "generated", id: 1 }],
+  payroll: { counts: { draft: 0, done: 37, to_create: 0 }, totalIr: 48210 },
+  isReturn: { id: 1, instalments: [{ date_due: "2026-12-31", amount: 13000 }] },
+  ir9421: null,
+};
