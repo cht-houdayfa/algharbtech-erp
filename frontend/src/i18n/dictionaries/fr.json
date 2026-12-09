@@ -2081,13 +2081,15 @@
     "noValidate": "Seuls les utilisateurs Stock peuvent valider cette opération.",
     "done": {
       "validated": "Opération validée, stock mis à jour.",
-      "cancelled": "Opération annulée."
+      "cancelled": "Opération annulée.",
+      "returned": "Retour validé, stock mis à jour."
     },
     "errors": {
       "generic": "Odoo a refusé :",
       "qty": "Saisissez des quantités positives (3 décimales au plus).",
       "empty": "Saisissez la quantité d'au moins une ligne.",
-      "demo": "Mode démo : connectez Odoo pour valider."
+      "demo": "Mode démo : connectez Odoo pour valider.",
+      "tooMuch": "Vous ne pouvez pas retourner plus que la quantité retournable."
     },
     "kinds": {
       "incoming": {
@@ -2105,7 +2107,12 @@
         "pdf": "Bon de réception (PDF)",
         "cancelTitle": "Plus rien ne viendra ?",
         "cancelHelp": "Annule cette réception ; la commande ne facture alors que ce qui a été reçu.",
-        "cancel": "Annuler la réception"
+        "cancel": "Annuler la réception",
+        "returnTitle": "Retour au fournisseur",
+        "returnOpen": "Renvoyer des articles au fournisseur",
+        "returnHelp": "Les articles sortent du stock tout de suite. Le retour s'affiche dans les livraisons, et l'avoir fournisseur se crée depuis le retour.",
+        "returnSubmit": "Valider le retour au fournisseur",
+        "creditNoteHelp": "Avoir client des articles retournés, aux prix et taxes de la commande. Il est créé en brouillon pour vérification."
       },
       "outgoing": {
         "title": "Livraisons",
@@ -2122,8 +2129,26 @@
         "pdf": "Bon de livraison (PDF)",
         "cancelTitle": "Plus rien à livrer ?",
         "cancelHelp": "Annule cette livraison ; la commande ne facture alors que ce qui a été livré.",
-        "cancel": "Annuler la livraison"
+        "cancel": "Annuler la livraison",
+        "returnTitle": "Retour du client",
+        "returnOpen": "Enregistrer un retour client",
+        "returnHelp": "Les articles rentrent en stock tout de suite. Le retour s'affiche dans les réceptions, et l'avoir client se crée depuis le retour.",
+        "returnSubmit": "Valider le retour client",
+        "creditNoteHelp": "Avoir fournisseur des articles renvoyés, aux prix et taxes de la commande. Il est créé en brouillon pour vérification."
       }
-    }
+    },
+    "partner": "Partenaire",
+    "returnOf": "Retour de {name}",
+    "returnOfLabel": "Retour de",
+    "returnLabel": "Retour",
+    "returnable": "Retournable",
+    "qtyReturn": "À retourner",
+    "reason": "Motif (facultatif)",
+    "reasonPlaceholder": "Ex. : articles abîmés",
+    "close": "Fermer",
+    "creditNoteTitle": "Avoir",
+    "creditNoteButton": "Créer l'avoir",
+    "creditNoteLabel": "Avoir",
+    "creditNoteDraft": "Avoir brouillon"
   }
 }

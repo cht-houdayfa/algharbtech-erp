@@ -1,16 +1,17 @@
 {
     "name": "Algharb - Morocco Purchases",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.2.0",
     "summary": "Purchase orders, receipts and vendor bills for the Algharb web frontend",
     "description": """
 Purchase orders from the Algharb frontend: free-text or product lines, confirmation, receipt of the
 goods into stock (Odoo's own receipt, validated in full) and the vendor bill created from the order,
-with the supplier's invoice number and date that the VAT deduction statement needs.
+with the supplier's invoice number and date that the VAT deduction statement needs; and the
+supplier credit note of goods returned to the supplier.
 """,
     "category": "Inventory/Purchase",
     "author": "algharbtech.ma",
     "license": "OPL-1",
-    "depends": ["purchase_stock", "algharb_l10n_ma"],
+    "depends": ["purchase_stock", "algharb_l10n_ma", "algharb_stock_ma"],
     "data": ["data/product_data.xml"],
     "installable": True,
 }

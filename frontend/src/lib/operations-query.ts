@@ -39,3 +39,18 @@ export function readQuantities(form: FormData, moves: number[]): { quantities: R
 export function remaining(lines: { move_id: number; ordered: number }[], quantities: Record<string, number>) {
   return lines.reduce((sum, l) => sum + Math.max(0, l.ordered - (quantities[String(l.move_id)] ?? 0)), 0);
 }
+
+/** Route of the credit note made from a return: customer credit notes are invoices, supplier ones bills. */
+export const creditNotePath = (note: { id: number; move_type: string }) =>
+  `${note.move_type === "in_refund" ? "/purchases" : "/invoices"}/${note.id}`;
+
+/** Quantities to return, each at most what can still be returned on its line (Odoo checks again). */
+export function readReturn(form: FormData, lines: { move_id: number; returnable: number }[]):
+  { quantities: Record<string, number> } | { error: "qty" | "tooMuch"; move: number } | { error: "empty" } {
+  const read = readQuantities(form, lines.map((l) => l.move_id));
+  if ("error" in read) return read;
+  for (const l of lines) {
+    if ((read.quantities[String(l.move_id)] ?? 0) > l.returnable + 1e-6) return { error: "tooMuch", move: l.move_id };
+  }
+  return read;
+}

@@ -47,7 +47,8 @@ class SaleOrder(models.Model):
         to_invoice = self.filtered(lambda o: o.invoice_status == "to invoice")
         if not to_invoice:
             raise UserError(self.env._("There is nothing left to invoice on this order."))
-        return to_invoice._create_invoices().ids
+        # final: goods returned after invoicing give a credit note (negative quantities to invoice).
+        return to_invoice._create_invoices(final=True).ids
 
 
 class SaleOrderLine(models.Model):

@@ -2081,13 +2081,15 @@
     "noValidate": "Only inventory users can validate this operation.",
     "done": {
       "validated": "Operation validated, stock updated.",
-      "cancelled": "Operation cancelled."
+      "cancelled": "Operation cancelled.",
+      "returned": "Return validated, stock updated."
     },
     "errors": {
       "generic": "Odoo refused:",
       "qty": "Enter positive quantities (up to 3 decimals).",
       "empty": "Enter the quantity of at least one line.",
-      "demo": "Demo mode: connect Odoo to validate."
+      "demo": "Demo mode: connect Odoo to validate.",
+      "tooMuch": "You cannot return more than the returnable quantity."
     },
     "kinds": {
       "incoming": {
@@ -2105,7 +2107,12 @@
         "pdf": "Receipt sheet (PDF)",
         "cancelTitle": "Nothing more will come?",
         "cancelHelp": "Cancels this receipt; the order then bills only what was received.",
-        "cancel": "Cancel the receipt"
+        "cancel": "Cancel the receipt",
+        "returnTitle": "Return to supplier",
+        "returnOpen": "Send items back to the supplier",
+        "returnHelp": "The items leave stock right away. The return shows in deliveries, and the supplier credit note is made from the return.",
+        "returnSubmit": "Validate the return to supplier",
+        "creditNoteHelp": "Customer credit note for the returned items, at the order's prices and taxes. It is created as a draft for checking."
       },
       "outgoing": {
         "title": "Deliveries",
@@ -2122,8 +2129,26 @@
         "pdf": "Delivery slip (PDF)",
         "cancelTitle": "Nothing more to deliver?",
         "cancelHelp": "Cancels this delivery; the order then invoices only what was delivered.",
-        "cancel": "Cancel the delivery"
+        "cancel": "Cancel the delivery",
+        "returnTitle": "Customer return",
+        "returnOpen": "Record a customer return",
+        "returnHelp": "The items come back into stock right away. The return shows in receipts, and the customer credit note is made from the return.",
+        "returnSubmit": "Validate the customer return",
+        "creditNoteHelp": "Supplier credit note for the items sent back, at the order's prices and taxes. It is created as a draft for checking."
       }
-    }
+    },
+    "partner": "Partner",
+    "returnOf": "Return of {name}",
+    "returnOfLabel": "Return of",
+    "returnLabel": "Return",
+    "returnable": "Returnable",
+    "qtyReturn": "To return",
+    "reason": "Reason (optional)",
+    "reasonPlaceholder": "E.g. damaged goods",
+    "close": "Close",
+    "creditNoteTitle": "Credit note",
+    "creditNoteButton": "Create the credit note",
+    "creditNoteLabel": "Credit note",
+    "creditNoteDraft": "Draft credit note"
   }
 }

@@ -9,10 +9,10 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatQty } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { getOperation } from "@/lib/operations";
-import { operationsPath } from "@/lib/operations-query";
+import { creditNotePath, operationsPath } from "@/lib/operations-query";
 import { requireSession } from "@/lib/session";
 import { OperationBadge } from "../operation-badge";
-import { CancelButton, DoneBanner, ValidateForm } from "../operation-forms";
+import { CancelButton, CreditNoteButton, DoneBanner, ReturnForm, ValidateForm } from "../operation-forms";
 
 type Params = Promise<{ id: string }>;
 
@@ -63,7 +63,8 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
       </div>
       <Suspense><DoneBanner t={t} /></Suspense>
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <div className="flex flex-col gap-6 lg:col-span-2">
+        <Card>
           {open && op.can_validate ? (
             <ValidateForm t={t} locale={locale} id={op.id} kind={op.kind} lines={op.lines} />
           ) : (
@@ -88,10 +89,17 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
           )}
           {open && !op.can_validate && <p className="mt-3 text-sm text-ink-500">{t.noValidate}</p>}
         </Card>
+        {op.can_return && (
+          <Card>
+            <h2 className="mb-2 font-semibold">{k.returnTitle}</h2>
+            <ReturnForm t={t} locale={locale} id={op.id} kind={op.kind} lines={op.lines} />
+          </Card>
+        )}
+        </div>
         <div className="flex flex-col gap-6">
           <Card>
             <dl className="flex flex-col gap-3 text-sm">
-              <div className="flex justify-between gap-3"><dt className="text-ink-500">{k.partner}</dt><dd className="text-end font-medium">{op.partner || "—"}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-ink-500">{op.return_of ? t.partner : k.partner}</dt><dd className="text-end font-medium">{op.partner || "—"}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-ink-500">{t.origin}</dt><dd className="font-medium"><bdi>{op.origin || "—"}</bdi></dd></div>
               <div className="flex justify-between gap-3">
                 <dt className="text-ink-500">{op.state === "done" ? t.doneAt : t.scheduled}</dt>
@@ -101,6 +109,24 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
                 <div className="flex justify-between gap-3">
                   <dt className="text-ink-500">{t.backorderOfLabel}</dt>
                   <dd><Link href={`/${locale}/inventory/operations/${op.backorder_of.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{op.backorder_of.name}</bdi></Link></dd>
+                </div>
+              )}
+              {op.return_of && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-500">{t.returnOfLabel}</dt>
+                  <dd><Link href={`/${locale}/inventory/operations/${op.return_of.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{op.return_of.name}</bdi></Link></dd>
+                </div>
+              )}
+              {op.returns.map((r) => (
+                <div key={r.id} className="flex justify-between gap-3">
+                  <dt className="text-ink-500">{t.returnLabel}</dt>
+                  <dd><Link href={`/${locale}/inventory/operations/${r.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{r.name}</bdi></Link></dd>
+                </div>
+              ))}
+              {op.credit_note && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-500">{t.creditNoteLabel}</dt>
+                  <dd><Link href={`/${locale}${creditNotePath(op.credit_note)}`} className="font-medium text-brand-700 hover:underline"><bdi>{op.credit_note.name || t.creditNoteDraft}</bdi></Link></dd>
                 </div>
               )}
               {op.backorders.map((b) => (
@@ -114,6 +140,13 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
               ))}
             </dl>
           </Card>
+          {op.can_credit_note && (
+            <Card>
+              <h2 className="mb-1 font-semibold">{t.creditNoteTitle}</h2>
+              <p className="mb-3 text-xs text-ink-500">{k.creditNoteHelp}</p>
+              <CreditNoteButton t={t} locale={locale} id={op.id} kind={op.kind} />
+            </Card>
+          )}
           {open && op.can_validate && (
             <Card>
               <h2 className="mb-1 font-semibold">{k.cancelTitle}</h2>

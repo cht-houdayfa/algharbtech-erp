@@ -8,7 +8,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { formatQty } from "@/lib/format";
 import type { OperationKind } from "@/lib/operations-query";
 import { parseQty, remaining } from "@/lib/operations-query";
-import { cancelOperation, validateOperation, type OperationActionState } from "./actions";
+import { cancelOperation, makeCreditNote, returnOperation, validateOperation, type OperationActionState } from "./actions";
 
 type T = Dictionary["operations"];
 type Line = { move_id: number; product: string; uom: string; ordered: number; available: number; tracked: boolean };
@@ -113,6 +113,81 @@ export function CancelButton({ t, locale, id, label }: { t: T; locale: Locale; i
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
       <Button variant="secondary" disabled={pending}>{pending ? t.working : label}</Button>
+      <ErrorText t={t} error={state.error} />
+    </form>
+  );
+}
+
+type ReturnLine = { move_id: number; product: string; uom: string; done: number; returnable: number; tracked: boolean };
+
+/** Goods sent back: to the supplier from a receipt, or from the customer on a delivery. Validated at once. */
+export function ReturnForm({ t, locale, id, kind, lines }: { t: T; locale: Locale; id: number; kind: OperationKind; lines: ReturnLine[] }) {
+  const [state, action, pending] = useActionState<OperationActionState, FormData>(returnOperation, {});
+  const [open, setOpen] = useState(Boolean(state.error));
+  const k = t.kinds[kind];
+  const rows = lines.filter((l) => l.returnable > 0);
+  if (!open) {
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="text-xs text-ink-500">{k.returnHelp}</p>
+        <div><Button variant="secondary" type="button" onClick={() => setOpen(true)}>{k.returnOpen}</Button></div>
+      </div>
+    );
+  }
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="moves" value={rows.map((l) => `${l.move_id}:${l.returnable}`).join(",")} />
+      <p className="text-xs text-ink-500">{k.returnHelp}</p>
+      <table className="w-full text-sm">
+        <thead className="text-ink-500">
+          <tr className="border-b border-sand-200">
+            <th className="py-2 pe-3 text-start font-medium">{t.product}</th>
+            <th className="py-2 pe-3 text-end font-medium">{t.returnable}</th>
+            <th className="py-2 text-end font-medium">{t.qtyReturn}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((l) => (
+            <tr key={l.move_id} className="border-b border-sand-100 last:border-0">
+              <td className="py-2 pe-3">
+                {l.product}
+                {l.tracked && <span className="block text-xs text-warning-700">{t.tracked}</span>}
+              </td>
+              <td className="py-2 pe-3 text-end tabular-nums"><bdi>{formatQty(l.returnable, locale)} {l.uom}</bdi></td>
+              <td className="py-2 text-end">
+                <input name={`qty_${l.move_id}`} inputMode="decimal" dir="ltr" defaultValue={state.values?.[`ret_${l.move_id}`] ?? ""}
+                  placeholder="0" aria-label={`${t.qtyReturn} ${l.product}`} aria-invalid={state.move === l.move_id} disabled={l.tracked}
+                  className="w-24 rounded-xl bg-white px-3 py-2 text-end tabular-nums ring-1 ring-sand-200 focus:outline-none focus:ring-2 focus:ring-brand-500 aria-[invalid=true]:ring-danger-700" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="font-medium">{t.reason}</span>
+        <input name="reason" maxLength={500} defaultValue={state.values?.reason ?? ""} placeholder={t.reasonPlaceholder}
+          className="rounded-xl bg-white px-3 py-2 ring-1 ring-sand-200 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+      </label>
+      <ErrorText t={t} error={state.error} />
+      <div className="flex gap-2">
+        <Button disabled={pending}>{pending ? t.working : k.returnSubmit}</Button>
+        <Button variant="secondary" type="button" onClick={() => setOpen(false)}>{t.close}</Button>
+      </div>
+    </form>
+  );
+}
+
+/** Draft credit note of a validated return, at the order's prices and taxes. */
+export function CreditNoteButton({ t, locale, id, kind }: { t: T; locale: Locale; id: number; kind: OperationKind }) {
+  const [state, action, pending] = useActionState<OperationActionState, FormData>(makeCreditNote, {});
+  return (
+    <form action={action} className="flex flex-col gap-2">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="kind" value={kind} />
+      <Button disabled={pending}>{pending ? t.working : t.creditNoteButton}</Button>
       <ErrorText t={t} error={state.error} />
     </form>
   );

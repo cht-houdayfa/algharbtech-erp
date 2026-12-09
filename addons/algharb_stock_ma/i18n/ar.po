@@ -115,3 +115,63 @@ msgstr "هذه العملية مُصادق عليها أو ملغاة مسبقا
 #: model:ir.model,name:algharb_stock_ma.model_stock_picking
 msgid "Transfer"
 msgstr "تحويل"
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "A credit note is made from a validated return."
+msgstr "يُنشأ الإشعار الدائن من إرجاع مؤكَّد."
+
+#. module: algharb_stock_ma
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__algharb_credit_note_id
+msgid "Credit note of the return"
+msgstr "الإشعار الدائن للإرجاع"
+
+#. module: algharb_stock_ma
+#: model:ir.model.fields,help:algharb_stock_ma.field_stock_picking__algharb_credit_note_id
+msgid ""
+"Customer or supplier credit note made from this return in the web frontend."
+msgstr "إشعار دائن للزبون أو من المورد أُنشئ من هذا الإرجاع في الواجهة."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "No order is linked to this return."
+msgstr "لا توجد طلبية مرتبطة بهذا الإرجاع."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid ""
+"Nothing invoiced on the order for these products: no credit note is needed."
+msgstr "لم يُفوتر شيء من هذه المنتجات في الطلبية: لا حاجة لإشعار دائن."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Nothing left to return on this operation."
+msgstr "لم يبقَ ما يُرجع في هذه العملية."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only inventory users can record a return."
+msgstr "يسجّل الإرجاعَ مستخدمو المخزون فقط."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Reason for the return: %s"
+msgstr "سبب الإرجاع: %s"
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "The credit note of this return already exists."
+msgstr "الإشعار الدائن لهذا الإرجاع موجود بالفعل."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "You cannot return more than was received or delivered."
+msgstr "لا يمكن إرجاع أكثر مما استُلم أو سُلّم."

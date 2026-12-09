@@ -19,12 +19,14 @@ msgstr ""
 #. module: algharb_purchase_ma
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
 
 #. module: algharb_purchase_ma
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__id
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -74,3 +76,20 @@ msgstr "لم يعد هناك ما يُستلم في هذا الأمر."
 #: code:addons/algharb_purchase_ma/models/purchase_order.py:0
 msgid "There is nothing to bill on this order yet: receive the goods first."
 msgstr "لا يوجد بعد ما يُفوتر في هذا الأمر: استلم السلع أولاً."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_picking.py:0
+msgid "Only purchase and billing users can make a supplier credit note."
+msgstr "يُنشئ الإشعار الدائن للمورد مستخدمو المشتريات والفوترة فقط."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_picking.py:0
+msgid "Return %s"
+msgstr "إرجاع %s"
+
+#. module: algharb_purchase_ma
+#: model:ir.model,name:algharb_purchase_ma.model_stock_picking
+msgid "Transfer"
+msgstr "تحويل"

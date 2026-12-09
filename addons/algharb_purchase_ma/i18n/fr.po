@@ -19,12 +19,14 @@ msgstr ""
 #. module: algharb_purchase_ma
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: algharb_purchase_ma
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__id
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__id
 msgid "ID"
 msgstr "ID"
 
@@ -55,7 +57,9 @@ msgstr "Biens ou services achetés"
 msgid ""
 "The product for frontend lines is missing. Update the Algharb Purchases "
 "module."
-msgstr "Le produit des lignes libres est absent. Mettez à jour le module Achats Algharb."
+msgstr ""
+"Le produit des lignes libres est absent. Mettez à jour le module Achats "
+"Algharb."
 
 #. module: algharb_purchase_ma
 #. odoo-python
@@ -73,4 +77,25 @@ msgstr "Il ne reste rien à recevoir sur cette commande."
 #. odoo-python
 #: code:addons/algharb_purchase_ma/models/purchase_order.py:0
 msgid "There is nothing to bill on this order yet: receive the goods first."
-msgstr "Rien à facturer sur cette commande pour l’instant : recevez d’abord les marchandises."
+msgstr ""
+"Rien à facturer sur cette commande pour l’instant : recevez d’abord les "
+"marchandises."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_picking.py:0
+msgid "Only purchase and billing users can make a supplier credit note."
+msgstr ""
+"Seuls les utilisateurs Achats et facturation peuvent créer un avoir "
+"fournisseur."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_picking.py:0
+msgid "Return %s"
+msgstr "Retour %s"
+
+#. module: algharb_purchase_ma
+#: model:ir.model,name:algharb_purchase_ma.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"

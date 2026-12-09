@@ -114,3 +114,66 @@ msgstr "Cette opération est déjà validée ou annulée."
 #: model:ir.model,name:algharb_stock_ma.model_stock_picking
 msgid "Transfer"
 msgstr "Transfert"
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "A credit note is made from a validated return."
+msgstr "Un avoir se crée à partir d'un retour validé."
+
+#. module: algharb_stock_ma
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__algharb_credit_note_id
+msgid "Credit note of the return"
+msgstr "Avoir du retour"
+
+#. module: algharb_stock_ma
+#: model:ir.model.fields,help:algharb_stock_ma.field_stock_picking__algharb_credit_note_id
+msgid ""
+"Customer or supplier credit note made from this return in the web frontend."
+msgstr ""
+"Avoir client ou fournisseur créé depuis ce retour dans l'interface web."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "No order is linked to this return."
+msgstr "Aucune commande n'est liée à ce retour."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid ""
+"Nothing invoiced on the order for these products: no credit note is needed."
+msgstr ""
+"Rien n'a été facturé sur la commande pour ces articles : aucun avoir n'est "
+"nécessaire."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Nothing left to return on this operation."
+msgstr "Il ne reste rien à retourner sur cette opération."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only inventory users can record a return."
+msgstr "Seuls les utilisateurs Stock peuvent enregistrer un retour."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Reason for the return: %s"
+msgstr "Motif du retour : %s"
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "The credit note of this return already exists."
+msgstr "L'avoir de ce retour existe déjà."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "You cannot return more than was received or delivered."
+msgstr "Vous ne pouvez pas retourner plus que ce qui a été reçu ou livré."
