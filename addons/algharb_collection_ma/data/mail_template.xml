@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+    <record id="mail_template_payment_reminder_1" model="mail.template">
+        <field name="name">Payment reminder (level 1)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Payment reminder - {{ user.company_id.name }}</field>
+        <field name="email_from">{{ user.email_formatted or user.company_id.email_formatted }}</field>
+        <field name="partner_to">{{ object.id }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Overdue invoices reminder sent from the collection screen</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Dear <t t-out="object.name or ''">customer</t>,</p>
+    <p>We kindly remind you that the following invoices are past their due date. If you have already paid them, please ignore this message.</p>
+    <table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+        <tr style="border-bottom: 1px solid #ccc;">
+            <th style="text-align: start; padding: 4px;">Invoice</th>
+            <th style="text-align: start; padding: 4px;">Date</th>
+            <th style="text-align: start; padding: 4px;">Due date</th>
+            <th style="text-align: end; padding: 4px;">Days late</th>
+            <th style="text-align: end; padding: 4px;">Amount due</th>
+        </tr>
+        <tr t-foreach="ctx.get('algharb_lines') or []" t-as="line" style="border-bottom: 1px solid #eee;">
+            <td style="padding: 4px;"><t t-out="line['name']"/><t t-if="line['ref']"> (<t t-out="line['ref']"/>)</t></td>
+            <td style="padding: 4px;" t-out="line['date']"/>
+            <td style="padding: 4px;" t-out="line['due']"/>
+            <td style="text-align: end; padding: 4px;" t-out="line['days']"/>
+            <td style="text-align: end; padding: 4px;" t-out="line['residual']"/>
+        </tr>
+    </table>
+    <p><strong>Total due: <t t-out="ctx.get('algharb_total') or ''"/></strong></p>
+    <p>Thank you for settling this amount at your earliest convenience.</p>
+    <p>Best regards,<br/><t t-out="user.name or ''"/><br/><t t-out="user.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_payment_reminder_2" model="mail.template">
+        <field name="name">Payment reminder (level 2)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Second reminder: overdue invoices - {{ user.company_id.name }}</field>
+        <field name="email_from">{{ user.email_formatted or user.company_id.email_formatted }}</field>
+        <field name="partner_to">{{ object.id }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Overdue invoices reminder sent from the collection screen</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Dear <t t-out="object.name or ''">customer</t>,</p>
+    <p>Despite our previous reminder, the following invoices are still unpaid.</p>
+    <table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+        <tr style="border-bottom: 1px solid #ccc;">
+            <th style="text-align: start; padding: 4px;">Invoice</th>
+            <th style="text-align: start; padding: 4px;">Date</th>
+            <th style="text-align: start; padding: 4px;">Due date</th>
+            <th style="text-align: end; padding: 4px;">Days late</th>
+            <th style="text-align: end; padding: 4px;">Amount due</th>
+        </tr>
+        <tr t-foreach="ctx.get('algharb_lines') or []" t-as="line" style="border-bottom: 1px solid #eee;">
+            <td style="padding: 4px;"><t t-out="line['name']"/><t t-if="line['ref']"> (<t t-out="line['ref']"/>)</t></td>
+            <td style="padding: 4px;" t-out="line['date']"/>
+            <td style="padding: 4px;" t-out="line['due']"/>
+            <td style="text-align: end; padding: 4px;" t-out="line['days']"/>
+            <td style="text-align: end; padding: 4px;" t-out="line['residual']"/>
+        </tr>
+    </table>
+    <p><strong>Total due: <t t-out="ctx.get('algharb_total') or ''"/></strong></p>
+    <p>Please settle this amount within 8 days or contact us to agree on a payment date.</p>
+    <p>Best regards,<br/><t t-out="user.name or ''"/><br/><t t-out="user.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_payment_reminder_3" model="mail.template">
+        <field name="name">Payment reminder (level 3)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Formal notice to pay - {{ user.company_id.name }}</field>
+        <field name="email_from">{{ user.email_formatted or user.company_id.email_formatted }}</field>
+        <field name="partner_to">{{ object.id }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Overdue invoices reminder sent from the collection screen</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Dear <t t-out="object.name or ''">customer</t>,</p>
+    <p>Despite our previous reminders, the following invoices remain unpaid. This letter is a formal notice to pay the amount below.</p>
+    <table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+        <tr style="border-bottom: 1px solid #ccc;">
+            <th style="text-align: start; padding: 4px;">Invoice</th>
+            <th style="text-align: start; padding: 4px;">Date</th>
+            <th style="text-align: start; padding: 4px;">Due date</th>
+            <th style="text-align: end; padding: 4px;">Days late</th>
+            <th style="text-align: end; padding: 4px;">Amount due</th>
+        </tr>
+        <tr t-foreach="ctx.get('algharb_lines') or []" t-as="line" style="border-bottom: 1px solid #eee;">
+            <td style="padding: 4px;"><t t-out="line['name']"/><t t-if="line['ref']"> (<t t-out="line['ref']"/>)</t></td>
+            <td style="padding: 4px;" t-out="line['date']"/>
+            <td style="padding: 4px;" t-out="line['due']"/>
+            <td style="text-align: end; padding: 4px;" t-out="line['days']"/>
+            <td style="text-align: end; padding: 4px;" t-out="line['residual']"/>
+        </tr>
+    </table>
+    <p><strong>Total due: <t t-out="ctx.get('algharb_total') or ''"/></strong></p>
+    <p>Without payment within 8 days of this notice, we will be obliged to take the legal steps available to us to recover this debt.</p>
+    <p>Best regards,<br/><t t-out="user.name or ''"/><br/><t t-out="user.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+    </data>
+</odoo>

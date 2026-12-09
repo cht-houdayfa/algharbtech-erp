@@ -21,7 +21,8 @@
     "payroll": "Payroll",
     "settings": "Settings",
     "designSystem": "Design system",
-    "subscription": "Subscription"
+    "subscription": "Subscription",
+    "collection": "Collection"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -1683,5 +1684,100 @@
     "fileConfirm": "Mark this declaration as filed? It will be locked.",
     "filedOn": "Filed on",
     "markFiled": "Mark as filed"
+  },
+  "collection": {
+    "title": "Collection",
+    "intro": "What your customers owe, how late it is, and the reminders to send: a friendly reminder, then a firm one, then a formal notice, emailed in each customer's language.",
+    "noAccess": "Collection is reserved for billing and accounting users. Ask an administrator for an Invoicing right.",
+    "ageingTitle": "Receivables ageing",
+    "totalLabel": "Receivable",
+    "overdueLabel": "Overdue",
+    "buckets": {
+      "current": "Not yet due",
+      "d1_30": "1–30 days",
+      "d31_60": "31–60 days",
+      "d61_90": "61–90 days",
+      "d90_plus": "Over 90 days"
+    },
+    "calendarTitle": "Reminder calendar",
+    "calendarHelp": "Days after the due date when each reminder becomes due. At most one reminder a week per customer.",
+    "calendarRead": "Friendly reminder after {d1} days, firm reminder after {d2} days, formal notice after {d3} days.",
+    "levels": {
+      "1": "Friendly reminder",
+      "2": "Firm reminder",
+      "3": "Formal notice"
+    },
+    "save": "Save",
+    "working": "Working…",
+    "errors": {
+      "generic": "The action failed:",
+      "demo": "Collection needs a connection to Odoo.",
+      "level": "Choose a reminder level.",
+      "promise": "Enter a date between today and four months from now, or leave it empty to remove the promise.",
+      "days": "Enter three increasing numbers of days, the first at least 1."
+    },
+    "done": {
+      "sent": "Reminder queued for sending by email.",
+      "promise": "Payment promise saved: no reminder for this invoice until that date.",
+      "promiseCleared": "Payment promise removed.",
+      "calendar": "Reminder calendar saved."
+    },
+    "customersTitle": "Customers with open invoices",
+    "toRemind": "{n} of {total} to remind",
+    "empty": "No open customer invoice. Everything is paid.",
+    "customer": "Customer",
+    "oldest": "Oldest delay",
+    "lastReminder": "Last reminder",
+    "nextStep": "Next step",
+    "invoicesCount": "{n} open invoices",
+    "daysShort": "{n} d",
+    "promisedFor": "Promised for {date}",
+    "sendLevel": "Send: {level}",
+    "waiting": "Wait",
+    "nothing": "Nothing to do",
+    "noEmail": "No email address",
+    "disclaimer": "Reminders list overdue customer invoices only; open credit notes and unapplied payments are not deducted. Emails are queued and sent by the mail server set up in Odoo.",
+    "back": "Back to collection",
+    "notFound": "This customer was not found.",
+    "langs": {
+      "ar": "Arabic",
+      "fr": "French",
+      "en": "English"
+    },
+    "emailLang": "Emails in {lang}",
+    "openInvoices": "Open invoices",
+    "promiseHelp": "Record the date a customer promised to pay: that invoice gets no reminder until then.",
+    "noInvoices": "No open invoice.",
+    "invoice": "Invoice",
+    "dueDate": "Due date",
+    "residual": "Left to pay",
+    "promise": "Promised payment",
+    "sendTitle": "Send a reminder",
+    "suggested": "Suggested now: {level}.",
+    "noSuggestion": "No reminder is due yet, but you can send one.",
+    "noEmailHelp": "Add an email address to this customer in Contacts to send reminders.",
+    "historyTitle": "Reminders sent",
+    "noHistory": "No reminder sent yet.",
+    "historyLine": "{amount} · {n} invoices · by {user}",
+    "mailStates": {
+      "outgoing": "queued",
+      "sent": "sent",
+      "received": "received",
+      "exception": "failed",
+      "cancel": "cancelled"
+    },
+    "level": "Level",
+    "levelHelp": {
+      "1": "Polite reminder listing the overdue invoices.",
+      "2": "Asks for payment within 8 days or a payment date.",
+      "3": "Formal notice: payment within 8 days before legal steps. Send it once earlier reminders went unanswered."
+    },
+    "send": "Email the reminder",
+    "sendConfirm": "Email this reminder to {email}?",
+    "promiseDate": "Promised date",
+    "promiseNote": "Note",
+    "savePromise": "Save",
+    "notDue": "Not due",
+    "daysLate": "{n} days late"
   }
 }

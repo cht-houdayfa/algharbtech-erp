@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_collection_reminder_list" model="ir.ui.view">
+        <field name="name">algharb.collection.reminder.list</field>
+        <field name="model">algharb.collection.reminder</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date" string="Sent On"/>
+                <field name="partner_id"/>
+                <field name="level"/>
+                <field name="amount"/>
+                <field name="email"/>
+                <field name="create_uid" string="Sent By"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_collection_reminder" model="ir.actions.act_window">
+        <field name="name">Payment Reminders</field>
+        <field name="res_model">algharb.collection.reminder</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_collection_reminder" action="action_collection_reminder"
+              parent="account.menu_finance_receivables" sequence="90"/>
+
+    <record id="view_move_form_collection" model="ir.ui.view">
+        <field name="name">account.move.form.algharb.collection</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='due_date']" position="after">
+                <field name="algharb_reminder_level" invisible="move_type != 'out_invoice' or not algharb_reminder_level"/>
+                <field name="algharb_reminder_date" invisible="move_type != 'out_invoice' or not algharb_reminder_date"/>
+                <field name="algharb_promise_date" invisible="move_type != 'out_invoice' or state != 'posted'"/>
+                <field name="algharb_promise_note" invisible="move_type != 'out_invoice' or not algharb_promise_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_company_form_collection" model="ir.ui.view">
+        <field name="name">res.company.form.algharb.collection</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="algharb_reminder_days_1"/>
+                <field name="algharb_reminder_days_2"/>
+                <field name="algharb_reminder_days_3"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
