@@ -561,7 +561,38 @@
     "errors": {
       "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
       "generic": "Odoo a refusé l'action :",
-      "customer": "Saisissez le nom du fournisseur."
+      "customer": "Saisissez le nom du fournisseur.",
+      "customs_dum": "Saisissez le numéro de la DUM.",
+      "customs_date": "Date de DUM invalide (pas dans le futur).",
+      "customs_value": "Saisissez la valeur en douane.",
+      "customs_duty": "Montant des droits invalide.",
+      "customs_fees": "Montant des frais invalide.",
+      "customs_vat": "Choisissez le taux de TVA à l'importation.",
+      "customs_empty": "Saisissez les droits, les frais ou la TVA."
+    },
+    "customs": {
+      "title": "Dédouanement (DUM)",
+      "hint": "Après réception : les droits et frais entrent dans le coût moyen (CMUP) des produits reçus ; la TVA à l'importation est déductible une fois payée.",
+      "dum": "N° de DUM",
+      "date": "Date de la DUM",
+      "value": "Valeur en douane (MAD)",
+      "valueHint": "Proposée : montant HT de la commande au cours du jour.",
+      "duty": "Droits d'importation (MAD)",
+      "fees": "Frais de transit (MAD)",
+      "vat": "TVA à l'importation",
+      "vatAmount": "TVA calculée : {amount}",
+      "exempt": "Exonérée",
+      "record": "Enregistrer le dédouanement",
+      "recording": "Enregistrement…",
+      "none": "Aucun dédouanement enregistré.",
+      "bill": "Facture douane",
+      "costs": "Droits et frais",
+      "vatShort": "TVA",
+      "spread": "Répartis sur le stock ({name})",
+      "cleared": "Dédouanement DUM {name} enregistré : facture à la douane créée et coût des produits mis à jour.",
+      "paid": "Payée",
+      "toPay": "À payer",
+      "another": "Ajouter une autre DUM"
     }
   },
   "crm": {
@@ -1857,7 +1888,10 @@
     "autoOff": "Pas de clé : cours saisis à la main",
     "lastOk": "Dernière récupération : cours du {date}, {n} devises mises à jour.",
     "lastFailed": "La dernière récupération a échoué :",
-    "fetchErrors": { "refused": "Bank Al-Maghrib a refusé la clé d'abonnement.", "unreachable": "Bank Al-Maghrib est injoignable. Réessayez plus tard ou saisissez les cours à la main." },
+    "fetchErrors": {
+      "refused": "Bank Al-Maghrib a refusé la clé d'abonnement.",
+      "unreachable": "Bank Al-Maghrib est injoignable. Réessayez plus tard ou saisissez les cours à la main."
+    },
     "missing": "Non publiées par la banque : {codes}.",
     "fetchNow": "Récupérer les cours du jour",
     "fetching": "Récupération…",

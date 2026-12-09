@@ -2,10 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
+import { customsValues, parseCustoms, type CustomsValues } from "@/lib/customs-query";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
 export type ActionState = { error?: string };
+export type CustomsState = { error?: string; values?: CustomsValues };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -67,4 +69,24 @@ export async function billPurchaseOrder(_prev: ActionState, form: FormData): Pro
   }
   // The new bill is a draft: its page lets the user check and validate it.
   redirect(`/${ctx.lang}/purchases/${billId}`);
+}
+
+export async function clearCustoms(_prev: CustomsState, form: FormData): Promise<CustomsState> {
+  const ctx = await context(form);
+  if (!ctx) return { error: "Invalid request." };
+  const values = customsValues(form);
+  if (!ctx.key) return { error: "demo", values };
+  const input = parseCustoms(values, new Date().toISOString().slice(0, 10));
+  // Typed values come back with the error: React resets the form after an action.
+  if ("error" in input) return { error: `customs_${input.error}`, values };
+  let billId: number;
+  try {
+    billId = await odoo<number>(ctx.key, "purchase.order", "algharb_customs_clearance", {
+      ids: [ctx.id], dum: input.dum, date: input.date, customs_value: input.value, duty: input.duty,
+      fees: input.fees, vat_rate: input.vatRate,
+    }, ctx.lang);
+  } catch (e) {
+    return { ...message(e), values };
+  }
+  redirect(`/${ctx.lang}/purchases/orders/${ctx.id}?cleared=${encodeURIComponent(input.dum)}&bill=${billId}`);
 }

@@ -157,3 +157,19 @@ function demoDetail(id: number): PoDetail | null {
     untaxed, tax: o.amount_total - untaxed, lines, bills: [], receipts: [],
   };
 }
+
+export type CustomsClearance = {
+  bill_id: number; bill: string; dum: string; date: string; duty: number; vat: number; total: number;
+  payment_state: string; landed_cost: string | false;
+};
+export type CustomsOverview = { can_clear: boolean; suggested_value: number; clearances: CustomsClearance[] };
+
+/** Customs clearances (DUM) of an import order; null when the customs module is not installed. */
+export async function getCustomsOverview(locale: Locale, key: string | null, id: number): Promise<CustomsOverview | null> {
+  if (!key) return null;
+  try {
+    return await odoo<CustomsOverview>(key, "purchase.order", "algharb_customs_overview", { ids: [id] }, locale);
+  } catch {
+    return null;
+  }
+}

@@ -561,7 +561,38 @@
     "errors": {
       "demo": "Odoo is not connected: this screen is in demo mode.",
       "generic": "Odoo refused the action:",
-      "customer": "Enter the supplier's name."
+      "customer": "Enter the supplier's name.",
+      "customs_dum": "Enter the DUM number.",
+      "customs_date": "Invalid DUM date (not in the future).",
+      "customs_value": "Enter the customs value.",
+      "customs_duty": "Invalid duty amount.",
+      "customs_fees": "Invalid fees amount.",
+      "customs_vat": "Choose the import VAT rate.",
+      "customs_empty": "Enter the duty, the fees or the VAT."
+    },
+    "customs": {
+      "title": "Customs clearance (DUM)",
+      "hint": "After receipt: duties and fees go into the average cost (CMUP) of the received products; import VAT is deductible once paid.",
+      "dum": "DUM number",
+      "date": "DUM date",
+      "value": "Customs value (MAD)",
+      "valueHint": "Suggested: the order's untaxed amount at today's rate.",
+      "duty": "Import duty (MAD)",
+      "fees": "Transit fees (MAD)",
+      "vat": "Import VAT",
+      "vatAmount": "VAT computed: {amount}",
+      "exempt": "Exempt",
+      "record": "Record clearance",
+      "recording": "Recording…",
+      "none": "No customs clearance recorded.",
+      "bill": "Customs bill",
+      "costs": "Duties and fees",
+      "vatShort": "VAT",
+      "spread": "Spread over stock ({name})",
+      "cleared": "Customs clearance DUM {name} recorded: customs bill created and product cost updated.",
+      "paid": "Paid",
+      "toPay": "To pay",
+      "another": "Add another DUM"
     }
   },
   "crm": {
@@ -1857,7 +1888,10 @@
     "autoOff": "No key: rates by hand",
     "lastOk": "Last fetch: rates of {date}, {n} currencies updated.",
     "lastFailed": "Last fetch failed:",
-    "fetchErrors": { "refused": "Bank Al-Maghrib refused the subscription key.", "unreachable": "Bank Al-Maghrib could not be reached. Try again later or enter the rates by hand." },
+    "fetchErrors": {
+      "refused": "Bank Al-Maghrib refused the subscription key.",
+      "unreachable": "Bank Al-Maghrib could not be reached. Try again later or enter the rates by hand."
+    },
     "missing": "Not published by the bank: {codes}.",
     "fetchNow": "Fetch today's rates",
     "fetching": "Fetching…",
