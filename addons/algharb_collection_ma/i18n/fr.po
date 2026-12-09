@@ -1,0 +1,370 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_collection_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 07:03+0000\n"
+"PO-Revision-Date: 2026-12-09 07:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_collection_ma
+#: model:mail.template,body_html:algharb_collection_ma.mail_template_payment_reminder_2
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Dear <t t-out=\"object.name or ''\">customer</t>,</p>\n"
+"    <p>Despite our previous reminder, the following invoices are still unpaid.</p>\n"
+"    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"        <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"            <th style=\"text-align: start; padding: 4px;\">Invoice</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Due date</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Days late</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Amount due</th>\n"
+"        </tr>\n"
+"        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n"
+"            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <p>Please settle this amount within 8 days or contact us to agree on a payment date.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n    <p>Malgré notre précédente relance, les factures suivantes sont toujours impayées.</p>\n    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n        <tr style=\"border-bottom: 1px solid #ccc;\">\n            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n            <th style=\"text-align: start; padding: 4px;\">Date</th>\n            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n        </tr>\n        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n        </tr>\n    </table>\n    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n    <p>Merci de régler ce montant sous 8 jours ou de nous contacter pour convenir d'une date de paiement.</p>\n    <p>Cordialement,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n</div>\n        "
+
+#. module: algharb_collection_ma
+#: model:mail.template,body_html:algharb_collection_ma.mail_template_payment_reminder_3
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Dear <t t-out=\"object.name or ''\">customer</t>,</p>\n"
+"    <p>Despite our previous reminders, the following invoices remain unpaid. This letter is a formal notice to pay the amount below.</p>\n"
+"    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"        <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"            <th style=\"text-align: start; padding: 4px;\">Invoice</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Due date</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Days late</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Amount due</th>\n"
+"        </tr>\n"
+"        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n"
+"            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <p>Without payment within 8 days of this notice, we will be obliged to take the legal steps available to us to recover this debt.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n    <p>Malgré nos relances précédentes, les factures suivantes restent impayées. La présente vaut mise en demeure de payer le montant ci-dessous.</p>\n    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n        <tr style=\"border-bottom: 1px solid #ccc;\">\n            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n            <th style=\"text-align: start; padding: 4px;\">Date</th>\n            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n        </tr>\n        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n        </tr>\n    </table>\n    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n    <p>À défaut de paiement dans un délai de 8 jours à compter de la présente, nous serons contraints d'engager les voies de droit à notre disposition pour recouvrer cette créance.</p>\n    <p>Cordialement,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n</div>\n        "
+
+#. module: algharb_collection_ma
+#: model:mail.template,body_html:algharb_collection_ma.mail_template_payment_reminder_1
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p>Dear <t t-out=\"object.name or ''\">customer</t>,</p>\n"
+"    <p>We kindly remind you that the following invoices are past their due date. If you have already paid them, please ignore this message.</p>\n"
+"    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n"
+"        <tr style=\"border-bottom: 1px solid #ccc;\">\n"
+"            <th style=\"text-align: start; padding: 4px;\">Invoice</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Date</th>\n"
+"            <th style=\"text-align: start; padding: 4px;\">Due date</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Days late</th>\n"
+"            <th style=\"text-align: end; padding: 4px;\">Amount due</th>\n"
+"        </tr>\n"
+"        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n"
+"            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n"
+"            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n"
+"            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p><strong>Total due: <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n"
+"    <p>Thank you for settling this amount at your earliest convenience.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n    <p>Cher client <t t-out=\"object.name or ''\">client</t>,</p>\n    <p>Nous nous permettons de vous rappeler que les factures suivantes ont dépassé leur échéance. Si vous les avez déjà réglées, merci de ne pas tenir compte de ce message.</p>\n    <table style=\"border-collapse: collapse; width: 100%; margin: 12px 0;\">\n        <tr style=\"border-bottom: 1px solid #ccc;\">\n            <th style=\"text-align: start; padding: 4px;\">Facture</th>\n            <th style=\"text-align: start; padding: 4px;\">Date</th>\n            <th style=\"text-align: start; padding: 4px;\">Échéance</th>\n            <th style=\"text-align: end; padding: 4px;\">Jours de retard</th>\n            <th style=\"text-align: end; padding: 4px;\">Montant dû</th>\n        </tr>\n        <tr t-foreach=\"ctx.get('algharb_lines') or []\" t-as=\"line\" style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 4px;\"><t t-out=\"line['name']\"/><t t-if=\"line['ref']\"> (<t t-out=\"line['ref']\"/>)</t></td>\n            <td style=\"padding: 4px;\" t-out=\"line['date']\"/>\n            <td style=\"padding: 4px;\" t-out=\"line['due']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['days']\"/>\n            <td style=\"text-align: end; padding: 4px;\" t-out=\"line['residual']\"/>\n        </tr>\n    </table>\n    <p><strong>Total dû : <t t-out=\"ctx.get('algharb_total') or ''\"/></strong></p>\n    <p>Merci de bien vouloir régler ce montant dans les meilleurs délais.</p>\n    <p>Cordialement,<br/><t t-out=\"user.name or ''\"/><br/><t t-out=\"user.company_id.name or ''\"/></p>\n</div>\n        "
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "A reminder was already sent to this customer today."
+msgstr "Une relance a déjà été envoyée à ce client aujourd'hui."
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Add an email address to this customer first."
+msgstr "Ajoutez d'abord une adresse e-mail à ce client."
+
+#. module: algharb_collection_ma
+#: model:ir.model,name:algharb_collection_ma.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: algharb_collection_ma
+#: model:ir.model,name:algharb_collection_ma.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__partner_id
+msgid "Customer"
+msgstr "Client"
+
+#. module: algharb_collection_ma
+#: model:ir.model,name:algharb_collection_ma.model_algharb_collection_reminder
+msgid "Customer Payment Reminder"
+msgstr "Relance client"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__display_name
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__display_name
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__email
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__mail_id
+msgid "Email"
+msgstr "E-mail"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_days_2
+msgid "Firm Reminder After (days)"
+msgstr "Relance ferme après (jours)"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields.selection,name:algharb_collection_ma.selection__algharb_collection_reminder__level__2
+msgid "Firm reminder"
+msgstr "Relance ferme"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_days_3
+msgid "Formal Notice After (days)"
+msgstr "Mise en demeure après (jours)"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields.selection,name:algharb_collection_ma.selection__algharb_collection_reminder__level__3
+msgid "Formal notice"
+msgstr "Mise en demeure"
+
+#. module: algharb_collection_ma
+#: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_3
+msgid "Formal notice to pay - {{ user.company_id.name }}"
+msgstr "Mise en demeure de payer - {{ user.company_id.name }}"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__algharb_reminder_days_1
+msgid "Friendly Reminder After (days)"
+msgstr "Relance amiable après (jours)"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields.selection,name:algharb_collection_ma.selection__algharb_collection_reminder__level__1
+msgid "Friendly reminder"
+msgstr "Relance amiable"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__id
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_company__id
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Invoice not found."
+msgstr "Facture introuvable."
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__move_ids
+msgid "Invoices"
+msgstr "Factures"
+
+#. module: algharb_collection_ma
+#: model:ir.model,name:algharb_collection_ma.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_bank_statement_line__algharb_reminder_date
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_move__algharb_reminder_date
+msgid "Last Reminder"
+msgstr "Dernière relance"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,help:algharb_collection_ma.field_account_bank_statement_line__algharb_reminder_level
+#: model:ir.model.fields,help:algharb_collection_ma.field_account_move__algharb_reminder_level
+msgid "Last reminder sent: 1 friendly, 2 firm, 3 formal notice."
+msgstr "Dernière relance envoyée : 1 amiable, 2 ferme, 3 mise en demeure."
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__level
+msgid "Level"
+msgstr "Niveau"
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Only accounting administrators can change the reminder calendar."
+msgstr "Seuls les administrateurs comptables peuvent modifier le calendrier des relances."
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Only billing users can send payment reminders."
+msgstr "Seuls les utilisateurs de la facturation peuvent envoyer des relances."
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_algharb_collection_reminder__amount
+msgid "Overdue Amount"
+msgstr "Montant échu"
+
+#. module: algharb_collection_ma
+#: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_1
+#: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_2
+#: model:mail.template,description:algharb_collection_ma.mail_template_payment_reminder_3
+msgid "Overdue invoices reminder sent from the collection screen"
+msgstr "Relance des factures échues envoyée depuis l'écran de recouvrement"
+
+#. module: algharb_collection_ma
+#: model:ir.actions.act_window,name:algharb_collection_ma.action_collection_reminder
+#: model:ir.ui.menu,name:algharb_collection_ma.menu_collection_reminder
+msgid "Payment Reminders"
+msgstr "Relances clients"
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Payment reminder (level %(level)s) emailed to %(email)s."
+msgstr "Relance (niveau %(level)s) envoyée par e-mail à %(email)s."
+
+#. module: algharb_collection_ma
+#: model:mail.template,name:algharb_collection_ma.mail_template_payment_reminder_1
+msgid "Payment reminder (level 1)"
+msgstr "Relance (niveau 1)"
+
+#. module: algharb_collection_ma
+#: model:mail.template,name:algharb_collection_ma.mail_template_payment_reminder_2
+msgid "Payment reminder (level 2)"
+msgstr "Relance (niveau 2)"
+
+#. module: algharb_collection_ma
+#: model:mail.template,name:algharb_collection_ma.mail_template_payment_reminder_3
+msgid "Payment reminder (level 3)"
+msgstr "Relance (niveau 3)"
+
+#. module: algharb_collection_ma
+#: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_1
+msgid "Payment reminder - {{ user.company_id.name }}"
+msgstr "Rappel de paiement - {{ user.company_id.name }}"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_bank_statement_line__algharb_promise_note
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_move__algharb_promise_note
+msgid "Promise Note"
+msgstr "Note sur la promesse"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_bank_statement_line__algharb_promise_date
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_move__algharb_promise_date
+msgid "Promised Payment Date"
+msgstr "Date de paiement promise"
+
+#. module: algharb_collection_ma
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_bank_statement_line__algharb_reminder_level
+#: model:ir.model.fields,field_description:algharb_collection_ma.field_account_move__algharb_reminder_level
+msgid "Reminder Level"
+msgstr "Niveau de relance"
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+#: code:addons/algharb_collection_ma/models/res_company.py:0
+msgid "Reminder days must be three increasing numbers, the first at least 1."
+msgstr "Les jours de relance doivent être trois nombres croissants, le premier au moins égal à 1."
+
+#. module: algharb_collection_ma
+#: model:mail.template,subject:algharb_collection_ma.mail_template_payment_reminder_2
+msgid "Second reminder: overdue invoices - {{ user.company_id.name }}"
+msgstr "Deuxième relance : factures échues - {{ user.company_id.name }}"
+
+#. module: algharb_collection_ma
+#: model_terms:ir.ui.view,arch_db:algharb_collection_ma.view_collection_reminder_list
+msgid "Sent By"
+msgstr "Envoyée par"
+
+#. module: algharb_collection_ma
+#: model_terms:ir.ui.view,arch_db:algharb_collection_ma.view_collection_reminder_list
+msgid "Sent On"
+msgstr "Envoyée le"
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "The promised date must be between today and four months from now."
+msgstr "La date promise doit être comprise entre aujourd'hui et dans quatre mois."
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "This customer has no overdue invoice."
+msgstr "Ce client n'a aucune facture échue."
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Unknown reminder level."
+msgstr "Niveau de relance inconnu."

@@ -21,7 +21,8 @@
     "payroll": "Paie",
     "settings": "Paramètres",
     "designSystem": "Design system",
-    "subscription": "Abonnement"
+    "subscription": "Abonnement",
+    "collection": "Recouvrement"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -1683,5 +1684,100 @@
     "fileConfirm": "Marquer cette déclaration comme déposée ? Elle sera verrouillée.",
     "filedOn": "Déposée le",
     "markFiled": "Marquer comme déposée"
+  },
+  "collection": {
+    "title": "Recouvrement",
+    "intro": "Ce que vos clients vous doivent, depuis combien de temps, et les relances à envoyer : relance amiable, puis ferme, puis mise en demeure, par e-mail dans la langue de chaque client.",
+    "noAccess": "Le recouvrement est réservé aux utilisateurs de la facturation et de la comptabilité. Demandez un droit Facturation à un administrateur.",
+    "ageingTitle": "Balance âgée clients",
+    "totalLabel": "Encours",
+    "overdueLabel": "Échu",
+    "buckets": {
+      "current": "Non échu",
+      "d1_30": "1 à 30 jours",
+      "d31_60": "31 à 60 jours",
+      "d61_90": "61 à 90 jours",
+      "d90_plus": "Plus de 90 jours"
+    },
+    "calendarTitle": "Calendrier des relances",
+    "calendarHelp": "Nombre de jours après l'échéance à partir duquel chaque relance est due. Une relance par semaine au plus par client.",
+    "calendarRead": "Relance amiable après {d1} jours, relance ferme après {d2} jours, mise en demeure après {d3} jours.",
+    "levels": {
+      "1": "Relance amiable",
+      "2": "Relance ferme",
+      "3": "Mise en demeure"
+    },
+    "save": "Enregistrer",
+    "working": "En cours…",
+    "errors": {
+      "generic": "L'action a échoué :",
+      "demo": "Le recouvrement nécessite une connexion à Odoo.",
+      "level": "Choisissez un niveau de relance.",
+      "promise": "Saisissez une date entre aujourd'hui et dans quatre mois, ou laissez vide pour retirer la promesse.",
+      "days": "Saisissez trois nombres de jours croissants, le premier au moins égal à 1."
+    },
+    "done": {
+      "sent": "Relance mise en file d'envoi par e-mail.",
+      "promise": "Promesse de paiement enregistrée : pas de relance pour cette facture jusqu'à cette date.",
+      "promiseCleared": "Promesse de paiement retirée.",
+      "calendar": "Calendrier des relances enregistré."
+    },
+    "customersTitle": "Clients avec factures ouvertes",
+    "toRemind": "{n} sur {total} à relancer",
+    "empty": "Aucune facture client ouverte. Tout est réglé.",
+    "customer": "Client",
+    "oldest": "Retard le plus ancien",
+    "lastReminder": "Dernière relance",
+    "nextStep": "Prochaine étape",
+    "invoicesCount": "{n} factures ouvertes",
+    "daysShort": "{n} j",
+    "promisedFor": "Promis pour le {date}",
+    "sendLevel": "Envoyer : {level}",
+    "waiting": "Attendre",
+    "nothing": "Rien à faire",
+    "noEmail": "Pas d'adresse e-mail",
+    "disclaimer": "Les relances ne listent que les factures clients échues ; les avoirs ouverts et les paiements non lettrés ne sont pas déduits. Les e-mails sont mis en file et envoyés par le serveur de messagerie configuré dans Odoo.",
+    "back": "Retour au recouvrement",
+    "notFound": "Ce client est introuvable.",
+    "langs": {
+      "ar": "arabe",
+      "fr": "français",
+      "en": "anglais"
+    },
+    "emailLang": "E-mails en {lang}",
+    "openInvoices": "Factures ouvertes",
+    "promiseHelp": "Notez la date à laquelle le client a promis de payer : la facture n'est plus relancée d'ici là.",
+    "noInvoices": "Aucune facture ouverte.",
+    "invoice": "Facture",
+    "dueDate": "Échéance",
+    "residual": "Reste à payer",
+    "promise": "Paiement promis",
+    "sendTitle": "Envoyer une relance",
+    "suggested": "Suggéré maintenant : {level}.",
+    "noSuggestion": "Aucune relance n'est encore due, mais vous pouvez en envoyer une.",
+    "noEmailHelp": "Ajoutez une adresse e-mail à ce client dans les Contacts pour lui envoyer des relances.",
+    "historyTitle": "Relances envoyées",
+    "noHistory": "Aucune relance envoyée.",
+    "historyLine": "{amount} · {n} factures · par {user}",
+    "mailStates": {
+      "outgoing": "en file",
+      "sent": "envoyée",
+      "received": "reçue",
+      "exception": "échec",
+      "cancel": "annulée"
+    },
+    "level": "Niveau",
+    "levelHelp": {
+      "1": "Rappel courtois listant les factures échues.",
+      "2": "Demande le paiement sous 8 jours ou une date de paiement.",
+      "3": "Mise en demeure : paiement sous 8 jours avant poursuites. À envoyer quand les relances précédentes sont restées sans réponse."
+    },
+    "send": "Envoyer la relance par e-mail",
+    "sendConfirm": "Envoyer cette relance à {email} ?",
+    "promiseDate": "Date promise",
+    "promiseNote": "Note",
+    "savePromise": "Enregistrer",
+    "notDue": "Non échue",
+    "daysLate": "{n} jours de retard"
   }
 }
