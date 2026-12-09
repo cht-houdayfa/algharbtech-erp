@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payment_delay_list" model="ir.ui.view">
+        <field name="name">algharb.payment.delay.list</field>
+        <field name="model">algharb.payment.delay</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="deadline"/>
+                <field name="line_count"/>
+                <field name="total_paid_late"/>
+                <field name="total_unpaid"/>
+                <field name="total_fine"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'filed'" decoration-info="state == 'computed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_payment_delay_form" model="ir.ui.view">
+        <field name="name">algharb.payment.delay.form</field>
+        <field name="model">algharb.payment.delay</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" string="Compute" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_compute" string="Recompute" type="object" invisible="state != 'computed'"/>
+                    <button name="action_file" string="Mark as Filed" type="object" class="btn-primary" invisible="state != 'computed'"/>
+                    <button name="action_reopen" string="Reopen" type="object" invisible="state != 'filed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Quarter">
+                            <field name="year" readonly="state != 'draft'" options="{'format': false}"/>
+                            <field name="quarter" readonly="state != 'draft'"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="deadline"/>
+                            <field name="filed_date" invisible="state != 'filed'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Totals" invisible="state == 'draft'">
+                            <field name="policy_rate"/>
+                            <field name="turnover_previous"/>
+                            <field name="declaration_required"/>
+                            <field name="total_amount"/>
+                            <field name="total_paid_late"/>
+                            <field name="total_unpaid"/>
+                            <field name="total_fine" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1" invisible="state == 'draft'">
+                        <list>
+                            <field name="partner_id"/>
+                            <field name="partner_ice" optional="show"/>
+                            <field name="reference"/>
+                            <field name="invoice_date"/>
+                            <field name="due_date"/>
+                            <field name="amount_total"/>
+                            <field name="paid_late"/>
+                            <field name="unpaid"/>
+                            <field name="months_late"/>
+                            <field name="fine_previous" optional="hide"/>
+                            <field name="fine"/>
+                            <field name="disputed" optional="show"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payment_delay" model="ir.actions.act_window">
+        <field name="name">Payment Delays Declarations</field>
+        <field name="res_model">algharb.payment.delay</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Prepare your quarterly payment delays declaration</p>
+            <p>Lists the vendor bills paid after the legal term or still unpaid, with the fine to pay.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_payment_delay" action="action_payment_delay"
+              parent="account.account_reports_taxes_and_fiscal_menu" sequence="30"/>
+
+    <record id="view_move_form_payment_disputed" model="ir.ui.view">
+        <field name="name">account.move.form.algharb.payment.disputed</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='due_date']" position="after">
+                <field name="algharb_payment_disputed" invisible="move_type != 'in_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_company_form_policy_rate" model="ir.ui.view">
+        <field name="name">res.company.form.algharb.policy.rate</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="algharb_policy_rate"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

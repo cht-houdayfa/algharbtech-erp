@@ -4,6 +4,18 @@ import { buildObligations, type ObligationInputs } from "./obligations";
 const none: ObligationInputs = { vat: null, cnss: null, payroll: null, isReturn: null, ir9421: null };
 
 describe("dashboard obligations", () => {
+  it("shows the payment delays declaration of the last quarter", () => {
+    const row = { id: 5, year: 2026, quarter: 3, state: "computed", total_fine: 744, declaration_required: true };
+    expect(buildObligations({ ...none, paymentDelays: [] }, "2026-10-12")).toEqual([
+      { key: "paymentDelays", due: "2026-10-31", status: "todo", amount: undefined, href: "/payment-delays", period: "2026-Q3" },
+    ]);
+    expect(buildObligations({ ...none, paymentDelays: [row] }, "2026-12-09")[0]).toMatchObject(
+      { key: "paymentDelays", status: "overdue", amount: 744, href: "/payment-delays/5" });
+    expect(buildObligations({ ...none, paymentDelays: [{ ...row, state: "filed" }] }, "2026-12-09")).toEqual([]);
+    expect(buildObligations({ ...none, paymentDelays: [{ ...row, declaration_required: false }] }, "2026-12-09")).toEqual([]);
+    expect(buildObligations({ ...none, paymentDelays: [] }, "2027-01-20")[0]).toMatchObject({ due: "2027-01-31", period: "2026-Q4" });
+  });
+
   it("leaves out what the user cannot read", () => {
     expect(buildObligations(none, "2026-12-09")).toEqual([]);
   });

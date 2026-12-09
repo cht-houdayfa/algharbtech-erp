@@ -68,7 +68,8 @@
         "cnss": "Déclaration CNSS (Damancom), {period}",
         "payroll": "Paie et versement de l’IR retenu, {period}",
         "isInstalment": "Acompte d’IS",
-        "ir9421": "Déclaration annuelle des salaires (9421), {period}"
+        "ir9421": "Déclaration annuelle des salaires (9421), {period}",
+        "paymentDelays": "Déclaration des délais de paiement, {period}"
       },
       "statuses": {
         "done": "Fait",
@@ -1271,7 +1272,8 @@
     "bank": "Banque",
     "vat": "Déclarations de TVA",
     "statements": "États de synthèse",
-    "corporateTax": "Impôt sur les sociétés"
+    "corporateTax": "Impôt sur les sociétés",
+    "paymentDelays": "Délais de paiement"
   },
   "vat": {
     "title": "Déclarations de TVA",
@@ -1608,5 +1610,78 @@
     "instalmentsNextHelp": "25 % de l’impôt de l’exercice chacun, avant la fin des 3e, 6e, 9e et 12e mois.",
     "noInstalments": "Aucun acompte à verser.",
     "instalmentN": "Acompte {n}"
+  },
+  "paymentDelays": {
+    "title": "Délais de paiement (loi 69-21)",
+    "intro": "Les factures fournisseurs payées après le délai légal, ou encore impayées une fois ce délai passé, et l'amende due par votre société pour chaque trimestre. Sans délai convenu, une facture est payable 60 jours après sa date ; un délai convenu ne peut dépasser 120 jours.",
+    "noAccess": "Les délais de paiement sont réservés aux utilisateurs de la comptabilité. Demandez un droit Comptabilité à un administrateur.",
+    "prepareTitle": "Calculer un trimestre",
+    "quarter": "Trimestre",
+    "compute": "Calculer",
+    "prepareHelp": "Lit les factures fournisseurs validées et les paiements lettrés. Marquez une facture en litige judiciaire pour suspendre son amende.",
+    "empty": "Aucune déclaration pour le moment.",
+    "bills": "Factures",
+    "paidLate": "Payé en retard ce trimestre",
+    "unpaid": "Impayé en fin de trimestre",
+    "fine": "Amende",
+    "deadlineCol": "Échéance",
+    "status": "Statut",
+    "states": {
+      "draft": "Brouillon",
+      "computed": "Calculée",
+      "filed": "Déposée"
+    },
+    "disclaimer": "Règles tirées de sources publiques (loi 69-21, décret 2-23-1059, notes DGI) : amende = taux directeur de Bank Al-Maghrib le premier mois, + 0,85 % par mois supplémentaire, sur le montant TTC. Les délais sectoriels ne sont pas gérés. Faites vérifier la déclaration par votre comptable avant de la déposer sur le portail de la DGI.",
+    "working": "En cours…",
+    "errors": {
+      "generic": "L'action a échoué :",
+      "demo": "Les délais de paiement nécessitent une connexion à Odoo.",
+      "invalid": "Choisissez l'un des trimestres de la liste.",
+      "rate": "Saisissez un taux en pourcentage entre 0 et 20, par exemple 2,25.",
+      "filedDate": "Saisissez une date de dépôt qui n'est pas dans le futur."
+    },
+    "done": {
+      "computed": "Déclaration calculée à partir des factures et de leurs paiements.",
+      "rate": "Taux directeur enregistré. Recalculez les déclarations pour l'appliquer.",
+      "disputed": "Facture marquée en litige : pas d'amende jusqu'au jugement.",
+      "undisputed": "Facture hors litige : son amende est de nouveau comptée.",
+      "filed": "Déclaration marquée comme déposée.",
+      "reopened": "Déclaration rouverte : elle peut être recalculée."
+    },
+    "back": "Retour aux délais de paiement",
+    "notFound": "Cette déclaration est introuvable.",
+    "heading": "Délais de paiement {quarter}",
+    "deadline": "à déposer avant le {date}",
+    "filedOnDate": "déposée le {date}",
+    "recompute": "Recalculer",
+    "reopen": "Rouvrir",
+    "reopenConfirm": "Rouvrir cette déclaration déposée ?",
+    "pdf": "Télécharger le PDF",
+    "csv": "Télécharger le CSV",
+    "turnoverPrevious": "Chiffre d'affaires HT de l'exercice précédent",
+    "totalAmount": "Factures concernées (TTC)",
+    "fineToPay": "Amende à payer",
+    "required": "Chiffre d'affaires supérieur à 2 000 000 MAD : la déclaration est obligatoire chaque trimestre, même sans retard.",
+    "notRequired": "Chiffre d'affaires jusqu'à 2 000 000 MAD : pas de déclaration trimestrielle obligatoire, mais les règles de délais s'appliquent.",
+    "rateUsed": "Calculée avec un taux directeur de {rate} pour le premier mois.",
+    "linesTitle": "Factures payées en retard ou impayées",
+    "linesHelp": "L'amende court de l'échéance légale au paiement, ou à la fin du trimestre pour ce qui reste impayé. Les amendes déjà déclarées les trimestres précédents sont déduites.",
+    "noLines": "Aucune facture payée en retard ou échue ce trimestre.",
+    "supplier": "Fournisseur",
+    "billNumber": "Facture",
+    "dueDate": "Échéance légale",
+    "amount": "Montant TTC",
+    "months": "Mois de retard",
+    "disputedBadge": "En litige",
+    "alreadyDeclared": "{amount} déjà déclarés",
+    "quarterLabel": "T{quarter} {year}",
+    "policyRate": "Taux directeur de Bank Al-Maghrib (%)",
+    "policyRateHelp": "Taux du premier mois de retard. 2,25 % depuis mars 2025.",
+    "saveRate": "Enregistrer",
+    "dispute": "Marquer en litige",
+    "undispute": "Hors litige",
+    "fileConfirm": "Marquer cette déclaration comme déposée ? Elle sera verrouillée.",
+    "filedOn": "Déposée le",
+    "markFiled": "Marquer comme déposée"
   }
 }

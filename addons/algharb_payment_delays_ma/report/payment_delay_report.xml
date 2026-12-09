@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payment_delay" model="ir.actions.report">
+        <field name="name">Payment Delays Declaration</field>
+        <field name="model">algharb.payment.delay</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_payment_delays_ma.report_payment_delay</field>
+        <field name="report_file">algharb_payment_delays_ma.report_payment_delay</field>
+        <field name="print_report_name">'Delais-T%s-%s' % (object.quarter, object.year)</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+        <field name="binding_model_id" ref="model_algharb_payment_delay"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_payment_delay_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2><span t-field="o.name"/></h2>
+                <p>
+                    <strong t-field="o.company_id.name"/>
+                    <t t-if="o.company_id.partner_id.ma_ice"> - ICE <span t-field="o.company_id.partner_id.ma_ice"/></t>
+                    <t t-if="o.company_id.partner_id.ma_if"> - IF <span t-field="o.company_id.partner_id.ma_if"/></t>
+                    <br/>
+                    <span t-field="o.date_from"/> - <span t-field="o.date_to"/>
+                </p>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr><td>Previous Year Turnover (excl. VAT)</td><td class="text-end"><span t-field="o.turnover_previous"/></td></tr>
+                        <tr><td>Policy Rate (%)</td><td class="text-end"><span t-field="o.policy_rate"/></td></tr>
+                        <tr><td>Paid Late This Quarter</td><td class="text-end"><span t-field="o.total_paid_late"/></td></tr>
+                        <tr><td>Unpaid at Quarter End</td><td class="text-end"><span t-field="o.total_unpaid"/></td></tr>
+                        <tr class="fw-bold border-top"><td>Fine to Pay</td><td class="text-end"><span t-field="o.total_fine"/></td></tr>
+                        <tr><td>Filing Deadline</td><td class="text-end"><span t-field="o.deadline"/></td></tr>
+                    </tbody>
+                </table>
+                <table class="table table-sm" style="font-size: 85%;">
+                    <thead>
+                        <tr>
+                            <th>Supplier</th><th>ICE</th><th>Bill Number</th><th>Bill Date</th><th>Legal Due Date</th>
+                            <th class="text-end">Amount (incl. VAT)</th><th class="text-end">Paid Late This Quarter</th>
+                            <th class="text-end">Unpaid at Quarter End</th><th class="text-end">Months Late</th>
+                            <th class="text-end">Fine to Pay</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="l">
+                            <td><span t-field="l.partner_id"/><t t-if="l.disputed"> (<span>disputed</span>)</t></td>
+                            <td><span t-field="l.partner_ice"/></td>
+                            <td><span t-field="l.reference"/></td>
+                            <td><span t-field="l.invoice_date"/></td>
+                            <td><span t-field="l.due_date"/></td>
+                            <td class="text-end"><span t-field="l.amount_total"/></td>
+                            <td class="text-end"><span t-field="l.paid_late"/></td>
+                            <td class="text-end"><span t-field="l.unpaid"/></td>
+                            <td class="text-end"><span t-field="l.months_late"/></td>
+                            <td class="text-end"><span t-field="l.fine"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="small text-muted">Fine: policy rate for the first month of delay, plus 0.85% for each further month or fraction of a month, on the amount including VAT (law 69-21).</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_payment_delay">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="algharb_payment_delays_ma.report_payment_delay_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

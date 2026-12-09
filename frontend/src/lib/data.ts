@@ -101,12 +101,13 @@ export async function getObligations(locale: Locale, key: string | null, now = n
     odoo<T>(key, model, method, params, locale).catch(() => null);
 
   type IsList = { returns: { id: number; date_to: string; state: string }[] };
-  const [vat, cnss, payroll, isList, ir] = await Promise.all([
+  const [vat, cnss, payroll, isList, ir, delays] = await Promise.all([
     call<NonNullable<ObligationInputs["vat"]>>("algharb.vat.return", "algharb_vat_overview"),
     call<NonNullable<ObligationInputs["cnss"]>>("algharb.cnss.declaration", "algharb_cnss_list"),
     call<{ counts: { draft: number; done: number; to_create: number }; totals: { ir: number } }>("algharb.payslip", "algharb_month", prev),
     call<IsList>("algharb.corporate.tax", "algharb_is_list"),
     month <= 3 ? call<{ declarations: NonNullable<ObligationInputs["ir9421"]> }>("algharb.ir.declaration", "algharb_ir_list") : null,
+    call<{ declarations: NonNullable<ObligationInputs["paymentDelays"]> }>("algharb.payment.delay", "algharb_pd_list"),
   ]);
   const lastIs = isList?.returns.find((r) => r.date_to < today && r.state !== "draft");
   const isReturn = lastIs
@@ -115,7 +116,7 @@ export async function getObligations(locale: Locale, key: string | null, now = n
   return buildObligations({
     vat, cnss,
     payroll: payroll ? { counts: payroll.counts, totalIr: payroll.totals.ir } : null,
-    isReturn, ir9421: ir?.declarations ?? null,
+    isReturn, ir9421: ir?.declarations ?? null, paymentDelays: delays?.declarations ?? null,
   }, today);
 }
 
@@ -125,4 +126,5 @@ const DEMO_OBLIGATIONS: ObligationInputs = {
   payroll: { counts: { draft: 0, done: 37, to_create: 0 }, totalIr: 48210 },
   isReturn: { id: 1, instalments: [{ date_due: "2026-12-31", amount: 13000 }] },
   ir9421: null,
+  paymentDelays: [{ id: 1, year: 2026, quarter: 3, state: "filed", total_fine: 1336.5, declaration_required: true }],
 };
