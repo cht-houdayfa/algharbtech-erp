@@ -4,6 +4,7 @@ import { Shell } from "@/components/shell";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formLabels } from "@/i18n/move-labels";
+import { invoiceCurrencies } from "@/lib/currency";
 import { odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
 import { InvoiceForm } from "../../../invoices/new/invoice-form";
@@ -23,7 +24,8 @@ export default async function NewPurchaseOrderPage() {
 
 async function DatedForm({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   await connection();
-  if (odooConfigured()) await requireSession(locale);
+  const session = odooConfigured() ? await requireSession(locale) : null;
+  const currencies = await invoiceCurrencies(locale, session?.key ?? null);
   const now = new Date();
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   const expected = new Date(now);
@@ -33,7 +35,7 @@ async function DatedForm({ dict, locale }: { dict: Dictionary; locale: Locale })
   const t = { ...formLabels(dict, "purchase"), lines: p.lines, sampleLine: p.sampleLine };
   const bill = { ...dict.bills, supplierRef: p.ref, supplierRefPlaceholder: p.refPlaceholder, deductionHint: p.hint };
   return (
-    <InvoiceForm t={t} locale={locale} today={iso(now)} due={iso(expected)} action={createPurchaseOrder} bill={bill}
+    <InvoiceForm t={t} locale={locale} currencies={currencies} today={iso(now)} due={iso(expected)} action={createPurchaseOrder} bill={bill}
       labels={{ validate: p.saveConfirm, save: p.save, date: p.date, dueDate: p.expected, errors: p.errors }} />
   );
 }

@@ -6,11 +6,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 08:38+0000\n"
-"PO-Revision-Date: 2026-12-07 08:38+0000\n"
+"POT-Creation-Date: 2026-12-09 09:45+0000\n"
+"PO-Revision-Date: 2026-12-09 09:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -20,7 +19,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_sale_ma.field_sale_order__display_name
 #: model:ir.model.fields,field_description:algharb_sale_ma.field_sale_order_line__display_name
 msgid "Display Name"
-msgstr "Nom affiché"
+msgstr "Nom d'affichage"
 
 #. module: algharb_sale_ma
 #: model:product.template,name:algharb_sale_ma.product_frontend_line_product_template
@@ -40,21 +39,39 @@ msgid "Only confirmed orders can be invoiced."
 msgstr "Seules les commandes confirmées peuvent être facturées."
 
 #. module: algharb_sale_ma
+#. odoo-python
+#: code:addons/algharb_sale_ma/models/sale_order.py:0
+msgid "Only salespeople can prepare quotations."
+msgstr "Seuls les commerciaux peuvent préparer des devis."
+
+#. module: algharb_sale_ma
 #: model:ir.model,name:algharb_sale_ma.model_sale_order
 msgid "Sales Order"
-msgstr "Bon de commande"
+msgstr "Commande client"
 
 #. module: algharb_sale_ma
 #: model:ir.model,name:algharb_sale_ma.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Ligne de bon de commande"
+msgstr "Ligne de commande"
+
+#. module: algharb_sale_ma
+#. odoo-python
+#: code:addons/algharb_sale_ma/models/sale_order.py:0
+msgid ""
+"The currency %(code)s is not active. Activate it on the exchange rates "
+"screen first."
+msgstr ""
+"La devise %(code)s n'est pas active. Activez-la d'abord dans l'écran des "
+"cours de change."
 
 #. module: algharb_sale_ma
 #. odoo-python
 #: code:addons/algharb_sale_ma/models/sale_order.py:0
 msgid ""
 "The product for frontend lines is missing. Update the Algharb Sales module."
-msgstr "Le produit des lignes du frontend est introuvable. Mettez à jour le module Ventes Algharb."
+msgstr ""
+"Le produit des lignes du frontend est introuvable. Mettez à jour le module "
+"Ventes Algharb."
 
 #. module: algharb_sale_ma
 #. odoo-python

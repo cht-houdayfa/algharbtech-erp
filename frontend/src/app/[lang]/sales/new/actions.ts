@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
-import { customerId, readDocumentForm, saleTaxes } from "@/lib/documents";
+import { customerId, readDocumentForm, readForeign, saleTaxes } from "@/lib/documents";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
@@ -17,18 +17,22 @@ export async function createQuote(_prev: QuoteFormState, form: FormData): Promis
   const key = session.key;
   const input = readDocumentForm(form);
   if ("error" in input) return input;
+  // Export quotation: Odoo takes the order's currency from a pricelist in that currency.
+  const { currency, country } = readForeign(form);
 
   let orderId: number;
   let name: string;
   try {
-    const [taxFor, partnerId, productId] = await Promise.all([
+    const [taxFor, partnerId, productId, pricelistId] = await Promise.all([
       saleTaxes(key),
-      customerId(key, input.customer, input.ice),
+      customerId(key, input.customer, input.ice, country),
       odoo<number>(key, "sale.order", "algharb_frontend_product", { ids: [] }),
+      currency !== "MAD" ? odoo<number | false>(key, "sale.order", "algharb_currency_pricelist", { ids: [], code: currency }) : Promise.resolve(false),
     ]);
     [orderId] = await odoo<number[]>(key, "sale.order", "create", {
       vals_list: [{
         partner_id: partnerId,
+        ...(pricelistId ? { pricelist_id: pricelistId } : {}),
         // A day other than today is kept (backdated quotation); today keeps Odoo's own timestamp.
         ...(input.date && input.date !== new Date().toISOString().slice(0, 10) ? { date_order: `${input.date} 08:00:00` } : {}),
         validity_date: input.dueDate || false,

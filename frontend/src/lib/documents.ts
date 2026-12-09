@@ -1,4 +1,5 @@
 import "server-only";
+import { parseCurrencyCode } from "./currency-query";
 import { odoo, OdooError } from "./odoo";
 
 // Shared by the invoice and quotation forms: lines typed in the frontend, the customer, the 2026 sale taxes.
@@ -39,6 +40,22 @@ export function readDocumentForm(form: FormData): { error: string } | DocumentIn
 
 /** The partner (customer or supplier) by ICE (or exact company name), created if missing.
  * country: ISO code of a customer abroad (no ICE there), set on a new partner or one without a country. */
+/**
+ * Currency of a document and, for a foreign currency, the partner's country (customer or supplier
+ * abroad: no Moroccan ICE). MAD when nothing valid was sent.
+ */
+export function readForeign(form: FormData): { currency: string; country: string | null } {
+  const currency = parseCurrencyCode(form.get("currency")) ?? "MAD";
+  const raw = String(form.get("country") ?? "").trim().toUpperCase();
+  return { currency, country: currency !== "MAD" && /^[A-Z]{2}$/.test(raw) ? raw : null };
+}
+
+/** Odoo id of an active currency, or null (inactive or unknown code). */
+export async function currencyId(key: string, code: string): Promise<number | null> {
+  const [id] = await odoo<number[]>(key, "res.currency", "search", { domain: [["name", "=", code]], limit: 1 });
+  return id ?? null;
+}
+
 export async function customerId(key: string, customer: string, ice: string, country: string | null = null): Promise<number> {
   const found = await odoo<number[]>(key, "res.partner", "search", {
     domain: ice ? [["ma_ice", "=", ice]] : [["name", "=ilike", customer], ["is_company", "=", true]],

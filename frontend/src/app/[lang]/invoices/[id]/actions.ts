@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
+import { parseCurrencyCode } from "@/lib/currency-query";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
@@ -47,19 +48,32 @@ export async function recordPayment(_prev: ActionState, form: FormData): Promise
   const date = String(form.get("date") ?? "");
   const journalId = Number(form.get("journal"));
   if (!(amount > 0)) return { error: "amount" };
+  // A foreign-currency document paid in another currency (an export invoice credited in dirhams):
+  // Odoo books the gap as an exchange difference when the payment settles the document.
+  const paidIn = parseCurrencyCode(form.get("paid_in"));
+  const docCurrency = parseCurrencyCode(form.get("doc_currency"));
   let name: string;
   try {
-    // Odoo's own payment wizard: it creates the payment and reconciles it with the invoice.
-    const wizardContext = { active_model: "account.move", active_ids: [ctx.id] };
-    const [wizardId] = await odoo<number[]>(ctx.key, "account.payment.register", "create", {
-      vals_list: [{
-        amount,
-        ...(/^\d{4}-\d{2}-\d{2}$/.test(date) ? { payment_date: date } : {}),
-        ...(Number.isInteger(journalId) && journalId > 0 ? { journal_id: journalId } : {}),
-      }],
-      context: wizardContext,
-    });
-    await odoo(ctx.key, "account.payment.register", "action_create_payments", { ids: [wizardId], context: wizardContext });
+    if (paidIn && docCurrency && paidIn !== docCurrency) {
+      await odoo(ctx.key, "account.move", "algharb_register_payment", {
+        ids: [ctx.id], amount, currency: paidIn,
+        date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : false,
+        journal_id: Number.isInteger(journalId) && journalId > 0 ? journalId : false,
+        settle: form.get("settle") === "1",
+      });
+    } else {
+      // Odoo's own payment wizard: it creates the payment and reconciles it with the invoice.
+      const wizardContext = { active_model: "account.move", active_ids: [ctx.id] };
+      const [wizardId] = await odoo<number[]>(ctx.key, "account.payment.register", "create", {
+        vals_list: [{
+          amount,
+          ...(/^\d{4}-\d{2}-\d{2}$/.test(date) ? { payment_date: date } : {}),
+          ...(Number.isInteger(journalId) && journalId > 0 ? { journal_id: journalId } : {}),
+        }],
+        context: wizardContext,
+      });
+      await odoo(ctx.key, "account.payment.register", "action_create_payments", { ids: [wizardId], context: wizardContext });
+    }
     name = await moveName(ctx.key, ctx.id);
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };

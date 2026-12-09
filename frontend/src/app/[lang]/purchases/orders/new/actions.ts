@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
-import { customerId, purchaseTaxes, readDocumentForm } from "@/lib/documents";
+import { currencyId, customerId, purchaseTaxes, readDocumentForm, readForeign } from "@/lib/documents";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
@@ -18,20 +18,25 @@ export async function createPurchaseOrder(_prev: PoFormState, form: FormData): P
   const key = session.key;
   const input = readDocumentForm(form);
   if ("error" in input) return input;
+  // A supplier abroad (imports): the order, then its bill, in the supplier's currency.
+  const { currency, country } = readForeign(form);
 
   let orderId: number;
   let name: string;
   let banner: string;
   try {
-    const [taxFor, partnerId, productId] = await Promise.all([
+    const [taxFor, partnerId, productId, foreignId] = await Promise.all([
       purchaseTaxes(key),
-      customerId(key, input.customer, input.ice),
+      customerId(key, input.customer, input.ice, country),
       odoo<number>(key, "purchase.order", "algharb_frontend_product", { ids: [] }),
+      currency !== "MAD" ? currencyId(key, currency) : Promise.resolve(null),
     ]);
+    if (currency !== "MAD" && !foreignId) return { error: "currency" };
     const planned = input.dueDate ? `${input.dueDate} 08:00:00` : undefined;
     [orderId] = await odoo<number[]>(key, "purchase.order", "create", {
       vals_list: [{
         partner_id: partnerId,
+        ...(foreignId ? { currency_id: foreignId } : {}),
         partner_ref: input.ref || false,
         // A day other than today is kept (backdated order); today keeps Odoo's own timestamp.
         ...(input.date && input.date !== new Date().toISOString().slice(0, 10) ? { date_order: `${input.date} 08:00:00` } : {}),

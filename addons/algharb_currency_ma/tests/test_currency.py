@@ -101,3 +101,36 @@ class TestCurrency(AccountTestInvoicingCommon):
                      lambda: Currency.algharb_fx_settings(api_key="x"), lambda: Currency.algharb_fx_activate("USD")):
             with self.assertRaises(AccessError):
                 call()
+
+    def _eur_invoice(self):
+        self.Currency.algharb_fx_set_rate("EUR", False, "10.75")
+        invoice = self.init_invoice("out_invoice", partner=self.customer, amounts=[740], currency=self.eur, taxes=self.env["account.tax"],
+                                    invoice_date=self.today, post=True)
+        self.assertEqual(invoice.amount_total_signed, 7955)
+        return invoice
+
+    def _lines_on(self, account):
+        return self.env["account.move.line"].search([("account_id", "=", account.id), ("company_id", "=", self.company.id)])
+
+    def test_paid_in_dirhams_with_exchange_loss(self):
+        invoice = self._eur_invoice()
+        state = invoice.algharb_register_payment(7900, "MAD", fields.Date.to_string(self.today))
+        self.assertIn(state, ("paid", "in_payment"))
+        loss = self._lines_on(self.company.expense_currency_exchange_account_id)
+        self.assertAlmostEqual(sum(loss.mapped("balance")), 55)
+
+    def test_paid_in_dirhams_with_exchange_gain(self):
+        invoice = self._eur_invoice()
+        invoice.algharb_register_payment(8000, "MAD")
+        gain = self._lines_on(self.company.income_currency_exchange_account_id)
+        self.assertAlmostEqual(sum(gain.mapped("balance")), -45)
+
+    def test_paid_in_dirhams_kept_open(self):
+        invoice = self._eur_invoice()
+        self.assertEqual(invoice.algharb_register_payment(7900, "MAD", settle=False), "partial")
+
+    def test_paid_in_euros(self):
+        invoice = self._eur_invoice()
+        self.assertIn(invoice.algharb_register_payment(740), ("paid", "in_payment"))
+        with self.assertRaises(UserError):
+            invoice.algharb_register_payment(0)

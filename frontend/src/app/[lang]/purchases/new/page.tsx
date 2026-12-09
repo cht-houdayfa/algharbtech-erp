@@ -4,6 +4,7 @@ import { Shell } from "@/components/shell";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formLabels } from "@/i18n/move-labels";
+import { invoiceCurrencies } from "@/lib/currency";
 import { odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
 import { InvoiceForm } from "../../invoices/new/invoice-form";
@@ -23,13 +24,14 @@ export default async function NewBillPage() {
 
 async function DatedForm({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   await connection();
-  if (odooConfigured()) await requireSession(locale);
+  const session = odooConfigured() ? await requireSession(locale) : null;
+  const currencies = await invoiceCurrencies(locale, session?.key ?? null);
   const now = new Date();
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   const due = new Date(now);
   due.setUTCDate(due.getUTCDate() + 30);
   return (
-    <InvoiceForm t={formLabels(dict, "purchase")} locale={locale} today={iso(now)} due={iso(due)}
+    <InvoiceForm t={formLabels(dict, "purchase")} locale={locale} currencies={currencies} today={iso(now)} due={iso(due)}
       action={createBill} bill={dict.bills} />
   );
 }

@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
-import { customerId, purchaseTaxes, readDocumentForm } from "@/lib/documents";
+import { currencyId, customerId, purchaseTaxes, readDocumentForm, readForeign } from "@/lib/documents";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
@@ -18,16 +18,21 @@ export async function createBill(_prev: BillFormState, form: FormData): Promise<
   const key = session.key;
   const input = readDocumentForm(form);
   if ("error" in input) return input;
+  // A supplier abroad (imports): billed in its currency, with no Moroccan ICE.
+  const { currency, country } = readForeign(form);
 
   let name: string;
   let moveId: number;
   try {
     const taxFor = await purchaseTaxes(key);
-    const partnerId = await customerId(key, input.customer, input.ice);
+    const partnerId = await customerId(key, input.customer, input.ice, country);
+    const foreignId = currency !== "MAD" ? await currencyId(key, currency) : null;
+    if (currency !== "MAD" && !foreignId) return { error: "currency" };
     [moveId] = await odoo<number[]>(key, "account.move", "create", {
       vals_list: [{
         move_type: "in_invoice",
         partner_id: partnerId,
+        ...(foreignId ? { currency_id: foreignId } : {}),
         ref: input.ref || false,
         // A vendor bill needs its date to be validated: default to today.
         invoice_date: input.date || new Date().toISOString().slice(0, 10),

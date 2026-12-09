@@ -10,6 +10,8 @@ import {
 
 export type PoRow = {
   id: number; number: string; supplier: string; date: string | null; total: number;
+  /** Currency of the amounts: MAD, or the foreign currency of an export or import order. */
+  currency: string;
   status: PoStatus; receiptStatus: PoReceiptStatus; billStatus: PoBillStatus;
 };
 export type PoList = { source: "odoo" | "demo"; rows: PoRow[]; total: number };
@@ -27,7 +29,7 @@ export type PoDetail = PoRow & {
 
 type Many2one = [number, string] | false;
 type Order = {
-  id: number; name: string; partner_id: Many2one; date_order: string | false; amount_total: number;
+  id: number; name: string; partner_id: Many2one; date_order: string | false; amount_total: number; currency_id?: Many2one;
   state: string; invoice_status: string; receipt_status: string | false;
 };
 type OrderDetail = Order & {
@@ -42,13 +44,13 @@ type Move = {
   invoice_date_due: string | false;
 };
 
-const LIST_FIELDS = ["name", "partner_id", "date_order", "amount_total", "state", "invoice_status", "receipt_status"];
+const LIST_FIELDS = ["name", "partner_id", "date_order", "amount_total", "state", "invoice_status", "receipt_status", "currency_id"];
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 function row(o: Order): PoRow {
   return {
     id: o.id, number: o.name, supplier: o.partner_id ? o.partner_id[1] : "—",
-    date: o.date_order ? o.date_order.slice(0, 10) : null, total: o.amount_total, status: poStatus(o.state),
+    date: o.date_order ? o.date_order.slice(0, 10) : null, total: o.amount_total, currency: o.currency_id ? o.currency_id[1] : "MAD", status: poStatus(o.state),
     receiptStatus: o.state === "purchase" ? poReceiptStatus(o.receipt_status) : "none",
     billStatus: poBillStatus(o.invoice_status),
   };

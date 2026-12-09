@@ -13,7 +13,11 @@ export type InvoiceListRow = {
 export type InvoiceList = { source: "odoo" | "demo"; rows: InvoiceListRow[]; total: number };
 
 export type InvoiceLine = { kind: "product" | "section" | "note"; name: string; qty: number; price: number; taxes: string; subtotal: number };
-export type InvoicePayment = { date: string; journal: string; ref: string; amount: number };
+export type InvoicePayment = {
+  date: string; journal: string; ref: string;
+  /** In the document's currency; an exchange difference (gap of a foreign document paid in dirhams) is in MAD. */
+  amount: number; exchange?: boolean;
+};
 export type InvoiceDetail = {
   source: "odoo" | "demo";
   id: number; number: string; state: "draft" | "posted"; status: InvoiceStatus; refund: boolean;
@@ -34,7 +38,7 @@ type Move = {
 };
 type MoveDetail = Move & {
   amount_untaxed: number; amount_tax: number; ref: string | false; amount_total_signed: number;
-  invoice_payments_widget: { content?: { date: string; journal_name: string; ref: string; amount: number }[] } | false;
+  invoice_payments_widget: { content?: { date: string; journal_name: string; ref: string; amount: number; is_exchange?: boolean }[] } | false;
 };
 type MoveLine = { name: string | false; quantity: number; price_unit: number; price_subtotal: number; tax_ids: number[]; display_type: string };
 
@@ -112,7 +116,7 @@ export async function getInvoice(
       taxes: l.tax_ids.map((t) => taxName.get(t) ?? "").filter(Boolean).join(", "),
     })),
     payments: (move.invoice_payments_widget ? move.invoice_payments_widget.content ?? [] : []).map((p) => ({
-      date: p.date, journal: p.journal_name, ref: p.ref, amount: p.amount,
+      date: p.date, journal: p.journal_name, ref: p.ref, amount: p.amount, exchange: Boolean(p.is_exchange),
     })),
   };
 }

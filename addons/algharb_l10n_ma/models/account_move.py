@@ -1,5 +1,9 @@
-from odoo import fields, models
+from num2words import num2words
+
+from odoo import api, fields, models
 from odoo.exceptions import UserError
+
+from ..lib.words import amount_in_words
 
 PAYMENT_MODES = [
     ("transfer", "Bank Transfer"),
@@ -19,6 +23,17 @@ class AccountMove(models.Model):
         PAYMENT_MODES, string="Payment Method",
         help="Printed on the invoice, as required by the Moroccan tax code (art. 145).",
     )
+
+    @api.depends("amount_total", "currency_id")
+    def _compute_amount_total_words(self):
+        """Total in words as Moroccan invoices write it, in the language the invoice is printed in."""
+        super()._compute_amount_total_words()
+        for move in self:
+            currency = move.currency_id
+            words = amount_in_words(move.amount_total, currency.name, self.env.lang, num2words,
+                                    (currency.currency_unit_label, currency.currency_subunit_label))
+            if words:
+                move.amount_total_words = words
 
     def _algharb_ma_missing_mentions(self):
         """Mandatory invoice mentions (CGI art. 145-III) missing on a Moroccan customer invoice."""

@@ -7,7 +7,7 @@ import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { formatDate, formatMAD, formatQty } from "@/lib/format";
+import { formatDate, formatMoney, formatQty } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { approvalRule } from "@/lib/approvals";
 import { getPurchaseOrder } from "@/lib/purchases";
@@ -54,7 +54,7 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
   }
   if (!order) return <Card><p className="py-6 text-center text-sm text-ink-500">{t.notFound}</p></Card>;
 
-  const money = (n: number) => <bdi>{formatMAD(n, locale)}</bdi>;
+  const money = (n: number) => <bdi>{formatMoney(n, order.currency, locale)}</bdi>;
   const qty = (n: number) => <bdi>{formatQty(n, locale)}</bdi>;
   const facts: [string, ReactNode][] = [
     [t.supplier, order.supplier],
