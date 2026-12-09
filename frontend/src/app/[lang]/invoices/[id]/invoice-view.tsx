@@ -5,7 +5,7 @@ import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { moveLabels } from "@/i18n/move-labels";
-import { formatDate, formatMAD } from "@/lib/format";
+import { formatDate, formatMAD, formatMoney, formatRate } from "@/lib/format";
 import type { MoveKind } from "@/lib/invoice-query";
 import { getInvoice, paymentJournals } from "@/lib/invoices";
 import { OdooError, odooConfigured } from "@/lib/odoo";
@@ -35,7 +35,8 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
   }
   if (!inv) return <Card><p className="py-6 text-center text-sm text-ink-500">{t.notFound}</p></Card>;
 
-  const money = (n: number) => <bdi>{formatMAD(n, locale)}</bdi>;
+  const money = (n: number) => <bdi>{formatMoney(n, inv.currency, locale)}</bdi>;
+  const foreign = inv.currency !== "MAD";
   const today = new Date().toISOString().slice(0, 10);
   const facts: [string, React.ReactNode][] = [
     [t.customer, inv.customer],
@@ -111,6 +112,12 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
             <Total label={t.vat} value={money(inv.tax)} />
             <Total label={t.total} value={money(inv.total)} strong />
             {inv.state === "posted" && <Total label={t.amountDue} value={money(inv.residual)} strong />}
+            {foreign && inv.total > 0 && (
+              <div className="mt-1 rounded-xl bg-sand-100 px-3 py-2 text-xs text-ink-700">
+                {t.inMad.replace("{amount}", formatMAD(inv.totalMad, locale))}
+                <span className="block text-ink-500" dir="ltr">1 {inv.currency} = {formatRate(inv.totalMad / inv.total, locale)} MAD</span>
+              </div>
+            )}
           </dl>
         </Card>
       </div>
@@ -119,7 +126,7 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
         {inv.state === "posted" && inv.residual > 0 && !inv.refund && (
           <Card>
             <h2 className="mb-4 font-semibold">{t.recordPayment}</h2>
-            <PaymentForm t={t} locale={locale} id={inv.id} kind={kind} residual={inv.residual} today={today} journals={journals} />
+            <PaymentForm t={t} locale={locale} id={inv.id} kind={kind} residual={inv.residual} currency={inv.currency} today={today} journals={journals} />
           </Card>
         )}
         <Card>

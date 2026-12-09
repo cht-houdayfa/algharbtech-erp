@@ -1,0 +1,149 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_currency_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 08:11+0000\n"
+"PO-Revision-Date: 2026-12-09 08:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid "A rate cannot be dated in the future."
+msgstr "Un cours ne peut pas être daté dans le futur."
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid "Activate this currency first."
+msgstr "Activez d'abord cette devise."
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid ""
+"Add the Bank Al-Maghrib subscription key first, or enter the rates by hand."
+msgstr ""
+"Ajoutez d'abord la clé d'abonnement Bank Al-Maghrib, ou saisissez les cours "
+"à la main."
+
+#. module: algharb_currency_ma
+#: model:ir.model.fields.selection,name:algharb_currency_ma.selection__res_currency_rate__algharb_source__bam
+msgid "Bank Al-Maghrib"
+msgstr "Bank Al-Maghrib"
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid ""
+"Bank Al-Maghrib could not be reached. Try again later or enter the rates by "
+"hand."
+msgstr ""
+"Bank Al-Maghrib est injoignable. Réessayez plus tard ou saisissez les cours "
+"à la main."
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid "Bank Al-Maghrib refused the subscription key."
+msgstr "Bank Al-Maghrib a refusé la clé d'abonnement."
+
+#. module: algharb_currency_ma
+#: model:ir.model,name:algharb_currency_ma.model_res_currency
+msgid "Currency"
+msgstr "Devise"
+
+#. module: algharb_currency_ma
+#: model:ir.model,name:algharb_currency_ma.model_res_currency_rate
+msgid "Currency Rate"
+msgstr "Taux de change"
+
+#. module: algharb_currency_ma
+#: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency__display_name
+#: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency_rate__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid "Enter a rate in dirhams between 0.0001 and 100,000."
+msgstr "Saisissez un cours en dirhams entre 0,0001 et 100 000."
+
+#. module: algharb_currency_ma
+#: model:ir.model.fields.selection,name:algharb_currency_ma.selection__res_currency_rate__algharb_source__manual
+msgid "Entered by hand"
+msgstr "Saisi à la main"
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid ""
+"Exchange rates from Bank Al-Maghrib need a company that keeps its books in "
+"dirhams."
+msgstr ""
+"Les cours Bank Al-Maghrib nécessitent une société qui tient sa comptabilité "
+"en dirhams."
+
+#. module: algharb_currency_ma
+#: model:ir.actions.server,name:algharb_currency_ma.ir_cron_bam_rates_ir_actions_server
+msgid "Exchange rates: Bank Al-Maghrib daily rates"
+msgstr "Taux de change : cours quotidiens Bank Al-Maghrib"
+
+#. module: algharb_currency_ma
+#: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency__id
+#: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency_rate__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid "Only accounting administrators can change exchange rates."
+msgstr ""
+"Seuls les administrateurs comptables peuvent modifier les taux de change."
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid ""
+"Open invoices are in this currency: it stays active until they are paid."
+msgstr ""
+"Des factures ouvertes sont dans cette devise : elle reste active jusqu'à "
+"leur règlement."
+
+#. module: algharb_currency_ma
+#: model:ir.model.fields,field_description:algharb_currency_ma.field_res_currency_rate__algharb_source
+msgid "Rate Source"
+msgstr "Source du cours"
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid "The address must start with https://."
+msgstr "L'adresse doit commencer par https://."
+
+#. module: algharb_currency_ma
+#. odoo-python
+#: code:addons/algharb_currency_ma/models/res_currency.py:0
+msgid "Unknown currency."
+msgstr "Devise inconnue."
+
+#. module: algharb_currency_ma
+#: model:ir.model.fields,help:algharb_currency_ma.field_res_currency_rate__algharb_source
+msgid ""
+"Where the rate came from: Bank Al-Maghrib's daily reference rate, or typed "
+"by a user."
+msgstr ""
+"Origine du cours : cours de référence quotidien de Bank Al-Maghrib, ou saisi"
+" par un utilisateur."

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_currency_rate_tree_algharb" model="ir.ui.view">
+        <field name="name">res.currency.rate.list.algharb</field>
+        <field name="model">res.currency.rate</field>
+        <field name="inherit_id" ref="base.view_currency_rate_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="algharb_source" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

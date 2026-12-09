@@ -5,7 +5,7 @@ import { Badge, Card, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { moveLabels } from "@/i18n/move-labels";
-import { formatDate, formatMAD } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import { INVOICE_FILTERS, listHref, PAGE_SIZE, parseFilter, parsePage, type MoveKind } from "@/lib/invoice-query";
 import { listInvoices } from "@/lib/invoices";
 import { OdooError, odooConfigured } from "@/lib/odoo";
@@ -80,8 +80,8 @@ export async function InvoiceList({ dict, locale, searchParams, kind = "sale" }:
                   <td className="py-3 pe-4">{r.customer}</td>
                   <td className="py-3 pe-4 text-ink-500">{r.date ? formatDate(r.date, locale) : "—"}</td>
                   <td className="py-3 pe-4 text-ink-500">{r.due ? formatDate(r.due, locale) : "—"}</td>
-                  <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatMAD(r.total, locale)}</bdi></td>
-                  <td className="py-3 pe-4 text-end tabular-nums"><bdi>{r.residual ? formatMAD(r.residual, locale) : "—"}</bdi></td>
+                  <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatMoney(r.total, r.currency, locale)}</bdi></td>
+                  <td className="py-3 pe-4 text-end tabular-nums"><bdi>{r.residual ? formatMoney(r.residual, r.currency, locale) : "—"}</bdi></td>
                   <td className="py-3"><InvoiceBadge status={r.status} dict={dict} /></td>
                 </tr>
               ))}

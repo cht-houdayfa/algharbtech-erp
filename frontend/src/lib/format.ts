@@ -8,6 +8,22 @@ export function formatMAD(amount: number, locale: Locale) {
   }).format(amount);
 }
 
+/** An amount in any currency (an invoice in euros, say); MAD when none is given. */
+export function formatMoney(amount: number, currency: string | undefined, locale: Locale) {
+  try {
+    return new Intl.NumberFormat(localeMeta[locale].intl, {
+      style: "currency", currency: currency || "MAD", numberingSystem: "latn",
+    }).format(amount);
+  } catch {
+    return `${formatQty(amount, locale)} ${currency}`;
+  }
+}
+
+/** An exchange rate: dirhams for one unit, with up to six decimals. */
+export function formatRate(rate: number, locale: Locale) {
+  return new Intl.NumberFormat(localeMeta[locale].intl, { minimumFractionDigits: 4, maximumFractionDigits: 4, numberingSystem: "latn" }).format(rate);
+}
+
 export function formatDate(iso: string, locale: Locale) {
   return new Intl.DateTimeFormat(localeMeta[locale].intl, {
     dateStyle: "medium",

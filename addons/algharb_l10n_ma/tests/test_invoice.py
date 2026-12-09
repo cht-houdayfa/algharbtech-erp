@@ -26,6 +26,17 @@ class TestMoroccanInvoice(AccountTestInvoicingCommon):
         with self.assertRaisesRegex(UserError, "No ICE SARL"):
             self._invoice(company_without_ice).action_post()
 
+    def test_foreign_company_needs_no_ice(self):
+        client = self.env["res.partner"].create({"name": "Client Lyon SAS", "is_company": True, "country_id": self.env.ref("base.fr").id})
+        invoice = self._invoice(client)
+        invoice.action_post()
+        self.assertEqual(invoice.state, "posted")
+
+    def test_moroccan_company_needs_ice(self):
+        moroccan = self.env["res.partner"].create({"name": "Sans ICE SARL", "is_company": True, "country_id": self.env.ref("base.ma").id})
+        with self.assertRaisesRegex(UserError, "Sans ICE SARL"):
+            self._invoice(moroccan).action_post()
+
     def test_individual_needs_no_ice(self):
         person = self.env["res.partner"].create({"name": "Ahmed", "is_company": False})
         invoice = self._invoice(person)

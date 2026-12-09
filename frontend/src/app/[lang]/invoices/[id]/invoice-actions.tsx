@@ -29,8 +29,8 @@ export function ValidateButton({ t, locale, id, kind }: { t: T; locale: Locale; 
   );
 }
 
-export function PaymentForm({ t, locale, id, kind, residual, today, journals }: {
-  t: T; locale: Locale; id: number; kind: MoveKind; residual: number; today: string; journals: Journal[];
+export function PaymentForm({ t, locale, id, kind, residual, currency = "MAD", today, journals }: {
+  t: T; locale: Locale; id: number; kind: MoveKind; residual: number; currency?: string; today: string; journals: Journal[];
 }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(recordPayment, {});
   return (
@@ -38,7 +38,7 @@ export function PaymentForm({ t, locale, id, kind, residual, today, journals }: 
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="kind" value={kind} />
-      <Field label={t.amount}>
+      <Field label={currency === "MAD" ? t.amount : `${t.amount} (${currency})`}>
         <input name="amount" type="number" min={0.01} step="0.01" required defaultValue={residual.toFixed(2)} dir="ltr" className={inputClass} />
       </Field>
       <Field label={t.paymentDate}>

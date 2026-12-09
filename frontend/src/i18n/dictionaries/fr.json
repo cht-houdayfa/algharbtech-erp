@@ -113,12 +113,18 @@
       "ice": "L'ICE doit contenir exactement 15 chiffres.",
       "lines": "Ajoutez au moins une ligne avec une désignation et une quantité.",
       "demo": "Odoo n'est pas connecté : cet écran est en mode démonstration.",
-      "generic": "Odoo a refusé la facture :"
+      "generic": "Odoo a refusé la facture :",
+      "currency": "Cette devise n'est pas active. Activez-la dans Comptabilité, Taux de change."
     },
     "productSearch": "Tapez un nom ou un code pour choisir un article",
     "inStock": "{qty} en stock",
     "linked": "Article",
-    "unlink": "Délier l'article"
+    "unlink": "Délier l'article",
+    "currency": "Devise",
+    "country": "Pays du client",
+    "rateOf": "cours Bank Al-Maghrib du {date}",
+    "abroadNoIce": "Client à l'étranger : pas d'ICE requis.",
+    "inMadShort": "En dirhams (indicatif)"
   },
   "ds": {
     "title": "Design system",
@@ -227,7 +233,8 @@
       "amount": "Saisissez un montant supérieur à zéro.",
       "generic": "Odoo a refusé l'action :",
       "pdf": "Le PDF n'a pas pu être généré."
-    }
+    },
+    "inMad": "En dirhams : {amount}"
   },
   "sales": {
     "title": "Ventes",
@@ -1274,7 +1281,8 @@
     "vat": "Déclarations de TVA",
     "statements": "États de synthèse",
     "corporateTax": "Impôt sur les sociétés",
-    "paymentDelays": "Délais de paiement"
+    "paymentDelays": "Délais de paiement",
+    "exchangeRates": "Taux de change"
   },
   "vat": {
     "title": "Déclarations de TVA",
@@ -1807,5 +1815,73 @@
     "pdfHelp": "Chaque facture échue est jointe à l'e-mail en PDF.",
     "autoOn": "Relances automatiques activées",
     "autoOff": "Les relances sont envoyées à la main."
+  },
+  "fx": {
+    "title": "Taux de change",
+    "intro": "Les cours de référence du dirham publiés par Bank Al-Maghrib, utilisés pour comptabiliser les factures et règlements en devises. Récupérés chaque jour ouvré après leur publication, ou saisis à la main.",
+    "noAccess": "Les taux de change sont réservés aux utilisateurs de la comptabilité.",
+    "ratesTitle": "Devises actives",
+    "expected": "Dernier cours attendu : {date}",
+    "ratesHelp": "Dirhams pour une unité de devise. Odoo convertit chaque facture au cours de sa date.",
+    "empty": "Aucune devise étrangère n'est encore active.",
+    "currency": "Devise",
+    "rate": "Cours",
+    "date": "Date",
+    "change": "Variation",
+    "manual": "Saisir un cours",
+    "source": "Source",
+    "noRate": "Pas encore de cours",
+    "stale": "Pas à jour",
+    "sources": {
+      "bam": "Bank Al-Maghrib",
+      "manual": "Saisi à la main",
+      "other": "Autre"
+    },
+    "rateFor": "Cours de {code}",
+    "ratePlaceholder": "10,7542",
+    "rateDay": "Jour (aujourd'hui si vide)",
+    "saveRate": "Enregistrer",
+    "working": "En cours…",
+    "addCurrency": "Ajouter une devise",
+    "activate": "Activer",
+    "deactivate": "Désactiver",
+    "deactivateConfirm": "Désactiver {code} ? Plus aucune facture ne pourra être émise dans cette devise.",
+    "bamTitle": "Bank Al-Maghrib",
+    "bamHelp": "La banque publie ses cours de référence chaque jour ouvré vers 12 h 30. Avec une clé d'abonnement de son portail API, les cours sont récupérés chaque jour à 13 h 15.",
+    "autoOn": "Récupération quotidienne active",
+    "autoOff": "Pas de clé : cours saisis à la main",
+    "lastOk": "Dernière récupération : cours du {date}, {n} devises mises à jour.",
+    "lastFailed": "La dernière récupération a échoué :",
+    "fetchErrors": { "refused": "Bank Al-Maghrib a refusé la clé d'abonnement.", "unreachable": "Bank Al-Maghrib est injoignable. Réessayez plus tard ou saisissez les cours à la main." },
+    "missing": "Non publiées par la banque : {codes}.",
+    "fetchNow": "Récupérer les cours du jour",
+    "fetching": "Récupération…",
+    "apiKey": "Clé d'abonnement",
+    "apiKeyPlaceholder": "Clé de apihelpdesk.centralbankofmorocco.ma",
+    "apiKeyKept": "Clé enregistrée (masquée). Saisissez-en une nouvelle pour la remplacer.",
+    "apiKeyHelp": "Conservée dans Odoo et jamais réaffichée. Seuls les administrateurs comptables peuvent la modifier.",
+    "saveKey": "Enregistrer la clé",
+    "clearKey": "Supprimer la clé",
+    "disclaimer": "Les cours sont ceux de Bank Al-Maghrib (moyenne du marché interbancaire). La connexion à l'API de la banque doit être confirmée avec une vraie clé d'abonnement ; d'ici là, saisissez les cours à la main.",
+    "back": "Retour aux taux de change",
+    "notFound": "Cette devise est introuvable.",
+    "historyTitle": "Les 30 derniers cours",
+    "errors": {
+      "generic": "L'action a échoué :",
+      "demo": "Les taux de change nécessitent une connexion à Odoo.",
+      "rate": "Saisissez un cours en dirhams entre 0,0001 et 100 000.",
+      "day": "Choisissez aujourd'hui ou un jour passé.",
+      "code": "Choisissez une devise.",
+      "key": "Saisissez la clé d'abonnement."
+    },
+    "done": {
+      "rate": "Cours de {code} enregistré.",
+      "activated": "{code} activée : des factures peuvent maintenant être émises dans cette devise.",
+      "deactivated": "{code} désactivée.",
+      "fetched": "Cours Bank Al-Maghrib récupérés.",
+      "fetchFailed": "Les cours n'ont pas pu être récupérés : voir le détail ci-dessous.",
+      "keySaved": "Clé d'abonnement enregistrée.",
+      "keyCleared": "Clé d'abonnement supprimée."
+    }
   }
 }

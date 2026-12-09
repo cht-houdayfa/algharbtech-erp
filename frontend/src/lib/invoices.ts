@@ -7,6 +7,8 @@ import { odoo, odooConfigured } from "./odoo";
 export type InvoiceListRow = {
   id: number; number: string; customer: string; date: string | null; due: string | null;
   total: number; residual: number; status: InvoiceStatus; refund: boolean;
+  /** Currency of the amounts above: MAD, or the foreign currency the invoice is issued in. */
+  currency: string;
 };
 export type InvoiceList = { source: "odoo" | "demo"; rows: InvoiceListRow[]; total: number };
 
@@ -17,6 +19,9 @@ export type InvoiceDetail = {
   id: number; number: string; state: "draft" | "posted"; status: InvoiceStatus; refund: boolean;
   customer: string; ice: string | null; date: string | null; due: string | null; ref: string | null;
   untaxed: number; tax: number; total: number; residual: number;
+  currency: string;
+  /** For an invoice in a foreign currency: its total in dirhams, at the rate of its date. */
+  totalMad: number;
   lines: InvoiceLine[]; payments: InvoicePayment[];
 };
 export type Journal = { id: number; name: string; type: "bank" | "cash" };
@@ -25,15 +30,16 @@ type Many2one = [number, string] | false;
 type Move = {
   id: number; name: string | false; partner_id: Many2one; invoice_date: string | false; invoice_date_due: string | false;
   amount_total: number; amount_residual: number; payment_state: string; state: string; move_type: string;
+  currency_id?: Many2one;
 };
 type MoveDetail = Move & {
-  amount_untaxed: number; amount_tax: number; ref: string | false;
+  amount_untaxed: number; amount_tax: number; ref: string | false; amount_total_signed: number;
   invoice_payments_widget: { content?: { date: string; journal_name: string; ref: string; amount: number }[] } | false;
 };
 type MoveLine = { name: string | false; quantity: number; price_unit: number; price_subtotal: number; tax_ids: number[]; display_type: string };
 
 const LIST_FIELDS = ["name", "partner_id", "invoice_date", "invoice_date_due", "amount_total", "amount_residual",
-  "payment_state", "state", "move_type"];
+  "payment_state", "state", "move_type", "currency_id"];
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const label = (name: string | false) => (name && name !== "/" ? name : "");
@@ -45,7 +51,7 @@ function row(m: Move, today: string): InvoiceListRow {
     id: m.id, number: label(m.name), customer: m.partner_id ? m.partner_id[1] : "—",
     date: m.invoice_date || null, due: m.invoice_date_due || null,
     total: sign * m.amount_total, residual: m.state === "posted" ? sign * m.amount_residual : 0,
-    status: invoiceStatus(m, today), refund,
+    status: invoiceStatus(m, today), refund, currency: m.currency_id ? m.currency_id[1] : "MAD",
   };
 }
 
@@ -72,7 +78,7 @@ export async function getInvoice(
   if (!odooConfigured() || !key) return demoDetail(id, today, kind);
   const [move] = await odoo<MoveDetail[]>(key, "account.move", "search_read", {
     domain: [["id", "=", id], ["move_type", "in", MOVE_TYPES[kind]]],
-    fields: [...LIST_FIELDS, "amount_untaxed", "amount_tax", "ref", "invoice_payments_widget"],
+    fields: [...LIST_FIELDS, "amount_untaxed", "amount_tax", "ref", "invoice_payments_widget", "amount_total_signed"],
     limit: 1,
   }, locale);
   if (!move) return null;
@@ -98,6 +104,7 @@ export async function getInvoice(
     ...base, source: "odoo", state: move.state === "draft" ? "draft" : "posted",
     ice: partner[0]?.ma_ice || null, ref: move.ref || null,
     untaxed: move.amount_untaxed, tax: move.amount_tax, total: move.amount_total,
+    totalMad: Math.abs(move.amount_total_signed),
     residual: move.state === "posted" ? move.amount_residual : 0,
     lines: lines.map((l) => ({
       kind: l.display_type === "line_section" ? "section" : l.display_type === "line_note" ? "note" : "product",
@@ -157,7 +164,7 @@ function demoDetail(id: number, today: string, kind: MoveKind): InvoiceDetail | 
   const paid = m.payment_state === "paid";
   return {
     ...row(m, today), source: "demo", state: m.state === "draft" ? "draft" : "posted", ice: m.ice, ref: null,
-    untaxed, tax: m.amount_total - untaxed, total: m.amount_total, residual: m.state === "posted" ? m.amount_residual : 0, lines,
+    untaxed, tax: m.amount_total - untaxed, total: m.amount_total, totalMad: m.amount_total, residual: m.state === "posted" ? m.amount_residual : 0, lines,
     payments: paid ? [{ date: "2026-12-05", journal: "Banque", ref: "BNK1/2026/00031", amount: m.amount_total }] : [],
   };
 }

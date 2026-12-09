@@ -37,15 +37,25 @@ export function readDocumentForm(form: FormData): { error: string } | DocumentIn
   };
 }
 
-/** The partner (customer or supplier) by ICE (or exact company name), created if missing. */
-export async function customerId(key: string, customer: string, ice: string): Promise<number> {
+/** The partner (customer or supplier) by ICE (or exact company name), created if missing.
+ * country: ISO code of a customer abroad (no ICE there), set on a new partner or one without a country. */
+export async function customerId(key: string, customer: string, ice: string, country: string | null = null): Promise<number> {
   const found = await odoo<number[]>(key, "res.partner", "search", {
     domain: ice ? [["ma_ice", "=", ice]] : [["name", "=ilike", customer], ["is_company", "=", true]],
     limit: 1,
   });
-  if (found[0]) return found[0];
+  const countryId = country
+    ? (await odoo<number[]>(key, "res.country", "search", { domain: [["code", "=", country]], limit: 1 }))[0]
+    : undefined;
+  if (found[0]) {
+    if (countryId) {
+      const [partner] = await odoo<{ country_id: [number, string] | false }[]>(key, "res.partner", "read", { ids: [found[0]], fields: ["country_id"] });
+      if (!partner?.country_id) await odoo(key, "res.partner", "write", { ids: [found[0]], vals: { country_id: countryId } });
+    }
+    return found[0];
+  }
   const [id] = await odoo<number[]>(key, "res.partner", "create", {
-    vals_list: [{ name: customer, is_company: true, ...(ice ? { ma_ice: ice } : {}) }],
+    vals_list: [{ name: customer, is_company: true, ...(ice ? { ma_ice: ice } : {}), ...(countryId ? { country_id: countryId } : {}) }],
   });
   return id;
 }

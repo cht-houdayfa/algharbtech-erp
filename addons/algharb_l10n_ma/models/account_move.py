@@ -30,7 +30,9 @@ class AccountMove(models.Model):
         if not seller.ma_if:
             missing.append(self.env._("the tax identifier (IF) of your company"))
         customer = self.commercial_partner_id
-        if customer.is_company and not customer.ma_ice:
+        # The ICE is a Moroccan identifier: a company abroad (export invoices) has none.
+        abroad = customer.country_id and customer.country_id.code != "MA"
+        if customer.is_company and not customer.ma_ice and not abroad:
             missing.append(self.env._("the ICE of the customer %(name)s", name=customer.name))
         return missing
 
