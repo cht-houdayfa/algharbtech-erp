@@ -1,0 +1,207 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 11:02+0000\n"
+"PO-Revision-Date: 2026-12-10 11:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "%(project)s, time from %(start)s to %(end)s"
+msgstr "%(project)s، الوقت من %(start)s إلى %(end)s"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "%(task)s (%(hours)s h)"
+msgstr "%(task)s (%(hours)s ساعة)"
+
+#. module: algharb_project_ma
+#: model:ir.model,name:algharb_project_ma.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "البند التحليلي"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Choose the customer the time is invoiced to."
+msgstr "اختر الزبون الذي يُفوتر له الوقت."
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,help:algharb_project_ma.field_account_analytic_line__algharb_invoice_id
+msgid "Customer invoice this time was billed on."
+msgstr "فاتورة الزبون التي فُوتر عليها هذا الوقت."
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_project__display_name
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_task__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "Enter between 0 and 24 hours."
+msgstr "أدخل ما بين 0 و24 ساعة."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Enter the project name."
+msgstr "أدخل اسم المشروع."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Enter the task name."
+msgstr "أدخل اسم المهمة."
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_project__algharb_hourly_rate
+msgid "Hourly rate"
+msgstr "سعر الساعة"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "Hours must be a positive number."
+msgstr "يجب أن تكون الساعات عددًا موجبًا."
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_project__id
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_task__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_account_analytic_line__algharb_invoice_id
+msgid "Invoiced on"
+msgstr "مُفوتر في"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "No active sale VAT at %s%%."
+msgstr "لا توجد ضريبة بيع مفعّلة بنسبة %s%%."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "No time to invoice on this project."
+msgstr "لا يوجد وقت للفوترة في هذا المشروع."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Only invoicing users can invoice time."
+msgstr "مستخدمو الفوترة وحدهم يمكنهم فوترة الوقت."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Only project administrators can create or change projects."
+msgstr "مسؤولو المشاريع وحدهم يمكنهم إنشاء المشاريع أو تعديلها."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "Only timesheet approvers can log time for someone else."
+msgstr "معتمدو أوراق الوقت وحدهم يمكنهم تسجيل الوقت لشخص آخر."
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,help:algharb_project_ma.field_project_project__algharb_hourly_rate
+msgid ""
+"Price of one hour invoiced to the customer, VAT excluded (0: the time is not"
+" invoiced)."
+msgstr "سعر الساعة المفوترة للزبون دون الضريبة (0: لا يُفوتر الوقت)."
+
+#. module: algharb_project_ma
+#: model:ir.model,name:algharb_project_ma.model_project_project
+msgid "Project"
+msgstr "المشروع"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Set the project's customer and hourly rate to invoice its time."
+msgstr "حدّد زبون المشروع وسعر الساعة لفوترة وقته."
+
+#. module: algharb_project_ma
+#: model:ir.model,name:algharb_project_ma.model_project_task
+msgid "Task"
+msgstr "المهمة"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "The date is not valid."
+msgstr "التاريخ غير صالح."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "The deadline is before the start date."
+msgstr "الموعد النهائي قبل تاريخ البدء."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "This project is not one of the company's."
+msgstr "هذا المشروع لا يخص الشركة."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "This stage is not one of the project's."
+msgstr "هذه المرحلة ليست من مراحل المشروع."
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,help:algharb_project_ma.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات المفتاحية في العنوان لتعيين مهام جديدة:\n"
+"\n"
+"        30h لتخصيص 30 ساعة للمهمة\n"
+"        #tags لتعيين علامات تصنيف للمهمة\n"
+"        @user لإسناد المهمة إلى أحد المستخدمين\n"
+"        ! لتعيين أولوية متوسطة للمهمة\n"
+"        !! لتعيين أولوية عالية للمهمة\n"
+"        !!! لتعيين أولوية عاجلة للمهمة\n"
+" \n"
+"        تأكد من استخدام التنسيق والترتيب الصحيحين، على سبيل المثال: تحسين شاشة الإعدادات 5h #feature #v16 @Mitchell !"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "You do not have access to Projects."
+msgstr "ليست لديك صلاحية الوصول إلى المشاريع."
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid ""
+"Your user is not linked to an employee of the company: ask an administrator "
+"to link it."
+msgstr "مستخدمك غير مرتبط بموظف في الشركة: اطلب من المسؤول ربطه."

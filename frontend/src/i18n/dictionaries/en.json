@@ -24,7 +24,8 @@
     "subscription": "Subscription",
     "collection": "Collection",
     "pos": "Point of sale",
-    "manufacturing": "Manufacturing"
+    "manufacturing": "Manufacturing",
+    "projects": "Projects"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -2588,6 +2589,110 @@
       "made": "Choose the product to make from the list.",
       "cost": "Enter an extra cost of 0 or more.",
       "expiry": "The expiry date is not valid."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Projects for your customers or your own team: tasks on a board, the hours each person logs, the cost of that time and the time still to invoice at the project's hourly rate.",
+    "needOdoo": "Projects need the connection to Odoo.",
+    "noAccess": "Your account cannot use Projects. Ask an administrator for the Project rights.",
+    "newProject": "New project",
+    "statuses": {
+      "open": "In progress",
+      "archived": "Archived"
+    },
+    "search": "Project or customer…",
+    "searchButton": "Search",
+    "none": "No project yet. Create one to plan tasks and log time.",
+    "empty": "No project found.",
+    "overBudget": "Over budget",
+    "internal": "Internal project",
+    "due": "due",
+    "late": "late since",
+    "hoursOf": "{spent} of {allocated}",
+    "openTasks": "Open tasks",
+    "cost": "Cost of time",
+    "toInvoice": "To invoice",
+    "invoiced": "Invoiced (excl. VAT)",
+    "hours": "Hours",
+    "unbilledHours": "{hours} not invoiced yet",
+    "totalToInvoice": "Time to invoice on all projects:",
+    "back": "All projects",
+    "archived": "Archived",
+    "manager": "Manager",
+    "rateLine": "{rate} per hour",
+    "notices": {
+      "added": "Task added.",
+      "logged": "Time logged."
+    },
+    "noTasks": "No task",
+    "unassigned": "Unassigned",
+    "priority": "Priority",
+    "moveTo": "→ {stage}",
+    "timesheets": "Time logged",
+    "noTime": "No time logged yet.",
+    "date": "Date",
+    "employee": "Employee",
+    "task": "Task",
+    "hoursCol": "Hours",
+    "invoice": "Invoice",
+    "draft": "Draft",
+    "archive": "Archive this project",
+    "restore": "Restore this project",
+    "form": {
+      "name": "Project name",
+      "namePlaceholder": "Website for Riad Fès, annual audit…",
+      "customer": "Customer (optional)",
+      "customerHelp": "The time is invoiced to this customer.",
+      "customerPlaceholder": "Name, ICE or email…",
+      "remove": "Remove",
+      "hours": "Budget of hours",
+      "hoursHelp": "Hours planned for the whole project.",
+      "rate": "Hourly rate (MAD, excl. VAT)",
+      "rateHelp": "0 if the time is not invoiced.",
+      "start": "Start date",
+      "deadline": "Deadline",
+      "help": "The project starts with three stages: To do, In progress and Done.",
+      "create": "Create the project",
+      "working": "Creating…"
+    },
+    "taskForm": {
+      "title": "New task",
+      "name": "Task",
+      "user": "Assigned to",
+      "hours": "Planned hours",
+      "deadline": "Deadline",
+      "submit": "Add the task",
+      "working": "Adding…"
+    },
+    "logForm": {
+      "title": "Log time",
+      "hours": "Hours",
+      "hoursHelp": "1.5 or 1:30",
+      "description": "What was done (optional)",
+      "noEmployee": "Your user is not linked to an employee: ask an administrator to link it before logging time.",
+      "submit": "Log the time",
+      "working": "Saving…"
+    },
+    "invoiceForm": {
+      "title": "Invoice the time",
+      "help": "A draft invoice to the customer: one line per task, its hours at the project's hourly rate. Check it, then validate it on the invoice page.",
+      "until": "Time up to",
+      "untilHelp": "Empty: all the time.",
+      "vat": "VAT",
+      "submit": "Create the draft invoice",
+      "working": "Creating…"
+    },
+    "errors": {
+      "generic": "Odoo refused:",
+      "demo": "Connect Odoo to use projects.",
+      "name": "Enter the project name.",
+      "taskName": "Enter the task name.",
+      "hours": "Enter hours as a positive number.",
+      "rate": "Enter the hourly rate as a positive number.",
+      "date": "The date is not valid.",
+      "task": "Choose a task.",
+      "logHours": "Enter between 0 and 24 hours."
     }
   }
 }

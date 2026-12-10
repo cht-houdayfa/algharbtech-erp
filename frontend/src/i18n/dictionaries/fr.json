@@ -24,7 +24,8 @@
     "subscription": "Abonnement",
     "collection": "Recouvrement",
     "pos": "Caisse",
-    "manufacturing": "Fabrication"
+    "manufacturing": "Fabrication",
+    "projects": "Projets"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -2588,6 +2589,110 @@
       "made": "Choisissez dans la liste le produit à fabriquer.",
       "cost": "Saisissez un coût supplémentaire de 0 ou plus.",
       "expiry": "La date de péremption n'est pas valide."
+    }
+  },
+  "projects": {
+    "title": "Projets",
+    "intro": "Les projets de vos clients ou de votre équipe : les tâches sur un tableau, les heures saisies par chacun, le coût de ce temps et le temps restant à facturer au taux horaire du projet.",
+    "needOdoo": "Les projets nécessitent la connexion à Odoo.",
+    "noAccess": "Votre compte ne peut pas utiliser les Projets. Demandez les droits Projet à un administrateur.",
+    "newProject": "Nouveau projet",
+    "statuses": {
+      "open": "En cours",
+      "archived": "Archivés"
+    },
+    "search": "Projet ou client…",
+    "searchButton": "Rechercher",
+    "none": "Aucun projet pour l'instant. Créez-en un pour planifier des tâches et saisir du temps.",
+    "empty": "Aucun projet trouvé.",
+    "overBudget": "Budget dépassé",
+    "internal": "Projet interne",
+    "due": "échéance",
+    "late": "en retard depuis le",
+    "hoursOf": "{spent} sur {allocated}",
+    "openTasks": "Tâches ouvertes",
+    "cost": "Coût du temps",
+    "toInvoice": "À facturer",
+    "invoiced": "Facturé (HT)",
+    "hours": "Heures",
+    "unbilledHours": "{hours} pas encore facturées",
+    "totalToInvoice": "Temps à facturer sur tous les projets :",
+    "back": "Tous les projets",
+    "archived": "Archivé",
+    "manager": "Responsable",
+    "rateLine": "{rate} de l'heure",
+    "notices": {
+      "added": "Tâche ajoutée.",
+      "logged": "Temps enregistré."
+    },
+    "noTasks": "Aucune tâche",
+    "unassigned": "Non assignée",
+    "priority": "Prioritaire",
+    "moveTo": "→ {stage}",
+    "timesheets": "Temps saisi",
+    "noTime": "Aucun temps saisi pour l'instant.",
+    "date": "Date",
+    "employee": "Employé",
+    "task": "Tâche",
+    "hoursCol": "Heures",
+    "invoice": "Facture",
+    "draft": "Brouillon",
+    "archive": "Archiver ce projet",
+    "restore": "Restaurer ce projet",
+    "form": {
+      "name": "Nom du projet",
+      "namePlaceholder": "Site web Riad Fès, audit annuel…",
+      "customer": "Client (facultatif)",
+      "customerHelp": "Le temps est facturé à ce client.",
+      "customerPlaceholder": "Nom, ICE ou e-mail…",
+      "remove": "Retirer",
+      "hours": "Budget d'heures",
+      "hoursHelp": "Heures prévues pour tout le projet.",
+      "rate": "Taux horaire (MAD HT)",
+      "rateHelp": "0 si le temps n'est pas facturé.",
+      "start": "Date de début",
+      "deadline": "Échéance",
+      "help": "Le projet démarre avec trois étapes : À faire, En cours et Terminé.",
+      "create": "Créer le projet",
+      "working": "Création…"
+    },
+    "taskForm": {
+      "title": "Nouvelle tâche",
+      "name": "Tâche",
+      "user": "Assignée à",
+      "hours": "Heures prévues",
+      "deadline": "Échéance",
+      "submit": "Ajouter la tâche",
+      "working": "Ajout…"
+    },
+    "logForm": {
+      "title": "Saisir du temps",
+      "hours": "Heures",
+      "hoursHelp": "1,5 ou 1:30",
+      "description": "Travail fait (facultatif)",
+      "noEmployee": "Votre utilisateur n'est lié à aucun employé : demandez à un administrateur de le lier avant de saisir du temps.",
+      "submit": "Enregistrer le temps",
+      "working": "Enregistrement…"
+    },
+    "invoiceForm": {
+      "title": "Facturer le temps",
+      "help": "Une facture brouillon au client : une ligne par tâche, ses heures au taux horaire du projet. Vérifiez-la puis validez-la sur la page de la facture.",
+      "until": "Temps jusqu'au",
+      "untilHelp": "Vide : tout le temps.",
+      "vat": "TVA",
+      "submit": "Créer la facture brouillon",
+      "working": "Création…"
+    },
+    "errors": {
+      "generic": "Odoo a refusé :",
+      "demo": "Connectez Odoo pour utiliser les projets.",
+      "name": "Saisissez le nom du projet.",
+      "taskName": "Saisissez le nom de la tâche.",
+      "hours": "Saisissez les heures en nombre positif.",
+      "rate": "Saisissez le taux horaire en nombre positif.",
+      "date": "La date n'est pas valide.",
+      "task": "Choisissez une tâche.",
+      "logHours": "Saisissez entre 0 et 24 heures."
     }
   }
 }
