@@ -28,5 +28,6 @@
 - Bank statements reader: `python3 -m unittest discover -s addons/algharb_bank_ma/tests -t . -p "test_ma_*.py"`
 - Fixed assets depreciation engine: `python3 -m unittest discover -s addons/algharb_assets_ma/tests -t . -p "test_ma_*.py"`
 - Data import reader: `python3 -m unittest discover -s addons/algharb_import_ma/tests -t . -p "test_ma_*.py"`
+- School fees helpers (Massar code, sibling discount): `python3 -m unittest discover -s addons/algharb_school_ma/tests -t . -p "test_ma_*.py"`
 - Odoo modules: install in Odoo 19 with `--test-enable --test-tags=/<module>`.
 - Frontend: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`, `npm run check:i18n` in `frontend/`.

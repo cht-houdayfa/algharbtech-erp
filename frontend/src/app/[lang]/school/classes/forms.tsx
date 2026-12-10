@@ -1,0 +1,113 @@
+"use client";
+
+import { useActionState } from "react";
+import { Button, Field, inputClass } from "@/components/ui";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { saveClass, saveLevel, saveSettings, saveYear, type SchoolFormState } from "../actions";
+import { ErrorNote } from "../error-note";
+
+type T = Dictionary["school"];
+const CYCLES = ["preschool", "primary", "middle", "high"] as const;
+const VATS = ["0", "10", "20"] as const;
+
+export function YearForm({ t, locale }: { t: T; locale: Locale }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveYear, {});
+  const v = state.values ?? {};
+  const y = new Date().getFullYear();
+  return (
+    <form action={action} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+      <input type="hidden" name="lang" value={locale} />
+      <Field label={t.setup.yearName}><input name="name" required dir="ltr" defaultValue={v.name ?? `${y}-${y + 1}`} className={inputClass} /></Field>
+      <Field label={t.setup.start}><input name="date_start" type="date" dir="ltr" required defaultValue={v.date_start ?? `${y}-09-01`} className={inputClass} /></Field>
+      <Field label={t.setup.end}><input name="date_end" type="date" dir="ltr" required defaultValue={v.date_end ?? `${y + 1}-06-30`} className={inputClass} /></Field>
+      <Button disabled={pending}>{t.setup.addYear}</Button>
+      <div className="sm:col-span-4"><ErrorNote t={t} error={state.error} /></div>
+    </form>
+  );
+}
+
+type LevelInit = { id: number; name: string; cycle: string; tuition: number; registration: number; sequence: number; active: boolean };
+
+export function LevelForm({ t, locale, level }: { t: T; locale: Locale; level?: LevelInit }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveLevel, {});
+  const v = state.values ?? {};
+  return (
+    <form action={action} className="grid gap-3 sm:grid-cols-6 sm:items-end">
+      <input type="hidden" name="lang" value={locale} />
+      {level && <input type="hidden" name="id" value={level.id} />}
+      <Field label={t.setup.levelName}><input name="name" required maxLength={64} defaultValue={v.name ?? level?.name ?? ""} placeholder="CE1" className={inputClass} /></Field>
+      <Field label={t.setup.cycle}>
+        <select name="cycle" defaultValue={v.cycle ?? level?.cycle ?? "primary"} className={inputClass}>
+          {CYCLES.map((c) => <option key={c} value={c}>{t.cycles[c]}</option>)}
+        </select>
+      </Field>
+      <Field label={t.setup.tuition}><input name="tuition" inputMode="decimal" dir="ltr" required defaultValue={v.tuition ?? (level ? String(level.tuition) : "")} className={inputClass} /></Field>
+      <Field label={t.setup.registration}><input name="registration" inputMode="decimal" dir="ltr" defaultValue={v.registration ?? (level ? String(level.registration) : "")} className={inputClass} /></Field>
+      <Field label={t.setup.order}><input name="sequence" inputMode="numeric" dir="ltr" defaultValue={v.sequence ?? String(level?.sequence ?? 10)} className={inputClass} /></Field>
+      <div className="flex flex-col gap-2">
+        {level && (
+          <label className="flex items-center gap-2 text-xs">
+            <input type="checkbox" name="active" value="0" defaultChecked={!level.active} className="size-4 accent-brand-600" />{t.setup.archive}
+          </label>
+        )}
+        <Button disabled={pending}>{level ? t.setup.save : t.setup.addLevel}</Button>
+      </div>
+      <div className="sm:col-span-6"><ErrorNote t={t} error={state.error} /></div>
+    </form>
+  );
+}
+
+type ClassInit = { id: number; name: string; level_id: number; capacity: number; teacher: string };
+
+export function ClassForm({ t, locale, yearId, levels, cls }: { t: T; locale: Locale; yearId: number; levels: { id: number; name: string }[]; cls?: ClassInit }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveClass, {});
+  const v = state.values ?? {};
+  return (
+    <form action={action} className="grid gap-3 sm:grid-cols-5 sm:items-end">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="year_id" value={yearId} />
+      {cls && <input type="hidden" name="id" value={cls.id} />}
+      <Field label={t.setup.className}><input name="name" required maxLength={32} dir="ltr" defaultValue={v.name ?? cls?.name ?? ""} placeholder="CE1-A" className={inputClass} /></Field>
+      <Field label={t.setup.level}>
+        <select name="level_id" required defaultValue={v.level_id ?? String(cls?.level_id ?? "")} className={inputClass}>
+          <option value="" disabled>—</option>
+          {levels.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+        </select>
+      </Field>
+      <Field label={t.setup.capacity}><input name="capacity" inputMode="numeric" dir="ltr" defaultValue={v.capacity ?? String(cls?.capacity ?? 30)} className={inputClass} /></Field>
+      <Field label={t.setup.teacher}><input name="teacher" maxLength={64} defaultValue={v.teacher ?? cls?.teacher ?? ""} className={inputClass} /></Field>
+      <Button disabled={pending}>{cls ? t.setup.save : t.setup.addClass}</Button>
+      <div className="sm:col-span-5"><ErrorNote t={t} error={state.error} /></div>
+    </form>
+  );
+}
+
+type Settings = { transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: string; vat_transport: string; vat_canteen: string };
+
+export function SettingsForm({ t, locale, settings }: { t: T; locale: Locale; settings: Settings }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveSettings, {});
+  const v = state.values ?? {};
+  const vat = (name: "vat_tuition" | "vat_transport" | "vat_canteen", label: string, help?: string) => (
+    <Field label={label} help={help}>
+      <select name={name} defaultValue={v[name] ?? settings[name]} className={inputClass}>
+        {VATS.map((r) => <option key={r} value={r}>{r === "0" ? t.setup.exempt : `${r} %`}</option>)}
+      </select>
+    </Field>
+  );
+  return (
+    <form action={action} className="flex flex-col gap-4">
+      <input type="hidden" name="lang" value={locale} />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label={t.setup.transportFee}><input name="transport_fee" inputMode="decimal" dir="ltr" defaultValue={v.transport_fee ?? String(settings.transport_fee)} className={inputClass} /></Field>
+        <Field label={t.setup.canteenFee}><input name="canteen_fee" inputMode="decimal" dir="ltr" defaultValue={v.canteen_fee ?? String(settings.canteen_fee)} className={inputClass} /></Field>
+        <Field label={t.setup.sibling} help={t.setup.siblingHelp}><input name="sibling_discount" inputMode="decimal" dir="ltr" defaultValue={v.sibling_discount ?? String(settings.sibling_discount)} className={inputClass} /></Field>
+        {vat("vat_tuition", t.setup.vatTuition, t.setup.vatTuitionHelp)}
+        {vat("vat_transport", t.setup.vatTransport, t.setup.vatCheck)}
+        {vat("vat_canteen", t.setup.vatCanteen, t.setup.vatCheck)}
+      </div>
+      <ErrorNote t={t} error={state.error} />
+      <Button className="w-fit" disabled={pending}>{t.setup.save}</Button>
+    </form>
+  );
+}

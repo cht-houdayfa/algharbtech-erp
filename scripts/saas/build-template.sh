@@ -9,7 +9,7 @@ set -euo pipefail
 NAME="${1:-algharb_template}"
 ODOO_BIN="${ODOO_BIN:-odoo-bin}"
 read -r -a ARGS <<< "${ODOO_ARGS:-}"
-MODULES="${TEMPLATE_MODULES:-algharb_saas_tenant_ma,algharb_frontend_auth,algharb_l10n_ma,algharb_vat_ma,algharb_bank_ma,algharb_financial_ma,algharb_corporate_tax_ma,algharb_payment_delays_ma,algharb_collection_ma,algharb_currency_ma,algharb_customs_ma,algharb_assets_ma,algharb_sale_stock_ma,algharb_purchase_ma,algharb_approval_ma,algharb_crm_ma,algharb_payroll_account_ma,algharb_payroll_holidays_ma,algharb_import_ma,algharb_settings_ma,algharb_pos_ma,algharb_mrp_ma,algharb_project_ma}"
+MODULES="${TEMPLATE_MODULES:-algharb_saas_tenant_ma,algharb_frontend_auth,algharb_l10n_ma,algharb_vat_ma,algharb_bank_ma,algharb_financial_ma,algharb_corporate_tax_ma,algharb_payment_delays_ma,algharb_collection_ma,algharb_currency_ma,algharb_customs_ma,algharb_assets_ma,algharb_sale_stock_ma,algharb_purchase_ma,algharb_approval_ma,algharb_crm_ma,algharb_payroll_account_ma,algharb_payroll_holidays_ma,algharb_import_ma,algharb_settings_ma,algharb_pos_ma,algharb_mrp_ma,algharb_project_ma,algharb_school_ma}"
 
 if [[ "$NAME" != *_* ]]; then
   echo "The template name must contain an underscore, so it can never be reached as a sub-domain." >&2

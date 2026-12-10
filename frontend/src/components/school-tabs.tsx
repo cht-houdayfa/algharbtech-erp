@@ -1,0 +1,19 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+
+const TABS = [["overview", "/school"], ["students", "/school/students"], ["classes", "/school/classes"], ["billing", "/school/billing"], ["families", "/school/families"]] as const;
+
+/** Sub-navigation of the School area. */
+export function SchoolTabs({ dict, locale, active }: { dict: Dictionary; locale: Locale; active: (typeof TABS)[number][0] }) {
+  return (
+    <nav aria-label={dict.nav.school} className="mb-5 flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-sand-100 p-1 text-sm">
+      {TABS.map(([key, href]) => (
+        <Link key={key} href={`/${locale}${href}`} aria-current={active === key ? "page" : undefined}
+          className={`whitespace-nowrap rounded-lg px-4 py-1.5 font-semibold ${active === key ? "bg-white shadow-sm" : "text-ink-500 hover:text-ink-900"}`}>
+          {dict.school.tabs[key]}
+        </Link>
+      ))}
+    </nav>
+  );
+}

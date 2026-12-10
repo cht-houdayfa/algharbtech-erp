@@ -1,0 +1,172 @@
+from calendar import monthrange
+from collections import defaultdict
+from datetime import date
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+from ..lib.school import combined_discount, month_start, net_amount, sibling_discounts
+
+KINDS = [("registration", "Registration"), ("tuition", "Tuition"), ("transport", "Transport"), ("canteen", "Canteen")]
+KIND_ORDER = {"registration": 0, "tuition": 1, "transport": 2, "canteen": 3}
+VAT_FIELD = {
+    "registration": "algharb_school_vat_tuition", "tuition": "algharb_school_vat_tuition",
+    "transport": "algharb_school_vat_transport", "canteen": "algharb_school_vat_canteen",
+}
+
+
+def month_end(month):
+    return month.replace(day=monthrange(month.year, month.month)[1])
+
+
+class AlgharbSchoolCharge(models.Model):
+    """A fee billed to a family: one per pupil, month and kind (registration once per school year)."""
+    _name = "algharb.school.charge"
+    _description = "School Fee"
+    _order = "month desc, guardian_id, student_id, id"
+
+    student_id = fields.Many2one("algharb.student", string="Pupil", required=True, ondelete="restrict", index=True)
+    guardian_id = fields.Many2one("res.partner", string="Guardian", required=True, ondelete="restrict", index=True)
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, index=True)
+    currency_id = fields.Many2one(related="company_id.currency_id")
+    year_id = fields.Many2one("algharb.school.year", string="School Year", ondelete="restrict", index=True)
+    month = fields.Date(string="Month", required=True, index=True)
+    kind = fields.Selection(KINDS, string="Fee", required=True)
+    amount = fields.Monetary(string="Amount")
+    discount = fields.Float(string="Discount (%)")
+    net = fields.Monetary(string="Net Amount", compute="_compute_net", store=True)
+    move_id = fields.Many2one("account.move", string="Invoice", ondelete="set null", index=True)
+    move_line_id = fields.Many2one("account.move.line", string="Invoice Line", ondelete="set null")
+    active_charge = fields.Boolean(compute="_compute_active_charge", string="Billed",
+                                   help="False once its invoice is cancelled: the fee can be billed again.")
+
+    @api.depends("amount", "discount")
+    def _compute_net(self):
+        for charge in self:
+            charge.net = float(net_amount(charge.amount, charge.discount))
+
+    @api.depends("move_id.state")
+    def _compute_active_charge(self):
+        for charge in self:
+            charge.active_charge = bool(charge.move_id) and charge.move_id.state != "cancel"
+
+    # ------------------------------------------------------------------ billing
+
+    @api.model
+    def _algharb_month(self, value):
+        try:
+            month = fields.Date.to_date(value) if value else fields.Date.context_today(self)
+        except (TypeError, ValueError):
+            month = None
+        if not isinstance(month, date):
+            raise UserError(self.env._("Choose a valid month."))
+        return month_start(month)
+
+    @api.model
+    def _algharb_billed_keys(self, students, month, year):
+        """(student, month, kind) already billed on an invoice that is not cancelled; registration per year."""
+        charges = self.search([
+            ("student_id", "in", students.ids), ("move_id", "!=", False), ("move_id.state", "!=", "cancel"),
+            "|", ("month", "=", month), "&", ("kind", "=", "registration"), ("year_id", "=", year.id),
+        ])
+        keys = set()
+        for charge in charges:
+            keys.add((charge.student_id.id, "registration" if charge.kind == "registration" else charge.month, charge.kind))
+        return keys
+
+    @api.model
+    def _algharb_billing_lines(self, month):
+        """Fees of a month not billed yet, grouped by guardian: {guardian: [line dict]}."""
+        company = self.env.company
+        month = self._algharb_month(month)
+        year = self.env["algharb.school.year"].search([
+            ("company_id", "=", company.id), ("date_start", "<=", month_end(month)), ("date_end", ">=", month),
+        ], limit=1)
+        if not year:
+            raise UserError(self.env._("No school year covers this month."))
+        students = self.env["algharb.student"].search([
+            ("company_id", "=", company.id), ("class_id.year_id", "=", year.id),
+            ("enrolment_date", "<=", month_end(month)),
+            "|", ("state", "=", "enrolled"), ("leave_date", ">=", month),
+        ])
+        billed = self._algharb_billed_keys(students, month, year)
+        by_guardian = defaultdict(lambda: self.env["algharb.student"])
+        for student in students:
+            by_guardian[student.guardian_id] |= student
+        result = {}
+        sibling_pct = company.algharb_school_sibling_discount
+        for guardian, children in by_guardian.items():
+            siblings = sibling_discounts(
+                [(c.id, (c.enrolment_date, c.id)) for c in children if c.level_id.tuition], sibling_pct)
+            lines = []
+            for child in children.sorted(lambda c: (c.enrolment_date, c.id)):
+                level = child.level_id
+                fees = []
+                if level.registration and (child.id, "registration", "registration") not in billed:
+                    fees.append(("registration", level.registration, 0.0))
+                if level.tuition:
+                    fees.append(("tuition", level.tuition, float(combined_discount(siblings.get(child.id, 0), child.scholarship))))
+                if child.transport and company.algharb_school_transport_fee:
+                    fees.append(("transport", company.algharb_school_transport_fee, 0.0))
+                if child.canteen and company.algharb_school_canteen_fee:
+                    fees.append(("canteen", company.algharb_school_canteen_fee, 0.0))
+                for kind, amount, discount in fees:
+                    if kind != "registration" and (child.id, month, kind) in billed:
+                        continue
+                    lines.append({
+                        "student": child, "kind": kind, "amount": amount, "discount": discount,
+                        "net": float(net_amount(amount, discount)), "vat": company[VAT_FIELD[kind]],
+                    })
+            if lines:
+                result[guardian] = lines
+        return year, month, result
+
+    def _algharb_label(self, kind, student, month, lang):
+        env = self.with_context(lang=lang).env
+        kinds = dict(self.with_context(lang=lang)._fields["kind"]._description_selection(env))
+        period = student.class_id.year_id.name if kind == "registration" else f"{month.month:02d}/{month.year}"
+        return f"{kinds[kind]} – {student.name} ({student.class_id.name}) – {period}"
+
+    @api.model
+    def _algharb_bill_month(self, month, invoice_date=None):
+        """Posts one customer invoice per family for the fees of the month not billed yet. Returns the invoices."""
+        if not self.env.user.has_group("algharb_school_ma.group_school_user"):
+            raise UserError(self.env._("Only the school's staff can bill school fees."))
+        year, month, plan = self._algharb_billing_lines(month)
+        if not plan:
+            raise UserError(self.env._("Every fee of this month is already billed."))
+        company = self.env.company
+        taxes = company.algharb_ma_sale_taxes()
+        for lines in plan.values():
+            for line in lines:
+                if line["vat"] != "0" and not taxes.get(line["vat"]):
+                    raise UserError(self.env._("No active sale VAT at %s%%.", line["vat"]))
+        inv_date = fields.Date.to_date(invoice_date) if invoice_date else fields.Date.context_today(self)
+        # School fees are due by the 10th of the month billed (or on the invoice date when billed later).
+        due_date = max(inv_date, month.replace(day=10))
+        moves = self.env["account.move"]
+        for guardian, lines in plan.items():
+            lang = guardian.lang or self.env.lang
+            Move = self.env["account.move"].with_context(lang=lang)
+            exempt = any(line["vat"] == "0" for line in lines)
+            narration = Move.env._("Fees exempt from VAT (article 91 of the General Tax Code).") if exempt else False
+            move = Move.create({
+                "move_type": "out_invoice", "partner_id": guardian.id, "company_id": company.id,
+                "invoice_date": inv_date, "invoice_date_due": due_date,
+                "invoice_origin": Move.env._("School fees %(month)s", month=f"{month.month:02d}/{month.year}"),
+                "narration": narration,
+                "invoice_line_ids": [(0, 0, {
+                    "name": self._algharb_label(line["kind"], line["student"], month, lang),
+                    "quantity": 1, "price_unit": line["amount"], "discount": line["discount"],
+                    "tax_ids": [(6, 0, [taxes[line["vat"]]])] if line["vat"] != "0" else [(5, 0, 0)],
+                }) for line in lines],
+            })
+            invoice_lines = move.invoice_line_ids.filtered(lambda l: l.display_type == "product").sorted("sequence")
+            self.create([{
+                "student_id": line["student"].id, "guardian_id": guardian.id, "company_id": company.id,
+                "year_id": year.id, "month": month, "kind": line["kind"], "amount": line["amount"],
+                "discount": line["discount"], "move_id": move.id, "move_line_id": aml.id,
+            } for line, aml in zip(lines, invoice_lines)])
+            move.action_post()
+            moves |= move
+        return moves

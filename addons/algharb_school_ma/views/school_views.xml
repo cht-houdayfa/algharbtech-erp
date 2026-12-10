@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_year_list" model="ir.ui.view">
+        <field name="name">algharb.school.year.list</field>
+        <field name="model">algharb.school.year</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_year" model="ir.actions.act_window">
+        <field name="name">School Years</field>
+        <field name="res_model">algharb.school.year</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_school_level_list" model="ir.ui.view">
+        <field name="name">algharb.school.level.list</field>
+        <field name="model">algharb.school.level</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="cycle"/>
+                <field name="tuition"/>
+                <field name="registration"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_level" model="ir.actions.act_window">
+        <field name="name">Levels and Fees</field>
+        <field name="res_model">algharb.school.level</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="view_school_class_list" model="ir.ui.view">
+        <field name="name">algharb.school.class.list</field>
+        <field name="model">algharb.school.class</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="year_id"/>
+                <field name="level_id"/>
+                <field name="name"/>
+                <field name="teacher"/>
+                <field name="capacity"/>
+                <field name="student_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_class" model="ir.actions.act_window">
+        <field name="name">Classes</field>
+        <field name="res_model">algharb.school.class</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_student_list" model="ir.ui.view">
+        <field name="name">algharb.student.list</field>
+        <field name="model">algharb.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="massar_code"/>
+                <field name="class_id"/>
+                <field name="guardian_id"/>
+                <field name="transport"/>
+                <field name="canteen"/>
+                <field name="state" widget="badge" decoration-success="state == 'enrolled'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_student_form" model="ir.ui.view">
+        <field name="name">algharb.student.form</field>
+        <field name="model">algharb.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_reenrol" type="object" string="Enrol Again" invisible="state != 'left'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_latin"/>
+                            <field name="massar_code"/>
+                            <field name="birth_date"/>
+                            <field name="gender"/>
+                            <field name="guardian_id"/>
+                        </group>
+                        <group>
+                            <field name="class_id"/>
+                            <field name="level_id"/>
+                            <field name="enrolment_date"/>
+                            <field name="leave_date" invisible="state != 'left'"/>
+                            <field name="transport"/>
+                            <field name="canteen"/>
+                            <field name="scholarship"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fees" name="fees">
+                            <field name="charge_ids" readonly="1">
+                                <list>
+                                    <field name="month"/>
+                                    <field name="kind"/>
+                                    <field name="amount"/>
+                                    <field name="discount"/>
+                                    <field name="net"/>
+                                    <field name="move_id"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Note" name="note"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_student_search" model="ir.ui.view">
+        <field name="name">algharb.student.search</field>
+        <field name="model">algharb.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('name_latin', 'ilike', self), ('massar_code', 'ilike', self)]"/>
+                <field name="guardian_id"/>
+                <field name="class_id"/>
+                <filter name="enrolled" string="Enrolled" domain="[('state', '=', 'enrolled')]"/>
+                <filter name="left" string="Left" domain="[('state', '=', 'left')]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_student" model="ir.actions.act_window">
+        <field name="name">Pupils</field>
+        <field name="res_model">algharb.student</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_enrolled': 1}</field>
+    </record>
+
+    <record id="view_school_charge_list" model="ir.ui.view">
+        <field name="name">algharb.school.charge.list</field>
+        <field name="model">algharb.school.charge</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="month"/>
+                <field name="guardian_id"/>
+                <field name="student_id"/>
+                <field name="kind"/>
+                <field name="amount"/>
+                <field name="discount"/>
+                <field name="net" sum="Total"/>
+                <field name="move_id"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_charge" model="ir.actions.act_window">
+        <field name="name">Billed Fees</field>
+        <field name="res_model">algharb.school.charge</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_company_form_school" model="ir.ui.view">
+        <field name="name">res.company.form.algharb.school</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="School" name="algharb_school" groups="algharb_school_ma.group_school_manager">
+                    <group>
+                        <group string="Fees">
+                            <field name="algharb_school_transport_fee"/>
+                            <field name="algharb_school_canteen_fee"/>
+                            <field name="algharb_school_sibling_discount"/>
+                        </group>
+                        <group string="VAT">
+                            <field name="algharb_school_vat_tuition"/>
+                            <field name="algharb_school_vat_transport"/>
+                            <field name="algharb_school_vat_canteen"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_school_root" name="School" sequence="45" groups="group_school_user" web_icon="account,static/description/icon.png"/>
+    <menuitem id="menu_school_students" name="Pupils" parent="menu_school_root" action="action_student" sequence="10"/>
+    <menuitem id="menu_school_charges" name="Billed Fees" parent="menu_school_root" action="action_school_charge" sequence="20"/>
+    <menuitem id="menu_school_config" name="Configuration" parent="menu_school_root" sequence="90" groups="group_school_manager"/>
+    <menuitem id="menu_school_years" name="School Years" parent="menu_school_config" action="action_school_year" sequence="10"/>
+    <menuitem id="menu_school_levels" name="Levels and Fees" parent="menu_school_config" action="action_school_level" sequence="20"/>
+    <menuitem id="menu_school_classes" name="Classes" parent="menu_school_config" action="action_school_class" sequence="30"/>
+</odoo>

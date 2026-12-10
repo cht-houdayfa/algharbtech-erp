@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_year_user,algharb.school.year user,model_algharb_school_year,group_school_user,1,0,0,0
+access_school_year_manager,algharb.school.year manager,model_algharb_school_year,group_school_manager,1,1,1,1
+access_school_level_user,algharb.school.level user,model_algharb_school_level,group_school_user,1,0,0,0
+access_school_level_manager,algharb.school.level manager,model_algharb_school_level,group_school_manager,1,1,1,1
+access_school_class_user,algharb.school.class user,model_algharb_school_class,group_school_user,1,1,1,0
+access_school_class_manager,algharb.school.class manager,model_algharb_school_class,group_school_manager,1,1,1,1
+access_student_user,algharb.student user,model_algharb_student,group_school_user,1,1,1,0
+access_student_manager,algharb.student manager,model_algharb_student,group_school_manager,1,1,1,1
+access_school_charge_user,algharb.school.charge user,model_algharb_school_charge,group_school_user,1,1,1,0
+access_school_charge_manager,algharb.school.charge manager,model_algharb_school_charge,group_school_manager,1,1,1,1

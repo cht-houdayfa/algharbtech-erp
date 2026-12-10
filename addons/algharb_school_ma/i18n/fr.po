@@ -1,0 +1,975 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "%s is not a valid date."
+msgstr "%s n'est pas une date valide."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "%s is out of range."
+msgstr "%s est hors limites."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "%s is required."
+msgstr "%s est obligatoire."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "%s must be a number."
+msgstr "%s doit être un nombre."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/student.py:0
+msgid "A Massar code is a letter followed by nine digits, e.g. G134567890."
+msgstr ""
+"Un code Massar est une lettre suivie de neuf chiffres, ex. G134567890."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_needaction
+msgid "Action Needed"
+msgstr "Action requise"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: algharb_school_ma
+#: model:res.groups,comment:algharb_school_ma.group_school_manager
+msgid "Also sets school years, levels, fees and VAT treatment."
+msgstr ""
+"Définit aussi les années scolaires, les niveaux, les frais et le traitement "
+"TVA."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__amount
+msgid "Amount"
+msgstr "Montant"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__name_latin
+msgid "As written in Massar, when the name is in Arabic."
+msgstr "Tel qu'écrit dans Massar, quand le nom est en arabe."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__active_charge
+msgid "Billed"
+msgstr "Facturé"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_charge
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_charges
+msgid "Billed Fees"
+msgstr "Frais facturés"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_student__gender__male
+msgid "Boy"
+msgstr "Garçon"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__canteen
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__canteen
+msgid "Canteen"
+msgstr "Cantine"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__capacity
+msgid "Capacity"
+msgstr "Capacité"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Cash"
+msgstr "Espèces"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Cheque"
+msgstr "Chèque"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "Choose a valid month."
+msgstr "Choisissez un mois valide."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Choose cash, cheque or transfer."
+msgstr "Choisissez espèces, chèque ou virement."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Choose exempt, 10% or 20%."
+msgstr "Choisissez exonéré, 10 % ou 20 %."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Choose the cash or bank journal again."
+msgstr "Choisissez à nouveau le journal de caisse ou de banque."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Choose the cycle of the level."
+msgstr "Choisissez le cycle du niveau."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Choose the guardian again."
+msgstr "Choisissez à nouveau le tuteur."
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_class
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__class_id
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_search
+msgid "Class"
+msgstr "Classe"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_class_year_name_uniq
+msgid "Class names are unique in a school year."
+msgstr "Les noms de classe sont uniques dans une année scolaire."
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_class
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__class_ids
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_classes
+msgid "Classes"
+msgstr "Classes"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: algharb_school_ma
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Create a cash or bank journal first."
+msgstr "Créez d'abord un journal de caisse ou de banque."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__currency_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__currency_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__cycle
+msgid "Cycle"
+msgstr "Cycle"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__birth_date
+msgid "Date of Birth"
+msgstr "Date de naissance"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__discount
+msgid "Discount (%)"
+msgstr "Remise (%)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_sibling_discount
+msgid ""
+"Discount on the tuition of the second child of a family and the next ones."
+msgstr ""
+"Remise sur la scolarité du deuxième enfant d'une famille et des suivants."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__scholarship
+msgid "Discount on the tuition, e.g. 50."
+msgstr "Remise sur la scolarité, ex. 50."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__date_end
+msgid "End"
+msgstr "Fin"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_form
+msgid "Enrol Again"
+msgstr "Réinscrire"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_student__state__enrolled
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_search
+msgid "Enrolled"
+msgstr "Inscrit"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__enrolment_date
+msgid "Enrolment Date"
+msgstr "Date d'inscription"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Enter the amount received."
+msgstr "Saisissez le montant reçu."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Enter the guardian's name or choose an existing family."
+msgstr "Saisissez le nom du tuteur ou choisissez une famille existante."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Enter the pupil's name."
+msgstr "Saisissez le nom de l'élève."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "Every fee of this month is already billed."
+msgstr "Tous les frais de ce mois sont déjà facturés."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_company__algharb_school_vat_canteen__0
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_company__algharb_school_vat_transport__0
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_company__algharb_school_vat_tuition__0
+msgid "Exempt"
+msgstr "Exonéré"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__active_charge
+msgid "False once its invoice is cancelled: the fee can be billed again."
+msgstr "Faux une fois sa facture annulée : les frais peuvent être refacturés."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__kind
+msgid "Fee"
+msgstr "Frais"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__charge_ids
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_company_form_school
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_form
+msgid "Fees"
+msgstr "Frais"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school.py:0
+msgid "Fees cannot be negative."
+msgstr "Les frais ne peuvent pas être négatifs."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "Fees exempt from VAT (article 91 of the General Tax Code)."
+msgstr "Frais exonérés de TVA (article 91 du Code Général des Impôts)."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__gender
+msgid "Gender"
+msgstr "Sexe"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_student__gender__female
+msgid "Girl"
+msgstr "Fille"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Give the class a name, e.g. CE1-A."
+msgstr "Donnez un nom à la classe, ex. CE1-A."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Give the level a name, e.g. CE1."
+msgstr "Donnez un nom au niveau, ex. CE1."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Give the school year a name, e.g. 2026-2027."
+msgstr "Donnez un nom à l'année scolaire, ex. 2026-2027."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__guardian_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__guardian_id
+msgid "Guardian"
+msgstr "Tuteur"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_level__cycle__high
+msgid "High school"
+msgstr "Lycée"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__message_has_error
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__move_id
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__move_line_id
+msgid "Invoice Line"
+msgstr "Ligne de facture"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_is_follower
+msgid "Is Follower"
+msgstr "Est abonné"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__leave_date
+msgid "Leaving Date"
+msgstr "Date de départ"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_student__state__left
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_search
+msgid "Left"
+msgstr "Parti"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__level_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__level_id
+msgid "Level"
+msgstr "Niveau"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_level
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_levels
+msgid "Levels and Fees"
+msgstr "Niveaux et frais"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__teacher
+msgid "Main Teacher"
+msgstr "Enseignant principal"
+
+#. module: algharb_school_ma
+#: model:res.groups,comment:algharb_school_ma.group_school_user
+msgid ""
+"Manages pupils and classes, bills school fees and records families' "
+"payments."
+msgstr ""
+"Gère les élèves et les classes, facture les frais de scolarité et enregistre"
+" les paiements des familles."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__massar_code
+msgid "Massar Code"
+msgstr "Code Massar"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_level__cycle__middle
+msgid "Middle school"
+msgstr "Collège"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__month
+msgid "Month"
+msgstr "Mois"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_canteen_fee
+msgid "Monthly Canteen Fee"
+msgstr "Frais de cantine mensuels"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_transport_fee
+msgid "Monthly Transport Fee"
+msgstr "Frais de transport mensuels"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__tuition
+msgid "Monthly Tuition"
+msgstr "Scolarité mensuelle"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__name_latin
+msgid "Name in Latin Letters"
+msgstr "Nom en lettres latines"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__massar_code
+msgid "National pupil identifier: a letter and nine digits."
+msgstr "Identifiant national de l'élève : une lettre et neuf chiffres."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__net
+msgid "Net Amount"
+msgstr "Montant net"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "No active sale VAT at %s%%."
+msgstr "Aucune TVA de vente active à %s%%."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "No school year covers this month."
+msgstr "Aucune année scolaire ne couvre ce mois."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__note
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_form
+msgid "Note"
+msgstr "Note"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages exigeant une action"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur d'envoi"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Only the school's director can change this."
+msgstr "Seul le directeur de l'école peut modifier ceci."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "Only the school's staff can bill school fees."
+msgstr "Seul le personnel de l'école peut facturer les frais de scolarité."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Only the school's staff can use this screen."
+msgstr "Seul le personnel de l'école peut utiliser cet écran."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__guardian_id
+msgid ""
+"Parent or guardian the school fees are billed to; brothers and sisters share"
+" the same guardian."
+msgstr ""
+"Parent ou tuteur à qui les frais sont facturés ; les frères et sœurs "
+"partagent le même tuteur."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_level__cycle__preschool
+msgid "Preschool"
+msgstr "Préscolaire"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_level__cycle__primary
+msgid "Primary"
+msgstr "Primaire"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_vat_tuition
+msgid "Private education is exempt from VAT (CGI art. 91)."
+msgstr "L'enseignement privé est exonéré de TVA (art. 91 du CGI)."
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_student
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__student_id
+msgid "Pupil"
+msgstr "Élève"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_student
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__student_ids
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_student_ids
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_student_ids
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_students
+msgid "Pupils"
+msgstr "Élèves"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__student_count
+msgid "Pupils Enrolled"
+msgstr "Élèves inscrits"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__rating_ids
+msgid "Ratings"
+msgstr "Évaluations"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__registration
+msgid "Registration"
+msgstr "Inscription"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi SMS"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__scholarship
+msgid "Scholarship (%)"
+msgstr "Bourse (%)"
+
+#. module: algharb_school_ma
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_root
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_company_form_school
+msgid "School"
+msgstr "École"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_charge
+msgid "School Fee"
+msgstr "Frais de scolarité"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_level
+msgid "School Level"
+msgstr "Niveau scolaire"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__transport
+msgid "School Transport"
+msgstr "Transport scolaire"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_year
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__year_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__year_id
+msgid "School Year"
+msgstr "Année scolaire"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_year
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_years
+msgid "School Years"
+msgstr "Années scolaires"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "School fees %(month)s"
+msgstr "Frais de scolarité %(month)s"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school.py:0
+msgid "School years of a company cannot overlap."
+msgstr "Les années scolaires d'une société ne peuvent pas se chevaucher."
+
+#. module: algharb_school_ma
+#: model:res.groups,name:algharb_school_ma.group_school_manager
+msgid "School: Director"
+msgstr "École : directeur"
+
+#. module: algharb_school_ma
+#: model:res.groups,name:algharb_school_ma.group_school_user
+msgid "School: Secretary"
+msgstr "École : secrétariat"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__level_sequence
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_sibling_discount
+msgid "Sibling Discount (%)"
+msgstr "Remise fratrie (%)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__date_start
+msgid "Start"
+msgstr "Début"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__state
+msgid "State"
+msgstr "État"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The amount"
+msgstr "Le montant"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The amount is more than what the family owes (%s)."
+msgstr "Le montant dépasse ce que doit la famille (%s)."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The canteen fee"
+msgstr "Les frais de cantine"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The capacity"
+msgstr "La capacité"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school.py:0
+msgid "The capacity cannot be negative."
+msgstr "La capacité ne peut pas être négative."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/student.py:0
+msgid "The class belongs to another company."
+msgstr "La classe appartient à une autre société."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The date"
+msgstr "La date"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The date of birth"
+msgstr "La date de naissance"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The end"
+msgstr "La fin"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The enrolment date"
+msgstr "La date d'inscription"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The leaving date"
+msgstr "La date de départ"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The monthly tuition"
+msgstr "La scolarité mensuelle"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The order"
+msgstr "L'ordre"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The registration fee"
+msgstr "Les frais d'inscription"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The scholarship"
+msgstr "La bourse"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/student.py:0
+msgid "The scholarship must be between 0% and 100%."
+msgstr "La bourse doit être comprise entre 0 % et 100 %."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school.py:0
+msgid "The school year must end after it starts."
+msgstr "L'année scolaire doit se terminer après son début."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The sibling discount"
+msgstr "La remise fratrie"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The start"
+msgstr "Le début"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The transport fee"
+msgstr "Les frais de transport"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "This Massar code is already used by %s."
+msgstr "Ce code Massar est déjà utilisé par %s."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_student_company_massar_uniq
+msgid "This Massar code is already used by another pupil."
+msgstr "Ce code Massar est déjà utilisé par un autre élève."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "This family has no open invoice."
+msgstr "Cette famille n'a aucune facture ouverte."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "This family no longer exists."
+msgstr "Cette famille n'existe plus."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/student.py:0
+msgid "This pupil has already left."
+msgstr "Cet élève est déjà parti."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "This record no longer exists."
+msgstr "Cet enregistrement n'existe plus."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_vat_canteen
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_vat_transport
+msgid "To be confirmed by your chartered accountant."
+msgstr "À confirmer par votre expert-comptable."
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_charge_list
+msgid "Total"
+msgstr "Total"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "Transfer"
+msgstr "Virement"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__transport
+msgid "Transport"
+msgstr "Transport"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__tuition
+msgid "Tuition"
+msgstr "Scolarité"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_company_form_school
+msgid "VAT"
+msgstr "TVA"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_vat_canteen
+msgid "VAT on Canteen"
+msgstr "TVA sur la cantine"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_vat_transport
+msgid "VAT on Transport"
+msgstr "TVA sur le transport"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_vat_tuition
+msgid "VAT on Tuition and Registration"
+msgstr "TVA sur la scolarité et l'inscription"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__website_message_ids
+msgid "Website communication history"
+msgstr "Historique des échanges sur le site web"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__registration
+msgid "Yearly Registration Fee"
+msgstr "Frais d'inscription annuels"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_year__name
+msgid "e.g. 2026-2027"
+msgstr "ex. 2026-2027"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_class__name
+msgid "e.g. CE1-A"
+msgstr "ex. CE1-A"
