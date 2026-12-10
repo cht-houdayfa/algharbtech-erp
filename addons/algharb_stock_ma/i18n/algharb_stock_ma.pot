@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 12:25+0000\n"
-"PO-Revision-Date: 2026-12-09 12:25+0000\n"
+"POT-Creation-Date: 2026-12-10 06:35+0000\n"
+"PO-Revision-Date: 2026-12-10 06:35+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_stock_ma/models/product_product.py:0
 msgid "%s is counted lot by lot."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "%s is entered twice."
 msgstr ""
 
 #. module: algharb_stock_ma
@@ -36,6 +42,18 @@ msgstr ""
 
 #. module: algharb_stock_ma
 #. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "A warehouse with this name or code already exists."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose products whose stock is tracked."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "Choose the lots of %s from the stock."
 msgstr ""
@@ -44,6 +62,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "Choose the lots or serial numbers to return."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose two different warehouses."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose two warehouses of the company."
 msgstr ""
 
 #. module: algharb_stock_ma
@@ -62,6 +92,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__display_name
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__display_name
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -98,10 +129,17 @@ msgid "Enter the quantity of at least one line."
 msgstr ""
 
 #. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Enter the warehouse name."
+msgstr ""
+
+#. module: algharb_stock_ma
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_product_product__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__id
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_warehouse__id
 msgid "ID"
 msgstr ""
 
@@ -155,6 +193,12 @@ msgstr ""
 
 #. module: algharb_stock_ma
 #. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Only inventory administrators can create a warehouse."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
 #: code:addons/algharb_stock_ma/models/product_product.py:0
 msgid "Only inventory users can adjust stock."
 msgstr ""
@@ -168,13 +212,25 @@ msgstr ""
 #. module: algharb_stock_ma
 #. odoo-python
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
-msgid "Only inventory users can record a return."
+msgid "Only inventory users can move stock."
 msgstr ""
 
 #. module: algharb_stock_ma
 #. odoo-python
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
-msgid "Only receipts and deliveries are handled here."
+msgid "Only inventory users can record a return."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Only inventory users can see stock alerts."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only receipts, deliveries and transfers are handled here."
 msgstr ""
 
 #. module: algharb_stock_ma
@@ -225,6 +281,12 @@ msgstr ""
 
 #. module: algharb_stock_ma
 #. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "The short code has 1 to 5 letters or digits."
+msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "This line is not part of the operation."
 msgstr ""
@@ -248,8 +310,19 @@ msgid "This operation is already validated or cancelled."
 msgstr ""
 
 #. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "This warehouse is not one of the company's."
+msgstr ""
+
+#. module: algharb_stock_ma
 #: model:ir.model,name:algharb_stock_ma.model_stock_picking
 msgid "Transfer"
+msgstr ""
+
+#. module: algharb_stock_ma
+#: model:ir.model,name:algharb_stock_ma.model_stock_warehouse
+msgid "Warehouse"
 msgstr ""
 
 #. module: algharb_stock_ma

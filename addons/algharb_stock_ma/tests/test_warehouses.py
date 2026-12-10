@@ -61,3 +61,14 @@ class TestWarehouses(TransactionCase):
         self.milk.algharb_set_lot_quantity("L-A", 9, warehouse_id=wid)
         self.assertEqual(self.milk.with_context(warehouse_id=wid).qty_available, 9)
         self.assertEqual(self.milk.with_context(warehouse_id=self.main.id).qty_available, 20)
+
+    def test_stock_alerts(self):
+        self.oil.algharb_set_min_qty(80)
+        lot = self.env["stock.lot"].search([("product_id", "=", self.milk.id), ("name", "=", "L-A")])
+        lot.expiration_date = "2020-01-01 00:00:00"
+        alerts = self.Warehouse.algharb_stock_alerts()
+        self.assertIn("L-A", [i["lot"] for i in alerts["expired"]["items"]])
+        low = {i["product_id"]: i for i in alerts["low"]["items"]}
+        self.assertEqual((low[self.oil.id]["forecast"], low[self.oil.id]["min"]), (50, 80))
+        self.oil.algharb_set_min_qty(10)
+        self.assertNotIn(self.oil.id, [i["product_id"] for i in self.Warehouse.algharb_stock_alerts()["low"]["items"]])

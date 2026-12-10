@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Inventory for the frontend",
-    "version": "19.0.0.5.0",
+    "version": "19.0.0.6.0",
     "summary": "Stock overview, low-stock alerts, quantity adjustment and stock moves for the Algharb frontend",
     "description": """
 Small API over Odoo's own inventory for the Algharb frontend: a product list with quantity on hand,

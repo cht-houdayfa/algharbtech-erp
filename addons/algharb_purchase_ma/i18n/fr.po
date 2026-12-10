@@ -20,6 +20,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_warehouse_orderpoint__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
@@ -27,6 +28,7 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__id
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__id
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_warehouse_orderpoint__id
 msgid "ID"
 msgstr "ID"
 
@@ -99,3 +101,50 @@ msgstr "Retour %s"
 #: model:ir.model,name:algharb_purchase_ma.model_stock_picking
 msgid "Transfer"
 msgstr "Transfert"
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "A product is no longer to reorder. Reload the page."
+msgstr "Un article n'est plus à commander. Rechargez la page."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Choose a supplier for %s."
+msgstr "Choisissez un fournisseur pour %s."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Choose a supplier of the company."
+msgstr "Choisissez un fournisseur de l'entreprise."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Choose at least one product to order."
+msgstr "Choisissez au moins un article à commander."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Enter a positive quantity for %s."
+msgstr "Saisissez une quantité positive pour %s."
+
+#. module: algharb_purchase_ma
+#: model:ir.model,name:algharb_purchase_ma.model_stock_warehouse_orderpoint
+msgid "Minimum Inventory Rule"
+msgstr "Règle de stock minimum"
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Only purchase users with inventory access can reorder stock."
+msgstr "Seuls les acheteurs ayant accès au stock peuvent réapprovisionner."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "The warehouse %s does not buy from suppliers."
+msgstr "L'entrepôt %s n'achète pas auprès des fournisseurs."

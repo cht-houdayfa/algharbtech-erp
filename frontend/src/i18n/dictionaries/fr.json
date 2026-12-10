@@ -81,6 +81,18 @@
       "dueBy": "Avant le {date}",
       "doneBy": "Échéance {date}",
       "quarter": "T{q} {year}"
+    },
+    "stockAlerts": {
+      "title": "Alertes stock",
+      "open": "{n} à vérifier",
+      "allGood": "Tout va bien",
+      "none": "Aucun lot périmé, rien sous son minimum.",
+      "groups": {
+        "expired": "Lots périmés en stock",
+        "expiring": "Lots proches de la péremption",
+        "low": "Sous le minimum"
+      },
+      "lowLine": "prévu {forecast} / min. {min} · {warehouse}"
     }
   },
   "invoice": {
@@ -523,7 +535,8 @@
     "title": "Achats",
     "tabs": {
       "orders": "Commandes fournisseurs",
-      "bills": "Factures fournisseurs"
+      "bills": "Factures fournisseurs",
+      "replenishment": "Réapprovisionnement"
     },
     "newOrder": "Nouvelle commande fournisseur",
     "newTitle": "Nouvelle demande de prix",
@@ -2294,5 +2307,37 @@
       "product": "Choisissez chaque article dans la liste proposée."
     },
     "from": "Depuis"
+  },
+  "replenishment": {
+    "title": "Réapprovisionnement",
+    "intro": "Les articles à commander dans chaque entrepôt : sous leur stock minimum, ou avec plus à livrer qu'en stock. Vérifiez les quantités et les fournisseurs, puis créez une demande de prix par fournisseur.",
+    "count": "{n} articles à commander",
+    "filter": "Filtrer",
+    "empty": "Rien à commander : chaque article est au-dessus de son minimum et couvre les commandes à livrer.",
+    "noAccess": "Le réapprovisionnement est réservé aux acheteurs ayant accès au stock.",
+    "order": "Commander",
+    "product": "Article",
+    "warehouse": "Entrepôt",
+    "onHand": "En stock",
+    "forecast": "Prévu",
+    "min": "Minimum",
+    "qty": "Quantité à commander",
+    "supplier": "Fournisseur",
+    "chooseSupplier": "Choisir un fournisseur",
+    "reasons": {
+      "min": "Sous le minimum",
+      "forecast": "Commandes à livrer"
+    },
+    "help": "Les demandes de prix sont créées en brouillon : relisez-les puis envoyez-les aux fournisseurs.",
+    "submit": "Créer les demandes de prix ({n})",
+    "working": "Création…",
+    "created": "{n} demande(s) de prix créée(s) :",
+    "errors": {
+      "generic": "Odoo a refusé :",
+      "demo": "Mode démo : connectez Odoo.",
+      "empty": "Cochez au moins un article.",
+      "qty": "Saisissez des quantités positives.",
+      "supplier": "Choisissez un fournisseur pour chaque article coché."
+    }
   }
 }

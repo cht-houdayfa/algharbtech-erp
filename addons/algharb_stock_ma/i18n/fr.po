@@ -328,6 +328,12 @@ msgstr "Cet entrepôt n'appartient pas à l'entreprise."
 msgid "Warehouse"
 msgstr "Entrepôt"
 
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Only inventory users can see stock alerts."
+msgstr "Seuls les utilisateurs du stock voient les alertes stock."
+
 #~ msgid "Only receipts and deliveries are handled here."
 #~ msgstr "Seules les réceptions et les livraisons sont traitées ici."
 
