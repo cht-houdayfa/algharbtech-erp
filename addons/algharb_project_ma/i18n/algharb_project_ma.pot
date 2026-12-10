@@ -1,0 +1,199 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_project_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 11:02+0000\n"
+"PO-Revision-Date: 2026-12-10 11:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "%(project)s, time from %(start)s to %(end)s"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "%(task)s (%(hours)s h)"
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model,name:algharb_project_ma.model_account_analytic_line
+msgid "Analytic Line"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Choose the customer the time is invoiced to."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,help:algharb_project_ma.field_account_analytic_line__algharb_invoice_id
+msgid "Customer invoice this time was billed on."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_project__display_name
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_task__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "Enter between 0 and 24 hours."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Enter the project name."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Enter the task name."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_project__algharb_hourly_rate
+msgid "Hourly rate"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "Hours must be a positive number."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_project__id
+#: model:ir.model.fields,field_description:algharb_project_ma.field_project_task__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,field_description:algharb_project_ma.field_account_analytic_line__algharb_invoice_id
+msgid "Invoiced on"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "No active sale VAT at %s%%."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "No time to invoice on this project."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Only invoicing users can invoice time."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Only project administrators can create or change projects."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "Only timesheet approvers can log time for someone else."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,help:algharb_project_ma.field_project_project__algharb_hourly_rate
+msgid ""
+"Price of one hour invoiced to the customer, VAT excluded (0: the time is not"
+" invoiced)."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model,name:algharb_project_ma.model_project_project
+msgid "Project"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "Set the project's customer and hourly rate to invoice its time."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model,name:algharb_project_ma.model_project_task
+msgid "Task"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "The date is not valid."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "The deadline is before the start date."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "This project is not one of the company's."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid "This stage is not one of the project's."
+msgstr ""
+
+#. module: algharb_project_ma
+#: model:ir.model.fields,help:algharb_project_ma.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_project.py:0
+msgid "You do not have access to Projects."
+msgstr ""
+
+#. module: algharb_project_ma
+#. odoo-python
+#: code:addons/algharb_project_ma/models/project_task.py:0
+msgid ""
+"Your user is not linked to an employee of the company: ask an administrator "
+"to link it."
+msgstr ""
