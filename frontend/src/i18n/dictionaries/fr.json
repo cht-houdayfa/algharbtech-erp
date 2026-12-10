@@ -2423,8 +2423,40 @@
       "cash": "Saisissez un montant de 0 ou plus.",
       "empty": "Ajoutez au moins un article.",
       "qty": "Saisissez des quantités positives et des remises entre 0 et 100 %.",
-      "payment": "Saisissez le montant payé."
+      "payment": "Saisissez le montant payé.",
+      "amount": "Saisissez un montant positif.",
+      "reason": "Saisissez le motif.",
+      "refundEmpty": "Saisissez les quantités rapportées."
     },
-    "rate": "Taux TVA"
+    "rate": "Taux TVA",
+    "removeCustomer": "Retirer",
+    "customerSearch": "Client (nom, ICE ou téléphone)…",
+    "invoiceToo": "Établir une facture",
+    "refundDone": "Remboursement enregistré : {amount} rendus.",
+    "seeInvoice": "Facture",
+    "refund": "Rembourser",
+    "refundTicket": "REMBOURSEMENT",
+    "invoice": "Facture",
+    "lot": "Lot",
+    "backToTicket": "Retour au ticket",
+    "refundTitle": "Remboursement du ticket",
+    "refundIntro": "Saisissez les quantités rapportées par le client. Les articles reviennent en stock et le client est remboursé en espèces ou par carte ; une vente facturée reçoit un avoir.",
+    "cannotRefund": "Ce ticket ne peut plus être remboursé : tout a été rapporté, ou la caisse est fermée (ouvrez-la pour rembourser).",
+    "product": "Article",
+    "sold": "Vendu",
+    "returnable": "Peut revenir",
+    "broughtBack": "Rapporté",
+    "toRefund": "À rembourser",
+    "refundWith": "Rembourser en",
+    "confirmRefund": "Confirmer le remboursement",
+    "refundBadge": "Remboursement",
+    "moveKinds": {
+      "in": "Entrée d'espèces",
+      "out": "Sortie d'espèces"
+    },
+    "amount": "Montant",
+    "reason": "Motif",
+    "reasonPlaceholder": "Versement banque, fond de monnaie…",
+    "recordMove": "Enregistrer le mouvement"
   }
 }

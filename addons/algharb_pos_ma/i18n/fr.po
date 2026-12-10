@@ -45,6 +45,7 @@ msgstr "Caisse %s"
 
 #. module: algharb_pos_ma
 #. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
 #: code:addons/algharb_pos_ma/models/pos_session.py:0
 msgid "Choose a payment method of this till."
 msgstr "Choisissez un mode de paiement de cette caisse."
@@ -174,3 +175,91 @@ msgstr "monnaie rendue"
 #: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_session__algharb_cash_expected
 msgid "Expected Cash at Closing"
 msgstr "Espèces attendues à la clôture"
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "A refund cannot be refunded."
+msgstr "Un remboursement ne peut pas être remboursé."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Cash in"
+msgstr "Entrée d'espèces"
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Cash out"
+msgstr "Sortie d'espèces"
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose a customer of the company."
+msgstr "Choisissez un client de l'entreprise."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose cash in or cash out."
+msgstr "Choisissez une entrée ou une sortie d'espèces."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose the customer to invoice."
+msgstr "Choisissez le client à facturer."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter a positive amount."
+msgstr "Saisissez un montant positif."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Enter quantities of this receipt's lines."
+msgstr "Saisissez des quantités des lignes de ce ticket."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Enter the quantities brought back."
+msgstr "Saisissez les quantités rapportées."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter the reason of the cash move."
+msgstr "Saisissez le motif du mouvement d'espèces."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid ""
+"Not enough %(product)s in stock in lots that have not expired (%(qty)s "
+"missing)."
+msgstr ""
+"Pas assez de %(product)s en stock dans des lots non périmés (il manque "
+"%(qty)s)."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Only %(qty)s %(product)s can still be refunded."
+msgstr "Seulement %(qty)s %(product)s peuvent encore être remboursés."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Open the till %s to refund."
+msgstr "Ouvrez la caisse %s pour rembourser."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "There is not that much cash in the drawer."
+msgstr "Il n'y a pas autant d'espèces dans le tiroir."

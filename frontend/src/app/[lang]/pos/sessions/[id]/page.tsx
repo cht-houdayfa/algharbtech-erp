@@ -12,6 +12,7 @@ import { sessionDetail } from "@/lib/pos";
 import { requireSession } from "@/lib/session";
 import { PrintButton } from "../../print-button";
 import { stateTone } from "../../state-tone";
+import { CashMoveForm } from "./cash-move-form";
 import { CloseForm } from "./close-form";
 
 type Params = Promise<{ id: string }>;
@@ -43,7 +44,8 @@ async function Data({ dict, locale, params, searchParams }: { dict: Dictionary; 
     throw e;
   }
   const money = (n: number) => formatMoney(n, s.currency, locale);
-  const closed = (await searchParams).closed === "1";
+  const sp = await searchParams;
+  const closed = sp.closed === "1";
   return (
     <>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -96,7 +98,11 @@ async function Data({ dict, locale, params, searchParams }: { dict: Dictionary; 
                 <tbody>
                   {s.list.map((o) => (
                     <tr key={o.id} className="border-b border-sand-100 last:border-0">
-                      <td className="py-2 pe-4"><Link href={`/${locale}/pos/ticket/${o.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{o.name}</bdi></Link></td>
+                      <td className="py-2 pe-4">
+                        <Link href={`/${locale}/pos/ticket/${o.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{o.name}</bdi></Link>
+                        {o.refund && <span className="ms-2"><Badge tone="danger">{t.refundBadge}</Badge></span>}
+                        {(o.customer || o.invoice) && <span className="block text-xs text-ink-500">{[o.customer, o.invoice].filter(Boolean).join(" · ")}</span>}
+                      </td>
                       <td className="py-2 pe-4 text-ink-500">{formatDateTime(o.date, locale)}</td>
                       <td className="py-2 pe-4">{o.methods}</td>
                       <td className="py-2 text-end tabular-nums"><bdi>{money(o.total)}</bdi></td>
@@ -114,9 +120,13 @@ async function Data({ dict, locale, params, searchParams }: { dict: Dictionary; 
             <div className="flex justify-between"><dt className="text-ink-500">{t.cashExpected}</dt><dd className="font-semibold tabular-nums"><bdi>{money(s.cash_expected)}</bdi></dd></div>
             {s.cash_counted !== false && <div className="flex justify-between"><dt className="text-ink-500">{t.cashCounted}</dt><dd className="tabular-nums"><bdi>{money(s.cash_counted)}</bdi></dd></div>}
             {s.cash_difference !== false && <div className="flex justify-between"><dt className="text-ink-500">{t.difference}</dt><dd className={`font-semibold tabular-nums ${s.cash_difference ? "text-danger-700" : "text-success-700"}`}><bdi>{money(s.cash_difference)}</bdi></dd></div>}
+            {s.cash_moves.map((m) => (
+              <div key={m.id} className="flex justify-between gap-2"><dt className="text-ink-500">{m.amount > 0 ? t.moveKinds.in : t.moveKinds.out} · {m.reason}</dt><dd className="tabular-nums"><bdi>{money(m.amount)}</bdi></dd></div>
+            ))}
             {s.start && <div className="flex justify-between"><dt className="text-ink-500">{t.since}</dt><dd>{formatDateTime(s.start, locale)}</dd></div>}
             {s.stop && <div className="flex justify-between"><dt className="text-ink-500">{t.closedAt}</dt><dd>{formatDateTime(s.stop, locale)}</dd></div>}
           </dl>
+          {s.state === "open" && <div className="mt-5 print:hidden"><CashMoveForm t={t} locale={locale} session={s.id} /></div>}
           {s.state === "open" && <div className="mt-5 print:hidden"><CloseForm t={t} locale={locale} session={s.id} expected={s.cash_expected} /></div>}
         </Card>
       </div>

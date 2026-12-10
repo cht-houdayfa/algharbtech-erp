@@ -2423,8 +2423,40 @@
       "cash": "Enter an amount of 0 or more.",
       "empty": "Add at least one product.",
       "qty": "Enter positive quantities and discounts between 0 and 100%.",
-      "payment": "Enter the amount paid."
+      "payment": "Enter the amount paid.",
+      "amount": "Enter a positive amount.",
+      "reason": "Enter the reason.",
+      "refundEmpty": "Enter the quantities brought back."
     },
-    "rate": "VAT rate"
+    "rate": "VAT rate",
+    "removeCustomer": "Remove",
+    "customerSearch": "Customer (name, ICE or phone)…",
+    "invoiceToo": "Issue an invoice",
+    "refundDone": "Refund recorded: {amount} paid back.",
+    "seeInvoice": "Invoice",
+    "refund": "Refund",
+    "refundTicket": "REFUND",
+    "invoice": "Invoice",
+    "lot": "Lot",
+    "backToTicket": "Back to the receipt",
+    "refundTitle": "Refund of receipt",
+    "refundIntro": "Enter the quantities the customer brings back. The products go back into stock and the customer is paid back in cash or by card; an invoiced sale gets a credit note.",
+    "cannotRefund": "This receipt can no longer be refunded: everything was brought back, or the till is closed (open it to refund).",
+    "product": "Product",
+    "sold": "Sold",
+    "returnable": "Can come back",
+    "broughtBack": "Brought back",
+    "toRefund": "To pay back",
+    "refundWith": "Pay back with",
+    "confirmRefund": "Confirm the refund",
+    "refundBadge": "Refund",
+    "moveKinds": {
+      "in": "Cash in",
+      "out": "Cash out"
+    },
+    "amount": "Amount",
+    "reason": "Reason",
+    "reasonPlaceholder": "Bank deposit, change float…",
+    "recordMove": "Record the cash move"
   }
 }

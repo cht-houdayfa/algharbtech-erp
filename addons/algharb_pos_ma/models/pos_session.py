@@ -21,11 +21,15 @@ class PosSession(models.Model):
         return self.order_ids.filtered(lambda o: o.state in ("paid", "done", "invoiced"))
 
     def _algharb_cash_expected(self):
-        """Opening cash plus cash takings and cash in/out: Odoo's own expected balance while open."""
+        """Opening cash, plus cash takings (less change and refunds), plus cash put in or taken out.
+        Once closed, the amount recorded at closing: the statement then also holds the closing entries."""
         self.ensure_one()
         if self.state == "closed" and self.algharb_cash_expected:
             return self.currency_id.round(self.algharb_cash_expected)
-        return self.currency_id.round(self.cash_register_balance_end)
+        cash = self.payment_method_ids.filtered(lambda m: m.type == "cash")
+        taken = sum(self._algharb_orders().payment_ids.filtered(lambda p: p.payment_method_id in cash).mapped("amount"))
+        moves = sum(self.sudo().statement_line_ids.mapped("amount")) if self.state != "closed" else 0.0
+        return self.currency_id.round(self.cash_register_balance_start + taken + moves)
 
     def _algharb_summary(self):
         self.ensure_one()
@@ -90,8 +94,64 @@ class PosSession(models.Model):
             })
         return rows
 
-    def algharb_pos_sell(self, lines, payments, partner_id=False):
-        """Records a paid sale: Odoo's pos.order, its payments (change given back in cash) and its stock move.
+    def _algharb_lot_split(self, product, qty):
+        """Lots to sell from, first to expire first, in the till's warehouse: [(lot name, quantity)].
+        Expired lots are never sold."""
+        self.ensure_one()
+        picking_type = self.config_id.picking_type_id
+        location = picking_type.default_location_src_id or picking_type.warehouse_id.lot_stock_id
+        quants = self.env["stock.quant"].sudo().search([
+            ("product_id", "=", product.id), ("location_id", "child_of", location.id),
+            ("lot_id", "!=", False), ("quantity", ">", 0)])
+        now = fields.Datetime.now()
+        available = {}
+        for quant in quants:
+            lot = quant.lot_id
+            if lot.expiration_date and lot.expiration_date <= now:
+                continue
+            available[lot] = available.get(lot, 0.0) + quant.quantity - quant.reserved_quantity
+        far = fields.Datetime.to_datetime("9999-12-31")
+        lots = sorted((lot for lot, q in available.items() if q > 0),
+                      key=lambda lot: (lot.removal_date or lot.expiration_date or far, lot.name))
+        split, left = [], qty
+        for lot in lots:
+            if left <= 0:
+                break
+            take = min(left, available[lot])
+            if product.tracking == "serial":
+                take = min(take, 1.0)
+            split.append((lot.name, take))
+            left -= take
+        if left > 1e-6:
+            raise UserError(self.env._(
+                "Not enough %(product)s in stock in lots that have not expired (%(qty)s missing).",
+                product=product.display_name, qty=f"{left:g}"))
+        return split
+
+    @api.model
+    def _algharb_customer_domain(self):
+        company = self.env.company
+        return [("company_id", "in", (False, company.id)), ("id", "!=", company.partner_id.id),
+                ("user_ids", "=", False), ("type", "=", "contact")]
+
+    def algharb_pos_customers(self, query="", limit=8):
+        """Customers to put on a sale, searched by name, ICE or phone."""
+        self.ensure_one()
+        self.config_id._algharb_check_user()
+        query = (query or "").strip()[:100]
+        if len(query) < 2:
+            return []
+        domain = self._algharb_customer_domain() + [
+            "|", "|", "|", ("name", "ilike", query), ("ma_ice", "=like", query + "%"),
+            ("phone", "ilike", query), ("email", "ilike", query)]
+        partners = self.env["res.partner"].search(domain, order="customer_rank desc, name", limit=min(int(limit or 8), 20))
+        return [{"id": p.id, "name": p.name, "ice": p.ma_ice or "", "city": p.city or "", "is_company": p.is_company}
+                for p in partners]
+
+    def algharb_pos_sell(self, lines, payments, partner_id=False, invoice=False):
+        """Records a paid sale: Odoo's pos.order, its payments (change given back in cash) and its stock move;
+        lots of tracked products are taken first to expire first. With invoice, Odoo also posts the
+        customer invoice (the customer is then required).
 
         lines: [{"product_id", "qty", "discount" (percent)}]; payments: [{"method_id", "amount"}].
         Returns the receipt.
@@ -118,15 +178,29 @@ class PosSession(models.Model):
             if product.tracking == "serial" and qty != int(qty):
                 raise UserError(self.env._("%s is sold by whole units.", product.display_name))
             price, _incl, _rate, taxes = self._algharb_price(product)
-            order_lines.append((0, 0, {
-                "product_id": product.id, "qty": qty, "discount": discount, "price_unit": price,
-                "price_subtotal": price * qty, "price_subtotal_incl": 0, "tax_ids": [(6, 0, taxes.ids)],
-            }))
-        partner = self.env["res.partner"].browse(int(partner_id)).exists() if partner_id else self.env["res.partner"]
+            values = {"product_id": product.id, "discount": discount, "price_unit": price,
+                      "price_subtotal_incl": 0, "tax_ids": [(6, 0, taxes.ids)]}
+            if product.is_storable and product.tracking == "lot":
+                for lot_name, lot_qty in self._algharb_lot_split(product, qty):
+                    order_lines.append((0, 0, {**values, "qty": lot_qty, "price_subtotal": price * lot_qty,
+                                               "pack_lot_ids": [(0, 0, {"lot_name": lot_name})]}))
+            elif product.is_storable and product.tracking == "serial":
+                order_lines.append((0, 0, {**values, "qty": qty, "price_subtotal": price * qty, "pack_lot_ids": [
+                    (0, 0, {"lot_name": lot_name}) for lot_name, _q in self._algharb_lot_split(product, qty)]}))
+            else:
+                order_lines.append((0, 0, {**values, "qty": qty, "price_subtotal": price * qty}))
+        partner = self.env["res.partner"]
+        if partner_id:
+            partner = partner.search(self._algharb_customer_domain() + [("id", "=", int(partner_id))], limit=1)
+            if not partner:
+                raise UserError(self.env._("Choose a customer of the company."))
+        if invoice and not partner:
+            raise UserError(self.env._("Choose the customer to invoice."))
         order = self.env["pos.order"].create({
             "session_id": self.id,
             "company_id": self.company_id.id,
             "partner_id": partner.id or False,
+            "to_invoice": bool(invoice),
             "amount_total": 0, "amount_paid": 0, "amount_tax": 0, "amount_return": 0,
             "lines": order_lines,
         })
@@ -197,12 +271,41 @@ class PosSession(models.Model):
             "company": self.company_id.name,
             "warehouse": self.config_id.picking_type_id.warehouse_id.name or "",
             "register_methods": [{"id": m.id, "name": m.name, "type": m.type} for m in self.config_id._algharb_methods()],
+            "cash_moves": [{
+                # Odoo writes "<session>-<cash in|out>-<reason>".
+                "id": line.id, "amount": line.amount, "date": _dt(line.create_date),
+                "reason": (line.payment_ref or "").removeprefix(f"{self.name}-").split("-", 1)[-1],
+                "user": line.create_uid.name,
+            # Before closing, the cash journal's statement lines are the cash moves only.
+            } for line in self.sudo().statement_line_ids.sorted("create_date") if self.state != "closed"],
             "list": [{
                 "id": o.id, "name": o.pos_reference or o.name, "date": _dt(o.date_order), "total": o.amount_total,
+                "refund": bool(o.refunded_order_id), "customer": o.partner_id.name or "", "invoice": o.account_move.name or "",
                 "methods": ", ".join(o.payment_ids.filtered(lambda p: not p.is_change).payment_method_id.mapped("name")),
             } for o in orders.sorted("date_order", reverse=True)],
         }
         return result
+
+    def algharb_pos_cash_move(self, kind, amount, reason):
+        """Cash put in or taken out of the drawer during the session (Odoo's cash in/out)."""
+        self.ensure_one()
+        self._algharb_open()
+        if kind not in ("in", "out"):
+            raise UserError(self.env._("Choose cash in or cash out."))
+        try:
+            amount = self.currency_id.round(float(amount))
+        except (TypeError, ValueError):
+            amount = 0
+        if amount <= 0:
+            raise UserError(self.env._("Enter a positive amount."))
+        reason = (reason or "").strip()[:100]
+        if not reason:
+            raise UserError(self.env._("Enter the reason of the cash move."))
+        if kind == "out" and amount > self._algharb_cash_expected():
+            raise UserError(self.env._("There is not that much cash in the drawer."))
+        label = self.env._("Cash in") if kind == "in" else self.env._("Cash out")
+        self.try_cash_in_out(kind, amount, reason, False, {"translatedType": label})
+        return self.algharb_pos_session_detail()
 
     def algharb_pos_close(self, counted_cash, notes=""):
         """Closes the session with the cash counted in the drawer: Odoo posts the sales, payments and any

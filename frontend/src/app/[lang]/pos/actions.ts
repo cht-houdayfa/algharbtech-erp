@@ -63,7 +63,10 @@ export async function sell(_prev: PosFormState, form: FormData): Promise<PosForm
   if (!key) return { error: "demo" };
   let order: number;
   try {
-    const t = await odoo<{ id: number }>(key, "pos.session", "algharb_pos_sell", { ids: [session], lines: sale.lines, payments: sale.payments }, lang);
+    const partner = parseWarehouseId(form.get("partner"));
+    const t = await odoo<{ id: number }>(key, "pos.session", "algharb_pos_sell", {
+      ids: [session], lines: sale.lines, payments: sale.payments, partner_id: partner ?? false, invoice: form.get("invoice") === "1",
+    }, lang);
     order = t.id;
   } catch (e) {
     return { error: message(e) };
@@ -96,6 +99,65 @@ export async function searchCatalog(lang: string, session: number, query: string
   if (!key) return [];
   try {
     return await odoo<CatalogItem[]>(key, "pos.session", "algharb_pos_catalog", { ids: [session], query: String(query ?? "").slice(0, 100), limit: 24 }, lang);
+  } catch {
+    return [];
+  }
+}
+
+export async function cashMove(_prev: PosFormState, form: FormData): Promise<PosFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "Invalid language." };
+  const id = parseWarehouseId(form.get("session"));
+  const kind = form.get("kind") === "out" ? "out" : "in";
+  const amount = parseAmount(form.get("amount"));
+  const reason = String(form.get("reason") ?? "").trim().slice(0, 100);
+  if (!id || !Number.isFinite(amount) || amount <= 0) return { error: "amount" };
+  if (!reason) return { error: "reason" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, "pos.session", "algharb_pos_cash_move", { ids: [id], kind, amount, reason }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/pos/sessions/${id}?moved=1`);
+}
+
+export async function refund(_prev: PosFormState, form: FormData): Promise<PosFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "Invalid language." };
+  const id = parseWarehouseId(form.get("order"));
+  const method = parseWarehouseId(form.get("method"));
+  if (!id || !method) return { error: "payment" };
+  const quantities: Record<string, number> = {};
+  for (const [name, value] of form.entries()) {
+    const m = /^line_(\d+)$/.exec(name);
+    if (!m) continue;
+    const qty = parseAmount(value);
+    if (String(value).trim() === "") continue;
+    if (!Number.isFinite(qty) || qty < 0) return { error: "qty" };
+    if (qty > 0) quantities[m[1]] = qty;
+  }
+  if (!Object.keys(quantities).length) return { error: "refundEmpty" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  let back: number;
+  try {
+    back = (await odoo<{ id: number }>(key, "pos.order", "algharb_pos_refund", { ids: [id], quantities, method_id: method }, lang)).id;
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/pos/ticket/${back}?refunded=1`);
+}
+
+export type CustomerHit = { id: number; name: string; ice: string; city: string; is_company: boolean };
+
+export async function searchCustomers(lang: string, session: number, query: string): Promise<CustomerHit[]> {
+  if (!isLocale(lang) || !Number.isInteger(session) || session <= 0 || String(query ?? "").trim().length < 2) return [];
+  const key = await keyFor(lang);
+  if (!key) return [];
+  try {
+    return await odoo<CustomerHit[]>(key, "pos.session", "algharb_pos_customers", { ids: [session], query: String(query).slice(0, 100) }, lang);
   } catch {
     return [];
   }
