@@ -1,0 +1,130 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { SchoolTabs } from "@/components/school-tabs";
+import { Shell } from "@/components/shell";
+import { Badge, Card } from "@/components/ui";
+import type { Locale } from "@/i18n/config";
+import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
+import { formatDate, formatMoney } from "@/lib/format";
+import { odooConfigured } from "@/lib/odoo";
+import { getFamily } from "@/lib/school";
+import { paymentTone } from "@/lib/school-query";
+import { requireSession } from "@/lib/session";
+import { DoneNote, guarded, NeedOdoo, str, type Search } from "../../common";
+import { PayForm } from "../pay-form";
+
+type Params = Promise<{ id: string }>;
+
+export default async function FamilyPage({ params, searchParams }: { params: Params; searchParams: Search }) {
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return (
+    <Shell locale={locale} dict={dict} active="school" path="/school/families">
+      <SchoolTabs dict={dict} locale={locale} active="families" />
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
+        <Detail dict={dict} locale={locale} params={params} searchParams={searchParams} />
+      </Suspense>
+    </Shell>
+  );
+}
+
+async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary; locale: Locale; params: Params; searchParams: Search }) {
+  await connection();
+  const id = Number((await params).id);
+  const t = dict.school;
+  if (!odooConfigured()) return <NeedOdoo t={t} />;
+  const sp = await searchParams;
+  const { key } = await requireSession(locale);
+  const res = await guarded(locale, t.noAccess, () => getFamily(locale, key, id));
+  if ("denied" in res) return res.denied;
+  const f = res.data;
+  const money = (n: number) => <bdi>{formatMoney(n, f.currency, locale)}</bdi>;
+  const receipts = str(sp.receipts).split(",").filter((r) => /^\d+$/.test(r));
+  return (
+    <>
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">{f.name}</h1>
+        <Link href={`/${locale}/school/students/new?family=${f.id}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.families.addChild}</Link>
+      </div>
+      <p className="mb-6 text-sm text-ink-500">{[f.phone, f.email].filter(Boolean).map((x) => <span key={x} dir="ltr" className="me-3 inline-block">{x}</span>)}</p>
+      <DoneNote t={t} done={sp.done} extra={receipts.length > 0 && (
+        <span className="ms-2">{receipts.map((r, i) => <a key={r} href={`/${locale}/school/receipt/${r}`} className="me-2 font-semibold underline">{t.pay.receipt}{receipts.length > 1 ? ` ${i + 1}` : ""}</a>)}</span>
+      )} />
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="flex flex-col gap-6 xl:col-span-2">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Card><p className="text-xs text-ink-500">{t.families.balance}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${f.balance > 0 ? "" : "text-success-700"}`}>{money(f.balance)}</p></Card>
+            <Card><p className="text-xs text-ink-500">{t.families.overdue}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${f.overdue > 0 ? "text-danger-700" : ""}`}>{money(f.overdue)}</p></Card>
+            <Card><p className="text-xs text-ink-500">{t.families.children}</p><p className="mt-1 text-2xl font-bold tabular-nums">{f.children.filter((c) => c.state === "enrolled").length}</p></Card>
+          </div>
+          <Card>
+            <h2 className="mb-3 font-semibold">{t.families.children}</h2>
+            <ul className="divide-y divide-sand-100">
+              {f.children.map((c) => (
+                <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                  <span><Link href={`/${locale}/school/students/${c.id}`} className="font-semibold text-brand-700 hover:underline">{c.name}</Link>
+                    <span className="text-ink-500"> · {c.class_name ? <bdi>{c.class_name}</bdi> : t.students.noClass}</span></span>
+                  <span className="flex flex-wrap gap-1">
+                    {c.state === "left" && <Badge tone="neutral">{t.students.state.left}</Badge>}
+                    {c.transport && <Badge tone="brand">{t.fees.transport}</Badge>}
+                    {c.canteen && <Badge tone="brand">{t.fees.canteen}</Badge>}
+                    {c.scholarship > 0 && <Badge tone="success">{t.students.scholarshipBadge.replace("{n}", String(c.scholarship))}</Badge>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+          <Card>
+            <h2 className="mb-3 font-semibold">{t.families.invoices}</h2>
+            {f.invoices.length === 0 ? <p className="text-sm text-ink-500">{t.billing.noInvoices}</p> : (
+              <table className="w-full text-sm">
+                <thead className="text-xs text-ink-500">
+                  <tr className="border-b border-sand-200">
+                    <th className="py-2 text-start font-medium">{t.billing.invoice}</th>
+                    <th className="py-2 text-start font-medium">{t.families.date}</th>
+                    <th className="py-2 text-end font-medium">{t.billing.amount}</th>
+                    <th className="py-2 text-end font-medium">{t.billing.residual}</th>
+                    <th className="py-2 ps-4 text-start font-medium">{t.billing.status}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {f.invoices.map((i) => (
+                    <tr key={i.id} className="border-b border-sand-100 last:border-0">
+                      <td className="py-2"><Link href={`/${locale}/invoices/${i.id}`} className="text-brand-700 hover:underline"><bdi>{i.name}</bdi></Link>
+                        {i.origin && <span className="block text-xs text-ink-500">{i.origin}</span>}</td>
+                      <td className="py-2"><bdi>{formatDate(i.date, locale)}</bdi></td>
+                      <td className="py-2 text-end tabular-nums">{money(i.refund ? -i.total : i.total)}</td>
+                      <td className="py-2 text-end tabular-nums">{money(i.residual)}</td>
+                      <td className="py-2 ps-4"><Badge tone={paymentTone(i.payment_state)}>{t.paymentStates[i.payment_state as keyof typeof t.paymentStates] ?? i.payment_state}</Badge></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </Card>
+          <Card>
+            <h2 className="mb-3 font-semibold">{t.families.payments}</h2>
+            {f.payments.length === 0 ? <p className="text-sm text-ink-500">{t.families.noPayments}</p> : (
+              <table className="w-full text-sm">
+                <tbody>
+                  {f.payments.map((p) => (
+                    <tr key={p.id} className="border-b border-sand-100 last:border-0">
+                      <td className="py-2"><bdi>{formatDate(p.date, locale)}</bdi></td>
+                      <td className="py-2">{p.journal}<span className="block text-xs text-ink-500">{p.memo}</span></td>
+                      <td className="py-2 text-end font-semibold tabular-nums">{money(p.amount)}</td>
+                      <td className="py-2 ps-4 text-end"><a href={`/${locale}/school/receipt/${p.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.pay.receipt}</a></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </Card>
+        </div>
+        <Card className="h-fit">
+          <h2 className="mb-3 font-semibold">{t.pay.title}</h2>
+          <PayForm t={t} locale={locale} family={f.id} balance={f.balance} journals={f.journals} />
+        </Card>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,25 @@
+{
+    "name": "Algharb - Private schools",
+    "version": "19.0.0.1.0",
+    "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
+    "description": """
+School years, levels (preschool to high school) with their monthly tuition and yearly registration
+fee, classes with their capacity, pupils (Massar code, guardian billed), transport and canteen
+options, sibling discount and scholarships. Each month, one customer invoice per family gathers the
+fees of its children, due by the 10th; each fee is billed once per pupil and month. Families' balances, payments in
+cash, cheque or transfer settled on the oldest invoices first, and payment receipts.
+
+VAT treatment of each fee kind is a company setting: private education is VAT exempt (CGI art. 91),
+the treatment of transport and canteen is to be confirmed by a chartered accountant.
+""",
+    "category": "Education",
+    "author": "algharbtech.ma",
+    "license": "OPL-1",
+    "depends": ["account", "mail", "algharb_l10n_ma"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/school_views.xml",
+    ],
+    "installable": True,
+}
