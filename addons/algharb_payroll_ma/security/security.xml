@@ -15,4 +15,14 @@
         <field name="model_id" ref="model_algharb_ir_declaration"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_algharb_payroll_element_company" model="ir.rule">
+        <field name="name">Salary elements: multi-company</field>
+        <field name="model_id" ref="model_algharb_payroll_element"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_algharb_salary_advance_company" model="ir.rule">
+        <field name="name">Salary advances: multi-company</field>
+        <field name="model_id" ref="model_algharb_salary_advance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

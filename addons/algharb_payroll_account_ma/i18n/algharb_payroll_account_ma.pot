@@ -6,14 +6,32 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 06:33+0000\n"
-"PO-Revision-Date: 2026-12-07 06:33+0000\n"
+"POT-Creation-Date: 2026-12-10 12:31+0000\n"
+"PO-Revision-Date: 2026-12-10 12:31+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "A paid advance cannot be deleted."
+msgstr ""
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "Cancel the payment entry before changing a paid advance."
+msgstr ""
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "Choose a bank or cash journal of the company."
+msgstr ""
 
 #. module: algharb_payroll_account_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_account_ma.view_payslip_list_account
@@ -34,11 +52,13 @@ msgstr ""
 
 #. module: algharb_payroll_account_ma
 #: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_payslip__display_name
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: algharb_payroll_account_ma
 #: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_payslip__id
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__id
 msgid "ID"
 msgstr ""
 
@@ -54,6 +74,11 @@ msgid "No account starting with %s in the chart of accounts."
 msgstr ""
 
 #. module: algharb_payroll_account_ma
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__move_id
+msgid "Payment Entry"
+msgstr ""
+
+#. module: algharb_payroll_account_ma
 #. odoo-python
 #: code:addons/algharb_payroll_account_ma/models/algharb_payslip.py:0
 msgid "Payroll %s"
@@ -65,7 +90,24 @@ msgid "Payroll Entry"
 msgstr ""
 
 #. module: algharb_payroll_account_ma
+#: model:ir.model,name:algharb_payroll_account_ma.model_algharb_salary_advance
+msgid "Salary Advance or Loan"
+msgstr ""
+
+#. module: algharb_payroll_account_ma
 #. odoo-python
 #: code:addons/algharb_payroll_account_ma/models/algharb_payslip.py:0
 msgid "Select validated payslips that are not booked yet."
+msgstr ""
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "The journal has no default account."
+msgstr ""
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "This advance is already paid."
 msgstr ""

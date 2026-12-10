@@ -6,12 +6,14 @@ from ..lib.ma_payroll import declared_days
 # what the frontend may change on a draft payslip
 INPUT_FIELDS = (
     "base_salary", "overtime_hours_25", "overtime_hours_50", "overtime_hours_100", "bonuses", "allowances_exempt",
-    "paid_leave_days", "unpaid_hours", "sick_hours", "dependents", "cnss_days",
+    "paid_leave_days", "unpaid_hours", "sick_hours", "dependents", "cnss_days", "cimr_rate", "cimr_employer_rate",
+    "mutual_employee", "mutual_employer",
 )
 AMOUNT_FIELDS = (
     "absence_amount", "overtime_amount", "seniority_amount", "gross", "cnss_employee", "amo_employee", "frais_pro",
     "net_taxable", "ir", "net", "net_paid", "employer_cnss", "employer_amo", "employer_family", "employer_tfp",
-    "employer_total", "total_cost",
+    "employer_total", "total_cost", "elements_taxable", "elements_exempt", "exempt_total", "cnss_base", "pay_total",
+    "cimr_employee", "cimr_employer", "repayment_total",
 )
 
 
@@ -98,8 +100,21 @@ class AlgharbPayslip(models.Model):
             "cnss_number": employee.ssnid or "",
             "department": employee.department_id.name or "",
             "seniority_rate": self.seniority_rate,
+            "employee_id": self.employee_id.id,
             "inputs": {key: self[key] for key in INPUT_FIELDS},
             "amounts": {key: self[key] for key in AMOUNT_FIELDS},
+            "lines": [{
+                "id": line.id, "element_id": line.element_id.id, "element": line.element_id.name,
+                "kind": line.element_id.kind, "per_day": line.element_id.per_day, "amount": line.amount,
+                "days": line.days or 0, "ir_exempt": line.ir_exempt, "ir_excess": line.ir_excess,
+                "cnss_excess": line.cnss_excess,
+            } for line in self.line_ids],
+            "repayments": [{
+                "id": rep.id, "advance_id": rep.advance_id.id, "kind": rep.advance_id.kind,
+                "date": fields.Date.to_string(rep.advance_id.date), "amount": rep.amount,
+                "remaining": rep.advance_id.remaining,
+            } for rep in self.repayment_ids],
+            "elements": self.env["algharb.payroll.element"]._algharb_choices(self.company_id),
         }
 
     def algharb_set_inputs(self, vals):
@@ -114,6 +129,9 @@ class AlgharbPayslip(models.Model):
                 if value < 0:
                     raise UserError(_("Amounts and hours cannot be negative."))
                 clean[key] = int(value) if key in ("dependents", "cnss_days") else value
+        for key in ("cimr_rate", "cimr_employer_rate"):
+            if key in clean and clean[key] > 0.3:
+                raise UserError(_("CIMR rates are a share of the gross, at most 30%."))
         absence = {"unpaid_hours", "sick_hours"} & set(clean)
         if absence and "cnss_days" not in vals:
             hours = clean.get("unpaid_hours", self.unpaid_hours) + clean.get("sick_hours", self.sick_hours)

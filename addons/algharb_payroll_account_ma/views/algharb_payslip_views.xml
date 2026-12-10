@@ -24,4 +24,15 @@
             </field>
         </field>
     </record>
+
+    <record id="view_salary_advance_form_account" model="ir.ui.view">
+        <field name="name">algharb.salary.advance.form.account</field>
+        <field name="model">algharb.salary.advance</field>
+        <field name="inherit_id" ref="algharb_payroll_ma.view_salary_advance_form"/>
+        <field name="arch" type="xml">
+            <field name="note" position="after">
+                <field name="move_id" invisible="not move_id"/>
+            </field>
+        </field>
+    </record>
 </odoo>

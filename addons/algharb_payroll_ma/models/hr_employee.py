@@ -17,6 +17,30 @@ class HrEmployee(models.Model):
         groups="hr.group_hr_user",
         help="Start of the service counted for the seniority bonus. Empty: the start of the first contract.",
     )
+    ma_cimr_rate = fields.Float(
+        string="CIMR Rate (employee)", digits=(4, 4), groups="hr.group_hr_user",
+        help="Employee contribution to the CIMR or another retirement fund, as a share of the gross "
+        "(e.g. 0.06 for 6%). Deducted from the net taxable income.",
+    )
+    ma_cimr_employer_rate = fields.Float(
+        string="CIMR Rate (employer)", digits=(4, 4), groups="hr.group_hr_user",
+        help="Employer contribution to the retirement fund, usually 1.3 times the employee's.",
+    )
+    ma_mutual_employee = fields.Float(
+        string="Health Insurance (employee)", groups="hr.group_hr_user",
+        help="Monthly employee share of the complementary health insurance (mutuelle). "
+        "Deducted from the net taxable income.",
+    )
+    ma_mutual_employer = fields.Float(
+        string="Health Insurance (employer)", groups="hr.group_hr_user",
+        help="Monthly employer share of the complementary health insurance.",
+    )
+    algharb_element_ids = fields.One2many(
+        "algharb.employee.element", "employee_id", string="Recurring Salary Elements", groups="hr.group_hr_user",
+    )
+    algharb_advance_ids = fields.One2many(
+        "algharb.salary.advance", "employee_id", string="Advances and Loans", groups="hr.group_hr_user",
+    )
     ma_annual_leave_days = fields.Float(
         string="Legal Annual Leave",
         compute="_compute_ma_annual_leave_days",

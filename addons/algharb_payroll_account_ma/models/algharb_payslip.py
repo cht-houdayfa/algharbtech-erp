@@ -11,7 +11,12 @@ ACCOUNTS = {
     "allowances": "61713",  # Indemnités et avantages divers: exempt allowances
     "social": "61741",  # Cotisations de sécurité sociale: employer CNSS, AMO, TFP
     "family": "61744",  # Prestations familiales: employer family allowances
+    "pension": "61742",  # Cotisations aux caisses de retraite: employer CIMR
+    "mutual": "61743",  # Cotisations aux mutuelles: employer health insurance
     "cnss": "4441",  # Caisse Nationale de Sécurité Sociale
+    "pension_fund": "4443",  # Caisses de retraite (CIMR)
+    "mutual_fund": "4445",  # Mutuelles
+    "advances": "3431",  # Avances et acomptes au personnel
     "ir": "44525",  # État - IGR (IR withheld)
     "net": "4432",  # Rémunérations dues au personnel
 }
@@ -42,20 +47,26 @@ class AlgharbPayslip(models.Model):
         """Debit and credit amounts by account key for payslips of one company."""
         amounts = defaultdict(float)
         for slip in self:
-            amounts["salaries"] += slip.base_salary + slip.overtime_amount
-            amounts["bonuses"] += slip.seniority_amount + slip.bonuses
-            amounts["allowances"] += slip.allowances_exempt
+            taxable = slip.line_ids.filtered(lambda l: l.element_id.kind == "taxable")
+            amounts["salaries"] += slip.base_salary - slip.absence_amount + slip.overtime_amount
+            amounts["bonuses"] += slip.seniority_amount + slip.bonuses + sum(taxable.mapped("amount"))
+            amounts["allowances"] += slip.allowances_exempt + sum((slip.line_ids - taxable).mapped("amount"))
             amounts["social"] += slip.employer_cnss + slip.employer_amo + slip.employer_tfp
             amounts["family"] += slip.employer_family
+            amounts["pension"] += slip.cimr_employer
+            amounts["mutual"] += slip.mutual_employer
             amounts["cnss"] += slip.cnss_employee + slip.amo_employee + slip.employer_total
+            amounts["pension_fund"] += slip.cimr_employee + slip.cimr_employer
+            amounts["mutual_fund"] += slip.mutual_employee + slip.mutual_employer
+            amounts["advances"] += slip.repayment_total
             amounts["ir"] += slip.ir
             amounts["net"] += slip.net_paid
         rounding = company.currency_id.rounding
         lines = []
-        for key in ("salaries", "bonuses", "allowances", "social", "family"):
+        for key in ("salaries", "bonuses", "allowances", "social", "family", "pension", "mutual"):
             if amounts[key]:
                 lines.append((key, float_round(amounts[key], precision_rounding=rounding), 0.0))
-        for key in ("cnss", "ir", "net"):
+        for key in ("cnss", "pension_fund", "mutual_fund", "advances", "ir", "net"):
             if amounts[key]:
                 lines.append((key, 0.0, float_round(amounts[key], precision_rounding=rounding)))
         return lines

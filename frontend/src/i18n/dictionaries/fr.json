@@ -1201,12 +1201,13 @@
       "salary": "Salaire et primes",
       "overtime": "Heures supplémentaires",
       "absences": "Congés et absences",
-      "family": "Famille"
+      "family": "Famille",
+      "deductions": "Retraite et mutuelle"
     },
     "inputs": {
       "base_salary": "Salaire de base",
-      "bonuses": "Primes imposables",
-      "allowances_exempt": "Indemnités exonérées",
+      "bonuses": "Autres primes imposables",
+      "allowances_exempt": "Autres indemnités exonérées",
       "overtime_hours_25": "Heures à +25 %",
       "overtime_hours_50": "Heures à +50 %",
       "overtime_hours_100": "Heures à +100 %",
@@ -1214,7 +1215,11 @@
       "unpaid_hours": "Absences non payées (heures)",
       "sick_hours": "Maladie (heures)",
       "cnss_days": "Jours déclarés à la CNSS",
-      "dependents": "Personnes à charge (6 max.)"
+      "dependents": "Personnes à charge (6 max.)",
+      "cimr_rate": "CIMR salarié (%)",
+      "cimr_employer_rate": "CIMR patronale (%)",
+      "mutual_employee": "Mutuelle salarié (MAD/mois)",
+      "mutual_employer": "Mutuelle patronale (MAD/mois)"
     },
     "inputsHelp": "Montants en MAD. Les heures d'absence et de maladie sont retenues au taux salaire de base ÷ 191 h et réduisent les jours déclarés à la CNSS.",
     "invalidValue": "Saisissez un nombre positif.",
@@ -1486,7 +1491,10 @@
   "payrollTabs": {
     "payslips": "Bulletins",
     "cnss": "CNSS (Damancom)",
-    "ir": "IR annuel (9421)"
+    "ir": "IR annuel (9421)",
+    "employees": "Salariés",
+    "advances": "Avances et prêts",
+    "elements": "Primes et indemnités"
   },
   "declarations": {
     "working": "En cours…",
@@ -2693,6 +2701,152 @@
       "date": "La date n'est pas valide.",
       "task": "Choisissez une tâche.",
       "logHours": "Saisissez entre 0 et 24 heures."
+    }
+  },
+  "payrollExtra": {
+    "chooseElement": "Choisissez un élément",
+    "kinds": {
+      "taxable": "Prime imposable",
+      "exempt": "Indemnité exonérée"
+    },
+    "advanceKinds": {
+      "advance": "Avance sur salaire",
+      "loan": "Prêt"
+    },
+    "amounts": {
+      "cimr_employee": "CIMR (salarié)",
+      "cimr_employer": "CIMR (patronale)",
+      "mutual_employee": "Mutuelle (salarié)",
+      "mutual_employer": "Mutuelle (patronale)",
+      "net": "Net après cotisations et IR"
+    },
+    "lines": {
+      "title": "Primes et indemnités",
+      "help": "Les primes sont soumises à la CNSS, l'AMO et l'IR. Les indemnités sont exonérées jusqu'à leur plafond ; le surplus est imposé automatiquement.",
+      "empty": "Aucune prime ni indemnité ce mois-ci.",
+      "element": "Élément",
+      "amount": "Montant (MAD)",
+      "days": "Jours travaillés",
+      "daysHelp": "Pour le plafond par jour. Vide : jours déclarés à la CNSS.",
+      "daysShown": "{n} jours",
+      "recurring": "Le verser chaque mois à ce salarié",
+      "add": "Ajouter",
+      "remove": "Retirer",
+      "exemptPart": "Exonéré",
+      "taxedPart": "Imposable",
+      "overCapLabel": "{name} au-delà du plafond",
+      "cnssExcess": "{amount} soumis à la CNSS au-delà de son plafond"
+    },
+    "repayments": {
+      "title": "Avances et prêts",
+      "help": "La mensualité est retenue sur le net à payer. Saisissez 0 pour reporter ce mois-ci.",
+      "amount": "Mensualité retenue",
+      "save": "Enregistrer",
+      "left": "Reste à rembourser : {amount}"
+    },
+    "elements": {
+      "title": "Primes et indemnités",
+      "intro": "Le catalogue des éléments de paie de l'entreprise. Une indemnité exonérée ne l'est que jusqu'à son plafond IR et CNSS ; le surplus devient imposable.",
+      "noCap": "Sans plafond",
+      "perDay": "par jour",
+      "edit": "Modifier",
+      "archive": "Archiver",
+      "archiveConfirm": "Archiver cet élément ? Il ne sera plus proposé sur les bulletins.",
+      "validateNote": "Plafonds 2026 à faire valider par votre expert-comptable (transport 500 MAD ou 750 hors périmètre urbain, titres-repas 40 MAD/jour pour l'IR et 30 pour la CNSS).",
+      "cancelEdit": "Annuler la modification"
+    },
+    "elementForm": {
+      "title": "Nouvel élément",
+      "editTitle": "Modifier l'élément",
+      "name": "Nom",
+      "nameRequired": "Donnez un nom.",
+      "kind": "Nature",
+      "code": "Code",
+      "irCap": "Plafond IR",
+      "cnssCap": "Plafond CNSS",
+      "noCap": "Sans plafond",
+      "perDay": "Plafond par jour travaillé",
+      "capsHelp": "Laissez un plafond vide si l'indemnité est exonérée sans limite (frais justifiés).",
+      "submit": "Enregistrer"
+    },
+    "advances": {
+      "title": "Avances et prêts",
+      "intro": "Avances sur salaire et prêts au personnel, remboursés par mensualités retenues sur les bulletins.",
+      "outstanding": "Reste à rembourser",
+      "monthly": "Retenues prévues ce mois",
+      "running": "En cours",
+      "statuses": {
+        "running": "En cours",
+        "done": "Remboursés",
+        "all": "Tous"
+      },
+      "empty": "Aucune avance ni prêt.",
+      "remaining": "Reste",
+      "repaid": "Remboursé",
+      "back": "Retour aux avances",
+      "notFound": "Cette avance est introuvable.",
+      "paidBy": "Versement",
+      "notPaid": "Non comptabilisé",
+      "schedule": "Échéancier",
+      "scheduleStates": {
+        "draft": "Bulletin brouillon",
+        "done": "Retenu",
+        "planned": "Prévu"
+      },
+      "scheduleHelp": "Les mensualités prévues sont ajoutées aux bulletins à leur création.",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer cette avance ?"
+    },
+    "advanceForm": {
+      "title": "Nouvelle avance ou prêt",
+      "employee": "Salarié",
+      "employeeRequired": "Choisissez un salarié.",
+      "chooseEmployee": "Choisissez un salarié",
+      "kind": "Nature",
+      "date": "Date",
+      "amount": "Montant (MAD)",
+      "installment": "Mensualité (MAD)",
+      "installmentInvalid": "Saisissez une mensualité positive, au plus égale au montant.",
+      "startMonth": "Premier mois retenu",
+      "journal": "Versé depuis",
+      "notPaid": "Pas encore versé",
+      "note": "Note",
+      "help": "Le versement débite le compte 3431 Avances au personnel ; chaque mensualité le crédite dans l'écriture de paie.",
+      "submit": "Enregistrer"
+    },
+    "profile": {
+      "title": "Retraite et mutuelle",
+      "help": "Taux CIMR en % du brut imposable, mutuelle en MAD par mois. Les parts salariales sont déduites du revenu imposable. Repris sur chaque nouveau bulletin.",
+      "save": "Enregistrer",
+      "rateInvalid": "Saisissez un taux entre 0 et 30 %.",
+      "recurringTitle": "Éléments versés chaque mois",
+      "recurringHelp": "Ajoutés automatiquement à chaque nouveau bulletin de ce salarié.",
+      "noRecurring": "Aucun élément mensuel.",
+      "monthly": "Montant mensuel (MAD)",
+      "addRecurring": "Ajouter"
+    },
+    "employees": {
+      "title": "Salariés",
+      "intro": "Le dossier de paie de chaque salarié : retraite complémentaire, mutuelle, primes et indemnités mensuelles, avances.",
+      "cimr": "CIMR",
+      "recurring": "Éléments mensuels",
+      "advances": "Avances en cours",
+      "back": "Retour aux salariés",
+      "notFound": "Ce salarié est introuvable.",
+      "since": "ancienneté depuis le {date}"
+    },
+    "done": {
+      "lineAdded": "Élément ajouté au bulletin.",
+      "lineRemoved": "Élément retiré du bulletin.",
+      "repaymentSaved": "Mensualité mise à jour.",
+      "elementSaved": "Élément enregistré.",
+      "elementArchived": "Élément archivé.",
+      "advanceCreated": "Avance enregistrée.",
+      "advanceUpdated": "Mensualité mise à jour.",
+      "advanceDeleted": "Avance supprimée.",
+      "profileSaved": "Dossier mis à jour. Les nouveaux bulletins reprendront ces valeurs.",
+      "recurringAdded": "Élément mensuel ajouté.",
+      "recurringRemoved": "Élément mensuel retiré."
     }
   }
 }

@@ -97,6 +97,49 @@
                             <field name="total_cost" class="fw-bold"/>
                         </group>
                     </group>
+                <notebook>
+                    <page string="Bonuses and Allowances" name="elements">
+                        <field name="line_ids" readonly="state == 'done'">
+                            <list editable="bottom">
+                                <field name="element_id"/>
+                                <field name="kind"/>
+                                <field name="amount"/>
+                                <field name="days" optional="show"/>
+                                <field name="ir_exempt"/>
+                                <field name="ir_excess"/>
+                                <field name="currency_id" column_invisible="1"/>
+                            </list>
+                        </field>
+                        <group>
+                            <group>
+                                <field name="elements_taxable"/>
+                                <field name="elements_exempt"/>
+                                <field name="cnss_base"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Retirement and Advances" name="deductions">
+                        <group>
+                            <group>
+                                <field name="cimr_rate" widget="percentage" readonly="state == 'done'"/>
+                                <field name="cimr_employee"/>
+                                <field name="mutual_employee" readonly="state == 'done'"/>
+                            </group>
+                            <group>
+                                <field name="cimr_employer_rate" widget="percentage" readonly="state == 'done'"/>
+                                <field name="cimr_employer"/>
+                                <field name="mutual_employer" readonly="state == 'done'"/>
+                            </group>
+                        </group>
+                        <field name="repayment_ids" readonly="state == 'done'">
+                            <list editable="bottom" create="0">
+                                <field name="advance_id" readonly="1"/>
+                                <field name="amount"/>
+                                <field name="currency_id" column_invisible="1"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
                 </sheet>
                 <chatter/>
             </form>
@@ -160,6 +203,98 @@
               groups="hr.group_hr_manager" sequence="50"/>
     <menuitem id="menu_payslip" name="Payslips" parent="menu_payroll_root"
               action="action_payslip" sequence="10"/>
+    <record id="view_salary_advance_list" model="ir.ui.view">
+        <field name="name">algharb.salary.advance.list</field>
+        <field name="model">algharb.salary.advance</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'done'">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="kind"/>
+                <field name="amount" sum="Total"/>
+                <field name="installment"/>
+                <field name="start_month"/>
+                <field name="remaining" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_salary_advance_form" model="ir.ui.view">
+        <field name="name">algharb.salary.advance.form</field>
+        <field name="model">algharb.salary.advance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="kind"/>
+                            <field name="date"/>
+                            <field name="note"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="installment"/>
+                            <field name="start_month"/>
+                            <field name="repaid"/>
+                            <field name="remaining" class="fw-bold"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="repayment_ids" readonly="1">
+                        <list>
+                            <field name="payslip_id"/>
+                            <field name="amount"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_salary_advance" model="ir.actions.act_window">
+        <field name="name">Advances and Loans</field>
+        <field name="res_model">algharb.salary.advance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_payroll_element_list" model="ir.ui.view">
+        <field name="name">algharb.payroll.element.list</field>
+        <field name="model">algharb.payroll.element</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="kind"/>
+                <field name="per_day" invisible="kind != 'exempt'"/>
+                <field name="ir_capped" invisible="kind != 'exempt'"/>
+                <field name="ir_cap" invisible="kind != 'exempt' or not ir_capped"/>
+                <field name="cnss_capped" invisible="kind != 'exempt'"/>
+                <field name="cnss_cap" invisible="kind != 'exempt' or not cnss_capped"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_payroll_element" model="ir.actions.act_window">
+        <field name="name">Salary Elements</field>
+        <field name="res_model">algharb.payroll.element</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_salary_advance" name="Advances and Loans" parent="menu_payroll_root"
+              action="action_salary_advance" sequence="30"/>
+    <menuitem id="menu_payroll_element" name="Salary Elements" parent="menu_payroll_root"
+              action="action_payroll_element" sequence="90"/>
     <menuitem id="menu_payslip_generate" name="Generate Payslips" parent="menu_payroll_root"
               action="action_payslip_generate" sequence="20"/>
 </odoo>

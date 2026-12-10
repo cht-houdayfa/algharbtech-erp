@@ -47,13 +47,14 @@ class Employee:
     exempt: Decimal
     taxable_gross: Decimal
     frais_pro: Decimal
-    social: Decimal  # CNSS and AMO employee shares
+    social: Decimal  # CNSS, AMO and complementary health insurance employee shares
     net_taxable: Decimal
     ir: Decimal
+    retirement: Decimal = Decimal("0")  # retirement contributions (CIMR) of the employee
 
     @property
     def total_deductions(self) -> Decimal:
-        return Decimal(str(self.frais_pro)) + Decimal(str(self.social))
+        return Decimal(str(self.frais_pro)) + Decimal(str(self.social)) + Decimal(str(self.retirement))
 
 
 @dataclass
@@ -180,7 +181,7 @@ def xml(decl: Declaration) -> bytes:
             w.leaf("mtAvantages", _amount(0))
             w.leaf("mtRevenuBrutImposable", _amount(e.taxable_gross))
             w.leaf("mtFraisProfess", _amount(e.frais_pro))
-            w.leaf("mtCotisationAssur", _amount(0))  # retirement insurance only
+            w.leaf("mtCotisationAssur", _amount(e.retirement))  # retirement insurance only
             w.leaf("mtAutresRetenues", _amount(e.social))
             w.leaf("mtRevenuNetImposable", _amount(e.net_taxable))
             w.leaf("mtTotalDeduction", _amount(e.total_deductions))

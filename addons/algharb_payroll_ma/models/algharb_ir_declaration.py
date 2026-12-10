@@ -100,11 +100,13 @@ class AlgharbIrDeclaration(models.Model):
                     "reductions": min(group[-1].dependents, FAMILY_MAX_PERSONS),
                     "days": sum(group.mapped("cnss_days")),
                     "base_salary": sum(group.mapped("base_salary")),
-                    "gross": sum(group.mapped("gross")) + sum(group.mapped("allowances_exempt")),
-                    "exempt": sum(group.mapped("allowances_exempt")),
+                    "gross": sum(group.mapped("gross")) + sum(group.mapped("exempt_total")),
+                    "exempt": sum(group.mapped("exempt_total")),
                     "taxable_gross": sum(group.mapped("gross")),
                     "frais_pro": sum(group.mapped("frais_pro")),
-                    "social": sum(group.mapped("cnss_employee")) + sum(group.mapped("amo_employee")),
+                    "social": sum(group.mapped("cnss_employee")) + sum(group.mapped("amo_employee"))
+                    + sum(group.mapped("mutual_employee")),
+                    "retirement": sum(group.mapped("cimr_employee")),
                     "net_taxable": sum(group.mapped("net_taxable")),
                     "ir": sum(group.mapped("ir")),
                     "payslip_count": len(group),
@@ -135,6 +137,7 @@ class AlgharbIrDeclaration(models.Model):
             cnss_number=l.cnss_number or "", number=l.number or "", marital=l.marital, reductions=l.reductions,
             days=l.days, base_salary=D(l.base_salary), gross=D(l.gross), exempt=D(l.exempt),
             taxable_gross=D(l.taxable_gross), frais_pro=D(l.frais_pro), social=D(l.social),
+            retirement=D(l.retirement),
             net_taxable=D(l.net_taxable), ir=D(l.ir),
         ) for l in self.line_ids]
         return Declaration(declarant, self.year, date(self.year, 1, 1), date(self.year, 12, 31), people)
@@ -181,7 +184,8 @@ class AlgharbIrDeclarationLine(models.Model):
     exempt = fields.Monetary(string="Exempt Allowances")
     taxable_gross = fields.Monetary(string="Taxable Gross")
     frais_pro = fields.Monetary(string="Professional Expenses")
-    social = fields.Monetary(string="CNSS and AMO")
+    social = fields.Monetary(string="CNSS and AMO", help="Employee CNSS, AMO and complementary health insurance.")
+    retirement = fields.Monetary(string="Retirement Contributions", help="Employee CIMR or other pension contributions.")
     net_taxable = fields.Monetary(string="Net Taxable Income")
     ir = fields.Monetary(string="IR Withheld")
     rate_code = fields.Char(string="Expenses Rate", compute="_compute_rate_code")

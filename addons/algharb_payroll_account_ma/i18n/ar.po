@@ -1,6 +1,3 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* algharb_payroll_account_ma
 #
 msgid ""
 msgstr ""
@@ -15,6 +12,24 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "A paid advance cannot be deleted."
+msgstr "لا يمكن حذف تسبيق مصروف."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "Cancel the payment entry before changing a paid advance."
+msgstr "ألغِ قيد الصرف قبل تعديل تسبيق مصروف."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "Choose a bank or cash journal of the company."
+msgstr "اختر يومية بنك أو صندوق تابعة للشركة."
 
 #. module: algharb_payroll_account_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_account_ma.view_payslip_list_account
@@ -35,11 +50,13 @@ msgstr "احذف قيد الأجور قبل إرجاع بيانات الأداء
 
 #. module: algharb_payroll_account_ma
 #: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_payslip__display_name
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
 
 #. module: algharb_payroll_account_ma
 #: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_payslip__id
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__id
 msgid "ID"
 msgstr "المعرف"
 
@@ -55,6 +72,11 @@ msgid "No account starting with %s in the chart of accounts."
 msgstr "لا يوجد حساب يبدأ بـ %s في المخطط المحاسبي."
 
 #. module: algharb_payroll_account_ma
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__move_id
+msgid "Payment Entry"
+msgstr "قيد الصرف"
+
+#. module: algharb_payroll_account_ma
 #. odoo-python
 #: code:addons/algharb_payroll_account_ma/models/algharb_payslip.py:0
 msgid "Payroll %s"
@@ -66,7 +88,24 @@ msgid "Payroll Entry"
 msgstr "قيد الأجور"
 
 #. module: algharb_payroll_account_ma
+#: model:ir.model,name:algharb_payroll_account_ma.model_algharb_salary_advance
+msgid "Salary Advance or Loan"
+msgstr "تسبيق على الأجر أو قرض"
+
+#. module: algharb_payroll_account_ma
 #. odoo-python
 #: code:addons/algharb_payroll_account_ma/models/algharb_payslip.py:0
 msgid "Select validated payslips that are not booked yet."
 msgstr "اختر بيانات أداء مصادق عليها لم تُسجَّل بعد."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "The journal has no default account."
+msgstr "لا حساب افتراضي لهذه اليومية."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "This advance is already paid."
+msgstr "هذا التسبيق مصروف سابقاً."

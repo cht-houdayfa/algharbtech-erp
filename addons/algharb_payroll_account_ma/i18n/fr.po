@@ -1,6 +1,3 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* algharb_payroll_account_ma
 #
 msgid ""
 msgstr ""
@@ -17,6 +14,24 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "A paid advance cannot be deleted."
+msgstr "Une avance versée ne peut pas être supprimée."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "Cancel the payment entry before changing a paid advance."
+msgstr "Annulez l'écriture de versement avant de modifier une avance versée."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "Choose a bank or cash journal of the company."
+msgstr "Choisissez un journal de banque ou de caisse de la société."
+
+#. module: algharb_payroll_account_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_account_ma.view_payslip_list_account
 msgid "Create Payroll Entry"
 msgstr "Créer l'écriture de paie"
@@ -31,15 +46,18 @@ msgstr "Créez d'abord un journal des opérations diverses."
 #. odoo-python
 #: code:addons/algharb_payroll_account_ma/models/algharb_payslip.py:0
 msgid "Delete the payroll entry before resetting its payslips to draft."
-msgstr "Supprimez l'écriture de paie avant de remettre ses bulletins en brouillon."
+msgstr ""
+"Supprimez l'écriture de paie avant de remettre ses bulletins en brouillon."
 
 #. module: algharb_payroll_account_ma
 #: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_payslip__display_name
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: algharb_payroll_account_ma
 #: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_payslip__id
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__id
 msgid "ID"
 msgstr "ID"
 
@@ -55,6 +73,11 @@ msgid "No account starting with %s in the chart of accounts."
 msgstr "Aucun compte commençant par %s dans le plan comptable."
 
 #. module: algharb_payroll_account_ma
+#: model:ir.model.fields,field_description:algharb_payroll_account_ma.field_algharb_salary_advance__move_id
+msgid "Payment Entry"
+msgstr "Écriture de versement"
+
+#. module: algharb_payroll_account_ma
 #. odoo-python
 #: code:addons/algharb_payroll_account_ma/models/algharb_payslip.py:0
 msgid "Payroll %s"
@@ -66,7 +89,24 @@ msgid "Payroll Entry"
 msgstr "Écriture de paie"
 
 #. module: algharb_payroll_account_ma
+#: model:ir.model,name:algharb_payroll_account_ma.model_algharb_salary_advance
+msgid "Salary Advance or Loan"
+msgstr "Avance sur salaire ou prêt"
+
+#. module: algharb_payroll_account_ma
 #. odoo-python
 #: code:addons/algharb_payroll_account_ma/models/algharb_payslip.py:0
 msgid "Select validated payslips that are not booked yet."
 msgstr "Sélectionnez des bulletins validés non encore comptabilisés."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "The journal has no default account."
+msgstr "Le journal n'a pas de compte par défaut."
+
+#. module: algharb_payroll_account_ma
+#. odoo-python
+#: code:addons/algharb_payroll_account_ma/models/algharb_salary_advance.py:0
+msgid "This advance is already paid."
+msgstr "Cette avance est déjà versée."

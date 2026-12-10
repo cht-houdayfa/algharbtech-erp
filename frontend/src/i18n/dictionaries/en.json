@@ -1201,12 +1201,13 @@
       "salary": "Salary and bonuses",
       "overtime": "Overtime hours",
       "absences": "Leave and absences",
-      "family": "Family"
+      "family": "Family",
+      "deductions": "Retirement and health insurance"
     },
     "inputs": {
       "base_salary": "Base salary",
-      "bonuses": "Taxable bonuses",
-      "allowances_exempt": "Exempt allowances",
+      "bonuses": "Other taxable bonuses",
+      "allowances_exempt": "Other exempt allowances",
       "overtime_hours_25": "Hours at +25 %",
       "overtime_hours_50": "Hours at +50 %",
       "overtime_hours_100": "Hours at +100 %",
@@ -1214,7 +1215,11 @@
       "unpaid_hours": "Unpaid absence (hours)",
       "sick_hours": "Sick leave (hours)",
       "cnss_days": "Days declared to CNSS",
-      "dependents": "Dependents (max 6)"
+      "dependents": "Dependents (max 6)",
+      "cimr_rate": "CIMR employee (%)",
+      "cimr_employer_rate": "CIMR employer (%)",
+      "mutual_employee": "Health insurance, employee (MAD/month)",
+      "mutual_employer": "Health insurance, employer (MAD/month)"
     },
     "inputsHelp": "Amounts in MAD. Unpaid and sick hours are withheld at base salary ÷ 191 h and reduce the days declared to CNSS.",
     "invalidValue": "Enter a positive number.",
@@ -1486,7 +1491,10 @@
   "payrollTabs": {
     "payslips": "Payslips",
     "cnss": "CNSS (Damancom)",
-    "ir": "IR annual (9421)"
+    "ir": "IR annual (9421)",
+    "employees": "Employees",
+    "advances": "Advances and loans",
+    "elements": "Bonuses and allowances"
   },
   "declarations": {
     "working": "Working…",
@@ -2693,6 +2701,152 @@
       "date": "The date is not valid.",
       "task": "Choose a task.",
       "logHours": "Enter between 0 and 24 hours."
+    }
+  },
+  "payrollExtra": {
+    "chooseElement": "Choose an element",
+    "kinds": {
+      "taxable": "Taxable bonus",
+      "exempt": "Exempt allowance"
+    },
+    "advanceKinds": {
+      "advance": "Salary advance",
+      "loan": "Loan"
+    },
+    "amounts": {
+      "cimr_employee": "CIMR (employee)",
+      "cimr_employer": "CIMR (employer)",
+      "mutual_employee": "Health insurance (employee)",
+      "mutual_employer": "Health insurance (employer)",
+      "net": "Net after contributions and IR"
+    },
+    "lines": {
+      "title": "Bonuses and allowances",
+      "help": "Bonuses are subject to CNSS, AMO and IR. Allowances are exempt up to their cap; the excess is taxed automatically.",
+      "empty": "No bonus or allowance this month.",
+      "element": "Element",
+      "amount": "Amount (MAD)",
+      "days": "Days worked",
+      "daysHelp": "For the per-day cap. Empty: days declared to the CNSS.",
+      "daysShown": "{n} days",
+      "recurring": "Pay it to this employee every month",
+      "add": "Add",
+      "remove": "Remove",
+      "exemptPart": "Exempt",
+      "taxedPart": "Taxable",
+      "overCapLabel": "{name} over the cap",
+      "cnssExcess": "{amount} subject to CNSS over its cap"
+    },
+    "repayments": {
+      "title": "Advances and loans",
+      "help": "The instalment is withheld from the net pay. Enter 0 to skip this month.",
+      "amount": "Instalment withheld",
+      "save": "Save",
+      "left": "Left to repay: {amount}"
+    },
+    "elements": {
+      "title": "Bonuses and allowances",
+      "intro": "The company's catalogue of payroll elements. An exempt allowance is only exempt up to its IR and CNSS caps; the excess becomes taxable.",
+      "noCap": "No cap",
+      "perDay": "a day",
+      "edit": "Edit",
+      "archive": "Archive",
+      "archiveConfirm": "Archive this element? It will no longer be offered on payslips.",
+      "validateNote": "2026 caps to be validated by your chartered accountant (transport 500 MAD or 750 outside the urban area, meal vouchers 40 MAD a day for IR and 30 for CNSS).",
+      "cancelEdit": "Cancel editing"
+    },
+    "elementForm": {
+      "title": "New element",
+      "editTitle": "Edit element",
+      "name": "Name",
+      "nameRequired": "Give it a name.",
+      "kind": "Kind",
+      "code": "Code",
+      "irCap": "IR cap",
+      "cnssCap": "CNSS cap",
+      "noCap": "No cap",
+      "perDay": "Cap per day worked",
+      "capsHelp": "Leave a cap empty when the allowance is exempt without limit (justified expenses).",
+      "submit": "Save"
+    },
+    "advances": {
+      "title": "Advances and loans",
+      "intro": "Salary advances and staff loans, repaid by monthly instalments withheld on payslips.",
+      "outstanding": "Left to repay",
+      "monthly": "Withholdings due this month",
+      "running": "Running",
+      "statuses": {
+        "running": "Running",
+        "done": "Repaid",
+        "all": "All"
+      },
+      "empty": "No advance or loan.",
+      "remaining": "Left",
+      "repaid": "Repaid",
+      "back": "Back to advances",
+      "notFound": "This advance cannot be found.",
+      "paidBy": "Payment",
+      "notPaid": "Not booked",
+      "schedule": "Schedule",
+      "scheduleStates": {
+        "draft": "Draft payslip",
+        "done": "Withheld",
+        "planned": "Planned"
+      },
+      "scheduleHelp": "Planned instalments are added to payslips when they are created.",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this advance?"
+    },
+    "advanceForm": {
+      "title": "New advance or loan",
+      "employee": "Employee",
+      "employeeRequired": "Choose an employee.",
+      "chooseEmployee": "Choose an employee",
+      "kind": "Kind",
+      "date": "Date",
+      "amount": "Amount (MAD)",
+      "installment": "Monthly instalment (MAD)",
+      "installmentInvalid": "Enter a positive instalment, no more than the amount.",
+      "startMonth": "First month withheld",
+      "journal": "Paid from",
+      "notPaid": "Not paid yet",
+      "note": "Note",
+      "help": "The payment debits account 3431 Staff advances; each instalment credits it in the payroll entry.",
+      "submit": "Save"
+    },
+    "profile": {
+      "title": "Retirement and health insurance",
+      "help": "CIMR rates as a % of the taxable gross, health insurance in MAD a month. Employee shares are deducted from the taxable income. Copied onto each new payslip.",
+      "save": "Save",
+      "rateInvalid": "Enter a rate between 0 and 30%.",
+      "recurringTitle": "Paid every month",
+      "recurringHelp": "Added automatically to each new payslip of this employee.",
+      "noRecurring": "No monthly element.",
+      "monthly": "Monthly amount (MAD)",
+      "addRecurring": "Add"
+    },
+    "employees": {
+      "title": "Employees",
+      "intro": "Each employee's payroll file: complementary retirement, health insurance, monthly bonuses and allowances, advances.",
+      "cimr": "CIMR",
+      "recurring": "Monthly elements",
+      "advances": "Advances running",
+      "back": "Back to employees",
+      "notFound": "This employee cannot be found.",
+      "since": "seniority since {date}"
+    },
+    "done": {
+      "lineAdded": "Element added to the payslip.",
+      "lineRemoved": "Element removed from the payslip.",
+      "repaymentSaved": "Instalment updated.",
+      "elementSaved": "Element saved.",
+      "elementArchived": "Element archived.",
+      "advanceCreated": "Advance saved.",
+      "advanceUpdated": "Instalment updated.",
+      "advanceDeleted": "Advance deleted.",
+      "profileSaved": "File updated. New payslips will use these values.",
+      "recurringAdded": "Monthly element added.",
+      "recurringRemoved": "Monthly element removed."
     }
   }
 }
