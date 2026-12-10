@@ -17,12 +17,15 @@ export type SessionDetail = SessionSummary & {
   methods: { id: number; name: string; type: string; amount: number; count: number }[];
   opening_cash: number; cash_expected: number; cash_counted: number | false; cash_difference: number | false;
   company: string; warehouse: string; register_methods: PosMethod[];
-  list: { id: number; name: string; date: string; total: number; methods: string }[];
+  list: { id: number; name: string; date: string; total: number; methods: string; refund: boolean; customer: string; invoice: string }[];
+  cash_moves: { id: number; reason: string; amount: number; date: string; user: string }[];
 };
 export type Ticket = {
   id: number; name: string; date: string; register: string; session_id: number; session: string; cashier: string; customer: string;
   company: { name: string; street: string; city: string; phone: string; ice: string; if: string; rc: string };
-  lines: { name: string; qty: number; discount: number; unit: number; total: number; uom: string }[];
+  refund: boolean; refunded_order: { id: number; name: string } | false; refunds: { id: number; name: string }[];
+  invoice: { id: number; name: string } | false; customer_ice: string; can_refund: boolean; methods: PosMethod[];
+  lines: { id: number; refundable: number; lot: string; name: string; qty: number; discount: number; unit: number; total: number; uom: string }[];
   taxes: TaxRow[]; untaxed: number; tax: number; total: number;
   payments: { method: string; type: string; amount: number }[]; change: number; currency: string;
 };

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 07:05+0000\n"
-"PO-Revision-Date: 2026-12-10 07:05+0000\n"
+"POT-Creation-Date: 2026-12-10 07:19+0000\n"
+"PO-Revision-Date: 2026-12-10 07:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -25,6 +25,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_pos_ma/models/pos_session.py:0
 msgid "A product cannot be sold here. Reload the till."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "A refund cannot be refunded."
 msgstr ""
 
 #. module: algharb_pos_ma
@@ -48,6 +54,25 @@ msgstr ""
 #. module: algharb_pos_ma
 #. odoo-python
 #: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Cash in"
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Cash out"
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose a customer of the company."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
 msgid "Choose a payment method of this till."
 msgstr ""
 
@@ -55,6 +80,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_pos_ma/models/pos_config.py:0
 msgid "Choose a warehouse of the company."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose cash in or cash out."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose the customer to invoice."
 msgstr ""
 
 #. module: algharb_pos_ma
@@ -67,7 +104,19 @@ msgstr ""
 #. module: algharb_pos_ma
 #. odoo-python
 #: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter a positive amount."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
 msgid "Enter a positive quantity for %s."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Enter quantities of this receipt's lines."
 msgstr ""
 
 #. module: algharb_pos_ma
@@ -89,6 +138,18 @@ msgid "Enter the name of the till."
 msgstr ""
 
 #. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Enter the quantities brought back."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter the reason of the cash move."
+msgstr ""
+
+#. module: algharb_pos_ma
 #: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_session__algharb_cash_expected
 msgid "Expected Cash at Closing"
 msgstr ""
@@ -103,7 +164,21 @@ msgstr ""
 #. module: algharb_pos_ma
 #. odoo-python
 #: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid ""
+"Not enough %(product)s in stock in lots that have not expired (%(qty)s "
+"missing)."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
 msgid "Odoo could not close the session."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Only %(qty)s %(product)s can still be refunded."
 msgstr ""
 
 #. module: algharb_pos_ma
@@ -122,6 +197,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_pos_ma/models/pos_config.py:0
 msgid "Only point of sale users can use the till."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Open the till %s to refund."
 msgstr ""
 
 #. module: algharb_pos_ma
@@ -149,6 +230,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_pos_ma/models/pos_session.py:0
 msgid "The payments do not cover the total."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "There is not that much cash in the drawer."
 msgstr ""
 
 #. module: algharb_pos_ma

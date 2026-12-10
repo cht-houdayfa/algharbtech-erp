@@ -45,6 +45,7 @@ msgstr "صندوق نقدي %s"
 
 #. module: algharb_pos_ma
 #. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
 #: code:addons/algharb_pos_ma/models/pos_session.py:0
 msgid "Choose a payment method of this till."
 msgstr "اختر طريقة دفع خاصة بهذا الصندوق."
@@ -173,3 +174,89 @@ msgstr "الباقي"
 #: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_session__algharb_cash_expected
 msgid "Expected Cash at Closing"
 msgstr "النقود المنتظرة عند الإغلاق"
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "A refund cannot be refunded."
+msgstr "لا يمكن إرجاع عملية إرجاع."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Cash in"
+msgstr "إدخال نقود"
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Cash out"
+msgstr "إخراج نقود"
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose a customer of the company."
+msgstr "اختر زبونًا تابعًا للشركة."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose cash in or cash out."
+msgstr "اختر إدخال النقود أو إخراجها."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose the customer to invoice."
+msgstr "اختر الزبون المراد فوترته."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter a positive amount."
+msgstr "أدخل مبلغًا موجبًا."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Enter quantities of this receipt's lines."
+msgstr "أدخل كميات من أسطر هذه التذكرة."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Enter the quantities brought back."
+msgstr "أدخل الكميات المُرجَعة."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter the reason of the cash move."
+msgstr "أدخل سبب حركة النقود."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid ""
+"Not enough %(product)s in stock in lots that have not expired (%(qty)s "
+"missing)."
+msgstr "لا يكفي مخزون %(product)s في حصص غير منتهية الصلاحية (ينقص %(qty)s)."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Only %(qty)s %(product)s can still be refunded."
+msgstr "يمكن إرجاع %(qty)s فقط من %(product)s."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "Open the till %s to refund."
+msgstr "افتح الصندوق %s للإرجاع."
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "There is not that much cash in the drawer."
+msgstr "لا توجد هذه الكمية من النقود في الدرج."

@@ -57,3 +57,46 @@ class TestPos(TransactionCase):
         with self.assertRaises(UserError):
             session.algharb_pos_sell([{"product_id": self.tea.id, "qty": 1}], [{"method_id": m["cash"], "amount": 60}])
         self.assertEqual(self.env["pos.session"].algharb_pos_sessions()["rows"][0]["id"], session.id)
+
+    def test_lots_customer_invoice_refund_cash_moves(self):
+        m = self._methods()
+        milk = self.env["product.product"].browse(self.env["product.product"].algharb_create_stock_product({
+            "name": "Lait 1L", "code": "LAIT-P", "tracking": "lot", "use_expiry": True, "qty": 4, "lot": "L-OLD", "price": 10}))
+        milk.algharb_set_lot_quantity("L-NEW", 10, expiry="2099-01-01")
+        old = self.env["stock.lot"].search([("product_id", "=", milk.id), ("name", "=", "L-OLD")])
+        old.expiration_date = "2098-01-01 00:00:00"
+        expired = self.env["stock.lot"].create({"product_id": milk.id, "name": "L-EXP", "expiration_date": "2020-01-01"})
+        self.env["stock.quant"]._update_available_quantity(milk, self.config.picking_type_id.default_location_src_id, 50, lot_id=expired)
+        session = self.env["pos.session"].browse(self.config.algharb_pos_open(0))
+        customer = self.env["res.partner"].create({"name": "Client Comptoir", "phone": "0612345678"})
+        self.assertEqual([c["id"] for c in session.algharb_pos_customers("0612345")], [customer.id])
+        with self.assertRaises(UserError):
+            session.algharb_pos_sell([{"product_id": milk.id, "qty": 20}], [{"method_id": m["cash"], "amount": 500}])
+        with self.assertRaises(UserError):  # invoice without customer
+            session.algharb_pos_sell([{"product_id": milk.id, "qty": 1}], [{"method_id": m["cash"], "amount": 100}], invoice=True)
+        ticket = session.algharb_pos_sell([{"product_id": milk.id, "qty": 6}], [{"method_id": m["bank"], "amount": 60}],
+                                          partner_id=customer.id, invoice=True)
+        self.assertEqual([l["lot"] for l in ticket["lines"]], ["L-OLD", "L-NEW"])
+        self.assertEqual([l["qty"] for l in ticket["lines"]], [4, 2])
+        self.assertTrue(ticket["invoice"])
+        order = self.env["pos.order"].browse(ticket["id"])
+        self.assertEqual(order.picking_ids.state, "done")
+        self.assertEqual(milk.with_context(lot_id=old.id).qty_available, 0)
+        # Two bottles of the newest lot come back, refunded in cash.
+        with self.assertRaises(UserError):
+            order.algharb_pos_refund({str(ticket["lines"][1]["id"]): 3}, m["cash"])
+        refund = order.algharb_pos_refund({str(ticket["lines"][1]["id"]): 2}, m["cash"])
+        self.assertTrue(refund["refund"])
+        self.assertEqual(refund["total"], -ticket["lines"][1]["total"])
+        self.assertEqual(refund["lines"][0]["total"], refund["total"])
+        self.assertEqual(refund["lines"][0]["unit"], ticket["lines"][1]["unit"])
+        self.assertAlmostEqual(sum(t["base"] + t["amount"] for t in refund["taxes"]), refund["total"])
+        self.assertEqual([l["refundable"] for l in order.algharb_pos_ticket()["lines"]], [4, 0])
+        # Cash moves.
+        with self.assertRaises(UserError):
+            session.algharb_pos_cash_move("out", 1000, "Banque")
+        session.algharb_pos_cash_move("in", 300, "Monnaie")
+        detail = session.algharb_pos_cash_move("out", 100, "Achat fournitures")
+        self.assertEqual([c["amount"] for c in detail["cash_moves"]], [300, -100])
+        self.assertEqual(detail["cash_expected"], 300 - 100 + refund["total"])
+

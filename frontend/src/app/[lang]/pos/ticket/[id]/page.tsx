@@ -39,14 +39,19 @@ async function Receipt({ dict, locale, params, searchParams }: { dict: Dictionar
     if (e instanceof OdooError && (e.status === 403 || e.status === 404)) notFound();
     throw e;
   }
-  const isNew = (await searchParams).new === "1";
+  const sp = await searchParams;
+  const isNew = sp.new === "1";
+  const refunded = sp.refunded === "1";
   const money = (n: number) => formatMoney(n, r.currency, locale);
   const c = r.company;
   return (
     <>
       <div className="mx-auto mb-6 flex max-w-md flex-wrap items-center justify-between gap-3 print:hidden">
-        {isNew ? <p className="text-sm font-semibold text-success-700">{t.saleDone.replace("{change}", money(r.change))}</p> : <span />}
-        <div className="flex gap-2">
+        {isNew ? <p className="text-sm font-semibold text-success-700">{t.saleDone.replace("{change}", money(r.change))}</p>
+          : refunded ? <p className="text-sm font-semibold text-success-700">{t.refundDone.replace("{amount}", money(-r.total))}</p> : <span />}
+        <div className="flex flex-wrap gap-2">
+          {r.invoice && <Link href={`/${locale}/invoices/${r.invoice.id}`} className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.seeInvoice} <bdi>{r.invoice.name}</bdi></Link>}
+          {r.can_refund && <Link href={`/${locale}/pos/ticket/${r.id}/refund`} className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-danger-700 ring-1 ring-sand-200 hover:bg-sand-100">{t.refund}</Link>}
           <PrintButton label={t.print} />
           <Link href={`/${locale}/pos/${r.session_id}`} className="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">{t.newSale}</Link>
         </div>
@@ -60,10 +65,12 @@ async function Receipt({ dict, locale, params, searchParams }: { dict: Dictionar
           <p dir="ltr">{[c.ice && `ICE ${c.ice}`, c.if && `IF ${c.if}`, c.rc && `RC ${c.rc}`].filter(Boolean).join(" · ")}</p>
         </header>
         <div className="border-y border-dashed border-ink-500 py-1.5">
+          {r.refund && <p className="font-bold">{t.refundTicket}{r.refunded_order && <> · <bdi>{r.refunded_order.name}</bdi></>}</p>}
           <p>{t.ticketNo} <bdi>{r.name}</bdi></p>
           <p>{formatDateTime(r.date, locale)} · {r.register}</p>
           <p>{t.cashier}: {r.cashier}</p>
-          {r.customer && <p>{t.customer}: {r.customer}</p>}
+          {r.customer && <p>{t.customer}: {r.customer}{r.customer_ice && <span dir="ltr"> · ICE {r.customer_ice}</span>}</p>}
+          {r.invoice && <p>{t.invoice}: <bdi>{r.invoice.name}</bdi></p>}
         </div>
         <table className="my-1.5 w-full">
           <tbody>
@@ -72,6 +79,7 @@ async function Receipt({ dict, locale, params, searchParams }: { dict: Dictionar
                 <td className="py-0.5">
                   {l.name}
                   <span className="block text-ink-500"><bdi>{formatQty(l.qty, locale)} × {money(l.unit)}</bdi>{l.discount ? ` (−${formatQty(l.discount, locale)}%)` : ""}</span>
+                  {l.lot && <span className="block text-ink-500">{t.lot} <bdi>{l.lot}</bdi></span>}
                 </td>
                 <td className="py-0.5 text-end tabular-nums"><bdi>{money(l.total)}</bdi></td>
               </tr>

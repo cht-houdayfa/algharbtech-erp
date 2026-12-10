@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { formatMoney, formatQty } from "@/lib/format";
 import type { PosMethod } from "@/lib/pos";
 import { addToCart, cartTotal, lineTotal, parseAmount, settle, type CartLine } from "@/lib/pos-query";
-import { searchCatalog, sell, type CatalogItem, type PosFormState } from "../actions";
+import { searchCatalog, searchCustomers, sell, type CatalogItem, type CustomerHit, type PosFormState } from "../actions";
 
 /** The selling screen: find products, fill the cart, take cash (with change) or card, validate. */
 export function Till({ t, locale, session, methods, initial, currency }: {
@@ -18,6 +18,10 @@ export function Till({ t, locale, session, methods, initial, currency }: {
   const [items, setItems] = useState<CatalogItem[]>(initial);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [amounts, setAmounts] = useState<Record<number, string>>({});
+  const [customer, setCustomer] = useState<CustomerHit | null>(null);
+  const [customerQuery, setCustomerQuery] = useState("");
+  const [customerHits, setCustomerHits] = useState<CustomerHit[]>([]);
+  const [invoice, setInvoice] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const money = (n: number) => formatMoney(n, currency, locale);
 
@@ -26,6 +30,13 @@ export function Till({ t, locale, session, methods, initial, currency }: {
     const timer = setTimeout(async () => setItems(await searchCatalog(locale, session, q)), q ? 250 : 0);
     return () => clearTimeout(timer);
   }, [query, locale, session]);
+
+  useEffect(() => {
+    const q = customerQuery.trim();
+    if (customer || q.length < 2) return;
+    const timer = setTimeout(async () => setCustomerHits(await searchCustomers(locale, session, q)), 250);
+    return () => clearTimeout(timer);
+  }, [customerQuery, customer, locale, session]);
 
   const total = cartTotal(cart);
   const payments = methods.map((m) => ({ methodId: m.id, type: m.type, amount: parseAmount(amounts[m.id]) || 0 }));
@@ -66,6 +77,8 @@ export function Till({ t, locale, session, methods, initial, currency }: {
         <input type="hidden" name="session" value={session} />
         <input type="hidden" name="lines" value={JSON.stringify(cart)} />
         <input type="hidden" name="payments" value={JSON.stringify(payments)} />
+        <input type="hidden" name="partner" value={customer?.id ?? ""} />
+        <input type="hidden" name="invoice" value={invoice && customer ? "1" : ""} />
         <Card className="flex flex-col gap-4">
           <h2 className="font-semibold">{t.cart}</h2>
           {cart.length === 0 ? <p className="py-6 text-center text-sm text-ink-500">{t.emptyCart}</p> : (
@@ -92,6 +105,33 @@ export function Till({ t, locale, session, methods, initial, currency }: {
               ))}
             </ul>
           )}
+          <div className="flex flex-col gap-2 border-t border-sand-200 pt-3">
+            {customer ? (
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-sand-50 px-3 py-2 text-sm">
+                <span><span className="font-medium">{customer.name}</span>{customer.ice && <span className="block text-xs text-ink-500" dir="ltr">ICE {customer.ice}</span>}</span>
+                <button type="button" onClick={() => { setCustomer(null); setInvoice(false); setCustomerQuery(""); setCustomerHits([]); }} className="text-xs text-danger-700 hover:underline">{t.removeCustomer}</button>
+              </div>
+            ) : (
+              <div className="relative">
+                <input value={customerQuery} onChange={(e) => { setCustomerQuery(e.target.value); if (e.target.value.trim().length < 2) setCustomerHits([]); }}
+                  placeholder={t.customerSearch} aria-label={t.customer} className={inputClass} />
+                {customerHits.length > 0 && (
+                  <ul role="listbox" className="absolute z-20 mt-1 w-full rounded-xl bg-white p-1 shadow-lg ring-1 ring-sand-200">
+                    {customerHits.map((c) => (
+                      <li key={c.id} role="option" aria-selected={false} onMouseDown={(e) => { e.preventDefault(); setCustomer(c); setCustomerHits([]); }}
+                        className="cursor-pointer rounded-lg px-3 py-2 text-sm hover:bg-sand-100">
+                        {c.name}<span className="ms-2 text-xs text-ink-500">{[c.ice && `ICE ${c.ice}`, c.city].filter(Boolean).join(" · ")}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            <label className={`flex items-center gap-2 text-sm ${customer ? "" : "opacity-50"}`}>
+              <input type="checkbox" checked={invoice && !!customer} disabled={!customer} onChange={(e) => setInvoice(e.target.checked)} className="size-4 accent-brand-600" />
+              {t.invoiceToo}
+            </label>
+          </div>
           <div className="flex items-center justify-between border-t border-sand-200 pt-3 text-lg font-bold">
             <span>{t.total}</span><span className="tabular-nums"><bdi>{money(total)}</bdi></span>
           </div>
@@ -113,7 +153,7 @@ export function Till({ t, locale, session, methods, initial, currency }: {
           {state.error && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{known[state.error] ?? `${t.errors.generic} ${state.error}`}</p>}
           <Button disabled={pending || !s.ok} className="py-3 text-base">{pending ? t.working : t.validate}</Button>
           {cart.length > 0 && (
-            <button type="button" onClick={() => { setCart([]); setAmounts({}); }} className="text-sm text-danger-700 hover:underline">{t.clear}</button>
+            <button type="button" onClick={() => { setCart([]); setAmounts({}); setCustomer(null); setInvoice(false); }} className="text-sm text-danger-700 hover:underline">{t.clear}</button>
           )}
         </Card>
       </form>
