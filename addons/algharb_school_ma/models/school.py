@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -32,6 +34,14 @@ class AlgharbSchoolYear(models.Model):
     def _months(self):
         self.ensure_one()
         return school_months(self.date_start, self.date_end)
+
+    def _term_dates(self, term):
+        """Moroccan school years have two terms: the first ends on 31 January."""
+        self.ensure_one()
+        split = date(self.date_start.year + (self.date_start.month > 1), 1, 31)
+        if not self.date_start < split < self.date_end:
+            split = self.date_start + (self.date_end - self.date_start) / 2
+        return (self.date_start, split) if str(term) == "1" else (split + timedelta(days=1), self.date_end)
 
     @api.model
     def _current(self, on=None):

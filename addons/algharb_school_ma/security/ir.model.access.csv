@@ -9,3 +9,9 @@ access_student_user,algharb.student user,model_algharb_student,group_school_user
 access_student_manager,algharb.student manager,model_algharb_student,group_school_manager,1,1,1,1
 access_school_charge_user,algharb.school.charge user,model_algharb_school_charge,group_school_user,1,1,1,0
 access_school_charge_manager,algharb.school.charge manager,model_algharb_school_charge,group_school_manager,1,1,1,1
+access_school_roll_user,algharb.school.roll user,model_algharb_school_roll,group_school_user,1,1,1,1
+access_school_absence_user,algharb.school.absence user,model_algharb_school_absence,group_school_user,1,1,1,1
+access_school_subject_user,algharb.school.subject user,model_algharb_school_subject,group_school_user,1,0,0,0
+access_school_subject_manager,algharb.school.subject manager,model_algharb_school_subject,group_school_manager,1,1,1,1
+access_school_grade_user,algharb.school.grade user,model_algharb_school_grade,group_school_user,1,1,1,1
+access_school_remark_user,algharb.school.remark user,model_algharb_school_remark,group_school_user,1,1,1,1

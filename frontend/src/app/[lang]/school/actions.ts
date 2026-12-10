@@ -240,3 +240,116 @@ export async function recordPayment(_prev: SchoolFormState, form: FormData): Pro
   }
   redirect(`/${lang}/school/families/${family}?done=paid&receipts=${result.payments.map((p) => p.id).join(",")}`);
 }
+
+export async function saveRoll(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  const date = text(form, "date", 10);
+  if (!lang || !cls) return { error: "generic" };
+  if (!date || !isDate(date)) return { error: "date" };
+  const pupils = form.getAll("pupil").map((p) => id(p)).filter((p): p is number => p !== null);
+  const lines = pupils.map((p) => ({
+    student_id: p, status: text(form, `status_${p}`, 8) || "present",
+    justified: form.get(`justified_${p}`) === "1", reason: text(form, `reason_${p}`, 128),
+  }));
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_roll_save", { class_id: cls, date, lines }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/attendance?class=${cls}&date=${date}&done=roll`);
+}
+
+export async function saveGrades(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  const subject = id(form.get("subject"));
+  const term = text(form, "term", 1);
+  if (!lang || !cls || !subject || !["1", "2"].includes(term)) return { error: "generic" };
+  const tests = Number(form.get("tests")) || 4;
+  const marks: Record<string, (number | null)[]> = {};
+  const values: Record<string, string> = {};
+  for (const p of form.getAll("pupil")) {
+    const pid = id(p);
+    if (!pid) continue;
+    marks[pid] = [];
+    for (let i = 1; i <= tests; i++) {
+      const raw = text(form, `m_${pid}_${i}`, 6);
+      values[`m_${pid}_${i}`] = raw;
+      if (!raw) { marks[pid].push(null); continue; }
+      const n = parseAmount(raw);
+      if (n === null || n > 20) return { error: "mark", values };
+      marks[pid].push(n);
+    }
+  }
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_grades_save", { class_id: cls, term, subject_id: subject, marks }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/grades?class=${cls}&term=${term}&subject=${subject}&done=marks`);
+}
+
+export async function saveRemarks(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  const term = text(form, "term", 1);
+  if (!lang || !cls || !["1", "2"].includes(term)) return { error: "generic" };
+  const remarks: Record<string, string> = {};
+  for (const p of form.getAll("pupil")) {
+    const pid = id(p);
+    if (pid) remarks[pid] = text(form, `remark_${pid}`, 500);
+  }
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values: remarks };
+  try {
+    await odoo(key, M, "algharb_school_remarks_save", { class_id: cls, term, remarks }, lang);
+  } catch (e) {
+    return { error: message(e), values: remarks };
+  }
+  redirect(`/${lang}/school/grades?class=${cls}&term=${term}&view=results&done=remarks`);
+}
+
+export async function saveSubject(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { name: text(form, "name", 64), coefficient: text(form, "coefficient", 5), sequence: text(form, "sequence", 4) };
+  const level = id(form.get("level_id"));
+  const back = text(form, "back", 200);
+  if (!values.name) return { error: "name", values };
+  if (!level) return { error: "level", values };
+  const coefficient = parseAmount(values.coefficient || "1");
+  if (!coefficient || coefficient > 20) return { error: "coefficient", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_subject_save", {
+      vals: { id: id(form.get("id")) ?? false, name: values.name, level_id: level, coefficient, sequence: Number(values.sequence) || 10, active: form.get("active") !== "0" },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/grades${back.startsWith("?") ? back : ""}${back.startsWith("?") ? "&" : "?"}done=subject`);
+}
+
+export async function remindFamilies(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const family = id(form.get("family"));
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  let result: { sent: number; skipped: Record<string, number>; no_email: string[] };
+  try {
+    result = await odoo(key, M, "algharb_school_remind", { partner_ids: family ? [family] : false, force: form.get("force") === "1" }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  const q = new URLSearchParams({ done: "reminded", sent: String(result.sent), skipped: String(Object.values(result.skipped).reduce((a, b) => a + b, 0)) });
+  if (result.skipped.recent) q.set("recent", String(result.skipped.recent));
+  if (result.no_email.length) q.set("noemail", result.no_email.slice(0, 5).join(", "));
+  redirect(family ? `/${lang}/school/families/${family}?${q}` : `/${lang}/school/families?${q}`);
+}

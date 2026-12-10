@@ -11,8 +11,9 @@ import { odooConfigured } from "@/lib/odoo";
 import { getFamily } from "@/lib/school";
 import { paymentTone } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
-import { DoneNote, guarded, NeedOdoo, str, type Search } from "../../common";
+import { DoneNote, guarded, NeedOdoo, RemindedNote, str, type Search } from "../../common";
 import { PayForm } from "../pay-form";
+import { RemindForm } from "../remind-form";
 
 type Params = Promise<{ id: string }>;
 
@@ -44,12 +45,16 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
     <>
       <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{f.name}</h1>
-        <Link href={`/${locale}/school/students/new?family=${f.id}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.families.addChild}</Link>
+        <div className="flex flex-wrap gap-2">
+          <a href={`/${locale}/school/statement/${f.id}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.families.statement}</a>
+          <Link href={`/${locale}/school/students/new?family=${f.id}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.families.addChild}</Link>
+        </div>
       </div>
       <p className="mb-6 text-sm text-ink-500">{[f.phone, f.email].filter(Boolean).map((x) => <span key={x} dir="ltr" className="me-3 inline-block">{x}</span>)}</p>
       <DoneNote t={t} done={sp.done} extra={receipts.length > 0 && (
         <span className="ms-2">{receipts.map((r, i) => <a key={r} href={`/${locale}/school/receipt/${r}`} className="me-2 font-semibold underline">{t.pay.receipt}{receipts.length > 1 ? ` ${i + 1}` : ""}</a>)}</span>
       )} />
+      <RemindedNote t={t} sp={sp} />
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="flex flex-col gap-6 xl:col-span-2">
           <div className="grid gap-4 sm:grid-cols-3">
@@ -120,10 +125,18 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             )}
           </Card>
         </div>
-        <Card className="h-fit">
-          <h2 className="mb-3 font-semibold">{t.pay.title}</h2>
-          <PayForm t={t} locale={locale} family={f.id} balance={f.balance} journals={f.journals} />
-        </Card>
+        <div className="flex flex-col gap-6">
+          <Card className="h-fit">
+            <h2 className="mb-3 font-semibold">{t.pay.title}</h2>
+            <PayForm t={t} locale={locale} family={f.id} balance={f.balance} journals={f.journals} />
+          </Card>
+          <Card className="h-fit">
+            <h2 className="mb-1 font-semibold">{t.remind.title}</h2>
+            <p className="mb-3 text-xs text-ink-500">{t.remind.help}</p>
+            {f.reminded_on && <p className="mb-3 text-xs text-ink-500">{t.remind.last} <bdi>{formatDate(f.reminded_on, locale)}</bdi></p>}
+            {f.overdue > 0 ? <RemindForm t={t} locale={locale} family={f.id} recent={f.reminded_on !== null} /> : <p className="text-sm text-ink-500">{t.remind.nothing}</p>}
+          </Card>
+        </div>
       </div>
     </>
   );

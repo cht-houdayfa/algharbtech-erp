@@ -14,6 +14,7 @@ export type Overview = {
   year: Year | null; students: number; unassigned: number; families: number; classes: SchoolClass[];
   boys: number; girls: number; transport: number; canteen: number; receivable: number; overdue: number;
   month: string; month_billed: number; month_invoices: number; families_to_bill: number; currency: string; manager: boolean;
+  rolls_taken: number; absent_today: number; late_today: number;
 };
 export type Setup = { years: Year[]; year_id: number | null; levels: Level[]; classes: SchoolClass[]; settings: SchoolSettings; manager: boolean; currency: string };
 
@@ -30,6 +31,8 @@ export type Charge = {
 export type StudentDetail = Student & {
   guardian: { id: number; name: string; phone: string; email: string };
   siblings: { id: number; name: string; class_name: string }[]; charges: Charge[];
+  absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string }[];
+  absent: number; unjustified: number; late: number; terms: { term: Term; average: number | null }[];
 };
 
 export type FeeKind = "registration" | "tuition" | "transport" | "canteen";
@@ -45,7 +48,7 @@ export type Family = {
   id: number; name: string; phone: string; email: string; lang: string; children: Student[]; balance: number; overdue: number;
   invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number; residual: number; payment_state: string }[];
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string }[];
-  journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string;
+  journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
 };
 
 const M = "algharb.student";
@@ -59,3 +62,27 @@ export const getStudent = (locale: Locale, key: string, id: number) => odoo<Stud
 export const getBilling = (locale: Locale, key: string, month: string) => odoo<Billing>(key, M, "algharb_school_billing", { month }, locale);
 export const listFamilies = (locale: Locale, key: string, search: string) => odoo<FamilyRow[]>(key, M, "algharb_school_families", { search }, locale);
 export const getFamily = (locale: Locale, key: string, id: number) => odoo<Family>(key, M, "algharb_school_family", { partner_id: id }, locale);
+
+export type Term = "1" | "2";
+export type RollStatus = "present" | "absent" | "late";
+export type Roll = {
+  class: SchoolClass; date: string; taken: boolean; taken_by: string;
+  pupils: { id: number; name: string; status: RollStatus; justified: boolean; reason: string }[];
+  recent: { date: string; absent: number; late: number }[];
+};
+export type Subject = { id: number; name: string; level_id: number; coefficient: number; sequence: number; active: boolean };
+export type Gradebook = {
+  class: SchoolClass; term: Term; tests: number; subjects: Subject[]; subject_id: number | null;
+  pupils: { id: number; name: string; marks: (number | null)[]; average: number | null }[];
+};
+export type Mention = "excellent" | "very_good" | "good" | "fair" | "insufficient";
+export type Results = {
+  class: SchoolClass; term: Term; subjects: { id: number; name: string; coefficient: number }[];
+  pupils: { id: number; name: string; average: number | null; rank: number | null; mention: Mention | null; remark: string; subjects: Record<string, number | null> }[];
+  stats: { count?: number; best?: number | null; lowest?: number | null; class_average?: number | null };
+};
+
+export const getRoll = (locale: Locale, key: string, classId: number, date: string) => odoo<Roll>(key, M, "algharb_school_roll", { class_id: classId, date }, locale);
+export const getGradebook = (locale: Locale, key: string, classId: number, term: Term, subjectId: number | null) =>
+  odoo<Gradebook>(key, M, "algharb_school_gradebook", { class_id: classId, term, subject_id: subjectId ?? false }, locale);
+export const getResults = (locale: Locale, key: string, classId: number, term: Term) => odoo<Results>(key, M, "algharb_school_results", { class_id: classId, term }, locale);

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Body of the school fee reminder, rendered in the family's language. -->
+    <template id="mail_fee_reminder">
+        <div t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else ''" style="font-family: Arial, sans-serif; font-size: 14px;">
+            <p>Dear <t t-out="partner.name"/>,</p>
+            <p>
+                Unless we are mistaken, the school fees below for
+                <t t-out="', '.join(children.mapped('name'))"/>
+                are still unpaid after their due date.
+            </p>
+            <table style="border-collapse: collapse; width: 100%;">
+                <tr>
+                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Invoice</th>
+                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Due date</th>
+                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Left to pay</th>
+                </tr>
+                <tr t-foreach="invoices" t-as="inv">
+                    <td style="padding: 4px;" dir="ltr"><t t-out="inv.name"/></td>
+                    <td style="padding: 4px;"><t t-out="inv.invoice_date_due" t-options="{'widget': 'date'}"/></td>
+                    <td style="padding: 4px;" dir="ltr"><t t-out="currency.format(inv.amount_residual)"/></td>
+                </tr>
+            </table>
+            <p>Amount overdue: <strong dir="ltr" t-out="currency.format(late)"/></p>
+            <p>Please settle it at the school's office, by cheque or by transfer. If you have already paid, please disregard this message. Your statement is attached.</p>
+            <p>Kind regards,<br/>The administration of <t t-out="company.name"/></p>
+        </div>
+    </template>
+</odoo>

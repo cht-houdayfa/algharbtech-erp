@@ -3,3 +3,8 @@ from . import school
 from . import student
 from . import charge
 from . import school_api
+from . import attendance
+from . import grades
+from . import family
+from . import school_api2
+from . import payment

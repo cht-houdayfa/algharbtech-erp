@@ -116,3 +116,86 @@ class TestSchool(TransactionCase):
         self.assertEqual(settings["vat_transport"], "20")
         with self.assertRaises(UserError):
             self.Student.with_user(user).algharb_school_settings_save({"transport_fee": 1})
+
+
+@tagged("post_install", "-at_install")
+class TestSchoolLife(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.user.group_ids = [(4, cls.env.ref("algharb_school_ma.group_school_manager").id)]
+        cls.env.company.email = "contact@ecole.example.ma"
+        S = cls.Student = cls.env["algharb.student"]
+        S.algharb_school_year_save({"name": "2024-2025", "date_start": "2024-09-01", "date_end": "2025-06-30"})
+        cls.year = cls.env["algharb.school.year"].search([("name", "=", "2024-2025")])
+        level = S.algharb_school_level_save({"name": "CM1", "cycle": "primary", "tuition": 1000})
+        cls.cls = S.algharb_school_class_save({"name": "CM1-B", "year_id": cls.year.id, "level_id": level["id"]})
+        cls.math = S.algharb_school_subject_save({"name": "Maths", "level_id": level["id"], "coefficient": 4})
+        cls.arabic = S.algharb_school_subject_save({"name": "Arabe", "level_id": level["id"], "coefficient": 2})
+        cls.a = S.algharb_school_student_create({"name": "Aya", "class_id": cls.cls["id"], "enrolment_date": "2024-09-01",
+                                                 "guardian": {"name": "Famille Aya", "email": "aya@example.ma", "lang": "fr"}})
+        cls.b = S.algharb_school_student_create({"name": "Badr", "class_id": cls.cls["id"], "enrolment_date": "2024-09-01",
+                                                 "guardian": {"name": "Famille Badr", "lang": "ar"}})
+
+    def test_roll_call(self):
+        S, cid = self.Student, self.cls["id"]
+        roll = S.algharb_school_roll(cid, "2024-10-05")
+        self.assertFalse(roll["taken"])
+        self.assertEqual({p["status"] for p in roll["pupils"]}, {"present"})
+        roll = S.algharb_school_roll_save(cid, "2024-10-05", [
+            {"student_id": self.a["id"], "status": "absent", "justified": True, "reason": "Malade"},
+            {"student_id": self.b["id"], "status": "late"}])
+        self.assertTrue(roll["taken"])
+        # Correcting the roll replaces it.
+        S.algharb_school_roll_save(cid, "2024-10-05", [{"student_id": self.a["id"], "status": "absent"},
+                                                       {"student_id": self.b["id"], "status": "present"}])
+        detail = S.algharb_school_student_detail(self.a["id"])
+        self.assertEqual((detail["absent"], detail["unjustified"], detail["late"]), (1, 1, 0))
+        with self.assertRaises(UserError):
+            S.algharb_school_roll_save(cid, "2999-01-01", [])
+
+    def test_grades_and_report_card(self):
+        S, cid = self.Student, self.cls["id"]
+        book = S.algharb_school_gradebook(cid, "1", self.math["id"])
+        self.assertEqual(len(book["pupils"]), 2)
+        S.algharb_school_grades_save(cid, "1", self.math["id"], {str(self.a["id"]): [15, 17, None, None],
+                                                                 str(self.b["id"]): [12, "", "", ""]})
+        S.algharb_school_grades_save(cid, "1", self.arabic["id"], {str(self.a["id"]): [10], str(self.b["id"]): [18]})
+        with self.assertRaises(UserError):
+            S.algharb_school_grades_save(cid, "1", self.math["id"], {str(self.a["id"]): [21]})
+        results = S.algharb_school_results(cid, "1")
+        rows = {p["name"]: p for p in results["pupils"]}
+        # Aya: maths 16 x4, arabic 10 x2 -> 14.00; Badr: 12 x4, 18 x2 -> 14.00: same rank.
+        self.assertEqual(rows["Aya"]["average"], 14.0)
+        self.assertEqual(rows["Aya"]["rank"], rows["Badr"]["rank"])
+        self.assertEqual(rows["Aya"]["mention"], "very_good")
+        S.algharb_school_remarks_save(cid, "1", {str(self.a["id"]): "Bon trimestre"})
+        card = S.browse(self.a["id"])._algharb_report_card("1")
+        self.assertEqual(card["remark"], "Bon trimestre")
+        pdf, _t = self.env["ir.actions.report"]._render_qweb_pdf(
+            "algharb_school_ma.action_report_card", [self.a["id"]], data={"term": "1", "lang": "fr_FR"})
+        self.assertTrue(pdf.startswith(b"%PDF") or pdf)
+
+    def test_receipt_statement_reminder(self):
+        S = self.Student
+        S.algharb_school_bill("2024-09-01", "2024-09-01")
+        paid = S.algharb_school_pay(self.a["guardian_id"], 400, "cash")
+        payment = self.env["account.payment"].browse(paid["payments"][0]["id"])
+        receipt = payment._algharb_school_receipt()
+        pdf, _t = self.env["ir.actions.report"]._render_qweb_pdf(
+            "algharb_school_ma.action_report_school_receipt", payment.ids, data={"lang": "ar_001"})
+        self.assertTrue(pdf)
+        self.assertEqual(receipt["children"], ["Aya"])
+        self.assertEqual(receipt["balance"], 600)
+        family = self.env["res.partner"].browse(self.a["guardian_id"])
+        st = family._algharb_school_statement(self.year.date_start)
+        self.assertEqual(st["closing"], 600)
+        self.assertEqual(len(st["rows"]), 2)
+        result = S.algharb_school_remind()
+        self.assertEqual(result["sent"], 1)
+        self.assertEqual(result["no_email"], ["Famille Badr"])
+        self.assertTrue(family.algharb_school_reminded_on)
+        self.assertEqual(S.algharb_school_remind([family.id])["skipped"], {"recent": 1})
+        mail = self.env["mail.mail"].search([("res_id", "=", family.id), ("model", "=", "res.partner")], limit=1)
+        self.assertIn("Aya", mail.body_html)
+        self.assertTrue(mail.attachment_ids)

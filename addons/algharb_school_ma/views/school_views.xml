@@ -196,11 +196,72 @@
         </field>
     </record>
 
+    <record id="view_school_subject_list" model="ir.ui.view">
+        <field name="name">algharb.school.subject.list</field>
+        <field name="model">algharb.school.subject</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="level_id"/>
+                <field name="name"/>
+                <field name="coefficient"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_subject" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">algharb.school.subject</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_school_absence_list" model="ir.ui.view">
+        <field name="name">algharb.school.absence.list</field>
+        <field name="model">algharb.school.absence</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0">
+                <field name="date"/>
+                <field name="student_id"/>
+                <field name="kind"/>
+                <field name="justified"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_absence" model="ir.actions.act_window">
+        <field name="name">Absences</field>
+        <field name="res_model">algharb.school.absence</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_school_grade_list" model="ir.ui.view">
+        <field name="name">algharb.school.grade.list</field>
+        <field name="model">algharb.school.grade</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="year_id"/>
+                <field name="term"/>
+                <field name="student_id"/>
+                <field name="subject_id"/>
+                <field name="test"/>
+                <field name="mark"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_grade" model="ir.actions.act_window">
+        <field name="name">Marks</field>
+        <field name="res_model">algharb.school.grade</field>
+        <field name="view_mode">list</field>
+    </record>
+
     <menuitem id="menu_school_root" name="School" sequence="45" groups="group_school_user" web_icon="account,static/description/icon.png"/>
     <menuitem id="menu_school_students" name="Pupils" parent="menu_school_root" action="action_student" sequence="10"/>
     <menuitem id="menu_school_charges" name="Billed Fees" parent="menu_school_root" action="action_school_charge" sequence="20"/>
+    <menuitem id="menu_school_absences" name="Absences" parent="menu_school_root" action="action_school_absence" sequence="30"/>
+    <menuitem id="menu_school_grades" name="Marks" parent="menu_school_root" action="action_school_grade" sequence="40"/>
     <menuitem id="menu_school_config" name="Configuration" parent="menu_school_root" sequence="90" groups="group_school_manager"/>
     <menuitem id="menu_school_years" name="School Years" parent="menu_school_config" action="action_school_year" sequence="10"/>
     <menuitem id="menu_school_levels" name="Levels and Fees" parent="menu_school_config" action="action_school_level" sequence="20"/>
     <menuitem id="menu_school_classes" name="Classes" parent="menu_school_config" action="action_school_class" sequence="30"/>
+    <menuitem id="menu_school_subjects" name="Subjects" parent="menu_school_config" action="action_school_subject" sequence="40"/>
 </odoo>
