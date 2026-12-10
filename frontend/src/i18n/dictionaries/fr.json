@@ -2877,7 +2877,9 @@
       "level": "Choisissez le niveau.",
       "month": "Choisissez un mois valide.",
       "mark": "Une note est un nombre entre 0 et 20, par ex. 14,5.",
-      "coefficient": "Saisissez un coefficient entre 0 et 20."
+      "coefficient": "Saisissez un coefficient entre 0 et 20.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "cmi": "L'identifiant marchand ne contient que lettres, chiffres ou tirets."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -2893,7 +2895,11 @@
       "roll": "Appel enregistré.",
       "marks": "Notes enregistrées.",
       "remarks": "Appréciations enregistrées.",
-      "subject": "Matière enregistrée."
+      "subject": "Matière enregistrée.",
+      "revoked": "L'accès parent est fermé.",
+      "published": "Résultats publiés aux parents.",
+      "unpublished": "Résultats masqués aux parents.",
+      "cmi": "Paramètres de paiement par carte enregistrés."
     },
     "fees": {
       "registration": "Inscription",
@@ -3174,7 +3180,11 @@
         "insufficient": "Insuffisant"
       },
       "subjectsOf": "Matières du niveau {level}",
-      "subjectsHelp": "Toutes les classes de ce niveau utilisent ces matières et coefficients."
+      "subjectsHelp": "Toutes les classes de ce niveau utilisent ces matières et coefficients.",
+      "publish": "Publier aux parents",
+      "unpublish": "Masquer aux parents",
+      "publishedNote": "Publié : les parents voient ces notes et le bulletin.",
+      "unpublishedNote": "Non publié : les parents ne voient pas encore ces notes."
     },
     "remind": {
       "title": "Relance des frais",
@@ -3189,6 +3199,66 @@
       "skipped": "{n} ignorée(s).",
       "recent": "({n} déjà relancée(s) cette semaine)",
       "noEmail": "Pas d'adresse e-mail pour :"
+    },
+    "parentAccess": {
+      "title": "Espace parents",
+      "help": "Le responsable suit l'assiduité, les résultats publiés et les frais, et paie par carte.",
+      "states": {
+        "none": "Pas d'accès",
+        "invited": "Invité",
+        "active": "Actif",
+        "revoked": "Accès fermé"
+      },
+      "email": "E-mail du responsable",
+      "invite": "Inviter à l'espace parents",
+      "inviteAgain": "Renvoyer l'invitation",
+      "sent": "Invitation envoyée par e-mail. Vous pouvez aussi partager ce lien (valable 6 jours) :",
+      "link": "Lien d'invitation",
+      "revoke": "Fermer l'accès"
+    },
+    "cmi": {
+      "title": "Paiement par carte (CMI)",
+      "intro": "Le compte marchand CMI de votre école : les parents règlent leurs factures par carte depuis leur espace, et le paiement est enregistré sur la facture.",
+      "clientId": "Identifiant marchand (clientid)",
+      "storeKey": "Clé du magasin",
+      "keySet": "Enregistrée. Laissez vide pour la garder.",
+      "keyHelp": "Fournie par le CMI avec votre compte marchand.",
+      "live": "Paiements réels (sinon : plateforme de test CMI)",
+      "clearKey": "Supprimer la clé enregistrée"
     }
+  },
+  "parent": {
+    "area": "Espace parents",
+    "tabs": {
+      "home": "Mes enfants",
+      "account": "Frais et paiements"
+    },
+    "noAccess": "Cet espace est réservé aux familles des élèves. Demandez une invitation à l'école.",
+    "hello": "Bonjour, {name}",
+    "intro": "L'assiduité et les résultats de vos enfants, et les frais de scolarité, au même endroit.",
+    "balance": "Solde dû",
+    "overdue": "En retard",
+    "nextDue": "Prochaine échéance",
+    "payNow": "Payer par carte",
+    "seeAccount": "Voir factures et reçus",
+    "children": "Mes enfants",
+    "noClass": "Pas encore de classe",
+    "notPublished": "Pas encore publié",
+    "contact": "Une question ? Contactez {school} :",
+    "teacher": "Enseignant(e) :",
+    "results": "Résultats",
+    "noResults": "L'école n'a pas encore publié les résultats d'un semestre.",
+    "justifyHelp": "Pour justifier une absence, transmettez le justificatif à l'école.",
+    "accountTitle": "Frais et paiements",
+    "accountIntro": "Vos factures, paiements et reçus. Réglez à l'école en espèces, par chèque ou virement.",
+    "accountIntroCard": "Vos factures, paiements et reçus. Payez en ligne par carte (page sécurisée CMI) ou à l'école.",
+    "due": "Échéance",
+    "payCard": "Payer par carte",
+    "cardStarting": "Ouverture de la page sécurisée…",
+    "cardError": "Le paiement par carte n'a pas pu démarrer. Réessayez plus tard.",
+    "cardPending": "Paiement par carte en cours",
+    "cardDone": "Merci : votre paiement par carte de {invoice} est enregistré. Le reçu est ci-dessous.",
+    "cardWaiting": "En attente de la confirmation de la banque…",
+    "cardFailed": "Le paiement par carte n'a pas abouti. Rien n'a été débité ; vous pouvez réessayer."
   }
 }

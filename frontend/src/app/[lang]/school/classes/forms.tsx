@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { saveClass, saveLevel, saveSettings, saveYear, type SchoolFormState } from "../actions";
+import { saveClass, saveCmi, saveLevel, saveSettings, saveYear, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
@@ -108,6 +108,29 @@ export function SettingsForm({ t, locale, settings }: { t: T; locale: Locale; se
       </div>
       <ErrorNote t={t} error={state.error} />
       <Button className="w-fit" disabled={pending}>{t.setup.save}</Button>
+    </form>
+  );
+}
+
+/** The school's CMI merchant account for parents' card payments. The store key is write-only. */
+export function CmiForm({ t, locale, clientId, keySet, live }: { t: T; locale: Locale; clientId: string; keySet: boolean; live: boolean }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveCmi, {});
+  const c = t.cmi;
+  return (
+    <form action={action} className="grid gap-4 sm:grid-cols-2">
+      <input type="hidden" name="lang" value={locale} />
+      <Field label={c.clientId}>
+        <input name="client_id" dir="ltr" autoComplete="off" defaultValue={state.values?.client_id ?? clientId} className={inputClass} />
+      </Field>
+      <Field label={c.storeKey} help={keySet ? c.keySet : c.keyHelp}>
+        <input name="store_key" type="password" dir="ltr" autoComplete="new-password" placeholder={keySet ? "••••••••" : ""} className={inputClass} />
+      </Field>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="live" value="1" defaultChecked={live} className="size-4 accent-brand-600" />{c.live}</label>
+      {keySet && <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="clear_key" value="1" className="size-4 accent-brand-600" />{c.clearKey}</label>}
+      <div className="sm:col-span-2 flex flex-col gap-3">
+        <ErrorNote t={t} error={state.error} />
+        <Button className="w-fit" disabled={pending}>{pending ? t.form.working : t.setup.save}</Button>
+      </div>
     </form>
   );
 }

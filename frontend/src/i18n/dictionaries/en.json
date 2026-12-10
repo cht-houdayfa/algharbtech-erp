@@ -2877,7 +2877,9 @@
       "level": "Choose the level.",
       "month": "Choose a valid month.",
       "mark": "A mark is a number between 0 and 20, e.g. 14.5.",
-      "coefficient": "Enter a coefficient between 0 and 20."
+      "coefficient": "Enter a coefficient between 0 and 20.",
+      "email": "Enter a valid email address.",
+      "cmi": "The merchant ID has letters, digits or dashes only."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -2893,7 +2895,11 @@
       "roll": "Roll saved.",
       "marks": "Marks saved.",
       "remarks": "Remarks saved.",
-      "subject": "Subject saved."
+      "subject": "Subject saved.",
+      "revoked": "The parents' access is closed.",
+      "published": "Results published to the parents.",
+      "unpublished": "Results hidden from the parents.",
+      "cmi": "Card payment settings saved."
     },
     "fees": {
       "registration": "Registration",
@@ -3174,7 +3180,11 @@
         "insufficient": "Insufficient"
       },
       "subjectsOf": "Subjects of {level}",
-      "subjectsHelp": "Every class of this level uses these subjects and coefficients."
+      "subjectsHelp": "Every class of this level uses these subjects and coefficients.",
+      "publish": "Publish to parents",
+      "unpublish": "Hide from parents",
+      "publishedNote": "Published: parents see these marks and the report card.",
+      "unpublishedNote": "Not published: parents do not see these marks yet."
     },
     "remind": {
       "title": "Fee reminder",
@@ -3189,6 +3199,66 @@
       "skipped": "{n} skipped.",
       "recent": "({n} already reminded this week)",
       "noEmail": "No email address for:"
+    },
+    "parentAccess": {
+      "title": "Parents' area",
+      "help": "The guardian follows attendance, published results and fees, and pays by card.",
+      "states": {
+        "none": "No access",
+        "invited": "Invited",
+        "active": "Active",
+        "revoked": "Access closed"
+      },
+      "email": "Guardian's email",
+      "invite": "Invite to the parents' area",
+      "inviteAgain": "Send the invitation again",
+      "sent": "Invitation emailed. You can also share this link (valid 6 days):",
+      "link": "Invitation link",
+      "revoke": "Close the access"
+    },
+    "cmi": {
+      "title": "Card payments (CMI)",
+      "intro": "Your school's own CMI merchant account: parents pay their invoices by card from the parents' area, and the payment is recorded on the invoice.",
+      "clientId": "Merchant ID (clientid)",
+      "storeKey": "Store key",
+      "keySet": "Saved. Leave empty to keep it.",
+      "keyHelp": "Given by CMI with your merchant account.",
+      "live": "Live payments (off: CMI test platform)",
+      "clearKey": "Remove the saved key"
     }
+  },
+  "parent": {
+    "area": "Parents' area",
+    "tabs": {
+      "home": "My children",
+      "account": "Fees and payments"
+    },
+    "noAccess": "This area is for the families of the school's pupils. Ask the school to invite you.",
+    "hello": "Hello, {name}",
+    "intro": "Your children's attendance and results, and the school fees, in one place.",
+    "balance": "Balance due",
+    "overdue": "Overdue",
+    "nextDue": "Next due date",
+    "payNow": "Pay by card",
+    "seeAccount": "See invoices and receipts",
+    "children": "My children",
+    "noClass": "No class yet",
+    "notPublished": "Not published yet",
+    "contact": "Questions? Contact {school}:",
+    "teacher": "Teacher:",
+    "results": "Results",
+    "noResults": "The school has not published the results of a term yet.",
+    "justifyHelp": "To justify an absence, send the certificate to the school.",
+    "accountTitle": "Fees and payments",
+    "accountIntro": "Your invoices, payments and receipts. Pay at the school by cash, cheque or transfer.",
+    "accountIntroCard": "Your invoices, payments and receipts. Pay online by card (secure CMI page) or at the school.",
+    "due": "Due",
+    "payCard": "Pay by card",
+    "cardStarting": "Opening the secure page…",
+    "cardError": "Card payment could not start. Try again later.",
+    "cardPending": "Card payment in progress",
+    "cardDone": "Thank you: your card payment of {invoice} is recorded. The receipt is below.",
+    "cardWaiting": "Waiting for the bank's confirmation…",
+    "cardFailed": "The card payment did not go through. Nothing was charged; you can try again."
   }
 }

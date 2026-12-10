@@ -24,7 +24,7 @@
 - Invoice total in words: `python3 -m unittest discover -s addons/algharb_l10n_ma/tests -t . -p "test_ma_*.py"` (needs num2words, an Odoo requirement, or those tests skip)
 - Exchange rates (Bank Al-Maghrib) reader: `python3 -m unittest discover -s addons/algharb_currency_ma/tests -t . -p "test_ma_*.py"`
 - Subscriptions helpers: `python3 -m unittest discover -s addons/algharb_saas_ma/tests -t . -p "test_ma_*.py"`
-- Card payments (CMI signature): `python3 -m unittest discover -s addons/algharb_saas_cmi_ma/tests -t . -p "test_ma_*.py"`
+- Card payments (CMI signature): `python3 -m unittest discover -s addons/algharb_cmi_ma/tests -t . -p "test_ma_*.py"`
 - Bank statements reader: `python3 -m unittest discover -s addons/algharb_bank_ma/tests -t . -p "test_ma_*.py"`
 - Fixed assets depreciation engine: `python3 -m unittest discover -s addons/algharb_assets_ma/tests -t . -p "test_ma_*.py"`
 - Data import reader: `python3 -m unittest discover -s addons/algharb_import_ma/tests -t . -p "test_ma_*.py"`
