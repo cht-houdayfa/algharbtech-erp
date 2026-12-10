@@ -153,7 +153,8 @@ class AlgharbIrDeclaration(models.Model):
             "lines": [{
                 "id": l.id, "employee": l.employee_id.name or "", "cin": l.cin or "", "cnss_number": l.cnss_number or "",
                 "payslips": l.payslip_count, "days": l.days, "taxable_gross": l.taxable_gross, "frais_pro": l.frais_pro,
-                "social": l.social, "net_taxable": l.net_taxable, "ir": l.ir, "warning": l.warning or "",
+                "social": l.social, "retirement": l.retirement, "net_taxable": l.net_taxable, "ir": l.ir,
+                "warning": l.warning or "",
             } for l in self.line_ids],
         }
 

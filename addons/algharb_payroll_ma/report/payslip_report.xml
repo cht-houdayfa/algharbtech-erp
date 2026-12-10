@@ -41,7 +41,9 @@
                         <tr t-if="o.paid_leave_days" class="text-muted"><td>Paid Leave Days</td><td class="text-end"><span t-out="'%g' % o.paid_leave_days"/></td></tr>
                         <tr t-if="o.overtime_amount"><td>Overtime</td><td class="text-end"><span t-field="o.overtime_amount"/></td></tr>
                         <tr t-if="o.seniority_amount"><td>Seniority Bonus (<span t-out="'%g' % (o.seniority_rate * 100)"/> %)</td><td class="text-end"><span t-field="o.seniority_amount"/></td></tr>
-                        <tr t-if="o.bonuses"><td>Taxable Bonuses</td><td class="text-end"><span t-field="o.bonuses"/></td></tr>
+                        <tr t-foreach="o.line_ids.filtered(lambda l: l.kind == 'taxable')" t-as="line"><td><span t-field="line.element_id"/></td><td class="text-end"><span t-field="line.amount"/></td></tr>
+                        <tr t-if="o.bonuses"><td><t t-if="o.line_ids">Other Taxable Bonuses</t><t t-else="">Taxable Bonuses</t></td><td class="text-end"><span t-field="o.bonuses"/></td></tr>
+                        <tr t-foreach="o.line_ids.filtered(lambda l: l.ir_excess)" t-as="line"><td><span t-field="line.element_id"/> (over the exemption cap)</td><td class="text-end"><span t-field="line.ir_excess"/></td></tr>
                         <tr class="fw-bold"><td>Gross Salary</td><td class="text-end"><span t-field="o.gross"/></td></tr>
                         <tr><td>CNSS (employee)</td><td class="text-end">- <span t-field="o.cnss_employee"/></td></tr>
                         <tr><td>AMO (employee)</td><td class="text-end">- <span t-field="o.amo_employee"/></td></tr>
@@ -49,8 +51,12 @@
                         <tr class="text-muted"><td>Net Taxable Income</td><td class="text-end"><span t-field="o.net_taxable"/></td></tr>
                         <tr><td>Income Tax (IR)</td><td class="text-end">- <span t-field="o.ir"/></td></tr>
                         <tr class="fw-bold border-top"><td>Net Salary</td><td class="text-end"><span t-field="o.net"/></td></tr>
-                        <tr t-if="o.allowances_exempt"><td>Exempt Allowances</td><td class="text-end">+ <span t-field="o.allowances_exempt"/></td></tr>
-                        <tr t-if="o.allowances_exempt" class="fw-bold"><td>Net to Pay</td><td class="text-end"><span t-field="o.net_paid"/></td></tr>
+                        <tr t-if="o.cimr_employee"><td>CIMR (employee)</td><td class="text-end">- <span t-field="o.cimr_employee"/></td></tr>
+                        <tr t-if="o.mutual_employee"><td>Health Insurance (employee)</td><td class="text-end">- <span t-field="o.mutual_employee"/></td></tr>
+                        <tr t-foreach="o.line_ids.filtered(lambda l: l.ir_exempt)" t-as="line"><td><span t-field="line.element_id"/></td><td class="text-end">+ <span t-field="line.ir_exempt"/></td></tr>
+                        <tr t-if="o.allowances_exempt"><td><t t-if="o.line_ids">Other Exempt Allowances</t><t t-else="">Exempt Allowances</t></td><td class="text-end">+ <span t-field="o.allowances_exempt"/></td></tr>
+                        <tr t-foreach="o.repayment_ids.filtered('amount')" t-as="rep"><td><span t-field="rep.advance_id.kind"/> (<span t-field="rep.advance_id.date"/>)</td><td class="text-end">- <span t-field="rep.amount"/></td></tr>
+                        <tr t-if="o.net_paid != o.net" class="fw-bold"><td>Net to Pay</td><td class="text-end"><span t-field="o.net_paid"/></td></tr>
                     </tbody>
                 </table>
                 <h5 class="mt-4">Employer Contributions</h5>
@@ -60,6 +66,8 @@
                         <tr><td>AMO (employer)</td><td class="text-end"><span t-field="o.employer_amo"/></td></tr>
                         <tr><td>Family Allowances</td><td class="text-end"><span t-field="o.employer_family"/></td></tr>
                         <tr><td>Vocational Training Tax</td><td class="text-end"><span t-field="o.employer_tfp"/></td></tr>
+                        <tr t-if="o.cimr_employer"><td>CIMR (employer)</td><td class="text-end"><span t-field="o.cimr_employer"/></td></tr>
+                        <tr t-if="o.mutual_employer"><td>Health Insurance (employer)</td><td class="text-end"><span t-field="o.mutual_employer"/></td></tr>
                         <tr class="fw-bold border-top"><td>Total Cost</td><td class="text-end"><span t-field="o.total_cost"/></td></tr>
                     </tbody>
                 </table>

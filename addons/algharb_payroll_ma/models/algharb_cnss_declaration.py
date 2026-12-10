@@ -94,7 +94,7 @@ class AlgharbCnssDeclaration(models.Model):
                     "payslip_id": slip.id if slip else False,
                     "employee_id": slip.employee_id.id if slip else False,
                     "days": slip.cnss_days if slip else 0,
-                    "gross": slip.gross if slip else 0,
+                    "gross": slip.cnss_base if slip else 0,
                 }))
             for seq, slip in enumerate(slips.filtered(lambda s: _digits(s.employee_id.ssnid) not in listed), 10000):
                 employee = slip.employee_id
@@ -107,7 +107,7 @@ class AlgharbCnssDeclaration(models.Model):
                     "payslip_id": slip.id,
                     "employee_id": employee.id,
                     "days": slip.cnss_days,
-                    "gross": slip.gross,
+                    "gross": slip.cnss_base,
                 }))
             decl.write({
                 "affiliate": pre.affiliate,

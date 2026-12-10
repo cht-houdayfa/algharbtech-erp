@@ -5,3 +5,8 @@ access_algharb_cnss_declaration_manager,algharb.cnss.declaration manager,model_a
 access_algharb_cnss_declaration_line_manager,algharb.cnss.declaration.line manager,model_algharb_cnss_declaration_line,hr.group_hr_manager,1,1,1,1
 access_algharb_ir_declaration_manager,algharb.ir.declaration manager,model_algharb_ir_declaration,hr.group_hr_manager,1,1,1,1
 access_algharb_ir_declaration_line_manager,algharb.ir.declaration.line manager,model_algharb_ir_declaration_line,hr.group_hr_manager,1,1,1,1
+access_algharb_payroll_element_manager,algharb.payroll.element manager,model_algharb_payroll_element,hr.group_hr_manager,1,1,1,1
+access_algharb_employee_element_manager,algharb.employee.element manager,model_algharb_employee_element,hr.group_hr_manager,1,1,1,1
+access_algharb_payslip_line_manager,algharb.payslip.line manager,model_algharb_payslip_line,hr.group_hr_manager,1,1,1,1
+access_algharb_salary_advance_manager,algharb.salary.advance manager,model_algharb_salary_advance,hr.group_hr_manager,1,1,1,1
+access_algharb_payslip_repayment_manager,algharb.payslip.repayment manager,model_algharb_payslip_repayment,hr.group_hr_manager,1,1,1,1

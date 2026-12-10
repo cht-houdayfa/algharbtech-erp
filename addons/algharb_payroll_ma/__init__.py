@@ -3,3 +3,8 @@
 if __name__.startswith("odoo.addons."):
     from . import controllers
     from . import models
+
+
+def _algharb_post_init(env):
+    for company in env["res.company"].search([]):
+        env["algharb.payroll.element"]._algharb_ensure_defaults(company)

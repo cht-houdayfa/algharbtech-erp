@@ -71,18 +71,27 @@ def ir_monthly(net_taxable: Decimal, dependents: int = 0) -> Decimal:
     return max(ir - family, D("0"))
 
 
-def compute_payslip(gross, dependents: int = 0) -> Payslip:
+def compute_payslip(gross, dependents: int = 0, social_base=None, deductible=0) -> Payslip:
+    """Deductions and employer charges of a month.
+
+    gross: taxable gross for the IR (SBI). social_base: pay subject to CNSS, AMO,
+    family allowances and TFP when it differs from gross, e.g. meal vouchers are
+    exempt from IR up to 40 MAD a day but from CNSS only up to 30. deductible:
+    employee contributions taken off the net taxable income, such as retirement
+    (CIMR) and complementary health insurance (CGI art. 59-II).
+    """
     gross = D(str(gross))
-    capped = min(gross, CNSS_CEILING)
+    social = gross if social_base is None else D(str(social_base))
+    capped = min(social, CNSS_CEILING)
     cnss = _r(capped * EMPLOYEE_CNSS_RATE)
-    amo = _r(gross * EMPLOYEE_AMO_RATE)
+    amo = _r(social * EMPLOYEE_AMO_RATE)
     fp = _r(frais_professionnels(gross))
-    rni = max(gross - fp - cnss - amo, D("0"))
+    rni = max(gross - fp - cnss - amo - D(str(deductible or 0)), D("0"))
     ir = _r(ir_monthly(rni, dependents))
     er_cnss = _r(capped * EMPLOYER_CNSS_RATE)
-    er_amo = _r(gross * EMPLOYER_AMO_RATE)
-    er_family = _r(gross * EMPLOYER_FAMILY_RATE)
-    er_tfp = _r(gross * EMPLOYER_TFP_RATE)
+    er_amo = _r(social * EMPLOYER_AMO_RATE)
+    er_family = _r(social * EMPLOYER_FAMILY_RATE)
+    er_tfp = _r(social * EMPLOYER_TFP_RATE)
     return Payslip(
         gross=_r(gross),
         cnss_employee=cnss,
@@ -153,6 +162,39 @@ def build_gross(base, seniority_rate_value=0, overtime_hours=None, bonuses=0, ab
     bonuses = _r(D(str(bonuses or 0)))
     return Gross(_r(base), overtime, seniority, bonuses, paid_base + overtime + seniority + bonuses, _r(hourly),
                  absence)
+
+
+# ------------------------------------------------- indemnités et retenues
+def allowance_split(amount, cap) -> tuple:
+    """(exempt, excess) of an allowance under its legal cap; cap None: no cap.
+
+    The excess over the cap is pay like any other and is taxed (and subject to
+    contributions when the cap is the CNSS one).
+    """
+    amount = _r(D(str(amount or 0)))
+    if cap is None:
+        return amount, D("0.00")
+    exempt = min(amount, _r(D(str(cap))))
+    return exempt, amount - exempt
+
+
+def allowance_cap(cap, per_day: bool, days) -> Decimal | None:
+    """The cap of the month for a monthly or a per-day allowance."""
+    if cap is None:
+        return None
+    cap = D(str(cap))
+    return cap * D(str(days or 0)) if per_day else cap
+
+
+def contribution(base, rate) -> Decimal:
+    """A contribution as a percentage of a base, e.g. CIMR at 6 % of the gross."""
+    return _r(D(str(base or 0)) * D(str(rate or 0)))
+
+
+def installment_due(installment, remaining) -> Decimal:
+    """What a salary advance or loan takes from the month: the instalment, never more than what is left."""
+    remaining = max(_r(D(str(remaining or 0))), D("0.00"))
+    return min(_r(D(str(installment or 0))), remaining)
 
 
 # ------------------------------------------------------------ congés et absences

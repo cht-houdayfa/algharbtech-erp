@@ -14,6 +14,26 @@
                     <span>days a year</span>
                 </div>
             </field>
+            <xpath expr="//notebook" position="inside">
+                <page string="Payroll Elements" name="algharb_payroll" groups="hr.group_hr_user">
+                    <group>
+                        <group string="Retirement">
+                            <field name="ma_cimr_rate" widget="percentage"/>
+                            <field name="ma_cimr_employer_rate" widget="percentage"/>
+                        </group>
+                        <group string="Complementary Health Insurance">
+                            <field name="ma_mutual_employee"/>
+                            <field name="ma_mutual_employer"/>
+                        </group>
+                    </group>
+                    <field name="algharb_element_ids">
+                        <list editable="bottom">
+                            <field name="element_id"/>
+                            <field name="amount"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
         </field>
     </record>
 </odoo>

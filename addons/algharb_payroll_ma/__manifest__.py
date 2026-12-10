@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Morocco Payroll",
-    "version": "19.0.0.6.0",
+    "version": "19.0.0.7.0",
     "summary": "Moroccan payroll: CNSS, AMO, IR, payslips and Damancom declaration",
     "category": "Human Resources/Payroll",
     "author": "algharbtech.ma",
@@ -15,5 +15,6 @@
         "views/hr_employee_views.xml",
         "report/payslip_report.xml",
     ],
+    "post_init_hook": "_algharb_post_init",
     "installable": True,
 }

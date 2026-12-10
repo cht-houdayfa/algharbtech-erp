@@ -2,7 +2,10 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-const TABS = [["payslips", "/payroll"], ["cnss", "/payroll/cnss"], ["ir", "/payroll/ir"]] as const;
+const TABS = [
+  ["payslips", "/payroll"], ["employees", "/payroll/employees"], ["advances", "/payroll/advances"],
+  ["elements", "/payroll/elements"], ["cnss", "/payroll/cnss"], ["ir", "/payroll/ir"],
+] as const;
 
 /** Sub-navigation of the Payroll area: monthly payslips and the two payroll declarations. */
 export function PayrollTabs({ dict, locale, active }: { dict: Dictionary; locale: Locale; active: (typeof TABS)[number][0] }) {
