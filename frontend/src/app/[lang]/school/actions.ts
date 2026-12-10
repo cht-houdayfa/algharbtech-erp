@@ -5,6 +5,7 @@ import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { monthStart, normalizeMassar, parseAmount, parsePercent, validMassar } from "@/lib/school-query";
 import { getSession } from "@/lib/session";
+import { requestBaseUrl } from "@/lib/tenant";
 
 export type SchoolFormState = { error?: string; values?: Record<string, string> };
 export type FamilyHit = { id: number; name: string; phone: string; children: string };
@@ -352,4 +353,71 @@ export async function remindFamilies(_prev: SchoolFormState, form: FormData): Pr
   if (result.skipped.recent) q.set("recent", String(result.skipped.recent));
   if (result.no_email.length) q.set("noemail", result.no_email.slice(0, 5).join(", "));
   redirect(family ? `/${lang}/school/families/${family}?${q}` : `/${lang}/school/families?${q}`);
+}
+
+export type InviteState = SchoolFormState & { url?: string };
+
+export async function inviteParent(_prev: InviteState, form: FormData): Promise<InviteState> {
+  const lang = langOf(form);
+  const family = id(form.get("family"));
+  if (!lang || !family) return { error: "generic" };
+  const values = { email: text(form, "email", 120) };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) return { error: "email", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    const result = await odoo<{ url: string }>(key, M, "algharb_school_parent_invite",
+      { partner_id: family, email: values.email, lang, link_base: await requestBaseUrl() }, lang);
+    return { url: result.url, values };
+  } catch (e) {
+    return { error: message(e), values };
+  }
+}
+
+export async function revokeParent(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const family = id(form.get("family"));
+  if (!lang || !family) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_parent_revoke", { partner_id: family }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/families/${family}?done=revoked`);
+}
+
+export async function publishResults(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  const term = text(form, "term", 1);
+  if (!lang || !cls || !["1", "2"].includes(term)) return { error: "generic" };
+  const publish = form.get("publish") === "1";
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_publish", { class_id: cls, term, publish }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/grades?class=${cls}&term=${term}&view=results&done=${publish ? "published" : "unpublished"}`);
+}
+
+export async function saveCmi(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { client_id: text(form, "client_id", 32) };
+  const storeKey = String(form.get("store_key") ?? "").trim().slice(0, 128);
+  if (values.client_id && !/^[\w-]{3,32}$/.test(values.client_id)) return { error: "cmi", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_cmi_save", {
+      vals: { client_id: values.client_id, store_key: storeKey, live: form.get("live") === "1", clear_key: form.get("clear_key") === "1" },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/classes?done=cmi`);
 }

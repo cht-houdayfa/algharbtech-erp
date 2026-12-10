@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Subscription card payments (CMI)",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.1.1",
     "summary": "Pay subscription invoices by card through CMI, with a public payment link per invoice",
     "description": """
 Runs in the control database next to algharb_saas_ma. Each subscription invoice gets a public payment
@@ -11,7 +11,7 @@ suspended for non-payment is reactivated at once.
     "category": "Sales/Subscriptions",
     "author": "algharbtech.ma",
     "license": "OPL-1",
-    "depends": ["algharb_saas_ma"],
+    "depends": ["algharb_saas_ma", "algharb_cmi_ma"],
     "data": [
         "security/ir.model.access.csv",
         "data/cmi_data.xml",

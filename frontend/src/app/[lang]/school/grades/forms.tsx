@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { saveGrades, saveRemarks, saveSubject, type SchoolFormState } from "../actions";
+import { publishResults, saveGrades, saveRemarks, saveSubject, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
@@ -92,6 +92,21 @@ export function SubjectForm({ t, locale, levelId, back, subject }: { t: T; local
         <Button disabled={pending}>{subject ? t.setup.save : t.grades.addSubject}</Button>
       </div>
       <div className="sm:col-span-4"><ErrorNote t={t} error={state.error} /></div>
+    </form>
+  );
+}
+
+/** The director shows a term's marks and report cards to the parents, or hides them again. */
+export function PublishForm({ t, locale, classId, term, published }: { t: T; locale: Locale; classId: number; term: string; published: boolean }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(publishResults, {});
+  return (
+    <form action={action} className="flex flex-wrap items-center gap-3">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="class" value={classId} />
+      <input type="hidden" name="term" value={term} />
+      <input type="hidden" name="publish" value={published ? "0" : "1"} />
+      <ErrorNote t={t} error={state.error} />
+      <Button variant={published ? "secondary" : "primary"} disabled={pending}>{pending ? t.form.working : published ? t.grades.unpublish : t.grades.publish}</Button>
     </form>
   );
 }

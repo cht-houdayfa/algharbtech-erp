@@ -4,7 +4,7 @@ import time
 from odoo import api, fields, models
 from odoo.tools import SQL
 
-from ..lib import ma_cmi
+from odoo.addons.algharb_cmi_ma.lib import ma_cmi
 
 _logger = logging.getLogger(__name__)
 

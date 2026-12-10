@@ -5,7 +5,7 @@ from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 
 from odoo.addons.algharb_saas_ma.models.saas_tenant import SaasTenant, SignupError
 
-from ..lib import ma_cmi
+from odoo.addons.algharb_cmi_ma.lib import ma_cmi
 
 KEY = "TEST|store\\key"
 SIGNUP = {"company": "Souk Pro SARL", "ice": "001525487000032", "contact": "Karim Alaoui",

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_publication_user,algharb.school.publication user,model_algharb_school_publication,algharb_school_ma.group_school_user,1,0,0,0
+access_school_publication_manager,algharb.school.publication manager,model_algharb_school_publication,algharb_school_ma.group_school_manager,1,1,1,1
+access_school_card_payment_user,algharb.school.card.payment user,model_algharb_school_card_payment,algharb_school_ma.group_school_user,1,0,0,0
+access_school_card_payment_account,algharb.school.card.payment accountant,model_algharb_school_card_payment,account.group_account_invoice,1,0,0,0

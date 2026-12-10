@@ -10,7 +10,7 @@ import { odooConfigured } from "@/lib/odoo";
 import { getGradebook, getResults, getSetup, type Term } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../common";
-import { MarksForm, RemarksForm, SubjectForm } from "./forms";
+import { MarksForm, PublishForm, RemarksForm, SubjectForm } from "./forms";
 
 const MENTION_TONE = { excellent: "success", very_good: "success", good: "brand", fair: "neutral", insufficient: "danger" } as const;
 
@@ -94,6 +94,12 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         </Card>
       ) : results && (
         <Card>
+          {results.published !== undefined && (
+            <div className={`mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm ${results.published ? "bg-success-100 text-success-700" : "bg-sand-100 text-ink-700"}`}>
+              <p>{results.published ? t.grades.publishedNote : t.grades.unpublishedNote}</p>
+              {results.can_publish && <PublishForm t={t} locale={locale} classId={cls.id} term={term} published={results.published} />}
+            </div>
+          )}
           {results.pupils.length === 0 ? <p className="text-sm text-ink-500">{t.students.none}</p> : (
             <RemarksForm key={`${cls.id}-${term}`} t={t} locale={locale} classId={cls.id} term={term} pupils={results.pupils}>
               {results.stats.class_average != null && (

@@ -1,0 +1,352 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid ""
+"%(school)s opens its parents' area to you: your children's attendance, marks"
+" and report cards, your invoices and receipts, and card payment of the "
+"school fees."
+msgstr ""
+"تفتح لكم %(school)s فضاء أولياء الأمور: حضور أبنائكم ونقطهم وبيانات نتائجهم،"
+" وفواتيركم ووصولاتكم، وأداء رسوم التمدرس بالبطاقة."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__algharb_school_cmi_live
+msgid "CMI Live Platform"
+msgstr "منصة CMI الحقيقية"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__algharb_school_cmi_client_id
+msgid "CMI Merchant ID"
+msgstr "معرّف التاجر لدى CMI"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__algharb_school_cmi_store_key
+msgid "CMI Store Key"
+msgstr "مفتاح متجر CMI"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__cmi_trans_id
+msgid "CMI Transaction"
+msgstr "معاملة CMI"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/card_payment.py:0
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__card_pan
+msgid "Card"
+msgstr "البطاقة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.actions.act_window,name:algharb_school_portal_ma.action_school_card_payment
+#: model:ir.ui.menu,name:algharb_school_portal_ma.menu_school_card_payments
+msgid "Card Payments"
+msgstr "الأداءات بالبطاقة"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+msgid ""
+"Card payment is not available: the school has not set up its CMI account."
+msgstr "الأداء بالبطاقة غير متاح: لم تُعدّ المدرسة حسابها لدى CMI."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "Choose your password"
+msgstr "اختر كلمة المرور"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__class_id
+msgid "Class"
+msgstr "القسم"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__company_id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__create_uid
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__create_date
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: algharb_school_portal_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_portal_ma.view_school_card_payment_list
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_card_payment__state__declined
+msgid "Declined"
+msgstr "مرفوض"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_student__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "Enter the guardian's email address."
+msgstr "أدخل البريد الإلكتروني لولي الأمر."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__partner_id
+msgid "Family"
+msgstr "الأسرة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_publication__term__1
+msgid "First Term"
+msgstr "الدورة الأولى"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "Hello %(name)s,"
+msgstr "مرحباً %(name)s،"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_student__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "Invalid invitation address."
+msgstr "عنوان الدعوة غير صالح."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+msgid "Invalid return address."
+msgstr "عنوان الرجوع غير صالح."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__move_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__write_uid
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__write_date
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__cmi_error
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+msgid "No pupil is linked to your account."
+msgstr "لا يوجد أي تلميذ مرتبط بحسابك."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_card_payment__state__failed
+msgid "Not Recorded"
+msgstr "لم يُسجَّل"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,help:algharb_school_portal_ma.field_res_company__algharb_school_cmi_live
+msgid "Off: CMI's test platform. On: real card payments."
+msgstr "عند الإلغاء: منصة اختبار CMI. عند التفعيل: أداءات حقيقية بالبطاقة."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__name
+msgid "Order Reference"
+msgstr "مرجع الطلب"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_card_payment__state__done
+msgid "Paid"
+msgstr "مؤدى"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "Parents' area of %(school)s"
+msgstr "فضاء أولياء الأمور - %(school)s"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__payment_id
+msgid "Payment"
+msgstr "الأداء"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__published_on
+msgid "Published On"
+msgstr "تاريخ النشر"
+
+#. module: algharb_school_portal_ma
+#: model:ir.ui.menu,name:algharb_school_portal_ma.menu_school_publications
+msgid "Published Results"
+msgstr "النتائج المنشورة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_publication
+msgid "Published Term Results"
+msgstr "نتائج الدورة المنشورة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__user_id
+msgid "Published by"
+msgstr "نُشر بواسطة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_student
+msgid "Pupil"
+msgstr "التلميذ"
+
+#. module: algharb_school_portal_ma
+#: model:ir.actions.act_window,name:algharb_school_portal_ma.action_school_publication
+msgid "Results Published to Parents"
+msgstr "النتائج المنشورة لأولياء الأمور"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__cmi_code
+msgid "Return Code"
+msgstr "رمز الرد"
+
+#. module: algharb_school_portal_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_portal_ma.view_company_form_school_cmi
+msgid "School Card Payments (CMI)"
+msgstr "الأداء بالبطاقة للمدرسة (CMI)"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_card_payment
+msgid "School Fee Card Payment (CMI)"
+msgstr "أداء رسوم التمدرس بالبطاقة (CMI)"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_parent
+msgid "School Parents' Area"
+msgstr "فضاء أولياء أمور التلاميذ"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_publication__term__2
+msgid "Second Term"
+msgstr "الدورة الثانية"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__term
+msgid "Term"
+msgstr "الدورة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.constraint,message:algharb_school_portal_ma.constraint_algharb_school_card_payment_name_unique
+msgid "The order reference must be unique."
+msgstr "يجب أن يكون مرجع الطلب فريداً."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+msgid "The parents' area is for families."
+msgstr "فضاء أولياء الأمور مخصص للأسر."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.constraint,message:algharb_school_portal_ma.constraint_algharb_school_publication_class_term_unique
+msgid "These results are already published."
+msgstr "هذه النتائج منشورة سلفاً."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "This contact is a staff member: parents' access is for families only."
+msgstr "جهة الاتصال هذه من الطاقم: فضاء أولياء الأمور مخصص للأسر فقط."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "This email address is already used by another account."
+msgstr "هذا البريد الإلكتروني مستعمل في حساب آخر."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+msgid "This invoice has nothing left to pay."
+msgstr "لم يتبقَّ شيء للأداء في هذه الفاتورة."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+msgid "This invoice was not found."
+msgstr "لم يتم العثور على هذه الفاتورة."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "This link is valid for 6 days."
+msgstr "هذا الرابط صالح لمدة 6 أيام."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+msgid "This pupil is not one of your children."
+msgstr "هذا التلميذ ليس من أبنائك."
+
+#. module: algharb_school_portal_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_portal_ma.view_school_card_payment_list
+msgid "Total"
+msgstr "المجموع"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_card_payment__state__pending
+msgid "Waiting for CMI"
+msgstr "في انتظار CMI"

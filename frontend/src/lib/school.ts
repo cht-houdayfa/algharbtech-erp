@@ -8,7 +8,12 @@ export type Year = { id: number; name: string; date_start: string; date_end: str
 export type Level = { id: number; name: string; cycle: "preschool" | "primary" | "middle" | "high"; sequence: number; tuition: number; registration: number; active: boolean };
 export type SchoolClass = { id: number; name: string; year_id: number; year_name: string; level_id: number; level_name: string; capacity: number; teacher: string; students: number };
 export type VatChoice = "0" | "10" | "20";
-export type SchoolSettings = { transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: VatChoice; vat_transport: VatChoice; vat_canteen: VatChoice };
+export type SchoolSettings = {
+  transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: VatChoice; vat_transport: VatChoice; vat_canteen: VatChoice;
+  // With the parents' portal (algharb_school_portal_ma): the school's CMI merchant account (the store key is never sent).
+  cmi_client_id?: string; cmi_key_set?: boolean; cmi_live?: boolean;
+};
+export type ParentAccess = { state: "none" | "invited" | "active" | "revoked"; login: string; last_login: string | null };
 
 export type Overview = {
   year: Year | null; students: number; unassigned: number; families: number; classes: SchoolClass[];
@@ -49,6 +54,7 @@ export type Family = {
   invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number; residual: number; payment_state: string }[];
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string }[];
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
+  parent?: ParentAccess;
 };
 
 const M = "algharb.student";
@@ -80,6 +86,7 @@ export type Results = {
   class: SchoolClass; term: Term; subjects: { id: number; name: string; coefficient: number }[];
   pupils: { id: number; name: string; average: number | null; rank: number | null; mention: Mention | null; remark: string; subjects: Record<string, number | null> }[];
   stats: { count?: number; best?: number | null; lowest?: number | null; class_average?: number | null };
+  published?: boolean; can_publish?: boolean;
 };
 
 export const getRoll = (locale: Locale, key: string, classId: number, date: string) => odoo<Roll>(key, M, "algharb_school_roll", { class_id: classId, date }, locale);

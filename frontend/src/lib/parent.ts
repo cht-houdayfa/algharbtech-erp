@@ -1,0 +1,47 @@
+import "server-only";
+import type { Locale } from "@/i18n/config";
+import { odoo } from "./odoo";
+import type { Mention, Term } from "./school";
+
+// The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
+
+const M = "algharb.school.parent";
+
+export type TermResult = { term: Term; published: false } | { term: Term; published: true; average: number | null; rank: number | null; size: number; mention: Mention | null };
+export type ParentChild = {
+  id: number; name: string; class_name: string; level_name: string; year_name: string; state: "enrolled" | "left";
+  terms: TermResult[]; absent: number; unjustified: number; late: number;
+};
+export type ParentHome = {
+  name: string; school: string; school_email: string; school_phone: string; children: ParentChild[];
+  balance: number; overdue: number; next_due: string | null; currency: string; card: boolean;
+};
+export type ReportCard = {
+  subjects: { name: string; coefficient: number; marks: (number | null)[]; average: number | null; rank: number | null }[];
+  average: number | null; rank: number | null; size: number; mention: Mention | null;
+  class_average: number | null; best: number | null; lowest: number | null; remark: string;
+};
+export type ChildDetail = Omit<ParentChild, "terms"> & {
+  teacher: string; terms: TermResult[]; term: Term | null; card: ReportCard | null;
+  absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string }[];
+};
+export type ParentInvoice = {
+  id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number;
+  residual: number; payment_state: string; late: boolean; pending_card: boolean;
+};
+export type ParentAccount = {
+  name: string; school: string; currency: string; balance: number; overdue: number; card: boolean;
+  invoices: ParentInvoice[];
+  payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string }[];
+};
+export type CardForm = { url: string; fields: Record<string, string> };
+export type CardStatus = { invoice: string; state: "" | "pending" | "done" | "declined" | "failed"; residual: number; paid: boolean; error: string };
+
+export const getParentHome = (locale: Locale, key: string) => odoo<ParentHome>(key, M, "algharb_parent_home", {}, locale);
+export const getChild = (locale: Locale, key: string, id: number, term?: string) =>
+  odoo<ChildDetail>(key, M, "algharb_parent_child", { student_id: id, term: term || false }, locale);
+export const getParentAccount = (locale: Locale, key: string) => odoo<ParentAccount>(key, M, "algharb_parent_account", {}, locale);
+export const getCardStatus = (locale: Locale, key: string, invoiceId: number) =>
+  odoo<CardStatus>(key, M, "algharb_parent_card_status", { invoice_id: invoiceId }, locale);
+export const startCard = (locale: Locale, key: string, invoiceId: number, okUrl: string, failUrl: string, callbackUrl: string) =>
+  odoo<CardForm>(key, M, "algharb_parent_card_start", { invoice_id: invoiceId, lang: locale, ok_url: okUrl, fail_url: failUrl, callback_url: callbackUrl }, locale);

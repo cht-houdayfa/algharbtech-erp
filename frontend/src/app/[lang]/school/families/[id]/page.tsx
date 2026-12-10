@@ -13,6 +13,7 @@ import { paymentTone } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, RemindedNote, str, type Search } from "../../common";
 import { PayForm } from "../pay-form";
+import { ParentAccess } from "../parent-access";
 import { RemindForm } from "../remind-form";
 
 type Params = Promise<{ id: string }>;
@@ -136,6 +137,13 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             {f.reminded_on && <p className="mb-3 text-xs text-ink-500">{t.remind.last} <bdi>{formatDate(f.reminded_on, locale)}</bdi></p>}
             {f.overdue > 0 ? <RemindForm t={t} locale={locale} family={f.id} recent={f.reminded_on !== null} /> : <p className="text-sm text-ink-500">{t.remind.nothing}</p>}
           </Card>
+          {f.parent && (
+            <Card className="h-fit">
+              <h2 className="mb-1 font-semibold">{t.parentAccess.title}</h2>
+              <p className="mb-3 text-xs text-ink-500">{t.parentAccess.help}</p>
+              <ParentAccess t={t} locale={locale} family={f.id} email={f.email} access={f.parent} />
+            </Card>
+          )}
         </div>
       </div>
     </>

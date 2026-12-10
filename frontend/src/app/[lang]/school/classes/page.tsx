@@ -12,7 +12,7 @@ import { getSetup } from "@/lib/school";
 import { classFill } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../common";
-import { ClassForm, LevelForm, SettingsForm, YearForm } from "./forms";
+import { ClassForm, CmiForm, LevelForm, SettingsForm, YearForm } from "./forms";
 
 export default async function ClassesPage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -145,6 +145,14 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
           </dl>
         )}
       </Card>
+
+      {s.manager && s.settings.cmi_client_id !== undefined && (
+        <Card>
+          <h2 className="mb-1 font-semibold">{t.cmi.title}</h2>
+          <p className="mb-4 text-sm text-ink-500">{t.cmi.intro}</p>
+          <CmiForm t={t} locale={locale} clientId={s.settings.cmi_client_id} keySet={Boolean(s.settings.cmi_key_set)} live={Boolean(s.settings.cmi_live)} />
+        </Card>
+      )}
     </div>
   );
 }
