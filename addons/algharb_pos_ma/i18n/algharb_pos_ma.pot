@@ -1,0 +1,177 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_pos_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 07:05+0000\n"
+"PO-Revision-Date: 2026-12-10 07:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "%s is sold by whole units."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "A product cannot be sold here. Reload the till."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+msgid "A till with this name already exists."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Add at least one product."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+msgid "Cash %s"
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Choose a payment method of this till."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+msgid "Choose a warehouse of the company."
+msgstr ""
+
+#. module: algharb_pos_ma
+#: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_config__display_name
+#: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_order__display_name
+#: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_session__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter a positive quantity for %s."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Enter the cash counted in the drawer."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+msgid "Enter the cash in the drawer (0 or more)."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+msgid "Enter the name of the till."
+msgstr ""
+
+#. module: algharb_pos_ma
+#: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_session__algharb_cash_expected
+msgid "Expected Cash at Closing"
+msgstr ""
+
+#. module: algharb_pos_ma
+#: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_config__id
+#: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_order__id
+#: model:ir.model.fields,field_description:algharb_pos_ma.field_pos_session__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Odoo could not close the session."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "Only cash can give change: card payments cannot exceed the total."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+msgid "Only point of sale administrators can create a till."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+msgid "Only point of sale users can use the till."
+msgstr ""
+
+#. module: algharb_pos_ma
+#: model:ir.model,name:algharb_pos_ma.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: algharb_pos_ma
+#: model:ir.model,name:algharb_pos_ma.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: algharb_pos_ma
+#: model:ir.model,name:algharb_pos_ma.model_pos_session
+msgid "Point of Sale Session"
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "The discount is between 0 and 100%."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "The payments do not cover the total."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_order.py:0
+msgid "This sale is not one of the company's."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "This session is not open: open the till first."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_config.py:0
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "This till is not one of the company's."
+msgstr ""
+
+#. module: algharb_pos_ma
+#. odoo-python
+#: code:addons/algharb_pos_ma/models/pos_session.py:0
+msgid "return"
+msgstr ""

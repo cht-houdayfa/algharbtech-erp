@@ -1,0 +1,234 @@
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+from odoo.tools import float_compare, float_is_zero
+
+from .pos_config import _dt
+
+HIDDEN_PRODUCTS = (
+    "algharb_sale_ma.product_frontend_line",
+    "point_of_sale.product_product_tip",
+    "pos_sale.default_downpayment_product",
+)
+
+
+class PosSession(models.Model):
+    _inherit = "pos.session"
+
+    # Expected cash recorded at closing: Odoo's balance fields then also count the closing entries.
+    algharb_cash_expected = fields.Float("Expected Cash at Closing", readonly=True, copy=False)
+
+    def _algharb_orders(self):
+        return self.order_ids.filtered(lambda o: o.state in ("paid", "done", "invoiced"))
+
+    def _algharb_cash_expected(self):
+        """Opening cash plus cash takings and cash in/out: Odoo's own expected balance while open."""
+        self.ensure_one()
+        if self.state == "closed" and self.algharb_cash_expected:
+            return self.currency_id.round(self.algharb_cash_expected)
+        return self.currency_id.round(self.cash_register_balance_end)
+
+    def _algharb_summary(self):
+        self.ensure_one()
+        orders = self._algharb_orders()
+        return {
+            "id": self.id,
+            "name": self.name,
+            "register": self.config_id.name,
+            "register_id": self.config_id.id,
+            "state": "open" if self.state == "opened" else self.state,
+            "user": self.user_id.name,
+            "start": _dt(self.start_at),
+            "stop": _dt(self.stop_at),
+            "orders": len(orders),
+            "total": self.currency_id.round(sum(orders.mapped("amount_total"))),
+            "currency": self.currency_id.name,
+        }
+
+    def _algharb_open(self):
+        self.ensure_one()
+        self.config_id._algharb_check_user()
+        if self.config_id.company_id != self.env.company:
+            raise UserError(self.env._("This till is not one of the company's."))
+        if self.state != "opened":
+            raise UserError(self.env._("This session is not open: open the till first."))
+
+    def _algharb_price(self, product):
+        """Unit price before discount, VAT included, and the VAT rate, as the till shows them."""
+        config = self.config_id
+        price = config.pricelist_id._get_product_price(product, 1.0) if config.pricelist_id else product.lst_price
+        taxes = product.taxes_id.filtered(lambda t: t.company_id == self.company_id)
+        res = taxes.compute_all(price, self.currency_id, 1.0, product=product)
+        rate = sum(t.amount for t in taxes if t.amount_type == "percent") / 100.0 if taxes else 0.0
+        return price, res["total_included"], rate, taxes
+
+    def algharb_pos_catalog(self, query="", limit=24):
+        """Products the till can sell, searched by name, internal reference or barcode."""
+        self.ensure_one()
+        self._algharb_open()
+        query = (query or "").strip()[:100]
+        domain = [("sale_ok", "=", True), ("company_id", "in", (False, self.company_id.id))]
+        if query:
+            domain += ["|", "|", ("name", "ilike", query), ("default_code", "ilike", query), ("barcode", "=", query)]
+        # Technical products: the frontend's free-text line, Odoo's tips and down payments.
+        hidden = [self.env["ir.model.data"]._xmlid_to_res_id(x, raise_if_not_found=False) for x in HIDDEN_PRODUCTS]
+        hidden = [i for i in hidden if i]
+        if hidden:
+            domain.append(("id", "not in", hidden))
+        limit = min(max(int(limit or 24), 1), 60)
+        products = self.env["product.product"].search(domain, order="name", limit=limit)
+        warehouse = self.config_id.picking_type_id.warehouse_id
+        stock = products.with_context(warehouse_id=warehouse.id) if warehouse else products
+        qty = {p.id: p.qty_available for p in stock}
+        rows = []
+        for product in products:
+            _price, incl, rate, _taxes = self._algharb_price(product)
+            rows.append({
+                "id": product.id, "name": product.name, "code": product.default_code or "",
+                "barcode": product.barcode or "", "price": self.currency_id.round(incl), "vat": rate,
+                "uom": product.uom_id.name, "qty": qty[product.id] if product.is_storable else None,
+                "tracking": product.tracking,
+            })
+        return rows
+
+    def algharb_pos_sell(self, lines, payments, partner_id=False):
+        """Records a paid sale: Odoo's pos.order, its payments (change given back in cash) and its stock move.
+
+        lines: [{"product_id", "qty", "discount" (percent)}]; payments: [{"method_id", "amount"}].
+        Returns the receipt.
+        """
+        self.ensure_one()
+        self._algharb_open()
+        if not lines:
+            raise UserError(self.env._("Add at least one product."))
+        Product = self.env["product.product"]
+        order_lines = []
+        for line in lines[:200]:
+            product = Product.browse(int(line.get("product_id") or 0)).exists()
+            if not product or not product.sale_ok or product.company_id not in (self.company_id, self.env["res.company"]):
+                raise UserError(self.env._("A product cannot be sold here. Reload the till."))
+            try:
+                qty = float(line.get("qty") or 0)
+                discount = float(line.get("discount") or 0)
+            except (TypeError, ValueError):
+                qty, discount = 0, -1
+            if qty <= 0:
+                raise UserError(self.env._("Enter a positive quantity for %s.", product.display_name))
+            if not 0 <= discount <= 100:
+                raise UserError(self.env._("The discount is between 0 and 100%."))
+            if product.tracking == "serial" and qty != int(qty):
+                raise UserError(self.env._("%s is sold by whole units.", product.display_name))
+            price, _incl, _rate, taxes = self._algharb_price(product)
+            order_lines.append((0, 0, {
+                "product_id": product.id, "qty": qty, "discount": discount, "price_unit": price,
+                "price_subtotal": price * qty, "price_subtotal_incl": 0, "tax_ids": [(6, 0, taxes.ids)],
+            }))
+        partner = self.env["res.partner"].browse(int(partner_id)).exists() if partner_id else self.env["res.partner"]
+        order = self.env["pos.order"].create({
+            "session_id": self.id,
+            "company_id": self.company_id.id,
+            "partner_id": partner.id or False,
+            "amount_total": 0, "amount_paid": 0, "amount_tax": 0, "amount_return": 0,
+            "lines": order_lines,
+        })
+        order.lines._onchange_amount_line_all()
+        order._compute_prices()
+        total = order.amount_total
+        methods = self.config_id._algharb_methods()
+        currency = self.currency_id
+        given, cash_given = 0.0, 0.0
+        entries = []
+        for pay in payments or []:
+            method = methods.filtered(lambda m: m.id == int(pay.get("method_id") or 0))
+            if not method:
+                raise UserError(self.env._("Choose a payment method of this till."))
+            try:
+                amount = currency.round(float(pay.get("amount") or 0))
+            except (TypeError, ValueError):
+                amount = 0
+            if amount <= 0:
+                continue
+            entries.append((method, amount))
+            given += amount
+            if method.type == "cash":
+                cash_given += amount
+        change = currency.round(given - total)
+        if float_compare(change, 0, precision_rounding=currency.rounding) < 0:
+            raise UserError(self.env._("The payments do not cover the total."))
+        if float_compare(change, cash_given, precision_rounding=currency.rounding) > 0:
+            raise UserError(self.env._("Only cash can give change: card payments cannot exceed the total."))
+        for method, amount in entries:
+            order.add_payment({"pos_order_id": order.id, "amount": amount, "payment_method_id": method.id,
+                               "payment_date": fields.Datetime.now()})
+        if not float_is_zero(change, precision_rounding=currency.rounding):
+            cash = methods.filtered(lambda m: m.type == "cash")[:1]
+            order.add_payment({"pos_order_id": order.id, "amount": -change, "payment_method_id": cash.id,
+                               "payment_date": fields.Datetime.now(), "is_change": True, "name": self.env._("return")})
+            order.amount_return = change
+        order._process_saved_order(False)
+        return order.algharb_pos_ticket()
+
+    def algharb_pos_session_detail(self):
+        """The session as the Z report shows it: sales, payments per method, VAT per rate, cash to count."""
+        self.ensure_one()
+        self.config_id._algharb_check_user()
+        if self.config_id.company_id != self.env.company:
+            raise UserError(self.env._("This till is not one of the company's."))
+        orders = self._algharb_orders()
+        currency = self.currency_id
+        methods = {}
+        for payment in orders.payment_ids:
+            key = payment.payment_method_id
+            row = methods.setdefault(key.id, {"id": key.id, "name": key.name, "type": key.type, "amount": 0.0, "count": 0})
+            row["amount"] += payment.amount
+            row["count"] += 0 if payment.is_change else 1
+        for row in methods.values():
+            row["amount"] = currency.round(row["amount"])
+        result = {
+            **self._algharb_summary(),
+            "taxes": orders._algharb_tax_rows(),
+            "untaxed": currency.round(sum(orders.mapped("amount_total")) - sum(orders.mapped("amount_tax"))),
+            "tax": currency.round(sum(orders.mapped("amount_tax"))),
+            "methods": sorted(methods.values(), key=lambda r: (r["type"] != "cash", r["name"])),
+            "opening_cash": currency.round(self.cash_register_balance_start),
+            "cash_expected": self._algharb_cash_expected(),
+            "cash_counted": currency.round(self.cash_register_balance_end_real) if self.state == "closed" else False,
+            "cash_difference": currency.round(self.cash_register_balance_end_real - self._algharb_cash_expected())
+            if self.state == "closed" else False,
+            "company": self.company_id.name,
+            "warehouse": self.config_id.picking_type_id.warehouse_id.name or "",
+            "register_methods": [{"id": m.id, "name": m.name, "type": m.type} for m in self.config_id._algharb_methods()],
+            "list": [{
+                "id": o.id, "name": o.pos_reference or o.name, "date": _dt(o.date_order), "total": o.amount_total,
+                "methods": ", ".join(o.payment_ids.filtered(lambda p: not p.is_change).payment_method_id.mapped("name")),
+            } for o in orders.sorted("date_order", reverse=True)],
+        }
+        return result
+
+    def algharb_pos_close(self, counted_cash, notes=""):
+        """Closes the session with the cash counted in the drawer: Odoo posts the sales, payments and any
+        cash difference, and the session's stock moves."""
+        self.ensure_one()
+        self._algharb_open()
+        try:
+            counted = float(counted_cash)
+        except (TypeError, ValueError):
+            counted = -1
+        if counted < 0:
+            raise UserError(self.env._("Enter the cash counted in the drawer."))
+        self.algharb_cash_expected = self._algharb_cash_expected()
+        result = self.post_closing_cash_details(counted)
+        if result.get("successful"):
+            self.update_closing_control_state_session((notes or "")[:500])
+            result = self.close_session_from_ui()
+        if not result.get("successful"):
+            raise UserError(result.get("message") or self.env._("Odoo could not close the session."))
+        return self.algharb_pos_session_detail()
+
+    @api.model
+    def algharb_pos_sessions(self, offset=0, limit=20):
+        """Sessions of the company's tills, latest first."""
+        self.env["pos.config"]._algharb_check_user()
+        domain = [("config_id.company_id", "=", self.env.company.id)]
+        offset, limit = max(int(offset or 0), 0), min(max(int(limit or 20), 1), 100)
+        sessions = self.search(domain, order="start_at desc, id desc", offset=offset, limit=limit)
+        return {"rows": [s._algharb_summary() for s in sessions], "total": self.search_count(domain)}
