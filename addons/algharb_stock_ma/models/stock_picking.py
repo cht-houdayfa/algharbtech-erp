@@ -7,7 +7,8 @@ from odoo.fields import Domain
 
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-KINDS = ("incoming", "outgoing")
+KINDS = ("incoming", "outgoing", "internal")
+PARTNER_KINDS = ("incoming", "outgoing")  # internal transfers have no partner, return or credit note
 STATUSES = ("todo", "done", "all")
 OPEN = ("draft", "waiting", "confirmed", "assigned")
 
@@ -63,12 +64,14 @@ class StockPicking(models.Model):
             "backorder_of": self.backorder_id and {"id": self.backorder_id.id, "name": self.backorder_id.name} or False,
             "return_of": self.return_id and {"id": self.return_id.id, "name": self.return_id.name} or False,
             "line_count": len(self.move_ids.filtered(lambda m: m.state != "cancel")),
+            "warehouse": self.picking_type_id.warehouse_id.name or False,
+            "to_warehouse": self.location_dest_id.warehouse_id.name or False,
         }
 
     @api.model
     def algharb_operations(self, kind="incoming", status="todo", query="", offset=0, limit=20):
-        """Receipts or deliveries of the company: to do (not validated), done, or all; searched by
-        number, origin (order) or partner; plus how many of each kind are waiting."""
+        """Receipts, deliveries or transfers between warehouses of the company: to do (not validated),
+        done, or all; searched by number, origin (order) or partner; plus how many of each are waiting."""
         kind = kind if kind in KINDS else "incoming"
         status = status if status in STATUSES else "todo"
         offset, limit = max(int(offset or 0), 0), min(max(int(limit or 20), 1), 100)
@@ -85,7 +88,7 @@ class StockPicking(models.Model):
     def algharb_picking_detail(self):
         self.ensure_one()
         if self.picking_type_code not in KINDS:
-            raise UserError(self.env._("Only receipts and deliveries are handled here."))
+            raise UserError(self.env._("Only receipts, deliveries and transfers are handled here."))
         done = self.state == "done"
         row = self._algharb_row()
         row.update({
@@ -109,7 +112,7 @@ class StockPicking(models.Model):
                 "lots": [{"lot_id": ml.lot_id.id, "name": ml.lot_id.name or ml.lot_name, "qty": ml.quantity,
                           "expiry": _dt(ml.lot_id.expiration_date)}
                          for ml in m.move_line_ids if done and (ml.lot_id or ml.lot_name)],
-                "available_lots": m._algharb_available_lots() if not done and self.picking_type_code == "outgoing"
+                "available_lots": m._algharb_available_lots() if not done and self.picking_type_code in ("outgoing", "internal")
                 and m.product_id.tracking != "none" else [],
                 "returnable": self._algharb_returnable().get(m.id, 0.0),
                 "returnable_lots": [
@@ -122,7 +125,7 @@ class StockPicking(models.Model):
     def _algharb_check_open(self):
         self.ensure_one()
         if self.picking_type_code not in KINDS:
-            raise UserError(self.env._("Only receipts and deliveries are handled here."))
+            raise UserError(self.env._("Only receipts, deliveries and transfers are handled here."))
         if self.state not in OPEN:
             raise UserError(self.env._("This operation is already validated or cancelled."))
 
@@ -156,7 +159,7 @@ class StockPicking(models.Model):
             raise UserError(self.env._("Enter the quantity of at least one line."))
         if self.state == "draft":
             self.action_confirm()
-        if self.picking_type_code == "outgoing":
+        if self.picking_type_code in ("outgoing", "internal"):
             self.action_assign()
         for move in moves:
             qty = wanted.get(move.id, 0.0)
@@ -228,7 +231,7 @@ class StockPicking(models.Model):
                     raise UserError(self.env._("Lot %s is entered twice.", lot.name))
                 seen.add(lot.id)
                 if not incoming and not self.return_id:
-                    if lot.expiration_date and lot.expiration_date <= fields.Datetime.now():
+                    if self.picking_type_code == "outgoing" and lot.expiration_date and lot.expiration_date <= fields.Datetime.now():
                         raise UserError(self.env._("Lot %(lot)s of %(product)s is expired: it cannot be delivered.",
                                                    lot=lot.name, product=product.display_name))
                     available = sum(q["qty"] for q in move._algharb_available_lots() if q["lot_id"] == lot.id)
@@ -246,11 +249,59 @@ class StockPicking(models.Model):
         self.action_cancel()
         return True
 
+    # -- transfers between warehouses -------------------------------------------------------------------
+    @api.model
+    def algharb_transfer_create(self, from_warehouse_id, to_warehouse_id, lines, note=""):
+        """Creates a transfer of goods from one warehouse's stock to another's (Odoo's internal transfer
+        of the sending warehouse), ready to validate. lines: [{"product_id", "qty"}]. Returns its id."""
+        if not self.env.user.has_group("stock.group_stock_user"):
+            raise UserError(self.env._("Only inventory users can move stock."))
+        Warehouse = self.env["stock.warehouse"]
+        source = Warehouse.browse(int(from_warehouse_id or 0)).exists()
+        dest = Warehouse.browse(int(to_warehouse_id or 0)).exists()
+        company = self.env.company
+        if not source or not dest or source.company_id != company or dest.company_id != company:
+            raise UserError(self.env._("Choose two warehouses of the company."))
+        if source == dest:
+            raise UserError(self.env._("Choose two different warehouses."))
+        moves, seen = [], set()
+        for line in lines or []:
+            try:
+                product_id, qty = int(line.get("product_id") or 0), float(line.get("qty") or 0)
+            except (TypeError, ValueError, AttributeError) as e:
+                raise UserError(self.env._("Quantities must be positive numbers.")) from e
+            if qty < 0:
+                raise UserError(self.env._("Quantities must be positive numbers."))
+            if not qty:
+                continue
+            product = self.env["product.product"].browse(product_id).exists()
+            if not product or not product.is_storable:
+                raise UserError(self.env._("Choose products whose stock is tracked."))
+            if product.id in seen:
+                raise UserError(self.env._("%s is entered twice.", product.display_name))
+            seen.add(product.id)
+            moves.append((0, 0, {
+                "product_id": product.id, "product_uom_qty": qty, "product_uom": product.uom_id.id,
+                "location_id": source.lot_stock_id.id, "location_dest_id": dest.lot_stock_id.id,
+            }))
+        if not moves:
+            raise UserError(self.env._("Enter the quantity of at least one line."))
+        self.env["stock.warehouse"]._algharb_enable_warehouses()
+        ptype = source.int_type_id.with_context(active_test=False)
+        picking = self.create({
+            "picking_type_id": ptype.id, "location_id": source.lot_stock_id.id,
+            "location_dest_id": dest.lot_stock_id.id, "origin": (note or "").strip()[:100] or False,
+            "move_ids": moves,
+        })
+        picking.action_confirm()
+        picking.action_assign()
+        return picking.id
+
     # -- returns ---------------------------------------------------------------------------------------
     def _algharb_returnable(self):
         """{move id: quantity that can still be returned} of a done receipt or delivery."""
         self.ensure_one()
-        if self.state != "done" or self.picking_type_code not in KINDS or self.return_id:
+        if self.state != "done" or self.picking_type_code not in PARTNER_KINDS or self.return_id:
             return {}  # a return is not returned again here
         result = {}
         for move in self.move_ids.filtered(lambda m: m.state == "done" and m.location_dest_usage != "inventory"):

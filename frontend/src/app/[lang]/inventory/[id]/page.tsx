@@ -63,7 +63,7 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
     [t.lots.trackingLabel, t.lots.tracking[p.tracking]],
     ...(p.use_expiry ? [[t.lots.shelfLife, t.lots.days.replace("{days}", String(p.expiry_days))] as [string, React.ReactNode]] : []),
   ];
-  const common = { t, locale, id: p.id, name: p.name };
+  const common = { t, locale, id: p.id, name: p.name, warehouses: p.warehouses.map((w) => ({ id: w.id, name: w.name })), warehouseLabel: dict.warehouses.warehouse };
 
   return (
     <div className="grid gap-6 xl:grid-cols-3">
@@ -85,6 +85,29 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
             ))}
           </dl>
         </Card>
+        {p.warehouses.length > 1 && (
+          <Card>
+            <h2 className="mb-4 font-semibold">{dict.warehouses.stockByWarehouse}</h2>
+            <table className="w-full text-sm">
+              <thead className="text-ink-500">
+                <tr className="border-b border-sand-200">
+                  <th className="py-2 pe-4 text-start font-medium">{dict.warehouses.warehouse}</th>
+                  <th className="py-2 pe-4 text-end font-medium">{t.columns.qty}</th>
+                  <th className="py-2 text-end font-medium">{t.columns.forecast}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.warehouses.map((w) => (
+                  <tr key={w.id} className="border-b border-sand-100 last:border-0">
+                    <td className="py-3 pe-4 font-medium">{w.name} <span className="text-xs font-normal text-ink-500"><bdi dir="ltr">{w.code}</bdi></span></td>
+                    <td className={`py-3 pe-4 text-end font-semibold tabular-nums ${w.qty < 0 ? "text-danger-700" : ""}`}>{formatQty(w.qty, locale)}</td>
+                    <td className="py-3 text-end tabular-nums text-ink-500">{formatQty(w.forecast, locale)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        )}
         {p.tracking !== "none" && (
           <Card>
             <h2 className="mb-4 font-semibold">{t.lots.title}</h2>

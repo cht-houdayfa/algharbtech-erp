@@ -5,8 +5,12 @@ import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 import { parseQty } from "@/lib/stock-query";
+import { parseWarehouseId } from "@/lib/warehouse-query";
 
 export type StockActionState = { error?: string };
+
+/** The warehouse chosen on the form (several warehouses), else the main one (false). */
+const warehouse = (form: FormData) => parseWarehouseId(form.get("warehouse")) ?? false;
 
 async function run(form: FormData, field: string, method: string, arg: string, banner: string): Promise<StockActionState> {
   const lang = String(form.get("lang") ?? "");
@@ -19,7 +23,7 @@ async function run(form: FormData, field: string, method: string, arg: string, b
   const session = await getSession();
   if (!session) redirect(`/${lang}/login`);
   try {
-    await odoo(session.key, "product.product", method, { ids: [id], [arg]: qty }, lang);
+    await odoo(session.key, "product.product", method, { ids: [id], [arg]: qty, warehouse_id: warehouse(form) }, lang);
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }
@@ -44,7 +48,7 @@ export async function countLot(_prev: StockActionState, form: FormData): Promise
   const session = await getSession();
   if (!session) redirect(`/${lang}/login`);
   try {
-    await odoo(session.key, "product.product", "algharb_set_lot_quantity", { ids: [id], lot_name: lot, quantity: qty, expiry }, lang);
+    await odoo(session.key, "product.product", "algharb_set_lot_quantity", { ids: [id], lot_name: lot, quantity: qty, expiry, warehouse_id: warehouse(form) }, lang);
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }

@@ -11,7 +11,14 @@ class ProductProduct(models.Model):
     _inherit = "product.product"
 
     def _algharb_warehouse(self):
-        warehouse = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1)
+        """The warehouse in the context (warehouse_id), else the company's main one."""
+        Warehouse = self.env["stock.warehouse"]
+        wanted = self.env.context.get("warehouse_id")
+        if isinstance(wanted, int):
+            warehouse = Warehouse.search([("id", "=", wanted), ("company_id", "=", self.env.company.id)], limit=1)
+            if warehouse:
+                return warehouse
+        warehouse = Warehouse.search([("company_id", "=", self.env.company.id)], limit=1)
         if not warehouse:
             raise UserError(_("No warehouse is configured for %s.", self.env.company.name))
         return warehouse
@@ -61,14 +68,21 @@ class ProductProduct(models.Model):
         }
 
     @api.model
-    def algharb_stock_list(self, stock_filter="all", query="", offset=0, limit=20):
-        """Tracked products with their stock, filtered (all / low / out) and searched; plus totals."""
+    def algharb_stock_list(self, stock_filter="all", query="", offset=0, limit=20, warehouse_id=False):
+        """Tracked products with their stock, filtered (all / low / out) and searched; plus totals.
+        With a warehouse, quantities and minimums are those of that warehouse."""
+        if warehouse_id:
+            warehouse = self.env["stock.warehouse"].search(
+                [("id", "=", int(warehouse_id)), ("company_id", "=", self.env.company.id)], limit=1)
+            if not warehouse:
+                raise UserError(_("This warehouse is not one of the company's."))
+            self = self.with_context(warehouse_id=warehouse.id)
         stock_filter = stock_filter if stock_filter in STOCK_FILTERS else "all"
         domain = Domain([("is_storable", "=", True), ("type", "=", "consu")])
         query = (query or "").strip()[:100]
         if query:
             domain &= Domain("name", "ilike", query) | Domain("default_code", "ilike", query) | Domain("barcode", "=", query)
-        products = self.search(domain, order="default_code, name, id")
+        products = self.search(domain, order="default_code, name, id").with_context(self.env.context)
         mins = products._algharb_min_qty()
         rows = [p._algharb_row(mins.get(p.id, 0.0)) for p in products]
         totals = {
@@ -111,10 +125,19 @@ class ProductProduct(models.Model):
             "status": lot._algharb_status(now),
         } for lot, qty in sorted(by_lot.items(), key=lambda i: (not i[0].expiration_date, i[0].expiration_date or now, i[0].name))
             if qty > 0]
-        return {**row, "taxes": [t.amount for t in self.taxes_id if t.amount_type == "percent"], "moves": moves, "lots": lots}
+        warehouses = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], order="sequence, id")
+        per_warehouse = [{
+            "id": w.id, "name": w.name, "code": w.code,
+            "qty": self.with_context(warehouse_id=w.id).qty_available,
+            "forecast": self.with_context(warehouse_id=w.id).virtual_available,
+        } for w in warehouses] if len(warehouses) > 1 else []
+        return {**row, "taxes": [t.amount for t in self.taxes_id if t.amount_type == "percent"], "moves": moves, "lots": lots,
+                "warehouses": per_warehouse}
 
-    def algharb_set_quantity(self, quantity):
+    def algharb_set_quantity(self, quantity, warehouse_id=False):
         """Sets the counted quantity in the main warehouse stock location: a standard inventory adjustment."""
+        if warehouse_id:
+            self = self.with_context(warehouse_id=int(warehouse_id))
         self.ensure_one()
         if not self.is_storable:
             raise UserError(_("Stock is not tracked for %s.", self.display_name))
@@ -138,9 +161,11 @@ class ProductProduct(models.Model):
         quant._apply_inventory()
         return self.qty_available
 
-    def algharb_set_lot_quantity(self, lot_name, quantity, expiry=""):
+    def algharb_set_lot_quantity(self, lot_name, quantity, expiry="", warehouse_id=False):
         """Sets the counted quantity of one lot or serial number in the main warehouse (an inventory
         adjustment by lot); a new lot is created with its expiry date."""
+        if warehouse_id:
+            self = self.with_context(warehouse_id=int(warehouse_id))
         self.ensure_one()
         if self.tracking == "none":
             raise UserError(_("%s is not tracked by lot or serial number.", self.display_name))
@@ -177,8 +202,10 @@ class ProductProduct(models.Model):
         quant._apply_inventory()
         return lot.id
 
-    def algharb_set_min_qty(self, min_qty):
+    def algharb_set_min_qty(self, min_qty, warehouse_id=False):
         """Sets (or removes, with 0) the minimum quantity of the main warehouse: a standard reordering rule."""
+        if warehouse_id:
+            self = self.with_context(warehouse_id=int(warehouse_id))
         self.ensure_one()
         min_qty = max(float(min_qty or 0), 0.0)
         warehouse = self._algharb_warehouse()
@@ -199,10 +226,14 @@ class ProductProduct(models.Model):
     @api.model
     def _algharb_enable_lots(self):
         """Turns on lots and serial numbers for all users (the Inventory setting), once."""
-        group = self.env.ref("stock.group_production_lot")
-        user_group = self.env.ref("base.group_user")
-        if group not in user_group.implied_ids:
-            user_group.sudo().write({"implied_ids": [(4, group.id)]})
+        user_group = self.env.ref("base.group_user").sudo()
+        # Lots, and lots with their expiry dates on delivery slips and invoices.
+        xmlids = ("stock.group_production_lot", "stock.group_lot_on_delivery_slip",
+                  "product_expiry.group_expiry_date_on_delivery_slip", "sale_stock.group_lot_on_invoice")
+        groups = [self.env.ref(x, raise_if_not_found=False) for x in xmlids]
+        added = [(4, g.id) for g in groups if g and g not in user_group.implied_ids]
+        if added:
+            user_group.write({"implied_ids": added})
 
     @api.model
     def algharb_create_stock_product(self, vals):

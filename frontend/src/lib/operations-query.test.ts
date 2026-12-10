@@ -13,6 +13,7 @@ describe("receipts and deliveries", () => {
     expect(parseStatus("x")).toBe("todo");
     expect(operationsPath("incoming")).toBe("/inventory/receipts");
     expect(operationsPath("outgoing")).toBe("/inventory/deliveries");
+    expect(operationsPath("internal")).toBe("/inventory/transfers");
   });
   it("reads quantities", () => {
     expect(parseQty("1 200,5")).toBe(1200.5);

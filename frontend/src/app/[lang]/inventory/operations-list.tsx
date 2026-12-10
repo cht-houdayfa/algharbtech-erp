@@ -22,7 +22,7 @@ function href(base: string, status: string, q: string, page = 1) {
   return s ? `${base}?${s}` : base;
 }
 
-/** List of receipts or deliveries: to do, done or all, searched by number, order or partner. */
+/** List of receipts, deliveries or transfers: to do, done or all, searched by number, order or partner. */
 export async function OperationsList({ dict, locale, kind, searchParams }: { dict: Dictionary; locale: Locale; kind: OperationKind; searchParams: Search }) {
   const t = dict.operations;
   const sp = await searchParams;
@@ -73,7 +73,7 @@ export async function OperationsList({ dict, locale, kind, searchParams }: { dic
               <tr className="border-b border-sand-200">
                 <th className="py-2 pe-4 text-start font-medium">{t.number}</th>
                 <th className="py-2 pe-4 text-start font-medium">{k.partner}</th>
-                <th className="py-2 pe-4 text-start font-medium">{t.origin}</th>
+                <th className="py-2 pe-4 text-start font-medium">{kind === "internal" ? dict.warehouses.note : t.origin}</th>
                 <th className="py-2 pe-4 text-start font-medium">{status === "done" ? t.doneAt : t.scheduled}</th>
                 <th className="py-2 pe-4 text-end font-medium">{t.lines}</th>
                 <th className="py-2 text-start font-medium">{t.status}</th>
@@ -89,7 +89,9 @@ export async function OperationsList({ dict, locale, kind, searchParams }: { dic
                       {r.backorder_of && <span className="block text-xs text-ink-500">{t.backorderOf.replace("{name}", r.backorder_of.name)}</span>}
                       {r.return_of && <span className="block text-xs text-warning-700">{t.returnOf.replace("{name}", r.return_of.name)}</span>}
                     </td>
-                    <td className="py-3 pe-4">{r.partner || "—"}</td>
+                    <td className="py-3 pe-4">
+                      {kind === "internal" ? <>{r.warehouse || "—"} <span aria-hidden>→</span> {r.to_warehouse || "—"}</> : r.partner || "—"}
+                    </td>
                     <td className="py-3 pe-4"><bdi>{r.origin || "—"}</bdi></td>
                     <td className="whitespace-nowrap py-3 pe-4">{when ? formatDate(when.slice(0, 10), locale) : "—"}</td>
                     <td className="py-3 pe-4 text-end tabular-nums">{r.line_count}</td>

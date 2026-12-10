@@ -20,16 +20,17 @@ export type LotList = { source: "odoo" | "demo"; rows: LotRow[]; total: number; 
 export type StockTotals = { count: number; value: number; low: number; out: number };
 export type StockList = { source: "odoo" | "demo"; rows: StockRow[]; total: number; totals: StockTotals };
 export type StockMove = { date: string; reference: string; kind: "in" | "out" | "inventory" | "internal"; qty: number; from: string; to: string };
-export type StockDetail = StockRow & { source: "odoo" | "demo"; taxes: number[]; moves: StockMove[]; lots: ProductLot[] };
+export type WarehouseStock = { id: number; name: string; code: string; qty: number; forecast: number };
+export type StockDetail = StockRow & { source: "odoo" | "demo"; taxes: number[]; moves: StockMove[]; lots: ProductLot[]; warehouses: WarehouseStock[] };
 
 const MODEL = "product.product";
 
 export async function listStock(
-  locale: Locale, key: string | null, filter: StockFilter, query: string, page: number,
+  locale: Locale, key: string | null, filter: StockFilter, query: string, page: number, warehouse: number | null = null,
 ): Promise<StockList> {
   if (!odooConfigured() || !key) return demoList(filter, query, page);
   const data = await odoo<Omit<StockList, "source">>(key, MODEL, "algharb_stock_list", {
-    stock_filter: filter, query, offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE,
+    stock_filter: filter, query, offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE, warehouse_id: warehouse ?? false,
   }, locale);
   return { source: "odoo", ...data };
 }
@@ -37,7 +38,7 @@ export async function listStock(
 export async function getStockProduct(locale: Locale, key: string | null, id: number): Promise<StockDetail | null> {
   if (!odooConfigured() || !key) {
     const row = DEMO.find((r) => r.id === id);
-    return row ? { ...row, source: "demo", taxes: [20], lots: [], moves: [
+    return row ? { ...row, source: "demo", taxes: [20], lots: [], warehouses: [], moves: [
       { date: "2026-12-01 09:00:00", reference: "Quantité mise à jour", kind: "inventory", qty: row.qty, from: "Virtual Locations/Inventory adjustment", to: "WH/Stock" },
     ] } : null;
   }

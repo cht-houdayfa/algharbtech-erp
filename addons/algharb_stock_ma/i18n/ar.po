@@ -20,6 +20,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__display_name
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__display_name
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -40,6 +41,7 @@ msgstr "أدخل كمية سطر واحد على الأقل."
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__id
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_warehouse__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -60,12 +62,6 @@ msgstr "لا يعدّل المخزون إلا مستخدمو المخزون."
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "Only inventory users can cancel an operation."
 msgstr "يمكن لمستخدمي المخزون فقط إلغاء عملية."
-
-#. module: algharb_stock_ma
-#. odoo-python
-#: code:addons/algharb_stock_ma/models/stock_picking.py:0
-msgid "Only receipts and deliveries are handled here."
-msgstr "تُعالج هنا الاستلامات والتسليمات فقط."
 
 #. module: algharb_stock_ma
 #: model:ir.model,name:algharb_stock_ma.model_product_product
@@ -257,6 +253,80 @@ msgstr "هذه الحصة ليست من %s."
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "This lot is not part of the line."
 msgstr "هذه الحصة ليست ضمن السطر."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "%s is entered twice."
+msgstr "أُدخل %s مرتين."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "A warehouse with this name or code already exists."
+msgstr "يوجد مستودع بهذا الاسم أو الرمز."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose products whose stock is tracked."
+msgstr "اختر منتجات يُتتبَّع مخزونها."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose two different warehouses."
+msgstr "اختر مستودعين مختلفين."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose two warehouses of the company."
+msgstr "اختر مستودعين تابعين للشركة."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Enter the warehouse name."
+msgstr "أدخل اسم المستودع."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Only inventory administrators can create a warehouse."
+msgstr "إنشاء المستودعات خاص بمسؤولي المخزون."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only inventory users can move stock."
+msgstr "نقل المخزون خاص بمستخدمي المخزون."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only receipts, deliveries and transfers are handled here."
+msgstr "تُعالج هنا الاستلامات والتسليمات والتحويلات فقط."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "The short code has 1 to 5 letters or digits."
+msgstr "الرمز المختصر من 1 إلى 5 حروف أو أرقام."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "This warehouse is not one of the company's."
+msgstr "هذا المستودع لا يتبع الشركة."
+
+#. module: algharb_stock_ma
+#: model:ir.model,name:algharb_stock_ma.model_stock_warehouse
+msgid "Warehouse"
+msgstr "مستودع"
+
+#~ msgid "Only receipts and deliveries are handled here."
+#~ msgstr "تُعالج هنا الاستلامات والتسليمات فقط."
 
 #~ msgid "Products tracked by lot or serial number are validated in Odoo."
 #~ msgstr ""

@@ -6,6 +6,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { invoiceCurrencies } from "@/lib/currency";
 import { odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
+import { warehouseOptions } from "@/lib/warehouses";
 import { InvoiceForm } from "../../invoices/new/invoice-form";
 import { createQuote } from "./actions";
 
@@ -30,7 +31,8 @@ async function DatedForm({ dict, locale, searchParams }: { dict: Dictionary; loc
   // A quotation made from an opportunity: its company is prefilled and the quotation is tied back to it.
   const opportunity = /^\d{1,9}$/.test(str(sp.opportunity, 9)) ? str(sp.opportunity, 9) : "";
   const session = odooConfigured() ? await requireSession(locale) : null;
-  const currencies = await invoiceCurrencies(locale, session?.key ?? null);
+  const [currencies, warehouses] = await Promise.all([
+    invoiceCurrencies(locale, session?.key ?? null), warehouseOptions(locale, session?.key ?? null)]);
   const now = new Date();
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   const validity = new Date(now);
@@ -40,6 +42,6 @@ async function DatedForm({ dict, locale, searchParams }: { dict: Dictionary; loc
     <InvoiceForm t={dict.invoice} locale={locale} currencies={currencies} today={iso(now)} due={iso(validity)} action={createQuote}
       labels={{ validate: s.saveConfirm, save: s.save, date: s.date, dueDate: s.validity, errors: s.errors }}
       initial={{ customer: str(sp.customer, 200), ice: /^\d{15}$/.test(str(sp.ice, 15)) ? str(sp.ice, 15) : "" }}
-      hidden={opportunity ? { opportunity } : undefined} />
+      hidden={opportunity ? { opportunity } : undefined} warehouses={{ label: dict.warehouses.deliverFrom, options: warehouses }} />
   );
 }
