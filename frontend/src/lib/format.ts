@@ -43,3 +43,8 @@ export function formatDateTime(datetime: string, locale: Locale) {
     dateStyle: "medium", timeStyle: "short", numberingSystem: "latn", timeZone: "Africa/Casablanca",
   }).format(new Date(`${datetime.replace(" ", "T")}Z`));
 }
+
+/** A share as a percentage with one decimal, e.g. 39,3 %. */
+export function formatPercent(share: number, locale: Locale) {
+  return new Intl.NumberFormat(localeMeta[locale].intl, { style: "percent", maximumFractionDigits: 1, numberingSystem: "latn" }).format(share);
+}
