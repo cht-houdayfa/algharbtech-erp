@@ -1,6 +1,6 @@
 // Receipts and deliveries (pure helpers, tested without Odoo).
 
-export const OPERATION_KINDS = ["incoming", "outgoing"] as const;
+export const OPERATION_KINDS = ["incoming", "outgoing", "internal"] as const;
 export type OperationKind = (typeof OPERATION_KINDS)[number];
 export const OPERATION_STATUSES = ["todo", "done", "all"] as const;
 export type OperationStatus = (typeof OPERATION_STATUSES)[number];
@@ -10,7 +10,8 @@ export function parseStatus(value: unknown): OperationStatus {
 }
 
 /** Route of the list of a kind of operation. */
-export const operationsPath = (kind: OperationKind) => (kind === "incoming" ? "/inventory/receipts" : "/inventory/deliveries");
+export const operationsPath = (kind: OperationKind) =>
+  kind === "incoming" ? "/inventory/receipts" : kind === "outgoing" ? "/inventory/deliveries" : "/inventory/transfers";
 
 /** A quantity typed with a comma or a point; empty is 0. Null if invalid. */
 export function parseQty(value: unknown): number | null {

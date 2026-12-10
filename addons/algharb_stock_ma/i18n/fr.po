@@ -20,6 +20,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__display_name
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__display_name
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -40,6 +41,7 @@ msgstr "Saisissez la quantité d'au moins une ligne."
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_lot__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_move__id
 #: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_picking__id
+#: model:ir.model.fields,field_description:algharb_stock_ma.field_stock_warehouse__id
 msgid "ID"
 msgstr "ID"
 
@@ -60,12 +62,6 @@ msgstr "Seuls les utilisateurs de l'inventaire peuvent ajuster le stock."
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "Only inventory users can cancel an operation."
 msgstr "Seuls les utilisateurs Stock peuvent annuler une opération."
-
-#. module: algharb_stock_ma
-#. odoo-python
-#: code:addons/algharb_stock_ma/models/stock_picking.py:0
-msgid "Only receipts and deliveries are handled here."
-msgstr "Seules les réceptions et les livraisons sont traitées ici."
 
 #. module: algharb_stock_ma
 #: model:ir.model,name:algharb_stock_ma.model_product_product
@@ -260,6 +256,80 @@ msgstr "Ce lot n'est pas un lot de %s."
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "This lot is not part of the line."
 msgstr "Ce lot ne fait pas partie de la ligne."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "%s is entered twice."
+msgstr "%s est saisi deux fois."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "A warehouse with this name or code already exists."
+msgstr "Un entrepôt avec ce nom ou ce code existe déjà."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose products whose stock is tracked."
+msgstr "Choisissez des produits dont le stock est suivi."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose two different warehouses."
+msgstr "Choisissez deux entrepôts différents."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Choose two warehouses of the company."
+msgstr "Choisissez deux entrepôts de l'entreprise."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Enter the warehouse name."
+msgstr "Saisissez le nom de l'entrepôt."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Only inventory administrators can create a warehouse."
+msgstr "Seuls les administrateurs du stock peuvent créer un entrepôt."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only inventory users can move stock."
+msgstr "Seuls les utilisateurs du stock peuvent déplacer du stock."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_picking.py:0
+msgid "Only receipts, deliveries and transfers are handled here."
+msgstr "Seuls les réceptions, livraisons et transferts sont traités ici."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "The short code has 1 to 5 letters or digits."
+msgstr "Le code court comporte 1 à 5 lettres ou chiffres."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "This warehouse is not one of the company's."
+msgstr "Cet entrepôt n'appartient pas à l'entreprise."
+
+#. module: algharb_stock_ma
+#: model:ir.model,name:algharb_stock_ma.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Entrepôt"
+
+#~ msgid "Only receipts and deliveries are handled here."
+#~ msgstr "Seules les réceptions et les livraisons sont traitées ici."
 
 #~ msgid "Products tracked by lot or serial number are validated in Odoo."
 #~ msgstr "Les articles suivis par lot ou numéro de série se valident dans Odoo."

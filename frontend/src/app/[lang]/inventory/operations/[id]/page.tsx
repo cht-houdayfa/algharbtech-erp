@@ -29,6 +29,7 @@ export default async function OperationPage({ params }: { params: Params }) {
 
 async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Locale; params: Params }) {
   const t = dict.operations;
+  const w = dict.warehouses;
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
   const session = odooConfigured() ? await requireSession(locale) : null;
@@ -49,7 +50,7 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <InventoryTabs dict={dict} locale={locale} active={op.kind === "incoming" ? "receipts" : "deliveries"} />
+        <InventoryTabs dict={dict} locale={locale} active={op.kind === "incoming" ? "receipts" : op.kind === "outgoing" ? "deliveries" : "transfers"} />
         <Link href={`/${locale}${operationsPath(op.kind)}`} className="text-sm text-brand-700 hover:underline">{k.back}</Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold"><bdi>{op.name}</bdi></h1>
@@ -111,8 +112,18 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
         <div className="flex flex-col gap-6">
           <Card>
             <dl className="flex flex-col gap-3 text-sm">
-              <div className="flex justify-between gap-3"><dt className="text-ink-500">{op.return_of ? t.partner : k.partner}</dt><dd className="text-end font-medium">{op.partner || "—"}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-ink-500">{t.origin}</dt><dd className="font-medium"><bdi>{op.origin || "—"}</bdi></dd></div>
+              {op.kind === "internal" ? (
+                <>
+                  <div className="flex justify-between gap-3"><dt className="text-ink-500">{t.fromWarehouse}</dt><dd className="text-end font-medium">{op.warehouse || "—"}</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-ink-500">{t.toWarehouse}</dt><dd className="text-end font-medium">{op.to_warehouse || "—"}</dd></div>
+                </>
+              ) : (
+                <div className="flex justify-between gap-3"><dt className="text-ink-500">{op.return_of ? t.partner : k.partner}</dt><dd className="text-end font-medium">{op.partner || "—"}</dd></div>
+              )}
+              {op.kind !== "internal" && op.warehouse && (
+                <div className="flex justify-between gap-3"><dt className="text-ink-500">{t.warehouse}</dt><dd className="text-end font-medium">{op.warehouse}</dd></div>
+              )}
+              <div className="flex justify-between gap-3"><dt className="text-ink-500">{op.kind === "internal" ? w.note : t.origin}</dt><dd className="font-medium"><bdi>{op.origin || "—"}</bdi></dd></div>
               <div className="flex justify-between gap-3">
                 <dt className="text-ink-500">{op.state === "done" ? t.doneAt : t.scheduled}</dt>
                 <dd className="font-medium">{when ? formatDate(when.slice(0, 10), locale) : "—"}</dd>

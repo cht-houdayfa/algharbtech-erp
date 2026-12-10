@@ -7,9 +7,21 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { adjustQuantity, countLot, setMinimum, type StockActionState } from "./actions";
 
 type T = Dictionary["stock"];
-type Props = { t: T; locale: Locale; id: number; name: string; value: number };
+type Props = { t: T; locale: Locale; id: number; name: string; value: number; warehouses?: { id: number; name: string }[]; warehouseLabel?: string };
 
-function QtyForm({ t, locale, id, name, value, action: submit, field, label, button, busy, help }: Props & {
+/** The warehouse the count or minimum is for, when the company has several. */
+function WarehouseSelect({ warehouses, label }: { warehouses?: { id: number; name: string }[]; label?: string }) {
+  if (!warehouses || warehouses.length < 2) return null;
+  return (
+    <Field label={label ?? ""}>
+      <select name="warehouse" defaultValue={warehouses[0].id} className={inputClass}>
+        {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+      </select>
+    </Field>
+  );
+}
+
+function QtyForm({ t, locale, id, name, value, action: submit, field, label, button, busy, help, warehouses, warehouseLabel }: Props & {
   action: (s: StockActionState, f: FormData) => Promise<StockActionState>;
   field: string; label: string; button: string; busy: string; help?: string;
 }) {
@@ -20,6 +32,7 @@ function QtyForm({ t, locale, id, name, value, action: submit, field, label, but
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="name" value={name} />
+      <WarehouseSelect warehouses={warehouses} label={warehouseLabel} />
       <Field label={label} help={help}>
         <input name={field} type="number" min={0} step="any" required defaultValue={value} dir="ltr" className={inputClass} />
       </Field>
@@ -39,7 +52,9 @@ export function AdjustForm(props: Props) {
 }
 
 /** Counted quantity of one lot or serial number (a new one is created, with its expiry date). */
-export function LotCountForm({ t, locale, id, name, useExpiry, serial }: { t: T; locale: Locale; id: number; name: string; useExpiry: boolean; serial: boolean }) {
+export function LotCountForm({ t, locale, id, name, useExpiry, serial, warehouses, warehouseLabel }: {
+  t: T; locale: Locale; id: number; name: string; useExpiry: boolean; serial: boolean; warehouses?: { id: number; name: string }[]; warehouseLabel?: string;
+}) {
   const [state, action, pending] = useActionState<StockActionState, FormData>(countLot, {});
   const known = t.errors as Record<string, string>;
   return (
@@ -47,6 +62,7 @@ export function LotCountForm({ t, locale, id, name, useExpiry, serial }: { t: T;
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="name" value={name} />
+      <WarehouseSelect warehouses={warehouses} label={warehouseLabel} />
       <Field label={serial ? t.lots.serial : t.lots.lot}><input name="lot" required maxLength={64} dir="ltr" className={inputClass} /></Field>
       <Field label={t.countedQty}><input name="qty" type="number" min={0} max={serial ? 1 : undefined} step="any" required defaultValue={serial ? 1 : 0} dir="ltr" className={inputClass} /></Field>
       {useExpiry && <Field label={t.lots.expiry} help={t.lots.expiryHelp}><input name="expiry" type="date" dir="ltr" className={inputClass} /></Field>}

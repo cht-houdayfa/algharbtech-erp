@@ -12,6 +12,8 @@ import { OdooError, odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
 import { listStock } from "@/lib/stock";
 import { parseStockFilter, STOCK_FILTERS } from "@/lib/stock-query";
+import { parseWarehouseId } from "@/lib/warehouse-query";
+import { warehouseOptions } from "@/lib/warehouses";
 import { CreatedBanner } from "../created-banner";
 import { StockBadge } from "./stock-badge";
 
@@ -41,10 +43,15 @@ async function StockView({ dict, locale, searchParams }: { dict: Dictionary; loc
   const filter = parseStockFilter(sp.filter);
   const q = typeof sp.q === "string" ? sp.q : "";
   const page = parsePage(sp.page);
+  const warehouse = parseWarehouseId(sp.warehouse);
   const session = odooConfigured() ? await requireSession(locale) : null;
   let data;
+  let warehouses: { id: number; name: string }[] = [];
   try {
-    data = await listStock(locale, session?.key ?? null, filter, q, page);
+    [data, warehouses] = await Promise.all([
+      listStock(locale, session?.key ?? null, filter, q, page, warehouse),
+      warehouseOptions(locale, session?.key ?? null),
+    ]);
   } catch (e) {
     if (e instanceof OdooError && e.status === 401) redirect(`/${locale}/login`);
     if (e instanceof OdooError && e.status === 403) {
@@ -77,14 +84,20 @@ async function StockView({ dict, locale, searchParams }: { dict: Dictionary; loc
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <nav aria-label={t.title} className="flex flex-wrap gap-1 rounded-xl bg-sand-100 p-1 text-sm">
             {STOCK_FILTERS.map((f) => (
-              <Link key={f} href={listHref(base, { filter: f, q })} aria-current={f === filter ? "page" : undefined}
+              <Link key={f} href={withWarehouse(listHref(base, { filter: f, q }), warehouse)} aria-current={f === filter ? "page" : undefined}
                 className={`rounded-lg px-3 py-1.5 ${f === filter ? "bg-white font-semibold shadow-sm" : "text-ink-500 hover:text-ink-900"}`}>
                 {t.filters[f]}
               </Link>
             ))}
           </nav>
-          <form action={base} className="flex gap-2">
+          <form action={base} className="flex flex-wrap gap-2">
             {filter !== "all" && <input type="hidden" name="filter" value={filter} />}
+            {warehouses.length > 1 && (
+              <select name="warehouse" defaultValue={warehouse ?? ""} aria-label={dict.warehouses.filter} className={`${inputClass} w-48`}>
+                <option value="">{dict.warehouses.all}</option>
+                {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+              </select>
+            )}
             <input name="q" defaultValue={q} placeholder={t.search} aria-label={t.search} className={`${inputClass} w-64`} />
             <button className="rounded-xl bg-white px-4 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.searchButton}</button>
           </form>
@@ -127,14 +140,18 @@ async function StockView({ dict, locale, searchParams }: { dict: Dictionary; loc
         )}
         {pages > 1 && (
           <nav className="mt-4 flex items-center justify-between text-sm">
-            <PageLink href={page > 1 ? listHref(base, { filter, q, page: page - 1 }) : null} label={t.previous} />
+            <PageLink href={page > 1 ? withWarehouse(listHref(base, { filter, q, page: page - 1 }), warehouse) : null} label={t.previous} />
             <span className="text-ink-500">{t.page.replace("{page}", String(page)).replace("{pages}", String(pages))}</span>
-            <PageLink href={page < pages ? listHref(base, { filter, q, page: page + 1 }) : null} label={t.next} />
+            <PageLink href={page < pages ? withWarehouse(listHref(base, { filter, q, page: page + 1 }), warehouse) : null} label={t.next} />
           </nav>
         )}
       </Card>
     </div>
   );
+}
+
+function withWarehouse(href: string, warehouse: number | null) {
+  return warehouse ? `${href}${href.includes("?") ? "&" : "?"}warehouse=${warehouse}` : href;
 }
 
 function PageLink({ href, label }: { href: string | null; label: string }) {

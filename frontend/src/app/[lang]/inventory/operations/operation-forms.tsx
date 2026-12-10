@@ -46,7 +46,7 @@ function LotEditor({ t, locale, kind, line, rows, setRows, serials, setSerials, 
   picks: Record<number, string>; setPicks: (p: Record<number, string>) => void;
 }) {
   const field = "rounded-xl bg-white px-3 py-2 ring-1 ring-sand-200 focus:outline-none focus:ring-2 focus:ring-brand-500";
-  if (kind === "outgoing") {
+  if (kind !== "incoming") {
     if (!line.available_lots.length) return <p className="text-xs text-danger-700">{t.lots.noneInStock}</p>;
     return (
       <div className="flex flex-col gap-2">
@@ -128,7 +128,7 @@ export function ValidateForm({ t, locale, id, kind, lines }: { t: T; locale: Loc
       Object.entries(fefo(l.available_lots, l.ordered)).map(([lot, q]) => [lot, String(q)]))])));
   const [backorder, setBackorder] = useState(state.values?.backorder !== "0");
   const entries = (l: Line) => {
-    if (kind === "outgoing") {
+    if (kind !== "incoming") {
       return Object.entries(picks[l.move_id] ?? {}).map(([lot, q]) => ({ lot_id: Number(lot), qty: parseQty(q) ?? 0 })).filter((e) => e.qty > 0);
     }
     if (l.tracking === "serial") return serialEntries(serials[l.move_id]?.text ?? "", serials[l.move_id]?.expiry ?? "");
@@ -140,7 +140,8 @@ export function ValidateForm({ t, locale, id, kind, lines }: { t: T; locale: Loc
   const typed = Object.fromEntries(lines.map((l) => [String(l.move_id), lineQty(l)]));
   const rest = remaining(lines, typed);
   const k = t.kinds[kind];
-  const cols = kind === "outgoing" ? 4 : 3;
+  const fromStock = kind !== "incoming";
+  const cols = fromStock ? 4 : 3;
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="lang" value={locale} />
@@ -154,14 +155,14 @@ export function ValidateForm({ t, locale, id, kind, lines }: { t: T; locale: Loc
             <tr className="border-b border-sand-200">
               <th className="py-2 pe-4 text-start font-medium">{t.product}</th>
               <th className="py-2 pe-4 text-end font-medium">{t.expected}</th>
-              {kind === "outgoing" && <th className="py-2 pe-4 text-end font-medium">{t.onHand}</th>}
+              {fromStock && <th className="py-2 pe-4 text-end font-medium">{t.onHand}</th>}
               <th className="py-2 text-end font-medium">{k.qtyNow}</th>
             </tr>
           </thead>
           {lines.map((l) => {
             const isTracked = l.tracking !== "none";
             const invalid = (!isTracked && parseQty(qty[l.move_id]) === null) || state.move === l.move_id;
-            const short = kind === "outgoing" && !isTracked && (parseQty(qty[l.move_id]) ?? 0) > l.available;
+            const short = fromStock && !isTracked && (parseQty(qty[l.move_id]) ?? 0) > l.available;
             return (
               <tbody key={l.move_id} className="border-b border-sand-100 last:border-0">
                 <tr>
@@ -170,7 +171,7 @@ export function ValidateForm({ t, locale, id, kind, lines }: { t: T; locale: Loc
                     {isTracked && <span className="block text-xs text-ink-500">{t.lots.tracking[l.tracking]}</span>}
                   </td>
                   <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatQty(l.ordered, locale)} {l.uom}</bdi></td>
-                  {kind === "outgoing" && (
+                  {fromStock && (
                     <td className={`py-3 pe-4 text-end tabular-nums ${l.available < l.ordered ? "text-danger-700" : ""}`}>{formatQty(l.available, locale)}</td>
                   )}
                   <td className="py-3 text-end">

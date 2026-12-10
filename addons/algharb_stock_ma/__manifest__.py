@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Inventory for the frontend",
-    "version": "19.0.0.4.0",
+    "version": "19.0.0.5.0",
     "summary": "Stock overview, low-stock alerts, quantity adjustment and stock moves for the Algharb frontend",
     "description": """
 Small API over Odoo's own inventory for the Algharb frontend: a product list with quantity on hand,
@@ -9,7 +9,8 @@ quantity (a standard inventory adjustment); the minimum quantity (a standard reo
 latest stock moves of a product; receipts and deliveries to validate in part (with a backorder for
 the rest) or in full, their delivery slip, and returns to suppliers or from customers; products
 tracked by lot or serial number with expiry dates (lots typed on receipts, picked first-to-expire on
-deliveries, expired lots refused), counted lot by lot, and the list of lots in stock with expiry alerts.
+deliveries, expired lots refused), counted lot by lot, and the list of lots in stock with expiry alerts; several warehouses (created
+here), stock per warehouse and transfers between warehouses.
 Everything runs with Odoo's own inventory rights.
 """,
     "category": "Inventory/Inventory",

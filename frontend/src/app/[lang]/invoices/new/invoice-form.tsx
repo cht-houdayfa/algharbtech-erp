@@ -28,7 +28,7 @@ const ABROAD = ["FR", "ES", "BE", "DE", "IT", "NL", "PT", "GB", "CH", "US", "CA"
 export type InvoiceCurrency = { code: string; rate: number | null; date: string | false };
 
 /** Customer invoice and quotation form; with `bill` labels it becomes the vendor bill form. */
-export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill, initial, hidden, currencies, assetCategories }: {
+export function InvoiceForm({ t, locale, today, due, action: submit = createInvoice, labels, bill, initial, hidden, currencies, assetCategories, warehouses }: {
   t: Dictionary["invoice"]; locale: Locale; today: string; due: string; action?: FormAction; labels?: FormLabels;
   bill?: Dictionary["bills"];
   /** Prefilled customer (e.g. a quotation made from an opportunity) and extra hidden fields sent with the form. */
@@ -36,6 +36,8 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
   /** Foreign currencies a customer invoice may be issued in, with their latest Bank Al-Maghrib rate. */
   currencies?: InvoiceCurrency[];
   assetCategories?: BillAssetCategory[];
+  /** Orders: the warehouse that delivers or receives the goods, shown when the company has several. */
+  warehouses?: { label: string; options: { id: number; name: string }[] };
 }) {
   const [currency, setCurrency] = useState("MAD");
   const [country, setCountry] = useState("");
@@ -81,6 +83,13 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
                 <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} className={inputClass}>
                   <option value="">{regions.of("MA")}</option>
                   {ABROAD.map((c) => <option key={c} value={c}>{regions.of(c)}</option>)}
+                </select>
+              </Field>
+            )}
+            {warehouses && warehouses.options.length > 1 && (
+              <Field label={warehouses.label}>
+                <select name="warehouse" defaultValue={warehouses.options[0].id} className={inputClass}>
+                  {warehouses.options.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
                 </select>
               </Field>
             )}

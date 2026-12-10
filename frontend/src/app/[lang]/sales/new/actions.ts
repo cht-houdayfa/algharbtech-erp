@@ -5,6 +5,7 @@ import { isLocale } from "@/i18n/config";
 import { customerId, readDocumentForm, readForeign, saleTaxes } from "@/lib/documents";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
+import { parseWarehouseId } from "@/lib/warehouse-query";
 
 export type QuoteFormState = { error?: string };
 
@@ -36,6 +37,8 @@ export async function createQuote(_prev: QuoteFormState, form: FormData): Promis
         // A day other than today is kept (backdated quotation); today keeps Odoo's own timestamp.
         ...(input.date && input.date !== new Date().toISOString().slice(0, 10) ? { date_order: `${input.date} 08:00:00` } : {}),
         validity_date: input.dueDate || false,
+        // Several warehouses: the one chosen delivers the order (Odoo checks it is the company's).
+        ...(parseWarehouseId(form.get("warehouse")) ? { warehouse_id: parseWarehouseId(form.get("warehouse")) } : {}),
         order_line: input.lines.map((l) => [0, 0, {
           // A picked product (stock is delivered from it); free text uses the generic frontend product.
           product_id: l.productId ?? productId,
