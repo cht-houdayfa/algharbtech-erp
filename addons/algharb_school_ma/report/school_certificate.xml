@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ school certificate -->
+    <record id="action_report_school_certificate" model="ir.actions.report">
+        <field name="name">School Certificate</field>
+        <field name="model">algharb.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_ma.report_school_certificate</field>
+        <field name="report_file">algharb_school_ma.report_school_certificate</field>
+        <field name="print_report_name">'School certificate - %s' % object.name</field>
+    </record>
+
+    <template id="report_school_certificate_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="c" t-value="o._algharb_certificate()"/>
+            <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'" style="font-size: 1.1rem;">
+                <h2 class="text-center mt-4 mb-5">School Certificate</h2>
+                <table class="table table-sm table-borderless mb-4" style="width: auto;">
+                    <tr><td class="px-3"><strong>Pupil</strong></td><td><span t-out="o.name"/><t t-if="o.name_latin"> (<span t-out="o.name_latin" dir="ltr"/>)</t></td></tr>
+                    <tr><td class="px-3"><strong>Massar Code</strong></td><td><span t-out="o.massar_code or '—'" dir="ltr"/></td></tr>
+                    <tr t-if="o.birth_date"><td class="px-3"><strong>Date of Birth</strong></td><td><span t-field="o.birth_date"/></td></tr>
+                    <tr><td class="px-3"><strong>Class</strong></td><td><span t-out="o.class_id.name or '—'" dir="ltr"/> · <span t-out="o.level_id.name or ''"/></td></tr>
+                </table>
+                <p style="line-height: 2;" t-out="c['body']"/>
+                <p style="line-height: 2;" t-out="c['purpose']"/>
+                <p class="mt-4" t-out="c['place']"/>
+                <div class="row mt-5">
+                    <div class="col-6"/>
+                    <div class="col-6 text-center"><strong>The Director</strong><div class="small text-muted">Stamp and Signature</div></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_school_certificate">
+        <t t-call="web.html_container">
+            <t t-set="data_lang" t-value="lang"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="data_lang or o.guardian_id.lang or o.env.lang"/>
+                <t t-call="algharb_school_ma.report_school_certificate_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -9,7 +9,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getSetup, getStudent } from "@/lib/school";
-import { paymentTone } from "@/lib/school-query";
+import { DECISION_TONE, paymentTone } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../../common";
 import { LeaveForm } from "../leave-form";
@@ -111,6 +111,22 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                   <li key={r.term} className="flex items-center justify-between gap-2 py-2 text-sm">
                     <span>{t.grades.terms[r.term]}{r.average !== null && <span className="ms-2 font-semibold tabular-nums"><bdi>{r.average.toFixed(2)} / 20</bdi></span>}</span>
                     <a href={`/${locale}/school/report-card/${s.id}/${r.term}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.grades.reportCard}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+          <Card>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h2 className="font-semibold">{t.yearEnd.history}</h2>
+              {s.class_name && <a href={`/${locale}/school/certificate/${s.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.yearEnd.certificate}</a>}
+            </div>
+            {(s.history ?? []).length === 0 ? <p className="text-sm text-ink-500">{t.yearEnd.noHistory}</p> : (
+              <ul className="divide-y divide-sand-100 text-sm">
+                {s.history.map((h) => (
+                  <li key={h.year_name} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span><bdi className="font-semibold">{h.year_name}</bdi> · <bdi>{h.class_name}</bdi>{h.average !== null && <span className="ms-2 tabular-nums text-ink-500"><bdi>{h.average.toFixed(2)} / 20</bdi>{h.rank && <> · {h.rank}/{h.size}</>}</span>}</span>
+                    <span className="flex items-center gap-1"><Badge tone={DECISION_TONE[h.decision]}>{t.yearEnd.decisions[h.decision]}</Badge>{h.next_class_name && <bdi className="text-xs text-ink-500">→ {h.next_class_name}</bdi>}</span>
                   </li>
                 ))}
               </ul>

@@ -102,8 +102,9 @@ class AlgharbSchoolCharge(models.Model):
             for child in children.sorted(lambda c: (c.enrolment_date, c.id)):
                 level = child.level_id
                 fees = []
-                if level.registration and (child.id, "registration", "registration") not in billed:
-                    fees.append(("registration", level.registration, 0.0))
+                registration = child._algharb_registration_fee(year)
+                if registration and (child.id, "registration", "registration") not in billed:
+                    fees.append(("registration", registration, 0.0))
                 if level.tuition:
                     fees.append(("tuition", level.tuition, float(combined_discount(siblings.get(child.id, 0), child.scholarship))))
                 if child.transport and company.algharb_school_transport_fee:

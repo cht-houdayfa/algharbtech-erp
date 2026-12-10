@@ -48,3 +48,30 @@ class TestGrades(unittest.TestCase):
         self.assertTrue(valid_mark("20"))
         self.assertFalse(valid_mark(21))
         self.assertFalse(valid_mark("x"))
+
+
+class TestYearEndHelpers(unittest.TestCase):
+    def test_yearly_average(self):
+        from ..lib.school import yearly_average
+        self.assertEqual(yearly_average(D("12.50"), D("13.25")), D("12.88"))
+        self.assertEqual(yearly_average(None, 9), D("9.00"))
+        self.assertIsNone(yearly_average(None, None))
+
+    def test_proposed_decision(self):
+        from ..lib.school import proposed_decision
+        self.assertEqual(proposed_decision(D("10.00"), 10, True), "promoted")
+        self.assertEqual(proposed_decision(D("9.99"), 10, True), "repeat")
+        self.assertEqual(proposed_decision(15, 10, False), "graduated")
+        self.assertEqual(proposed_decision(11, 12, False), "repeat")
+        self.assertIsNone(proposed_decision(None, 10, True))
+
+    def test_pick_class(self):
+        from ..lib.school import class_suffix, pick_class
+        self.assertEqual(class_suffix("CE1-A"), "A")
+        self.assertEqual(class_suffix("2AC 3"), "3")
+        self.assertEqual(class_suffix("CP"), "")
+        classes = [(1, "CE2-A", 0), (2, "CE2-B", 3), (3, "CE2-C", 8)]
+        self.assertEqual(pick_class("CE1-B", classes), 2)
+        self.assertEqual(pick_class("CE1-A", classes), 3)  # A is full: the class with most seats
+        self.assertEqual(pick_class("CE1", classes), 3)
+        self.assertIsNone(pick_class("CE1-A", [(1, "CE2-A", 0)]))

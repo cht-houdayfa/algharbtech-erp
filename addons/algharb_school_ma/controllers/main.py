@@ -55,3 +55,13 @@ class AlgharbSchoolDocuments(http.Controller):
             raise request.not_found()
         return _pdf("algharb_school_ma.action_report_family_statement", partner.ids, f"{partner.name}.pdf",
                     _lang(partner.lang))
+
+    @http.route("/algharb/school/certificate/<int:student_id>/pdf", type="http", auth="bearer", methods=["GET"], readonly=False)
+    def certificate_pdf(self, student_id, **kw):
+        _school_user()
+        student = request.env["algharb.student"].browse(student_id).exists()
+        if not student or not student.class_id:
+            raise request.not_found()
+        student.check_access("read")
+        return _pdf("algharb_school_ma.action_report_school_certificate", student.ids,
+                    f"{student.name} - certificate.pdf", _lang(student.guardian_id.lang))

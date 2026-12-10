@@ -108,6 +108,8 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
                 <th className="py-2 text-start font-medium">{t.setup.cycle}</th>
                 <th className="py-2 text-end font-medium">{t.setup.tuition}</th>
                 <th className="py-2 text-end font-medium">{t.setup.registration}</th>
+                <th className="py-2 text-end font-medium">{t.setup.reregistration}</th>
+                <th className="px-3 py-2 text-start font-medium">{t.setup.nextLevel}</th>
                 {s.manager && <th className="py-2" />}
               </tr>
             </thead>
@@ -118,11 +120,13 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
                   <td className="py-2.5">{t.cycles[l.cycle]}</td>
                   <td className="py-2.5 text-end tabular-nums">{money(l.tuition)}</td>
                   <td className="py-2.5 text-end tabular-nums">{l.registration ? money(l.registration) : "—"}</td>
+                  <td className="py-2.5 text-end tabular-nums">{l.reregistration ? money(l.reregistration) : "—"}</td>
+                  <td className="px-3 py-2.5">{l.next_level_name || <span className="text-ink-500">{t.setup.lastLevel}</span>}</td>
                   {s.manager && (
                     <td className="py-2.5 ps-4 text-end">
                       <details className="text-start">
                         <summary className="cursor-pointer text-end text-xs font-semibold text-brand-700">{t.setup.edit}</summary>
-                        <div className="mt-3 w-[48rem] max-w-[80vw]"><LevelForm t={t} locale={locale} level={l} /></div>
+                        <div className="mt-3 w-[48rem] max-w-[80vw]"><LevelForm t={t} locale={locale} level={l} levels={activeLevels} /></div>
                       </details>
                     </td>
                   )}
@@ -131,7 +135,7 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
             </tbody>
           </table>
         )}
-        {s.manager && <div className="rounded-xl bg-sand-50 p-4"><LevelForm t={t} locale={locale} /></div>}
+        {s.manager && <div className="rounded-xl bg-sand-50 p-4"><LevelForm t={t} locale={locale} levels={activeLevels} /></div>}
       </Card>
 
       <Card>

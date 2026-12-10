@@ -4,12 +4,13 @@ import { odoo } from "./odoo";
 
 // Private schools, served by the algharb_school_ma addon. No demo data: it needs Odoo.
 
-export type Year = { id: number; name: string; date_start: string; date_end: string };
-export type Level = { id: number; name: string; cycle: "preschool" | "primary" | "middle" | "high"; sequence: number; tuition: number; registration: number; active: boolean };
+export type Year = { id: number; name: string; date_start: string; date_end: string; state?: "open" | "closed" };
+export type Level = { id: number; name: string; cycle: "preschool" | "primary" | "middle" | "high"; sequence: number; tuition: number; registration: number; active: boolean;
+  next_level_id: number | null; next_level_name: string; reregistration: number };
 export type SchoolClass = { id: number; name: string; year_id: number; year_name: string; level_id: number; level_name: string; capacity: number; teacher: string; students: number };
 export type VatChoice = "0" | "10" | "20";
 export type SchoolSettings = {
-  transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: VatChoice; vat_transport: VatChoice; vat_canteen: VatChoice;
+  transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: VatChoice; vat_transport: VatChoice; vat_canteen: VatChoice; pass_average: number;
   // With the parents' portal (algharb_school_portal_ma): the school's CMI merchant account (the store key is never sent).
   cmi_client_id?: string; cmi_key_set?: boolean; cmi_live?: boolean;
 };
@@ -38,6 +39,7 @@ export type StudentDetail = Student & {
   siblings: { id: number; name: string; class_name: string }[]; charges: Charge[];
   absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string }[];
   absent: number; unjustified: number; late: number; terms: { term: Term; average: number | null }[];
+  history: { year_name: string; class_name: string; level_name: string; average: number | null; rank: number | null; size: number; decision: Decision; decision_label: string; next_class_name: string }[];
 };
 
 export type FeeKind = "registration" | "tuition" | "transport" | "canteen";
@@ -93,3 +95,31 @@ export const getRoll = (locale: Locale, key: string, classId: number, date: stri
 export const getGradebook = (locale: Locale, key: string, classId: number, term: Term, subjectId: number | null) =>
   odoo<Gradebook>(key, M, "algharb_school_gradebook", { class_id: classId, term, subject_id: subjectId ?? false }, locale);
 export const getResults = (locale: Locale, key: string, classId: number, term: Term) => odoo<Results>(key, M, "algharb_school_results", { class_id: classId, term }, locale);
+
+// End of the school year and re-enrolment (algharb_school_ma 19.0.0.3.0).
+export type Decision = "promoted" | "repeat" | "graduated" | "left";
+export type YearEndPupil = {
+  id: number; name: string; average_1: number | null; average_2: number | null; average: number | null; rank: number | null;
+  proposed: Decision | null; decision: Decision | null; saved: boolean; next_class_name: string; moved: boolean;
+};
+export type YearEnd = {
+  years: Year[]; manager: boolean; pass_average: number; currency: string;
+  year: (Year & { closed_on: string | null }) | null;
+  classes: (SchoolClass & { next_level_name: string; pupils: YearEndPupil[] })[];
+  counts: Partial<Record<Decision | "undecided", number>>;
+};
+export type ReenrolLine = {
+  id: number; name: string; class_name: string; decision: Decision; decision_label: string; average: number | null;
+  level_id: number | null; level_name: string; class_id: number | null; proposed_class_id: number | null; moved: boolean;
+  student_state: "enrolled" | "left"; classes: { id: number; name: string; free: number | null }[]; fee: number; billed: boolean;
+};
+export type Reenrolment = {
+  year: Year; closed: boolean; next_years: Year[]; to_year: Year | null; manager: boolean; currency: string;
+  lines: ReenrolLine[]; leavers: { id: number; name: string; class_name: string; decision: Decision; decision_label: string }[];
+  started?: boolean; to_bill?: number; families_to_bill?: number;
+};
+
+export const getYearEnd = (locale: Locale, key: string, yearId: number | null) =>
+  odoo<YearEnd>(key, M, "algharb_school_year_end", { year_id: yearId ?? false }, locale);
+export const getReenrolment = (locale: Locale, key: string, yearId: number, toYearId: number | null) =>
+  odoo<Reenrolment>(key, M, "algharb_school_reenrolment", { year_id: yearId, to_year_id: toYearId ?? false }, locale);
