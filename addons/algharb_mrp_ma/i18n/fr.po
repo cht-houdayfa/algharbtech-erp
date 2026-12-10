@@ -1,0 +1,186 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 10:24+0000\n"
+"PO-Revision-Date: 2026-12-10 10:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "%s is entered twice."
+msgstr "%s est saisi deux fois."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "A product cannot be a component of itself."
+msgstr "Un produit ne peut pas être son propre composant."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Add at least one component."
+msgstr "Ajoutez au moins un composant."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "At most %s can be made on this order."
+msgstr "Au plus %s peuvent être fabriqués sur cet ordre."
+
+#. module: algharb_mrp_ma
+#: model:ir.model,name:algharb_mrp_ma.model_mrp_bom
+msgid "Bill of Material"
+msgstr "Nomenclature"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Choose a bill of materials."
+msgstr "Choisissez une nomenclature."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Choose a product on each component line."
+msgstr "Choisissez un produit sur chaque ligne de composant."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Choose a warehouse."
+msgstr "Choisissez un entrepôt."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Choose the product to make."
+msgstr "Choisissez le produit à fabriquer."
+
+#. module: algharb_mrp_ma
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_production__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: algharb_mrp_ma
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_bom__id
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_production__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Lot %s is already in stock: enter a new lot number."
+msgstr "Le lot %s est déjà en stock : saisissez un nouveau numéro de lot."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Lot %s is expired: it cannot be used."
+msgstr "Le lot %s est périmé : il ne peut pas être utilisé."
+
+#. module: algharb_mrp_ma
+#: model:ir.model,name:algharb_mrp_ma.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "Ordre de fabrication"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Not enough %(product)s in stock (%(qty)s missing)."
+msgstr "Pas assez de %(product)s en stock (il manque %(qty)s)."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid ""
+"Not enough %(product)s in stock in lots that have not expired (%(qty)s "
+"missing)."
+msgstr ""
+"Pas assez de %(product)s en stock dans des lots non périmés (il manque "
+"%(qty)s)."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Only %(qty)s of lot %(lot)s is in stock."
+msgstr "Seulement %(qty)s du lot %(lot)s en stock."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Only manufacturing administrators can change bills of materials."
+msgstr ""
+"Seuls les administrateurs de la fabrication peuvent modifier les "
+"nomenclatures."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Quantities must be positive numbers."
+msgstr "Les quantités doivent être des nombres positifs."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Serial-numbered products are made in whole units."
+msgstr "Les produits à numéro de série se fabriquent par unités entières."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "The expiry date is not a valid date."
+msgstr "La date de péremption n'est pas valide."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "The lots of %(product)s add up to %(total)s instead of %(needed)s."
+msgstr "Les lots de %(product)s totalisent %(total)s au lieu de %(needed)s."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "This bill of materials does not exist."
+msgstr "Cette nomenclature n'existe pas."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "This lot is not in stock for %s."
+msgstr "Ce lot n'est pas en stock pour %s."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "This manufacturing order is done or cancelled."
+msgstr "Cet ordre de fabrication est terminé ou annulé."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "This manufacturing order is not one of the company's."
+msgstr "Cet ordre de fabrication n'appartient pas à la société."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Warehouse %s has no manufacturing operation."
+msgstr "L'entrepôt %s n'a pas d'opération de fabrication."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "You do not have access to Manufacturing."
+msgstr "Vous n'avez pas accès à la Fabrication."

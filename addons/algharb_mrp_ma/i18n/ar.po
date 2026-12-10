@@ -1,0 +1,182 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 10:24+0000\n"
+"PO-Revision-Date: 2026-12-10 10:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "%s is entered twice."
+msgstr "%s مُدخل مرتين."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "A product cannot be a component of itself."
+msgstr "لا يمكن أن يكون المنتج مكوّنًا لنفسه."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Add at least one component."
+msgstr "أضف مكوّنًا واحدًا على الأقل."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "At most %s can be made on this order."
+msgstr "لا يمكن إنتاج أكثر من %s في هذا الأمر."
+
+#. module: algharb_mrp_ma
+#: model:ir.model,name:algharb_mrp_ma.model_mrp_bom
+msgid "Bill of Material"
+msgstr "قائمة المكونات"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Choose a bill of materials."
+msgstr "اختر قائمة مكونات."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Choose a product on each component line."
+msgstr "اختر منتجًا في كل سطر مكوّن."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Choose a warehouse."
+msgstr "اختر مستودعًا."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Choose the product to make."
+msgstr "اختر المنتج المراد تصنيعه."
+
+#. module: algharb_mrp_ma
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_production__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_mrp_ma
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_bom__id
+#: model:ir.model.fields,field_description:algharb_mrp_ma.field_mrp_production__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Lot %s is already in stock: enter a new lot number."
+msgstr "الحصة %s موجودة في المخزون: أدخل رقم حصة جديدًا."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Lot %s is expired: it cannot be used."
+msgstr "الحصة %s منتهية الصلاحية: لا يمكن استعمالها."
+
+#. module: algharb_mrp_ma
+#: model:ir.model,name:algharb_mrp_ma.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "أمر الإنتاج"
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Not enough %(product)s in stock (%(qty)s missing)."
+msgstr "لا يكفي %(product)s في المخزون (ينقص %(qty)s)."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid ""
+"Not enough %(product)s in stock in lots that have not expired (%(qty)s "
+"missing)."
+msgstr "لا يكفي %(product)s في المخزون من الحصص غير المنتهية (ينقص %(qty)s)."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Only %(qty)s of lot %(lot)s is in stock."
+msgstr "يوجد %(qty)s فقط من الحصة %(lot)s في المخزون."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Only manufacturing administrators can change bills of materials."
+msgstr "مسؤولو التصنيع وحدهم يمكنهم تعديل قوائم المكونات."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "Quantities must be positive numbers."
+msgstr "يجب أن تكون الكميات أعدادًا موجبة."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Serial-numbered products are made in whole units."
+msgstr "المنتجات ذات الأرقام التسلسلية تُصنع بوحدات كاملة."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "The expiry date is not a valid date."
+msgstr "تاريخ انتهاء الصلاحية غير صالح."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "The lots of %(product)s add up to %(total)s instead of %(needed)s."
+msgstr "مجموع حصص %(product)s هو %(total)s بدل %(needed)s."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "This bill of materials does not exist."
+msgstr "قائمة المكونات هذه غير موجودة."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "This lot is not in stock for %s."
+msgstr "هذه الحصة ليست في المخزون لـ %s."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "This manufacturing order is done or cancelled."
+msgstr "أمر الإنتاج هذا منجز أو ملغى."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "This manufacturing order is not one of the company's."
+msgstr "أمر الإنتاج هذا لا يخص الشركة."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_production.py:0
+msgid "Warehouse %s has no manufacturing operation."
+msgstr "المستودع %s ليست فيه عملية تصنيع."
+
+#. module: algharb_mrp_ma
+#. odoo-python
+#: code:addons/algharb_mrp_ma/models/mrp_bom.py:0
+msgid "You do not have access to Manufacturing."
+msgstr "ليست لديك صلاحية الوصول إلى التصنيع."
