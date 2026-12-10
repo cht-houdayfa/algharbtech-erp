@@ -36,3 +36,10 @@ export const VAT_RATES = [0.2, 0.1, 0] as const;
 export function formatQty(n: number, locale: Locale) {
   return new Intl.NumberFormat(localeMeta[locale].intl, { maximumFractionDigits: 3, numberingSystem: "latn" }).format(n);
 }
+
+/** An Odoo datetime (UTC "YYYY-MM-DD HH:MM:SS") in Moroccan time, date and hour. */
+export function formatDateTime(datetime: string, locale: Locale) {
+  return new Intl.DateTimeFormat(localeMeta[locale].intl, {
+    dateStyle: "medium", timeStyle: "short", numberingSystem: "latn", timeZone: "Africa/Casablanca",
+  }).format(new Date(`${datetime.replace(" ", "T")}Z`));
+}
