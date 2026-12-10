@@ -76,6 +76,16 @@ async function Overview({ dict, locale }: { dict: Dictionary; locale: Locale }) 
           {o.overdue > 0 && <p className="mt-1 text-xs text-danger-700">{t.overview.overdue} {money(o.overdue)}</p>}
         </Card>
       </div>
+      <Card className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="font-semibold">{t.overview.today}</h2>
+          <p className="mt-1 text-sm text-ink-500">
+            {t.overview.rolls.replace("{n}", String(o.rolls_taken)).replace("{total}", String(o.classes.length))}
+            {" · "}{t.attendance.counts.replace("{absent}", String(o.absent_today)).replace("{late}", String(o.late_today))}
+          </p>
+        </div>
+        <Link href={`${base}/attendance`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.overview.takeRoll}</Link>
+      </Card>
       {o.unassigned > 0 && (
         <p className="rounded-xl bg-warning-100 px-4 py-3 text-sm text-warning-700">
           {t.overview.unassigned.replace("{n}", String(o.unassigned))} <Link href={`${base}/students`} className="font-semibold underline">{t.overview.see}</Link>

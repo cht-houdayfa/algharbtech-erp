@@ -37,4 +37,29 @@
         <field name="model_id" ref="model_algharb_school_charge"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_roll_company" model="ir.rule">
+        <field name="name">Roll calls: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_roll"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_absence_company" model="ir.rule">
+        <field name="name">Absences: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_absence"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_subject_company" model="ir.rule">
+        <field name="name">Subjects: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_subject"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_grade_company" model="ir.rule">
+        <field name="name">Marks: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_grade"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_remark_company" model="ir.rule">
+        <field name="name">Term remarks: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_remark"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

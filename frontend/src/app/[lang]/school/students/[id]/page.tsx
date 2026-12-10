@@ -103,6 +103,40 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
               </div>
             )}
           </Card>
+          <Card>
+            <h2 className="mb-3 font-semibold">{t.detail.reportCards}</h2>
+            {!s.class_name ? <p className="text-sm text-ink-500">{t.detail.noClassYet}</p> : (
+              <ul className="divide-y divide-sand-100">
+                {s.terms.map((r) => (
+                  <li key={r.term} className="flex items-center justify-between gap-2 py-2 text-sm">
+                    <span>{t.grades.terms[r.term]}{r.average !== null && <span className="ms-2 font-semibold tabular-nums"><bdi>{r.average.toFixed(2)} / 20</bdi></span>}</span>
+                    <a href={`/${locale}/school/report-card/${s.id}/${r.term}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.grades.reportCard}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+          <Card>
+            <h2 className="mb-3 font-semibold">{t.detail.attendance}</h2>
+            <div className="mb-3 grid grid-cols-3 gap-2 text-center">
+              <div><p className="text-xl font-bold tabular-nums">{s.absent}</p><p className="text-xs text-ink-500">{t.detail.absent}</p></div>
+              <div><p className={`text-xl font-bold tabular-nums ${s.unjustified > 0 ? "text-danger-700" : ""}`}>{s.unjustified}</p><p className="text-xs text-ink-500">{t.detail.unjustified}</p></div>
+              <div><p className="text-xl font-bold tabular-nums">{s.late}</p><p className="text-xs text-ink-500">{t.detail.late}</p></div>
+            </div>
+            {s.absences.length === 0 ? <p className="text-sm text-ink-500">{t.detail.noAbsences}</p> : (
+              <ul className="divide-y divide-sand-100 text-sm">
+                {s.absences.map((a, i) => (
+                  <li key={i} className="flex flex-wrap items-center justify-between gap-2 py-1.5">
+                    <span><bdi>{formatDate(a.date, locale)}</bdi>{a.reason && <span className="text-xs text-ink-500"> · {a.reason}</span>}</span>
+                    <span className="flex gap-1">
+                      <Badge tone={a.kind === "late" ? "warning" : "danger"}>{t.attendance.statuses[a.kind]}</Badge>
+                      {a.kind === "absent" && <Badge tone={a.justified ? "success" : "neutral"}>{a.justified ? t.attendance.justified : t.detail.unjustifiedOne}</Badge>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
           <Card><LeaveForm t={t} locale={locale} student={s.id} left={s.state === "left"} /></Card>
         </div>
       </div>

@@ -2861,7 +2861,9 @@
       "students": "Élèves",
       "classes": "Classes et frais",
       "billing": "Facturation mensuelle",
-      "families": "Familles"
+      "families": "Familles",
+      "attendance": "Présences",
+      "grades": "Notes"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -2873,7 +2875,9 @@
       "guardian": "Choisissez la famille ou saisissez le nom du tuteur.",
       "amount": "Saisissez un montant valide, ex. 1500 ou 1500,50.",
       "level": "Choisissez le niveau.",
-      "month": "Choisissez un mois valide."
+      "month": "Choisissez un mois valide.",
+      "mark": "Une note est un nombre entre 0 et 20, par ex. 14,5.",
+      "coefficient": "Saisissez un coefficient entre 0 et 20."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -2885,7 +2889,11 @@
       "class": "Classe enregistrée.",
       "settings": "Paramètres des frais enregistrés.",
       "billed": "Factures validées",
-      "paid": "Paiement enregistré."
+      "paid": "Paiement enregistré.",
+      "roll": "Appel enregistré.",
+      "marks": "Notes enregistrées.",
+      "remarks": "Appréciations enregistrées.",
+      "subject": "Matière enregistrée."
     },
     "fees": {
       "registration": "Inscription",
@@ -2922,7 +2930,10 @@
       "unassigned": "{n} élèves inscrits n'ont pas de classe cette année.",
       "see": "Voir les élèves",
       "classes": "Classes",
-      "manage": "Gérer les classes"
+      "manage": "Gérer les classes",
+      "today": "Présences du jour",
+      "rolls": "Appel fait dans {n} classe(s) sur {total}",
+      "takeRoll": "Faire l'appel"
     },
     "classes": {
       "none": "Aucune classe cette année.",
@@ -2997,7 +3008,15 @@
       "noFees": "Aucun frais facturé.",
       "family": "Famille",
       "siblings": "Frères et sœurs",
-      "edit": "Fiche de l'élève"
+      "edit": "Fiche de l'élève",
+      "reportCards": "Bulletins",
+      "noClassYet": "Affectez une classe pour avoir des bulletins.",
+      "attendance": "Assiduité cette année",
+      "absent": "Absences",
+      "unjustified": "Non justifiées",
+      "late": "Retards",
+      "noAbsences": "Aucune absence enregistrée.",
+      "unjustifiedOne": "Non justifiée"
     },
     "billing": {
       "title": "Facturation mensuelle",
@@ -3082,7 +3101,8 @@
       "invoices": "Factures",
       "date": "Date",
       "payments": "Paiements",
-      "noPayments": "Aucun paiement."
+      "noPayments": "Aucun paiement.",
+      "statement": "Relevé (PDF)"
     },
     "pay": {
       "title": "Enregistrer un paiement",
@@ -3101,6 +3121,74 @@
       "record": "Enregistrer le paiement",
       "help": "Les factures les plus anciennes sont réglées en premier. Un reçu par facture réglée.",
       "receipt": "Reçu"
+    },
+    "attendance": {
+      "title": "Appel du jour",
+      "intro": "Faites l'appel de chaque classe : tout le monde est présent par défaut, indiquez les absents, les retards et si l'absence est justifiée.",
+      "date": "Jour",
+      "open": "Ouvrir",
+      "taken": "Appel fait par {name}",
+      "notTaken": "Appel pas encore fait",
+      "recent": "Derniers appels",
+      "noRolls": "Aucun appel pour cette classe.",
+      "counts": "{absent} absent(s) · {late} retard(s)",
+      "statuses": {
+        "present": "Présent",
+        "absent": "Absent",
+        "late": "En retard"
+      },
+      "justified": "Justifiée",
+      "reason": "Motif",
+      "update": "Mettre à jour l'appel",
+      "save": "Enregistrer l'appel"
+    },
+    "grades": {
+      "title": "Notes et bulletins",
+      "intro": "Saisissez les notes sur 20 par matière et par semestre (jusqu'à quatre devoirs). Les moyennes sont pondérées par le coefficient de chaque matière ; le bulletin donne le rang, la mention et l'appréciation.",
+      "test": "Devoir {n}",
+      "average": "Moyenne",
+      "saveMarks": "Enregistrer les notes",
+      "saveRemarks": "Enregistrer les appréciations",
+      "subject": "Matière",
+      "coefficient": "Coefficient",
+      "addSubject": "Ajouter une matière",
+      "terms": {
+        "1": "1er semestre",
+        "2": "2e semestre"
+      },
+      "marks": "Notes",
+      "results": "Résultats",
+      "noSubjects": "Aucune matière pour ce niveau. Ajoutez les matières et leurs coefficients ci-dessous.",
+      "classAverage": "Moyenne de la classe",
+      "best": "meilleure",
+      "rank": "Rang",
+      "general": "Moyenne générale",
+      "mention": "Mention",
+      "remark": "Appréciation",
+      "reportCard": "Bulletin",
+      "mentions": {
+        "excellent": "Excellent",
+        "very_good": "Très bien",
+        "good": "Bien",
+        "fair": "Assez bien",
+        "insufficient": "Insuffisant"
+      },
+      "subjectsOf": "Matières du niveau {level}",
+      "subjectsHelp": "Toutes les classes de ce niveau utilisent ces matières et coefficients."
+    },
+    "remind": {
+      "title": "Relance des frais",
+      "help": "Un e-mail avec le relevé en pièce jointe, dans la langue de la famille. Au plus un par semaine.",
+      "one": "Envoyer une relance",
+      "all": "Relancer toutes les familles en retard",
+      "force": "Renvoyer même si une relance est partie cette semaine",
+      "last": "Dernière relance :",
+      "nothing": "Rien en retard : pas de relance à envoyer.",
+      "overdueFamilies": "{n} familles ont des frais en retard.",
+      "sent": "{n} relances en file d'envoi.",
+      "skipped": "{n} ignorée(s).",
+      "recent": "({n} déjà relancée(s) cette semaine)",
+      "noEmail": "Pas d'adresse e-mail pour :"
     }
   }
 }

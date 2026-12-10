@@ -10,7 +10,8 @@ import { formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { listFamilies } from "@/lib/school";
 import { requireSession } from "@/lib/session";
-import { guarded, NeedOdoo, str, type Search } from "../common";
+import { guarded, NeedOdoo, RemindedNote, str, type Search } from "../common";
+import { RemindForm } from "./remind-form";
 
 export default async function FamiliesPage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -41,7 +42,16 @@ async function List({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const money = (n: number) => <bdi>{formatMoney(n, "MAD", locale)}</bdi>;
   const base = `/${locale}/school/families`;
   const total = res.data.reduce((s, r) => s + Math.max(r.balance, 0), 0);
+  const overdue = res.data.filter((r) => r.overdue > 0).length;
   return (
+    <>
+    <RemindedNote t={t} sp={sp} />
+    {overdue > 0 && (
+      <Card className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm">{t.remind.overdueFamilies.replace("{n}", String(overdue))} <span className="text-ink-500">{t.remind.help}</span></p>
+        <RemindForm t={t} locale={locale} />
+      </Card>
+    )}
     <Card>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <nav className="flex w-fit gap-1 rounded-xl bg-sand-100 p-1 text-sm">
@@ -83,5 +93,6 @@ async function List({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         </table>
       )}
     </Card>
+    </>
   );
 }

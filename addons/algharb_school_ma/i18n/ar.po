@@ -10,9 +10,21 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/family.py:0
+msgid "%(school)s: school fees to settle"
+msgstr "%(school)s: رسوم دراسية للأداء"
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "%s is not a valid date."
 msgstr "%s ليس تاريخاً صحيحاً."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/attendance.py:0
+msgid "%s is not in this class."
+msgstr "%s ليس في هذا القسم."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -33,10 +45,153 @@ msgid "%s must be a number."
 msgstr "%s يجب أن يكون عدداً."
 
 #. module: algharb_school_ma
+#: model:ir.actions.report,print_report_name:algharb_school_ma.action_report_school_receipt
+msgid "'Receipt - %s' % (object.name or '').replace('/', '-')"
+msgstr "'وصل - %s' % (object.name or '').replace('/', '-')"
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,print_report_name:algharb_school_ma.action_report_card
+msgid "'Report card - %s' % object.name"
+msgstr "'بيان النتائج - %s' % object.name"
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,print_report_name:algharb_school_ma.action_report_family_statement
+msgid "'Statement - %s' % object.name"
+msgstr "'كشف الحساب - %s' % object.name"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "<strong>Amount received</strong>"
+msgstr "<strong>المبلغ المستلم</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "<strong>Class Council's Remark</strong>"
+msgstr "<strong>ملاحظة مجلس القسم</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "<strong>Class</strong>"
+msgstr "<strong>القسم</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "<strong>Date</strong>"
+msgstr "<strong>التاريخ</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "<strong>Massar Code</strong>"
+msgstr "<strong>رمز مسار</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "<strong>Paid by</strong>"
+msgstr "<strong>طريقة الأداء</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "<strong>Parent's Signature</strong>"
+msgstr "<strong>توقيع ولي الأمر</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "<strong>Pupil</strong>"
+msgstr "<strong>التلميذ</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "<strong>Pupils in Class</strong>"
+msgstr "<strong>عدد تلاميذ القسم</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "<strong>Pupils</strong>"
+msgstr "<strong>التلاميذ</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "<strong>Received from</strong>"
+msgstr "<strong>توصلنا من</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "<strong>Stamp and Signature</strong>"
+msgstr "<strong>الخاتم والتوقيع</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "<strong>The Director</strong>"
+msgstr "<strong>المدير</strong>"
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/student.py:0
 msgid "A Massar code is a letter followed by nine digits, e.g. G134567890."
 msgstr "رمز مسار حرف متبوع بتسعة أرقام، مثلاً G134567890."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/grades.py:0
+msgid "A coefficient is between 0 and 20."
+msgstr "المعامل بين 0 و20."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/grades.py:0
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "A mark is between 0 and 20."
+msgstr "النقطة بين 0 و20."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_absence_roll_student_uniq
+msgid "A pupil appears once on a roll."
+msgstr "يظهر التلميذ مرة واحدة في ورقة الحضور."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "A pupil is not in this class."
+msgstr "أحد التلاميذ ليس في هذا القسم."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "A pupil of the roll is not in this class."
+msgstr "أحد تلاميذ ورقة الحضور ليس في هذا القسم."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/grades.py:0
+msgid "A term has at most %s tests."
+msgstr "الدورة تضم %s فروض على الأكثر."
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_absence
+msgid "Absence or Lateness"
+msgstr "غياب أو تأخر"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_absence
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__absence_ids
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_absences
+msgid "Absences"
+msgstr "الغيابات"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Absences (unjustified) · Lateness"
+msgstr "الغيابات (غير المبررة) · التأخرات"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__line_ids
+msgid "Absences and Lateness"
+msgstr "الغيابات والتأخرات"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_absence__kind__absent
+msgid "Absent"
+msgstr "غائب"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_needaction
@@ -45,6 +200,7 @@ msgstr "إجراء مطلوب"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__active
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__active
 msgid "Active"
 msgstr "نشط"
 
@@ -55,8 +211,14 @@ msgstr "يحدد أيضاً السنوات الدراسية والمستويات
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__amount
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
 msgid "Amount"
 msgstr "المبلغ"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Amount overdue:"
+msgstr "المبلغ المتأخر:"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__name_latin
@@ -69,7 +231,33 @@ msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Average"
+msgstr "المعدل"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+msgid "Balance brought forward"
+msgstr "الرصيد المرحل"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+msgid "Balance due"
+msgstr "الرصيد المستحق"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Best / Lowest Average"
+msgstr "أعلى / أدنى معدل"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__active_charge
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
 msgid "Billed"
 msgstr "مفوتر"
 
@@ -109,6 +297,12 @@ msgstr "شيك"
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "Choose a subject of this class's level."
+msgstr "اختر مادة من مستوى هذا القسم."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/charge.py:0
 msgid "Choose a valid month."
 msgstr "اختر شهراً صحيحاً."
@@ -127,6 +321,12 @@ msgstr "اختر معفى أو 10% أو 20%."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "Choose present, absent or late."
+msgstr "اختر حاضر أو غائب أو متأخر."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "Choose the cash or bank journal again."
 msgstr "اختر يومية الصندوق أو البنك من جديد."
@@ -139,16 +339,28 @@ msgstr "اختر سلك المستوى."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "Choose the first or second term."
+msgstr "اختر الدورة الأولى أو الثانية."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "Choose the guardian again."
 msgstr "اختر ولي الأمر من جديد."
 
 #. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_class
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__class_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__class_id
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_search
 msgid "Class"
 msgstr "القسم"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Class Average"
+msgstr "معدل القسم"
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -165,14 +377,29 @@ msgid "Classes"
 msgstr "الأقسام"
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Coef."
+msgstr "المعامل"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__coefficient
+msgid "Coefficient"
+msgstr "المعامل"
+
+#. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_res_company
 msgid "Companies"
 msgstr "الشركات"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__company_id
 msgid "Company"
@@ -195,18 +422,28 @@ msgid "Create a cash or bank journal first."
 msgstr "أنشئ يومية صندوق أو بنك أولاً."
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_date
 msgid "Created on"
@@ -225,9 +462,27 @@ msgid "Cycle"
 msgstr "السلك"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__date
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__birth_date
 msgid "Date of Birth"
 msgstr "تاريخ الازدياد"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Dear"
+msgstr "السيد(ة)"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "Details"
+msgstr "التفاصيل"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__discount
@@ -246,15 +501,26 @@ msgid "Discount on the tuition, e.g. 50."
 msgstr "تخفيض على واجب التمدرس، مثلاً 50."
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Due date"
+msgstr "تاريخ الاستحقاق"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__date_end
@@ -302,6 +568,11 @@ msgid "Every fee of this month is already billed."
 msgstr "كل رسوم هذا الشهر مفوترة مسبقاً."
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Excellent"
+msgstr "ممتاز"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_company__algharb_school_vat_canteen__0
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_company__algharb_school_vat_transport__0
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_company__algharb_school_vat_tuition__0
@@ -309,9 +580,25 @@ msgid "Exempt"
 msgstr "معفى"
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Fair"
+msgstr "مستحسن"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__active_charge
 msgid "False once its invoice is cancelled: the fee can be billed again."
 msgstr "خطأ بعد إلغاء فاتورته: يمكن فوترة الرسم من جديد."
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,name:algharb_school_ma.action_report_family_statement
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+msgid "Family Statement"
+msgstr "كشف حساب الأسرة"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "Family balance after this payment"
+msgstr "رصيد الأسرة بعد هذا الأداء"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__kind
@@ -340,6 +627,12 @@ msgstr ""
 "للضرائب)."
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_grade__term__1
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_remark__term__1
+msgid "First Term"
+msgstr "الدورة الأولى"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
@@ -353,6 +646,11 @@ msgstr "المتابعون (الشركاء)"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__gender
 msgid "Gender"
 msgstr "الجنس"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "General Average"
+msgstr "المعدل العام"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_student__gender__female
@@ -378,6 +676,17 @@ msgid "Give the school year a name, e.g. 2026-2027."
 msgstr "أعط السنة الدراسية اسماً، مثلاً 2026-2027."
 
 #. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "Give the subject a name."
+msgstr "أعط المادة اسماً."
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Good"
+msgstr "حسن"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__guardian_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__guardian_id
 msgid "Guardian"
@@ -394,9 +703,15 @@ msgid "High school"
 msgstr "الثانوي التأهيلي"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_payment__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__id
@@ -416,7 +731,14 @@ msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محدداً، فبعض الرسائل بها خطأ في التسليم."
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Insufficient"
+msgstr "غير كاف"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__move_id
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
 msgid "Invoice"
 msgstr "الفاتورة"
 
@@ -431,22 +753,58 @@ msgid "Is Follower"
 msgstr "متابع"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__justified
+msgid "Justified"
+msgstr "مبرر"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Kind regards,<br/>The administration of"
+msgstr "مع خالص التحيات،<br/>إدارة"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_school_reminded_on
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_school_reminded_on
+msgid "Last School Fee Reminder"
+msgstr "آخر تذكير بالرسوم الدراسية"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_absence__kind__late
+msgid "Late"
+msgstr "متأخر"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__leave_date
@@ -460,7 +818,13 @@ msgid "Left"
 msgstr "غادر"
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Left to pay"
+msgstr "الباقي"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__level_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__level_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__level_id
 msgid "Level"
 msgstr "المستوى"
@@ -484,9 +848,31 @@ msgid ""
 msgstr "يدير التلاميذ والأقسام، ويفوتر الرسوم الدراسية ويسجل أداءات الأسر."
 
 #. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_grade
+msgid "Mark"
+msgstr "النقطة"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__mark
+msgid "Mark /20"
+msgstr "النقطة /20"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_grade
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__grade_ids
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_grades
+msgid "Marks"
+msgstr "النقط"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__massar_code
 msgid "Massar Code"
 msgstr "رمز مسار"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Mention"
+msgstr "الميزة"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_has_error
@@ -585,6 +971,16 @@ msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
 #. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_grade_mark_uniq
+msgid "One mark per test."
+msgstr "نقطة واحدة لكل فرض."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_remark_remark_uniq
+msgid "One remark per term."
+msgstr "ملاحظة واحدة لكل دورة."
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "Only the school's director can change this."
@@ -603,6 +999,11 @@ msgid "Only the school's staff can use this screen."
 msgstr "طاقم المؤسسة وحده يمكنه استعمال هذه الشاشة."
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+msgid "Paid"
+msgstr "المؤدى"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__guardian_id
 msgid ""
 "Parent or guardian the school fees are billed to; brothers and sisters share"
@@ -610,6 +1011,21 @@ msgid ""
 msgstr ""
 "الأب أو ولي الأمر الذي تُفوتر له الرسوم الدراسية؛ الإخوة يشتركون في نفس ولي "
 "الأمر."
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_account_payment
+msgid "Payments"
+msgstr "الأداءات"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid ""
+"Please settle it at the school's office, by cheque or by transfer. If you "
+"have already paid, please disregard this message. Your statement is "
+"attached."
+msgstr ""
+"المرجو تسويتها لدى إدارة المؤسسة نقداً أو بشيك أو بتحويل. إذا كنتم قد أديتم "
+"المبلغ فالمرجو عدم اعتبار هذه الرسالة. تجدون كشف حسابكم مرفقاً."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_level__cycle__preschool
@@ -629,7 +1045,9 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_student
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__student_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__student_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__student_id
 msgid "Pupil"
 msgstr "التلميذ"
 
@@ -648,14 +1066,64 @@ msgid "Pupils Enrolled"
 msgstr "التلاميذ المسجلون"
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Rank"
+msgstr "الرتبة"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+msgid "Receipt No."
+msgstr "وصل رقم"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__registration
 msgid "Registration"
 msgstr "التسجيل"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__remark
+msgid "Remark"
+msgstr "الملاحظة"
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,name:algharb_school_ma.action_report_card
+msgid "Report Card"
+msgstr "بيان النتائج"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Report Card, First Term"
+msgstr "بيان النتائج، الدورة الأولى"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Report Card, Second Term"
+msgstr "بيان النتائج، الدورة الثانية"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__roll_id
+msgid "Roll"
+msgstr "ورقة الحضور"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_roll
+msgid "Roll Call"
+msgstr "ورقة الحضور"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_has_sms_error
@@ -679,6 +1147,11 @@ msgid "School Fee"
 msgstr "رسم دراسي"
 
 #. module: algharb_school_ma
+#: model:ir.actions.report,name:algharb_school_ma.action_report_school_receipt
+msgid "School Fee Receipt"
+msgstr "وصل أداء الرسوم الدراسية"
+
+#. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_level
 msgid "School Level"
 msgstr "المستوى الدراسي"
@@ -692,6 +1165,7 @@ msgstr "النقل المدرسي"
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_year
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__year_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__year_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__year_id
 msgid "School Year"
 msgstr "السنة الدراسية"
 
@@ -700,6 +1174,12 @@ msgstr "السنة الدراسية"
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_years
 msgid "School Years"
 msgstr "السنوات الدراسية"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/family.py:0
+msgid "School fee reminder emailed (%s overdue)."
+msgstr "أُرسل تذكير بالرسوم الدراسية بالبريد (%s متأخرة)."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -724,10 +1204,23 @@ msgid "School: Secretary"
 msgstr "المدرسة: الكاتب"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_grade__term__2
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_remark__term__2
+msgid "Second Term"
+msgstr "الدورة الثانية"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__level_sequence
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__sequence
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__sequence
 msgid "Sequence"
 msgstr "الترتيب"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/family.py:0
+msgid "Set your school's email address in Settings first."
+msgstr "أدخل أولاً البريد الإلكتروني للمؤسسة في الإعدادات."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_sibling_discount
@@ -743,6 +1236,72 @@ msgstr "البداية"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__state
 msgid "State"
 msgstr "الحالة"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/family.py:0
+msgid "Statement - %s.pdf"
+msgstr "كشف الحساب - %s.pdf"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__student_id
+msgid "Student"
+msgstr "التلميذ"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_subject
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__subject_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__name
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Subject"
+msgstr "المادة"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_subject
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_subjects
+msgid "Subjects"
+msgstr "المواد"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__user_id
+msgid "Taken by"
+msgstr "أنجزها"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__term
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__term
+msgid "Term"
+msgstr "الدورة"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_remark
+msgid "Term Remark"
+msgstr "ملاحظة الدورة"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__test
+msgid "Test"
+msgstr "الفرض"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Test 1"
+msgstr "الفرض 1"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Test 2"
+msgstr "الفرض 2"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Test 3"
+msgstr "الفرض 3"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Test 4"
+msgstr "الفرض 4"
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -782,7 +1341,14 @@ msgstr "القسم تابع لمؤسسة أخرى."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "The coefficient"
+msgstr "المعامل"
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: code:addons/algharb_school_ma/models/school_api2.py:0
 msgid "The date"
 msgstr "التاريخ"
 
@@ -819,6 +1385,7 @@ msgstr "واجب التمدرس الشهري"
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: code:addons/algharb_school_ma/models/school_api2.py:0
 msgid "The order"
 msgstr "الترتيب"
 
@@ -827,6 +1394,17 @@ msgstr "الترتيب"
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "The registration fee"
 msgstr "رسم التسجيل"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "The roll cannot be taken for a future day."
+msgstr "لا يمكن تسجيل الحضور ليوم مقبل."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_roll_class_date_uniq
+msgid "The roll of a class is taken once a day."
+msgstr "يُسجل حضور القسم مرة واحدة في اليوم."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -896,8 +1474,16 @@ msgstr "هذا التلميذ غادر مسبقاً."
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: code:addons/algharb_school_ma/models/school_api2.py:0
 msgid "This record no longer exists."
 msgstr "هذا السجل لم يعد موجوداً."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_subject_level_name_uniq
+msgid "This subject already exists for the level."
+msgstr "هذه المادة موجودة مسبقاً لهذا المستوى."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_vat_canteen
@@ -927,6 +1513,11 @@ msgid "Tuition"
 msgstr "واجب التمدرس"
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Unless we are mistaken, the school fees below for"
+msgstr "ما لم نكن مخطئين، فإن الرسوم الدراسية التالية الخاصة بـ"
+
+#. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_company_form_school
 msgid "VAT"
 msgstr "الضريبة على القيمة المضافة"
@@ -947,6 +1538,11 @@ msgid "VAT on Tuition and Registration"
 msgstr "الضريبة على التمدرس والتسجيل"
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
+msgid "Very good"
+msgstr "حسن جداً"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__website_message_ids
 msgid "Website Messages"
 msgstr "رسائل الموقع"
@@ -957,9 +1553,19 @@ msgid "Website communication history"
 msgstr "سجل تواصل الموقع"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__year_id
+msgid "Year"
+msgstr "السنة"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__registration
 msgid "Yearly Registration Fee"
 msgstr "رسم التسجيل السنوي"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "are still unpaid after their due date."
+msgstr "لم تؤد بعد رغم حلول أجل استحقاقها."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_year__name

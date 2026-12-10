@@ -50,3 +50,59 @@ def net_amount(amount, discount_pct) -> Decimal:
     amount = Decimal(str(amount or 0))
     return (amount * (Decimal("1") - Decimal(str(discount_pct or 0)) / Decimal("100"))).quantize(
         Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+# ---------------------------------------------------------------- grades
+
+def _d(value):
+    return Decimal(str(value))
+
+
+def subject_average(marks):
+    """Average of a pupil's marks in a subject (out of 20), marks not entered ignored; None without any."""
+    given = [_d(m) for m in marks if m is not None and m is not False and m != ""]
+    if not given:
+        return None
+    return (sum(given) / len(given)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def weighted_average(rows):
+    """General average from (subject average, coefficient) pairs; subjects without average are left out."""
+    rows = [(_d(avg), _d(coef)) for avg, coef in rows if avg is not None and coef and _d(coef) > 0]
+    total = sum(coef for _avg, coef in rows)
+    if not total:
+        return None
+    return (sum(avg * coef for avg, coef in rows) / total).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def ranks(averages):
+    """Rank of each key by average, best first, ties share a rank (1, 2, 2, 4); keys without average get None."""
+    ordered = sorted((v, k) for k, v in averages.items() if v is not None)
+    ordered.reverse()
+    result = {k: None for k in averages}
+    previous, rank = None, 0
+    for position, (value, key) in enumerate(ordered, start=1):
+        if value != previous:
+            rank, previous = position, value
+        result[key] = rank
+    return result
+
+
+MENTIONS = [(16, "excellent"), (14, "very_good"), (12, "good"), (10, "fair")]
+
+
+def mention(average):
+    """Mention of a general average out of 20, as written on Moroccan report cards."""
+    if average is None:
+        return None
+    for floor, key in MENTIONS:
+        if _d(average) >= floor:
+            return key
+    return "insufficient"
+
+
+def valid_mark(value) -> bool:
+    try:
+        return 0 <= _d(value) <= 20
+    except Exception:  # noqa: BLE001 - any unreadable mark is invalid
+        return False

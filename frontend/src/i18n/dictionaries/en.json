@@ -2861,7 +2861,9 @@
       "students": "Pupils",
       "classes": "Classes and fees",
       "billing": "Monthly billing",
-      "families": "Families"
+      "families": "Families",
+      "attendance": "Attendance",
+      "grades": "Marks"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -2873,7 +2875,9 @@
       "guardian": "Choose the family or enter the guardian's name.",
       "amount": "Enter a valid amount, e.g. 1500 or 1500,50.",
       "level": "Choose the level.",
-      "month": "Choose a valid month."
+      "month": "Choose a valid month.",
+      "mark": "A mark is a number between 0 and 20, e.g. 14.5.",
+      "coefficient": "Enter a coefficient between 0 and 20."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -2885,7 +2889,11 @@
       "class": "Class saved.",
       "settings": "Fee settings saved.",
       "billed": "Invoices posted",
-      "paid": "Payment recorded."
+      "paid": "Payment recorded.",
+      "roll": "Roll saved.",
+      "marks": "Marks saved.",
+      "remarks": "Remarks saved.",
+      "subject": "Subject saved."
     },
     "fees": {
       "registration": "Registration",
@@ -2922,7 +2930,10 @@
       "unassigned": "{n} enrolled pupils have no class this year.",
       "see": "See the pupils",
       "classes": "Classes",
-      "manage": "Manage classes"
+      "manage": "Manage classes",
+      "today": "Attendance today",
+      "rolls": "Roll taken in {n} of {total} classes",
+      "takeRoll": "Take the roll"
     },
     "classes": {
       "none": "No class this year yet.",
@@ -2997,7 +3008,15 @@
       "noFees": "No fee billed yet.",
       "family": "Family",
       "siblings": "Brothers and sisters",
-      "edit": "Pupil's file"
+      "edit": "Pupil's file",
+      "reportCards": "Report cards",
+      "noClassYet": "Assign a class to get report cards.",
+      "attendance": "Attendance this year",
+      "absent": "Absences",
+      "unjustified": "Unjustified",
+      "late": "Late",
+      "noAbsences": "No absence recorded.",
+      "unjustifiedOne": "Unjustified"
     },
     "billing": {
       "title": "Monthly billing",
@@ -3082,7 +3101,8 @@
       "invoices": "Invoices",
       "date": "Date",
       "payments": "Payments",
-      "noPayments": "No payment yet."
+      "noPayments": "No payment yet.",
+      "statement": "Statement (PDF)"
     },
     "pay": {
       "title": "Record a payment",
@@ -3101,6 +3121,74 @@
       "record": "Record the payment",
       "help": "The oldest invoices are settled first. One receipt per invoice settled.",
       "receipt": "Receipt"
+    },
+    "attendance": {
+      "title": "Daily roll call",
+      "intro": "Take the roll for each class: everyone is present by default, mark the absent and late pupils and whether the absence is justified.",
+      "date": "Day",
+      "open": "Open",
+      "taken": "Roll taken by {name}",
+      "notTaken": "Roll not taken yet",
+      "recent": "Recent roll calls",
+      "noRolls": "No roll call yet for this class.",
+      "counts": "{absent} absent · {late} late",
+      "statuses": {
+        "present": "Present",
+        "absent": "Absent",
+        "late": "Late"
+      },
+      "justified": "Justified",
+      "reason": "Reason",
+      "update": "Update the roll",
+      "save": "Save the roll"
+    },
+    "grades": {
+      "title": "Marks and report cards",
+      "intro": "Enter the marks out of 20 for each subject and term (up to four tests). Averages are weighted by each subject's coefficient; the report card shows the rank, the mention and the teacher's remark.",
+      "test": "Test {n}",
+      "average": "Average",
+      "saveMarks": "Save the marks",
+      "saveRemarks": "Save the remarks",
+      "subject": "Subject",
+      "coefficient": "Coefficient",
+      "addSubject": "Add a subject",
+      "terms": {
+        "1": "First term",
+        "2": "Second term"
+      },
+      "marks": "Marks",
+      "results": "Results",
+      "noSubjects": "No subject for this level yet. Add the subjects and their coefficients below.",
+      "classAverage": "Class average",
+      "best": "best",
+      "rank": "Rank",
+      "general": "Overall average",
+      "mention": "Mention",
+      "remark": "Teacher's remark",
+      "reportCard": "Report card",
+      "mentions": {
+        "excellent": "Excellent",
+        "very_good": "Very good",
+        "good": "Good",
+        "fair": "Fair",
+        "insufficient": "Insufficient"
+      },
+      "subjectsOf": "Subjects of {level}",
+      "subjectsHelp": "Every class of this level uses these subjects and coefficients."
+    },
+    "remind": {
+      "title": "Fee reminder",
+      "help": "An email with the statement attached, in the family's language. At most one a week.",
+      "one": "Send a reminder",
+      "all": "Remind every family with overdue fees",
+      "force": "Send again even though one went out this week",
+      "last": "Last reminder:",
+      "nothing": "Nothing overdue: no reminder needed.",
+      "overdueFamilies": "{n} families have overdue fees.",
+      "sent": "{n} reminders queued for sending.",
+      "skipped": "{n} skipped.",
+      "recent": "({n} already reminded this week)",
+      "noEmail": "No email address for:"
     }
   }
 }

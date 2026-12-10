@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ report card -->
+    <record id="action_report_card" model="ir.actions.report">
+        <field name="name">Report Card</field>
+        <field name="model">algharb.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_ma.report_card</field>
+        <field name="report_file">algharb_school_ma.report_card</field>
+        <field name="print_report_name">'Report card - %s' % object.name</field>
+    </record>
+
+    <template id="report_card_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="card" t-value="o._algharb_report_card(term)"/>
+            <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'">
+                <h3 class="text-center">
+                    <t t-if="term == '1'">Report Card, First Term</t>
+                    <t t-else="">Report Card, Second Term</t>
+                    <span t-out="card['year'].name" dir="ltr"/>
+                </h3>
+                <table class="table table-sm table-borderless mt-3">
+                    <tr>
+                        <td><strong>Pupil</strong></td><td><span t-out="o.name"/><t t-if="o.name_latin"> (<span t-out="o.name_latin"/>)</t></td>
+                        <td><strong>Massar Code</strong></td><td><span t-out="o.massar_code or ''" dir="ltr"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Class</strong></td><td><span t-out="o.class_id.name" dir="ltr"/> · <span t-out="o.level_id.name"/></td>
+                        <td><strong>Pupils in Class</strong></td><td><span t-out="card['size']"/></td>
+                    </tr>
+                </table>
+                <table class="table table-sm table-bordered mt-2">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th class="text-center">Coef.</th>
+                            <th class="text-center">Test 1</th>
+                            <th class="text-center">Test 2</th>
+                            <th class="text-center">Test 3</th>
+                            <th class="text-center">Test 4</th>
+                            <th class="text-center">Average</th>
+                            <th class="text-center">Rank</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="card['subjects']" t-as="row">
+                            <td><span t-out="row['subject'].name"/></td>
+                            <td class="text-center"><span t-out="'%g' % row['subject'].coefficient"/></td>
+                            <td t-foreach="row['marks']" t-as="m" class="text-center"><span t-out="'%.2f' % m if m is not None else '—'"/></td>
+                            <td class="text-center fw-bold"><span t-out="'%.2f' % row['average'] if row['average'] is not None else '—'"/></td>
+                            <td class="text-center"><span t-out="row['rank'] or '—'"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row mt-3">
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <tr class="fw-bold"><td>General Average</td><td class="text-end"><span t-out="'%.2f / 20' % card['average'] if card['average'] is not None else '—'"/></td></tr>
+                            <tr><td>Rank</td><td class="text-end"><span t-out="('%s / %s' % (card['rank'], card['size'])) if card['rank'] else '—'"/></td></tr>
+                            <tr><td>Mention</td><td class="text-end">
+                                <t t-if="card['mention'] == 'excellent'">Excellent</t>
+                                <t t-elif="card['mention'] == 'very_good'">Very good</t>
+                                <t t-elif="card['mention'] == 'good'">Good</t>
+                                <t t-elif="card['mention'] == 'fair'">Fair</t>
+                                <t t-elif="card['mention'] == 'insufficient'">Insufficient</t>
+                                <t t-else="">—</t>
+                            </td></tr>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <tr><td>Class Average</td><td class="text-end"><span t-out="'%.2f' % card['class_average'] if card['class_average'] is not None else '—'"/></td></tr>
+                            <tr><td>Best / Lowest Average</td><td class="text-end"><span t-out="('%.2f / %.2f' % (card['best'], card['lowest'])) if card['best'] is not None else '—'" dir="ltr"/></td></tr>
+                            <tr><td>Absences (unjustified) · Lateness</td><td class="text-end"><span t-out="'%s (%s) · %s' % (card['absent'], card['unjustified'], card['late'])" dir="ltr"/></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-3 p-2 border" style="min-height: 70px;">
+                    <strong>Class Council's Remark</strong>
+                    <p class="mb-0" t-out="card['remark']"/>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-6 text-center"><strong>The Director</strong></div>
+                    <div class="col-6 text-center"><strong>Parent's Signature</strong></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_card">
+        <t t-call="web.html_container">
+            <t t-set="term" t-value="(data or {}).get('term') or '1'"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="(data or {}).get('lang') or o.guardian_id.lang or o.env.lang"/>
+                <t t-call="algharb_school_ma.report_card_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- ============================================================ receipt -->
+    <record id="action_report_school_receipt" model="ir.actions.report">
+        <field name="name">School Fee Receipt</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_ma.report_school_receipt</field>
+        <field name="report_file">algharb_school_ma.report_school_receipt</field>
+        <field name="print_report_name">'Receipt - %s' % (object.name or '').replace('/', '-')</field>
+    </record>
+
+    <template id="report_school_receipt_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="r" t-value="o._algharb_school_receipt()"/>
+            <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'">
+                <h3 class="text-center">Receipt No. <span t-out="o.name" dir="ltr"/></h3>
+                <table class="table table-sm table-borderless mt-3">
+                    <tr>
+                        <td><strong>Received from</strong></td><td><span t-out="o.partner_id.name"/></td>
+                        <td><strong>Date</strong></td><td><span t-field="o.date"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pupils</strong></td><td><span t-out="', '.join(r['children'])"/></td>
+                        <td><strong>Paid by</strong></td><td><span t-out="o.memo or o.journal_id.name"/></td>
+                    </tr>
+                </table>
+                <table class="table table-sm mt-2">
+                    <thead><tr><th>Invoice</th><th>Details</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="r['invoices']" t-as="inv">
+                            <td><span t-out="inv.name" dir="ltr"/></td>
+                            <td><t t-foreach="inv.invoice_line_ids.filtered(lambda l: l.display_type == 'product')" t-as="line"><div t-out="line.name"/></t></td>
+                            <td class="text-end"><span t-field="inv.amount_total"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row">
+                    <div class="col-7">
+                        <p class="mb-1"><strong>Amount received</strong></p>
+                        <p class="fs-4 fw-bold mb-1"><span t-field="o.amount"/></p>
+                        <p t-if="r['words']"><em t-out="r['words']"/></p>
+                    </div>
+                    <div class="col-5">
+                        <table class="table table-sm">
+                            <tr><td>Family balance after this payment</td><td class="text-end"><span t-out="r['balance']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-6"/>
+                    <div class="col-6 text-center"><strong>Stamp and Signature</strong></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_school_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="(data or {}).get('lang') or o.partner_id.lang or o.env.lang"/>
+                <t t-call="algharb_school_ma.report_school_receipt_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- ============================================================ family statement -->
+    <record id="action_report_family_statement" model="ir.actions.report">
+        <field name="name">Family Statement</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_ma.report_family_statement</field>
+        <field name="report_file">algharb_school_ma.report_family_statement</field>
+        <field name="print_report_name">'Statement - %s' % object.name</field>
+    </record>
+
+    <template id="report_family_statement_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="year" t-value="o.env['algharb.school.year']._current()"/>
+            <t t-set="st" t-value="o._algharb_school_statement(year.date_start if year else None)"/>
+            <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'">
+                <h3 class="text-center">Family Statement</h3>
+                <p class="text-center">
+                    <span t-out="o.name"/> ·
+                    <t t-if="st['date_from']"><span t-out="st['date_from']" t-options="{'widget': 'date'}"/> – </t>
+                    <span t-out="st['date_to']" t-options="{'widget': 'date'}"/>
+                </p>
+                <table class="table table-sm mt-3">
+                    <thead>
+                        <tr><th>Date</th><th>Reference</th><th>Details</th><th class="text-end">Billed</th><th class="text-end">Paid</th><th class="text-end">Balance</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-if="st['date_from']" class="fst-italic">
+                            <td colspan="5">Balance brought forward</td>
+                            <td class="text-end"><span t-out="st['opening']" t-options="{'widget': 'monetary', 'display_currency': st['currency']}"/></td>
+                        </tr>
+                        <tr t-foreach="st['rows']" t-as="row">
+                            <td><span t-out="row['date']" t-options="{'widget': 'date'}"/></td>
+                            <td><span t-out="row['ref']" dir="ltr"/></td>
+                            <td><span t-out="row['label']"/></td>
+                            <td class="text-end"><span t-if="row['debit']" t-out="row['debit']" t-options="{'widget': 'monetary', 'display_currency': st['currency']}"/></td>
+                            <td class="text-end"><span t-if="row['credit']" t-out="row['credit']" t-options="{'widget': 'monetary', 'display_currency': st['currency']}"/></td>
+                            <td class="text-end"><span t-out="row['balance']" t-options="{'widget': 'monetary', 'display_currency': st['currency']}"/></td>
+                        </tr>
+                        <tr class="fw-bold border-top">
+                            <td colspan="5">Balance due</td>
+                            <td class="text-end"><span t-out="st['closing']" t-options="{'widget': 'monetary', 'display_currency': st['currency']}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_family_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="(data or {}).get('lang') or o.lang or o.env.lang"/>
+                <t t-call="algharb_school_ma.report_family_statement_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

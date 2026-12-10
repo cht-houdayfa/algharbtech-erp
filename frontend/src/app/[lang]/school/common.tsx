@@ -26,6 +26,21 @@ export function DoneNote({ t, done, extra }: { t: Dictionary["school"]; done?: s
   return <p role="status" className="mb-5 rounded-xl bg-success-100 px-4 py-3 text-sm text-success-700">{text}{extra}</p>;
 }
 
+/** After a reminder run, from `?done=reminded&sent=&skipped=&recent=&noemail=`. */
+export function RemindedNote({ t, sp }: { t: Dictionary["school"]; sp: Record<string, string | string[] | undefined> }) {
+  if (sp.done !== "reminded") return null;
+  const n = (k: string) => String(Number(str(sp[k])) || 0);
+  const noEmail = str(sp.noemail);
+  return (
+    <p role="status" className="mb-5 rounded-xl bg-success-100 px-4 py-3 text-sm text-success-700">
+      {t.remind.sent.replace("{n}", n("sent"))}
+      {Number(n("skipped")) > 0 && <> {t.remind.skipped.replace("{n}", n("skipped"))}</>}
+      {Number(n("recent")) > 0 && <> {t.remind.recent.replace("{n}", n("recent"))}</>}
+      {noEmail && <span className="mt-1 block text-warning-700">{t.remind.noEmail} {noEmail}</span>}
+    </p>
+  );
+}
+
 export const NeedOdoo = ({ t }: { t: Dictionary["school"] }) => <Card><p className="text-sm text-ink-500">{t.needOdoo}</p></Card>;
 export type Search = Promise<Record<string, string | string[] | undefined>>;
 export const str = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
