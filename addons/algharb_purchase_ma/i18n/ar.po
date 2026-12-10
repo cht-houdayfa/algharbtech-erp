@@ -20,6 +20,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_warehouse_orderpoint__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
 
@@ -27,6 +28,7 @@ msgstr "الاسم المعروض"
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order__id
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_picking__id
+#: model:ir.model.fields,field_description:algharb_purchase_ma.field_stock_warehouse_orderpoint__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -93,3 +95,51 @@ msgstr "إرجاع %s"
 #: model:ir.model,name:algharb_purchase_ma.model_stock_picking
 msgid "Transfer"
 msgstr "تحويل"
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "A product is no longer to reorder. Reload the page."
+msgstr "لم تعد إحدى المواد بحاجة إلى طلب. أعد تحميل الصفحة."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Choose a supplier for %s."
+msgstr "اختر موردًا لـ %s."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Choose a supplier of the company."
+msgstr "اختر موردًا تابعًا للشركة."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Choose at least one product to order."
+msgstr "اختر مادة واحدة على الأقل للطلب."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Enter a positive quantity for %s."
+msgstr "أدخل كمية موجبة لـ %s."
+
+#. module: algharb_purchase_ma
+#: model:ir.model,name:algharb_purchase_ma.model_stock_warehouse_orderpoint
+msgid "Minimum Inventory Rule"
+msgstr "قاعدة الحد الأدنى للمخزون"
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "Only purchase users with inventory access can reorder stock."
+msgstr ""
+"إعادة التموين خاصة بمستخدمي المشتريات الذين لهم حق الوصول إلى المخزون."
+
+#. module: algharb_purchase_ma
+#. odoo-python
+#: code:addons/algharb_purchase_ma/models/stock_orderpoint.py:0
+msgid "The warehouse %s does not buy from suppliers."
+msgstr "المستودع %s لا يشتري من الموردين."

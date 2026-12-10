@@ -325,6 +325,12 @@ msgstr "هذا المستودع لا يتبع الشركة."
 msgid "Warehouse"
 msgstr "مستودع"
 
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/stock_warehouse.py:0
+msgid "Only inventory users can see stock alerts."
+msgstr "تنبيهات المخزون خاصة بمستخدمي المخزون."
+
 #~ msgid "Only receipts and deliveries are handled here."
 #~ msgstr "تُعالج هنا الاستلامات والتسليمات فقط."
 

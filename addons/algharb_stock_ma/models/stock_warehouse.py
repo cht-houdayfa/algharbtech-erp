@@ -1,7 +1,7 @@
 import re
 
 from odoo import api, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 CODE = re.compile(r"^[A-Za-z0-9]{1,5}$")
 
@@ -74,3 +74,27 @@ class StockWarehouse(models.Model):
         warehouse = self.create({"name": name, "code": code, "company_id": company.id, "partner_id": partner.id})
         warehouse.int_type_id.active = True
         return warehouse.id
+
+    @api.model
+    def algharb_stock_alerts(self, limit=5):
+        """What needs attention in stock, for the dashboard: lots expired or past their alert date
+        (still in stock), and products whose forecast is below their minimum quantity."""
+        if not self.env.user.has_group("stock.group_stock_user"):
+            raise AccessError(self.env._("Only inventory users can see stock alerts."))
+        limit = min(max(int(limit or 5), 1), 20)
+        lots = self.env["stock.lot"].algharb_lots("all", limit=200)
+        alerts = {}
+        for status in ("expired", "expiring"):
+            rows = self.env["stock.lot"].algharb_lots(status, limit=200)["rows"]
+            alerts[status] = {"count": lots["totals"][status], "items": [{
+                "lot": r["name"], "product_id": r["product_id"], "product": r["product"],
+                "qty": r["qty"], "uom": r["uom"], "expiry": r["expiry"],
+            } for r in rows[:limit]]}
+        low = self.env["stock.warehouse.orderpoint"].search([
+            ("company_id", "=", self.env.company.id), ("product_min_qty", ">", 0), ("product_id.active", "=", True),
+        ]).filtered(lambda p: p.qty_forecast < p.product_min_qty)
+        alerts["low"] = {"count": len(low), "items": [{
+            "product_id": p.product_id.id, "product": p.product_id.display_name, "warehouse": p.warehouse_id.name,
+            "forecast": p.qty_forecast, "min": p.product_min_qty, "uom": p.product_uom.name,
+        } for p in low.sorted(lambda p: p.qty_forecast - p.product_min_qty)[:limit]]}
+        return alerts

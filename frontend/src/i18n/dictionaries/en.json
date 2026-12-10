@@ -81,6 +81,18 @@
       "dueBy": "Due by {date}",
       "doneBy": "Deadline {date}",
       "quarter": "Q{q} {year}"
+    },
+    "stockAlerts": {
+      "title": "Stock alerts",
+      "open": "{n} to check",
+      "allGood": "All good",
+      "none": "No expired lots, nothing below its minimum.",
+      "groups": {
+        "expired": "Expired lots in stock",
+        "expiring": "Lots near expiry",
+        "low": "Below minimum"
+      },
+      "lowLine": "forecast {forecast} / min. {min} · {warehouse}"
     }
   },
   "invoice": {
@@ -523,7 +535,8 @@
     "title": "Purchases",
     "tabs": {
       "orders": "Purchase orders",
-      "bills": "Vendor bills"
+      "bills": "Vendor bills",
+      "replenishment": "Replenishment"
     },
     "newOrder": "New purchase order",
     "newTitle": "New request for quotation",
@@ -2294,5 +2307,37 @@
       "product": "Pick each product from the suggestions."
     },
     "from": "From"
+  },
+  "replenishment": {
+    "title": "Replenishment",
+    "intro": "Products to order in each warehouse: below their minimum quantity, or with more to deliver than in stock. Check the quantities and suppliers, then create one request for quotation per supplier.",
+    "count": "{n} products to order",
+    "filter": "Filter",
+    "empty": "Nothing to order: every product is above its minimum and covers the orders to deliver.",
+    "noAccess": "Replenishment is for purchase users with inventory access.",
+    "order": "Order",
+    "product": "Product",
+    "warehouse": "Warehouse",
+    "onHand": "On hand",
+    "forecast": "Forecast",
+    "min": "Minimum",
+    "qty": "Quantity to order",
+    "supplier": "Supplier",
+    "chooseSupplier": "Choose a supplier",
+    "reasons": {
+      "min": "Below minimum",
+      "forecast": "Orders to deliver"
+    },
+    "help": "Requests for quotation are created as drafts: review them and send them to the suppliers.",
+    "submit": "Create the requests for quotation ({n})",
+    "working": "Creating…",
+    "created": "{n} request(s) for quotation created:",
+    "errors": {
+      "generic": "Odoo refused:",
+      "demo": "Demo mode: connect Odoo.",
+      "empty": "Tick at least one product.",
+      "qty": "Enter positive quantities.",
+      "supplier": "Choose a supplier for each ticked product."
+    }
   }
 }

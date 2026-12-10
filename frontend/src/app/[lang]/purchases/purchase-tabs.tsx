@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-/** Switches between purchase orders and vendor bills, the two halves of Purchases. */
-export function PurchaseTabs({ dict, locale, active }: { dict: Dictionary; locale: Locale; active: "orders" | "bills" }) {
-  const tabs = [["orders", `/${locale}/purchases/orders`], ["bills", `/${locale}/purchases`]] as const;
+/** Switches between purchase orders, vendor bills and replenishment. */
+export function PurchaseTabs({ dict, locale, active }: { dict: Dictionary; locale: Locale; active: "orders" | "bills" | "replenishment" }) {
+  const tabs = [["orders", `/${locale}/purchases/orders`], ["bills", `/${locale}/purchases`], ["replenishment", `/${locale}/purchases/replenishment`]] as const;
   return (
     <nav aria-label={dict.po.title} className="mb-6 flex gap-6 border-b border-sand-200 text-sm">
       {tabs.map(([key, href]) => (
