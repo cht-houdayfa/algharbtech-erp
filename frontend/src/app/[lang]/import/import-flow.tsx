@@ -5,7 +5,7 @@ import { Badge, Button, Card, Field, inputClass, type Tone } from "@/components/
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { ImportAction, ImportResult } from "@/lib/import";
-import { acceptedFile, MAX_IMPORT_BYTES, type ImportKind } from "@/lib/import-template";
+import { acceptedFile, MAX_IMPORT_BYTES, type ImportKind, type SchoolImportKind } from "@/lib/import-template";
 import { applyImport, previewImport, type PreviewState } from "./actions";
 
 type T = Dictionary["import"];
@@ -20,7 +20,16 @@ function ErrorText({ t, error }: { t: T; error: string | null }) {
   return <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{text}</p>;
 }
 
-export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: ImportKind }) {
+/** Rows of the school's lists: notes such as the family a pupil joins (from the School area). */
+type School = { noRights: string; year: string; notes: Record<string, string> };
+
+/** What names a row: its name, or for a lesson its class, subject and hours (each part isolated for mixed scripts). */
+const rowName = (v: Record<string, string | number | boolean | null>): string[] =>
+  v.class && v.day !== undefined ? [String(v.class), String(v.subject ?? ""), `${v.start ?? ""}–${v.end ?? ""}`]
+    : v.level && v.name ? [String(v.name), String(v.level)]
+      : [String(v.name || v.code || v.ice || v.cin || v.cnss || "—")];
+
+export function ImportFlow({ t, locale, kind, school }: { t: T; locale: Locale; kind: ImportKind | SchoolImportKind; school?: School }) {
   const [file, setFile] = useState<File | null>(null);
   const [update, setUpdate] = useState(true);
   const [preview, setPreview] = useState<PreviewState | null>(null);
@@ -33,6 +42,7 @@ export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: Im
     const form = new FormData();
     form.set("lang", locale);
     form.set("kind", kind);
+    if (school) form.set("area", "school");
     if (file) form.set("file", file);
     if (update) form.set("update", "on");
     return form;
@@ -70,10 +80,12 @@ export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: Im
               onChange={(e) => { setFile(e.target.files?.[0] ?? null); reset(); }}
               className={`${inputClass} file:me-3 file:rounded-lg file:border-0 file:bg-sand-100 file:px-3 file:py-1`} />
           </Field>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={update} onChange={(e) => { setUpdate(e.target.checked); setPreview(null); }} />
-            {t.updateExisting}
-          </label>
+          {!school && (
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={update} onChange={(e) => { setUpdate(e.target.checked); setPreview(null); }} />
+              {t.updateExisting}
+            </label>
+          )}
           <Button disabled={checking || importing || !file} className="self-start">{checking ? t.checking : t.check}</Button>
           <ErrorText t={t} error={error} />
         </form>
@@ -106,6 +118,9 @@ export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: Im
               </div>
             ))}
           </div>
+          {school && preview.year && kind !== "teachers" && kind !== "subjects" && (
+            <p className="mb-3 text-sm text-ink-500"><bdi>{school.year.replace("{year}", preview.year)}</bdi></p>
+          )}
           {preview.unknown.length > 0 && (
             <p className="mb-3 text-sm text-ink-500">{fill(t.ignored, { columns: preview.unknown.join("، ") })}</p>
           )}
@@ -123,12 +138,15 @@ export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: Im
                 {preview.rows.map((row) => (
                   <tr key={row.line} className="border-t border-sand-200 align-top">
                     <td className="px-2 py-2 tabular-nums">{row.line}</td>
-                    <td className="px-2 py-2"><bdi>{String(row.values.name || row.values.code || row.values.ice || row.values.cin || row.values.cnss || "—")}</bdi></td>
+                    <td className="px-2 py-2">{rowName(row.values).map((part, i) => <span key={i}>{i > 0 && " · "}<bdi>{part}</bdi></span>)}</td>
                     <td className="px-2 py-2"><Badge tone={tones[row.action]}>{t.actions[row.action]}</Badge></td>
                     <td className="px-2 py-2 text-ink-500">
                       {row.errors.length > 0
                         ? row.errors.map((code) => rowErrors[code] ?? code).join(" · ")
                         : row.match ? <bdi>{fill(t.existing, { name: row.match.name })}</bdi> : null}
+                      {school && row.errors.length === 0 && row.notes?.map((n, i) => (
+                        <span key={i} className="block"><bdi>{fill(school.notes[n.code] ?? n.code, { name: n.name })}</bdi></span>
+                      ))}
                     </td>
                   </tr>
                 ))}
@@ -141,7 +159,7 @@ export function ImportFlow({ t, locale, kind }: { t: T; locale: Locale; kind: Im
           <div className="mt-5 border-t border-sand-200 pt-4">
             <h2 className="mb-2 font-semibold">{t.step3}</h2>
             {!preview.can_import ? (
-              <p className="text-sm text-warning-700">{kind === "employees" ? t.noRightsEmployees : t.noRights}</p>
+              <p className="text-sm text-warning-700">{school ? school.noRights : kind === "employees" ? t.noRightsEmployees : t.noRights}</p>
             ) : toImport === 0 ? (
               <p className="text-sm text-ink-500">{t.nothingToImport}</p>
             ) : (

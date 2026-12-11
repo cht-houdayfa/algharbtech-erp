@@ -2035,6 +2035,12 @@ msgstr "Seul le directeur de l'école peut modifier ceci."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Only the school's director can import this list."
+msgstr "Seul le directeur peut importer cette liste."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/charge.py:0
 msgid "Only the school's staff can bill school fees."
 msgstr "Seul le personnel de l'école peut facturer les frais de scolarité."
@@ -3302,6 +3308,12 @@ msgstr "Scolarité"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_application__state__review
 msgid "Under Review"
 msgstr "En étude"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Unexpected error"
+msgstr "Erreur inattendue"
 
 #. module: algharb_school_ma
 #. odoo-python

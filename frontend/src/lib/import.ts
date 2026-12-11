@@ -9,6 +9,7 @@ export type ImportRow = {
   errors: string[];
   action: ImportAction;
   match?: { id: number; name: string };
+  notes?: { code: string; name: string }[];
 };
 export type ImportPreview = {
   columns: string[];
@@ -17,10 +18,12 @@ export type ImportPreview = {
   rows: ImportRow[];
   counts: Record<ImportAction, number>;
   can_import: boolean;
+  year?: string | null;
 };
 export type ImportResult = { created: number; updated: number; skipped: number; failed: { line: number; message: string }[] };
 
 export const IMPORT_MODEL = "algharb.import";
+export const SCHOOL_IMPORT_MODEL = "algharb.student";
 export const PREVIEW_ROWS = 200;
 
 /** Rows to show: errors first, then the rest in file order, at most PREVIEW_ROWS. */

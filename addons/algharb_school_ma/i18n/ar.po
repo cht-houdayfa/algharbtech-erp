@@ -2025,6 +2025,12 @@ msgstr "مدير المؤسسة وحده يمكنه تغيير هذا."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Only the school's director can import this list."
+msgstr "المدير وحده يمكنه استيراد هذه اللائحة."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/charge.py:0
 msgid "Only the school's staff can bill school fees."
 msgstr "طاقم المؤسسة وحده يمكنه فوترة الرسوم الدراسية."
@@ -3281,6 +3287,12 @@ msgstr "واجب التمدرس"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_application__state__review
 msgid "Under Review"
 msgstr "قيد الدراسة"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Unexpected error"
+msgstr "خطأ غير متوقع"
 
 #. module: algharb_school_ma
 #. odoo-python
