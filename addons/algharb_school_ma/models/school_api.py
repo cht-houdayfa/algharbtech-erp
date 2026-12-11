@@ -62,6 +62,8 @@ class AlgharbStudent(models.Model):
             "guardian_phone": self.guardian_id.phone or "", "enrolment_date": _ds(self.enrolment_date),
             "state": self.state, "leave_date": _ds(self.leave_date), "transport": self.transport,
             "canteen": self.canteen, "scholarship": self.scholarship, "note": self.note or "",
+            "route_id": self.route_id.id or None, "route_name": self.route_id.name or "", "stop_id": self.stop_id.id or None,
+            "stop_name": self.stop_id.name or "", "canteen_plan": self.canteen_plan, "allergies": self.allergies or "",
         }
 
     @api.model
@@ -84,6 +86,7 @@ class AlgharbStudent(models.Model):
         c = self.env.company
         return {
             "transport_fee": c.algharb_school_transport_fee, "canteen_fee": c.algharb_school_canteen_fee,
+            "meal_price": c.algharb_school_meal_price,
             "sibling_discount": c.algharb_school_sibling_discount, "vat_tuition": c.algharb_school_vat_tuition,
             "vat_transport": c.algharb_school_vat_transport, "vat_canteen": c.algharb_school_vat_canteen,
         }
@@ -226,6 +229,8 @@ class AlgharbStudent(models.Model):
             "algharb_school_sibling_discount": _num(self.env, vals.get("sibling_discount"),
                                                     self.env._("The sibling discount"), 100),
         }
+        if "meal_price" in vals:
+            data["algharb_school_meal_price"] = _num(self.env, vals.get("meal_price"), self.env._("The meal price"))
         for key in ("vat_tuition", "vat_transport", "vat_canteen"):
             value = str(vals.get(key) or "0")
             if value not in ("0", "10", "20"):
@@ -364,7 +369,7 @@ class AlgharbStudent(models.Model):
                 "total": round(sum(l["net"] for l in lines), 2),
                 "lines": [{"student": l["student"].name, "class_name": l["student"].class_id.name, "kind": l["kind"],
                            "kind_label": kinds[l["kind"]], "amount": l["amount"], "discount": l["discount"],
-                           "net": l["net"], "vat": l["vat"]} for l in lines],
+                           "net": l["net"], "vat": l["vat"], "meals": l.get("quantity") or 0} for l in lines],
             })
         billed = Charge.search([("company_id", "=", self.env.company.id), ("month", "=", month),
                                 ("move_id", "!=", False), ("move_id.state", "!=", "cancel")]).move_id

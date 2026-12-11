@@ -850,3 +850,148 @@ export async function sendFamilyMessage(_prev: SchoolFormState, form: FormData):
   }
   redirect(`/${lang}/school/messages/${family}?done=messageSent`);
 }
+
+// ------------------------------------------------------------------ transport and canteen
+
+export async function saveBus(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { id: text(form, "id", 9), name: text(form, "name", 60), plate: text(form, "plate", 20), seats: text(form, "seats", 4),
+    driver: text(form, "driver", 80), driver_phone: text(form, "driver_phone", 30), attendant: text(form, "attendant", 80) };
+  if (!values.name) return { error: "name", values };
+  const seats = Number(values.seats || "30");
+  if (!Number.isInteger(seats) || seats < 1 || seats > 120) return { error: "seats", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_bus_save", { vals: { ...values, id: id(values.id) ?? false, seats } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/transport?done=bus`);
+}
+
+export async function saveRoute(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { id: text(form, "id", 9), name: text(form, "name", 60), bus_id: text(form, "bus_id", 9), fee: text(form, "fee", 12) };
+  const names = form.getAll("stop_name").map((v) => String(v).trim().slice(0, 80));
+  const ids = form.getAll("stop_id").map((v) => String(v));
+  const pickups = form.getAll("stop_pickup").map((v) => String(v).trim());
+  const dropoffs = form.getAll("stop_dropoff").map((v) => String(v).trim());
+  const stops = names.map((name, i) => ({ id: id(ids[i]) ?? 0, name, pickup: pickups[i] ?? "", dropoff: dropoffs[i] ?? "" })).filter((s) => s.name).slice(0, 40);
+  const echo = { ...values, stops: JSON.stringify(stops) };
+  if (!values.name) return { error: "name", values: echo };
+  const fee = parseAmount(values.fee || "0");
+  if (fee === null) return { error: "amount", values: echo };
+  for (const s of stops) {
+    if ((s.pickup && parseTime(s.pickup) === null) || (s.dropoff && parseTime(s.dropoff) === null)) return { error: "time", values: echo };
+  }
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values: echo };
+  let row: { id: number };
+  try {
+    row = await odoo<{ id: number }>(key, M, "algharb_school_route_save", {
+      vals: { id: id(values.id) ?? false, name: values.name, bus_id: id(values.bus_id) ?? false, fee, stops } }, lang);
+  } catch (e) {
+    return { error: message(e), values: echo };
+  }
+  redirect(`/${lang}/school/transport/${row.id}?done=route`);
+}
+
+export async function archiveRoute(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const route = id(form.get("route"));
+  if (!lang || !route) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_route_archive", { route_id: route }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/transport?done=routeArchived`);
+}
+
+export async function assignTransport(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const student = id(form.get("student"));
+  if (!lang) return { error: "generic" };
+  const values = { student: text(form, "student", 9), route: text(form, "route", 9), stop: text(form, "stop", 9) };
+  if (!student) return { error: "pupilChoice", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_transport_assign", { student_id: student, route_id: id(values.route) ?? false, stop_id: id(values.stop) ?? false }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/transport", id(values.route) ? "assigned" : "unassigned"));
+}
+
+export async function saveMeals(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const date = text(form, "date", 10);
+  if (!lang || !date || !isDate(date)) return { error: "date" };
+  const ate = form.getAll("ate").map((v) => id(v)).filter((v): v is number => v !== null);
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_meals_save", { date, student_ids: ate }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/canteen?date=${date}&done=meals`);
+}
+
+export async function saveMenus(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const week = text(form, "date", 10);
+  if (!lang || !isDate(week)) return { error: "generic" };
+  const days = form.getAll("day").map((v) => String(v)).filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(v)).slice(0, 7);
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    for (const day of days) {
+      const field = (f: string) => text(form, `${f}_${day}`, 120);
+      await odoo(key, M, "algharb_school_menu_save", { vals: { date: day, starter: field("starter"), main: field("main"), dessert: field("dessert"), note: field("note") } }, lang);
+    }
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/canteen?date=${week}&done=menus`);
+}
+
+export async function assignCanteen(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { student: text(form, "student", 9), plan: text(form, "plan", 5), allergies: text(form, "allergies", 200), date: text(form, "date", 10) };
+  const student = id(values.student);
+  if (!student) return { error: "pupilChoice", values };
+  if (!["none", "month", "meal"].includes(values.plan)) return { error: "plan", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_canteen_assign", { student_id: student, plan: values.plan, allergies: values.allergies }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/canteen?${isDate(values.date) && values.date ? `date=${values.date}&` : ""}done=canteenPupil`);
+}
+
+export async function saveCanteenSettings(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { canteen_fee: text(form, "canteen_fee", 12), meal_price: text(form, "meal_price", 12) };
+  const fee = parseAmount(values.canteen_fee || "0");
+  const price = parseAmount(values.meal_price || "0");
+  if (fee === null || price === null) return { error: "amount", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_canteen_settings", { canteen_fee: fee, meal_price: price }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/canteen?done=canteenSettings`);
+}

@@ -17,3 +17,5 @@ from . import admission_api
 from . import diary
 from . import diary_api
 from . import dashboard_api
+from . import services
+from . import services_api

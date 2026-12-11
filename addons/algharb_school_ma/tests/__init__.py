@@ -8,3 +8,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_admission
     from . import test_diary
     from . import test_dashboard
+    from . import test_services

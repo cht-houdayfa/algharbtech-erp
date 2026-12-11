@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.7.0",
+    "version": "19.0.0.8.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -28,6 +28,10 @@ their classes), shown in the parents' area and emailed if asked; conversations b
 Director's dashboard: seats, fees billed and collected by month, overdue families, absences of the last 30 days,
 results of the latest term and the class diary of the week, per class.
 
+School transport: buses, routes with their stops and times, pupils on a route and stop within the bus's seats, a
+monthly fee per route (else the school's), riders' lists for drivers. Canteen: monthly subscription or per-meal plan,
+the daily list of who ate (per-meal pupils billed the next month), weekly menus shown to parents, allergies.
+
 VAT treatment of each fee kind is a company setting: private education is VAT exempt (CGI art. 91),
 the treatment of transport and canteen is to be confirmed by a chartered accountant.
 """,
@@ -47,6 +51,7 @@ the treatment of transport and canteen is to be confirmed by a chartered account
         "data/admission_sequence.xml",
         "views/admission_views.xml",
         "views/diary_views.xml",
+        "views/services_views.xml",
     ],
     "installable": True,
 }

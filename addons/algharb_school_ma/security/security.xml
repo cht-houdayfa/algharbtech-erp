@@ -185,6 +185,31 @@
         <field name="model_id" ref="model_algharb_school_message"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_bus_company" model="ir.rule">
+        <field name="name">School buses: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_bus"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_route_company" model="ir.rule">
+        <field name="name">Bus routes: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_route"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_stop_company" model="ir.rule">
+        <field name="name">Bus stops: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_stop"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_meal_company" model="ir.rule">
+        <field name="name">Canteen meals: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_meal"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_menu_company" model="ir.rule">
+        <field name="name">Canteen menus: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_menu"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_school_diary_teacher" model="ir.rule">
         <field name="name">Class diary: a teacher's own classes</field>
         <field name="model_id" ref="model_algharb_school_diary"/>

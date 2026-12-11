@@ -170,3 +170,21 @@ class TestParentsDiaryMessages(TransactionCase):
         self.assertEqual((inbox["unread"], inbox["threads"][0]["name"]), (1, "Famille Sara"))
         with self.assertRaises(UserError):
             P.algharb_parent_message_send("   ")
+
+    def test_bus_and_canteen(self):
+        S, P = self.Student, self.P
+        bus = S.algharb_school_bus_save({"name": "Bus 2", "seats": 20, "driver": "Hamid", "driver_phone": "0661000000"})
+        route = S.algharb_school_route_save({"name": "Hay Riad", "bus_id": bus["id"],
+                                             "stops": [{"name": "Mosquée", "pickup": "07:20", "dropoff": "17:05"}]})
+        S.algharb_school_transport_assign(self.child["id"], route["id"], route["stops"][0]["id"])
+        S.algharb_school_transport_assign(self.stranger["id"], route["id"])
+        S.algharb_school_canteen_assign(self.child["id"], "meal", "Sans gluten")
+        S.algharb_school_menu_save({"date": self.day, "main": "Couscous"})
+        S.algharb_school_meals_save(self.day, [self.child["id"]])
+        out = P.algharb_parent_services(self.day)
+        child = out["children"][0]
+        self.assertEqual([c["name"] for c in out["children"]], ["Sara"])  # only the family's children
+        self.assertEqual((child["transport"]["stop"], child["transport"]["pickup"], child["transport"]["driver_phone"]),
+                         ("Mosquée", "07:20", "0661000000"))
+        self.assertEqual((child["canteen"]["plan"], child["allergies"]), ("meal", "Sans gluten"))
+        self.assertIn("Couscous", [m["main"] for m in out["menus"]])

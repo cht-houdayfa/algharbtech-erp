@@ -73,7 +73,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                         {f.lines.map((l, i) => (
                           <tr key={i} className="border-b border-sand-100 last:border-0">
                             <td className="px-4 py-2">{l.student} <span className="text-xs text-ink-500">· <bdi>{l.class_name}</bdi></span></td>
-                            <td className="py-2">{t.fees[l.kind]}{l.vat !== "0" && <span className="ms-1 text-xs text-ink-500">({t.billing.vat} <bdi>{l.vat} %</bdi>)</span>}</td>
+                            <td className="py-2">{t.fees[l.kind]}{l.meals ? <span className="ms-1 text-xs text-ink-500">({t.canteen.mealsN.replace("{n}", String(l.meals))})</span> : null}{l.vat !== "0" && <span className="ms-1 text-xs text-ink-500">({t.billing.vat} <bdi>{l.vat} %</bdi>)</span>}</td>
                             <td className="py-2 text-end tabular-nums text-ink-500">{l.discount ? <>{money(l.amount)} <bdi>−{l.discount} %</bdi></> : ""}</td>
                             <td className="whitespace-nowrap px-4 py-2 text-end tabular-nums">{money(l.net)}</td>
                           </tr>

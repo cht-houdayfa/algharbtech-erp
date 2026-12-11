@@ -83,6 +83,12 @@ msgstr "%(school)s : frais de scolarité à régler"
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "%(what)s of %(stop)s is not a time (e.g. 07:15)."
+msgstr "%(what)s de %(stop)s n'est pas une heure (ex. 07:15)."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/teachers.py:0
 msgid "%(who)s already has %(subject)s on %(day)s from %(start)s to %(end)s."
 msgstr "%(who)s a déjà %(subject)s le %(day)s de %(start)s à %(end)s."
@@ -138,6 +144,12 @@ msgstr "%s est hors limites."
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "%s is required."
 msgstr "%s est obligatoire."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/charge.py:0
+msgid "%s meals"
+msgstr "%s repas"
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -254,6 +266,12 @@ msgstr "Un code Massar est une lettre suivie de neuf chiffres."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "A bus has at least one seat."
+msgstr "Un bus a au moins une place."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/grades.py:0
 msgid "A coefficient is between 0 and 20."
 msgstr "Un coefficient est compris entre 0 et 20."
@@ -318,6 +336,12 @@ msgid "A pupil of the roll is not in this class."
 msgstr "Un élève de l'appel n'est pas dans cette classe."
 
 #. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "A route of this bus already has %s pupils: keep enough seats."
+msgstr "Un circuit de ce bus compte déjà %s élèves : gardez assez de places."
+
+#. module: algharb_school_ma
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_assignment_class_subject_uniq
 msgid "A subject of a class has one teacher."
 msgstr "Une matière d'une classe a un seul enseignant."
@@ -377,8 +401,10 @@ msgid "Action Needed"
 msgstr "Action requise"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__active
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__active
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__active
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__active
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__active
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__active
 msgid "Active"
@@ -403,6 +429,16 @@ msgstr "Note du formulaire d'inscription"
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_applications
 msgid "Admissions"
 msgstr "Inscriptions"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__dropoff
+msgid "Afternoon Drop-off"
+msgstr "Dépose du soir"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__allergies
+msgid "Allergies and Diet"
+msgstr "Allergies et régime"
 
 #. module: algharb_school_ma
 #: model:res.groups,comment:algharb_school_ma.group_school_manager
@@ -462,6 +498,11 @@ msgid "Attachment Count"
 msgstr "Nombre de pièces jointes"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__attendant
+msgid "Attendant"
+msgstr "Accompagnateur"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__audience
 msgid "Audience"
 msgstr "Destinataires"
@@ -509,6 +550,11 @@ msgid "Billed Fees"
 msgstr "Frais facturés"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_meal_price
+msgid "Billed per meal taken to pupils on the per-meal plan."
+msgstr "Facturé par repas pris aux élèves au repas."
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__body
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__body
 msgid "Body"
@@ -521,11 +567,70 @@ msgid "Boy"
 msgstr "Garçon"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__bus_id
+msgid "Bus"
+msgstr "Bus"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__route_id
+msgid "Bus Route"
+msgstr "Circuit de bus"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_route
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_route
+msgid "Bus Routes"
+msgstr "Circuits de bus"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__stop_id
+msgid "Bus Stop"
+msgstr "Arrêt de bus"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_bus
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_bus
+msgid "Buses"
+msgstr "Bus"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__canteen
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__canteen
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__canteen
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_canteen
 msgid "Canteen"
 msgstr "Cantine"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_meal
+msgid "Canteen Meal"
+msgstr "Repas de cantine"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_meal_price
+msgid "Canteen Meal Price"
+msgstr "Prix du repas de cantine"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_meal
+msgid "Canteen Meals"
+msgstr "Repas de cantine"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_menu
+msgid "Canteen Menu"
+msgstr "Menu de cantine"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_menu
+msgid "Canteen Menus"
+msgstr "Menus de cantine"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__canteen_plan
+msgid "Canteen Plan"
+msgstr "Formule de cantine"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__capacity
@@ -616,6 +721,12 @@ msgstr "Choisissez présent, absent ou en retard."
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
 msgid "Choose promoted, repeats, completed or leaves."
 msgstr "Choisissez admis, redouble, scolarité terminée ou quitte l'école."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Choose the canteen plan."
+msgstr "Choisissez la formule de cantine."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -786,17 +897,22 @@ msgstr "Sociétés"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__company_id
@@ -835,17 +951,22 @@ msgstr "Créez d'abord un journal de caisse ou de banque."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_uid
@@ -858,17 +979,22 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_date
@@ -879,6 +1005,7 @@ msgstr "Créé le"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__currency_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__currency_id
 msgid "Currency"
 msgstr "Devise"
@@ -890,6 +1017,8 @@ msgstr "Cycle"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__date
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_message_list
@@ -930,6 +1059,11 @@ msgid "Decision"
 msgstr "Décision"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__dessert
+msgid "Dessert"
+msgstr "Dessert"
+
+#. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
 msgid "Details"
@@ -958,17 +1092,22 @@ msgstr "Remise sur la scolarité, ex. 50."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__display_name
@@ -978,6 +1117,16 @@ msgstr "Remise sur la scolarité, ex. 50."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__driver
+msgid "Driver"
+msgstr "Chauffeur"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__driver_phone
+msgid "Driver's Phone"
+msgstr "Téléphone du chauffeur"
 
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
@@ -1224,6 +1373,12 @@ msgstr "Fille"
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Give the bus a name, e.g. Bus 1."
+msgstr "Donnez un nom au bus, ex. Bus 1."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "Give the class a name, e.g. CE1-A."
 msgstr "Donnez un nom à la classe, ex. CE1-A."
@@ -1239,6 +1394,12 @@ msgstr "Donnez un nom au niveau, ex. CE1."
 #: code:addons/algharb_school_ma/models/teachers_api.py:0
 msgid "Give the room a name."
 msgstr "Donnez un nom à la salle."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Give the route a name, e.g. Maârif – Racine."
+msgstr "Donnez un nom au circuit, ex. Maârif – Racine."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -1319,17 +1480,22 @@ msgstr "Les heures par semaine"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__id
@@ -1430,17 +1596,22 @@ msgstr "Dernière relance des frais de scolarité"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_uid
@@ -1453,17 +1624,22 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_date
@@ -1480,6 +1656,11 @@ msgstr "En retard"
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_teacher__weekly_hours
 msgid "Leave empty for no limit."
 msgstr "Laissez vide pour ne pas limiter."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_route__fee
+msgid "Leave empty to bill the school's transport fee."
+msgstr "Laissez vide pour facturer le tarif transport de l'école."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_enrolment__decision__left
@@ -1555,6 +1736,11 @@ msgid "Login"
 msgstr "Identifiant"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__main
+msgid "Main Course"
+msgstr "Plat principal"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__teacher
 msgid "Main Teacher"
 msgstr "Enseignant principal"
@@ -1597,9 +1783,26 @@ msgid "Massar Code"
 msgstr "Code Massar"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__meal_ids
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_meal
+msgid "Meals"
+msgstr "Repas"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Meals are recorded on the day or after, not ahead."
+msgstr "Les repas s'enregistrent le jour même ou après, pas à l'avance."
+
+#. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 msgid "Mention"
 msgstr "Mention"
+
+#. module: algharb_school_ma
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_menu
+msgid "Menus"
+msgstr "Menus"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__message_has_error
@@ -1639,6 +1842,16 @@ msgid "Monthly Canteen Fee"
 msgstr "Frais de cantine mensuels"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__fee
+msgid "Monthly Fee"
+msgstr "Tarif mensuel"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_student__canteen_plan__month
+msgid "Monthly Subscription"
+msgstr "Abonnement mensuel"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_transport_fee
 msgid "Monthly Transport Fee"
 msgstr "Frais de transport mensuels"
@@ -1647,6 +1860,11 @@ msgstr "Frais de transport mensuels"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__tuition
 msgid "Monthly Tuition"
 msgstr "Scolarité mensuelle"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__pickup
+msgid "Morning Pick-up"
+msgstr "Ramassage du matin"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__moved
@@ -1708,6 +1926,7 @@ msgid "No school year covers this month."
 msgstr "Aucune année scolaire ne couvre ce mois."
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__note
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__note
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__note
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_form
@@ -1752,6 +1971,16 @@ msgstr "Une séance du cahier de textes par classe, matière et jour."
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_grade_mark_uniq
 msgid "One mark per test."
 msgstr "Une note par contrôle."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_meal_meal_uniq
+msgid "One meal per pupil and day."
+msgstr "Un repas par élève et par jour."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_menu_menu_uniq
+msgid "One menu per day."
+msgstr "Un menu par jour."
 
 #. module: algharb_school_ma
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_remark_remark_uniq
@@ -1864,10 +2093,20 @@ msgid "Payments"
 msgstr "Paiements"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_student__canteen_plan__meal
+msgid "Per Meal"
+msgstr "Au repas"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__guardian_phone
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__phone
 msgid "Phone"
 msgstr "Téléphone"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__plate
+msgid "Plate Number"
+msgstr "Immatriculation"
 
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
@@ -1922,6 +2161,7 @@ msgstr "Admis"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__student_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__student_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_grade__student_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_meal__student_id
 msgid "Pupil"
 msgstr "Élève"
 
@@ -1933,9 +2173,11 @@ msgstr "Année scolaire de l'élève"
 #. module: algharb_school_ma
 #: model:ir.actions.act_window,name:algharb_school_ma.action_student
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__student_ids
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__student_ids
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_student_ids
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_student_ids
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_students
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_route_form
 msgid "Pupils"
 msgstr "Élèves"
 
@@ -2101,6 +2343,17 @@ msgid "Rooms"
 msgstr "Salles"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__route_id
+msgid "Route"
+msgstr "Circuit"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__route_ids
+msgid "Routes"
+msgstr "Circuits"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__message_has_sms_error
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__message_has_sms_error
 msgid "SMS Delivery error"
@@ -2129,6 +2382,11 @@ msgid "School Announcement"
 msgstr "Annonce de l'école"
 
 #. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_bus
+msgid "School Bus"
+msgstr "Bus scolaire"
+
+#. module: algharb_school_ma
 #: model:ir.actions.report,name:algharb_school_ma.action_report_school_certificate
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 msgid "School Certificate"
@@ -2154,6 +2412,16 @@ msgstr "Niveau scolaire"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__transport
 msgid "School Transport"
 msgstr "Transport scolaire"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_route
+msgid "School Transport Route"
+msgstr "Circuit de transport scolaire"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_stop
+msgid "School Transport Stop"
+msgstr "Arrêt de transport scolaire"
 
 #. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_year
@@ -2218,6 +2486,7 @@ msgstr ""
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/teachers_api.py:0
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__seats
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_room__capacity
 msgid "Seats"
 msgstr "Places"
@@ -2245,6 +2514,7 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__level_sequence
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__sequence
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__sequence
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__sequence
 msgid "Sequence"
 msgstr "Séquence"
@@ -2294,6 +2564,11 @@ msgid "Start"
 msgstr "Début"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__starter
+msgid "Starter"
+msgstr "Entrée"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__state
 msgid "State"
 msgstr "État"
@@ -2315,6 +2590,17 @@ msgstr "Statut"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__status_url
 msgid "Status Url"
 msgstr "Lien de suivi"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__name
+msgid "Stop"
+msgstr "Arrêt"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__stop_ids
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_route_form
+msgid "Stops"
+msgstr "Arrêts"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__student_id
@@ -2461,7 +2747,20 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "The bus belongs to another school."
+msgstr "Ce bus appartient à une autre école."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The bus of this route is full (%s seats)."
+msgstr "Le bus de ce circuit est complet (%s places)."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: code:addons/algharb_school_ma/models/services_api.py:0
 msgid "The canteen fee"
 msgstr "Les frais de cantine"
 
@@ -2493,6 +2792,7 @@ msgstr "Le coefficient"
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 #: code:addons/algharb_school_ma/models/school_api2.py:0
+#: code:addons/algharb_school_ma/models/services_api.py:0
 msgid "The date"
 msgstr "La date"
 
@@ -2527,6 +2827,12 @@ msgstr ""
 "%(massar)s, a été inscrit(e) dans notre établissement du %(start)s au "
 "%(end)s, en dernier lieu en classe de %(class)s (%(level)s) de l'année "
 "scolaire %(year)s."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The drop-off time"
+msgstr "L'heure de dépose"
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -2591,6 +2897,19 @@ msgstr "La date de la séance est hors de l'année scolaire."
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The meal price"
+msgstr "Le prix du repas"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The monthly fee"
+msgstr "Le tarif mensuel"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "The monthly tuition"
 msgstr "La scolarité mensuelle"
 
@@ -2599,6 +2918,12 @@ msgstr "La scolarité mensuelle"
 #: code:addons/algharb_school_ma/models/year_end.py:0
 msgid "The next levels cannot loop back to a previous level."
 msgstr "Les niveaux suivants ne peuvent pas revenir à un niveau précédent."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The number of seats"
+msgstr "Le nombre de places"
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -2612,6 +2937,12 @@ msgstr "L'ordre"
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
 msgid "The pass average"
 msgstr "La moyenne de passage"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The pick-up time"
+msgstr "L'heure de ramassage"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_enrolment__moved
@@ -2650,6 +2981,12 @@ msgstr "L'appel ne peut pas être fait pour un jour à venir."
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_roll_class_date_uniq
 msgid "The roll of a class is taken once a day."
 msgstr "L'appel d'une classe se fait une fois par jour."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The route has more pupils than the bus has seats."
+msgstr "Le circuit a plus d'élèves que le bus n'a de places."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -2708,6 +3045,18 @@ msgstr "La remise fratrie"
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "The start"
 msgstr "Le début"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "The stop is not on the pupil's route."
+msgstr "L'arrêt n'est pas sur le circuit de l'élève."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The stop is not on this route."
+msgstr "L'arrêt n'est pas sur ce circuit."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -2831,6 +3180,7 @@ msgstr "Cet élève n'est pas un enfant de cette famille."
 #: code:addons/algharb_school_ma/models/diary_api.py:0
 #: code:addons/algharb_school_ma/models/school_api.py:0
 #: code:addons/algharb_school_ma/models/school_api2.py:0
+#: code:addons/algharb_school_ma/models/services_api.py:0
 #: code:addons/algharb_school_ma/models/teachers_api.py:0
 msgid "This record no longer exists."
 msgstr "Cet enregistrement n'existe plus."
@@ -2847,6 +3197,13 @@ msgstr "Cette salle existe déjà."
 #: code:addons/algharb_school_ma/models/teachers.py:0
 msgid "This room belongs to another school."
 msgstr "Cette salle appartient à une autre école."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_route_name_uniq
+msgid "This route already exists."
+msgstr "Ce circuit existe déjà."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -2927,6 +3284,7 @@ msgstr "Virement"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__transport
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_transport
 msgid "Transport"
 msgstr "Transport"
 
