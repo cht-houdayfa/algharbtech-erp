@@ -965,6 +965,43 @@
         "children": "Dependent children",
         "seniority": "Seniority date",
         "rib": "RIB"
+      },
+      "students": {
+        "name": "Pupil name",
+        "name_latin": "Name in Latin letters",
+        "massar": "Massar code",
+        "birth_date": "Date of birth",
+        "gender": "Gender",
+        "class": "Class",
+        "guardian": "Guardian",
+        "guardian_phone": "Guardian's phone",
+        "guardian_email": "Guardian's email",
+        "guardian_lang": "Family language",
+        "transport": "School bus",
+        "canteen": "Canteen",
+        "scholarship": "Scholarship %"
+      },
+      "teachers": {
+        "name": "Teacher name",
+        "email": "Email",
+        "phone": "Phone",
+        "specialty": "Subjects taught",
+        "weekly_hours": "Hours per week"
+      },
+      "subjects": {
+        "level": "Level",
+        "name": "Subject",
+        "coefficient": "Coefficient",
+        "order": "Order"
+      },
+      "timetable": {
+        "class": "Class",
+        "day": "Day",
+        "start": "Start",
+        "end": "End",
+        "subject": "Subject",
+        "teacher": "Teacher",
+        "room": "Room"
       }
     },
     "columnHelp": {
@@ -1005,6 +1042,38 @@
         "children": "Used for the family deduction of income tax",
         "seniority": "Empty means the hire date",
         "rib": "24 digits, used for salary transfers"
+      },
+      "students": {
+        "name": "Required",
+        "massar": "Letter and 9 digits. Finds the pupil if they already exist",
+        "birth_date": "e.g. 05/03/2018",
+        "gender": "Girl or Boy",
+        "class": "As named in the school year, e.g. CE1-A",
+        "guardian": "Required. Children with the same guardian, phone or email form one family, billed together",
+        "guardian_lang": "Arabic, French or English: the language of letters and emails",
+        "transport": "Yes or No",
+        "canteen": "Yes or No (monthly plan)",
+        "scholarship": "Discount on tuition, 0 to 100"
+      },
+      "teachers": {
+        "name": "Required",
+        "email": "Finds the teacher if they already exist; used for their login",
+        "weekly_hours": "Contract hours, empty for no limit"
+      },
+      "subjects": {
+        "level": "Required, as named in the school's levels",
+        "name": "Required",
+        "coefficient": "1 when empty",
+        "order": "Order on the report card"
+      },
+      "timetable": {
+        "class": "Required",
+        "day": "Monday to Saturday, or 1 to 6",
+        "start": "e.g. 08:30",
+        "end": "e.g. 10:30",
+        "subject": "A subject of the class's level",
+        "teacher": "Empty: the subject's teacher in the class",
+        "room": "Created if new"
       }
     },
     "step2": "2. Check the file",
@@ -1057,7 +1126,26 @@
       "seniority": "Seniority date not valid",
       "wage": "Salary not valid",
       "children": "Number of children not valid",
-      "rib": "RIB must have 24 digits"
+      "rib": "RIB must have 24 digits",
+      "guardian": "Guardian missing",
+      "massar": "Massar code not valid (letter and 9 digits)",
+      "date": "Date not valid",
+      "lang": "Language not understood",
+      "phone": "Phone not valid",
+      "yesno": "Write Yes or No",
+      "percent": "Percentage from 0 to 100",
+      "hours": "Hours per week from 0 to 60",
+      "level": "Level missing",
+      "subject": "Subject missing",
+      "coefficient": "Coefficient from 0 to 20",
+      "number": "Number not valid",
+      "class": "Class missing",
+      "day": "Day not understood (Monday to Saturday)",
+      "time": "Times not valid (e.g. 08:30 to 10:30)",
+      "class_unknown": "No class with this name this year",
+      "level_unknown": "No level with this name",
+      "subject_unknown": "No subject with this name for the class's level",
+      "teacher_unknown": "No teacher with this name: import the teachers first"
     },
     "errors": {
       "file": "Choose an Excel (.xlsx) or CSV file of 5 MB at most.",
@@ -2872,7 +2960,8 @@
       "messages": "Communication",
       "dashboard": "Dashboard",
       "transport": "Transport",
-      "canteen": "Canteen"
+      "canteen": "Canteen",
+      "import": "Import"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3716,6 +3805,33 @@
       "previousWeek": "Previous week",
       "nextWeek": "Next week",
       "mealsN": "{n} meals"
+    },
+    "import": {
+      "title": "Import from Excel",
+      "intro": "Bring in the school's lists at once: pupils with their families, teachers, subjects and the timetable. Check the file first: nothing is saved until you confirm.",
+      "tabs": {
+        "students": "Pupils and families",
+        "teachers": "Teachers",
+        "subjects": "Subjects",
+        "timetable": "Timetable"
+      },
+      "order": "Suggested order: subjects, teachers, timetable, then pupils.",
+      "year": "Classes are those of the year {year}.",
+      "noRights": "Only the director can import this list.",
+      "notes": {
+        "family": "Family: {name}",
+        "new_family": "New family: {name}",
+        "sibling": "Same family as above: {name}",
+        "new_room": "New room: {name}"
+      },
+      "template": {
+        "intro": "The Excel template has a note on each column, drop-down lists of your classes, levels, subjects, teachers and rooms, and a help sheet. Required columns are in orange.",
+        "excel": "Download the Excel template",
+        "csv": "Simple CSV",
+        "help": "Help",
+        "column": "Column",
+        "required": "Required"
+      }
     }
   },
   "parent": {

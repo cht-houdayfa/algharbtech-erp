@@ -784,6 +784,12 @@ msgstr "Choisissez le niveau."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Choose the list to import."
+msgstr "Choisissez la liste à importer."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/admission_api.py:0
 msgid "Choose the school year."
 msgstr "Choisissez l'année scolaire."
@@ -2032,6 +2038,12 @@ msgstr "Seuls son auteur ou le directeur peuvent supprimer cette annonce."
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "Only the school's director can change this."
 msgstr "Seul le directeur de l'école peut modifier ceci."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Only the school's director can import this list."
+msgstr "Seul le directeur peut importer cette liste."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -3302,6 +3314,12 @@ msgstr "Scolarité"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_application__state__review
 msgid "Under Review"
 msgstr "En étude"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Unexpected error"
+msgstr "Erreur inattendue"
 
 #. module: algharb_school_ma
 #. odoo-python

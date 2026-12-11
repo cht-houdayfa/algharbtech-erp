@@ -775,6 +775,12 @@ msgstr "اختر المستوى."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Choose the list to import."
+msgstr "اختر اللائحة المراد استيرادها."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/admission_api.py:0
 msgid "Choose the school year."
 msgstr "اختر السنة الدراسية."
@@ -2022,6 +2028,12 @@ msgstr "لا يحذف هذا الإعلان إلا كاتبه أو المدير.
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "Only the school's director can change this."
 msgstr "مدير المؤسسة وحده يمكنه تغيير هذا."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Only the school's director can import this list."
+msgstr "المدير وحده يمكنه استيراد هذه اللائحة."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -3281,6 +3293,12 @@ msgstr "واجب التمدرس"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_application__state__review
 msgid "Under Review"
 msgstr "قيد الدراسة"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Unexpected error"
+msgstr "خطأ غير متوقع"
 
 #. module: algharb_school_ma
 #. odoo-python

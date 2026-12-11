@@ -2,8 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
-import { IMPORT_MODEL, previewRows, type ImportPreview, type ImportResult, type ImportRow } from "@/lib/import";
-import { acceptedFile, isImportKind } from "@/lib/import-template";
+import { IMPORT_MODEL, previewRows, SCHOOL_IMPORT_MODEL, type ImportPreview, type ImportResult, type ImportRow } from "@/lib/import";
+import { acceptedFile, isImportKind, isSchoolImportKind } from "@/lib/import-template";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
@@ -16,19 +16,24 @@ async function request(form: FormData) {
   const lang = String(form.get("lang") ?? "");
   const kind = form.get("kind");
   const file = form.get("file");
-  if (!isLocale(lang) || !isImportKind(kind)) return { error: "generic" } as const;
+  // the school's lists go to algharb_school_ma, the company's own to algharb_import_ma
+  const school = form.get("area") === "school";
+  if (!isLocale(lang) || !(school ? isSchoolImportKind(kind) : isImportKind(kind))) return { error: "generic" } as const;
   if (!(file instanceof File) || !acceptedFile(file.name, file.size)) return { error: "file" } as const;
   if (!odooConfigured()) return { error: "demo" } as const;
   // Every read and write runs as the signed-in user, so Odoo's own access rights apply.
   const session = await getSession();
   if (!session) redirect(`/${lang}/login`);
-  const params = {
+  const params: Record<string, unknown> = {
     kind,
     filename: file.name.slice(0, 200),
     data_b64: Buffer.from(await file.arrayBuffer()).toString("base64"),
-    update_existing: form.get("update") === "on",
   };
-  return { lang, key: session.key, params } as const;
+  if (!school) params.update_existing = form.get("update") === "on";
+  const target = school
+    ? { model: SCHOOL_IMPORT_MODEL, preview: "algharb_school_import_preview", apply: "algharb_school_import_apply" }
+    : { model: IMPORT_MODEL, preview: "algharb_import_preview", apply: "algharb_import_apply" };
+  return { lang, key: session.key, params, target } as const;
 }
 
 const failure = (e: unknown) => {
@@ -40,7 +45,7 @@ export async function previewImport(form: FormData): Promise<ImportOutcome<Previ
   const ctx = await request(form);
   if ("error" in ctx) return { ok: false, error: ctx.error ?? "generic" };
   try {
-    const data = await odoo<ImportPreview>(ctx.key, IMPORT_MODEL, "algharb_import_preview", ctx.params, ctx.lang);
+    const data = await odoo<ImportPreview>(ctx.key, ctx.target.model, ctx.target.preview, ctx.params, ctx.lang);
     if (data.missing.length) return { ok: false, error: "missing" };
     if (!data.rows.length) return { ok: false, error: "empty" };
     return { ok: true, data: { ...data, total: data.rows.length, rows: previewRows(data.rows) } };
@@ -53,7 +58,7 @@ export async function applyImport(form: FormData): Promise<ImportOutcome<ImportR
   const ctx = await request(form);
   if ("error" in ctx) return { ok: false, error: ctx.error ?? "generic" };
   try {
-    return { ok: true, data: await odoo<ImportResult>(ctx.key, IMPORT_MODEL, "algharb_import_apply", ctx.params, ctx.lang) };
+    return { ok: true, data: await odoo<ImportResult>(ctx.key, ctx.target.model, ctx.target.apply, ctx.params, ctx.lang) };
   } catch (e) {
     return failure(e);
   }

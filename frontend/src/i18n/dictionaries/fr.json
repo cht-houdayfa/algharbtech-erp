@@ -965,6 +965,43 @@
         "children": "Enfants à charge",
         "seniority": "Date d'ancienneté",
         "rib": "RIB"
+      },
+      "students": {
+        "name": "Nom de l'élève",
+        "name_latin": "Nom en lettres latines",
+        "massar": "Code Massar",
+        "birth_date": "Date de naissance",
+        "gender": "Sexe",
+        "class": "Classe",
+        "guardian": "Parent / tuteur",
+        "guardian_phone": "Téléphone du parent",
+        "guardian_email": "E-mail du parent",
+        "guardian_lang": "Langue de la famille",
+        "transport": "Transport",
+        "canteen": "Cantine",
+        "scholarship": "Bourse %"
+      },
+      "teachers": {
+        "name": "Nom de l'enseignant",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "specialty": "Matières enseignées",
+        "weekly_hours": "Heures par semaine"
+      },
+      "subjects": {
+        "level": "Niveau",
+        "name": "Matière",
+        "coefficient": "Coefficient",
+        "order": "Ordre"
+      },
+      "timetable": {
+        "class": "Classe",
+        "day": "Jour",
+        "start": "Début",
+        "end": "Fin",
+        "subject": "Matière",
+        "teacher": "Enseignant",
+        "room": "Salle"
       }
     },
     "columnHelp": {
@@ -1005,6 +1042,38 @@
         "children": "Sert à la déduction pour charges de famille de l'IR",
         "seniority": "Vide = date d'embauche",
         "rib": "24 chiffres, pour les virements de salaire"
+      },
+      "students": {
+        "name": "Obligatoire",
+        "massar": "Une lettre et 9 chiffres. Retrouve l'élève s'il existe déjà",
+        "birth_date": "ex. 05/03/2018",
+        "gender": "Fille ou Garçon",
+        "class": "Comme dans l'année scolaire, ex. CE1-A",
+        "guardian": "Obligatoire. Les enfants avec le même parent, téléphone ou e-mail forment une famille facturée ensemble",
+        "guardian_lang": "Arabe, français ou anglais : langue des courriers",
+        "transport": "Oui ou Non",
+        "canteen": "Oui ou Non (forfait mensuel)",
+        "scholarship": "Réduction sur la scolarité, de 0 à 100"
+      },
+      "teachers": {
+        "name": "Obligatoire",
+        "email": "Retrouve l'enseignant s'il existe ; sert à son accès",
+        "weekly_hours": "Heures du contrat, vide sans limite"
+      },
+      "subjects": {
+        "level": "Obligatoire, comme dans les niveaux de l'école",
+        "name": "Obligatoire",
+        "coefficient": "1 si vide",
+        "order": "Ordre sur le bulletin"
+      },
+      "timetable": {
+        "class": "Obligatoire",
+        "day": "Lundi à samedi, ou 1 à 6",
+        "start": "ex. 08:30",
+        "end": "ex. 10:30",
+        "subject": "Une matière du niveau de la classe",
+        "teacher": "Vide : l'enseignant de la matière dans la classe",
+        "room": "Créée si nouvelle"
       }
     },
     "step2": "2. Vérifier le fichier",
@@ -1057,7 +1126,26 @@
       "seniority": "Date d'ancienneté non valide",
       "wage": "Salaire non valide",
       "children": "Nombre d'enfants non valide",
-      "rib": "Le RIB doit avoir 24 chiffres"
+      "rib": "Le RIB doit avoir 24 chiffres",
+      "guardian": "Parent manquant",
+      "massar": "Code Massar non valide (lettre et 9 chiffres)",
+      "date": "Date non valide",
+      "lang": "Langue non comprise",
+      "phone": "Téléphone non valide",
+      "yesno": "Écrivez Oui ou Non",
+      "percent": "Pourcentage de 0 à 100",
+      "hours": "Heures par semaine de 0 à 60",
+      "level": "Niveau manquant",
+      "subject": "Matière manquante",
+      "coefficient": "Coefficient de 0 à 20",
+      "number": "Nombre non valide",
+      "class": "Classe manquante",
+      "day": "Jour non compris (lundi à samedi)",
+      "time": "Horaires non valides (ex. 08:30 à 10:30)",
+      "class_unknown": "Aucune classe de ce nom cette année",
+      "level_unknown": "Aucun niveau de ce nom",
+      "subject_unknown": "Aucune matière de ce nom pour le niveau",
+      "teacher_unknown": "Aucun enseignant de ce nom : importez d'abord les enseignants"
     },
     "errors": {
       "file": "Choisissez un fichier Excel (.xlsx) ou CSV de 5 Mo au plus.",
@@ -2872,7 +2960,8 @@
       "messages": "Communication",
       "dashboard": "Tableau de bord",
       "transport": "Transport",
-      "canteen": "Cantine"
+      "canteen": "Cantine",
+      "import": "Importer"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3716,6 +3805,33 @@
       "previousWeek": "Semaine précédente",
       "nextWeek": "Semaine suivante",
       "mealsN": "{n} repas"
+    },
+    "import": {
+      "title": "Importer depuis Excel",
+      "intro": "Reprenez les listes de l'école en une fois : élèves et familles, enseignants, matières et emploi du temps. Vérifiez d'abord le fichier : rien n'est enregistré avant votre confirmation.",
+      "tabs": {
+        "students": "Élèves et familles",
+        "teachers": "Enseignants",
+        "subjects": "Matières",
+        "timetable": "Emploi du temps"
+      },
+      "order": "Ordre conseillé : matières, enseignants, emploi du temps, puis élèves.",
+      "year": "Les classes sont celles de l'année {year}.",
+      "noRights": "Seul le directeur peut importer cette liste.",
+      "notes": {
+        "family": "Famille : {name}",
+        "new_family": "Nouvelle famille : {name}",
+        "sibling": "Même famille que plus haut : {name}",
+        "new_room": "Nouvelle salle : {name}"
+      },
+      "template": {
+        "intro": "Le modèle Excel a une note sur chaque colonne, des listes déroulantes de vos classes, niveaux, matières, enseignants et salles, et une feuille d'aide. Les colonnes obligatoires sont en orange.",
+        "excel": "Télécharger le modèle Excel",
+        "csv": "CSV simple",
+        "help": "Aide",
+        "column": "Colonne",
+        "required": "Obligatoire"
+      }
     }
   },
   "parent": {
