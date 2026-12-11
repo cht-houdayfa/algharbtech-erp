@@ -775,6 +775,12 @@ msgstr "اختر المستوى."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Choose the list to import."
+msgstr "اختر اللائحة المراد استيرادها."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/admission_api.py:0
 msgid "Choose the school year."
 msgstr "اختر السنة الدراسية."

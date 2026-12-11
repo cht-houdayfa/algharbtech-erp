@@ -784,6 +784,12 @@ msgstr "Choisissez le niveau."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/import_api.py:0
+msgid "Choose the list to import."
+msgstr "Choisissez la liste à importer."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/admission_api.py:0
 msgid "Choose the school year."
 msgstr "Choisissez l'année scolaire."

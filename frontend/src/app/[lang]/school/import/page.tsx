@@ -45,10 +45,17 @@ async function View({ searchParams }: { searchParams: Search }) {
         <Card className="xl:col-span-1">
           <h2 className="mb-1 font-semibold">{t.step1}</h2>
           <p className="mb-4 text-sm text-ink-500">{t.templateHelp}</p>
-          <a href={`/${locale}/import/template/${kind}`} download
-            className="mb-4 inline-flex rounded-xl bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">
-            {t.download}
-          </a>
+          <p className="mb-4 text-sm text-ink-500">{k.template.intro}</p>
+          <div className="mb-4 flex flex-wrap gap-2">
+            <a href={`/${locale}/school/import/template/${kind}`} download
+              className="inline-flex rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
+              {k.template.excel}
+            </a>
+            <a href={`/${locale}/import/template/${kind}`} download
+              className="inline-flex rounded-xl bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">
+              {k.template.csv}
+            </a>
+          </div>
           <p className="mb-2 text-xs font-semibold uppercase text-ink-500">{t.columnsTitle}</p>
           <dl className="flex flex-col gap-2 text-sm">
             {Object.entries(t.columns[kind]).map(([field, label]) => (

@@ -3823,6 +3823,14 @@
         "new_family": "New family: {name}",
         "sibling": "Same family as above: {name}",
         "new_room": "New room: {name}"
+      },
+      "template": {
+        "intro": "The Excel template has a note on each column, drop-down lists of your classes, levels, subjects, teachers and rooms, and a help sheet. Required columns are in orange.",
+        "excel": "Download the Excel template",
+        "csv": "Simple CSV",
+        "help": "Help",
+        "column": "Column",
+        "required": "Required"
       }
     }
   },

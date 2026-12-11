@@ -96,3 +96,47 @@ class TestTemplatesMatchReader(unittest.TestCase):
                 mapped, unknown, missing = si.map_headers(list(labels.values()), kind)
                 self.assertEqual((unknown, missing), ([], []), (lang, kind))
                 self.assertEqual(sorted(mapped.values()), sorted(labels), (lang, kind))
+
+
+class TestExcelTemplates(unittest.TestCase):
+    """The Excel templates are read back by the importer, and every word their drop-downs offer is understood."""
+
+    def setUp(self):
+        try:
+            import openpyxl  # noqa: F401
+            import xlsxwriter  # noqa: F401
+        except ImportError:
+            self.skipTest("xlsxwriter and openpyxl are Odoo requirements")
+
+    def test_choices_are_understood(self):
+        from ..lib import school_template as st
+        for lang, choices in st.CHOICES.items():
+            self.assertEqual(sorted(si.GENDERS[si.norm(w)] for w in choices["gender"]), ["female", "male"], lang)
+            self.assertEqual(sorted(si.LANGS[si.norm(w)] for w in choices["lang"]), ["ar", "en", "fr"], lang)
+            self.assertEqual([si.yes_no(w) for w in choices["yesno"]], [True, False], lang)
+            self.assertEqual([si.weekday(w) for w in choices["day"]], ["0", "1", "2", "3", "4", "5"], lang)
+
+    def test_template_read_back(self):
+        from openpyxl import load_workbook
+
+        from ..lib import school_template as st
+        columns = {"class": "Classe", "day": "Jour", "start": "Début", "end": "Fin", "subject": "Matière",
+                   "teacher": "Enseignant", "room": "Salle"}
+        data = st.build("timetable", "fr", columns, {"day": "Lundi à samedi"}, {"data": "Emploi du temps", "help": "Aide"},
+                        {"classes": ["CE1-A", "CE2-A"], "subjects": ["Arabe"], "teachers": [], "rooms": None})
+        rows = si.read_table("emploi.xlsx", data)
+        self.assertEqual(rows, [list(columns.values())])  # only the header: nothing to import by mistake
+        mapped, unknown, missing = si.map_headers(rows[0], "timetable")
+        self.assertEqual((sorted(mapped.values()), unknown, missing), (sorted(columns), [], []))
+        book = load_workbook(io.BytesIO(data))
+        self.assertEqual(book.sheetnames, ["Emploi du temps", "Aide", "lists"])
+        sheet = book["Emploi du temps"]
+        sources = {next(iter(v.sqref.ranges)).min_col: v.formula1 for v in sheet.data_validations.dataValidation}
+        self.assertEqual((sources[1], sources[2]), ("lists!$E$2:$E$3", "lists!$D$2:$D$7"))  # classes, days
+        self.assertNotIn(6, sources)  # no teacher yet: no drop-down
+        self.assertEqual(sheet.column_dimensions["C"].number_format, "@")  # times kept as typed
+        with self.assertRaises(ValueError):
+            st.build("parents", "fr", columns)
+        # Arabic templates read right to left.
+        ar = load_workbook(io.BytesIO(st.build("students", "ar", {"name": "اسم التلميذ", "guardian": "ولي الأمر"})))
+        self.assertTrue(ar.worksheets[0].sheet_view.rightToLeft)

@@ -94,3 +94,19 @@ class TestSchoolImport(TransactionCase):
             S.algharb_school_import_apply("subjects", "s.csv", data)
         res = S.algharb_school_import_apply("students", "e.csv", b64([["Pupil name", "Guardian"], ["Nour", "Famille Nour"]]))
         self.assertEqual(res["created"], 1)
+
+    def test_excel_template(self):
+        from openpyxl import load_workbook
+        import io
+        out = self.S.algharb_school_import_template(
+            "students", "fr", {"name": "Nom de l'élève", "class": "Classe", "guardian": "Parent / tuteur",
+                               "guardian_phone": "Téléphone du parent"},
+            {"class": "Comme dans l'année scolaire"}, {"data": "Élèves", "help": "Aide"})
+        self.assertEqual(out["filename"], "students-fr.xlsx")
+        book = load_workbook(io.BytesIO(base64.b64decode(out["data"])))
+        lists = book["lists"]
+        classes = [c.value for c in next(col for col in lists.iter_cols() if col[0].value == "classes")[1:] if c.value]
+        self.assertIn("CE1-IA", classes)  # the school's own classes of the year in the drop-down
+        # Read back: the template imports nothing but is understood.
+        preview = self.S.algharb_school_import_preview("students", out["filename"], out["data"])
+        self.assertEqual((preview["rows"], preview.get("missing", [])), ([], []))

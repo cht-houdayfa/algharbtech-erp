@@ -3823,6 +3823,14 @@
         "new_family": "Nouvelle famille : {name}",
         "sibling": "Même famille que plus haut : {name}",
         "new_room": "Nouvelle salle : {name}"
+      },
+      "template": {
+        "intro": "Le modèle Excel a une note sur chaque colonne, des listes déroulantes de vos classes, niveaux, matières, enseignants et salles, et une feuille d'aide. Les colonnes obligatoires sont en orange.",
+        "excel": "Télécharger le modèle Excel",
+        "csv": "CSV simple",
+        "help": "Aide",
+        "column": "Colonne",
+        "required": "Obligatoire"
       }
     }
   },

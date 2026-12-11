@@ -5,7 +5,7 @@ import logging
 from odoo import api, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from ..lib import school_import
+from ..lib import school_import, school_template
 
 _logger = logging.getLogger(__name__)
 
@@ -141,6 +141,29 @@ class AlgharbStudent(models.Model):
         else:
             row["action"] = "create"
         return row
+
+    @api.model
+    def algharb_school_import_template(self, kind, lang=None, columns=None, help_texts=None, titles=None):
+        """The Excel template of a list (base64 .xlsx), with drop-downs of the school's classes, levels, subjects,
+        teachers and rooms, names in the user's language. Headers and help come from the frontend's dictionary."""
+        self._algharb_check()
+        if kind not in school_import.KINDS or not isinstance(columns, dict) or not columns:
+            raise UserError(self.env._("Choose the list to import."))
+        clean = lambda d: {str(k)[:40]: str(v)[:400] for k, v in (d or {}).items()} if isinstance(d, dict) else {}  # noqa: E731
+        code = school_template.language(lang)
+        env = self.with_context(lang={"ar": "ar_001", "fr": "fr_FR"}.get(code, "en_US")).env
+        company = self.env.company
+        year = env["algharb.school.year"]._current()
+        names = lambda records: sorted(records.mapped("name"))  # noqa: E731
+        lists = {
+            "classes": names(env["algharb.school.class"].search([("year_id", "=", year.id)])) if year else [],
+            "levels": names(env["algharb.school.level"].search([("company_id", "=", company.id)])),
+            "subjects": sorted(set(env["algharb.school.subject"].search([("level_id.company_id", "=", company.id)]).mapped("name"))),
+            "teachers": names(env["algharb.school.teacher"].search([("company_id", "=", company.id)])),
+            "rooms": names(env["algharb.school.room"].search([("company_id", "=", company.id)])),
+        }
+        data = school_template.build(kind, code, clean(columns), clean(help_texts), clean(titles), lists)
+        return {"filename": "%s-%s.xlsx" % (kind, code), "data": base64.b64encode(data).decode()}
 
     @api.model
     def algharb_school_import_preview(self, kind, filename, data_b64):
