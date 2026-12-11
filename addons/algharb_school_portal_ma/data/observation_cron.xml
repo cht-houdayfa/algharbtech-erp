@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- After school (17:30 UTC = Casablanca time): never during lessons. -->
+    <record id="cron_observation_family" model="ir.cron">
+        <field name="name">School: tell families about observations (after school)</field>
+        <field name="model_id" ref="algharb_school_ma.model_algharb_school_observation"/>
+        <field name="state">code</field>
+        <field name="code">model._algharb_cron_family()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 17:30:00')"/>
+    </record>
+</odoo>
