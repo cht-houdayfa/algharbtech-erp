@@ -1,6 +1,6 @@
 from calendar import monthrange
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -95,6 +95,17 @@ class AlgharbSchoolCharge(models.Model):
             by_guardian[student.guardian_id] |= student
         result = {}
         sibling_pct = company.algharb_school_sibling_discount
+        previous = month_start(month - timedelta(days=1))
+        meal_counts, billed_meals = {}, set()
+        if company.algharb_school_meal_price:
+            per_meal = students.filtered(lambda s: s.canteen_plan == "meal")
+            groups = self.env["algharb.school.meal"]._read_group(
+                [("student_id", "in", per_meal.ids), ("date", ">=", previous), ("date", "<", month)],
+                ["student_id"], ["__count"])
+            meal_counts = {student.id: count for student, count in groups}
+            billed_meals = {(c.student_id.id, c.month, c.kind) for c in self.search([
+                ("student_id", "in", list(meal_counts)), ("kind", "=", "canteen"), ("month", "=", previous),
+                ("move_id", "!=", False), ("move_id.state", "!=", "cancel")])}
         for guardian, children in by_guardian.items():
             siblings = sibling_discounts(
                 [(c.id, (c.enrolment_date, c.id)) for c in children if c.level_id.tuition], sibling_pct)
@@ -107,9 +118,9 @@ class AlgharbSchoolCharge(models.Model):
                     fees.append(("registration", registration, 0.0))
                 if level.tuition:
                     fees.append(("tuition", level.tuition, float(combined_discount(siblings.get(child.id, 0), child.scholarship))))
-                if child.transport and company.algharb_school_transport_fee:
-                    fees.append(("transport", company.algharb_school_transport_fee, 0.0))
-                if child.canteen and company.algharb_school_canteen_fee:
+                if child.transport and child._algharb_transport_fee():
+                    fees.append(("transport", child._algharb_transport_fee(), 0.0))
+                if child.canteen and child.canteen_plan == "month" and company.algharb_school_canteen_fee:
                     fees.append(("canteen", company.algharb_school_canteen_fee, 0.0))
                 for kind, amount, discount in fees:
                     if kind != "registration" and (child.id, month, kind) in billed:
@@ -118,15 +129,25 @@ class AlgharbSchoolCharge(models.Model):
                         "student": child, "kind": kind, "amount": amount, "discount": discount,
                         "net": float(net_amount(amount, discount)), "vat": company[VAT_FIELD[kind]],
                     })
+                # Pupils on the per-meal plan pay the meals they took the month before, once.
+                meals = meal_counts.get(child.id, 0)
+                if meals and (child.id, previous, "canteen") not in billed_meals:
+                    amount = meals * company.algharb_school_meal_price
+                    lines.append({
+                        "student": child, "kind": "canteen", "amount": amount, "discount": 0.0, "net": float(net_amount(amount, 0)),
+                        "vat": company[VAT_FIELD["canteen"]], "month": previous, "quantity": meals,
+                        "price": company.algharb_school_meal_price,
+                    })
             if lines:
                 result[guardian] = lines
         return year, month, result
 
-    def _algharb_label(self, kind, student, month, lang):
+    def _algharb_label(self, kind, student, month, lang, meals=None):
         env = self.with_context(lang=lang).env
         kinds = dict(self.with_context(lang=lang)._fields["kind"]._description_selection(env))
         period = student.class_id.year_id.name if kind == "registration" else f"{month.month:02d}/{month.year}"
-        return f"{kinds[kind]} – {student.name} ({student.class_id.name}) – {period}"
+        label = f"{kinds[kind]} – {student.name} ({student.class_id.name}) – {period}"
+        return f"{label} – {env._('%s meals', meals)}" if meals else label
 
     @api.model
     def _algharb_bill_month(self, month, invoice_date=None):
@@ -157,15 +178,17 @@ class AlgharbSchoolCharge(models.Model):
                 "invoice_origin": Move.env._("School fees %(month)s", month=f"{month.month:02d}/{month.year}"),
                 "narration": narration,
                 "invoice_line_ids": [(0, 0, {
-                    "name": self._algharb_label(line["kind"], line["student"], month, lang),
-                    "quantity": 1, "price_unit": line["amount"], "discount": line["discount"],
+                    "name": self._algharb_label(line["kind"], line["student"], line.get("month", month), lang,
+                                                line.get("quantity")),
+                    "quantity": line.get("quantity", 1), "price_unit": line.get("price", line["amount"]),
+                    "discount": line["discount"],
                     "tax_ids": [(6, 0, [taxes[line["vat"]]])] if line["vat"] != "0" else [(5, 0, 0)],
                 }) for line in lines],
             })
             invoice_lines = move.invoice_line_ids.filtered(lambda l: l.display_type == "product").sorted("sequence")
             self.create([{
                 "student_id": line["student"].id, "guardian_id": guardian.id, "company_id": company.id,
-                "year_id": year.id, "month": month, "kind": line["kind"], "amount": line["amount"],
+                "year_id": year.id, "month": line.get("month", month), "kind": line["kind"], "amount": line["amount"],
                 "discount": line["discount"], "move_id": move.id, "move_line_id": aml.id,
             } for line, aml in zip(lines, invoice_lines)])
             move.action_post()

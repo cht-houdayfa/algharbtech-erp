@@ -32,6 +32,8 @@ export type Student = {
   class_id: number | null; class_name: string; level_name: string; year_name: string; guardian_id: number; guardian_name: string;
   guardian_phone: string; enrolment_date: string; state: "enrolled" | "left"; leave_date: string | null;
   transport: boolean; canteen: boolean; scholarship: number; note: string;
+  route_id?: number | null; route_name?: string; stop_id?: number | null; stop_name?: string;
+  canteen_plan?: "month" | "meal"; allergies?: string;
 };
 export type Charge = {
   id: number; month: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number;
@@ -46,7 +48,7 @@ export type StudentDetail = Student & {
 };
 
 export type FeeKind = "registration" | "tuition" | "transport" | "canteen";
-export type BillingLine = { student: string; class_name: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number; vat: VatChoice };
+export type BillingLine = { student: string; class_name: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number; vat: VatChoice; meals?: number };
 export type BilledInvoice = { id: number; name: string; partner_id: number; partner: string; total: number; residual: number; payment_state: string; date: string };
 export type Billing = {
   month: string; error: string | null; total: number; currency: string; invoices: BilledInvoice[];
@@ -208,3 +210,19 @@ export type Dashboard = {
   absentees?: { id: number; name: string; class_name: string; absent: number; unjustified: number; late: number }[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
+
+export type Bus = { id: number; name: string; plate: string; seats: number; driver: string; driver_phone: string; attendant: string; active: boolean; routes: string[] };
+export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number };
+export type BusRoute = { id: number; name: string; bus_id: number | null; bus_name: string; seats: number; fee: number; riders: number;
+  active: boolean; driver: string; driver_phone: string; stops: RouteStop[] };
+export type Transport = { buses: Bus[]; routes: BusRoute[]; waiting: Student[]; fee: number; currency: string; riders: number };
+export type RouteDetail = BusRoute & { bus: Bus | null; school: string; pupils: (Student & { guardian_email: string; address: string })[];
+  candidates: { id: number; name: string; class_name: string }[] };
+export type Menu = { date: string; starter: string; main: string; dessert: string; note: string };
+export type Canteen = { date: string; week_start: string; week_end: string; taken: boolean; menus: Menu[]; fee: number; meal_price: number;
+  currency: string; allergies: number; pupils: (Student & { ate: boolean; month_meals: number })[];
+  candidates: { id: number; name: string; class_name: string }[] };
+
+export const getTransport = (locale: Locale, key: string) => odoo<Transport>(key, M, "algharb_school_transport", {}, locale);
+export const getRoute = (locale: Locale, key: string, routeId: number) => odoo<RouteDetail>(key, M, "algharb_school_route_detail", { route_id: routeId }, locale);
+export const getCanteen = (locale: Locale, key: string, date?: string) => odoo<Canteen>(key, M, "algharb_school_canteen", { date: date || false }, locale);

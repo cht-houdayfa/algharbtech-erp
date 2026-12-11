@@ -6,11 +6,11 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { getSession } from "@/lib/session";
 import { CompanyName } from "./user-menu";
 
-const tabs = [["home", ""], ["homework", "/homework"], ["messages", "/messages"], ["account", "/account"]] as const;
+const tabs = [["home", ""], ["homework", "/homework"], ["messages", "/messages"], ["services", "/services"], ["account", "/account"]] as const;
 
 /** The parents' area: the school's name, two tabs, the language and sign-out. Works on a phone first. */
 export function ParentShell({ locale, dict, active, path, children }: {
-  locale: Locale; dict: Dictionary; active: "home" | "homework" | "messages" | "account" | "child"; path: string; children: ReactNode;
+  locale: Locale; dict: Dictionary; active: "home" | "homework" | "messages" | "services" | "account" | "child"; path: string; children: ReactNode;
 }) {
   const t = dict.parent;
   return (

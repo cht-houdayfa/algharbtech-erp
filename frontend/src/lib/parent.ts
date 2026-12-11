@@ -54,3 +54,15 @@ export type ParentMessages = { school: string; announcements: Announcement[]; me
 export const getParentDiary = (locale: Locale, key: string, childId: number, week?: string) =>
   odoo<ParentDiary>(key, M, "algharb_parent_diary", { student_id: childId, week: week || false }, locale);
 export const getParentMessages = (locale: Locale, key: string) => odoo<ParentMessages>(key, M, "algharb_parent_messages", {}, locale);
+
+export type ParentServices = {
+  week_start: string; week_end: string; today: string; meal_price: number; currency: string;
+  menus: { date: string; starter: string; main: string; dessert: string; note: string }[];
+  children: {
+    id: number; name: string; class_name: string; allergies: string;
+    transport: { route: string; stop: string; pickup: string; dropoff: string; bus: string; plate: string; driver: string; driver_phone: string; attendant: string } | { waiting: true } | null;
+    canteen: { plan: "month" | "meal"; meals: number } | null;
+  }[];
+};
+export const getParentServices = (locale: Locale, key: string, week?: string) =>
+  odoo<ParentServices>(key, M, "algharb_parent_services", { week: week || false }, locale);

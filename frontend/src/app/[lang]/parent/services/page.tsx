@@ -1,0 +1,115 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { ParentShell } from "@/components/parent-shell";
+import { Card } from "@/components/ui";
+import { localeMeta, type Locale } from "@/i18n/config";
+import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
+import { formatDate, formatMoney } from "@/lib/format";
+import { odooConfigured } from "@/lib/odoo";
+import { getParentServices } from "@/lib/parent";
+import { str, type Search } from "../../school/common";
+import { load, parentSession } from "../common";
+
+export default async function ParentServicesPage({ searchParams }: { searchParams: Search }) {
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return (
+    <ParentShell locale={locale} dict={dict} active="services" path="/services">
+      <h1 className="text-2xl font-bold">{dict.parent.servicesTitle}</h1>
+      <p className="mb-5 mt-1 text-sm text-ink-500">{dict.parent.servicesIntro}</p>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
+        <View dict={dict} locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </ParentShell>
+  );
+}
+
+const shift = (iso: string, days: number) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+};
+
+async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: Locale; searchParams: Search }) {
+  await connection();
+  const t = dict.parent;
+  const k = dict.school.transport;
+  const c = dict.school.canteen;
+  if (!odooConfigured()) return <Card><p className="text-sm text-ink-500">{dict.school.needOdoo}</p></Card>;
+  const sp = await searchParams;
+  const week = /^\d{4}-\d{2}-\d{2}$/.test(str(sp.week)) ? str(sp.week) : "";
+  const { key } = await parentSession(locale);
+  const res = await load(locale, t.noAccess, () => getParentServices(locale, key, week));
+  if ("denied" in res) return res.denied;
+  const d = res.data;
+  const base = `/${locale}/parent/services`;
+  const weekday = new Intl.DateTimeFormat(`${localeMeta[locale].intl}-u-nu-latn`, { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" });
+  const menus = d.menus.filter((m) => m.starter || m.main || m.dessert || m.note);
+  return (
+    <div className="flex flex-col gap-6">
+      {d.children.length === 0 ? <Card><p className="text-sm text-ink-500">{t.noClass}</p></Card> : (
+        <div className="grid gap-4 md:grid-cols-2">
+          {d.children.map((ch) => (
+            <Card key={ch.id}>
+              <h2 className="font-semibold"><bdi>{ch.name}</bdi> <span className="text-sm font-normal text-ink-500">· <bdi>{ch.class_name}</bdi></span></h2>
+              <div className="mt-4 flex flex-col gap-4 text-sm">
+                <section>
+                  <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">{t.bus}</h3>
+                  {ch.transport === null ? <p className="text-ink-500">{t.noBus}</p>
+                    : "waiting" in ch.transport ? <p className="text-warning-700">{t.busWaiting}</p> : (
+                      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                        <dt className="text-ink-500">{k.route}</dt><dd><bdi>{ch.transport.route}</bdi></dd>
+                        <dt className="text-ink-500">{k.stop}</dt><dd>{ch.transport.stop ? <bdi>{ch.transport.stop}</bdi> : "—"}</dd>
+                        {(ch.transport.pickup || ch.transport.dropoff) && <>
+                          <dt className="text-ink-500">{t.times}</dt>
+                          <dd>{ch.transport.pickup && <>{k.pickup} <span dir="ltr" className="font-semibold">{ch.transport.pickup}</span></>}
+                            {ch.transport.pickup && ch.transport.dropoff && " · "}
+                            {ch.transport.dropoff && <>{k.dropoff} <span dir="ltr" className="font-semibold">{ch.transport.dropoff}</span></>}</dd>
+                        </>}
+                        {ch.transport.bus && <><dt className="text-ink-500">{k.bus}</dt><dd><bdi>{ch.transport.bus}</bdi>{ch.transport.plate && <> · <span dir="ltr">{ch.transport.plate}</span></>}</dd></>}
+                        {ch.transport.driver && <><dt className="text-ink-500">{k.driver}</dt><dd><bdi>{ch.transport.driver}</bdi>
+                          {ch.transport.driver_phone && <> · <a href={`tel:${ch.transport.driver_phone}`} dir="ltr" className="font-semibold text-brand-700 hover:underline">{ch.transport.driver_phone}</a></>}</dd></>}
+                        {ch.transport.attendant && <><dt className="text-ink-500">{k.attendant}</dt><dd><bdi>{ch.transport.attendant}</bdi></dd></>}
+                      </dl>
+                    )}
+                </section>
+                <section>
+                  <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">{t.canteen}</h3>
+                  {ch.canteen === null ? <p className="text-ink-500">{t.noCanteen}</p> : (
+                    <p>{c.plans[ch.canteen.plan]} · {t.mealsThisMonth.replace("{n}", String(ch.canteen.meals))}
+                      {ch.canteen.plan === "meal" && d.meal_price > 0 && <span className="text-ink-500"> ({c.perMeal.replace("{price}", formatMoney(d.meal_price, d.currency, locale))})</span>}</p>
+                  )}
+                  {ch.allergies && <p className="mt-2 rounded-lg bg-danger-100 px-2 py-1 text-xs text-danger-700">⚠ {c.allergies}: <bdi>{ch.allergies}</bdi></p>}
+                </section>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+      <Card>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold">{c.weekMenus} · <bdi>{formatDate(d.week_start, locale)}</bdi> – <bdi>{formatDate(d.week_end, locale)}</bdi></h2>
+          <span className="flex gap-3 text-sm">
+            <Link href={`${base}?week=${shift(d.week_start, -7)}`} className="text-brand-700 hover:underline">{c.previousWeek}</Link>
+            <Link href={`${base}?week=${shift(d.week_start, 7)}`} className="text-brand-700 hover:underline">{c.nextWeek}</Link>
+          </span>
+        </div>
+        {menus.length === 0 ? <p className="text-sm text-ink-500">{t.noMenu}</p> : (
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {menus.map((m) => (
+              <li key={m.date} className={`rounded-xl p-3 ring-1 ${m.date === d.today ? "bg-brand-50 ring-brand-500" : "ring-sand-200"}`}>
+                <p className="mb-1 text-sm font-semibold"><bdi>{weekday.format(new Date(`${m.date}T00:00:00Z`))}</bdi></p>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
+                  {(["starter", "main", "dessert"] as const).filter((f) => m[f]).map((f) => (
+                    <div key={f} className="contents"><dt className="text-ink-500">{c[f]}</dt><dd><bdi>{m[f]}</bdi></dd></div>
+                  ))}
+                </dl>
+                {m.note && <p className="mt-1 text-xs text-ink-500"><bdi>{m.note}</bdi></p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}

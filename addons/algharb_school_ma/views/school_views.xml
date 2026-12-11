@@ -102,7 +102,11 @@
                             <field name="enrolment_date"/>
                             <field name="leave_date" invisible="state != 'left'"/>
                             <field name="transport"/>
+                            <field name="route_id" invisible="not transport"/>
+                            <field name="stop_id" invisible="not route_id" domain="[('route_id', '=', route_id)]"/>
                             <field name="canteen"/>
+                            <field name="canteen_plan" invisible="not canteen"/>
+                            <field name="allergies"/>
                             <field name="scholarship"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
@@ -185,6 +189,7 @@
                         <group string="Fees">
                             <field name="algharb_school_transport_fee"/>
                             <field name="algharb_school_canteen_fee"/>
+                            <field name="algharb_school_meal_price"/>
                             <field name="algharb_school_sibling_discount"/>
                             <field name="algharb_school_pass_average"/>
                         </group>
