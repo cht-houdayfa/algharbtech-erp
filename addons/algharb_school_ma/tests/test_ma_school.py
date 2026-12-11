@@ -3,6 +3,7 @@ from datetime import date
 from decimal import Decimal as D
 
 from ..lib.school import mention, ranks, subject_average, valid_mark, weighted_average
+from ..lib.school import paid_share, rate
 from ..lib.school import combined_discount, net_amount, normalize_massar, school_months, sibling_discounts, valid_massar
 
 
@@ -118,3 +119,16 @@ class TestAdmissionHelpers(unittest.TestCase):
         self.assertEqual(age_on(date(2021, 9, 2), date(2027, 9, 1)), 5)
         self.assertEqual(age_on(date(2021, 9, 1), date(2027, 9, 1)), 6)
         self.assertIsNone(age_on(None, date(2027, 9, 1)))
+
+
+class TestDashboardHelpers(unittest.TestCase):
+    def test_rate(self):
+        self.assertIsNone(rate(3, 0))
+        self.assertEqual(rate(1, 3), 33.3)
+        self.assertEqual(rate(2, 2), 100.0)
+
+    def test_paid_share(self):
+        self.assertEqual(paid_share(1000, 250), 0.75)
+        self.assertEqual(paid_share(1000, 0), 1.0)
+        self.assertEqual(paid_share(0, 0), 1.0)
+        self.assertEqual(paid_share(1000, 1200), 0.0)

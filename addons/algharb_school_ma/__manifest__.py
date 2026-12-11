@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.6.0",
+    "version": "19.0.0.7.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -24,6 +24,9 @@ registration fee at once; families are told of each decision by email in their l
 Class diary (cahier de textes): what was done in each lesson and the homework set, per class, subject and day,
 written by the teachers of their own classes. Announcements to the whole school, one level or one class (teachers to
 their classes), shown in the parents' area and emailed if asked; conversations between families and the office.
+
+Director's dashboard: seats, fees billed and collected by month, overdue families, absences of the last 30 days,
+results of the latest term and the class diary of the week, per class.
 
 VAT treatment of each fee kind is a company setting: private education is VAT exempt (CGI art. 91),
 the treatment of transport and canteen is to be confirmed by a chartered accountant.
