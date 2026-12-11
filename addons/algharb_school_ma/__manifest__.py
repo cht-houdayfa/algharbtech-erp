@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.10.0",
+    "version": "19.0.0.11.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -46,6 +46,7 @@ the treatment of transport and canteen is to be confirmed by a chartered account
         "report/school_reports.xml",
         "data/mail_templates.xml",
         "data/year_end_cron.xml",
+        "data/tracking_cron.xml",
         "report/school_certificate.xml",
         "views/teacher_views.xml",
         "data/admission_sequence.xml",

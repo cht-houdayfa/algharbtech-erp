@@ -205,6 +205,21 @@
         <field name="model_id" ref="model_algharb_school_trip"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_run_company" model="ir.rule">
+        <field name="name">Bus runs: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_run"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_run_point_company" model="ir.rule">
+        <field name="name">Bus positions: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_run_point"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_boarding_company" model="ir.rule">
+        <field name="name">Bus boarding: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_boarding"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_school_meal_company" model="ir.rule">
         <field name="name">Canteen meals: multi-company</field>
         <field name="model_id" ref="model_algharb_school_meal"/>

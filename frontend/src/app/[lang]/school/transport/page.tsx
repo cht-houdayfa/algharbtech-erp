@@ -43,10 +43,13 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   return (
     <div className="flex flex-col gap-6">
       <DoneNote t={t} done={sp.done} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm text-ink-700">
         {k.summary.replace("{riders}", String(d.riders)).replace("{routes}", String(routes.length))}
         {" · "}{k.defaultFee} <bdi>{formatMoney(d.fee, d.currency, locale)}</bdi>
       </p>
+        <Link href={`${base}/live`} className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">📍 {dict.bus.liveTitle}</Link>
+      </div>
 
       {d.waiting.length > 0 && (
         <Card className="bg-warning-100 ring-warning-100">

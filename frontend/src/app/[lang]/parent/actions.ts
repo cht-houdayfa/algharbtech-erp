@@ -3,7 +3,8 @@
 import { isLocale } from "@/i18n/config";
 import { redirect } from "next/navigation";
 import { odoo, OdooError } from "@/lib/odoo";
-import { startCard, type CardForm } from "@/lib/parent";
+import type { ParentLive } from "@/lib/bus-types";
+import { getParentBusLive, startCard, type CardForm } from "@/lib/parent";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -38,4 +39,16 @@ export async function sendParentMessage(_prev: ParentFormState, form: FormData):
     return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic", values };
   }
   redirect(`/${lang}/parent/messages?done=sent`);
+}
+
+/** Where the family's children's buses are now (polled by the services page). */
+export async function parentBusLive(lang: string): Promise<ParentLive | null> {
+  if (!isLocale(lang)) return null;
+  const session = await getSession();
+  if (!session?.portal) return null;
+  try {
+    return await getParentBusLive(lang, session.key);
+  } catch {
+    return null;
+  }
 }

@@ -1,3 +1,4 @@
+import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
@@ -69,3 +70,4 @@ export type ParentServices = {
 };
 export const getParentServices = (locale: Locale, key: string, week?: string) =>
   odoo<ParentServices>(key, M, "algharb_parent_services", { week: week || false }, locale);
+export const getParentBusLive = (locale: Locale, key: string) => odoo<ParentLive>(key, M, "algharb_parent_bus_live", {}, locale);

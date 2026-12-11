@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_school_bus_tracking" model="ir.cron">
+        <field name="name">School: finish forgotten bus trips and forget positions older than a week</field>
+        <field name="model_id" ref="model_algharb_school_run"/>
+        <field name="state">code</field>
+        <field name="code">model._algharb_cron_tracking()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>
