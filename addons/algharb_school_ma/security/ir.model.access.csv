@@ -39,3 +39,9 @@ access_school_absence_teacher,algharb.school.absence teacher,model_algharb_schoo
 access_school_grade_teacher,algharb.school.grade teacher,model_algharb_school_grade,group_school_teacher,1,1,1,1
 access_school_application_user,algharb.school.application user,model_algharb_school_application,group_school_user,1,1,1,0
 access_school_application_manager,algharb.school.application manager,model_algharb_school_application,group_school_manager,1,1,1,1
+access_school_diary_user,algharb.school.diary user,model_algharb_school_diary,group_school_user,1,1,1,1
+access_school_diary_teacher,algharb.school.diary teacher,model_algharb_school_diary,group_school_teacher,1,1,1,1
+access_school_announcement_user,algharb.school.announcement user,model_algharb_school_announcement,group_school_user,1,1,1,1
+access_school_announcement_teacher,algharb.school.announcement teacher,model_algharb_school_announcement,group_school_teacher,1,0,0,0
+access_school_message_user,algharb.school.message user,model_algharb_school_message,group_school_user,1,1,1,0
+access_school_message_manager,algharb.school.message manager,model_algharb_school_message,group_school_manager,1,1,1,1

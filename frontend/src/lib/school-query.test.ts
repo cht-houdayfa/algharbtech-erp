@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { admissionFilter, classFill, formatHours, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, paymentTone, shiftMonth, validMassar, weekdayName } from "./school-query";
+import { addDays, admissionFilter, weekDays, weekStart, classFill, formatHours, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, paymentTone, shiftMonth, validMassar, weekdayName } from "./school-query";
 
 describe("school helpers", () => {
   it("reads months", () => {
@@ -57,5 +57,19 @@ describe("admissionFilter", () => {
     expect(admissionFilter("drop table")).toBe("open");
     expect(admissionFilter("waitlist")).toBe("waitlist");
     expect(admissionFilter("all")).toBe("all");
+  });
+});
+
+describe("school weeks", () => {
+  it("finds the Monday of a day's school week", () => {
+    expect(weekStart("2026-12-11")).toBe("2026-12-07"); // Friday
+    expect(weekStart("2026-12-07")).toBe("2026-12-07"); // Monday
+    expect(weekStart("2026-12-13")).toBe("2026-12-07"); // Sunday: the week before
+    expect(weekStart("2026-13-01")).toBeNull();
+    expect(weekStart(undefined)).toBeNull();
+  });
+  it("lists Monday to Saturday and moves across months", () => {
+    expect(weekDays("2026-12-28")).toEqual(["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"]);
+    expect(addDays("2026-12-07", -7)).toBe("2026-11-30");
   });
 });

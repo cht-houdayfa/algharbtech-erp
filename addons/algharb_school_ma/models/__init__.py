@@ -14,3 +14,5 @@ from . import teachers
 from . import teachers_api
 from . import admission
 from . import admission_api
+from . import diary
+from . import diary_api

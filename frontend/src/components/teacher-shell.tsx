@@ -6,11 +6,11 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { getSession } from "@/lib/session";
 import { CompanyName } from "./user-menu";
 
-const tabs = [["today", ""], ["timetable", "/timetable"]] as const;
+const tabs = [["today", ""], ["timetable", "/timetable"], ["diary", "/diary"], ["announcements", "/announcements"]] as const;
 
 /** The teachers' area: the school's name, two tabs, the language and sign-out. Works on a phone first. */
 export function TeacherShell({ locale, dict, active, path, children }: {
-  locale: Locale; dict: Dictionary; active: "today" | "timetable" | "class"; path: string; children: ReactNode;
+  locale: Locale; dict: Dictionary; active: "today" | "timetable" | "diary" | "announcements" | "class"; path: string; children: ReactNode;
 }) {
   const t = dict.teacher;
   return (
@@ -32,10 +32,10 @@ export function TeacherShell({ locale, dict, active, path, children }: {
           </nav>
           <Suspense><SignOut locale={locale} label={dict.app.logout} /></Suspense>
         </div>
-        <nav className="mx-auto flex max-w-5xl gap-1 px-4 text-sm">
+        <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 text-sm">
           {tabs.map(([key, href]) => (
             <Link key={key} href={`/${locale}/teacher${href}`} aria-current={active === key ? "page" : undefined}
-              className={`border-b-2 px-3 py-2.5 ${active === key ? "border-brand-600 font-semibold text-brand-700" : "border-transparent text-ink-500 hover:text-ink-900"}`}>
+              className={`whitespace-nowrap border-b-2 px-3 py-2.5 ${active === key ? "border-brand-600 font-semibold text-brand-700" : "border-transparent text-ink-500 hover:text-ink-900"}`}>
               {t.tabs[key]}
             </Link>
           ))}

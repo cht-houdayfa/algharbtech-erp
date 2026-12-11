@@ -163,3 +163,26 @@ export const getTeacher = (locale: Locale, key: string, id: number, yearId: numb
 export const getTimetable = (locale: Locale, key: string, q: { yearId?: number | null; classId?: number | null; teacherId?: number | null; roomId?: number | null }) =>
   odoo<Timetable>(key, M, "algharb_school_timetable", { year_id: q.yearId ?? false, class_id: q.classId ?? false, teacher_id: q.teacherId ?? false, room_id: q.roomId ?? false }, locale);
 export const getTeacherHome = (locale: Locale, key: string, date?: string) => odoo<TeacherHome>(key, M, "algharb_teacher_home", date ? { date } : {}, locale);
+
+// ------------------------------------------------------------------ class diary, announcements, families' messages
+export type DiaryEntry = { id: number; date: string; subject_id: number; subject_name: string; content: string; homework: string;
+  due_date: string | null; teacher_name: string; class_id: number; class_name: string };
+export type Diary = {
+  class: SchoolClass; week_start: string; week_end: string; today: string; closed: boolean; teacher: boolean;
+  subjects: { id: number; name: string; editable: boolean; teacher_name: string }[];
+  entries: DiaryEntry[]; homework: DiaryEntry[]; slots: { weekday: Weekday; subject_id: number; start: number }[];
+};
+export type Announcement = { id: number; title: string; body: string; audience: "school" | "level" | "class"; target: string;
+  date: string | null; author: string; emailed: number; mine: boolean };
+export type Announcements = { announcements: Announcement[]; classes: Named[]; levels: Named[]; year: Year | null; whole_school: boolean };
+export type FamilyMessage = { id: number; author: "family" | "school"; author_name: string; body: string; date: string | null; student_name: string; read: boolean };
+export type Inbox = { threads: { partner_id: number; name: string; last: string; last_author: "family" | "school"; date: string; unread: number }[]; unread: number };
+export type Conversation = { family: { id: number; name: string; phone: string; email: string };
+  children: { id: number; name: string; class_name: string }[]; messages: FamilyMessage[] };
+
+export const getDiary = (locale: Locale, key: string, classId: number, week?: string) =>
+  odoo<Diary>(key, M, "algharb_school_diary", { class_id: classId, week: week || false }, locale);
+export const getAnnouncements = (locale: Locale, key: string) => odoo<Announcements>(key, M, "algharb_school_announcements", {}, locale);
+export const getInbox = (locale: Locale, key: string, search = "") => odoo<Inbox>(key, M, "algharb_school_inbox", { search: search || false }, locale);
+export const getConversation = (locale: Locale, key: string, partnerId: number) =>
+  odoo<Conversation>(key, M, "algharb_school_conversation", { partner_id: partnerId }, locale);

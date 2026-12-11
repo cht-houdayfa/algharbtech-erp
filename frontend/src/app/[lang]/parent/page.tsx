@@ -8,6 +8,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getParentHome } from "@/lib/parent";
+import { AnnouncementList } from "../school/messages/parts";
 import { load, parentSession, termTone } from "./common";
 
 export default async function ParentHomePage() {
@@ -57,6 +58,29 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           {h.balance > 0 && h.card ? t.payNow : t.seeAccount}
         </Link>
       </Card>
+      {((h.homework_due ?? 0) > 0 || (h.unread ?? 0) > 0) && (
+        <div className="mb-6 flex flex-wrap gap-3">
+          {(h.homework_due ?? 0) > 0 && (
+            <Link href={`/${locale}/parent/homework`} className="rounded-xl bg-accent-500/10 px-4 py-2.5 text-sm font-semibold hover:bg-accent-500/20">
+              {t.homeworkDue.replace("{n}", String(h.homework_due))}
+            </Link>
+          )}
+          {(h.unread ?? 0) > 0 && (
+            <Link href={`/${locale}/parent/messages`} className="rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-100">
+              {t.unreadMessages.replace("{n}", String(h.unread))}
+            </Link>
+          )}
+        </div>
+      )}
+      {h.news && h.news.length > 0 && (
+        <Card className="mb-6">
+          <div className="mb-1 flex items-baseline justify-between gap-2">
+            <h2 className="font-semibold">{t.news}</h2>
+            <Link href={`/${locale}/parent/messages`} className="text-xs font-semibold text-brand-700 hover:underline">{t.allNews}</Link>
+          </div>
+          <AnnouncementList dict={dict} locale={locale} items={h.news} />
+        </Card>
+      )}
       <h2 className="mb-3 text-lg font-semibold">{t.children}</h2>
       <div className="grid gap-4 md:grid-cols-2">
         {h.children.map((c) => (

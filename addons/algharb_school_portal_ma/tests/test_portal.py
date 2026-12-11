@@ -110,3 +110,63 @@ class TestParentsPortal(TransactionCase):
         self.assertEqual(P.algharb_parent_card_status(invoice.id)["state"], "done")
         with self.assertRaises(UserError):
             P.algharb_parent_card_start(invoice.id, "fr", "https://e.ma/ok", "https://e.ma/ko", "https://e.ma/cb")
+
+
+@tagged("post_install", "-at_install")
+class TestParentsDiaryMessages(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        from datetime import date
+        cls.env.user.group_ids = [(4, cls.env.ref("algharb_school_ma.group_school_manager").id)]
+        cls.env.company.email = "contact@ecole.example.ma"
+        S = cls.Student = cls.env["algharb.student"]
+        today = date.today()
+        start = date(today.year - (today.month < 9), 9, 1)
+        cls.day = str(min(today, date(start.year + 1, 6, 20)))
+        year = S.algharb_school_year_save({"name": "P-year", "date_start": str(start), "date_end": str(date(start.year + 1, 6, 30))})
+        level = S.algharb_school_level_save({"name": "CE2-P", "cycle": "primary", "tuition": 1200})
+        other_level = S.algharb_school_level_save({"name": "CE1-P", "cycle": "primary", "tuition": 1100})
+        cls.mine = S.algharb_school_class_save({"name": "CE2-P", "year_id": year["id"], "level_id": level["id"]})
+        cls.other = S.algharb_school_class_save({"name": "CE1-P", "year_id": year["id"], "level_id": other_level["id"]})
+        cls.math = S.algharb_school_subject_save({"name": "Maths", "level_id": level["id"], "coefficient": 3})
+        cls.math1 = S.algharb_school_subject_save({"name": "Maths", "level_id": other_level["id"], "coefficient": 3})
+        cls.child = S.algharb_school_student_create({"name": "Sara", "class_id": cls.mine["id"], "enrolment_date": str(start),
+                                                     "guardian": {"name": "Famille Sara", "lang": "fr"}})
+        cls.stranger = S.algharb_school_student_create({"name": "Other", "class_id": cls.other["id"], "enrolment_date": str(start),
+                                                        "guardian": {"name": "Famille Other"}})
+        cls.guardian = cls.env["res.partner"].browse(cls.child["guardian_id"])
+        S.algharb_school_parent_invite(cls.guardian.id, "sara.parent@example.ma", "fr", "https://ecole.algharb.ma")
+        cls.P = cls.env["algharb.school.parent"].with_user(cls.env["res.users"].search([("login", "=", "sara.parent@example.ma")]))
+
+    def test_diary_announcements_and_messages(self):
+        S, P = self.Student, self.P
+        S.algharb_school_diary_save({"class_id": self.mine["id"], "subject_id": self.math["id"], "date": self.day,
+                                     "content": "Tables de 7", "homework": "Réciter la table de 7", "due_date": self.day})
+        S.algharb_school_diary_save({"class_id": self.other["id"], "subject_id": self.math1["id"], "date": self.day,
+                                     "content": "Additions"})
+        diary = P.algharb_parent_diary(self.child["id"], self.day)
+        self.assertEqual([e["content"] for e in diary["entries"]], ["Tables de 7"])
+        with self.assertRaises(UserError):  # not one of the family's children
+            P.algharb_parent_diary(self.stranger["id"])
+
+        S.algharb_school_announcement_post({"title": "Kermesse", "body": "Samedi", "audience": "school"})
+        S.algharb_school_announcement_post({"title": "CE1 sortie", "body": "Zoo", "audience": "class", "class_id": self.other["id"]})
+        S.algharb_school_announcement_post({"title": "CE2 réunion", "body": "Parents", "audience": "level",
+                                            "level_id": self.env["algharb.school.class"].browse(self.mine["id"]).level_id.id})
+        self.assertEqual({a["title"] for a in P.algharb_parent_messages()["announcements"]}, {"Kermesse", "CE2 réunion"})
+
+        S.algharb_school_message_send(self.guardian.id, "Merci de signer le cahier.")
+        home = P.algharb_parent_home()
+        self.assertEqual(home["unread"], 1)
+        self.assertEqual(len(home["news"]), 2)
+        messages = P.algharb_parent_messages()["messages"]
+        self.assertEqual([m["body"] for m in messages], ["Merci de signer le cahier."])
+        self.assertEqual(P.algharb_parent_home()["unread"], 0)  # read when opened
+        sent = self.env["mail.mail"].search_count([("email_to", "=", "contact@ecole.example.ma")])
+        P.algharb_parent_message_send("C'est fait, merci.", self.child["id"])
+        self.assertEqual(self.env["mail.mail"].search_count([("email_to", "=", "contact@ecole.example.ma")]), sent + 1)
+        inbox = S.algharb_school_inbox()
+        self.assertEqual((inbox["unread"], inbox["threads"][0]["name"]), (1, "Famille Sara"))
+        with self.assertRaises(UserError):
+            P.algharb_parent_message_send("   ")

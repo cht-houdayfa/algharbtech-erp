@@ -88,3 +88,25 @@ export type AdmissionFilter = (typeof ADMISSION_FILTERS)[number];
 export function admissionFilter(value: unknown): AdmissionFilter {
   return (ADMISSION_FILTERS as readonly string[]).includes(String(value)) ? (value as AdmissionFilter) : "open";
 }
+
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
+
+/** Monday of the school week of a day ("YYYY-MM-DD"; Sunday belongs to the week before), or null. */
+export function weekStart(value: unknown): string | null {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const d = utc(value);
+  if (Number.isNaN(d.getTime())) return null;
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return isoDay(d);
+}
+
+/** The day `days` after (or before) another. */
+export function addDays(iso: string, days: number): string {
+  const d = utc(iso);
+  d.setUTCDate(d.getUTCDate() + days);
+  return isoDay(d);
+}
+
+/** Monday to Saturday of the week starting on `monday`. */
+export const weekDays = (monday: string) => [0, 1, 2, 3, 4, 5].map((i) => addDays(monday, i));
