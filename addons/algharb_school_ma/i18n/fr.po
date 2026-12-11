@@ -14,6 +14,13 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "%(bus)s cannot make %(trip)s: it is on %(other)s at that time."
+msgstr ""
+"%(bus)s ne peut pas faire %(trip)s : il est sur %(other)s à cette heure-là."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
 msgid ""
 "%(pupil)s cannot be promoted: the level %(level)s has no next level. Set it "
@@ -84,8 +91,22 @@ msgstr "%(school)s : frais de scolarité à régler"
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/services_api.py:0
+msgid ""
+"%(trip)s would carry %(riders)s pupils but %(bus)s has %(seats)s seats."
+msgstr ""
+"%(trip)s transporterait %(riders)s élèves mais %(bus)s a %(seats)s places."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
 msgid "%(what)s of %(stop)s is not a time (e.g. 07:15)."
 msgstr "%(what)s de %(stop)s n'est pas une heure (ex. 07:15)."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "%(what)s of the trip %(trip)s is not a time (e.g. 07:15)."
+msgstr "%(what)s du trajet %(trip)s n'est pas une heure (ex. 07:15)."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -336,10 +357,9 @@ msgid "A pupil of the roll is not in this class."
 msgstr "Un élève de l'appel n'est pas dans cette classe."
 
 #. module: algharb_school_ma
-#. odoo-python
-#: code:addons/algharb_school_ma/models/services_api.py:0
-msgid "A route of this bus already has %s pupils: keep enough seats."
-msgstr "Un circuit de ce bus compte déjà %s élèves : gardez assez de places."
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_trip_direction_uniq
+msgid "A route has one trip each way."
+msgstr "Un circuit a un trajet dans chaque sens."
 
 #. module: algharb_school_ma
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_assignment_class_subject_uniq
@@ -351,6 +371,12 @@ msgstr "Une matière d'une classe a un seul enseignant."
 #: code:addons/algharb_school_ma/models/grades.py:0
 msgid "A term has at most %s tests."
 msgstr "Un semestre compte au plus %s contrôles."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "A trip of this bus already has %s pupils: keep enough seats."
+msgstr "Un trajet de ce bus compte déjà %s élèves : gardez assez de places."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_message__student_id
@@ -407,6 +433,7 @@ msgstr "Action requise"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__active
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__active
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__active
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__active
 msgid "Active"
 msgstr "Actif"
 
@@ -434,6 +461,22 @@ msgstr "Inscriptions"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__dropoff
 msgid "Afternoon Drop-off"
 msgstr "Dépose du soir"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__return_student_ids
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_route_form
+msgid "Afternoon Pupils"
+msgstr "Élèves du retour"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__return_route_id
+msgid "Afternoon Route"
+msgstr "Circuit du retour"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__return_stop_id
+msgid "Afternoon Stop"
+msgstr "Arrêt du retour"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__allergies
@@ -485,6 +528,11 @@ msgstr "Demande"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_application__guardian_lang__ar
 msgid "Arabic"
 msgstr "Arabe"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__end
+msgid "Arrival"
+msgstr "Arrivée"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__name_latin
@@ -569,13 +617,9 @@ msgstr "Garçon"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__bus_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__bus_id
 msgid "Bus"
 msgstr "Bus"
-
-#. module: algharb_school_ma
-#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__route_id
-msgid "Bus Route"
-msgstr "Circuit de bus"
 
 #. module: algharb_school_ma
 #: model:ir.actions.act_window,name:algharb_school_ma.action_school_route
@@ -584,9 +628,10 @@ msgid "Bus Routes"
 msgstr "Circuits de bus"
 
 #. module: algharb_school_ma
-#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__stop_id
-msgid "Bus Stop"
-msgstr "Arrêt de bus"
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_trip
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_trip
+msgid "Bus Trips"
+msgstr "Trajets de bus"
 
 #. module: algharb_school_ma
 #: model:ir.actions.act_window,name:algharb_school_ma.action_school_bus
@@ -796,6 +841,12 @@ msgstr "Choisissez l'année scolaire."
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Choose the trip: morning, afternoon or both."
+msgstr "Choisissez le trajet : aller, retour ou les deux."
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/diary_api.py:0
 msgid "Choose when the homework is due."
 msgstr "Choisissez pour quand est le devoir."
@@ -921,6 +972,7 @@ msgstr "Sociétés"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__company_id
 msgid "Company"
@@ -975,6 +1027,7 @@ msgstr "Créez d'abord un journal de caisse ou de banque."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_uid
 msgid "Created by"
@@ -1003,6 +1056,7 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_date
 msgid "Created on"
@@ -1065,6 +1119,11 @@ msgid "Decision"
 msgstr "Décision"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__start
+msgid "Departure"
+msgstr "Départ"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_menu__dessert
 msgid "Dessert"
 msgstr "Dessert"
@@ -1074,6 +1133,11 @@ msgstr "Dessert"
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
 msgid "Details"
 msgstr "Détails"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__direction
+msgid "Direction"
+msgstr "Sens"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__discount
@@ -1116,6 +1180,7 @@ msgstr "Remise sur la scolarité, ex. 50."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__display_name
@@ -1460,6 +1525,11 @@ msgid "High school"
 msgstr "Lycée"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_trip__direction__home
+msgid "Home"
+msgstr "Retour"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__homework
 msgid "Homework"
 msgstr "Devoir"
@@ -1504,6 +1574,7 @@ msgstr "Les heures par semaine"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__id
@@ -1620,6 +1691,7 @@ msgstr "Dernière relance des frais de scolarité"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_uid
 msgid "Last Updated by"
@@ -1648,6 +1720,7 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_date
 msgid "Last Updated on"
@@ -1667,6 +1740,11 @@ msgstr "Laissez vide pour ne pas limiter."
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_route__fee
 msgid "Leave empty to bill the school's transport fee."
 msgstr "Laissez vide pour facturer le tarif transport de l'école."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_trip__bus_id
+msgid "Leave empty to use the route's bus."
+msgstr "Laissez vide pour utiliser le bus du circuit."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_enrolment__decision__left
@@ -1871,6 +1949,22 @@ msgstr "Scolarité mensuelle"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__pickup
 msgid "Morning Pick-up"
 msgstr "Ramassage du matin"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__student_ids
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_route_form
+msgid "Morning Pupils"
+msgstr "Élèves de l'aller"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__route_id
+msgid "Morning Route"
+msgstr "Circuit de l'aller"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__stop_id
+msgid "Morning Stop"
+msgstr "Arrêt de l'aller"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_enrolment__moved
@@ -2185,11 +2279,9 @@ msgstr "Année scolaire de l'élève"
 #. module: algharb_school_ma
 #: model:ir.actions.act_window,name:algharb_school_ma.action_student
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__student_ids
-#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__student_ids
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_student_ids
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_student_ids
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_students
-#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_route_form
 msgid "Pupils"
 msgstr "Élèves"
 
@@ -2357,6 +2449,7 @@ msgstr "Salles"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__route_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__route_id
 msgid "Route"
 msgstr "Circuit"
 
@@ -2397,6 +2490,11 @@ msgstr "Annonce de l'école"
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_bus
 msgid "School Bus"
 msgstr "Bus scolaire"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_trip
+msgid "School Bus Trip"
+msgstr "Trajet du bus scolaire"
 
 #. module: algharb_school_ma
 #: model:ir.actions.report,name:algharb_school_ma.action_report_school_certificate
@@ -2759,15 +2857,15 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
-#: code:addons/algharb_school_ma/models/services.py:0
-msgid "The bus belongs to another school."
-msgstr "Ce bus appartient à une autre école."
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The arrival time"
+msgstr "L'heure d'arrivée"
 
 #. module: algharb_school_ma
 #. odoo-python
-#: code:addons/algharb_school_ma/models/services_api.py:0
-msgid "The bus of this route is full (%s seats)."
-msgstr "Le bus de ce circuit est complet (%s places)."
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "The bus belongs to another school."
+msgstr "Ce bus appartient à une autre école."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -2814,6 +2912,12 @@ msgstr "La date"
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "The date of birth"
 msgstr "La date de naissance"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "The departure time"
+msgstr "L'heure de départ"
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -2995,10 +3099,13 @@ msgid "The roll of a class is taken once a day."
 msgstr "L'appel d'une classe se fait une fois par jour."
 
 #. module: algharb_school_ma
-#. odoo-python
-#: code:addons/algharb_school_ma/models/services_api.py:0
-msgid "The route has more pupils than the bus has seats."
-msgstr "Le circuit a plus d'élèves que le bus n'a de places."
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__return_route_id
+msgid ""
+"The route that takes the pupil home; it can differ from the morning one "
+"(another address, after-school care)."
+msgstr ""
+"Le circuit qui ramène l'élève ; il peut différer de celui du matin (autre "
+"adresse, garde après l'école)."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -3075,6 +3182,12 @@ msgstr "L'arrêt n'est pas sur ce circuit."
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "The transport fee"
 msgstr "Les frais de transport"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "The trip %s must end after it starts."
+msgstr "Le trajet %s doit finir après son départ."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -3272,6 +3385,11 @@ msgid "To Decide"
 msgstr "À traiter"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_trip__direction__to_school
+msgid "To School"
+msgstr "Aller"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_vat_canteen
 #: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_vat_transport
 msgid "To be confirmed by your chartered accountant."
@@ -3299,6 +3417,12 @@ msgstr "Virement"
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_transport
 msgid "Transport"
 msgstr "Transport"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__trip_ids
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_route_form
+msgid "Trips"
+msgstr "Trajets"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_slot__weekday__1

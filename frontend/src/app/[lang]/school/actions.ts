@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
-import { monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar } from "@/lib/school-query";
+import { DIRECTIONS, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar, type Direction } from "@/lib/school-query";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -880,19 +880,29 @@ export async function saveRoute(_prev: SchoolFormState, form: FormData): Promise
   const pickups = form.getAll("stop_pickup").map((v) => String(v).trim());
   const dropoffs = form.getAll("stop_dropoff").map((v) => String(v).trim());
   const stops = names.map((name, i) => ({ id: id(ids[i]) ?? 0, name, pickup: pickups[i] ?? "", dropoff: dropoffs[i] ?? "" })).filter((s) => s.name).slice(0, 40);
-  const echo = { ...values, stops: JSON.stringify(stops) };
+  const tripBuses = form.getAll("trip_bus").map((v) => String(v));
+  const starts = form.getAll("trip_start").map((v) => String(v).trim());
+  const ends = form.getAll("trip_end").map((v) => String(v).trim());
+  const trips = form.getAll("trip_direction").map((v) => String(v)).slice(0, 2)
+    .filter((d): d is Direction => (DIRECTIONS as string[]).includes(d))
+    .map((direction, i) => ({ direction, bus_id: id(tripBuses[i]) ?? 0, start: starts[i] ?? "", end: ends[i] ?? "" }));
+  const echo = { ...values, stops: JSON.stringify(stops), trips: JSON.stringify(trips) };
   if (!values.name) return { error: "name", values: echo };
   const fee = parseAmount(values.fee || "0");
   if (fee === null) return { error: "amount", values: echo };
   for (const s of stops) {
     if ((s.pickup && parseTime(s.pickup) === null) || (s.dropoff && parseTime(s.dropoff) === null)) return { error: "time", values: echo };
   }
+  for (const tr of trips) {
+    if ((tr.start && parseTime(tr.start) === null) || (tr.end && parseTime(tr.end) === null)) return { error: "time", values: echo };
+  }
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values: echo };
   let row: { id: number };
   try {
     row = await odoo<{ id: number }>(key, M, "algharb_school_route_save", {
-      vals: { id: id(values.id) ?? false, name: values.name, bus_id: id(values.bus_id) ?? false, fee, stops } }, lang);
+      vals: { id: id(values.id) ?? false, name: values.name, bus_id: id(values.bus_id) ?? false, fee, stops,
+        trips: trips.map((tr) => ({ ...tr, bus_id: tr.bus_id || false })) } }, lang);
   } catch (e) {
     return { error: message(e), values: echo };
   }
@@ -917,16 +927,19 @@ export async function assignTransport(_prev: SchoolFormState, form: FormData): P
   const lang = langOf(form);
   const student = id(form.get("student"));
   if (!lang) return { error: "generic" };
-  const values = { student: text(form, "student", 9), route: text(form, "route", 9), stop: text(form, "stop", 9) };
+  const values = { student: text(form, "student", 9), route: text(form, "route", 9), stop: text(form, "stop", 9),
+    direction: text(form, "direction", 12) || "both" };
   if (!student) return { error: "pupilChoice", values };
+  if (!["both", ...DIRECTIONS].includes(values.direction)) return { error: "generic", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
-    await odoo(key, M, "algharb_school_transport_assign", { student_id: student, route_id: id(values.route) ?? false, stop_id: id(values.stop) ?? false }, lang);
+    await odoo(key, M, "algharb_school_transport_assign", { student_id: student, route_id: id(values.route) ?? false,
+      stop_id: id(values.stop) ?? false, direction: values.direction }, lang);
   } catch (e) {
     return { error: message(e), values };
   }
-  redirect(backTo(form, lang, "/school/transport", id(values.route) ? "assigned" : "unassigned"));
+  redirect(backTo(form, lang, "/school/transport", id(values.route) ? "assigned" : values.direction === "both" ? "unassigned" : "tripOff"));
 }
 
 export async function saveMeals(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {

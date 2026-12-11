@@ -55,12 +55,15 @@ export const getParentDiary = (locale: Locale, key: string, childId: number, wee
   odoo<ParentDiary>(key, M, "algharb_parent_diary", { student_id: childId, week: week || false }, locale);
 export const getParentMessages = (locale: Locale, key: string) => odoo<ParentMessages>(key, M, "algharb_parent_messages", {}, locale);
 
+/** The child's bus one way: the stop's time is the pick-up in the morning and the drop-off in the afternoon. */
+export type ParentTrip = { route: string; stop: string; time: string; start: string; end: string; bus: string; plate: string;
+  driver: string; driver_phone: string; attendant: string };
 export type ParentServices = {
   week_start: string; week_end: string; today: string; meal_price: number; currency: string;
   menus: { date: string; starter: string; main: string; dessert: string; note: string }[];
   children: {
     id: number; name: string; class_name: string; allergies: string;
-    transport: { route: string; stop: string; pickup: string; dropoff: string; bus: string; plate: string; driver: string; driver_phone: string; attendant: string } | { waiting: true } | null;
+    transport: { to_school: ParentTrip | null; home: ParentTrip | null; waiting: boolean } | null;
     canteen: { plan: "month" | "meal"; meals: number } | null;
   }[];
 };

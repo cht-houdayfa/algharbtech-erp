@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getTransport } from "@/lib/school";
+import { getTransport, type Trip } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../common";
 import { AssignForm, BusForm, RouteForm } from "./forms";
@@ -72,20 +72,23 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         {routes.length === 0 ? <Card><p className="text-sm text-ink-500">{k.noRoutes}</p></Card> : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {routes.map((r) => {
-              const full = r.seats > 0 && r.riders >= r.seats;
+              const full = r.trips.some((tr) => tr.seats > 0 && tr.riders >= tr.seats);
               return (
                 <Link key={r.id} href={`${base}/${r.id}`} className="flex flex-col gap-2 rounded-card bg-white p-5 ring-1 ring-sand-200 hover:ring-brand-500">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-semibold"><bdi>{r.name}</bdi></h3>
-                    <Badge tone={full ? "danger" : "success"}><bdi dir="ltr">{r.seats ? `${r.riders} / ${r.seats}` : r.riders}</bdi></Badge>
+                    <Badge tone={full ? "danger" : "success"}>{k.ridersN.replace("{n}", String(r.riders))}</Badge>
                   </div>
                   <p className="text-sm text-ink-500">
                     {r.bus_name ? <bdi>{r.bus_name}</bdi> : k.noBus}
                     {r.driver && <> · <bdi>{r.driver}</bdi></>}
                   </p>
+                  <ul className="flex flex-col gap-1 text-sm">
+                    {r.trips.map((tr) => <li key={tr.id}><TripLine k={k} trip={tr} /></li>)}
+                  </ul>
                   <ol className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-ink-700">
                     {r.stops.map((s, i) => (
-                      <li key={s.id} className="whitespace-nowrap">
+                      <li key={s.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
                         {i > 0 && <span aria-hidden className="me-2 text-ink-300">›</span>}
                         <bdi>{s.name}</bdi>{s.pickup && <span className="ms-1 text-ink-500" dir="ltr">{s.pickup}</span>}
                       </li>
@@ -118,8 +121,15 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                       {b.plate && <span className="rounded bg-sand-100 px-1.5 text-xs" dir="ltr">{b.plate}</span>}
                       <span className="text-sm text-ink-500">{k.seatsN.replace("{n}", String(b.seats))}</span>
                       {b.driver && <span className="text-sm text-ink-500"><bdi>{b.driver}</bdi>{b.driver_phone && <> · <a href={`tel:${b.driver_phone}`} dir="ltr" className="hover:underline">{b.driver_phone}</a></>}</span>}
-                      {b.routes.length > 0 && <span className="text-xs text-ink-500">{b.routes.map((n) => <bdi key={n} className="me-1">{n}</bdi>)}</span>}
                     </summary>
+                    {b.trips.length > 0 && (
+                      <div className="mt-2 ps-4">
+                        <p className="mb-1 text-xs font-medium text-ink-500">{k.dayPlan}</p>
+                        <ol className="flex flex-col gap-1 text-sm">
+                          {b.trips.map((tr) => <li key={tr.id}><TripLine k={k} trip={tr} route /></li>)}
+                        </ol>
+                      </div>
+                    )}
                     <div className="mt-3"><BusForm t={t} locale={locale} bus={b} /></div>
                   </details>
                 </li>
@@ -131,5 +141,18 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         </Card>
       </div>
     </div>
+  );
+}
+
+/** One trip on one line: direction, times, and its bus with the seats taken (or the route, in a bus's day). */
+function TripLine({ k, trip, route }: { k: Dictionary["school"]["transport"]; trip: Trip; route?: boolean }) {
+  const full = trip.seats > 0 && trip.riders >= trip.seats;
+  return (
+    <span className="flex flex-wrap items-center gap-x-2">
+      <span className={`rounded px-1.5 text-xs font-semibold ${trip.direction === "to_school" ? "bg-brand-50 text-brand-700" : "bg-sand-100 text-ink-700"}`}>{k.short[trip.direction]}</span>
+      {trip.start ? <span dir="ltr" className="tabular-nums">{trip.start}–{trip.end}</span> : <span className="text-xs text-ink-500">{k.noTimes}</span>}
+      <span className="text-ink-500">· <bdi>{route ? trip.route_name : trip.bus_name || k.noBus}</bdi></span>
+      {trip.seats > 0 && <span className={`text-xs ${full ? "font-semibold text-danger-700" : "text-ink-500"}`}><bdi dir="ltr">{trip.riders} / {trip.seats}</bdi></span>}
+    </span>
   );
 }

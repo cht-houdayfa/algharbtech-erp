@@ -10,6 +10,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getRoute, getTransport } from "@/lib/school";
+import { DIRECTIONS } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../../common";
 import { ArchiveRoute, AssignForm, RouteForm, TakeOffBus } from "../forms";
@@ -42,10 +43,14 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
   const [r, all] = res.data;
   const base = `/${locale}/school/transport`;
   const back = `/school/transport/${r.id}`;
-  const full = r.seats > 0 && r.riders >= r.seats;
+  const full = r.trips.some((tr) => tr.seats > 0 && tr.riders >= tr.seats);
+  // A pupil is listed at the stop of each trip they take on this route (once when it is the same stop both ways).
   const byStop = [...r.stops.map((s) => ({ id: s.id as number | null, name: s.name, pickup: s.pickup, dropoff: s.dropoff })),
     { id: null, name: k.noStop, pickup: "", dropoff: "" }]
-    .map((s) => ({ ...s, pupils: r.pupils.filter((p) => (p.stop_id ?? null) === s.id) }))
+    .map((s) => ({ ...s, pupils: r.pupils.flatMap((p) => {
+      const ways = DIRECTIONS.filter((w) => p[w] && ((w === "to_school" ? p.stop_id : p.return_stop_id) ?? null) === s.id);
+      return ways.length ? [{ ...p, ways }] : [];
+    }) }))
     .filter((s) => s.id !== null || s.pupils.length > 0);
   return (
     <div className="flex flex-col gap-6">
@@ -62,9 +67,31 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Badge tone={full ? "danger" : "success"}>{r.seats ? k.ridersOf.replace("{n}", String(r.riders)).replace("{s}", String(r.seats)) : k.ridersN.replace("{n}", String(r.riders))}</Badge>
-          <Link href={`${base}/${r.id}/list`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{k.printList}</Link>
+          <Badge tone={full ? "danger" : "success"}>{k.ridersN.replace("{n}", String(r.riders))}</Badge>
+          <span className="text-sm font-medium text-ink-700">{k.printList}:</span>
+          {DIRECTIONS.map((w) => (
+            <Link key={w} href={`${base}/${r.id}/list?trip=${w}`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{k.short[w]}</Link>
+          ))}
+          <Link href={`${base}/${r.id}/list`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{k.listAll}</Link>
         </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {r.trips.map((tr) => {
+          const tripFull = tr.seats > 0 && tr.riders >= tr.seats;
+          return (
+            <Card key={tr.id}>
+              <div className="flex items-start justify-between gap-2">
+                <h2 className="font-semibold">{k.directions[tr.direction]}</h2>
+                <Badge tone={tripFull ? "danger" : "success"}>{tr.seats ? k.ridersOf.replace("{n}", String(tr.riders)).replace("{s}", String(tr.seats)) : k.ridersN.replace("{n}", String(tr.riders))}</Badge>
+              </div>
+              <p className="mt-1 text-sm text-ink-500">
+                {tr.start ? <><span dir="ltr" className="font-semibold text-ink-900">{tr.start}–{tr.end}</span> · </> : <>{k.noTimes} · </>}
+                {tr.bus_name ? <bdi>{tr.bus_name}</bdi> : k.noBus}
+              </p>
+            </Card>
+          );
+        })}
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
@@ -86,6 +113,9 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
                       {s.pupils.map((p) => (
                         <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 text-sm">
                           <Link href={`/${locale}/school/students/${p.id}`} className="min-w-40 font-medium hover:underline"><bdi>{p.name}</bdi></Link>
+                          <span className="flex gap-1">
+                            {p.ways.map((w) => <span key={w} className={`rounded px-1.5 text-xs font-semibold ${w === "to_school" ? "bg-brand-50 text-brand-700" : "bg-sand-100 text-ink-700"}`}>{k.short[w]}</span>)}
+                          </span>
                           <span className="text-ink-500"><bdi>{p.class_name}</bdi></span>
                           <span className="text-ink-500"><bdi>{p.guardian_name}</bdi>{p.guardian_phone && <> · <a href={`tel:${p.guardian_phone}`} dir="ltr" className="hover:underline">{p.guardian_phone}</a></>}</span>
                           <span className="ms-auto flex items-center gap-3">
@@ -93,7 +123,9 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
                               <summary className="cursor-pointer font-semibold text-brand-700">{k.changeStop}</summary>
                               <div className="mt-2"><AssignForm t={t} locale={locale} routes={all.routes.filter((x) => x.active)} student={p.id} back={back} compact /></div>
                             </details>
-                            <TakeOffBus t={t} locale={locale} student={p.id} back={back} />
+                            {p.ways.length === 2
+                              ? <TakeOffBus t={t} locale={locale} student={p.id} back={back} />
+                              : <TakeOffBus t={t} locale={locale} student={p.id} back={back} direction={p.ways[0]} />}
                           </span>
                         </li>
                       ))}

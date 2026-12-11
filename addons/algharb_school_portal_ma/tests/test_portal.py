@@ -184,7 +184,12 @@ class TestParentsDiaryMessages(TransactionCase):
         out = P.algharb_parent_services(self.day)
         child = out["children"][0]
         self.assertEqual([c["name"] for c in out["children"]], ["Sara"])  # only the family's children
-        self.assertEqual((child["transport"]["stop"], child["transport"]["pickup"], child["transport"]["driver_phone"]),
-                         ("Mosquée", "07:20", "0661000000"))
+        morning, home = child["transport"]["to_school"], child["transport"]["home"]
+        self.assertEqual((morning["stop"], morning["time"], morning["driver_phone"]), ("Mosquée", "07:20", "0661000000"))
+        self.assertEqual((home["stop"], home["time"], home["start"], home["end"]), ("Mosquée", "17:05", "16:50", "17:05"))
+        # Taken home by the parents: no afternoon trip.
+        S.algharb_school_transport_assign(self.child["id"], None, direction="home")
+        child = P.algharb_parent_services(self.day)["children"][0]
+        self.assertEqual((bool(child["transport"]["to_school"]), child["transport"]["home"]), (True, None))
         self.assertEqual((child["canteen"]["plan"], child["allergies"]), ("meal", "Sans gluten"))
         self.assertIn("Couscous", [m["main"] for m in out["menus"]])

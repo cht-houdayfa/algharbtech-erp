@@ -3041,7 +3041,8 @@
       "meals": "The day's meals are saved.",
       "menus": "The week's menus are saved.",
       "canteenPupil": "The pupil's canteen plan is saved.",
-      "canteenSettings": "The canteen prices are saved."
+      "canteenSettings": "The canteen prices are saved.",
+      "tripOff": "The pupil is off that trip; the other one is kept."
     },
     "fees": {
       "registration": "Registration",
@@ -3758,7 +3759,29 @@
       "phone": "Phone",
       "morning": "AM",
       "evening": "PM",
-      "listFoot": "Tick each pupil on boarding. Call the school about any pupil missing at a stop."
+      "listFoot": "Tick each pupil on boarding. Call the school about any pupil missing at a stop.",
+      "trips": "Trips",
+      "tripsHelp": "Each route has a morning trip to school and an afternoon trip home. A trip can use another bus; leave its times empty to take them from the stops. One bus can make several trips a day as long as they do not overlap.",
+      "directions": {
+        "to_school": "Morning trip to school",
+        "home": "Afternoon trip home"
+      },
+      "short": {
+        "to_school": "To school",
+        "home": "Home"
+      },
+      "departure": "Departure",
+      "arrival": "Arrival",
+      "routeBus": "Route's bus",
+      "dayPlan": "Trips of the day",
+      "noTimes": "times to set",
+      "ways": {
+        "both": "Both ways",
+        "to_school": "Morning only",
+        "home": "Afternoon only"
+      },
+      "takeOffTrip": "Take off this trip",
+      "listAll": "Both trips"
     },
     "canteen": {
       "title": "Canteen",
@@ -3890,7 +3913,8 @@
     "canteen": "Canteen",
     "noCanteen": "Does not eat at the canteen.",
     "mealsThisMonth": "{n} meals this month",
-    "noMenu": "No menu published for this week."
+    "noMenu": "No menu published for this week.",
+    "noTrip": "Not on this trip."
   },
   "teacher": {
     "area": "Teachers' area",

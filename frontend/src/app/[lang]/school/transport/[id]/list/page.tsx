@@ -7,24 +7,27 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { getRoute } from "@/lib/school";
+import { DIRECTIONS, type Direction } from "@/lib/school-query";
+import type { Search } from "../../../common";
 import { requireSession } from "@/lib/session";
 import { PrintButton } from "../../../../pos/print-button";
 
 type Params = Promise<{ id: string }>;
 
-/** The driver's list of a route: pupils by stop with the times and parents' phones, on one A4 page. */
-export default async function RouteListPage({ params }: { params: Params }) {
+/** The driver's list of a route: pupils by stop with the times and parents' phones, on one A4 page; for one trip
+ * (`?trip=to_school|home`, its pupils at their stop for that trip) or both. */
+export default async function RouteListPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <main className="min-h-screen bg-sand-50 px-4 py-8 print:bg-white print:p-0">
       <Suspense fallback={<div className="mx-auto h-96 max-w-3xl animate-pulse rounded-card bg-sand-100" />}>
-        <Sheet dict={dict} locale={locale} params={params} />
+        <Sheet dict={dict} locale={locale} params={params} searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
-async function Sheet({ dict, locale, params }: { dict: Dictionary; locale: Locale; params: Params }) {
+async function Sheet({ dict, locale, params, searchParams }: { dict: Dictionary; locale: Locale; params: Params; searchParams: Search }) {
   await connection();
   const t = dict.school;
   const k = t.transport;
@@ -39,10 +42,18 @@ async function Sheet({ dict, locale, params }: { dict: Dictionary; locale: Local
     if (e instanceof OdooError && (e.status === 403 || e.status === 404)) notFound();
     throw e;
   }
+  const sp = await searchParams;
+  const trip = (DIRECTIONS as string[]).includes(String(sp.trip)) ? (sp.trip as Direction) : null;
+  const ways = trip ? [trip] : DIRECTIONS;
+  const tripRow = trip ? r.trips.find((x) => x.direction === trip) : undefined;
+  const bus = tripRow && tripRow.own_bus ? null : r.bus;
+  const stopOf = (p: (typeof r.pupils)[number], w: Direction) => (w === "to_school" ? p.stop_id : p.return_stop_id) ?? null;
   const today = new Date().toISOString().slice(0, 10);
+  // Each pupil once, at the stop of the first trip they take among those listed.
+  const pupils = r.pupils.filter((p) => ways.some((w) => p[w]));
   const rows = [...r.stops.map((s) => ({ id: s.id as number | null, name: s.name, pickup: s.pickup, dropoff: s.dropoff })),
     { id: null, name: k.noStop, pickup: "", dropoff: "" }]
-    .map((s) => ({ ...s, pupils: r.pupils.filter((p) => (p.stop_id ?? null) === s.id) }))
+    .map((s) => ({ ...s, pupils: pupils.filter((p) => stopOf(p, ways.find((w) => p[w])!) === s.id) }))
     .filter((s) => s.pupils.length > 0 || s.id !== null);
   return (
     <>
@@ -55,14 +66,17 @@ async function Sheet({ dict, locale, params }: { dict: Dictionary; locale: Local
           <div>
             <p className="text-xs text-ink-500"><bdi>{r.school}</bdi></p>
             <h1 className="text-xl font-bold">{k.listTitle} · <bdi>{r.name}</bdi></h1>
+            {tripRow && <p className="mt-1 font-semibold">{k.directions[tripRow.direction]}
+              {tripRow.start && <> · <span dir="ltr">{tripRow.start}–{tripRow.end}</span></>}</p>}
             <p className="mt-1 text-xs">
-              {r.bus ? <><bdi>{r.bus.name}</bdi>{r.bus.plate && <> · <span dir="ltr">{r.bus.plate}</span></>}
-                {r.bus.driver && <> · {k.driver}: <bdi>{r.bus.driver}</bdi></>}
-                {r.bus.driver_phone && <> · <span dir="ltr">{r.bus.driver_phone}</span></>}
-                {r.bus.attendant && <> · {k.attendant}: <bdi>{r.bus.attendant}</bdi></>}</> : k.noBus}
+              {bus ? <><bdi>{bus.name}</bdi>{bus.plate && <> · <span dir="ltr">{bus.plate}</span></>}
+                {bus.driver && <> · {k.driver}: <bdi>{bus.driver}</bdi></>}
+                {bus.driver_phone && <> · <span dir="ltr">{bus.driver_phone}</span></>}
+                {bus.attendant && <> · {k.attendant}: <bdi>{bus.attendant}</bdi></>}</>
+                : tripRow?.bus_name ? <bdi>{tripRow.bus_name}</bdi> : k.noBus}
             </p>
           </div>
-          <p className="text-xs"><bdi>{formatDate(today, locale)}</bdi> · {k.ridersN.replace("{n}", String(r.riders))}</p>
+          <p className="text-xs"><bdi>{formatDate(today, locale)}</bdi> · {k.ridersN.replace("{n}", String(pupils.length))}</p>
         </header>
         <table className="w-full border-collapse text-start">
           <thead>
@@ -72,17 +86,16 @@ async function Sheet({ dict, locale, params }: { dict: Dictionary; locale: Local
               <th className="py-1.5 text-start font-medium">{t.students.class}</th>
               <th className="py-1.5 text-start font-medium">{k.parent}</th>
               <th className="py-1.5 text-start font-medium">{k.phone}</th>
-              <th className="w-12 py-1.5 text-center font-medium">{k.morning}</th>
-              <th className="w-12 py-1.5 text-center font-medium">{k.evening}</th>
+              {ways.map((w) => <th key={w} className="w-12 py-1.5 text-center font-medium">{w === "to_school" ? k.morning : k.evening}</th>)}
             </tr>
           </thead>
           {rows.map((s, i) => (
             <tbody key={s.id ?? "none"} className="break-inside-avoid">
               <tr className="bg-sand-100 print:bg-sand-100">
-                <td colSpan={7} className="px-2 py-1.5 font-semibold">
+                <td colSpan={5 + ways.length} className="px-2 py-1.5 font-semibold">
                   {s.id !== null && <>{i + 1}. </>}<bdi>{s.name}</bdi>
-                  {s.pickup && <span className="ms-3 text-xs font-normal">{k.pickup} <span dir="ltr">{s.pickup}</span></span>}
-                  {s.dropoff && <span className="ms-3 text-xs font-normal">{k.dropoff} <span dir="ltr">{s.dropoff}</span></span>}
+                  {s.pickup && ways.includes("to_school") && <span className="ms-3 text-xs font-normal">{k.pickup} <span dir="ltr">{s.pickup}</span></span>}
+                  {s.dropoff && ways.includes("home") && <span className="ms-3 text-xs font-normal">{k.dropoff} <span dir="ltr">{s.dropoff}</span></span>}
                 </td>
               </tr>
               {s.pupils.map((p, j) => (
@@ -92,8 +105,13 @@ async function Sheet({ dict, locale, params }: { dict: Dictionary; locale: Local
                   <td className="py-1.5 pe-2"><bdi>{p.class_name}</bdi></td>
                   <td className="py-1.5 pe-2"><bdi>{p.guardian_name}</bdi></td>
                   <td className="py-1.5 pe-2"><span dir="ltr">{p.guardian_phone}</span></td>
-                  <td className="py-1.5 text-center"><span className="inline-block size-4 border border-ink-500" /></td>
-                  <td className="py-1.5 text-center"><span className="inline-block size-4 border border-ink-500" /></td>
+                  {ways.map((w) => (
+                    <td key={w} className="py-1.5 text-center">
+                      {p[w] ? (stopOf(p, w) === s.id || ways.length === 1 ? <span className="inline-block size-4 border border-ink-500" />
+                        : <span className="text-xs"><bdi>{r.stops.find((x) => x.id === stopOf(p, w))?.name ?? k.noStop}</bdi></span>)
+                        : <span className="text-ink-300">—</span>}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>

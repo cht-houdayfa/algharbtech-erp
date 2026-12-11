@@ -214,8 +214,8 @@ class AlgharbStudent(models.Model):
         else:
             row = self.algharb_school_student_create(vals)
         student = self.browse(row["id"])
-        if not student.transport and student.route_id:
-            student.write({"route_id": False, "stop_id": False})
+        if not student.transport and (student.route_id or student.return_route_id):
+            student.write({"route_id": False, "stop_id": False, "return_route_id": False, "return_stop_id": False})
         return student
 
     @api.model

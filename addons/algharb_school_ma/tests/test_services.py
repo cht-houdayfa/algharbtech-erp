@@ -55,6 +55,56 @@ class TestTransportAndCanteen(TransactionCase):
         S.algharb_school_transport_assign(self.a["id"], None)
         self.assertFalse(self.env["algharb.student"].browse(self.a["id"]).transport)
 
+    def test_trips(self):
+        S, Student = self.S, self.env["algharb.student"]
+        bus1 = S.algharb_school_bus_save({"name": "Bus 1", "seats": 2})
+        bus2 = S.algharb_school_bus_save({"name": "Bus 2", "seats": 10})
+        a = S.algharb_school_route_save({"name": "Anfa", "bus_id": bus1["id"], "fee": 450, "stops": [
+            {"name": "Corniche", "pickup": "07:00", "dropoff": "16:40"}, {"name": "Ghandi", "pickup": "07:20", "dropoff": "17:00"}]})
+        self.assertEqual([(t["direction"], t["start"], t["end"]) for t in a["trips"]],
+                         [("to_school", "07:00", "07:35"), ("home", "16:25", "17:00")])  # from the stops
+        with self.assertRaises(ValidationError):  # the bus is on Anfa's morning trip then
+            S.algharb_school_route_save({"name": "Oasis", "bus_id": bus1["id"], "stops": [{"name": "Gare", "pickup": "07:10"}]})
+        # A second round of the same bus once the first is over; the morning trip lent to Bus 2.
+        b = S.algharb_school_route_save({"name": "Oasis", "bus_id": bus1["id"], "stops": [{"name": "Gare"}], "trips": [
+            {"direction": "to_school", "start": "07:40", "end": "08:10"}, {"direction": "home", "start": "17:05", "end": "17:40"}]})
+        self.assertEqual([(t["route_name"], t["start"]) for t in S.algharb_school_bus_save({**bus1, "seats": 2})["trips"]],
+                         [("Anfa", "07:00"), ("Oasis", "07:40"), ("Anfa", "16:25"), ("Oasis", "17:05")])
+        b = S.algharb_school_route_save({**b, "stops": [{"name": "Gare"}], "trips": [
+            {"direction": "to_school", "bus_id": bus2["id"], "start": "07:00", "end": "07:30"},
+            {"direction": "home", "start": "17:05", "end": "17:40"}]})
+        self.assertEqual([(t["bus_name"], t["own_bus"]) for t in b["trips"]], [("Bus 2", True), ("Bus 1", False)])
+        # Anas both ways on Anfa; Badr to school on Anfa and home on Oasis; Chama home on Oasis only.
+        S.algharb_school_transport_assign(self.a["id"], a["id"], a["stops"][1]["id"])
+        S.algharb_school_transport_assign(self.b["id"], a["id"], a["stops"][0]["id"], "to_school")
+        S.algharb_school_transport_assign(self.b["id"], b["id"], b["stops"][0]["id"], "home")
+        row = S.algharb_school_transport_assign(self.c["id"], b["id"], None, "home")
+        self.assertEqual((row["transport"], row["route_name"], row["return_route_name"]), (True, "", "Oasis"))
+        with self.assertRaises(UserError):  # Anfa's morning trip is full (2 seats)
+            S.algharb_school_transport_assign(self.c["id"], a["id"], None, "to_school")
+        S.algharb_school_transport_assign(self.c["id"], a["id"], None, "home")  # its afternoon trip has room
+        with self.assertRaises(UserError):
+            S.algharb_school_transport_assign(self.c["id"], a["id"], None, "sideways")
+        with self.assertRaises(ValidationError):  # the afternoon stop must be on the afternoon route
+            Student.browse(self.b["id"]).return_stop_id = a["stops"][0]["id"]
+        detail = S.algharb_school_route_detail(a["id"])
+        self.assertEqual([(p["name"], p["to_school"], p["home"]) for p in detail["pupils"]],
+                         [("Badr", True, False), ("Anas", True, True), ("Chama", False, True)])
+        self.assertEqual([t["riders"] for t in detail["trips"]], [2, 2])
+        self.assertEqual([(s["riders"], s["riders_home"]) for s in detail["stops"]], [(1, 0), (1, 1)])
+        # The higher fee of the two routes.
+        self.assertEqual(Student.browse(self.b["id"])._algharb_transport_fee(), 450)
+        # Off one trip keeps the bus; off both takes the pupil off the bus.
+        S.algharb_school_transport_assign(self.b["id"], None, direction="home")
+        self.assertTrue(Student.browse(self.b["id"]).transport)
+        row = S.algharb_school_transport_assign(self.b["id"], None, direction="to_school")
+        self.assertEqual((row["transport"], row["route_id"], row["return_route_id"]), (False, None, None))
+        # Archiving a route frees its pupils in both directions.
+        S.algharb_school_route_archive(a["id"])
+        anas = Student.browse(self.a["id"])
+        self.assertFalse(anas.route_id or anas.return_route_id)
+        self.assertEqual(sorted(w["name"] for w in S.algharb_school_transport()["waiting"]), ["Anas", "Chama"])
+
     @freeze_time("2093-11-20")
     def test_canteen(self):
         S = self.S

@@ -3041,7 +3041,8 @@
       "meals": "Les repas du jour sont enregistrés.",
       "menus": "Les menus de la semaine sont enregistrés.",
       "canteenPupil": "La formule de cantine de l'élève est enregistrée.",
-      "canteenSettings": "Les tarifs de la cantine sont enregistrés."
+      "canteenSettings": "Les tarifs de la cantine sont enregistrés.",
+      "tripOff": "L'élève est retiré de ce trajet ; l'autre est conservé."
     },
     "fees": {
       "registration": "Inscription",
@@ -3758,7 +3759,29 @@
       "phone": "Téléphone",
       "morning": "Matin",
       "evening": "Soir",
-      "listFoot": "Cochez chaque élève à la montée. Appelez l'école pour tout élève absent à un arrêt."
+      "listFoot": "Cochez chaque élève à la montée. Appelez l'école pour tout élève absent à un arrêt.",
+      "trips": "Trajets",
+      "tripsHelp": "Chaque circuit a un trajet aller le matin et un trajet retour l'après-midi. Un trajet peut utiliser un autre bus ; laissez ses horaires vides pour les déduire des arrêts. Un même bus peut faire plusieurs trajets par jour s'ils ne se chevauchent pas.",
+      "directions": {
+        "to_school": "Aller du matin",
+        "home": "Retour de l'après-midi"
+      },
+      "short": {
+        "to_school": "Aller",
+        "home": "Retour"
+      },
+      "departure": "Départ",
+      "arrival": "Arrivée",
+      "routeBus": "Bus du circuit",
+      "dayPlan": "Trajets de la journée",
+      "noTimes": "horaires à définir",
+      "ways": {
+        "both": "Aller et retour",
+        "to_school": "Aller seulement",
+        "home": "Retour seulement"
+      },
+      "takeOffTrip": "Retirer de ce trajet",
+      "listAll": "Les deux trajets"
     },
     "canteen": {
       "title": "Cantine",
@@ -3890,7 +3913,8 @@
     "canteen": "Cantine",
     "noCanteen": "Ne mange pas à la cantine.",
     "mealsThisMonth": "{n} repas ce mois-ci",
-    "noMenu": "Aucun menu publié pour cette semaine."
+    "noMenu": "Aucun menu publié pour cette semaine.",
+    "noTrip": "Ne prend pas ce trajet."
   },
   "teacher": {
     "area": "Espace enseignants",

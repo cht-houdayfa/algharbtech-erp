@@ -38,16 +38,92 @@ class AlgharbSchoolRoute(models.Model):
     fee = fields.Monetary(string="Monthly Fee", currency_field="currency_id",
                           help="Leave empty to bill the school's transport fee.")
     stop_ids = fields.One2many("algharb.school.stop", "route_id", string="Stops")
-    student_ids = fields.One2many("algharb.student", "route_id", string="Pupils")
+    trip_ids = fields.One2many("algharb.school.trip", "route_id", string="Trips")
+    student_ids = fields.One2many("algharb.student", "route_id", string="Morning Pupils")
+    return_student_ids = fields.One2many("algharb.student", "return_route_id", string="Afternoon Pupils")
     active = fields.Boolean(default=True)
 
     _name_uniq = models.Constraint("UNIQUE(company_id, name)", "This route already exists.")
 
-    @api.constrains("bus_id", "company_id")
+    @api.constrains("bus_id", "company_id", "active")
     def _check_bus(self):
         for route in self:
             if route.bus_id and route.bus_id.company_id != route.company_id:
                 raise ValidationError(self.env._("The bus belongs to another school."))
+        self.trip_ids._check_clash()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        routes = super().create(vals_list)
+        for route in routes:
+            missing = {"to_school", "home"} - set(route.trip_ids.mapped("direction"))
+            if missing:
+                self.env["algharb.school.trip"].create([{"route_id": route.id, "direction": d} for d in sorted(missing)])
+        return routes
+
+    def _riders(self, direction):
+        """The enrolled pupils of the route's trip in this direction."""
+        self.ensure_one()
+        pupils = self.student_ids if direction == "to_school" else self.return_student_ids
+        return pupils.filtered(lambda s: s.state == "enrolled")
+
+    def _default_times(self, direction):
+        """A trip window from the stops' times: the morning trip from the first pick-up to a quarter of an hour after
+        the last one (the ride to school), the afternoon trip from a quarter of an hour before the first drop-off."""
+        self.ensure_one()
+        times = [s.pickup if direction == "to_school" else s.dropoff for s in self.stop_ids]
+        times = [t for t in times if t]
+        if not times:
+            return 0.0, 0.0
+        if direction == "to_school":
+            return min(times), min(max(times) + 0.25, 23.99)
+        return max(min(times) - 0.25, 0.0), max(times)
+
+
+class AlgharbSchoolTrip(models.Model):
+    """One run of a route: the morning trip to school or the afternoon trip home. Each trip has its own bus (the
+    route's by default) and time window, so one bus can make several trips a day as long as they do not overlap."""
+    _name = "algharb.school.trip"
+    _description = "School Bus Trip"
+    _order = "start, route_id, direction"
+
+    route_id = fields.Many2one("algharb.school.route", string="Route", required=True, ondelete="cascade", index=True)
+    company_id = fields.Many2one(related="route_id.company_id", store=True, index=True)
+    active = fields.Boolean(related="route_id.active", store=True)
+    direction = fields.Selection([("to_school", "To School"), ("home", "Home")], string="Direction", required=True)
+    bus_id = fields.Many2one("algharb.school.bus", string="Bus", ondelete="restrict", index=True,
+                             help="Leave empty to use the route's bus.")
+    start = fields.Float(string="Departure")
+    end = fields.Float(string="Arrival")
+
+    _direction_uniq = models.Constraint("UNIQUE(route_id, direction)", "A route has one trip each way.")
+
+    @api.depends("route_id.name", "direction")
+    def _compute_display_name(self):
+        labels = dict(self._fields["direction"]._description_selection(self.env))
+        for trip in self:
+            trip.display_name = "%s (%s)" % (trip.route_id.name or "", labels.get(trip.direction, ""))
+
+    def _bus(self):
+        self.ensure_one()
+        return self.bus_id or self.route_id.bus_id
+
+    @api.constrains("start", "end", "bus_id", "active")
+    def _check_clash(self):
+        for trip in self:
+            if trip.bus_id and trip.bus_id.company_id != trip.company_id:
+                raise ValidationError(self.env._("The bus belongs to another school."))
+            if (trip.start or trip.end) and trip.end <= trip.start:
+                raise ValidationError(self.env._("The trip %s must end after it starts.", trip.display_name))
+        for trip in self.filtered(lambda t: t.active and t.end > t.start and t._bus()):
+            bus = trip._bus()
+            others = self.search([("company_id", "=", trip.company_id.id), ("id", "!=", trip.id),
+                                  ("start", "<", trip.end), ("end", ">", trip.start)])
+            clash = others.filtered(lambda o, b=bus: o._bus() == b)[:1]
+            if clash:
+                raise ValidationError(self.env._(
+                    "%(bus)s cannot make %(trip)s: it is on %(other)s at that time.",
+                    bus=bus.name, trip=trip.display_name, other=clash.display_name))
 
 
 class AlgharbSchoolStop(models.Model):
@@ -94,23 +170,30 @@ class AlgharbSchoolMenu(models.Model):
 class AlgharbStudent(models.Model):
     _inherit = "algharb.student"
 
-    route_id = fields.Many2one("algharb.school.route", string="Bus Route", ondelete="set null", index=True, tracking=True)
-    stop_id = fields.Many2one("algharb.school.stop", string="Bus Stop", ondelete="set null", tracking=True)
+    route_id = fields.Many2one("algharb.school.route", string="Morning Route", ondelete="set null", index=True,
+                               tracking=True)
+    stop_id = fields.Many2one("algharb.school.stop", string="Morning Stop", ondelete="set null", tracking=True)
+    return_route_id = fields.Many2one("algharb.school.route", string="Afternoon Route", ondelete="set null", index=True,
+                                      tracking=True, help="The route that takes the pupil home; it can differ from "
+                                                          "the morning one (another address, after-school care).")
+    return_stop_id = fields.Many2one("algharb.school.stop", string="Afternoon Stop", ondelete="set null", tracking=True)
     canteen_plan = fields.Selection([("month", "Monthly Subscription"), ("meal", "Per Meal")], string="Canteen Plan",
                                     default="month", required=True, tracking=True)
     allergies = fields.Char(string="Allergies and Diet")
     meal_ids = fields.One2many("algharb.school.meal", "student_id", string="Meals")
 
-    @api.constrains("route_id", "stop_id")
+    @api.constrains("route_id", "stop_id", "return_route_id", "return_stop_id")
     def _check_stop(self):
         for student in self:
             if student.stop_id and student.stop_id.route_id != student.route_id:
                 raise ValidationError(self.env._("The stop is not on the pupil's route."))
+            if student.return_stop_id and student.return_stop_id.route_id != student.return_route_id:
+                raise ValidationError(self.env._("The stop is not on the pupil's route."))
 
     def _algharb_transport_fee(self):
-        """The monthly transport fee of the pupil: its route's fee, else the school's."""
+        """The monthly transport fee of the pupil: the higher fee of its two routes, else the school's."""
         self.ensure_one()
-        return self.route_id.fee or self.company_id.algharb_school_transport_fee
+        return max(self.route_id.fee, self.return_route_id.fee) or self.company_id.algharb_school_transport_fee
 
 
 class ResCompany(models.Model):

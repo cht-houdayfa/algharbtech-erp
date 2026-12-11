@@ -110,3 +110,7 @@ export function addDays(iso: string, days: number): string {
 
 /** Monday to Saturday of the week starting on `monday`. */
 export const weekDays = (monday: string) => [0, 1, 2, 3, 4, 5].map((i) => addDays(monday, i));
+
+/** The two trips of a bus route: the morning trip to school and the afternoon trip home. */
+export type Direction = "to_school" | "home";
+export const DIRECTIONS: Direction[] = ["to_school", "home"];
