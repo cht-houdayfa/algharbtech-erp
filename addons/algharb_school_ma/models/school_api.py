@@ -63,7 +63,9 @@ class AlgharbStudent(models.Model):
             "state": self.state, "leave_date": _ds(self.leave_date), "transport": self.transport,
             "canteen": self.canteen, "scholarship": self.scholarship, "note": self.note or "",
             "route_id": self.route_id.id or None, "route_name": self.route_id.name or "", "stop_id": self.stop_id.id or None,
-            "stop_name": self.stop_id.name or "", "canteen_plan": self.canteen_plan, "allergies": self.allergies or "",
+            "stop_name": self.stop_id.name or "", "return_route_id": self.return_route_id.id or None,
+            "return_route_name": self.return_route_id.name or "", "return_stop_id": self.return_stop_id.id or None,
+            "return_stop_name": self.return_stop_id.name or "", "canteen_plan": self.canteen_plan, "allergies": self.allergies or "",
         }
 
     @api.model

@@ -104,6 +104,8 @@
                             <field name="transport"/>
                             <field name="route_id" invisible="not transport"/>
                             <field name="stop_id" invisible="not route_id" domain="[('route_id', '=', route_id)]"/>
+                            <field name="return_route_id" invisible="not transport"/>
+                            <field name="return_stop_id" invisible="not return_route_id" domain="[('route_id', '=', return_route_id)]"/>
                             <field name="canteen"/>
                             <field name="canteen_plan" invisible="not canteen"/>
                             <field name="allergies"/>

@@ -5,6 +5,7 @@ import { ParentShell } from "@/components/parent-shell";
 import { Card } from "@/components/ui";
 import { localeMeta, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
+import { DIRECTIONS } from "@/lib/school-query";
 import { formatDate, formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getParentServices } from "@/lib/parent";
@@ -56,21 +57,29 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                 <section>
                   <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">{t.bus}</h3>
                   {ch.transport === null ? <p className="text-ink-500">{t.noBus}</p>
-                    : "waiting" in ch.transport ? <p className="text-warning-700">{t.busWaiting}</p> : (
-                      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                        <dt className="text-ink-500">{k.route}</dt><dd><bdi>{ch.transport.route}</bdi></dd>
-                        <dt className="text-ink-500">{k.stop}</dt><dd>{ch.transport.stop ? <bdi>{ch.transport.stop}</bdi> : "—"}</dd>
-                        {(ch.transport.pickup || ch.transport.dropoff) && <>
-                          <dt className="text-ink-500">{t.times}</dt>
-                          <dd>{ch.transport.pickup && <>{k.pickup} <span dir="ltr" className="font-semibold">{ch.transport.pickup}</span></>}
-                            {ch.transport.pickup && ch.transport.dropoff && " · "}
-                            {ch.transport.dropoff && <>{k.dropoff} <span dir="ltr" className="font-semibold">{ch.transport.dropoff}</span></>}</dd>
-                        </>}
-                        {ch.transport.bus && <><dt className="text-ink-500">{k.bus}</dt><dd><bdi>{ch.transport.bus}</bdi>{ch.transport.plate && <> · <span dir="ltr">{ch.transport.plate}</span></>}</dd></>}
-                        {ch.transport.driver && <><dt className="text-ink-500">{k.driver}</dt><dd><bdi>{ch.transport.driver}</bdi>
-                          {ch.transport.driver_phone && <> · <a href={`tel:${ch.transport.driver_phone}`} dir="ltr" className="font-semibold text-brand-700 hover:underline">{ch.transport.driver_phone}</a></>}</dd></>}
-                        {ch.transport.attendant && <><dt className="text-ink-500">{k.attendant}</dt><dd><bdi>{ch.transport.attendant}</bdi></dd></>}
-                      </dl>
+                    : ch.transport.waiting ? <p className="text-warning-700">{t.busWaiting}</p> : (
+                      <div className="grid gap-3">
+                        {DIRECTIONS.map((w) => {
+                          const tr = ch.transport?.[w];
+                          return (
+                            <div key={w} className="rounded-xl p-3 ring-1 ring-sand-200">
+                              <p className="mb-1 font-semibold">{k.directions[w]}</p>
+                              {!tr ? <p className="text-ink-500">{t.noTrip}</p> : (
+                                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                                  <dt className="text-ink-500">{k.route}</dt><dd><bdi>{tr.route}</bdi></dd>
+                                  <dt className="text-ink-500">{k.stop}</dt><dd>{tr.stop ? <bdi>{tr.stop}</bdi> : "—"}</dd>
+                                  {tr.time && <><dt className="text-ink-500">{w === "to_school" ? k.pickup : k.dropoff}</dt>
+                                    <dd><span dir="ltr" className="font-semibold">{tr.time}</span></dd></>}
+                                  {tr.bus && <><dt className="text-ink-500">{k.bus}</dt><dd><bdi>{tr.bus}</bdi>{tr.plate && <> · <span dir="ltr">{tr.plate}</span></>}</dd></>}
+                                  {tr.driver && <><dt className="text-ink-500">{k.driver}</dt><dd><bdi>{tr.driver}</bdi>
+                                    {tr.driver_phone && <> · <a href={`tel:${tr.driver_phone}`} dir="ltr" className="font-semibold text-brand-700 hover:underline">{tr.driver_phone}</a></>}</dd></>}
+                                  {tr.attendant && <><dt className="text-ink-500">{k.attendant}</dt><dd><bdi>{tr.attendant}</bdi></dd></>}
+                                </dl>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                     )}
                 </section>
                 <section>

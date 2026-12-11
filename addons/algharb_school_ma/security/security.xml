@@ -200,6 +200,11 @@
         <field name="model_id" ref="model_algharb_school_stop"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_trip_company" model="ir.rule">
+        <field name="name">Bus trips: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_trip"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_school_meal_company" model="ir.rule">
         <field name="name">Canteen meals: multi-company</field>
         <field name="model_id" ref="model_algharb_school_meal"/>

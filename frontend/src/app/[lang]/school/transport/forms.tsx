@@ -4,7 +4,8 @@ import { useActionState, useState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { Bus, BusRoute, RouteStop } from "@/lib/school";
+import type { Bus, BusRoute, RouteStop, Trip } from "@/lib/school";
+import { DIRECTIONS, type Direction } from "@/lib/school-query";
 import { archiveRoute, assignTransport, saveBus, saveRoute, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
@@ -36,8 +37,10 @@ export function BusForm({ t, locale, bus }: { t: T; locale: Locale; bus?: Bus })
 }
 
 type StopRow = { key: number; id: number; name: string; pickup: string; dropoff: string };
+type TripRow = { direction: Direction; bus_id: string; start: string; end: string };
 
-/** Adds or edits a route: its bus, its monthly fee and its stops in order with their times. */
+/** Adds or edits a route: its bus, its monthly fee, its stops in order with their times, and its two trips (each with
+ * its own bus if needed, and its departure and arrival). */
 export function RouteForm({ t, locale, buses, route, currency }: { t: T; locale: Locale; buses: Bus[]; route?: BusRoute; currency: string }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveRoute, {});
   const k = t.transport;
@@ -46,6 +49,16 @@ export function RouteForm({ t, locale, buses, route, currency }: { t: T; locale:
   const [stops, setStops] = useState<StopRow[]>(() => (initial.length ? initial : [{ id: 0, name: "", pickup: "", dropoff: "", riders: 0 }])
     .map((s, i) => ({ key: i, id: s.id, name: s.name, pickup: s.pickup, dropoff: s.dropoff })));
   const [next, setNext] = useState(1000);
+  const sentTrips: { direction: Direction; bus_id: number; start: string; end: string }[] | null =
+    state.values?.trips ? JSON.parse(state.values.trips) : null;
+  const [trips, setTrips] = useState<TripRow[]>(() => DIRECTIONS.map((direction) => {
+    const sent = sentTrips?.find((x) => x.direction === direction);
+    if (sent) return { direction, bus_id: sent.bus_id ? String(sent.bus_id) : "", start: sent.start, end: sent.end };
+    const trip: Trip | undefined = route?.trips.find((x) => x.direction === direction);
+    return { direction, bus_id: trip?.own_bus && trip.bus_id ? String(trip.bus_id) : "", start: trip?.start ?? "", end: trip?.end ?? "" };
+  }));
+  const editTrip = (direction: Direction, field: "bus_id" | "start" | "end", value: string) =>
+    setTrips((rows) => rows.map((r) => (r.direction === direction ? { ...r, [field]: value } : r)));
   // Controlled: React resets uncontrolled fields after an action, which would lose the stops typed.
   const edit = (key: number, field: "name" | "pickup" | "dropoff", value: string) =>
     setStops((rows) => rows.map((r) => (r.key === key ? { ...r, [field]: value } : r)));
@@ -97,13 +110,34 @@ export function RouteForm({ t, locale, buses, route, currency }: { t: T; locale:
         <button type="button" onClick={() => { setStops((rows) => [...rows, { key: next, id: 0, name: "", pickup: "", dropoff: "" }]); setNext(next + 1); }}
           className="mt-2 text-sm font-semibold text-brand-700 hover:underline">+ {k.addStop}</button>
       </div>
+      <div>
+        <p className="text-sm font-medium text-ink-700">{k.trips}</p>
+        <p className="mb-2 text-xs text-ink-500">{k.tripsHelp}</p>
+        <div className="flex flex-col gap-2">
+          <div className="hidden grid-cols-[1fr_9rem_6rem_6rem] gap-2 text-xs text-ink-500 @lg:grid">
+            <span /><span>{k.bus}</span><span>{k.departure}</span><span>{k.arrival}</span>
+          </div>
+          {trips.map((tr) => (
+            <div key={tr.direction} className="grid grid-cols-2 gap-2 @lg:grid-cols-[1fr_9rem_6rem_6rem]">
+              <span className="col-span-2 self-center text-sm font-medium @lg:col-span-1">{k.directions[tr.direction]}</span>
+              <input type="hidden" name="trip_direction" value={tr.direction} />
+              <select name="trip_bus" value={tr.bus_id} onChange={(e) => editTrip(tr.direction, "bus_id", e.target.value)} aria-label={k.bus} className={`${inputClass} col-span-2 @lg:col-span-1`}>
+                <option value="">{k.routeBus}</option>
+                {buses.filter((b) => b.active).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+              </select>
+              <input name="trip_start" dir="ltr" value={tr.start} onChange={(e) => editTrip(tr.direction, "start", e.target.value)} aria-label={k.departure} placeholder={tr.direction === "to_school" ? "07:00" : "16:30"} className={inputClass} />
+              <input name="trip_end" dir="ltr" value={tr.end} onChange={(e) => editTrip(tr.direction, "end", e.target.value)} aria-label={k.arrival} placeholder={tr.direction === "to_school" ? "07:45" : "17:30"} className={inputClass} />
+            </div>
+          ))}
+        </div>
+      </div>
       <ErrorNote t={t} error={state.error} />
       <Button className="w-fit" disabled={pending}>{pending ? t.form.working : route ? t.setup.save : k.addRoute}</Button>
     </form>
   );
 }
 
-/** Puts a pupil on a route and stop (or takes them off the bus). */
+/** Puts a pupil on a route and stop for both trips, or the morning or afternoon one only. */
 export function AssignForm({ t, locale, routes, pupils, student, route, back, compact }: {
   t: T; locale: Locale; routes: BusRoute[]; pupils?: Pupil[]; student?: number; route?: number; back: string; compact?: boolean;
 }) {
@@ -111,6 +145,7 @@ export function AssignForm({ t, locale, routes, pupils, student, route, back, co
   const k = t.transport;
   const [chosen, setChosen] = useState(String(state.values?.route ?? route ?? routes[0]?.id ?? ""));
   const stops = routes.find((r) => String(r.id) === chosen)?.stops ?? [];
+  const [ways, setWays] = useState(state.values?.direction ?? "both");
   return (
     <form action={action} className={compact ? "flex flex-wrap items-end gap-2" : "flex flex-col gap-3"}>
       <input type="hidden" name="lang" value={locale} />
@@ -135,7 +170,16 @@ export function AssignForm({ t, locale, routes, pupils, student, route, back, co
         {!compact && <span className="mb-1.5 block font-medium text-ink-700">{k.stop}</span>}
         <select key={`s${chosen}-${state.values?.stop ?? ""}`} name="stop" defaultValue={state.values?.stop ?? ""} aria-label={k.stop} className={inputClass}>
           <option value="">{k.noStop}</option>
-          {stops.map((s) => <option key={s.id} value={s.id}>{s.name}{s.pickup && ` · ${s.pickup}`}</option>)}
+          {stops.map((s) => {
+            const time = ways === "home" ? s.dropoff : s.pickup;
+            return <option key={s.id} value={s.id}>{s.name}{time && ` · ${time}`}</option>;
+          })}
+        </select>
+      </label>
+      <label className="text-sm">
+        {!compact && <span className="mb-1.5 block font-medium text-ink-700">{k.trips}</span>}
+        <select name="direction" value={ways} onChange={(e) => setWays(e.target.value)} aria-label={k.trips} className={inputClass}>
+          {(["both", ...DIRECTIONS] as const).map((w) => <option key={w} value={w}>{k.ways[w]}</option>)}
         </select>
       </label>
       <Button className="w-fit" disabled={pending || routes.length === 0}>{pending ? t.form.working : k.assign}</Button>
@@ -144,14 +188,16 @@ export function AssignForm({ t, locale, routes, pupils, student, route, back, co
   );
 }
 
-export function TakeOffBus({ t, locale, student, back }: { t: T; locale: Locale; student: number; back: string }) {
+/** Takes a pupil off the bus, or off one trip only (the other one stays). */
+export function TakeOffBus({ t, locale, student, back, direction }: { t: T; locale: Locale; student: number; back: string; direction?: Direction }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(assignTransport, {});
   return (
     <form action={action}>
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="student" value={student} />
       <input type="hidden" name="back" value={back} />
-      <button disabled={pending} className="text-xs font-semibold text-danger-700 hover:underline disabled:opacity-50">{t.transport.takeOff}</button>
+      {direction && <input type="hidden" name="direction" value={direction} />}
+      <button disabled={pending} className="text-xs font-semibold text-danger-700 hover:underline disabled:opacity-50">{direction ? t.transport.takeOffTrip : t.transport.takeOff}</button>
       <ErrorNote t={t} error={state.error} />
     </form>
   );

@@ -1,4 +1,5 @@
 import "server-only";
+import type { Direction } from "./school-query";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
 
@@ -33,6 +34,7 @@ export type Student = {
   guardian_phone: string; enrolment_date: string; state: "enrolled" | "left"; leave_date: string | null;
   transport: boolean; canteen: boolean; scholarship: number; note: string;
   route_id?: number | null; route_name?: string; stop_id?: number | null; stop_name?: string;
+  return_route_id?: number | null; return_route_name?: string; return_stop_id?: number | null; return_stop_name?: string;
   canteen_plan?: "month" | "meal"; allergies?: string;
 };
 export type Charge = {
@@ -211,12 +213,16 @@ export type Dashboard = {
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
 
-export type Bus = { id: number; name: string; plate: string; seats: number; driver: string; driver_phone: string; attendant: string; active: boolean; routes: string[] };
-export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number };
+export type Trip = { id: number; direction: Direction; route_id: number; route_name: string; bus_id: number | null; bus_name: string;
+  own_bus: boolean; seats: number; riders: number; start: string; end: string };
+export type Bus = { id: number; name: string; plate: string; seats: number; driver: string; driver_phone: string; attendant: string;
+  active: boolean; routes: string[]; trips: Trip[] };
+export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number; riders_home: number };
 export type BusRoute = { id: number; name: string; bus_id: number | null; bus_name: string; seats: number; fee: number; riders: number;
-  active: boolean; driver: string; driver_phone: string; stops: RouteStop[] };
+  active: boolean; driver: string; driver_phone: string; stops: RouteStop[]; trips: Trip[] };
 export type Transport = { buses: Bus[]; routes: BusRoute[]; waiting: Student[]; fee: number; currency: string; riders: number };
-export type RouteDetail = BusRoute & { bus: Bus | null; school: string; pupils: (Student & { guardian_email: string; address: string })[];
+export type RouteDetail = BusRoute & { bus: Bus | null; school: string;
+  pupils: (Student & { guardian_email: string; address: string; to_school: boolean; home: boolean })[];
   candidates: { id: number; name: string; class_name: string }[] };
 export type Menu = { date: string; starter: string; main: string; dessert: string; note: string };
 export type Canteen = { date: string; week_start: string; week_end: string; taken: boolean; menus: Menu[]; fee: number; meal_price: number;
