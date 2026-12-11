@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_diary_list" model="ir.ui.view">
+        <field name="name">algharb.school.diary.list</field>
+        <field name="model">algharb.school.diary</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="content"/>
+                <field name="homework"/>
+                <field name="due_date"/>
+                <field name="teacher_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_school_diary_form" model="ir.ui.view">
+        <field name="name">algharb.school.diary.form</field>
+        <field name="model">algharb.school.diary</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="class_id"/>
+                            <field name="subject_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="teacher_id"/>
+                            <field name="due_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content"/>
+                        <field name="homework"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_school_diary" model="ir.actions.act_window">
+        <field name="name">Class Diary</field>
+        <field name="res_model">algharb.school.diary</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_school_announcement_list" model="ir.ui.view">
+        <field name="name">algharb.school.announcement.list</field>
+        <field name="model">algharb.school.announcement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date" string="Posted" widget="date"/>
+                <field name="title"/>
+                <field name="audience"/>
+                <field name="level_id" optional="show"/>
+                <field name="class_id" optional="show"/>
+                <field name="author_id"/>
+                <field name="emailed"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_school_announcement_form" model="ir.ui.view">
+        <field name="name">algharb.school.announcement.form</field>
+        <field name="model">algharb.school.announcement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="title"/>
+                        <field name="audience"/>
+                        <field name="year_id"/>
+                        <field name="level_id" invisible="audience != 'level'"/>
+                        <field name="class_id" invisible="audience != 'class'"/>
+                        <field name="author_id"/>
+                        <field name="emailed"/>
+                    </group>
+                    <field name="body"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_school_announcement" model="ir.actions.act_window">
+        <field name="name">Announcements</field>
+        <field name="res_model">algharb.school.announcement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_school_message_list" model="ir.ui.view">
+        <field name="name">algharb.school.message.list</field>
+        <field name="model">algharb.school.message</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date" string="Date"/>
+                <field name="guardian_id"/>
+                <field name="student_id"/>
+                <field name="author"/>
+                <field name="body"/>
+                <field name="read_by_school"/>
+                <field name="read_by_family"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_message" model="ir.actions.act_window">
+        <field name="name">Family Messages</field>
+        <field name="res_model">algharb.school.message</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_school_diary" name="Class Diary" parent="menu_school_root" action="action_school_diary" sequence="45"/>
+    <menuitem id="menu_school_announcements" name="Announcements" parent="menu_school_root" action="action_school_announcement" sequence="80"/>
+    <menuitem id="menu_school_messages" name="Family Messages" parent="menu_school_root" action="action_school_message" sequence="85"/>
+</odoo>

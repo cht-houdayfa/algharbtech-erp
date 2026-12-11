@@ -1,7 +1,7 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Mention, Term } from "./school";
+import type { Announcement, DiaryEntry, FamilyMessage, Mention, Term } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -15,6 +15,7 @@ export type ParentChild = {
 export type ParentHome = {
   name: string; school: string; school_email: string; school_phone: string; children: ParentChild[];
   balance: number; overdue: number; next_due: string | null; currency: string; card: boolean;
+  homework_due?: number; unread?: number; news?: Announcement[];
 };
 export type ReportCard = {
   subjects: { name: string; coefficient: number; marks: (number | null)[]; average: number | null; rank: number | null }[];
@@ -45,3 +46,11 @@ export const getCardStatus = (locale: Locale, key: string, invoiceId: number) =>
   odoo<CardStatus>(key, M, "algharb_parent_card_status", { invoice_id: invoiceId }, locale);
 export const startCard = (locale: Locale, key: string, invoiceId: number, okUrl: string, failUrl: string, callbackUrl: string) =>
   odoo<CardForm>(key, M, "algharb_parent_card_start", { invoice_id: invoiceId, lang: locale, ok_url: okUrl, fail_url: failUrl, callback_url: callbackUrl }, locale);
+
+export type ParentDiary = { id: number; name: string; class_name: string; week_start: string; week_end: string; today: string;
+  entries: DiaryEntry[]; homework: DiaryEntry[] };
+export type ParentMessages = { school: string; announcements: Announcement[]; messages: FamilyMessage[]; children: { id: number; name: string }[] };
+
+export const getParentDiary = (locale: Locale, key: string, childId: number, week?: string) =>
+  odoo<ParentDiary>(key, M, "algharb_parent_diary", { student_id: childId, week: week || false }, locale);
+export const getParentMessages = (locale: Locale, key: string) => odoo<ParentMessages>(key, M, "algharb_parent_messages", {}, locale);

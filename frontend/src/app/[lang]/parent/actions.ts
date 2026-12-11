@@ -1,7 +1,8 @@
 "use server";
 
 import { isLocale } from "@/i18n/config";
-import { OdooError } from "@/lib/odoo";
+import { redirect } from "next/navigation";
+import { odoo, OdooError } from "@/lib/odoo";
 import { startCard, type CardForm } from "@/lib/parent";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
@@ -18,4 +19,23 @@ export async function payInvoice(invoiceId: number, lang: string): Promise<CardF
   } catch (e) {
     return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic" };
   }
+}
+
+export type ParentFormState = { error?: string; values?: Record<string, string> };
+
+/** The guardian writes to the school office (shown in the office's inbox, emailed to the school). */
+export async function sendParentMessage(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "generic" };
+  const values = { body: String(form.get("body") ?? "").trim().slice(0, 4000), student: String(form.get("student") ?? "").slice(0, 9) };
+  if (!values.body) return { error: "messageEmpty", values };
+  const session = await getSession();
+  if (!session?.portal) return { error: "generic", values };
+  const student = /^\d{1,9}$/.test(values.student) ? Number(values.student) : false;
+  try {
+    await odoo(session.key, "algharb.school.parent", "algharb_parent_message_send", { body: values.body, student_id: student }, lang);
+  } catch (e) {
+    return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic", values };
+  }
+  redirect(`/${lang}/parent/messages?done=sent`);
 }

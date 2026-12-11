@@ -57,6 +57,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                     {l.roll_taken ? t.rollTaken : t.takeRoll}
                   </Link>
                   <Link href={`${base}/marks/${l.class_id}?subject=${l.subject_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.marks}</Link>
+                  <Link href={`${base}/diary/${l.class_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.diary}</Link>
                 </div>
               </li>
             ))}
@@ -85,9 +86,12 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                     </li>
                   ))}
                 </ul>
-                <Link href={`${base}/roll/${c.id}`} className="mt-3 inline-block text-xs font-semibold text-brand-700 hover:underline">
-                  {c.roll_taken ? t.rollTaken : t.takeRoll}
-                </Link>
+                <div className="mt-3 flex flex-wrap gap-4">
+                  <Link href={`${base}/roll/${c.id}`} className="text-xs font-semibold text-brand-700 hover:underline">
+                    {c.roll_taken ? t.rollTaken : t.takeRoll}
+                  </Link>
+                  <Link href={`${base}/diary/${c.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.openDiary}</Link>
+                </div>
               </Card>
             ))}
           </div>

@@ -542,7 +542,7 @@ export async function startYear(_prev: SchoolFormState, form: FormData): Promise
 /** Where to go back after a teachers/timetable form: a page of the School area only. */
 function backTo(form: FormData, lang: string, fallback: string, done: string) {
   const back = text(form, "back", 300);
-  const target = back.startsWith(`/${lang}/school/`) && !back.includes("//") ? back : `/${lang}${fallback}`;
+  const target = (back.startsWith(`/${lang}/school/`) || back.startsWith(`/${lang}/teacher/`)) && !back.includes("//") ? back : `/${lang}${fallback}`;
   const clean = target.replace(/([?&])done=[^&]*&?/, "$1").replace(/[?&]$/, "");
   return `${clean}${clean.includes("?") ? "&" : "?"}done=${done}`;
 }
@@ -759,4 +759,94 @@ export async function acceptAdmission(_prev: SchoolFormState, form: FormData): P
     return { error: message(e), values };
   }
   redirect(`/${lang}/school/admissions/${app}?done=admissionAccepted`);
+}
+
+// ------------------------------------------------------------------ class diary, announcements, families' messages
+
+export async function saveDiary(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  if (!lang || !cls) return { error: "generic" };
+  const values = { subject: text(form, "subject", 9), date: text(form, "date", 10), content: text(form, "content", 4000),
+    homework: text(form, "homework", 4000), due_date: text(form, "due_date", 10) };
+  if (!id(values.subject)) return { error: "subjectChoice", values };
+  if (!values.date || !isDate(values.date) || !isDate(values.due_date)) return { error: "date", values };
+  if (!values.content && !values.homework) return { error: "diaryEmpty", values };
+  if (values.homework && !values.due_date) return { error: "dueDate", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_diary_save", { vals: { class_id: cls, subject_id: Number(values.subject), date: values.date,
+      content: values.content, homework: values.homework, due_date: values.due_date || false } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/diary", "diary").replace(/([?&])edit=[^&]*&?/, "$1"));
+}
+
+export async function deleteDiary(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const entry = id(form.get("entry"));
+  if (!lang || !entry) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_diary_delete", { entry_id: entry }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/diary", "diaryRemoved").replace(/([?&])edit=[^&]*&?/, "$1"));
+}
+
+export async function postAnnouncement(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { title: text(form, "title", 120), body: text(form, "body", 4000), audience: text(form, "audience", 6),
+    target: text(form, "target", 9), email: form.get("email") === "1" ? "1" : "" };
+  if (!values.title || !values.body) return { error: "announcementEmpty", values };
+  const audience = ["school", "level", "class"].includes(values.audience) ? values.audience : "class";
+  const target = id(values.target);
+  if (audience !== "school" && !target) return { error: audience === "level" ? "level" : "classChoice", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_announcement_post", {
+      vals: { title: values.title, body: values.body, audience, level_id: audience === "level" ? target : false,
+        class_id: audience === "class" ? target : false, email: values.email === "1" },
+      link_base: await requestBaseUrl() }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/messages", "announcement"));
+}
+
+export async function deleteAnnouncement(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const notice = id(form.get("announcement"));
+  if (!lang || !notice) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_announcement_delete", { announcement_id: notice }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/messages", "announcementRemoved"));
+}
+
+export async function sendFamilyMessage(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const family = id(form.get("family"));
+  if (!lang || !family) return { error: "generic" };
+  const values = { body: text(form, "body", 4000), student: text(form, "student", 9) };
+  if (!values.body) return { error: "messageEmpty", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_message_send", { partner_id: family, body: values.body,
+      student_id: id(values.student) ?? false, link_base: await requestBaseUrl() }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/messages/${family}?done=messageSent`);
 }

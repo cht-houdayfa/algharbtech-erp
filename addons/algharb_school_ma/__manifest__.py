@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.5.0",
+    "version": "19.0.0.6.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -21,6 +21,9 @@ Online admissions: a public form where new families apply for a level of the com
 to follow the application, seats left per level and a waiting list when a level is full, and the office's decision:
 accepting enrols the child in a class (in the family already known by phone or email, or a new one) and bills the
 registration fee at once; families are told of each decision by email in their language.
+Class diary (cahier de textes): what was done in each lesson and the homework set, per class, subject and day,
+written by the teachers of their own classes. Announcements to the whole school, one level or one class (teachers to
+their classes), shown in the parents' area and emailed if asked; conversations between families and the office.
 
 VAT treatment of each fee kind is a company setting: private education is VAT exempt (CGI art. 91),
 the treatment of transport and canteen is to be confirmed by a chartered accountant.
@@ -40,6 +43,7 @@ the treatment of transport and canteen is to be confirmed by a chartered account
         "views/teacher_views.xml",
         "data/admission_sequence.xml",
         "views/admission_views.xml",
+        "views/diary_views.xml",
     ],
     "installable": True,
 }

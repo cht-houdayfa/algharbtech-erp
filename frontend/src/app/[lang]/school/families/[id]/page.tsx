@@ -49,6 +49,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
         <div className="flex flex-wrap gap-2">
           <a href={`/${locale}/school/statement/${f.id}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.families.statement}</a>
           <Link href={`/${locale}/school/students/new?family=${f.id}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.families.addChild}</Link>
+          <Link href={`/${locale}/school/messages/${f.id}`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.messages.writeFamily}</Link>
         </div>
       </div>
       <p className="mb-6 text-sm text-ink-500">{[f.phone, f.email].filter(Boolean).map((x) => <span key={x} dir="ltr" className="me-3 inline-block">{x}</span>)}</p>

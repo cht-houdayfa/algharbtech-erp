@@ -2867,7 +2867,9 @@
       "grades": "Notes",
       "yearEnd": "Fin d'année",
       "timetable": "Emploi du temps",
-      "teachers": "Enseignants"
+      "teachers": "Enseignants",
+      "diary": "Cahier de textes",
+      "messages": "Communication"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -2892,7 +2894,11 @@
       "weekday": "Choisissez le jour de la séance.",
       "time": "Saisissez les heures au format 08:30.",
       "timeOrder": "La séance doit finir après son début.",
-      "classChoice": "Choisissez la classe."
+      "classChoice": "Choisissez la classe.",
+      "diaryEmpty": "Écrivez le contenu de la séance ou le devoir.",
+      "dueDate": "Indiquez la date de remise du devoir (pas avant la séance).",
+      "announcementEmpty": "Écrivez le titre et le texte de l'annonce.",
+      "messageEmpty": "Écrivez le message."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -2926,7 +2932,12 @@
       "admissionRefuse": "La demande est refusée.",
       "admissionCancel": "Le retrait de la demande est enregistré.",
       "admissionReopen": "La demande est rouverte.",
-      "admissionAccepted": "L'enfant est admis et inscrit dans sa classe."
+      "admissionAccepted": "L'enfant est admis et inscrit dans sa classe.",
+      "diary": "Enregistré dans le cahier de textes.",
+      "diaryRemoved": "Séance supprimée du cahier de textes.",
+      "announcement": "Annonce publiée dans l'espace parents.",
+      "announcementRemoved": "Annonce supprimée.",
+      "messageSent": "Message envoyé à la famille."
     },
     "fees": {
       "registration": "Inscription",
@@ -3486,13 +3497,80 @@
       "refuseConfirm": "Confirmer le refus",
       "emailHelp": "La famille est prévenue par e-mail en cas de liste d'attente, de refus ou d'admission.",
       "reopen": "Rouvrir la demande"
+    },
+    "diary": {
+      "title": "Cahier de textes",
+      "intro": "Le contenu de chaque séance et les devoirs, semaine par semaine. Les parents le voient dans leur espace.",
+      "subject": "Matière",
+      "date": "Date de la séance",
+      "content": "Contenu de la séance",
+      "contentHelp": "Leçon, exercices, pages…",
+      "homework": "Devoir à la maison",
+      "homeworkHelp": "Laissez vide s'il n'y a pas de devoir.",
+      "dueDate": "À rendre le",
+      "add": "Ajouter au cahier",
+      "remove": "Supprimer",
+      "edit": "Modifier",
+      "homeworkFor": "Devoir pour le {date} :",
+      "noHomework": "Aucun devoir à venir.",
+      "dueToday": "Aujourd'hui",
+      "dueTomorrow": "Demain",
+      "previous": "Semaine précédente",
+      "next": "Semaine suivante",
+      "thisWeek": "Cette semaine",
+      "noLesson": "Rien de noté.",
+      "closed": "L'année scolaire est clôturée : le cahier est en lecture seule.",
+      "editTitle": "Modifier la séance",
+      "write": "Noter une séance",
+      "cancel": "Annuler",
+      "homeworkTitle": "Devoirs à venir"
+    },
+    "messages": {
+      "title": "Communication avec les familles",
+      "intro": "Annonces pour l'école, un niveau ou une classe, et échanges avec chaque famille. Visibles dans l'espace parents et envoyés par e-mail dans la langue de la famille.",
+      "inbox": "Messages des familles",
+      "unread": "{n} non lus",
+      "searchFamily": "Rechercher une famille",
+      "noThreads": "Aucun message pour l'instant.",
+      "you": "Vous :",
+      "writeHelp": "Pour écrire à une nouvelle famille, ouvrez sa fiche dans l'onglet Familles puis « Écrire à la famille ».",
+      "writeFamily": "Écrire à la famille",
+      "newAnnouncement": "Nouvelle annonce",
+      "announcements": "Annonces",
+      "noAnnouncements": "Aucune annonce.",
+      "audience": "Destinataires",
+      "audiences": {
+        "school": "Toute l'école",
+        "level": "Niveau",
+        "class": "Classe"
+      },
+      "subject": "Titre",
+      "body": "Texte",
+      "emailToo": "L'envoyer aussi par e-mail aux familles",
+      "post": "Publier",
+      "remove": "Supprimer",
+      "emailed": "envoyé à {n} familles",
+      "noMessages": "Aucun message pour l'instant.",
+      "family": "La famille",
+      "read": "Lu",
+      "notRead": "Non lu",
+      "about": "Au sujet de",
+      "aboutNone": "Toute la famille",
+      "reply": "Votre message",
+      "replyHelp": "Visible dans l'espace parents et envoyé par e-mail.",
+      "send": "Envoyer",
+      "backToInbox": "← Tous les messages",
+      "familyFile": "Fiche famille",
+      "office": "L'administration"
     }
   },
   "parent": {
     "area": "Espace parents",
     "tabs": {
       "home": "Mes enfants",
-      "account": "Frais et paiements"
+      "account": "Frais et paiements",
+      "homework": "Devoirs",
+      "messages": "Messages"
     },
     "noAccess": "Cet espace est réservé aux familles des élèves. Demandez une invitation à l'école.",
     "hello": "Bonjour, {name}",
@@ -3520,13 +3598,26 @@
     "cardPending": "Paiement par carte en cours",
     "cardDone": "Merci : votre paiement par carte de {invoice} est enregistré. Le reçu est ci-dessous.",
     "cardWaiting": "En attente de la confirmation de la banque…",
-    "cardFailed": "Le paiement par carte n'a pas abouti. Rien n'a été débité ; vous pouvez réessayer."
+    "cardFailed": "Le paiement par carte n'a pas abouti. Rien n'a été débité ; vous pouvez réessayer.",
+    "homeworkTitle": "Cahier de textes et devoirs",
+    "homeworkIntro": "Ce qui a été fait en classe cette semaine et les devoirs à faire.",
+    "messagesTitle": "Annonces et messages",
+    "conversation": "Vos échanges avec {school}",
+    "messageSent": "Votre message a été envoyé à l'école.",
+    "writeToSchool": "Écrire à l'école",
+    "writeHelp": "Pour une urgence, appelez l'école.",
+    "homeworkDue": "{n} devoir(s) dans les 7 jours",
+    "unreadMessages": "{n} nouveau(x) message(s) de l'école",
+    "news": "Dernières annonces",
+    "allNews": "Toutes les annonces"
   },
   "teacher": {
     "area": "Espace enseignants",
     "tabs": {
       "today": "Aujourd'hui",
-      "timetable": "Mon emploi du temps"
+      "timetable": "Mon emploi du temps",
+      "diary": "Cahier de textes",
+      "announcements": "Annonces"
     },
     "noAccess": "Cet espace est réservé aux enseignants de l'école. Demandez à l'école de vous inviter.",
     "hello": "Bonjour {name}",
@@ -3546,7 +3637,11 @@
     "term": "Semestre",
     "marksTitle": "Notes",
     "noSubject": "Vous n'enseignez aucune matière dans cette classe.",
-    "notYours": "Cette classe n'est pas l'une des vôtres, ou vous n'avez pas d'accès enseignant."
+    "notYours": "Cette classe n'est pas l'une des vôtres, ou vous n'avez pas d'accès enseignant.",
+    "diary": "Cahier",
+    "openDiary": "Ouvrir le cahier de textes",
+    "diaryIntro": "Choisissez la classe pour noter la séance et les devoirs. Les parents le voient aussitôt.",
+    "announcementsIntro": "Annonces aux parents de vos classes, et celles de l'école."
   },
   "admission": {
     "title": "Pré-inscription",

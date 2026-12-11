@@ -6,11 +6,11 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { getSession } from "@/lib/session";
 import { CompanyName } from "./user-menu";
 
-const tabs = [["home", ""], ["account", "/account"]] as const;
+const tabs = [["home", ""], ["homework", "/homework"], ["messages", "/messages"], ["account", "/account"]] as const;
 
 /** The parents' area: the school's name, two tabs, the language and sign-out. Works on a phone first. */
 export function ParentShell({ locale, dict, active, path, children }: {
-  locale: Locale; dict: Dictionary; active: "home" | "account" | "child"; path: string; children: ReactNode;
+  locale: Locale; dict: Dictionary; active: "home" | "homework" | "messages" | "account" | "child"; path: string; children: ReactNode;
 }) {
   const t = dict.parent;
   return (
@@ -32,10 +32,10 @@ export function ParentShell({ locale, dict, active, path, children }: {
           </nav>
           <Suspense><SignOut locale={locale} label={dict.app.logout} /></Suspense>
         </div>
-        <nav className="mx-auto flex max-w-5xl gap-1 px-4 text-sm">
+        <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 text-sm">
           {tabs.map(([key, href]) => (
             <Link key={key} href={`/${locale}/parent${href}`} aria-current={active === key ? "page" : undefined}
-              className={`border-b-2 px-3 py-2.5 ${active === key ? "border-brand-600 font-semibold text-brand-700" : "border-transparent text-ink-500 hover:text-ink-900"}`}>
+              className={`whitespace-nowrap border-b-2 px-3 py-2.5 ${active === key ? "border-brand-600 font-semibold text-brand-700" : "border-transparent text-ink-500 hover:text-ink-900"}`}>
               {t.tabs[key]}
             </Link>
           ))}

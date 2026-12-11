@@ -2867,7 +2867,9 @@
       "grades": "Marks",
       "yearEnd": "End of year",
       "timetable": "Timetable",
-      "teachers": "Teachers"
+      "teachers": "Teachers",
+      "diary": "Class diary",
+      "messages": "Communication"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -2892,7 +2894,11 @@
       "weekday": "Choose the day of the lesson.",
       "time": "Enter the hours as 08:30.",
       "timeOrder": "The lesson must end after it starts.",
-      "classChoice": "Choose the class."
+      "classChoice": "Choose the class.",
+      "diaryEmpty": "Write what was done in the lesson or the homework.",
+      "dueDate": "Give the homework's due date (not before the lesson).",
+      "announcementEmpty": "Write the notice's title and text.",
+      "messageEmpty": "Write the message."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -2926,7 +2932,12 @@
       "admissionRefuse": "The application is refused.",
       "admissionCancel": "The withdrawal is recorded.",
       "admissionReopen": "The application is reopened.",
-      "admissionAccepted": "The child is accepted and enrolled in the class."
+      "admissionAccepted": "The child is accepted and enrolled in the class.",
+      "diary": "Saved in the class diary.",
+      "diaryRemoved": "Lesson removed from the class diary.",
+      "announcement": "Notice posted in the parents' area.",
+      "announcementRemoved": "Notice removed.",
+      "messageSent": "Message sent to the family."
     },
     "fees": {
       "registration": "Registration",
@@ -3486,13 +3497,80 @@
       "refuseConfirm": "Confirm the refusal",
       "emailHelp": "The family is told by email when waitlisted, refused or accepted.",
       "reopen": "Reopen the application"
+    },
+    "diary": {
+      "title": "Class diary",
+      "intro": "What was done in each lesson and the homework, week by week. Parents see it in their area.",
+      "subject": "Subject",
+      "date": "Lesson date",
+      "content": "What was done",
+      "contentHelp": "Lesson, exercises, pages…",
+      "homework": "Homework",
+      "homeworkHelp": "Leave empty if there is none.",
+      "dueDate": "Due on",
+      "add": "Add to the diary",
+      "remove": "Remove",
+      "edit": "Edit",
+      "homeworkFor": "Homework for {date}:",
+      "noHomework": "No homework to come.",
+      "dueToday": "Today",
+      "dueTomorrow": "Tomorrow",
+      "previous": "Previous week",
+      "next": "Next week",
+      "thisWeek": "This week",
+      "noLesson": "Nothing written.",
+      "closed": "The school year is closed: the diary is read-only.",
+      "editTitle": "Edit the lesson",
+      "write": "Write a lesson",
+      "cancel": "Cancel",
+      "homeworkTitle": "Homework to come"
+    },
+    "messages": {
+      "title": "Communication with families",
+      "intro": "Notices for the school, a level or a class, and conversations with each family. Shown in the parents' area and emailed in the family's language.",
+      "inbox": "Families' messages",
+      "unread": "{n} unread",
+      "searchFamily": "Search a family",
+      "noThreads": "No messages yet.",
+      "you": "You:",
+      "writeHelp": "To write to another family, open it in the Families tab and choose “Write to the family”.",
+      "writeFamily": "Write to the family",
+      "newAnnouncement": "New notice",
+      "announcements": "Notices",
+      "noAnnouncements": "No notices.",
+      "audience": "For",
+      "audiences": {
+        "school": "Whole school",
+        "level": "Level",
+        "class": "Class"
+      },
+      "subject": "Title",
+      "body": "Text",
+      "emailToo": "Also email it to the families",
+      "post": "Post",
+      "remove": "Remove",
+      "emailed": "emailed to {n} families",
+      "noMessages": "No messages yet.",
+      "family": "The family",
+      "read": "Read",
+      "notRead": "Not read yet",
+      "about": "About",
+      "aboutNone": "The whole family",
+      "reply": "Your message",
+      "replyHelp": "Shown in the parents' area and emailed to them.",
+      "send": "Send",
+      "backToInbox": "← All messages",
+      "familyFile": "Family file",
+      "office": "The office"
     }
   },
   "parent": {
     "area": "Parents' area",
     "tabs": {
       "home": "My children",
-      "account": "Fees and payments"
+      "account": "Fees and payments",
+      "homework": "Homework",
+      "messages": "Messages"
     },
     "noAccess": "This area is for the families of the school's pupils. Ask the school to invite you.",
     "hello": "Hello, {name}",
@@ -3520,13 +3598,26 @@
     "cardPending": "Card payment in progress",
     "cardDone": "Thank you: your card payment of {invoice} is recorded. The receipt is below.",
     "cardWaiting": "Waiting for the bank's confirmation…",
-    "cardFailed": "The card payment did not go through. Nothing was charged; you can try again."
+    "cardFailed": "The card payment did not go through. Nothing was charged; you can try again.",
+    "homeworkTitle": "Class diary and homework",
+    "homeworkIntro": "What was done in class this week and the homework to do.",
+    "messagesTitle": "Notices and messages",
+    "conversation": "Your messages with {school}",
+    "messageSent": "Your message was sent to the school.",
+    "writeToSchool": "Write to the school",
+    "writeHelp": "For anything urgent, call the school.",
+    "homeworkDue": "{n} homework due within 7 days",
+    "unreadMessages": "{n} new message(s) from the school",
+    "news": "Latest notices",
+    "allNews": "All notices"
   },
   "teacher": {
     "area": "Teachers' area",
     "tabs": {
       "today": "Today",
-      "timetable": "My timetable"
+      "timetable": "My timetable",
+      "diary": "Class diary",
+      "announcements": "Notices"
     },
     "noAccess": "This area is for the school's teachers. Ask the school to invite you.",
     "hello": "Hello {name}",
@@ -3546,7 +3637,11 @@
     "term": "Term",
     "marksTitle": "Marks",
     "noSubject": "You do not teach a subject in this class.",
-    "notYours": "This class is not one of yours, or you have no teacher's access."
+    "notYours": "This class is not one of yours, or you have no teacher's access.",
+    "diary": "Diary",
+    "openDiary": "Open the class diary",
+    "diaryIntro": "Pick a class to write the lesson and the homework. Parents see it at once.",
+    "announcementsIntro": "Notices to the parents of your classes, and the school's own."
   },
   "admission": {
     "title": "Pre-registration",

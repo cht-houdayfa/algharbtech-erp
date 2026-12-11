@@ -1,1 +1,2 @@
 from . import company, publication, card_payment, staff_api, parent_api
+from . import parent_comm
