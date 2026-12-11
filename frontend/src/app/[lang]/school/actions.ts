@@ -1,10 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import QRCode from "qrcode";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { DIRECTIONS, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar, type Direction } from "@/lib/school-query";
-import type { LiveMap } from "@/lib/bus-types";
+import type { CrewPairing, LiveMap } from "@/lib/bus-types";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -1035,4 +1036,38 @@ export async function renewBusLink(_prev: SchoolFormState, form: FormData): Prom
     return { error: message(e) };
   }
   redirect(`/${lang}/school/transport/live?done=busLink`);
+}
+
+export type PairState = SchoolFormState & { url?: string; svg?: string; expires?: string; minutes?: number };
+
+/** A QR code that pairs a crew phone (the app scans it) with the bus, valid a few minutes and once. */
+export async function pairBusPhone(_prev: PairState, form: FormData): Promise<PairState> {
+  const lang = langOf(form);
+  const bus = id(form.get("bus"));
+  if (!lang || !bus) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    const pairing = await odoo<CrewPairing>(key, M, "algharb_school_bus_pair", { bus_id: bus }, lang);
+    const url = `${await requestBaseUrl()}/${lang}/bus/pair/${pairing.code}`;
+    const svg = await QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
+    return { url, svg, expires: pairing.expires, minutes: pairing.minutes };
+  } catch (e) {
+    return { error: message(e) };
+  }
+}
+
+/** The phone can no longer send the bus's position: a new QR code is needed to pair it again. */
+export async function revokeBusPhone(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const device = id(form.get("device"));
+  if (!lang || !device) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_bus_device_revoke", { device_id: device }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/transport/live?done=busPhoneRevoked`);
 }

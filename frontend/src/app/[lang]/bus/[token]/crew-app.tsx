@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { BusMap } from "@/components/bus-map";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { BusRun, CrewInfo, CrewMark, CrewTrip } from "@/lib/bus-types";
+import { MAX_POINTS, type BusRun, type CrewInfo, type CrewMark, type CrewTrip } from "@/lib/bus-types";
 import type { Direction } from "@/lib/school-query";
 
 type T = Dictionary["bus"];
@@ -50,15 +50,24 @@ export function CrewApp({ info, token, locale, t, directions }: {
   const updateTrip = useCallback((tripId: number, change: (trip: CrewTrip) => CrewTrip) =>
     setTrips((list) => list.map((x) => (x.id === tripId ? change(x) : x))), []);
 
+  // Positions that could not be sent (no signal): kept, then sent together when the phone is back online.
+  const pending = useRef<Fix[]>([]);
   const send = useCallback(async (runId: number) => {
     const f = latest.current;
-    if (!f || f.at <= lastSent.current) return;
-    const reply = await call<{ ok: boolean; state: string }>({ op: "ping", token, lang: locale, run_id: runId, lat: f.lat, lon: f.lon, accuracy: f.accuracy, speed: f.speed });
+    const fresh = f && f.at > lastSent.current ? [f] : [];
+    const batch = [...pending.current, ...fresh].slice(-MAX_POINTS);
+    if (batch.length === 0) return;
+    const reply = batch.length === 1
+      ? await call<{ ok: boolean; state: string }>({ op: "ping", token, lang: locale, run_id: runId, lat: batch[0].lat, lon: batch[0].lon, accuracy: batch[0].accuracy, speed: batch[0].speed })
+      : await call<{ ok: boolean; state: string }>({ op: "positions", token, lang: locale, run_id: runId,
+        points: batch.map((x) => ({ seq: x.at, at: x.at / 1000, lat: x.lat, lon: x.lon, accuracy: x.accuracy, speed: x.speed })) });
     if (reply.ok) {
-      lastSent.current = f.at;
+      pending.current = [];
+      lastSent.current = Math.max(...batch.map((x) => x.at));
       setSentAt(Date.now());
       setProblem("");
     } else {
+      if (reply.error === "offline") pending.current = batch;
       setProblem(reply.error === "offline" ? t.offline : reply.message ?? t.error);
     }
   }, [locale, t, token]);

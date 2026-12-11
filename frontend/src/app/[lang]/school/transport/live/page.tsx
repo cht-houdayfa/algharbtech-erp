@@ -7,13 +7,13 @@ import { Shell } from "@/components/shell";
 import { Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { getLiveMap } from "@/lib/bus";
+import { getCrewDevices, getLiveMap } from "@/lib/bus";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getTransport } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../../common";
-import { LivePanel, RenewLink } from "./live-panel";
+import { LivePanel, PairPhone, PhoneRow, RenewLink } from "./live-panel";
 
 export default async function LivePage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -39,19 +39,41 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const sp = await searchParams;
   const { key } = await requireSession(locale);
   const res = await guarded(locale, t.noAccess, async () => {
-    const [live, transport] = await Promise.all([getLiveMap(locale, key), getTransport(locale, key)]);
+    const [live, transport, phones] = await Promise.all([getLiveMap(locale, key), getTransport(locale, key), getCrewDevices(locale, key)]);
     const buses = transport.buses.filter((x) => x.active);
     const links = await Promise.all(buses.map((x) =>
       odoo<{ bus_id: number; token: string }>(key, "algharb.student", "algharb_school_bus_link", { bus_id: x.id }, locale)));
-    return { live, buses, links };
+    return { live, buses, links, phones };
   });
   if ("denied" in res) return res.denied;
-  const { live, buses, links } = res.data;
+  const { live, buses, links, phones } = res.data;
   const base = await requestBaseUrl();
   return (
     <div className="flex flex-col gap-6">
       <DoneNote t={t} done={sp.done} />
       <LivePanel initial={live} locale={locale} t={b} directions={t.transport.directions} />
+      <Card>
+        <h2 className="text-lg font-semibold">{b.phonesTitle}</h2>
+        <p className="mb-4 mt-1 max-w-3xl text-sm text-ink-500">{b.phonesHelp}</p>
+        {buses.length === 0 ? <p className="text-sm text-ink-500">{t.transport.noBuses}</p> : (
+          <ul className="flex flex-col divide-y divide-sand-200">
+            {buses.map((bus) => {
+              const mine = phones.filter((d) => d.bus_id === bus.id);
+              return (
+                <li key={bus.id} className="flex flex-col gap-3 py-4 lg:flex-row lg:items-start">
+                  <span className="min-w-40 font-medium"><bdi>{bus.name}</bdi></span>
+                  <div className="flex-1">
+                    {mine.length === 0 ? <p className="text-sm text-ink-500">{b.noPhones}</p> : (
+                      <ul className="flex flex-col gap-2">{mine.map((d) => <PhoneRow key={d.id} d={d} t={t} b={b} locale={locale} />)}</ul>
+                    )}
+                  </div>
+                  <PairPhone t={t} b={b} locale={locale} bus={bus.id} />
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
       <Card>
         <h2 className="text-lg font-semibold">{b.linksTitle}</h2>
         <p className="mb-4 mt-1 max-w-3xl text-sm text-ink-500">{b.linksHelp}</p>

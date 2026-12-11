@@ -126,6 +126,14 @@ class AlgharbSchoolBusCrew(http.Controller):
     def bus_stop_here(self, token=None, run_id=None, stop_id=None, lat=None, lon=None, accuracy=None, lang=None, **kw):
         return self._call("_algharb_crew_stop_here", lang, token, run_id, stop_id, lat, lon, accuracy)
 
+    @http.route("/algharb/school/bus/positions", type="jsonrpc", auth="public", methods=["POST"])
+    def bus_positions(self, token=None, run_id=None, points=None, lang=None, **kw):
+        return self._call("_algharb_crew_positions", lang, token, run_id, points)
+
+    @http.route("/algharb/school/bus/pair", type="jsonrpc", auth="public", methods=["POST"])
+    def bus_pair(self, code=None, name=None, platform=None, lang=None, **kw):
+        return self._call("_algharb_crew_pair", lang, code, name, platform)
+
     @http.route("/algharb/school/bus/finish", type="jsonrpc", auth="public", methods=["POST"])
     def bus_finish(self, token=None, run_id=None, lang=None, **kw):
         return self._call("_algharb_crew_finish", lang, token, run_id)

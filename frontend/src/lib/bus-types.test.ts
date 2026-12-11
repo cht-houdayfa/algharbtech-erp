@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { crewParams, isCrewOp, validCrewToken } from "./bus-types";
+import { crewParams, crewPoints, isCrewOp, MAX_POINTS, validCrewToken, validPairingCode } from "./bus-types";
 
 describe("crew calls", () => {
   it("knows its operations only", () => {
@@ -23,5 +23,24 @@ describe("crew calls", () => {
     expect(crewParams("mark", { run_id: 1, student_id: 2, mark: "boarded" })).toEqual({ run_id: 1, student_id: 2, mark: "boarded" });
     expect(crewParams("mark", { run_id: 1, student_id: 2, mark: null })).toEqual({ run_id: 1, student_id: 2, mark: null });
     expect(crewParams("mark", { run_id: 1, student_id: 2, mark: "unlink" })).toBeNull();
+  });
+
+  it("takes a batch of kept positions, numbers only and not too many", () => {
+    const p = { seq: 1, at: 4000000000, lat: 33.5, lon: -7.6, accuracy: 10, speed: 5, extra: "x" };
+    expect(crewParams("positions", { run_id: 3, points: [p] }))
+      .toEqual({ run_id: 3, points: [{ seq: 1, at: 4000000000, lat: 33.5, lon: -7.6, accuracy: 10, speed: 5 }] });
+    expect(crewPoints([{ ...p, accuracy: "x" }])).toEqual([{ seq: 1, at: 4000000000, lat: 33.5, lon: -7.6, accuracy: null, speed: 5 }]);
+    expect(crewPoints([{ ...p, seq: 1.5 }])).toBeNull();
+    expect(crewPoints([{ ...p, lat: "33" }])).toBeNull();
+    expect(crewPoints([])).toBeNull();
+    expect(crewPoints(Array(MAX_POINTS + 1).fill(p))).toBeNull();
+    expect(crewParams("positions", { run_id: 3, points: "x" })).toBeNull();
+  });
+
+  it("accepts a phone's key and pairing codes", () => {
+    expect(validCrewToken("dv" + "a".repeat(43))).toBe(true);
+    expect(validPairingCode("Ab3_x-".repeat(4))).toBe(true);
+    expect(validPairingCode("short")).toBe(false);
+    expect(validPairingCode({})).toBe(false);
   });
 });

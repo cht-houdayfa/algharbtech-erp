@@ -3043,7 +3043,8 @@
       "canteenPupil": "La formule de cantine de l'élève est enregistrée.",
       "canteenSettings": "Les tarifs de la cantine sont enregistrés.",
       "tripOff": "L'élève est retiré de ce trajet ; l'autre est conservé.",
-      "busLink": "Un nouveau lien est créé : envoyez-le à l'équipage. L'ancien ne fonctionne plus."
+      "busLink": "Un nouveau lien est créé : envoyez-le à l'équipage. L'ancien ne fonctionne plus.",
+      "busPhoneRevoked": "Le téléphone est révoqué : il ne peut plus envoyer la position du bus."
     },
     "fees": {
       "registration": "Inscription",
@@ -4113,6 +4114,32 @@
     "atStop": "Le bus est à votre arrêt.",
     "nearStop": "À l'approche : à {d} de votre arrêt.",
     "onTheWay": "En route : à {d} de votre arrêt.",
-    "callDriver": "Appeler le chauffeur"
+    "callDriver": "Appeler le chauffeur",
+    "stalled": "N'envoie plus",
+    "stalledTitle": "Un bus en trajet n'envoie plus sa position",
+    "stalledSince": "dernière position {age}",
+    "phonesTitle": "Téléphones de l'équipage",
+    "phonesHelp": "Associez le téléphone du chauffeur ou de l'accompagnateur à son bus : il scanne le QR code une fois et reçoit sa propre clé, que vous pouvez révoquer ici à tout moment (téléphone perdu ou changé). Avec l'application de l'équipage, la position est envoyée même écran éteint.",
+    "noPhones": "Aucun téléphone associé.",
+    "pair": "Associer un téléphone",
+    "pairAgain": "Nouveau QR code",
+    "pairQr": "QR code d'association d'un téléphone",
+    "pairStep1": "Sur le téléphone de l'équipage, ouvrez l'application de l'équipage (ou l'appareil photo).",
+    "pairStep2": "Scannez ce QR code.",
+    "pairStep3": "Le téléphone apparaît dans la liste une fois associé.",
+    "pairValid": "Valable {n} minutes, pour un seul téléphone.",
+    "phonePaired": "Associé",
+    "phoneRevoked": "Révoqué",
+    "phoneSeen": "vu le",
+    "revoke": "Révoquer",
+    "revokeConfirm": "Révoquer ce téléphone ? Il ne pourra plus envoyer la position du bus.",
+    "pairTitle": "Associer ce téléphone au bus",
+    "pairIntro": "Ce code de l'école associe le téléphone du chauffeur ou de l'accompagnateur à son bus. Il ne sert qu'une fois, pendant quelques minutes.",
+    "pairUseHere": "Utiliser ce téléphone pour le bus",
+    "pairWorking": "Association…",
+    "pairExpired": "Ce code a expiré : demandez un nouveau QR code à l'école.",
+    "pairAppHint": "Dans le navigateur, gardez la page ouverte, écran allumé, pendant les trajets. L'application de l'équipage continue d'envoyer écran éteint.",
+    "pairBrowser": "Navigateur",
+    "pairOrSend": "Ou envoyez ce lien au téléphone (WhatsApp, SMS), valable le même temps :"
   }
 }

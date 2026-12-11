@@ -643,6 +643,7 @@ msgstr "Garçon"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__bus_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__bus_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__bus_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__bus_id
@@ -969,6 +970,11 @@ msgid "Closed On"
 msgstr "Clôturée le"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__pairing_expires
+msgid "Code Valid Until"
+msgstr "Code valable jusqu'au"
+
+#. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 msgid "Coef."
 msgstr "Coef."
@@ -990,6 +996,7 @@ msgstr "Sociétés"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__company_id
@@ -1048,6 +1055,7 @@ msgstr "Créez d'abord un journal de caisse ou de banque."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__create_uid
@@ -1080,6 +1088,7 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__create_date
@@ -1109,6 +1118,18 @@ msgstr "Créé le"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__tracking_token
 msgid "Crew Link Token"
 msgstr "Jeton du lien de l'équipage"
+
+#. module: algharb_school_ma
+#: model:ir.actions.act_window,name:algharb_school_ma.action_school_bus_device
+#: model:ir.ui.menu,name:algharb_school_ma.menu_school_bus_device
+msgid "Crew Phones"
+msgstr "Téléphones de l'équipage"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/tracking.py:0
+msgid "Crew phone"
+msgstr "Téléphone de l'équipage"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__currency_id
@@ -1214,6 +1235,7 @@ msgstr "Remise sur la scolarité, ex. 50."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__display_name
@@ -1626,6 +1648,7 @@ msgstr "Les heures par semaine"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__id
@@ -1714,6 +1737,11 @@ msgid "Justified"
 msgstr "Justifié"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__key_hash
+msgid "Key Hash"
+msgstr "Empreinte de la clé"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__kind
 msgid "Kind"
 msgstr "Type"
@@ -1740,12 +1768,23 @@ msgid "Last School Fee Reminder"
 msgstr "Dernière relance des frais de scolarité"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__last_seen
+msgid "Last Seen"
+msgstr "Vu le"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__last_seq
+msgid "Last Seq"
+msgstr "Dernier numéro de position"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__write_uid
@@ -1778,6 +1817,7 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_assignment__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__write_date
@@ -2103,6 +2143,11 @@ msgid "Next Year's Level"
 msgstr "Niveau de l'année prochaine"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__stalled
+msgid "No Longer Sending"
+msgstr "N'envoie plus"
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission_api.py:0
 #: code:addons/algharb_school_ma/models/charge.py:0
@@ -2271,6 +2316,21 @@ msgid "Paid"
 msgstr "Payé"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_bus_device__state__paired
+msgid "Paired"
+msgstr "Associé"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__paired_at
+msgid "Paired At"
+msgstr "Associé le"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__pairing_hash
+msgid "Pairing Hash"
+msgstr "Empreinte du code d'association"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__guardian_name
 msgid "Parent or Guardian"
 msgstr "Parent ou tuteur"
@@ -2301,6 +2361,8 @@ msgstr "Au repas"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__guardian_phone
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__device_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__phone
 msgid "Phone"
 msgstr "Téléphone"
@@ -2531,6 +2593,16 @@ msgid "Results of the Year"
 msgstr "Résultats de l'année"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_bus_device__state__revoked
+msgid "Revoked"
+msgstr "Révoqué"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__revoked_at
+msgid "Revoked At"
+msgstr "Révoqué le"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__roll_id
 msgid "Roll"
 msgstr "Appel"
@@ -2613,6 +2685,11 @@ msgstr "Bus scolaire"
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_boarding
 msgid "School Bus Boarding"
 msgstr "Montée dans le bus scolaire"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_bus_device
+msgid "School Bus Crew Phone"
+msgstr "Téléphone de l'équipage du bus scolaire"
 
 #. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_run_point
@@ -2727,6 +2804,11 @@ msgid ""
 msgstr ""
 "École : terminer les trajets oubliés et effacer les positions de plus d'une "
 "semaine"
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.cron_school_bus_stalled_ir_actions_server
+msgid "School: flag running bus trips whose phone stopped sending"
+msgstr "École : signaler les trajets en cours dont le téléphone n'envoie plus"
 
 #. module: algharb_school_ma
 #: model:ir.actions.server,name:algharb_school_ma.cron_school_start_years_ir_actions_server
@@ -2852,6 +2934,7 @@ msgstr "Relevé - %s.pdf"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__state
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__state
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__state
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__state
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_application_search
@@ -2901,6 +2984,11 @@ msgstr "Matières"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__specialty
 msgid "Subjects Taught"
 msgstr "Matières enseignées"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_bus_device__platform
+msgid "System"
+msgstr "Système"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__user_id
@@ -3362,6 +3450,15 @@ msgid "The trip %s must end after it starts."
 msgstr "Le trajet %s doit finir après son départ."
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_run__stalled
+msgid ""
+"The trip is running but the crew's phone has sent nothing for several "
+"minutes (screen locked, no signal, battery)."
+msgstr ""
+"Le trajet est en cours mais le téléphone de l'équipage n'envoie plus rien "
+"depuis plusieurs minutes (écran verrouillé, pas de réseau, batterie)."
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/diary_api.py:0
 msgid "The week"
@@ -3409,6 +3506,15 @@ msgid ""
 msgstr ""
 "Ce certificat est délivré à la demande de l'intéressé(e) pour servir et "
 "valoir ce que de droit."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/tracking.py:0
+msgid ""
+"This code has expired: show a new one from the school's transport page."
+msgstr ""
+"Ce code a expiré : affichez-en un nouveau depuis la page transport de "
+"l'école."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -3592,6 +3698,12 @@ msgid "Too many applications are already open for this phone number."
 msgstr "Trop de demandes sont déjà ouvertes pour ce numéro."
 
 #. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/tracking.py:0
+msgid "Too many positions at once."
+msgstr "Trop de positions à la fois."
+
+#. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_charge_list
 msgid "Total"
 msgstr "Total"
@@ -3697,6 +3809,11 @@ msgstr "Très bien"
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_application_search
 msgid "Waiting List"
 msgstr "Liste d'attente"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_bus_device__state__pending
+msgid "Waiting for the Phone"
+msgstr "En attente du téléphone"
 
 #. module: algharb_school_ma
 #. odoo-python

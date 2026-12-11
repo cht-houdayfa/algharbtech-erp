@@ -95,3 +95,54 @@ class TestBusTracking(TransactionCase):
         with freeze_time("2095-10-20 06:00:00"):  # positions are forgotten after a week
             self.Run._algharb_cron_tracking()
             self.assertEqual((len(record.point_ids), record.position_at), (0, False))
+
+    def test_paired_phone_batches_and_stall(self):
+        S, Run = self.S, self.Run
+        with freeze_time("2095-10-07 06:00:00"):
+            pairing = S.algharb_school_bus_pair(self.bus["id"])
+            self.assertEqual(pairing["minutes"], 15)
+            with self.assertRaises(UserError):
+                Run._algharb_crew_pair("y" * 24)
+            paired = Run._algharb_crew_pair(pairing["code"], "Redmi 12", "android")
+            key = paired["key"]
+            self.assertTrue(key.startswith("dv"))
+            self.assertEqual(paired["bus"]["name"], "Bus G")
+            with self.assertRaises(UserError):  # the code works once
+                Run._algharb_crew_pair(pairing["code"])
+            device = self.env["algharb.school.bus.device"].browse(paired["device_id"])
+            self.assertNotEqual(device.sudo().key_hash, key)  # only a fingerprint is stored
+            self.assertEqual([(d["name"], d["state"]) for d in S.algharb_school_bus_devices()], [("Redmi 12", "paired")])
+            run = Run._algharb_crew_start(key, self.to_school)
+            self.assertEqual(run["device"], "Redmi 12")
+        # Positions kept by the phone while offline, sent together; sending them again counts nothing twice.
+        with freeze_time("2095-10-07 06:05:00"):
+            import datetime as dt
+            t0 = (dt.datetime(2095, 10, 7, 6, 1) - dt.datetime(1970, 1, 1)).total_seconds()
+            points = [{"seq": i + 1, "at": t0 + 20 * i, "lat": 33.5890 + 0.001 * i, "lon": -7.6320, "accuracy": 12,
+                       "speed": 9} for i in range(10)]
+            reply = Run._algharb_crew_positions(key, run["id"], points)
+            self.assertEqual((reply["accepted"], reply["last_seq"]), (10, 10))
+            record = Run.browse(run["id"])
+            self.assertEqual(len(record.point_ids), 10)
+            self.assertAlmostEqual(record.latitude, 33.5980)
+            again = Run._algharb_crew_positions(key, run["id"], points)
+            self.assertEqual((again["accepted"], len(record.point_ids)), (0, 10))
+            # A position from before the trip started, or a broken one, is ignored.
+            late = Run._algharb_crew_positions(key, run["id"], [
+                {"seq": 11, "at": t0 - 3600, "lat": 33.6, "lon": -7.6}, {"seq": 12, "at": "x", "lat": 1, "lon": 1}])
+            self.assertEqual(late["accepted"], 0)
+            with self.assertRaises(UserError):
+                Run._algharb_crew_positions(key, run["id"], points * 30)
+        # Silent for more than 5 minutes: flagged for the office, cleared as soon as it sends again.
+        with freeze_time("2095-10-07 06:12:00"):
+            Run._algharb_cron_stalled()
+            self.assertTrue(record.stalled)
+            self.assertTrue(S.algharb_school_live()["runs"][0]["stalled"])
+            Run._algharb_crew_ping(key, run["id"], 33.60, -7.63, 10)
+            self.assertFalse(record.stalled)
+        # Revoked: the phone's key no longer works, the shareable link still does.
+        S.algharb_school_bus_device_revoke(device.id)
+        with self.assertRaises(UserError):
+            Run._algharb_crew_ping(key, run["id"], 33.60, -7.63, 10)
+        self.assertIsNone(Run._algharb_crew_info(key))
+        self.assertEqual(S.algharb_school_bus_devices()[0]["state"], "revoked")

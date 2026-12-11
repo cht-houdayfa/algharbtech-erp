@@ -3043,7 +3043,8 @@
       "canteenPupil": "The pupil's canteen plan is saved.",
       "canteenSettings": "The canteen prices are saved.",
       "tripOff": "The pupil is off that trip; the other one is kept.",
-      "busLink": "A new link is made: send it to the crew. The old link no longer works."
+      "busLink": "A new link is made: send it to the crew. The old link no longer works.",
+      "busPhoneRevoked": "The phone is revoked: it can no longer send the bus's position."
     },
     "fees": {
       "registration": "Registration",
@@ -4113,6 +4114,32 @@
     "atStop": "The bus is at your stop.",
     "nearStop": "Approaching: {d} from your stop.",
     "onTheWay": "On the way: {d} from your stop.",
-    "callDriver": "Call the driver"
+    "callDriver": "Call the driver",
+    "stalled": "Not sending",
+    "stalledTitle": "A bus on a trip has stopped sending its position",
+    "stalledSince": "last position {age}",
+    "phonesTitle": "Crew phones",
+    "phonesHelp": "Pair the driver's or attendant's phone with its bus: the phone scans the QR code once, then gets its own key that you can revoke here at any time (lost or changed phone). With the crew app, the position keeps being sent with the screen off.",
+    "noPhones": "No phone paired yet.",
+    "pair": "Pair a phone",
+    "pairAgain": "New QR code",
+    "pairQr": "QR code to pair a crew phone",
+    "pairStep1": "On the crew phone, open the crew app (or the camera).",
+    "pairStep2": "Scan this QR code.",
+    "pairStep3": "The phone appears in the list once paired.",
+    "pairValid": "Valid {n} minutes, for one phone.",
+    "phonePaired": "Paired",
+    "phoneRevoked": "Revoked",
+    "phoneSeen": "last seen",
+    "revoke": "Revoke",
+    "revokeConfirm": "Revoke this phone? It will no longer be able to send the bus's position.",
+    "pairTitle": "Pair this phone with the bus",
+    "pairIntro": "This code from the school pairs the driver's or attendant's phone with its bus. It can be used once, for a few minutes.",
+    "pairUseHere": "Use this phone for the bus",
+    "pairWorking": "Pairing…",
+    "pairExpired": "This code has expired: ask the school for a new QR code.",
+    "pairAppHint": "In the browser, keep the page open with the screen on during trips. The crew app keeps sending with the screen off.",
+    "pairBrowser": "Browser",
+    "pairOrSend": "Or send this link to the phone (WhatsApp, SMS), valid the same time:"
   }
 }
