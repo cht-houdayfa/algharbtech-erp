@@ -37,3 +37,5 @@ access_school_subject_teacher,algharb.school.subject teacher,model_algharb_schoo
 access_school_roll_teacher,algharb.school.roll teacher,model_algharb_school_roll,group_school_teacher,1,1,1,1
 access_school_absence_teacher,algharb.school.absence teacher,model_algharb_school_absence,group_school_teacher,1,1,1,1
 access_school_grade_teacher,algharb.school.grade teacher,model_algharb_school_grade,group_school_teacher,1,1,1,1
+access_school_application_user,algharb.school.application user,model_algharb_school_application,group_school_user,1,1,1,0
+access_school_application_manager,algharb.school.application manager,model_algharb_school_application,group_school_manager,1,1,1,1

@@ -78,3 +78,13 @@ export function formatHours(hours: number): string {
   const m = minutes % 60;
   return `\u2066${m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`}\u2069`;
 }
+
+/** Badge colour of an admission application's status. */
+export const ADMISSION_TONES = { new: "brand", review: "brand", waitlist: "warning", accepted: "success", refused: "danger", cancelled: "neutral" } as const;
+export const ADMISSION_FILTERS = ["open", "waitlist", "accepted", "refused", "cancelled", "all"] as const;
+export type AdmissionFilter = (typeof ADMISSION_FILTERS)[number];
+
+/** The list's filter from `?state=`: applications still to decide by default. */
+export function admissionFilter(value: unknown): AdmissionFilter {
+  return (ADMISSION_FILTERS as readonly string[]).includes(String(value)) ? (value as AdmissionFilter) : "open";
+}

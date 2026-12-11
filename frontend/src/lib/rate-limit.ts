@@ -68,3 +68,21 @@ export function takePayLinkSlot(db: string, now = Date.now(), limit = 2, windowM
   payLinks.set(db, [...list, now]);
   return true;
 }
+
+// Public school admission forms: a few applications per visitor and hour (siblings), and a ceiling per
+// school database, so a robot cannot flood the office's list.
+export const ADMISSION_LIMITS = { ip: 5, school: 60, windowMs: 60 * 60 * 1000 } as const;
+const admissions = new Map<string, number[]>();
+
+/** Reserves an application slot for a school (database) and visitor; false when the limit is reached. */
+export function takeAdmissionSlot(school: string, ip: string | null, now = Date.now()): boolean {
+  const slots = [[`school:${school}`, ADMISSION_LIMITS.school], ...(ip ? [[`ip:${ip}`, ADMISSION_LIMITS.ip] as const] : [])] as const;
+  const lists = slots.map(([key]) => (admissions.get(key) ?? []).filter((t) => now - t < ADMISSION_LIMITS.windowMs));
+  if (slots.some(([, limit], i) => lists[i].length >= limit)) return false;
+  slots.forEach(([key], i) => admissions.set(key, [...lists[i], now]));
+  return true;
+}
+
+export function resetAdmissionLimits() {
+  admissions.clear();
+}

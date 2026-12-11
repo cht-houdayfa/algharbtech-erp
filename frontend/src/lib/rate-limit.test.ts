@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { LIMITS, lockedFor, recordFailure, recordSuccess, resetRateLimits, resetSignupLimits, SIGNUP_LIMITS, takePayLinkSlot, takeSignupSlot } from "./rate-limit";
+import { ADMISSION_LIMITS, LIMITS, lockedFor, recordFailure, recordSuccess, resetAdmissionLimits, resetRateLimits, resetSignupLimits, SIGNUP_LIMITS, takeAdmissionSlot, takePayLinkSlot, takeSignupSlot } from "./rate-limit";
 
 const T0 = 1_800_000_000_000;
 
@@ -56,5 +56,22 @@ describe("payment link limit", () => {
     expect(takePayLinkSlot("souk", T0 + 2)).toBe(false);
     expect(takePayLinkSlot("other", T0 + 2)).toBe(true);
     expect(takePayLinkSlot("souk", T0 + 60 * 60 * 1000 + 1)).toBe(true);
+  });
+});
+
+describe("admission form limit", () => {
+  beforeEach(resetAdmissionLimits);
+
+  it("allows a few applications per visitor and a ceiling per school", () => {
+    for (let i = 0; i < ADMISSION_LIMITS.ip; i++) expect(takeAdmissionSlot("alamal", "10.0.0.1", T0 + i)).toBe(true);
+    expect(takeAdmissionSlot("alamal", "10.0.0.1", T0 + 10)).toBe(false);
+    expect(takeAdmissionSlot("alamal", "10.0.0.2", T0 + 10)).toBe(true);
+    expect(takeAdmissionSlot("alamal", "10.0.0.1", T0 + ADMISSION_LIMITS.windowMs + 10)).toBe(true);
+  });
+
+  it("caps each school separately", () => {
+    for (let i = 0; i < ADMISSION_LIMITS.school; i++) expect(takeAdmissionSlot("alamal", null, T0 + i)).toBe(true);
+    expect(takeAdmissionSlot("alamal", "10.9.9.9", T0 + 100)).toBe(false);
+    expect(takeAdmissionSlot("other", "10.9.9.9", T0 + 100)).toBe(true);
   });
 });

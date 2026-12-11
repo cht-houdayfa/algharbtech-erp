@@ -194,3 +194,27 @@ def clashes(lesson, others):
     """The lessons among others that overlap lesson on the same weekday; each is (weekday, start, end, ...)."""
     day, start, end = lesson[:3]
     return [o for o in others if o[0] == day and overlaps(start, end, o[1], o[2])]
+
+
+# ---------------------------------------------------------------------- admissions
+
+def normalize_phone(value):
+    """A family's phone: Moroccan numbers as '06 12 34 56 78' (from 06…, +212 6…, 00212 6…),
+    other international numbers kept as '+<digits>'; None when it is not a phone number."""
+    raw = re.sub(r"[\s.\-()/]", "", str(value or ""))
+    if raw.startswith("00"):
+        raw = "+" + raw[2:]
+    if raw.startswith("+212"):
+        raw = "0" + raw[4:]
+    if re.fullmatch(r"0[5-7]\d{8}", raw):
+        return " ".join([raw[:2]] + [raw[i:i + 2] for i in range(2, 10, 2)])
+    if re.fullmatch(r"\+[1-9]\d{7,14}", raw):
+        return raw
+    return None
+
+
+def age_on(birth, on):
+    """Whole years of age on a date (e.g. the 1st of September of the school year)."""
+    if not birth or not on:
+        return None
+    return on.year - birth.year - ((on.month, on.day) < (birth.month, birth.day))

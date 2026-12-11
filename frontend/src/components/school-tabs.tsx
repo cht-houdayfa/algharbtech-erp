@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-const TABS = [["overview", "/school"], ["students", "/school/students"], ["attendance", "/school/attendance"], ["grades", "/school/grades"], ["timetable", "/school/timetable"], ["teachers", "/school/teachers"], ["yearEnd", "/school/year-end"], ["classes", "/school/classes"], ["billing", "/school/billing"], ["families", "/school/families"]] as const;
+const TABS = [["overview", "/school"], ["admissions", "/school/admissions"], ["students", "/school/students"], ["attendance", "/school/attendance"], ["grades", "/school/grades"], ["timetable", "/school/timetable"], ["teachers", "/school/teachers"], ["yearEnd", "/school/year-end"], ["classes", "/school/classes"], ["billing", "/school/billing"], ["families", "/school/families"]] as const;
 
 /** Sub-navigation of the School area. */
 export function SchoolTabs({ dict, locale, active }: { dict: Dictionary; locale: Locale; active: (typeof TABS)[number][0] }) {

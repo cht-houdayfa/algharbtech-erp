@@ -18,6 +18,11 @@
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 
+    <record id="rule_school_application_company" model="ir.rule">
+        <field name="name">Admission applications: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_application"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_school_year_company" model="ir.rule">
         <field name="name">School years: multi-company</field>
         <field name="model_id" ref="model_algharb_school_year"/>

@@ -704,3 +704,59 @@ export async function deleteLesson(_prev: SchoolFormState, form: FormData): Prom
   }
   redirect(backTo(form, lang, "/school/timetable", "lessonRemoved"));
 }
+
+// ------------------------------------------------------------------ online admissions
+
+export async function saveAdmissionSettings(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { year_id: text(form, "year_id", 9), note: text(form, "note", 2000) };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_admission_settings_save", { vals: { year_id: id(values.year_id) ?? false, note: values.note } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/admissions?done=admissionSettings`);
+}
+
+const ADMISSION_ACTIONS = ["review", "waitlist", "refuse", "cancel", "reopen"] as const;
+
+export async function decideAdmission(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const app = id(form.get("application"));
+  const action = String(form.get("action") ?? "");
+  if (!lang || !app || !(ADMISSION_ACTIONS as readonly string[]).includes(action)) return { error: "generic" };
+  const values = { reason: text(form, "reason", 1000) };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_admission_action", { application_id: app, action, reason: values.reason || false }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/admissions/${app}?done=admission${action[0].toUpperCase()}${action.slice(1)}`);
+}
+
+export async function acceptAdmission(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const app = id(form.get("application"));
+  if (!lang || !app) return { error: "generic" };
+  const values = { class_id: text(form, "class_id", 9), family: text(form, "family", 9), bill: form.get("bill") === "1" ? "1" : "",
+    invoice_date: text(form, "invoice_date", 10) };
+  const cls = id(values.class_id);
+  if (!cls) return { error: "classChoice", values };
+  if (!isDate(values.invoice_date)) return { error: "date", values };
+  const family = values.family === "new" ? "new" : id(values.family) ?? "auto";
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_admission_accept", {
+      application_id: app, class_id: cls, family, bill: values.bill === "1", invoice_date: values.invoice_date || false,
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/admissions/${app}?done=admissionAccepted`);
+}

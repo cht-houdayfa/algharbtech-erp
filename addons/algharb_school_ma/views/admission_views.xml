@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_application_list" model="ir.ui.view">
+        <field name="name">algharb.school.application.list</field>
+        <field name="model">algharb.school.application</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('refused', 'cancelled')" decoration-success="state == 'accepted'"
+                  decoration-warning="state == 'waitlist'">
+                <field name="name"/>
+                <field name="create_date" string="Received" widget="date"/>
+                <field name="child_name"/>
+                <field name="birth_date"/>
+                <field name="level_id"/>
+                <field name="year_id" optional="hide"/>
+                <field name="guardian_name"/>
+                <field name="guardian_phone"/>
+                <field name="source" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_application_form" model="ir.ui.view">
+        <field name="name">algharb.school.application.form</field>
+        <field name="model">algharb.school.application</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="new,review,accepted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Child">
+                            <field name="child_name"/>
+                            <field name="child_name_latin"/>
+                            <field name="birth_date"/>
+                            <field name="gender"/>
+                            <field name="massar_code"/>
+                            <field name="previous_school"/>
+                            <field name="transport"/>
+                            <field name="canteen"/>
+                        </group>
+                        <group string="Family">
+                            <field name="guardian_name"/>
+                            <field name="guardian_phone"/>
+                            <field name="guardian_email"/>
+                            <field name="guardian_lang"/>
+                            <field name="city"/>
+                            <field name="family_id"/>
+                        </group>
+                        <group string="Application">
+                            <field name="year_id"/>
+                            <field name="level_id"/>
+                            <field name="source"/>
+                            <field name="decided_on"/>
+                            <field name="student_id"/>
+                            <field name="class_id"/>
+                            <field name="invoice_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="needs"/>
+                        <field name="message"/>
+                        <field name="internal_note"/>
+                        <field name="refusal_reason"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_application_search" model="ir.ui.view">
+        <field name="name">algharb.school.application.search</field>
+        <field name="model">algharb.school.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="child_name"/>
+                <field name="guardian_name"/>
+                <field name="guardian_phone"/>
+                <field name="name"/>
+                <filter name="open" string="To Decide" domain="[('state', 'in', ('new', 'review', 'waitlist'))]"/>
+                <filter name="waitlist" string="Waiting List" domain="[('state', '=', 'waitlist')]"/>
+                <group>
+                    <filter name="by_level" string="Level" context="{'group_by': 'level_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_application" model="ir.actions.act_window">
+        <field name="name">Admission Applications</field>
+        <field name="res_model">algharb.school.application</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <menuitem id="menu_school_applications" name="Admissions" parent="menu_school_root" action="action_school_application" sequence="5"/>
+</odoo>
