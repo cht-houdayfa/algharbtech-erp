@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
+import { InstallButton } from "./pwa";
 import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 const navItems = ["dashboard", "crm", "sales", "pos", "invoices", "collection", "purchases", "approvals", "inventory", "manufacturing", "projects", "school", "import", "accounting", "payroll", "subscription", "settings"] as const;
+// The phone's bottom bar: the most used screens, the rest under "More".
+const quick = [["dashboard", "🏠"], ["sales", "💼"], ["invoices", "🧾"], ["school", "🏫"]] as const;
 const hrefs: Partial<Record<(typeof navItems)[number], string>> = {
   dashboard: "", crm: "/crm", invoices: "/invoices", collection: "/collection", sales: "/sales", pos: "/pos", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", manufacturing: "/manufacturing", projects: "/projects", school: "/school", import: "/import", accounting: "/bank", payroll: "/payroll", subscription: "/subscription", settings: "/settings",
 };
@@ -38,12 +41,14 @@ export function Shell({ locale, dict, active, path, children }: {
         </Link>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-4 border-b border-sand-200 bg-white px-6 py-3">
-          <input aria-label={dict.app.search} placeholder={dict.app.search} className="w-full max-w-sm rounded-xl bg-sand-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-          <nav aria-label={dict.app.language} className="ms-auto flex gap-1 rounded-xl bg-sand-100 p-1 text-sm">
+        <header className="flex items-center gap-2 border-b border-sand-200 bg-white px-3 py-2 sm:gap-4 sm:px-6 sm:py-3">
+          <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-500 font-bold text-white lg:hidden">غ</div>
+          <input aria-label={dict.app.search} placeholder={dict.app.search} className="hidden w-full max-w-sm rounded-xl bg-sand-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 sm:block" />
+          <InstallButton t={dict.pwa} className="text-brand-700 hover:bg-brand-50" />
+          <nav aria-label={dict.app.language} className="ms-auto flex gap-1 rounded-xl bg-sand-100 p-1 text-xs sm:text-sm">
             {locales.map((l) => (
               <Link key={l} href={`/${l}${path}`} hrefLang={l} lang={l}
-                className={`rounded-lg px-3 py-1 ${l === locale ? "bg-white font-semibold shadow-sm" : "text-ink-500 hover:text-ink-900"}`}>
+                className={`rounded-lg px-2 py-1 sm:px-3 ${l === locale ? "bg-white font-semibold shadow-sm" : "text-ink-500 hover:text-ink-900"}`}>
                 {localeMeta[l].label}
               </Link>
             ))}
@@ -52,8 +57,42 @@ export function Shell({ locale, dict, active, path, children }: {
             <UserMenu locale={locale} dict={dict} />
           </Suspense>
         </header>
-        <main className="flex-1 p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8">{children}</main>
       </div>
+      <nav aria-label={dict.nav.menu} className="fixed inset-x-0 bottom-0 z-40 border-t border-sand-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <ul className="grid grid-cols-5 text-[11px]">
+          {quick.map(([key, icon]) => (
+            <li key={key}>
+              <Link href={`/${locale}${hrefs[key]}`} aria-current={active === key ? "page" : undefined}
+                className={`flex flex-col items-center gap-0.5 px-1 py-2 ${active === key ? "font-semibold text-brand-700" : "text-ink-500"}`}>
+                <span aria-hidden className="text-lg leading-none">{icon}</span>
+                <span className="truncate">{dict.nav[key]}</span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <details className="group">
+              <summary className={`flex cursor-pointer list-none flex-col items-center gap-0.5 px-1 py-2 ${quick.some(([k]) => k === active) ? "text-ink-500" : "font-semibold text-brand-700"}`}>
+                <span aria-hidden className="text-lg leading-none">☰</span>
+                <span>{dict.nav.more}</span>
+              </summary>
+              <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] max-h-[70vh] overflow-y-auto rounded-t-2xl border-t border-sand-200 bg-white p-3 shadow-lg">
+                <div className="grid grid-cols-2 gap-1 text-sm sm:grid-cols-3">
+                  {navItems.map((key) => {
+                    const href = hrefs[key];
+                    return href === undefined ? null : (
+                      <Link key={key} href={`/${locale}${href}`}
+                        className={`rounded-xl px-3 py-2.5 ${active === key ? "bg-brand-50 font-semibold text-brand-700" : "hover:bg-sand-100"}`}>
+                        {dict.nav[key]}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </nav>
     </div>
   );
 }

@@ -26,7 +26,9 @@
     "pos": "Point of sale",
     "manufacturing": "Manufacturing",
     "projects": "Projects",
-    "school": "School"
+    "school": "School",
+    "more": "More",
+    "menu": "Main menu"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -4151,5 +4153,15 @@
     "remove": "Remove",
     "deleteConfirm": "Remove this person from the bus crew? Their account is closed.",
     "edit": "Edit"
+  },
+  "pwa": {
+    "name": "Algharb ERP",
+    "shortName": "Algharb",
+    "description": "Management for Moroccan companies and schools, in Arabic, French and English.",
+    "offline": "No internet connection: what you do will be sent when it comes back.",
+    "install": "Install the app",
+    "iosTitle": "Install the app on your iPhone",
+    "iosSteps": "Open this page in Safari.|Tap the Share button (square with an arrow).|Choose \"Add to Home Screen\", then \"Add\".",
+    "close": "Close"
   }
 }

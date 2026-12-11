@@ -33,7 +33,8 @@ export async function getStockAlerts(locale: Locale, key: string | null): Promis
   try {
     return await odoo<StockAlerts>(key, "stock.warehouse", "algharb_stock_alerts", { limit: 3 }, locale);
   } catch (e) {
-    if (e instanceof OdooError && e.status === 403) return null;
+    // 403: no stock rights; 404: stock is not installed (a school-only company, say)
+    if (e instanceof OdooError && (e.status === 403 || e.status === 404)) return null;
     throw e;
   }
 }

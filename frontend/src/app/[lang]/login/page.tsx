@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InstallButton, SignedOutCleanup } from "@/components/pwa";
 import { Suspense } from "react";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
@@ -57,6 +58,7 @@ async function LoginCard({ dict, locale, searchParams }: {
         : null;
   return (
     <>
+      {query.out && <SignedOutCleanup />}
       {chooseCompany ? (
         <>
           <h1 className="text-2xl font-bold">{dict.saas.company.title}</h1>
@@ -70,6 +72,7 @@ async function LoginCard({ dict, locale, searchParams }: {
           {notice && <p role="status" className={`mb-5 rounded-xl px-3 py-2 text-sm ${notice.tone}`}>{notice.text}</p>}
           {status?.state === "suspended" && signupConfigured() && <PayLink t={dict.saas.payLink} />}
           <LoginForm t={dict.login} locale={locale} defaultLogin={typeof query.login === "string" ? query.login.slice(0, 200) : undefined} />
+          <div className="mt-4 flex justify-center"><InstallButton t={dict.pwa} className="text-brand-700 hover:bg-brand-50" /></div>
         </>
       )}
       {signupConfigured() && (

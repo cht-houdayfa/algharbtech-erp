@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InstallButton } from "./pwa";
 import { Suspense, type ReactNode } from "react";
 import { logout } from "@/app/auth-actions";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
@@ -30,6 +31,7 @@ export function TeacherShell({ locale, dict, active, path, children }: {
               </Link>
             ))}
           </nav>
+          <InstallButton t={dict.pwa} className="text-brand-700 hover:bg-brand-50" />
           <Suspense><SignOut locale={locale} label={dict.app.logout} /></Suspense>
         </div>
         <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 text-sm">

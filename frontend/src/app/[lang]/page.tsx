@@ -92,7 +92,7 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
         ))}
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">{d.recentInvoices}</h2>
