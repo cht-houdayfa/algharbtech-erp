@@ -2869,7 +2869,8 @@
       "timetable": "Emploi du temps",
       "teachers": "Enseignants",
       "diary": "Cahier de textes",
-      "messages": "Communication"
+      "messages": "Communication",
+      "dashboard": "Tableau de bord"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3562,6 +3563,38 @@
       "backToInbox": "← Tous les messages",
       "familyFile": "Fiche famille",
       "office": "L'administration"
+    },
+    "dashboard": {
+      "title": "Tableau de bord du directeur",
+      "pupils": "Élèves",
+      "fill": "Taux de remplissage {p} %",
+      "families": "{n} familles",
+      "collection": "Taux de recouvrement",
+      "overdue": "Impayés échus",
+      "receivable": "Total dû",
+      "absence": "Taux d'absence (30 jours)",
+      "unjustified": "{n} non justifiée(s)",
+      "average": "Moyenne générale",
+      "passRate": "Taux de réussite",
+      "below": "{n} sous la moyenne",
+      "diary": "Cahier de textes cette semaine",
+      "homework": "{n} devoir(s) donné(s)",
+      "rollsToday": "Appels faits aujourd'hui (classes)",
+      "rollToday": "Appel du jour",
+      "missing": "Non fait",
+      "inbox": "Messages · candidatures",
+      "inboxSub": "{m} message(s) non lu(s), {a} candidature(s) en cours",
+      "feesTitle": "Frais facturés et encaissés par mois",
+      "billed": "Facturé",
+      "collected": "Encaissé",
+      "noFees": "Aucun frais facturé cette année pour l'instant.",
+      "classesTitle": "Classes",
+      "window": "Absences du {start} au {end}, notes du dernier semestre, cahier de textes du lundi à aujourd'hui.",
+      "lateFamilies": "Familles les plus en retard",
+      "atRisk": "Élèves sous la moyenne",
+      "atRiskHelp": "Moyenne inférieure à {avg} au {term}",
+      "absentees": "Les plus absents (30 jours)",
+      "none": "Rien à signaler."
     }
   },
   "parent": {

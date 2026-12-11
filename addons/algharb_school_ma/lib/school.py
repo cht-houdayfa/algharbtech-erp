@@ -218,3 +218,18 @@ def age_on(birth, on):
     if not birth or not on:
         return None
     return on.year - birth.year - ((on.month, on.day) < (birth.month, birth.day))
+
+
+def rate(part, whole, digits=1):
+    """part / whole as a percentage, rounded; None when there is nothing to measure."""
+    if not whole:
+        return None
+    return round(100.0 * float(part) / float(whole), digits)
+
+
+def paid_share(total, residual):
+    """The share (0..1) of an invoice already paid, from its total and what is still due."""
+    total, residual = float(total or 0), float(residual or 0)
+    if total <= 0:
+        return 1.0
+    return min(1.0, max(0.0, (total - residual) / total))

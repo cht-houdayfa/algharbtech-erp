@@ -186,3 +186,25 @@ export const getAnnouncements = (locale: Locale, key: string) => odoo<Announceme
 export const getInbox = (locale: Locale, key: string, search = "") => odoo<Inbox>(key, M, "algharb_school_inbox", { search: search || false }, locale);
 export const getConversation = (locale: Locale, key: string, partnerId: number) =>
   odoo<Conversation>(key, M, "algharb_school_conversation", { partner_id: partnerId }, locale);
+
+export type DashboardClass = {
+  id: number; name: string; level_name: string; teacher: string; students: number; capacity: number;
+  billed: number; due: number; overdue: number; collection_rate: number | null;
+  rolls: number; absent: number; unjustified: number; late: number; absence_rate: number | null; roll_today: boolean;
+  average: number | null; pass_rate: number | null; below: number; marked: number; diary_covered: number; diary_planned: number;
+};
+export type Dashboard = {
+  year: Year | null; currency: string; today?: string; pass_average?: number; term?: Term; window?: { start: string; end: string };
+  kpis?: {
+    students: number; capacity: number; families: number; billed: number; collected: number; collection_rate: number | null;
+    receivable: number; overdue: number; absence_rate: number | null; unjustified: number; average: number | null;
+    pass_rate: number | null; below: number; diary_rate: number | null; homework: number; rolls_today: number; classes: number;
+    admissions: number; unread: number;
+  };
+  months?: { month: string; billed: number; collected: number }[];
+  classes?: DashboardClass[];
+  late_families?: { id: number; name: string; overdue: number; children: number }[];
+  at_risk?: { id: number; name: string; class_name: string; average: number }[];
+  absentees?: { id: number; name: string; class_name: string; absent: number; unjustified: number; late: number }[];
+};
+export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);

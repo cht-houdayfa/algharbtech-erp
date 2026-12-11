@@ -2869,7 +2869,8 @@
       "timetable": "Timetable",
       "teachers": "Teachers",
       "diary": "Class diary",
-      "messages": "Communication"
+      "messages": "Communication",
+      "dashboard": "Dashboard"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3562,6 +3563,38 @@
       "backToInbox": "← All messages",
       "familyFile": "Family file",
       "office": "The office"
+    },
+    "dashboard": {
+      "title": "Director's dashboard",
+      "pupils": "Pupils",
+      "fill": "{p}% of seats filled",
+      "families": "{n} families",
+      "collection": "Collection rate",
+      "overdue": "Overdue",
+      "receivable": "Total due",
+      "absence": "Absence rate (30 days)",
+      "unjustified": "{n} unjustified",
+      "average": "Average",
+      "passRate": "Pass rate",
+      "below": "{n} below the pass mark",
+      "diary": "Class diary this week",
+      "homework": "{n} homework set",
+      "rollsToday": "Rolls taken today (classes)",
+      "rollToday": "Today's roll",
+      "missing": "Not taken",
+      "inbox": "Messages · applications",
+      "inboxSub": "{m} unread message(s), {a} open application(s)",
+      "feesTitle": "Fees billed and collected by month",
+      "billed": "Billed",
+      "collected": "Collected",
+      "noFees": "No fees billed this year yet.",
+      "classesTitle": "Classes",
+      "window": "Absences from {start} to {end}, marks of the latest term, class diary from Monday to today.",
+      "lateFamilies": "Families most overdue",
+      "atRisk": "Pupils below the pass mark",
+      "atRiskHelp": "Average below {avg} in {term}",
+      "absentees": "Most absent (30 days)",
+      "none": "Nothing to report."
     }
   },
   "parent": {
