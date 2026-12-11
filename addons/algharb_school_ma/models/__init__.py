@@ -12,3 +12,5 @@ from . import year_end
 from . import year_end_api
 from . import teachers
 from . import teachers_api
+from . import admission
+from . import admission_api

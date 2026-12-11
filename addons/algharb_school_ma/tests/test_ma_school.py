@@ -101,3 +101,20 @@ class TestTimetableHelpers(unittest.TestCase):
         week = [("0", 8, 9, "a"), ("0", 9, 10, "b"), ("1", 8, 10, "c")]
         self.assertEqual([c[3] for c in clashes(("0", 8.5, 9.5), week)], ["a", "b"])
         self.assertEqual(clashes(("2", 8, 9), week), [])
+
+
+class TestAdmissionHelpers(unittest.TestCase):
+    def test_phone(self):
+        from ..lib.school import normalize_phone
+        self.assertEqual(normalize_phone("0612345678"), "06 12 34 56 78")
+        self.assertEqual(normalize_phone("+212 6 12-34-56-78"), "06 12 34 56 78")
+        self.assertEqual(normalize_phone("00212522000000"), "05 22 00 00 00")
+        self.assertEqual(normalize_phone("+33 6 12 34 56 78"), "+33612345678")
+        for bad in ("", "12345", "0812345678", "abc", None, "+212 6 12"):
+            self.assertIsNone(normalize_phone(bad), bad)
+
+    def test_age(self):
+        from ..lib.school import age_on
+        self.assertEqual(age_on(date(2021, 9, 2), date(2027, 9, 1)), 5)
+        self.assertEqual(age_on(date(2021, 9, 1), date(2027, 9, 1)), 6)
+        self.assertIsNone(age_on(None, date(2027, 9, 1)))

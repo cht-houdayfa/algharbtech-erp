@@ -1,4 +1,5 @@
 from odoo import http
+from odoo.exceptions import UserError
 from odoo.http import request
 
 LANGS = {"ar": "ar_001", "fr": "fr_FR", "en": "en_US"}
@@ -65,3 +66,29 @@ class AlgharbSchoolDocuments(http.Controller):
         student.check_access("read")
         return _pdf("algharb_school_ma.action_report_school_certificate", student.ids,
                     f"{student.name} - certificate.pdf", _lang(student.guardian_id.lang))
+
+
+class AlgharbSchoolAdmission(http.Controller):
+    """The school's public admission form (frontend pages /admission): no login, rate limited by the frontend."""
+
+    @http.route("/algharb/school/admission/info", type="jsonrpc", auth="public", methods=["POST"])
+    def admission_info(self, lang=None, **kw):
+        env = request.env(context=dict(request.env.context, lang=LANGS.get(lang) or request.env.lang))
+        return env["algharb.school.application"].sudo()._algharb_public_info()
+
+    @http.route("/algharb/school/admission/apply", type="jsonrpc", auth="public", methods=["POST"])
+    def admission_apply(self, vals=None, link_base="", lang=None, **kw):
+        if not isinstance(vals, dict) or vals.get("website"):  # honeypot field filled: a robot
+            return {"ok": False, "error": "invalid"}
+        env = request.env(context=dict(request.env.context, lang=LANGS.get(lang) or request.env.lang))
+        try:
+            result = env["algharb.school.application"].sudo()._algharb_public_apply(vals, link_base, lang or "fr")
+        except UserError as e:
+            return {"ok": False, "error": "form", "message": str(e.args[0] if e.args else e)}
+        return {"ok": True, **result}
+
+    @http.route("/algharb/school/admission/status", type="jsonrpc", auth="public", methods=["POST"])
+    def admission_status(self, ref=None, token=None, lang=None, **kw):
+        env = request.env(context=dict(request.env.context, lang=LANGS.get(lang) or request.env.lang))
+        status = env["algharb.school.application"].sudo()._algharb_public_status(ref, token)
+        return {"ok": True, **status} if status else {"ok": False, "error": "invalid"}

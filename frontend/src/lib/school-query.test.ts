@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classFill, formatHours, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, paymentTone, shiftMonth, validMassar, weekdayName } from "./school-query";
+import { admissionFilter, classFill, formatHours, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, paymentTone, shiftMonth, validMassar, weekdayName } from "./school-query";
 
 describe("school helpers", () => {
   it("reads months", () => {
@@ -48,5 +48,14 @@ describe("timetable helpers", () => {
     expect(formatHours(2)).toBe("\u20662 h\u2069");
     expect(formatHours(1.5).slice(1, -1)).toBe("1 h 30");
     expect(formatHours(0.25).slice(1, -1)).toBe("0 h 15");
+  });
+});
+
+describe("admissionFilter", () => {
+  it("defaults to the applications still to decide", () => {
+    expect(admissionFilter(undefined)).toBe("open");
+    expect(admissionFilter("drop table")).toBe("open");
+    expect(admissionFilter("waitlist")).toBe("waitlist");
+    expect(admissionFilter("all")).toBe("all");
   });
 });

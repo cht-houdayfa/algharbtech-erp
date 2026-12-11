@@ -5,3 +5,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_school
     from . import test_year_end
     from . import test_teachers
+    from . import test_admission
