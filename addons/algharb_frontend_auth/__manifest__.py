@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Frontend Login",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.2.0",
     "summary": "Login for the Algharb web frontend: per-user short-lived keys, two-factor (TOTP)",
     "category": "Hidden/Tools",
     "author": "algharbtech.ma",

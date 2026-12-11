@@ -82,7 +82,7 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
                       <td className="py-2.5 ps-4 text-end">
                         <details className="text-start">
                           <summary className="cursor-pointer text-end text-xs font-semibold text-brand-700">{t.setup.edit}</summary>
-                          <div className="mt-3 w-[40rem] max-w-[80vw]"><ClassForm t={t} locale={locale} yearId={c.year_id} levels={activeLevels} cls={c} /></div>
+                          <div className="mt-3 w-[40rem] max-w-[80vw]"><ClassForm t={t} locale={locale} yearId={c.year_id} levels={activeLevels} cls={c} teachers={s.teachers} rooms={s.rooms} /></div>
                         </details>
                       </td>
                     )}
@@ -93,7 +93,7 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
           </table>
         )}
         {s.manager && year && activeLevels.length > 0 && (
-          <div className="rounded-xl bg-sand-50 p-4"><ClassForm t={t} locale={locale} yearId={year.id} levels={activeLevels} /></div>
+          <div className="rounded-xl bg-sand-50 p-4"><ClassForm t={t} locale={locale} yearId={year.id} levels={activeLevels} teachers={s.teachers} rooms={s.rooms} /></div>
         )}
         {s.manager && <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold text-brand-700">{t.setup.newYear}</summary><div className="mt-3"><YearForm t={t} locale={locale} /></div></details>}
       </Card>

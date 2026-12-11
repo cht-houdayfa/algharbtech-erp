@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classFill, monthStart, normalizeMassar, parseAmount, parsePercent, paymentTone, shiftMonth, validMassar } from "./school-query";
+import { classFill, formatHours, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, paymentTone, shiftMonth, validMassar, weekdayName } from "./school-query";
 
 describe("school helpers", () => {
   it("reads months", () => {
@@ -29,5 +29,24 @@ describe("school helpers", () => {
     expect(classFill(12, 0)).toEqual({ share: null, full: false });
     expect(paymentTone("partial")).toBe("warning");
     expect(paymentTone("in_payment")).toBe("success");
+  });
+});
+
+describe("timetable helpers", () => {
+  it("reads lesson hours", () => {
+    expect(parseTime("8:30")).toBe("08:30");
+    expect(parseTime("14h05")).toBe("14:05");
+    expect(parseTime(" 9.00 ")).toBe("09:00");
+    for (const bad of ["", "24:00", "8:60", "8", null]) expect(parseTime(bad)).toBeNull();
+  });
+  it("names the weekdays from Monday", () => {
+    expect(weekdayName("en", "0")).toBe("Monday");
+    expect(weekdayName("fr", 5)).toBe("samedi");
+    expect(weekdayName("ar", "4")).toBe("الجمعة");
+  });
+  it("formats hours", () => {
+    expect(formatHours(2)).toBe("\u20662 h\u2069");
+    expect(formatHours(1.5).slice(1, -1)).toBe("1 h 30");
+    expect(formatHours(0.25).slice(1, -1)).toBe("0 h 15");
   });
 });

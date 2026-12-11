@@ -11,8 +11,8 @@ type T = Dictionary["school"];
 const fmt = (n: number | null) => (n === null ? "" : String(n));
 
 /** Marks of a class in a subject: four tests per term, out of 20. */
-export function MarksForm({ t, locale, classId, term, subjectId, tests, pupils }: {
-  t: T; locale: Locale; classId: number; term: string; subjectId: number; tests: number;
+export function MarksForm({ t, locale, classId, term, subjectId, tests, pupils, area }: {
+  t: T; locale: Locale; classId: number; term: string; subjectId: number; tests: number; area?: "teacher";
   pupils: { id: number; name: string; marks: (number | null)[]; average: number | null }[];
 }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveGrades, {});
@@ -24,6 +24,7 @@ export function MarksForm({ t, locale, classId, term, subjectId, tests, pupils }
       <input type="hidden" name="term" value={term} />
       <input type="hidden" name="subject" value={subjectId} />
       <input type="hidden" name="tests" value={tests} />
+      {area && <input type="hidden" name="area" value={area} />}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-xs text-ink-500">

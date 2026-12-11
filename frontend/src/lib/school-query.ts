@@ -54,3 +54,27 @@ export function paymentTone(state: string): "success" | "warning" | "danger" | "
 
 /** Badge tone of each end-of-year decision. */
 export const DECISION_TONE = { promoted: "success", repeat: "warning", graduated: "brand", left: "neutral" } as const;
+
+/** Timetable hours typed as 08:30, 8h30 or 8.30 -> "08:30"; null when invalid. */
+export function parseTime(value: unknown): string | null {
+  const m = /^([01]?\d|2[0-3])[:hH.]([0-5]\d)$/.exec(String(value ?? "").trim());
+  return m ? `${m[1].padStart(2, "0")}:${m[2]}` : null;
+}
+
+export const WEEKDAYS = ["0", "1", "2", "3", "4", "5"] as const;
+
+/** The name of a weekday of the timetable ("0" is Monday), in the reader's language. */
+export function weekdayName(locale: string, day: string | number, style: "long" | "short" = "long"): string {
+  const monday = Date.UTC(2024, 0, 1); // a Monday
+  const tag = locale === "ar" ? "ar-MA" : locale;
+  return new Intl.DateTimeFormat(tag, { weekday: style, timeZone: "UTC" }).format(new Date(monday + Number(day) * 86400000));
+}
+
+/** Hours as 1.5 -> "1 h 30" (the "h" is the same in the three languages of the school),
+ * isolated left to right so that Arabic text around it does not turn it into "h 1". */
+export function formatHours(hours: number): string {
+  const minutes = Math.round(hours * 60);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `\u2066${m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`}\u2069`;
+}

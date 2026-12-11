@@ -24,8 +24,7 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def algharb_school_roll(self, class_id, date=None):
-        self._algharb_check()
-        cls = self._algharb_class(class_id)
+        cls, _teacher = self._algharb_teaching(class_id)  # office staff, or a teacher of the class
         day = _date(self.env, date, self.env._("The date")) or fields.Date.context_today(self)
         roll = self.env["algharb.school.roll"].search([("class_id", "=", cls.id), ("date", "=", day)], limit=1)
         lines = {line.student_id.id: line for line in roll.line_ids}
@@ -44,8 +43,7 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_roll_save(self, class_id, date, lines):
         """Takes (or corrects) the roll of a day: lines [{student_id, status present|absent|late, justified, reason}]."""
-        self._algharb_check()
-        cls = self._algharb_class(class_id)
+        cls, _teacher = self._algharb_teaching(class_id)
         day = _date(self.env, date, self.env._("The date"), required=True)
         if day > fields.Date.context_today(self):
             raise UserError(self.env._("The roll cannot be taken for a future day."))
@@ -127,11 +125,14 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def algharb_school_gradebook(self, class_id, term="1", subject_id=None):
-        """Marks of a class in a subject for a term (four tests), with each pupil's average."""
-        self._algharb_check()
-        cls = self._algharb_class(class_id)
+        """Marks of a class in a subject for a term (four tests), with each pupil's average.
+        A teacher sees only the subjects they teach in the class."""
+        cls, teacher = self._algharb_teaching(class_id)
         term = self._algharb_term(term)
         subjects = self.env["algharb.school.subject"].search([("level_id", "=", cls.level_id.id)])
+        if teacher:
+            subjects = subjects.filtered(lambda s: s in cls.sudo().assignment_ids.filtered(
+                lambda a: a.teacher_id == teacher).subject_id)
         subject = subjects.filtered(lambda s: s.id == int(subject_id or 0)) or subjects[:1]
         pupils = cls.student_ids.filtered(lambda s: s.state == "enrolled").sorted("name")
         grades = self.env["algharb.school.grade"].search([
@@ -149,8 +150,7 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_grades_save(self, class_id, term, subject_id, marks):
         """marks: {student_id: [mark or None] * 4}. An empty mark removes it."""
-        self._algharb_check()
-        cls = self._algharb_class(class_id)
+        cls, _teacher = self._algharb_teaching(class_id, subject_id or -1)
         term = self._algharb_term(term)
         subject = self.env["algharb.school.subject"].browse(int(subject_id or 0)).exists()
         if not subject or subject.level_id != cls.level_id:

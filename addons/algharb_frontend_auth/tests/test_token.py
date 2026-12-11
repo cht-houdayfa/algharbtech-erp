@@ -24,6 +24,7 @@ class TestFrontendToken(HttpCase):
         result = self._jsonrpc("/algharb/auth/token")["result"]
         self.assertEqual(result["uid"], user.id)
         self.assertTrue(result["key_id"])
+        self.assertIsNone(result["area"])  # staff land on the dashboard
         self.logout()
 
         bearer = {"Authorization": f"Bearer {result['key']}", "Content-Type": "application/json"}

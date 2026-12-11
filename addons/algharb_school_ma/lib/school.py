@@ -152,3 +152,45 @@ def pick_class(old_name, classes):
             if class_suffix(name) == suffix:
                 return key
     return max(open_classes, key=lambda c: c[2])[0]
+
+
+# ---------------------------------------------------------------------- timetable
+
+WEEKDAYS = ("0", "1", "2", "3", "4", "5")  # Monday to Saturday
+TIME_RE = re.compile(r"^([01]?\d|2[0-3])[:hH.]([0-5]\d)$")
+DAY_START, DAY_END = 7.0, 20.0
+
+
+def parse_time(value):
+    """'08:30', '8h30', '8.30' or a float in hours -> hours as a float rounded to the minute; None if invalid."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        hours = float(value)
+    else:
+        match = TIME_RE.match(str(value or "").strip())
+        if not match:
+            return None
+        hours = int(match.group(1)) + int(match.group(2)) / 60
+    return round(hours * 60) / 60 if 0 <= hours < 24 else None
+
+
+def format_time(hours):
+    minutes = round(float(hours) * 60)
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
+def valid_lesson(start, end, minimum=0.25, maximum=4.0):
+    """A lesson lies within the school day and lasts between a quarter of an hour and four hours."""
+    if start is None or end is None:
+        return False
+    return DAY_START <= start < end <= DAY_END and minimum <= end - start + 1e-9 and end - start <= maximum + 1e-9
+
+
+def overlaps(start1, end1, start2, end2):
+    """Two lessons of the same day overlap when each starts before the other ends (back to back is fine)."""
+    return start1 < end2 - 1e-9 and start2 < end1 - 1e-9
+
+
+def clashes(lesson, others):
+    """The lessons among others that overlap lesson on the same weekday; each is (weekday, start, end, ...)."""
+    day, start, end = lesson[:3]
+    return [o for o in others if o[0] == day and overlaps(start, end, o[1], o[2])]

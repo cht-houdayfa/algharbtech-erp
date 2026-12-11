@@ -39,7 +39,7 @@ export type LoginResult =
   | { totp: { odooCookie: string } }
   | { error: "invalid" | "unavailable" };
 
-type Token = { key: string; key_id: number; uid: number; name: string; company?: string; expires: string; portal?: boolean };
+type Token = { key: string; key_id: number; uid: number; name: string; company?: string; expires: string; portal?: boolean; area?: string | null };
 
 /** Swap a fully authenticated Odoo session for a short-lived key, then end that session. */
 async function issueKey(odooCookie: string, origin?: Origin): Promise<LoginResult> {
@@ -48,7 +48,7 @@ async function issueKey(odooCookie: string, origin?: Origin): Promise<LoginResul
   await rpc("/web/session/destroy", {}, headers).catch(() => undefined);
   const t = token.reply.result;
   if (!t) return { error: "unavailable" };
-  return { session: { key: t.key, keyId: t.key_id, uid: t.uid, name: t.name, company: t.company, expires: new Date(t.expires + "Z").toISOString(), ...(t.portal ? { portal: true } : {}) } };
+  return { session: { key: t.key, keyId: t.key_id, uid: t.uid, name: t.name, company: t.company, expires: new Date(t.expires + "Z").toISOString(), ...(t.portal ? { portal: true } : {}), ...(t.area === "teacher" ? { area: "teacher" as const } : {}) } };
 }
 
 /** Step 1: check the password with Odoo. Users with two-factor get a pending session for step 2. */
