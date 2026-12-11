@@ -65,13 +65,16 @@ export function LevelForm({ t, locale, level, levels }: { t: T; locale: Locale; 
   );
 }
 
-type ClassInit = { id: number; name: string; level_id: number; capacity: number; teacher: string };
+type ClassInit = { id: number; name: string; level_id: number; capacity: number; teacher: string; main_teacher_id?: number | null; room_id?: number | null };
 
-export function ClassForm({ t, locale, yearId, levels, cls }: { t: T; locale: Locale; yearId: number; levels: { id: number; name: string }[]; cls?: ClassInit }) {
+export function ClassForm({ t, locale, yearId, levels, cls, teachers = [], rooms = [] }: {
+  t: T; locale: Locale; yearId: number; levels: { id: number; name: string }[]; cls?: ClassInit;
+  teachers?: { id: number; name: string }[]; rooms?: { id: number; name: string }[];
+}) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveClass, {});
   const v = state.values ?? {};
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-5 sm:items-end">
+    <form action={action} className="grid gap-3 sm:grid-cols-3 sm:items-end">
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="year_id" value={yearId} />
       {cls && <input type="hidden" name="id" value={cls.id} />}
@@ -83,9 +86,26 @@ export function ClassForm({ t, locale, yearId, levels, cls }: { t: T; locale: Lo
         </select>
       </Field>
       <Field label={t.setup.capacity}><input name="capacity" inputMode="numeric" dir="ltr" defaultValue={v.capacity ?? String(cls?.capacity ?? 30)} className={inputClass} /></Field>
-      <Field label={t.setup.teacher}><input name="teacher" maxLength={64} defaultValue={v.teacher ?? cls?.teacher ?? ""} className={inputClass} /></Field>
+      {teachers.length > 0 ? (
+        <Field label={t.setup.teacher}>
+          <select name="main_teacher_id" defaultValue={v.main_teacher_id ?? String(cls?.main_teacher_id ?? "")} className={inputClass}>
+            <option value="">—</option>
+            {teachers.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+        </Field>
+      ) : (
+        <Field label={t.setup.teacher}><input name="teacher" maxLength={64} defaultValue={v.teacher ?? cls?.teacher ?? ""} className={inputClass} /></Field>
+      )}
+      {rooms.length > 0 && (
+        <Field label={t.timetable.usualRoom}>
+          <select name="room_id" defaultValue={v.room_id ?? String(cls?.room_id ?? "")} className={inputClass}>
+            <option value="">—</option>
+            {rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+          </select>
+        </Field>
+      )}
       <Button disabled={pending}>{cls ? t.setup.save : t.setup.addClass}</Button>
-      <div className="sm:col-span-5"><ErrorNote t={t} error={state.error} /></div>
+      <div className="sm:col-span-full"><ErrorNote t={t} error={state.error} /></div>
     </form>
   );
 }

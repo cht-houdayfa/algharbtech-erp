@@ -15,7 +15,7 @@ async function finish(result: LoginResult, login: string, ip: string | null, lan
     recordSuccess(login);
     await clearPending();
     await saveSession(result.session);
-    redirect(result.session.portal ? `/${lang}/parent` : `/${lang}`);
+    redirect(result.session.portal ? `/${lang}/parent` : result.session.area === "teacher" ? `/${lang}/teacher` : `/${lang}`);
   }
   if ("totp" in result) {
     await savePending(result.totp.odooCookie, login);

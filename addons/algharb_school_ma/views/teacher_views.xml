@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_class_list_teachers" model="ir.ui.view">
+        <field name="name">algharb.school.class.list.teachers</field>
+        <field name="model">algharb.school.class</field>
+        <field name="inherit_id" ref="view_school_class_list"/>
+        <field name="arch" type="xml">
+            <field name="teacher" position="after">
+                <field name="main_teacher_id" optional="show"/>
+                <field name="room_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_school_teacher_list" model="ir.ui.view">
+        <field name="name">algharb.school.teacher.list</field>
+        <field name="model">algharb.school.teacher</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="specialty"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="weekly_hours"/>
+                <field name="user_id" readonly="1"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">algharb.school.teacher</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="view_school_room_list" model="ir.ui.view">
+        <field name="name">algharb.school.room.list</field>
+        <field name="model">algharb.school.room</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="capacity"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_room" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">algharb.school.room</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_school_assignment_list" model="ir.ui.view">
+        <field name="name">algharb.school.assignment.list</field>
+        <field name="model">algharb.school.assignment</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="year_id" readonly="1"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+                <field name="hours"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_assignment" model="ir.actions.act_window">
+        <field name="name">Teaching Assignments</field>
+        <field name="res_model">algharb.school.assignment</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_school_slot_list" model="ir.ui.view">
+        <field name="name">algharb.school.slot.list</field>
+        <field name="model">algharb.school.slot</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="year_id" readonly="1"/>
+                <field name="class_id"/>
+                <field name="weekday"/>
+                <field name="start" widget="float_time"/>
+                <field name="end" widget="float_time"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+                <field name="room_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_school_slot_search" model="ir.ui.view">
+        <field name="name">algharb.school.slot.search</field>
+        <field name="model">algharb.school.slot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="class_id"/>
+                <field name="teacher_id"/>
+                <field name="room_id"/>
+                <group>
+                    <filter name="by_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="by_teacher" string="Teacher" context="{'group_by': 'teacher_id'}"/>
+                    <filter name="by_day" string="Day" context="{'group_by': 'weekday'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_school_slot" model="ir.actions.act_window">
+        <field name="name">Timetable</field>
+        <field name="res_model">algharb.school.slot</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_by_class': 1}</field>
+    </record>
+
+    <menuitem id="menu_school_teachers" name="Teachers" parent="menu_school_root" action="action_school_teacher" sequence="60"/>
+    <menuitem id="menu_school_timetable" name="Timetable" parent="menu_school_root" action="action_school_slot" sequence="70"/>
+    <menuitem id="menu_school_assignments" name="Teaching Assignments" parent="menu_school_config" action="action_school_assignment" sequence="50"/>
+    <menuitem id="menu_school_rooms" name="Rooms" parent="menu_school_config" action="action_school_room" sequence="60"/>
+</odoo>

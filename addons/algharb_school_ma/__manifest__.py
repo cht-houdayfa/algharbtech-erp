@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.3.0",
+    "version": "19.0.0.4.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -14,6 +14,9 @@ and overdue fee reminders by email in each family's language.
 End of the school year: yearly averages and ranks, the class council's decision (promoted, repeats, completed,
 leaves) proposed from the pass average, closing of the year, re-enrolment of the pupils in the next year's
 classes with their re-enrolment fee billed ahead, a history of each pupil's years and school certificates.
+Teachers, the subjects and classes they teach and their weekly hours; rooms; the weekly timetable of each class,
+teacher and room without clashes; a teachers' area of the web frontend (by invitation) where each teacher sees
+their timetable and takes the roll call and enters the marks of their own classes and subjects only.
 
 VAT treatment of each fee kind is a company setting: private education is VAT exempt (CGI art. 91),
 the treatment of transport and canteen is to be confirmed by a chartered accountant.
@@ -21,7 +24,7 @@ the treatment of transport and canteen is to be confirmed by a chartered account
     "category": "Education",
     "author": "algharbtech.ma",
     "license": "OPL-1",
-    "depends": ["account", "mail", "algharb_l10n_ma"],
+    "depends": ["account", "mail", "auth_signup", "algharb_frontend_auth", "algharb_l10n_ma"],
     "data": [
         "security/security.xml",
         "security/ir.model.access.csv",
@@ -30,6 +33,7 @@ the treatment of transport and canteen is to be confirmed by a chartered account
         "data/mail_templates.xml",
         "data/year_end_cron.xml",
         "report/school_certificate.xml",
+        "views/teacher_views.xml",
     ],
     "installable": True,
 }

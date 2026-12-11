@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
-import { monthStart, normalizeMassar, parseAmount, parsePercent, validMassar } from "@/lib/school-query";
+import { monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar } from "@/lib/school-query";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -168,7 +168,8 @@ export async function saveLevel(_prev: SchoolFormState, form: FormData): Promise
 export async function saveClass(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   if (!lang) return { error: "generic" };
-  const values = { name: text(form, "name", 32), level_id: text(form, "level_id", 9), capacity: text(form, "capacity", 4), teacher: text(form, "teacher", 64) };
+  const values = { name: text(form, "name", 32), level_id: text(form, "level_id", 9), capacity: text(form, "capacity", 4), teacher: text(form, "teacher", 64),
+    main_teacher_id: text(form, "main_teacher_id", 9), room_id: text(form, "room_id", 9) };
   const year = id(form.get("year_id"));
   if (!values.name) return { error: "name", values };
   if (!id(values.level_id) || !year) return { error: "level", values };
@@ -178,7 +179,11 @@ export async function saveClass(_prev: SchoolFormState, form: FormData): Promise
   if (!key) return { error: "demo", values };
   try {
     await odoo(key, M, "algharb_school_class_save", {
-      vals: { id: id(form.get("id")) ?? false, name: values.name, year_id: year, level_id: id(values.level_id), capacity: Math.round(capacity), teacher: values.teacher },
+      vals: {
+        id: id(form.get("id")) ?? false, name: values.name, year_id: year, level_id: id(values.level_id), capacity: Math.round(capacity), teacher: values.teacher,
+        ...(form.has("main_teacher_id") ? { main_teacher_id: id(form.get("main_teacher_id")) ?? false } : {}),
+        ...(form.has("room_id") ? { room_id: id(form.get("room_id")) ?? false } : {}),
+      },
     }, lang);
   } catch (e) {
     return { error: message(e), values };
@@ -270,7 +275,7 @@ export async function saveRoll(_prev: SchoolFormState, form: FormData): Promise<
   } catch (e) {
     return { error: message(e) };
   }
-  redirect(`/${lang}/school/attendance?class=${cls}&date=${date}&done=roll`);
+  redirect(form.get("area") === "teacher" ? `/${lang}/teacher/roll/${cls}?date=${date}&done=roll` : `/${lang}/school/attendance?class=${cls}&date=${date}&done=roll`);
 }
 
 export async function saveGrades(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
@@ -302,7 +307,8 @@ export async function saveGrades(_prev: SchoolFormState, form: FormData): Promis
   } catch (e) {
     return { error: message(e), values };
   }
-  redirect(`/${lang}/school/grades?class=${cls}&term=${term}&subject=${subject}&done=marks`);
+  redirect(form.get("area") === "teacher" ? `/${lang}/teacher/marks/${cls}?term=${term}&subject=${subject}&done=marks`
+    : `/${lang}/school/grades?class=${cls}&term=${term}&subject=${subject}&done=marks`);
 }
 
 export async function saveRemarks(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
@@ -529,4 +535,172 @@ export async function startYear(_prev: SchoolFormState, form: FormData): Promise
     return { error: message(e) };
   }
   redirect(`/${lang}/school/year-end?year=${year}&to=${to}&done=started&n=${result.moved}`);
+}
+
+// ------------------------------------------------------------------ teachers, rooms, timetable
+
+/** Where to go back after a teachers/timetable form: a page of the School area only. */
+function backTo(form: FormData, lang: string, fallback: string, done: string) {
+  const back = text(form, "back", 300);
+  const target = back.startsWith(`/${lang}/school/`) && !back.includes("//") ? back : `/${lang}${fallback}`;
+  const clean = target.replace(/([?&])done=[^&]*&?/, "$1").replace(/[?&]$/, "");
+  return `${clean}${clean.includes("?") ? "&" : "?"}done=${done}`;
+}
+
+export async function saveTeacher(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = {
+    name: text(form, "name", 80), phone: text(form, "phone", 32), email: text(form, "email", 120), specialty: text(form, "specialty", 120),
+    weekly_hours: text(form, "weekly_hours", 5), note: text(form, "note", 500), active: form.get("active") === "0" ? "0" : "1",
+  };
+  if (!values.name) return { error: "name", values };
+  if (values.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) return { error: "email", values };
+  const hours = values.weekly_hours ? parseAmount(values.weekly_hours) : 0;
+  if (hours === null || hours > 60) return { error: "hours", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  let teacher: { id: number };
+  try {
+    teacher = await odoo<{ id: number }>(key, M, "algharb_school_teacher_save", {
+      vals: { id: id(form.get("id")) ?? false, ...values, weekly_hours: hours, active: values.active === "1" },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(id(form.get("id")) ? `/${lang}/school/teachers/${teacher.id}?done=teacher` : `/${lang}/school/teachers/${teacher.id}?done=teacherNew`);
+}
+
+export async function saveRoom(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { name: text(form, "name", 40), capacity: text(form, "capacity", 4) };
+  if (!values.name) return { error: "name", values };
+  const capacity = values.capacity ? parseAmount(values.capacity) : 0;
+  if (capacity === null) return { error: "amount", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_room_save", {
+      vals: { id: id(form.get("id")) ?? false, name: values.name, capacity: Math.round(capacity), active: form.get("active") !== "0" },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/teachers", "room"));
+}
+
+export async function inviteTeacher(_prev: InviteState, form: FormData): Promise<InviteState> {
+  const lang = langOf(form);
+  const teacher = id(form.get("teacher"));
+  if (!lang || !teacher) return { error: "generic" };
+  const values = { email: text(form, "email", 120) };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) return { error: "email", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    const result = await odoo<{ url: string }>(key, M, "algharb_school_teacher_invite",
+      { teacher_id: teacher, email: values.email, lang, link_base: await requestBaseUrl() }, lang);
+    return { url: result.url || "-", values };
+  } catch (e) {
+    return { error: message(e), values };
+  }
+}
+
+export async function revokeTeacher(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const teacher = id(form.get("teacher"));
+  if (!lang || !teacher) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_teacher_revoke", { teacher_id: teacher }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/teachers/${teacher}?done=teacherRevoked`);
+}
+
+export async function saveAssignment(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  // The class and subject come together ("12:34") from the teacher's page, or apart from the timetable.
+  const pair = text(form, "class_subject", 20).split(":");
+  const cls = id(form.get("class")) ?? id(pair[0]);
+  const subject = id(form.get("subject")) ?? id(pair[1]);
+  const teacher = id(form.get("teacher"));
+  const values = { class_subject: text(form, "class_subject", 20), hours: text(form, "hours", 5), teacher: text(form, "teacher", 9) };
+  if (!cls || !subject) return { error: "subjectChoice", values };
+  if (!teacher) return { error: "teacherChoice", values };
+  const hours = values.hours ? parseAmount(values.hours) : 0;
+  if (hours === null || hours > 40) return { error: "hours", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_assignment_save", { vals: { class_id: cls, subject_id: subject, teacher_id: teacher, hours } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, `/school/teachers/${teacher}`, "assignment"));
+}
+
+export async function deleteAssignment(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const assignment = id(form.get("assignment"));
+  if (!lang || !assignment) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_assignment_delete", { assignment_id: assignment }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/teachers", "assignmentRemoved"));
+}
+
+export async function saveLesson(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  if (!lang || !cls) return { error: "generic" };
+  const values = {
+    weekday: text(form, "weekday", 1), start: text(form, "start", 5), end: text(form, "end", 5), subject: text(form, "subject", 9),
+    teacher: text(form, "teacher", 9), room: text(form, "room", 9),
+  };
+  if (!["0", "1", "2", "3", "4", "5"].includes(values.weekday)) return { error: "weekday", values };
+  const start = parseTime(values.start);
+  const end = parseTime(values.end);
+  if (!start || !end) return { error: "time", values };
+  if (end <= start) return { error: "timeOrder", values };
+  if (!id(values.subject)) return { error: "subjectChoice", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  // "" = the subject's teacher (or the class's room); "0" = nobody.
+  const pick = (v: string) => (v === "" ? {} : { v: id(v) || false });
+  const teacher = pick(values.teacher);
+  const room = pick(values.room);
+  try {
+    await odoo(key, M, "algharb_school_slot_save", {
+      vals: {
+        id: id(form.get("id")) ?? false, class_id: cls, subject_id: id(values.subject), weekday: values.weekday, start, end,
+        ...("v" in teacher ? { teacher_id: teacher.v } : {}), ...("v" in room ? { room_id: room.v } : {}),
+      },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, `/school/timetable?class=${cls}`, "lesson"));
+}
+
+export async function deleteLesson(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const lesson = id(form.get("lesson"));
+  if (!lang || !lesson) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_slot_delete", { slot_id: lesson }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/timetable", "lessonRemoved"));
 }

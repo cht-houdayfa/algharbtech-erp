@@ -12,6 +12,12 @@
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 
+    <record id="group_school_teacher" model="res.groups">
+        <field name="name">School: Teacher</field>
+        <field name="comment">Sees their timetable, takes the roll call and enters the marks of the classes and subjects they teach.</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
     <record id="rule_school_year_company" model="ir.rule">
         <field name="name">School years: multi-company</field>
         <field name="model_id" ref="model_algharb_school_year"/>
@@ -66,5 +72,97 @@
         <field name="name">Pupils' school years: multi-company</field>
         <field name="model_id" ref="model_algharb_school_enrolment"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_teacher_company" model="ir.rule">
+        <field name="name">Teachers: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_teacher"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_room_company" model="ir.rule">
+        <field name="name">Rooms: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_room"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_assignment_company" model="ir.rule">
+        <field name="name">Teaching assignments: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_assignment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_slot_company" model="ir.rule">
+        <field name="name">Lessons: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_slot"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_class_teacher" model="ir.rule">
+        <field name="name">Classes: a teacher's own classes</field>
+        <field name="model_id" ref="model_algharb_school_class"/>
+        <field name="domain_force">['|', ('assignment_ids.teacher_id.user_id', '=', user.id), ('main_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+    </record>
+    <record id="rule_school_class_staff" model="ir.rule">
+        <field name="name">Classes: all for the school's staff</field>
+        <field name="model_id" ref="model_algharb_school_class"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_user'))]"/>
+    </record>
+    <record id="rule_school_student_teacher" model="ir.rule">
+        <field name="name">Pupils: a teacher's own classes</field>
+        <field name="model_id" ref="model_algharb_student"/>
+        <field name="domain_force">['|', ('class_id.assignment_ids.teacher_id.user_id', '=', user.id), ('class_id.main_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+    </record>
+    <record id="rule_school_student_staff" model="ir.rule">
+        <field name="name">Pupils: all for the school's staff</field>
+        <field name="model_id" ref="model_algharb_student"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_user'))]"/>
+    </record>
+    <record id="rule_school_roll_teacher" model="ir.rule">
+        <field name="name">Roll calls: a teacher's own classes</field>
+        <field name="model_id" ref="model_algharb_school_roll"/>
+        <field name="domain_force">['|', ('class_id.assignment_ids.teacher_id.user_id', '=', user.id), ('class_id.main_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+    </record>
+    <record id="rule_school_roll_staff" model="ir.rule">
+        <field name="name">Roll calls: all for the school's staff</field>
+        <field name="model_id" ref="model_algharb_school_roll"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_user'))]"/>
+    </record>
+    <record id="rule_school_absence_teacher" model="ir.rule">
+        <field name="name">Absences: a teacher's own classes</field>
+        <field name="model_id" ref="model_algharb_school_absence"/>
+        <field name="domain_force">['|', ('roll_id.class_id.assignment_ids.teacher_id.user_id', '=', user.id), ('roll_id.class_id.main_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+    </record>
+    <record id="rule_school_absence_staff" model="ir.rule">
+        <field name="name">Absences: all for the school's staff</field>
+        <field name="model_id" ref="model_algharb_school_absence"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_user'))]"/>
+    </record>
+    <record id="rule_school_grade_teacher" model="ir.rule">
+        <field name="name">Marks: a teacher's own classes</field>
+        <field name="model_id" ref="model_algharb_school_grade"/>
+        <field name="domain_force">[('student_id.class_id.assignment_ids', 'any', [('teacher_id.user_id', '=', user.id)]), ('subject_id.assignment_ids.teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+    </record>
+    <record id="rule_school_grade_staff" model="ir.rule">
+        <field name="name">Marks: all for the school's staff</field>
+        <field name="model_id" ref="model_algharb_school_grade"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_user'))]"/>
+    </record>
+    <record id="rule_school_slot_teacher" model="ir.rule">
+        <field name="name">Lessons: a teacher's own classes</field>
+        <field name="model_id" ref="model_algharb_school_slot"/>
+        <field name="domain_force">['|', ('teacher_id.user_id', '=', user.id), '|', ('class_id.assignment_ids.teacher_id.user_id', '=', user.id), ('class_id.main_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+    </record>
+    <record id="rule_school_slot_staff" model="ir.rule">
+        <field name="name">Lessons: all for the school's staff</field>
+        <field name="model_id" ref="model_algharb_school_slot"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_user'))]"/>
     </record>
 </odoo>

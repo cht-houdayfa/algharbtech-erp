@@ -4,9 +4,12 @@ import { Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { OdooError } from "@/lib/odoo";
+import { getSession } from "@/lib/session";
 
-/** Loads school data as the user: login again on 401, the staff-only notice on 403. */
-export async function guarded<T>(locale: Locale, noAccess: string, load: () => Promise<T>): Promise<{ data: T } | { denied: ReactNode }> {
+/** Loads school data as the user: login again on 401, the staff-only notice on 403.
+ * Teachers who are not office staff are sent to their own area, unless the page is part of it. */
+export async function guarded<T>(locale: Locale, noAccess: string, load: () => Promise<T>, area?: "teacher"): Promise<{ data: T } | { denied: ReactNode }> {
+  if (area !== "teacher" && (await getSession())?.area === "teacher") redirect(`/${locale}/teacher`);
   try {
     return { data: await load() };
   } catch (e) {

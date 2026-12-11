@@ -7,7 +7,8 @@ import { odoo } from "./odoo";
 export type Year = { id: number; name: string; date_start: string; date_end: string; state?: "open" | "closed" };
 export type Level = { id: number; name: string; cycle: "preschool" | "primary" | "middle" | "high"; sequence: number; tuition: number; registration: number; active: boolean;
   next_level_id: number | null; next_level_name: string; reregistration: number };
-export type SchoolClass = { id: number; name: string; year_id: number; year_name: string; level_id: number; level_name: string; capacity: number; teacher: string; students: number };
+export type SchoolClass = { id: number; name: string; year_id: number; year_name: string; level_id: number; level_name: string; capacity: number; teacher: string; students: number;
+  main_teacher_id?: number | null; room_id?: number | null; room_name?: string };
 export type VatChoice = "0" | "10" | "20";
 export type SchoolSettings = {
   transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: VatChoice; vat_transport: VatChoice; vat_canteen: VatChoice; pass_average: number;
@@ -22,7 +23,9 @@ export type Overview = {
   month: string; month_billed: number; month_invoices: number; families_to_bill: number; currency: string; manager: boolean;
   rolls_taken: number; absent_today: number; late_today: number;
 };
-export type Setup = { years: Year[]; year_id: number | null; levels: Level[]; classes: SchoolClass[]; settings: SchoolSettings; manager: boolean; currency: string };
+export type Setup = { years: Year[]; year_id: number | null; levels: Level[]; classes: SchoolClass[]; settings: SchoolSettings; manager: boolean; currency: string;
+  teachers?: Named[]; rooms?: Named[] };
+export type Named = { id: number; name: string };
 
 export type Student = {
   id: number; name: string; name_latin: string; massar_code: string; birth_date: string | null; gender: "" | "female" | "male";
@@ -123,3 +126,40 @@ export const getYearEnd = (locale: Locale, key: string, yearId: number | null) =
   odoo<YearEnd>(key, M, "algharb_school_year_end", { year_id: yearId ?? false }, locale);
 export const getReenrolment = (locale: Locale, key: string, yearId: number, toYearId: number | null) =>
   odoo<Reenrolment>(key, M, "algharb_school_reenrolment", { year_id: yearId, to_year_id: toYearId ?? false }, locale);
+
+// Teachers, rooms and the weekly timetable (algharb_school_ma 19.0.0.4.0).
+export type Weekday = "0" | "1" | "2" | "3" | "4" | "5";
+export type Lesson = {
+  id: number; weekday: Weekday; start: string; end: string; hours: number; class_id: number; class_name: string;
+  subject_id: number; subject_name: string; teacher_id: number | null; teacher_name: string; room_id: number | null; room_name: string;
+};
+export type TeacherLogin = { state: "none" | "invited" | "active"; login: string; last_login?: string | null };
+export type Teacher = {
+  id: number; name: string; phone: string; email: string; specialty: string; weekly_hours: number; active: boolean; note: string;
+  assigned: number; scheduled: number; classes: string[]; login: TeacherLogin;
+};
+export type Room = { id: number; name: string; capacity: number; active: boolean };
+export type Teachers = { year: Year | null; teachers: Teacher[]; rooms: Room[]; manager: boolean };
+export type Assignment = { id: number; class_id: number; class_name: string; level_name: string; subject_id: number; subject_name: string; teacher_id: number; teacher_name: string; hours: number; scheduled: number };
+export type TeacherDetail = {
+  teacher: Teacher; year: Year | null; years: Year[]; assignments: Assignment[]; lessons: Lesson[]; manager: boolean;
+  classes: { id: number; name: string; level_id: number; subjects: { id: number; name: string; teacher: string }[] }[];
+};
+export type TimetableSubject = { id: number; name: string; coefficient: number; teacher_id: number | null; teacher_name: string; assignment_id: number | null; hours: number; scheduled: number };
+export type Timetable = {
+  year: Year | null; years: Year[]; view: "class" | "teacher" | "room"; class_id: number | null; teacher_id: number | null; room_id: number | null;
+  classes: { id: number; name: string; level_name: string }[]; teachers: Named[]; rooms: Named[]; lessons: Lesson[]; manager: boolean; closed: boolean;
+  class?: SchoolClass; subjects?: TimetableSubject[]; teacher?: Teacher;
+};
+export type TeacherHome = {
+  teacher: Named; school: string; date: string; weekday: string; year: Year | null; closed: boolean; hours: number;
+  today: (Lesson & { roll_taken: boolean })[]; lessons: Lesson[];
+  classes: { id: number; name: string; level_name: string; pupils: number; main: boolean; roll_taken: boolean; subjects: { id: number; name: string; hours: number }[] }[];
+};
+
+export const getTeachers = (locale: Locale, key: string, inactive = false) => odoo<Teachers>(key, M, "algharb_school_teachers", { inactive }, locale);
+export const getTeacher = (locale: Locale, key: string, id: number, yearId: number | null) =>
+  odoo<TeacherDetail>(key, M, "algharb_school_teacher_detail", { teacher_id: id, year_id: yearId ?? false }, locale);
+export const getTimetable = (locale: Locale, key: string, q: { yearId?: number | null; classId?: number | null; teacherId?: number | null; roomId?: number | null }) =>
+  odoo<Timetable>(key, M, "algharb_school_timetable", { year_id: q.yearId ?? false, class_id: q.classId ?? false, teacher_id: q.teacherId ?? false, room_id: q.roomId ?? false }, locale);
+export const getTeacherHome = (locale: Locale, key: string, date?: string) => odoo<TeacherHome>(key, M, "algharb_teacher_home", date ? { date } : {}, locale);

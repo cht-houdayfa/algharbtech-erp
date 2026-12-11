@@ -12,7 +12,7 @@ const STATUSES = ["present", "absent", "late"] as const;
 const TONES = { present: "bg-success-100 text-success-700 ring-success-700", absent: "bg-danger-100 text-danger-700 ring-danger-700", late: "bg-warning-100 text-warning-700 ring-warning-700" };
 
 /** The roll of a class: everyone present by default, one tap to mark absent or late. */
-export function RollForm({ t, locale, classId, date, pupils, taken }: { t: Dictionary["school"]; locale: Locale; classId: number; date: string; pupils: Pupil[]; taken: boolean }) {
+export function RollForm({ t, locale, classId, date, pupils, taken, area }: { t: Dictionary["school"]; locale: Locale; classId: number; date: string; pupils: Pupil[]; taken: boolean; area?: "teacher" }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveRoll, {});
   const [status, setStatus] = useState<Record<number, Pupil["status"]>>(Object.fromEntries(pupils.map((p) => [p.id, p.status])));
   const counts = STATUSES.map((s) => pupils.filter((p) => status[p.id] === s).length);
@@ -21,6 +21,7 @@ export function RollForm({ t, locale, classId, date, pupils, taken }: { t: Dicti
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="class" value={classId} />
       <input type="hidden" name="date" value={date} />
+      {area && <input type="hidden" name="area" value={area} />}
       <p className="text-sm text-ink-500">{STATUSES.map((s, i) => `${t.attendance.statuses[s]}: ${counts[i]}`).join(" · ")}</p>
       <ul className="divide-y divide-sand-100">
         {pupils.map((p) => (

@@ -34,6 +34,8 @@ class AlgharbFrontendAuth(http.Controller):
             "lang": user.lang,
             # Portal users (e.g. parents of a school) get their own area of the frontend.
             "portal": user._is_portal(),
+            # The area of the frontend to open: "parent", "teacher" or None (the staff's dashboard).
+            "area": user._algharb_frontend_area(),
         }
 
     @http.route("/algharb/auth/totp", type="jsonrpc", auth="public", methods=["POST"])

@@ -75,3 +75,29 @@ class TestYearEndHelpers(unittest.TestCase):
         self.assertEqual(pick_class("CE1-A", classes), 3)  # A is full: the class with most seats
         self.assertEqual(pick_class("CE1", classes), 3)
         self.assertIsNone(pick_class("CE1-A", [(1, "CE2-A", 0)]))
+
+
+class TestTimetableHelpers(unittest.TestCase):
+    def test_parse_and_format(self):
+        from ..lib.school import format_time, parse_time
+        self.assertEqual(parse_time("08:30"), 8.5)
+        self.assertEqual(parse_time("8h30"), 8.5)
+        self.assertEqual(parse_time("14.05"), 14 + 5 / 60)
+        self.assertEqual(parse_time(10), 10.0)
+        for bad in ("", "25:00", "8:75", "abc", None, True, -1):
+            self.assertIsNone(parse_time(bad), bad)
+        self.assertEqual(format_time(8.5), "08:30")
+        self.assertEqual(format_time(parse_time("14:05")), "14:05")
+
+    def test_lessons_and_clashes(self):
+        from ..lib.school import clashes, overlaps, valid_lesson
+        self.assertTrue(valid_lesson(8, 9))
+        self.assertFalse(valid_lesson(9, 8))
+        self.assertFalse(valid_lesson(6, 8))  # before the school day
+        self.assertFalse(valid_lesson(8, 8.1))  # under a quarter of an hour
+        self.assertFalse(valid_lesson(8, 13))  # over four hours
+        self.assertTrue(overlaps(8, 10, 9, 11))
+        self.assertFalse(overlaps(8, 9, 9, 10))  # back to back
+        week = [("0", 8, 9, "a"), ("0", 9, 10, "b"), ("1", 8, 10, "c")]
+        self.assertEqual([c[3] for c in clashes(("0", 8.5, 9.5), week)], ["a", "b"])
+        self.assertEqual(clashes(("2", 8, 9), week), [])

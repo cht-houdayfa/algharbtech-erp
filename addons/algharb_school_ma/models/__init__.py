@@ -10,3 +10,5 @@ from . import school_api2
 from . import payment
 from . import year_end
 from . import year_end_api
+from . import teachers
+from . import teachers_api
