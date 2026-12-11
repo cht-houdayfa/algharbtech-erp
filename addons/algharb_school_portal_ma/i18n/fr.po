@@ -10,6 +10,12 @@ msgstr ""
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(bus)s is about to reach %(stop)s (%(names)s)."
+msgstr "%(bus)s arrive bientôt à l'arrêt %(stop)s (%(names)s)."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "%(family)s wrote to the school%(about)s:"
 msgstr "%(family)s a écrit à l'école%(about)s :"
@@ -25,6 +31,12 @@ msgstr ""
 "%(school)s vous ouvre son espace parents : l'assiduité, les notes et les "
 "bulletins de vos enfants, vos factures et reçus, et le paiement des frais de"
 " scolarité par carte."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%s wrote to the school."
+msgstr "%s a écrit à l'école."
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__amount
@@ -124,8 +136,10 @@ msgstr "Refusé"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_run__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_student__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__display_name
 msgid "Display Name"
@@ -143,6 +157,11 @@ msgid "Family"
 msgstr "Famille"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_message
+msgid "Family Message"
+msgstr "Message de la famille"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_publication__term__1
 msgid "First Term"
 msgstr "1er semestre"
@@ -155,8 +174,10 @@ msgstr "Bonjour %(name)s,"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_run__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_student__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__id
 msgid "ID"
@@ -195,6 +216,12 @@ msgstr "Dernière mise à jour le"
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__cmi_error
 msgid "Message"
 msgstr "Message"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Message from a family"
+msgstr "Message d'une famille"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -276,6 +303,11 @@ msgid "Return Code"
 msgstr "Code retour"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_run
+msgid "School Bus Run"
+msgstr "Trajet du bus scolaire"
+
+#. module: algharb_school_portal_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_portal_ma.view_company_form_school_cmi
 msgid "School Card Payments (CMI)"
 msgstr "Paiements par carte de l'école (CMI)"
@@ -306,6 +338,18 @@ msgid "Term"
 msgstr "Semestre"
 
 #. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "The bus is approaching"
+msgstr "Le bus approche"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "The bus is nearly home"
+msgstr "Le bus arrive bientôt à la maison"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.constraint,message:algharb_school_portal_ma.constraint_algharb_school_card_payment_name_unique
 msgid "The order reference must be unique."
 msgstr "La référence de commande doit être unique."
@@ -315,6 +359,12 @@ msgstr "La référence de commande doit être unique."
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
 msgid "The parents' area is for families."
 msgstr "L'espace parents est réservé aux familles."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "The school sent you a message."
+msgstr "L'école vous a envoyé un message."
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.constraint,message:algharb_school_portal_ma.constraint_algharb_school_publication_class_term_unique

@@ -4163,5 +4163,12 @@
     "iosTitle": "Install the app on your iPhone",
     "iosSteps": "Open this page in Safari.|Tap the Share button (square with an arrow).|Choose \"Add to Home Screen\", then \"Add\".",
     "close": "Close"
+  },
+  "push": {
+    "enable": "Turn on notifications",
+    "enabled": "Notifications on",
+    "turnOff": "Turn off notifications on this device",
+    "blocked": "Notifications are blocked for this site: allow them in the browser settings.",
+    "failed": "Notifications could not be turned on. Try again."
   }
 }

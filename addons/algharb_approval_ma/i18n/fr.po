@@ -19,6 +19,24 @@ msgstr ""
 #. module: algharb_approval_ma
 #. odoo-python
 #: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "%(order)s was approved: it can be sent to the supplier."
+msgstr "%(order)s a été approuvée : elle peut être envoyée au fournisseur."
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "%(order)s was rejected."
+msgstr "%(order)s a été refusée."
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "%(order)s, %(supplier)s: %(total)s"
+msgstr "%(order)s, %(supplier)s : %(total)s"
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
 msgid "Approved by %s."
 msgstr "Approuvée par %s."
 
@@ -37,7 +55,8 @@ msgstr "Nom affiché"
 #. odoo-python
 #: code:addons/algharb_approval_ma/models/res_company.py:0
 msgid "Enter the amount from which orders need approval."
-msgstr "Saisissez le montant à partir duquel les commandes doivent être approuvées."
+msgstr ""
+"Saisissez le montant à partir duquel les commandes doivent être approuvées."
 
 #. module: algharb_approval_ma
 #: model:ir.model.fields,field_description:algharb_approval_ma.field_purchase_order__id
@@ -49,19 +68,42 @@ msgstr "ID"
 #. odoo-python
 #: code:addons/algharb_approval_ma/models/purchase_order.py:0
 msgid "Only orders waiting for approval can be approved or rejected."
-msgstr "Seules les commandes en attente d’approbation peuvent être approuvées ou refusées."
+msgstr ""
+"Seules les commandes en attente d’approbation peuvent être approuvées ou "
+"refusées."
 
 #. module: algharb_approval_ma
 #. odoo-python
 #: code:addons/algharb_approval_ma/models/purchase_order.py:0
 msgid "Only purchase managers can approve or reject purchase orders."
-msgstr "Seuls les responsables achats peuvent approuver ou refuser les commandes fournisseurs."
+msgstr ""
+"Seuls les responsables achats peuvent approuver ou refuser les commandes "
+"fournisseurs."
 
 #. module: algharb_approval_ma
 #. odoo-python
 #: code:addons/algharb_approval_ma/models/res_company.py:0
 msgid "Only purchase managers can change the approval rule."
-msgstr "Seuls les responsables achats peuvent modifier la règle d’approbation."
+msgstr ""
+"Seuls les responsables achats peuvent modifier la règle d’approbation."
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "Order approved"
+msgstr "Commande approuvée"
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "Order rejected"
+msgstr "Commande refusée"
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "Order waiting for approval"
+msgstr "Commande en attente d'approbation"
 
 #. module: algharb_approval_ma
 #: model:ir.model,name:algharb_approval_ma.model_purchase_order

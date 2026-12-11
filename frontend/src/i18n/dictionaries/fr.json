@@ -4163,5 +4163,12 @@
     "iosTitle": "Installer l'application sur votre iPhone",
     "iosSteps": "Ouvrez cette page dans Safari.|Touchez le bouton Partager (carré avec une flèche).|Choisissez « Sur l'écran d'accueil », puis « Ajouter ».",
     "close": "Fermer"
+  },
+  "push": {
+    "enable": "Activer les notifications",
+    "enabled": "Notifications activées",
+    "turnOff": "Désactiver les notifications sur cet appareil",
+    "blocked": "Les notifications sont bloquées pour ce site : autorisez-les dans les réglages du navigateur.",
+    "failed": "Impossible d'activer les notifications. Réessayez."
   }
 }
