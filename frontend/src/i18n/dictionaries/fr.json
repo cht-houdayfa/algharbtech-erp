@@ -26,7 +26,9 @@
     "pos": "Caisse",
     "manufacturing": "Fabrication",
     "projects": "Projets",
-    "school": "École"
+    "school": "École",
+    "more": "Plus",
+    "menu": "Menu principal"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -4151,5 +4153,15 @@
     "remove": "Retirer",
     "deleteConfirm": "Retirer cette personne de l'équipage ? Son compte est fermé.",
     "edit": "Modifier"
+  },
+  "pwa": {
+    "name": "Algharb ERP",
+    "shortName": "Algharb",
+    "description": "Gestion des entreprises et écoles marocaines, en arabe, français et anglais.",
+    "offline": "Pas de connexion Internet : vos actions seront envoyées au retour du réseau.",
+    "install": "Installer l'application",
+    "iosTitle": "Installer l'application sur votre iPhone",
+    "iosSteps": "Ouvrez cette page dans Safari.|Touchez le bouton Partager (carré avec une flèche).|Choisissez « Sur l'écran d'accueil », puis « Ajouter ».",
+    "close": "Fermer"
   }
 }

@@ -52,8 +52,8 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         <p className="min-w-40 text-center text-lg font-semibold">{label}</p>
         <Link href={`${base}?month=${shiftMonth(month, 1).slice(0, 7)}`} className="rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-sand-200 hover:bg-sand-100 rtl:rotate-180" aria-label={t.billing.next}>›</Link>
       </div>
-      <div className="grid gap-6 xl:grid-cols-3">
-        <div className="flex flex-col gap-6 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div className="flex min-w-0 flex-col gap-6 xl:col-span-2">
           <Card>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-semibold">{t.billing.toBill}</h2>
@@ -91,7 +91,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
               {b.invoices.length > 0 && <p className="text-sm text-ink-500">{t.billing.total} <span className="font-semibold text-ink-900">{money(billedTotal)}</span></p>}
             </div>
             {b.invoices.length === 0 ? <p className="text-sm text-ink-500">{t.billing.noInvoices}</p> : (
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead className="text-xs text-ink-500">
                   <tr className="border-b border-sand-200">
                     <th className="py-2 text-start font-medium">{t.billing.invoice}</th>
@@ -112,7 +112,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </Card>
         </div>

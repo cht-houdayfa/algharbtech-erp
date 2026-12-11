@@ -60,5 +60,5 @@ export async function logout(form: FormData) {
   const session = await getSession();
   if (session) await revokeKey(session).catch(() => undefined); // the key also expires on its own
   await clearSession();
-  redirect(`/${isLocale(lang) ? lang : "ar"}/login`);
+  redirect(`/${isLocale(lang) ? lang : "ar"}/login?out=1`);
 }

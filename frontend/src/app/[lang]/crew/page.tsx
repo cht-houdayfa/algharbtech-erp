@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { logout } from "@/app/auth-actions";
+import { InstallButton } from "@/components/pwa";
 import { getCrewInfo } from "@/lib/bus";
 import { OdooError } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
@@ -39,7 +40,8 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
     failure = e instanceof OdooError && e.status === 403 ? e.message : t.unavailable;
   }
   const bar = (
-    <div className="flex items-center gap-1 text-sm">
+    <div className="flex flex-wrap items-center justify-end gap-1 text-sm">
+      <InstallButton t={dict.pwa} className="hover:bg-white/10" />
       {locales.filter((l) => l !== locale).map((l) => (
         <Link key={l} href={`/${l}/crew`} className="rounded-lg px-2 py-1 opacity-80 hover:bg-white/10">{localeMeta[l].label}</Link>
       ))}
