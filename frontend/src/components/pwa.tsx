@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useOffline } from "next/offline";
+import { dropPushSubscription } from "./push-button";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -94,6 +95,7 @@ export function SignedOutCleanup() {
       sessionStorage.clear();
     } catch { /* storage off */ }
     navigator.serviceWorker?.controller?.postMessage("signed-out");
+    dropPushSubscription().catch(() => undefined);
   }, []);
   return null;
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { InstallButton } from "./pwa";
+import { PushButton } from "./push-button";
 import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -45,6 +46,7 @@ export function Shell({ locale, dict, active, path, children }: {
           <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-500 font-bold text-white lg:hidden">غ</div>
           <input aria-label={dict.app.search} placeholder={dict.app.search} className="hidden w-full max-w-sm rounded-xl bg-sand-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 sm:block" />
           <InstallButton t={dict.pwa} className="text-brand-700 hover:bg-brand-50" />
+          <PushButton t={dict.push} lang={locale} className="text-brand-700 hover:bg-brand-50" />
           <nav aria-label={dict.app.language} className="ms-auto flex gap-1 rounded-xl bg-sand-100 p-1 text-xs sm:text-sm">
             {locales.map((l) => (
               <Link key={l} href={`/${l}${path}`} hrefLang={l} lang={l}

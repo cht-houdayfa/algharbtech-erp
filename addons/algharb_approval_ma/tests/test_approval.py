@@ -51,3 +51,29 @@ class TestApproval(TransactionCase):
         order.with_user(self.manager).algharb_reject("Budget <2027>")
         self.assertEqual(order.state, "cancel")
         self.assertIn("Budget &lt;2027&gt;", order.message_ids[0].body)
+
+    def test_notifications(self):
+        import json
+        from unittest.mock import patch
+        keys = {"p256dh": "BPkey", "auth": "authkey"}
+        Users = self.env["res.users"]
+        Users.with_user(self.manager).algharb_push_subscribe("https://push.example.com/manager", keys)
+        Users.with_user(self.buyer).algharb_push_subscribe("https://push.example.com/buyer", keys)
+
+        def pushes(endpoint):
+            return [json.loads(p.payload) for p in self.env["mail.push"].sudo().search(
+                [("mail_push_device_id.endpoint", "=", endpoint)])]
+
+        with patch.object(type(self.env["ir.cron"]), "_trigger"):
+            self._order(5000)  # no approval needed: nobody told
+            self.assertEqual(pushes("https://push.example.com/manager"), [])
+            order = self._order(50000)
+            waiting = pushes("https://push.example.com/manager")
+            self.assertEqual(len(waiting), 1)
+            self.assertTrue(waiting[0]["url"].endswith("/approvals"))
+            self.assertIn(order.name, waiting[0]["body"])
+            self.assertEqual(pushes("https://push.example.com/buyer"), [])
+            order.with_user(self.manager).algharb_approve()
+            decided = pushes("https://push.example.com/buyer")
+            self.assertEqual(len(decided), 1)
+            self.assertTrue(decided[0]["url"].endswith(f"/purchases/orders/{order.id}"))

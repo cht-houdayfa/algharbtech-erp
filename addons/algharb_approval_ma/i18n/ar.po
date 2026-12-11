@@ -19,6 +19,24 @@ msgstr ""
 #. module: algharb_approval_ma
 #. odoo-python
 #: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "%(order)s was approved: it can be sent to the supplier."
+msgstr "تمت الموافقة على %(order)s: يمكن إرساله إلى المورّد."
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "%(order)s was rejected."
+msgstr "رُفض %(order)s."
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "%(order)s, %(supplier)s: %(total)s"
+msgstr "%(order)s، %(supplier)s: %(total)s"
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
 msgid "Approved by %s."
 msgstr "وافق عليه %s."
 
@@ -62,6 +80,24 @@ msgstr "مديرو المشتريات وحدهم يمكنهم الموافقة �
 #: code:addons/algharb_approval_ma/models/res_company.py:0
 msgid "Only purchase managers can change the approval rule."
 msgstr "مديرو المشتريات وحدهم يمكنهم تغيير قاعدة الموافقة."
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "Order approved"
+msgstr "تمت الموافقة على الطلب"
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "Order rejected"
+msgstr "رُفض الطلب"
+
+#. module: algharb_approval_ma
+#. odoo-python
+#: code:addons/algharb_approval_ma/models/purchase_order.py:0
+msgid "Order waiting for approval"
+msgstr "طلب ينتظر الموافقة"
 
 #. module: algharb_approval_ma
 #: model:ir.model,name:algharb_approval_ma.model_purchase_order

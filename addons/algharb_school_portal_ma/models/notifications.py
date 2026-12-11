@@ -1,0 +1,78 @@
+import logging
+
+from odoo import api, models
+
+from odoo.addons.algharb_school_ma.lib import geo
+
+_logger = logging.getLogger(__name__)
+
+
+class AlgharbSchoolRun(models.Model):
+    """Tells the families when their child's bus is approaching their stop (once per trip and stop)."""
+    _inherit = "algharb.school.run"
+
+    def _algharb_add_points(self, points):
+        res = super()._algharb_add_points(points)
+        if self.state == "running" and self.position_at:
+            try:
+                with self.env.cr.savepoint():
+                    self._algharb_notify_approaching()
+            except Exception:  # noqa: BLE001 - a notification must never lose the bus's position
+                _logger.exception("Bus approaching notification failed for run %s", self.id)
+        return res
+
+    def _algharb_notify_approaching(self):
+        self.ensure_one()
+        position = (self.latitude, self.longitude)
+        if not any(position):
+            return
+        marks = {b.student_id.id: b.state for b in self.boarding_ids}
+        by_stop = {}
+        for child in self._algharb_riders():
+            mark = marks.get(child.id)
+            # Morning: children still waiting at their stop. Afternoon: children on the bus, not yet dropped off.
+            if (self.direction == "to_school" and mark) or (self.direction == "home" and mark != "boarded"):
+                continue
+            stop = self._algharb_stop_of(child, self.direction)
+            coords = stop._algharb_coords() if stop else None
+            if coords and geo.approach(round(geo.distance_m(*position, *coords))) in ("near", "at_stop"):
+                by_stop.setdefault(stop, self.env["algharb.student"])
+                by_stop[stop] |= child
+        Push = self.env["algharb.push"]
+        bus = self.bus_id.name or ""
+        for stop, children in by_stop.items():
+            for guardian, kids in children.grouped("guardian_id").items():
+                names = ", ".join(kids.mapped("name"))
+                users = guardian.user_ids
+                if not users:
+                    continue
+                morning = self.direction == "to_school"
+                Push._send(users, lambda env, names=names, stop=stop, morning=morning: (
+                    env._("The bus is approaching") if morning else env._("The bus is nearly home"),
+                    env._("%(bus)s is about to reach %(stop)s (%(names)s).", bus=bus, stop=stop.name, names=names),
+                ), "/parent/services", tag=f"bus-{self.id}", key=f"bus-near:{self.id}:{stop.id}:{guardian.id}")
+
+
+class AlgharbSchoolMessage(models.Model):
+    """A message from the school reaches the family's phones, one from a family the school office's."""
+    _inherit = "algharb.school.message"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        messages = super().create(vals_list)
+        Push = self.env["algharb.push"]
+        for msg in messages:
+            school = msg.company_id.name or ""
+            if msg.author == "school":
+                users = msg.guardian_id.user_ids
+                # The message itself stays in the app: a phone's lock screen is not private.
+                Push._send(users, lambda env, school=school: (
+                    school, env._("The school sent you a message.")), "/parent/messages", tag="school-messages")
+            else:
+                office = self.env.ref("algharb_school_ma.group_school_user").sudo().all_user_ids.filtered(
+                    lambda u, c=msg.company_id: c in u.company_ids and not u.share) - msg.author_id
+                family = msg.guardian_id.name or ""
+                Push._send(office, lambda env, family=family: (
+                    env._("Message from a family"), env._("%s wrote to the school.", family)),
+                    f"/school/messages/{msg.guardian_id.id}", tag=f"family-{msg.guardian_id.id}")
+        return messages

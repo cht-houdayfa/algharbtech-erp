@@ -219,3 +219,48 @@ class TestParentsDiaryMessages(TransactionCase):
         Run._algharb_crew_finish(bus_rec, run["id"])
         morning = P.algharb_parent_bus_live()["trips"][0]
         self.assertEqual((morning["state"], morning["position"], morning["mark"]), ("done", None, "boarded"))
+
+    def test_notifications(self):
+        import json
+        from unittest.mock import patch
+        S, P = self.Student, self.P
+        parent = P.env.user
+        Users = self.env["res.users"]
+        keys = {"p256dh": "BPkey", "auth": "authkey"}
+        Users.with_user(parent).algharb_push_subscribe("https://push.example.com/parent", keys)
+        director = Users.create({"name": "Directrice", "login": "directrice.notif@example.ma",
+                                 "group_ids": [(4, self.env.ref("algharb_school_ma.group_school_manager").id)]})
+        Users.with_user(director).algharb_push_subscribe("https://push.example.com/office", keys)
+        Push = self.env["mail.push"].sudo()
+
+        def pushes(endpoint):
+            return [json.loads(p.payload) for p in Push.search([("mail_push_device_id.endpoint", "=", endpoint)])]
+
+        bus = S.algharb_school_bus_save({"name": "Bus N", "seats": 20})
+        route = S.algharb_school_route_save({"name": "Notif", "bus_id": bus["id"],
+                                             "stops": [{"name": "Mosquée", "pickup": "07:20", "dropoff": "17:05"}]})
+        S.algharb_school_transport_assign(self.child["id"], route["id"], route["stops"][0]["id"])
+        self.env["algharb.school.stop"].browse(route["stops"][0]["id"]).write({"latitude": 33.5950, "longitude": -7.6280})
+        Run = self.env["algharb.school.run"].sudo()
+        bus_rec = self.env["algharb.school.bus"].browse(bus["id"])
+        with patch.object(type(self.env["ir.cron"]), "_trigger"):
+            run = Run._algharb_crew_start(bus_rec, route["trips"][0]["id"])
+            Run._algharb_crew_ping(bus_rec, run["id"], 33.6100, -7.6280, 10)  # about 1.7 km: not yet
+            self.assertEqual(pushes("https://push.example.com/parent"), [])
+            Run._algharb_crew_ping(bus_rec, run["id"], 33.6000, -7.6280, 10)  # about 560 m: approaching
+            Run._algharb_crew_ping(bus_rec, run["id"], 33.5990, -7.6280, 10)  # still close: told once only
+            sent = pushes("https://push.example.com/parent")
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(sent[0]["url"], "/fr/parent/services")
+            self.assertIn("Sara", sent[0]["body"])
+            self.assertEqual(pushes("https://push.example.com/office"), [])
+
+            S.algharb_school_message_send(self.guardian.id, "Merci de signer le cahier.")
+            sent = pushes("https://push.example.com/parent")
+            self.assertEqual(sent[-1]["url"], "/fr/parent/messages")
+            self.assertNotIn("cahier", sent[-1]["body"])  # the message itself stays in the app
+            P.algharb_parent_message_send("C'est fait, merci.")
+            office = pushes("https://push.example.com/office")
+            self.assertEqual(len(office), 1)
+            self.assertTrue(office[0]["url"].endswith(f"/school/messages/{self.guardian.id}"))
+            self.assertEqual(len(pushes("https://push.example.com/parent")), 2)  # not told of their own message
