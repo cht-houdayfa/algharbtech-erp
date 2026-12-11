@@ -1,6 +1,6 @@
 {
     "name": "Algharb - School parents' portal",
-    "version": "19.0.0.4.0",
+    "version": "19.0.0.5.0",
     "summary": "Parents follow their children (attendance, published marks, report cards) and pay school fees by card",
     "description": """
 The school invites each family's guardian by email; the guardian chooses a password and signs in to the

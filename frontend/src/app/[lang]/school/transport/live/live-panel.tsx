@@ -1,14 +1,13 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { BusMap } from "@/components/bus-map";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { BusRun, LiveMap } from "@/lib/bus-types";
 import type { Direction } from "@/lib/school-query";
-import { liveMap, renewBusLink, type SchoolFormState } from "../../actions";
-import { ErrorNote } from "../../error-note";
+import { liveMap } from "../../actions";
 
 type B = Dictionary["bus"];
 const REFRESH_MS = 15_000;
@@ -29,7 +28,22 @@ export function LivePanel({ initial, locale, t, directions }: { initial: LiveMap
   }, [locale]);
   const running = data.runs.filter((r) => r.state === "running");
   const onMap = running.filter((r) => r.position);
+  const stalled = running.filter((r) => r.stalled);
   return (
+    <div className="flex flex-col gap-6">
+    {stalled.length > 0 && (
+      <div role="alert" className="rounded-card bg-danger-100 p-4 text-sm text-danger-700">
+        <p className="font-semibold">{t.stalledTitle}</p>
+        <ul className="mt-1 flex flex-col gap-1">
+          {stalled.map((r) => (
+            <li key={r.id}>
+              <bdi>{r.bus_name}</bdi> · <bdi>{r.route_name}</bdi> · {t.stalledSince.replace("{age}", r.position ? ageText(t, r.position.age) : t.noPosition)}
+              {r.driver_phone && <> · <a href={`tel:${r.driver_phone}`} dir="ltr" className="font-semibold underline">{r.driver_phone}</a></>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
       <Card>
         <div className="mb-3 flex items-center justify-between gap-2">
@@ -51,6 +65,7 @@ export function LivePanel({ initial, locale, t, directions }: { initial: LiveMap
         )}
       </Card>
     </div>
+    </div>
   );
 }
 
@@ -60,12 +75,13 @@ function RunRow({ r, t, directions }: { r: BusRun; t: B; directions: Record<Dire
     <li className="flex flex-col gap-1 py-3 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-medium"><bdi>{r.bus_name}</bdi> · <bdi>{r.route_name}</bdi></span>
-        <Badge tone={r.state === "done" ? "neutral" : pos?.stale || !pos ? "warning" : "success"}>
-          {r.state === "done" ? t.done : !pos ? t.noPosition : pos.stale ? t.lost : t.running}
+        <Badge tone={r.state === "done" ? "neutral" : r.stalled ? "danger" : pos?.stale || !pos ? "warning" : "success"}>
+          {r.state === "done" ? t.done : r.stalled ? t.stalled : !pos ? t.noPosition : pos.stale ? t.lost : t.running}
         </Badge>
       </div>
       <p className="text-ink-500">
         {directions[r.direction]}
+        {r.started_by && <> · 👤 <bdi>{r.started_by}</bdi></>}
         {pos && r.state === "running" && <> · {t.lastSeen} {ageText(t, pos.age)}{pos.speed > 0 && <> · <span dir="ltr">{Math.round(pos.speed)} km/h</span></>}</>}
       </p>
       <p className="text-ink-700">
@@ -74,17 +90,5 @@ function RunRow({ r, t, directions }: { r: BusRun; t: B; directions: Record<Dire
         {r.driver_phone && <> · <a href={`tel:${r.driver_phone}`} dir="ltr" className="font-semibold text-brand-700 hover:underline">{r.driver_phone}</a></>}
       </p>
     </li>
-  );
-}
-
-export function RenewLink({ t, b, locale, bus }: { t: Dictionary["school"]; b: B; locale: Locale; bus: number }) {
-  const [state, action, pending] = useActionState<SchoolFormState, FormData>(renewBusLink, {});
-  return (
-    <form action={action} onSubmit={(e) => { if (!window.confirm(b.renewConfirm)) e.preventDefault(); }}>
-      <input type="hidden" name="lang" value={locale} />
-      <input type="hidden" name="bus" value={bus} />
-      <button disabled={pending} className="whitespace-nowrap text-sm font-semibold text-danger-700 hover:underline disabled:opacity-50">{b.renew}</button>
-      <ErrorNote t={t} error={state.error} />
-    </form>
   );
 }

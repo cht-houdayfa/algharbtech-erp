@@ -76,13 +76,13 @@ describe("admission form limit", () => {
   });
 });
 
-describe("bus crew link limit", () => {
+describe("bus crew limit", () => {
   beforeEach(resetBusLimits);
 
-  it("caps each link per minute, whatever the address", () => {
-    for (let i = 0; i < BUS_LIMITS.link; i++) expect(takeBusSlot("tok", `10.0.0.${i}`, T0 + i)).toBe(true);
-    expect(takeBusSlot("tok", "10.9.9.9", T0 + 100)).toBe(false);
-    expect(takeBusSlot("other", "10.9.9.9", T0 + 100)).toBe(true);
-    expect(takeBusSlot("tok", "10.9.9.9", T0 + BUS_LIMITS.windowMs + 100)).toBe(true);
+  it("caps each crew member per minute", () => {
+    for (let i = 0; i < BUS_LIMITS.user; i++) expect(takeBusSlot(7, T0 + i)).toBe(true);
+    expect(takeBusSlot(7, T0 + 100)).toBe(false);
+    expect(takeBusSlot(8, T0 + 100)).toBe(true);
+    expect(takeBusSlot(7, T0 + BUS_LIMITS.windowMs + 100)).toBe(true);
   });
 });

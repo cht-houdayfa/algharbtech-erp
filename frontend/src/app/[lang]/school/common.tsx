@@ -7,9 +7,11 @@ import { OdooError } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
 /** Loads school data as the user: login again on 401, the staff-only notice on 403.
- * Teachers who are not office staff are sent to their own area, unless the page is part of it. */
+ * Teachers who are not office staff are sent to their own area, unless the page is part of it; a bus's crew to theirs. */
 export async function guarded<T>(locale: Locale, noAccess: string, load: () => Promise<T>, area?: "teacher"): Promise<{ data: T } | { denied: ReactNode }> {
-  if (area !== "teacher" && (await getSession())?.area === "teacher") redirect(`/${locale}/teacher`);
+  const own = (await getSession())?.area;
+  if (own === "crew") redirect(`/${locale}/crew`);
+  if (area !== "teacher" && own === "teacher") redirect(`/${locale}/teacher`);
   try {
     return { data: await load() };
   } catch (e) {

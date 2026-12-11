@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { DIRECTIONS, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar, type Direction } from "@/lib/school-query";
-import type { LiveMap } from "@/lib/bus-types";
+import type { CrewMember, LiveMap } from "@/lib/bus-types";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -1022,17 +1022,61 @@ export async function liveMap(lang: string): Promise<LiveMap | null> {
   }
 }
 
-/** Makes a new crew link for a bus: the old one stops working at once. */
-export async function renewBusLink(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+const crewDone = (lang: string, done: string) => redirect(`/${lang}/school/transport/live?done=${done}#crew`);
+
+/** Adds or changes a bus's driver or attendant (the director). */
+export async function saveCrew(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
-  const bus = id(form.get("bus"));
-  if (!lang || !bus) return { error: "generic" };
+  const values = Object.fromEntries(["name", "role", "phone", "email", "bus_id"].map((k) => [k, String(form.get(k) ?? "").trim()]));
+  if (!lang) return { error: "generic", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  const crew = id(form.get("id"));
+  try {
+    await odoo(key, M, "algharb_school_crew_save", { vals: { ...values, bus_id: id(values.bus_id), ...(crew ? { id: crew } : {}) } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  crewDone(lang, crew ? "crewSaved" : "crewAdded");
+  return {};
+}
+
+export type CrewInviteState = SchoolFormState & { url?: string; login?: string; emailed?: boolean };
+
+/** Opens the crew member's account: a link to choose a password (to send by WhatsApp or SMS, emailed if possible). */
+export async function inviteCrew(_prev: CrewInviteState, form: FormData): Promise<CrewInviteState> {
+  const lang = langOf(form);
+  const crew = id(form.get("crew"));
+  if (!lang || !crew) return { error: "generic" };
   const key = await keyFor(lang);
   if (!key) return { error: "demo" };
   try {
-    await odoo(key, M, "algharb_school_bus_link", { bus_id: bus, renew: true }, lang);
+    const r = await odoo<{ url: string; login: string; emailed: boolean; crew: CrewMember }>(key, M, "algharb_school_crew_invite",
+      { crew_id: crew, lang, link_base: await requestBaseUrl() }, lang);
+    return { url: r.url, login: r.login, emailed: r.emailed };
   } catch (e) {
     return { error: message(e) };
   }
-  redirect(`/${lang}/school/transport/live?done=busLink`);
+}
+
+/** sign_out: every phone and browser of the crew member is signed out; revoke: the account is closed; delete. */
+export async function crewAccess(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const crew = id(form.get("crew"));
+  const what = String(form.get("what") ?? "");
+  const methods: Record<string, [string, string]> = {
+    sign_out: ["algharb_school_crew_sign_out", "crewSignedOut"],
+    revoke: ["algharb_school_crew_revoke", "crewRevoked"],
+    delete: ["algharb_school_crew_delete", "crewDeleted"],
+  };
+  if (!lang || !crew || !Object.hasOwn(methods, what)) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, methods[what][0], { crew_id: crew }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  crewDone(lang, methods[what][1]);
+  return {};
 }

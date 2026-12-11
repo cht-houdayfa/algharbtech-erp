@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { BusMap } from "@/components/bus-map";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { BusRun, CrewInfo, CrewMark, CrewTrip } from "@/lib/bus-types";
+import { MAX_POINTS, type BusRun, type CrewInfo, type CrewMark, type CrewTrip } from "@/lib/bus-types";
 import type { Direction } from "@/lib/school-query";
 
 type T = Dictionary["bus"];
@@ -18,6 +18,7 @@ const PING_MS = 15_000;
 async function call<T = unknown>(body: Record<string, unknown>): Promise<{ ok: boolean; result?: T; message?: string; error?: string }> {
   try {
     const res = await fetch("/api/bus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (res.status === 401) return { ok: false, error: "session" };
     return (await res.json()) as { ok: boolean; result?: T; message?: string };
   } catch {
     return { ok: false, error: "offline" };
@@ -32,8 +33,8 @@ const clock = (ms: number, locale: Locale) =>
  * while it stays open (the screen is kept on where the phone allows it), ticks pupils at each stop, and records a
  * stop's position the first time the bus stands there.
  */
-export function CrewApp({ info, token, locale, t, directions }: {
-  info: CrewInfo; token: string; locale: Locale; t: T; directions: Record<Direction, string>;
+export function CrewApp({ info, locale, t, directions }: {
+  info: CrewInfo; locale: Locale; t: T; directions: Record<Direction, string>;
 }) {
   const router = useRouter();
   const [trips, setTrips] = useState(info.trips);
@@ -47,21 +48,45 @@ export function CrewApp({ info, token, locale, t, directions }: {
   const latest = useRef<Fix | null>(null);
   const lastSent = useRef<number>(0);
 
+  // Signed out (session over, or the school signed this phone out): sign in again; kept positions stay saved.
+  const api = useCallback(async <R = unknown>(body: Record<string, unknown>) => {
+    const reply = await call<R>(body);
+    if (reply.error === "session") router.push(`/${locale}/login`);
+    return reply;
+  }, [locale, router]);
+
   const updateTrip = useCallback((tripId: number, change: (trip: CrewTrip) => CrewTrip) =>
     setTrips((list) => list.map((x) => (x.id === tripId ? change(x) : x))), []);
 
+  // Positions that could not be sent (no signal): kept, then sent together when the phone is back online.
+  const pending = useRef<Fix[]>([]);
   const send = useCallback(async (runId: number) => {
     const f = latest.current;
-    if (!f || f.at <= lastSent.current) return;
-    const reply = await call<{ ok: boolean; state: string }>({ op: "ping", token, lang: locale, run_id: runId, lat: f.lat, lon: f.lon, accuracy: f.accuracy, speed: f.speed });
+    const fresh = f && f.at > lastSent.current ? [f] : [];
+    const batch = [...pending.current, ...fresh].slice(-MAX_POINTS);
+    if (batch.length === 0) return;
+    const reply = batch.length === 1
+      ? await api<{ ok: boolean; state: string }>({ op: "ping", lang: locale, run_id: runId, lat: batch[0].lat, lon: batch[0].lon, accuracy: batch[0].accuracy, speed: batch[0].speed })
+      : await api<{ ok: boolean; state: string }>({ op: "positions", lang: locale, run_id: runId,
+        points: batch.map((x) => ({ seq: x.at, at: x.at / 1000, lat: x.lat, lon: x.lon, accuracy: x.accuracy, speed: x.speed })) });
     if (reply.ok) {
-      lastSent.current = f.at;
+      pending.current = [];
+      try {
+        localStorage.removeItem(`crew-pending-${runId}`);
+      } catch { /* nothing kept */ }
+      lastSent.current = Math.max(...batch.map((x) => x.at));
       setSentAt(Date.now());
       setProblem("");
     } else {
+      if (reply.error !== "refused") {
+        pending.current = batch;
+        try {
+          localStorage.setItem(`crew-pending-${runId}`, JSON.stringify(batch));
+        } catch { /* storage full or off: kept in memory only */ }
+      }
       setProblem(reply.error === "offline" ? t.offline : reply.message ?? t.error);
     }
-  }, [locale, t, token]);
+  }, [api, locale, t]);
 
   // While a trip runs: follow the phone's position and send it every 15 seconds.
   const runId = running?.run?.id ?? null;
@@ -72,6 +97,10 @@ export function CrewApp({ info, token, locale, t, directions }: {
       return;
     }
     queueMicrotask(() => setGps((g) => (g === "ok" ? g : "waiting")));
+    try {  // positions kept before the page was reloaded (no signal, signed in again)
+      const kept = JSON.parse(localStorage.getItem(`crew-pending-${runId}`) ?? "[]") as Fix[];
+      if (Array.isArray(kept) && kept.length && pending.current.length === 0) pending.current = kept;
+    } catch { /* nothing usable kept */ }
     const watch = navigator.geolocation.watchPosition((p) => {
       const f = { lat: p.coords.latitude, lon: p.coords.longitude, accuracy: Math.round(p.coords.accuracy), speed: p.coords.speed, at: p.timestamp || Date.now() };
       latest.current = f;
@@ -115,7 +144,7 @@ export function CrewApp({ info, token, locale, t, directions }: {
 
   async function start(trip: CrewTrip) {
     setBusy(true);
-    const reply = await call<BusRun>({ op: "start", token, lang: locale, trip_id: trip.id });
+    const reply = await api<BusRun>({ op: "start", lang: locale, trip_id: trip.id });
     setBusy(false);
     if (!reply.ok || !reply.result) {
       setProblem(reply.message ?? t.error);
@@ -131,7 +160,7 @@ export function CrewApp({ info, token, locale, t, directions }: {
     if (!trip.run || !window.confirm(t.confirmFinish)) return;
     setBusy(true);
     await send(trip.run.id);
-    const reply = await call<BusRun>({ op: "finish", token, lang: locale, run_id: trip.run.id });
+    const reply = await api<BusRun>({ op: "finish", lang: locale, run_id: trip.run.id });
     setBusy(false);
     if (!reply.ok || !reply.result) {
       setProblem(reply.message ?? t.error);
@@ -147,7 +176,7 @@ export function CrewApp({ info, token, locale, t, directions }: {
     const current = trip.pupils.find((p) => p.id === pupil)?.mark ?? null;
     const next = current === value ? null : value;
     updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (p.id === pupil ? { ...p, mark: next } : p)) }));
-    const reply = await call({ op: "mark", token, lang: locale, run_id: trip.run.id, student_id: pupil, mark: next });
+    const reply = await api({ op: "mark", lang: locale, run_id: trip.run.id, student_id: pupil, mark: next });
     if (!reply.ok) {
       updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (p.id === pupil ? { ...p, mark: current } : p)) }));
       setProblem(reply.message ?? t.offline);
@@ -160,7 +189,7 @@ export function CrewApp({ info, token, locale, t, directions }: {
       setProblem(t.gps.waiting);
       return;
     }
-    const reply = await call<{ lat: number; lon: number }>({ op: "stop_here", token, lang: locale, run_id: trip.run.id, stop_id: stopId, lat: f.lat, lon: f.lon, accuracy: f.accuracy });
+    const reply = await api<{ lat: number; lon: number }>({ op: "stop_here", lang: locale, run_id: trip.run.id, stop_id: stopId, lat: f.lat, lon: f.lon, accuracy: f.accuracy });
     if (!reply.ok || !reply.result) {
       setProblem(reply.message ?? t.error);
       return;

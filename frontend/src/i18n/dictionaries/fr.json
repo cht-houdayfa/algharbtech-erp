@@ -171,7 +171,7 @@
   "login": {
     "title": "Connexion",
     "subtitle": "Utilisez votre compte Algharb ERP.",
-    "login": "E-mail ou identifiant",
+    "login": "E-mail, numéro de mobile ou identifiant",
     "password": "Mot de passe",
     "submit": "Se connecter",
     "submitting": "Connexion…",
@@ -3043,7 +3043,11 @@
       "canteenPupil": "La formule de cantine de l'élève est enregistrée.",
       "canteenSettings": "Les tarifs de la cantine sont enregistrés.",
       "tripOff": "L'élève est retiré de ce trajet ; l'autre est conservé.",
-      "busLink": "Un nouveau lien est créé : envoyez-le à l'équipage. L'ancien ne fonctionne plus."
+      "crewAdded": "Le membre d'équipage est ajouté : ouvrez son compte pour lui envoyer le lien d'activation.",
+      "crewSaved": "Enregistré.",
+      "crewSignedOut": "Déconnecté de tous les appareils.",
+      "crewRevoked": "Le compte est fermé.",
+      "crewDeleted": "Retiré de l'équipage."
     },
     "fees": {
       "registration": "Inscription",
@@ -4035,15 +4039,10 @@
   "bus": {
     "title": "Bus scolaire",
     "unavailable": "Le serveur de l'école est injoignable. Réessayez dans un instant.",
-    "invalid": "Ce lien ne fonctionne plus. Demandez à l'école le nouveau lien du bus.",
     "liveTitle": "Bus en route",
     "liveIntro": "Où se trouve chaque bus pendant ses trajets, d'après le téléphone du chauffeur ou de l'accompagnateur, et qui est monté. Les positions sont gardées une semaine.",
-    "linksTitle": "Liens des équipages",
-    "linksHelp": "Envoyez le lien de chaque bus à son chauffeur ou accompagnateur (WhatsApp ou SMS). Il l'ouvre sur son téléphone, sans compte, démarre le trajet et garde la page ouverte : la position du bus est envoyée toutes les 15 secondes. Toute personne ayant le lien peut envoyer la position : créez un nouveau lien s'il a été partagé par erreur.",
     "copy": "Copier",
     "copied": "Copié",
-    "renew": "Nouveau lien",
-    "renewConfirm": "Créer un nouveau lien ? L'actuel cessera de fonctionner sur le téléphone de l'équipage.",
     "offline": "Pas de connexion : la position sera renvoyée dès le retour du réseau.",
     "error": "Une erreur est survenue. Réessayez.",
     "confirmFinish": "Terminer ce trajet ? La position ne sera plus envoyée.",
@@ -4113,6 +4112,44 @@
     "atStop": "Le bus est à votre arrêt.",
     "nearStop": "À l'approche : à {d} de votre arrêt.",
     "onTheWay": "En route : à {d} de votre arrêt.",
-    "callDriver": "Appeler le chauffeur"
+    "callDriver": "Appeler le chauffeur",
+    "stalled": "N'envoie plus",
+    "stalledTitle": "Un bus en trajet n'envoie plus sa position",
+    "stalledSince": "dernière position {age}",
+    "revoke": "Fermer le compte",
+    "revokeConfirm": "Fermer ce compte ? La personne sera déconnectée et ne pourra plus se connecter.",
+    "crewTitle": "Chauffeurs et accompagnateurs",
+    "crewHelp": "Chaque chauffeur et accompagnateur a son propre compte et ne voit que les trajets du jour de son bus. Il se connecte comme tout le monde (mot de passe, validation en deux étapes s'il l'active), avec son numéro de mobile ou son e-mail. Ouvrez le compte, puis envoyez-lui le lien d'activation par WhatsApp ou SMS. Si un téléphone est perdu, déconnectez-le de tous ses appareils.",
+    "noCrew": "Aucun chauffeur ni accompagnateur.",
+    "crewAdd": "Ajouter un chauffeur ou accompagnateur",
+    "crewName": "Nom complet",
+    "crewRole": "Rôle",
+    "crewPhone": "Mobile",
+    "crewPhoneHelp": "Son identifiant s'il n'a pas d'e-mail.",
+    "crewEmail": "E-mail (facultatif)",
+    "crewBus": "Bus",
+    "roles": {
+      "driver": "Chauffeur",
+      "attendant": "Accompagnateur"
+    },
+    "accountStates": {
+      "none": "Pas de compte",
+      "invited": "Pas encore activé",
+      "active": "Compte actif"
+    },
+    "crewLogin": "identifiant",
+    "lastLogin": "dernière connexion",
+    "sessions": "{n} appareil(s) connecté(s)",
+    "invite": "Ouvrir le compte",
+    "inviteAgain": "Nouveau lien d'activation",
+    "inviteDone": "Compte prêt, identifiant : {login}.",
+    "inviteSend": "Envoyez-lui ce lien (WhatsApp ou SMS) pour choisir son mot de passe. Il est valable 6 jours.",
+    "inviteSendEmailed": "Le lien a aussi été envoyé par e-mail. Vous pouvez aussi l'envoyer par WhatsApp ou SMS ; il est valable 6 jours.",
+    "inviteReopened": "Le compte est rouvert : il se connecte avec son mot de passe habituel.",
+    "signOut": "Déconnecter de tous les appareils",
+    "signOutConfirm": "Déconnecter cette personne de tous ses téléphones et navigateurs ? Elle devra se reconnecter.",
+    "remove": "Retirer",
+    "deleteConfirm": "Retirer cette personne de l'équipage ? Son compte est fermé.",
+    "edit": "Modifier"
   }
 }

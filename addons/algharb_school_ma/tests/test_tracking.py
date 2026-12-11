@@ -1,6 +1,9 @@
+from datetime import timedelta
+
 from freezegun import freeze_time
 
-from odoo.exceptions import UserError
+from odoo import fields
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -29,45 +32,99 @@ class TestBusTracking(TransactionCase):
         S.algharb_school_transport_assign(cls.b["id"], cls.route["id"], cls.stop1, "to_school")
         cls.to_school, cls.home = (t["id"] for t in cls.route["trips"])
         cls.Run = cls.env["algharb.school.run"].sudo()
+        cls.hamid = S.algharb_school_crew_save({"name": "Hamid", "role": "driver", "phone": "0661 23 45 67", "bus_id": cls.bus["id"]})
+        cls.other = S.algharb_school_crew_save({"name": "Omar", "role": "driver", "phone": "+212 662 00 00 01", "bus_id": cls.bus2["id"]})
+        invite = S.algharb_school_crew_invite(cls.hamid["id"], "ar", "https://ecole.example.ma")
+        cls.invite = invite
+        cls.user = cls.env["res.users"].search([("login", "=", "0661234567")])
+        S.algharb_school_crew_invite(cls.other["id"], "fr", "https://ecole.example.ma")
+        cls.user2 = cls.env["res.users"].search([("login", "=", "0662000001")])
 
-    def test_crew_link_and_trip(self):
+    def app(self, user=None):
+        return self.env["algharb.school.crew.app"].with_user(user or self.user)
+
+    def test_crew_account(self):
+        S = self.S
+        self.assertTrue(self.invite["url"].startswith("https://ecole.example.ma/ar/invite?token="))
+        self.assertFalse(self.invite["emailed"])  # no email: the link is sent by WhatsApp or SMS
+        self.assertEqual(self.invite["login"], "0661234567")
+        self.assertTrue(self.user.share)  # a portal account: no access to the office's screens
+        self.assertEqual(self.user._algharb_frontend_area(), "crew")
+        with self.assertRaises(AccessError):
+            S.with_user(self.user).algharb_school_live()
+        with self.assertRaises(AccessError):  # a parent or office user is not crew
+            self.env["algharb.school.crew.app"].algharb_crew_info()
+        with self.assertRaises(UserError):
+            S.algharb_school_crew_save({"name": "X", "phone": "12345", "bus_id": self.bus["id"]})
+        rows = {r["name"]: r for r in S.algharb_school_crew()}
+        self.assertEqual((rows["Hamid"]["state"], rows["Hamid"]["bus_name"]), ("invited", "Bus G"))
+        # Signed out of every device, then the account closed: the crew area is refused.
+        self.env["res.users.apikeys"].with_user(self.user)._generate("rpc", "Algharb frontend test", fields.Datetime.now() + timedelta(hours=1))
+        self.assertEqual(S.algharb_school_crew()[0]["sessions"], 1)
+        self.assertEqual(S.algharb_school_crew_sign_out(self.hamid["id"])["sessions"], 0)
+        S.algharb_school_crew_revoke(self.hamid["id"])
+        self.assertFalse(self.user.active)
+        self.assertEqual(S.algharb_school_crew_invite(self.hamid["id"], "fr", "https://ecole.example.ma")["crew"]["state"], "invited")
+
+    def test_director_manages_crew(self):
+        """A real director (not the superuser): crew records are read-only to the staff, changed through the API."""
+        director = self.env["res.users"].create({
+            "name": "Directrice", "login": "directrice@ecole.example.ma", "company_id": self.env.company.id,
+            "company_ids": [(6, 0, [self.env.company.id])],
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id, self.env.ref("algharb_school_ma.group_school_manager").id])]})
+        S = self.S.with_user(director)
+        m = S.algharb_school_crew_save({"name": "Naima", "role": "attendant", "phone": "0662112233", "bus_id": self.bus["id"]})
+        S.algharb_school_crew_save({**m, "name": "Naïma B."})
+        invite = S.algharb_school_crew_invite(m["id"], "fr", "https://ecole.example.ma")
+        self.assertEqual((invite["login"], invite["crew"]["name"]), ("0662112233", "Naïma B."))
+        S.algharb_school_crew_sign_out(m["id"])
+        S.algharb_school_crew_revoke(m["id"])
+        self.assertTrue(S.algharb_school_crew_delete(m["id"]))
+        secretary = self.env["res.users"].create({
+            "name": "Secrétaire", "login": "secretaire@ecole.example.ma", "company_id": self.env.company.id,
+            "company_ids": [(6, 0, [self.env.company.id])],
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id, self.env.ref("algharb_school_ma.group_school_user").id])]})
+        self.assertEqual(len(self.S.with_user(secretary).algharb_school_crew()), 2)  # sees the crew ...
+        with self.assertRaises(AccessError):  # ... but only the director opens accounts
+            self.S.with_user(secretary).algharb_school_crew_invite(self.other["id"], "fr", "https://ecole.example.ma")
+
+    def test_crew_trip(self):
         S, Run = self.S, self.Run
-        token = S.algharb_school_bus_link(self.bus["id"])["token"]
-        self.assertEqual(S.algharb_school_bus_link(self.bus["id"])["token"], token)  # kept until renewed
-        self.assertIsNone(Run._algharb_crew_info("x" * 32))
+        app = self.app()
         with freeze_time("2095-10-06 06:00:00"):  # 07:00 in Casablanca
-            info = Run._algharb_crew_info(token)
-            self.assertEqual((info["date"], [(t["direction"], t["run"]) for t in info["trips"]]),
-                             ("2095-10-06", [("to_school", None), ("home", None)]))
+            info = app.algharb_crew_info()
+            self.assertEqual((info["date"], info["bus"]["name"], [(t["direction"], t["run"]) for t in info["trips"]]),
+                             ("2095-10-06", "Bus G", [("to_school", None), ("home", None)]))
             self.assertEqual([(p["name"], p["stop_id"]) for p in info["trips"][0]["pupils"]],
                              [("Amine", self.stop2), ("Basma", self.stop1)])
             self.assertEqual([p["name"] for p in info["trips"][1]["pupils"]], ["Amine"])  # Basma goes home otherwise
-            run = Run._algharb_crew_start(token, self.to_school)
-            self.assertEqual((run["state"], run["riders"], run["position"]), ("running", 2, None))
+            run = app.algharb_crew_start(self.to_school)
+            self.assertEqual((run["state"], run["riders"], run["position"], run["started_by"]), ("running", 2, None, "Hamid"))
             # Positions: a phone without a fix is ignored; the trail keeps a point every 10 s or 30 m.
-            self.assertTrue(Run._algharb_crew_ping(token, run["id"], 0, 0)["ignored"])
-            self.assertTrue(Run._algharb_crew_ping(token, run["id"], 33.5890, -7.6320, 15, 8)["ok"])
-            Run._algharb_crew_ping(token, run["id"], 33.58901, -7.63201, 15, 8)
+            self.assertTrue(app.algharb_crew_ping(run["id"], 0, 0)["ignored"])
+            self.assertTrue(app.algharb_crew_ping(run["id"], 33.5890, -7.6320, 15, 8)["ok"])
+            app.algharb_crew_ping(run["id"], 33.58901, -7.63201, 15, 8)
             record = Run.browse(run["id"])
             self.assertEqual(len(record.point_ids), 1)
             self.assertAlmostEqual(record.speed, 28.8)
-            # Pupils boarding; a stranger to the trip is refused.
-            Run._algharb_crew_mark(token, run["id"], self.a["id"], "boarded")
-            Run._algharb_crew_mark(token, run["id"], self.b["id"], "absent")
+            # Pupils boarding, with who ticked them; a stranger to the trip is refused.
+            app.algharb_crew_mark(run["id"], self.a["id"], "boarded")
+            app.algharb_crew_mark(run["id"], self.b["id"], "absent")
+            self.assertEqual(record.boarding_ids.user_id, self.user)
             with self.assertRaises(UserError):
-                Run._algharb_crew_mark(token, run["id"], self.c["id"], "boarded")
+                app.algharb_crew_mark(run["id"], self.c["id"], "boarded")
             # The stop's position, only from a precise fix.
             with self.assertRaises(UserError):
-                Run._algharb_crew_stop_here(token, run["id"], self.stop2, 33.59, -7.63, 300)
-            Run._algharb_crew_stop_here(token, run["id"], self.stop2, 33.5950, -7.6280, 10)
-            # Another bus's link cannot touch this run.
-            other = S.algharb_school_bus_link(self.bus2["id"])["token"]
+                app.algharb_crew_stop_here(run["id"], self.stop2, 33.59, -7.63, 300)
+            app.algharb_crew_stop_here(run["id"], self.stop2, 33.5950, -7.6280, 10)
+            # Another bus's crew cannot touch this run, nor start this bus's trips.
+            other = self.app(self.user2)
             with self.assertRaises(UserError):
-                Run._algharb_crew_ping(other, run["id"], 33.59, -7.63)
-            with self.assertRaises(UserError):  # nor start a trip of this bus
-                Run._algharb_crew_start(other, self.home)
+                other.algharb_crew_ping(run["id"], 33.59, -7.63)
+            with self.assertRaises(UserError):
+                other.algharb_crew_start(self.home)
         with freeze_time("2095-10-06 06:01:00"):
-            Run._algharb_crew_ping(token, run["id"], 33.5891, -7.6321, 15)
+            app.algharb_crew_ping(run["id"], 33.5891, -7.6321, 15)
             live = S.algharb_school_live()
             row = live["runs"][0]
             self.assertEqual((row["boarded"], row["absent"], row["position"]["stale"], len(row["trail"])), (1, 1, False, 2))
@@ -75,19 +132,49 @@ class TestBusTracking(TransactionCase):
         with freeze_time("2095-10-06 06:05:00"):
             self.assertTrue(S.algharb_school_live()["runs"][0]["position"]["stale"])  # silent for 4 minutes
         with freeze_time("2095-10-06 15:30:00"):  # the afternoon trip finishes the morning one left running
-            Run._algharb_crew_start(token, self.home)
-            self.assertEqual(record.state, "done")
-        # A renewed link replaces the old one.
-        S.algharb_school_bus_link(self.bus["id"], renew=True)
-        self.assertIsNone(Run._algharb_crew_info(token))
+            app.algharb_crew_start(self.home)
+            self.assertEqual((record.state, record.ended_by_id), ("done", self.user))
+        # Moved to another bus: the crew member now sees that bus only.
+        S.algharb_school_crew_save({**self.hamid, "bus_id": self.bus2["id"]})
         with self.assertRaises(UserError):
-            Run._algharb_crew_finish(token, run["id"])
+            app.algharb_crew_finish(run["id"])
+
+    def test_batches_and_stall(self):
+        import datetime as dt
+        Run, app = self.Run, self.app()
+        with freeze_time("2095-10-07 06:00:00"):
+            run = app.algharb_crew_start(self.to_school)
+        # Positions kept by the phone while offline, sent together; sending them again counts nothing twice.
+        with freeze_time("2095-10-07 06:05:00"):
+            t0 = (dt.datetime(2095, 10, 7, 6, 1) - dt.datetime(1970, 1, 1)).total_seconds()
+            points = [{"seq": int((t0 + 20 * i) * 1000), "at": t0 + 20 * i, "lat": 33.5890 + 0.001 * i, "lon": -7.6320,
+                       "accuracy": 12, "speed": 9} for i in range(10)]
+            reply = app.algharb_crew_positions(run["id"], points)
+            self.assertEqual(reply["accepted"], 10)
+            record = Run.browse(run["id"])
+            self.assertEqual(len(record.point_ids), 10)
+            self.assertAlmostEqual(record.latitude, 33.5980)
+            again = app.algharb_crew_positions(run["id"], points)
+            self.assertEqual((again["accepted"], len(record.point_ids)), (0, 10))
+            # A position from before the trip started, or a broken one, is ignored.
+            late = app.algharb_crew_positions(run["id"], [
+                {"seq": int(t0 * 1000) + 999999, "at": t0 - 3600, "lat": 33.6, "lon": -7.6}, {"seq": "x", "at": "x"}])
+            self.assertEqual(late["accepted"], 0)
+            with self.assertRaises(UserError):
+                app.algharb_crew_positions(run["id"], points * 30)
+        # Silent for more than 5 minutes: flagged for the office, cleared as soon as it sends again.
+        with freeze_time("2095-10-07 06:12:00"):
+            Run._algharb_cron_stalled()
+            self.assertTrue(record.stalled)
+            self.assertTrue(self.S.algharb_school_live()["runs"][0]["stalled"])
+            app.algharb_crew_ping(run["id"], 33.60, -7.63, 10)
+            self.assertFalse(record.stalled)
 
     def test_cron(self):
-        token = self.S.algharb_school_bus_link(self.bus["id"])["token"]
+        app = self.app()
         with freeze_time("2095-10-06 06:00:00"):
-            run = self.Run._algharb_crew_start(token, self.to_school)
-            self.Run._algharb_crew_ping(token, run["id"], 33.5890, -7.6320)
+            run = app.algharb_crew_start(self.to_school)
+            app.algharb_crew_ping(run["id"], 33.5890, -7.6320)
         with freeze_time("2095-10-07 06:00:00"):
             self.Run._algharb_cron_tracking()
             record = self.Run.browse(run["id"])

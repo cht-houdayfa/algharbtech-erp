@@ -1,5 +1,4 @@
-import secrets
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pytz
 
@@ -13,23 +12,12 @@ POINT_EVERY_S = 10     # a position is kept for the trail at most this often ...
 POINT_MOVED_M = 30     # ... unless the bus moved this far
 KEEP_POINTS_DAYS = 7   # pupils' journeys are not kept longer than a week
 MAX_POINTS = 3000      # per run (a position every 10 s for more than 8 hours)
+MAX_BATCH = 200        # positions a phone may send at once (it keeps them while offline)
+STALL_S = 300          # a running trip silent this long is reported to the school
 
 
 def _iso(value):
     return value.isoformat() + "Z" if value else None
-
-
-class AlgharbSchoolBus(models.Model):
-    _inherit = "algharb.school.bus"
-
-    tracking_token = fields.Char(string="Crew Link Token", copy=False, index=True,
-                                 groups="algharb_school_ma.group_school_user",
-                                 help="Secret of the link the driver or attendant opens on their phone to share the "
-                                      "bus's position. A new link makes the old one stop working.")
-
-    def _algharb_new_token(self):
-        for bus in self:
-            bus.sudo().tracking_token = secrets.token_urlsafe(24)
 
 
 class AlgharbSchoolStop(models.Model):
@@ -65,6 +53,13 @@ class AlgharbSchoolRun(models.Model):
     accuracy = fields.Float(string="Accuracy (m)")
     speed = fields.Float(string="Speed (km/h)")
     position_at = fields.Datetime(string="Position At")
+    stalled = fields.Boolean(string="No Longer Sending", help="The trip is running but the crew's phone has sent "
+                             "nothing for several minutes (screen locked, no signal, battery).")
+    started_by_id = fields.Many2one("res.users", string="Started By", ondelete="set null")
+    ended_by_id = fields.Many2one("res.users", string="Ended By", ondelete="set null")
+    # Positions carry an increasing number (the time the phone took them, in ms): a batch sent again after a lost
+    # reply is only counted once.
+    last_seq = fields.Float(string="Last Position Number", digits=(16, 0), copy=False)
     point_ids = fields.One2many("algharb.school.run.point", "run_id", string="Positions")
     boarding_ids = fields.One2many("algharb.school.boarding", "run_id", string="Boarding")
 
@@ -106,27 +101,21 @@ class AlgharbSchoolRun(models.Model):
                "date": fields.Date.to_string(self.date), "state": self.state, "started_at": _iso(self.started_at),
                "ended_at": _iso(self.ended_at), "position": self._algharb_position(), "riders": len(riders),
                "boarded": sum(1 for s in riders if marks.get(s.id) in ("boarded", "dropped")),
-               "absent": sum(1 for s in riders if marks.get(s.id) == "absent")}
+               "absent": sum(1 for s in riders if marks.get(s.id) == "absent"),
+               "stalled": self.state == "running" and self.stalled,
+               "started_by": self.started_by_id.name or "", "ended_by": self.ended_by_id.name or ""}
         if trail:
             points = self.point_ids.sorted("at")[-trail:]
             row["trail"] = [[p.latitude, p.longitude] for p in points]
         return row
 
-    # ------------------------------------------------------------------ the crew's phone (public link, sudo)
+    # ------------------------------------------------------------------ the crew's phone (crew accounts, see crew.py)
+    # `bus` is the bus of the signed-in crew member, already checked by algharb.school.crew.app; sudo below.
 
     @api.model
-    def _algharb_crew_bus(self, token):
-        """The bus whose crew link this is; nothing for an unknown or empty token."""
-        token = str(token or "")
-        if len(token) < 20:
-            return self.env["algharb.school.bus"]
-        bus = self.env["algharb.school.bus"].sudo().search([("tracking_token", "=", token), ("active", "=", True)], limit=1)
-        return bus if bus and secrets.compare_digest(bus.tracking_token or "", token) else self.env["algharb.school.bus"]
-
-    @api.model
-    def _algharb_crew_run(self, bus, run_id):
+    def _algharb_crew_run(self, buses, run_id):
         run = self.sudo().browse(int(run_id or 0)).exists()
-        if not run or run.bus_id != bus:
+        if not run or run.bus_id not in buses:
             raise UserError(self.env._("This trip is not this bus's."))
         return run
 
@@ -135,12 +124,9 @@ class AlgharbSchoolRun(models.Model):
         return self.env["algharb.student"].sudo()._algharb_bus_trips(bus)
 
     @api.model
-    def _algharb_crew_info(self, token):
+    def _algharb_crew_info(self, bus):
         """What the crew's phone shows: the bus's trips of the day, each with its stops (times and positions), its
         pupils (stop, parent's phone, boarded or not) and its run if started."""
-        bus = self._algharb_crew_bus(token)
-        if not bus:
-            return None
         today = self._algharb_today(bus.company_id)
         runs = {r.trip_id.id: r for r in self.sudo().search([("bus_id", "=", bus.id), ("date", "=", today)])}
         trips = []
@@ -168,60 +154,94 @@ class AlgharbSchoolRun(models.Model):
                 "trips": trips}
 
     @api.model
-    def _algharb_crew_start(self, token, trip_id):
+    def _algharb_crew_start(self, bus, trip_id):
         """Starts (or resumes) a trip of the day; a trip the bus left running is finished first."""
-        bus = self._algharb_crew_bus(token)
-        if not bus:
-            raise UserError(self.env._("This link no longer works: ask the school for the new one."))
         trip = self.env["algharb.school.trip"].sudo().browse(int(trip_id or 0)).exists()
         if not trip or not trip.active or trip._bus() != bus:
             raise UserError(self.env._("This trip is not this bus's."))
         today = self._algharb_today(bus.company_id)
         now = fields.Datetime.now()
         self.sudo().search([("bus_id", "=", bus.id), ("state", "=", "running"), ("trip_id", "!=", trip.id)]).write(
-            {"state": "done", "ended_at": now})
+            {"state": "done", "ended_at": now, "ended_by_id": self.env.uid})
         run = self.sudo().search([("trip_id", "=", trip.id), ("date", "=", today)], limit=1)
         if run:
-            run.write({"state": "running", "ended_at": False, "bus_id": bus.id})
+            run.write({"state": "running", "ended_at": False, "ended_by_id": False, "bus_id": bus.id, "stalled": False})
         else:
-            run = self.sudo().create({"trip_id": trip.id, "bus_id": bus.id, "date": today, "started_at": now})
+            run = self.sudo().create({"trip_id": trip.id, "bus_id": bus.id, "date": today, "started_at": now,
+                                      "started_by_id": self.env.uid})
         return run._algharb_row()
 
     @api.model
-    def _algharb_crew_ping(self, token, run_id, lat, lon, accuracy=None, speed=None):
+    def _algharb_crew_ping(self, buses, run_id, lat, lon, accuracy=None, speed=None):
         """The bus's position from the crew's phone. Imprecise fixes are ignored; the trail keeps a point every few
         seconds or metres."""
-        bus = self._algharb_crew_bus(token)
-        if not bus:
-            raise UserError(self.env._("This link no longer works: ask the school for the new one."))
-        run = self._algharb_crew_run(bus, run_id)
+        run = self._algharb_crew_run(buses, run_id)
         if run.state != "running":
             return {"ok": False, "state": run.state}
         fix = geo.position(lat, lon, accuracy)
         if not fix:
             return {"ok": False, "state": run.state, "ignored": True}
-        lat, lon, accuracy = fix
-        now = fields.Datetime.now()
-        try:
-            kmh = max(0.0, min(float(speed or 0) * 3.6, 200.0))
-        except (TypeError, ValueError):
-            kmh = 0.0
-        last = self.env["algharb.school.run.point"].sudo().search([("run_id", "=", run.id)], order="at desc", limit=1)
-        if (not last or (now - last.at).total_seconds() >= POINT_EVERY_S
-                or geo.distance_m(last.latitude, last.longitude, lat, lon) >= POINT_MOVED_M):
-            if len(run.point_ids) < MAX_POINTS:
-                self.env["algharb.school.run.point"].sudo().create({"run_id": run.id, "latitude": lat, "longitude": lon,
-                                                                    "at": now})
-        run.write({"latitude": lat, "longitude": lon, "accuracy": accuracy or 0.0, "speed": kmh, "position_at": now})
+        run._algharb_add_points([(fields.Datetime.now(), fix, _kmh(speed))])
         return {"ok": True, "state": run.state}
 
+    def _algharb_add_points(self, points):
+        """Adds positions [(at, (lat, lon, accuracy), km/h)] sorted by time: the trail keeps a point every few seconds
+        or metres, the bus's position is the newest one."""
+        self.ensure_one()
+        Point = self.env["algharb.school.run.point"].sudo()
+        last = Point.search([("run_id", "=", self.id)], order="at desc", limit=1)
+        last = (last.at, last.latitude, last.longitude) if last else None
+        count = Point.search_count([("run_id", "=", self.id)])
+        new = []
+        for at, (lat, lon, accuracy), kmh in sorted(points, key=lambda p: p[0]):
+            if (not last or abs((at - last[0]).total_seconds()) >= POINT_EVERY_S
+                    or geo.distance_m(last[1], last[2], lat, lon) >= POINT_MOVED_M):
+                if count + len(new) < MAX_POINTS:
+                    new.append({"run_id": self.id, "latitude": lat, "longitude": lon, "at": at})
+                    last = (at, lat, lon)
+        if new:
+            Point.create(new)
+        at, (lat, lon, accuracy), kmh = max(points, key=lambda p: p[0])
+        if self.state == "running" and (not self.position_at or at >= self.position_at):
+            self.write({"latitude": lat, "longitude": lon, "accuracy": accuracy or 0.0, "speed": kmh,
+                        "position_at": at, "stalled": False})
+
     @api.model
-    def _algharb_crew_mark(self, token, run_id, student_id, mark):
+    def _algharb_crew_positions(self, buses, run_id, points):
+        """Positions the crew's phone kept and sends in one go (it records them even with no signal): each has an
+        increasing number, so a batch sent twice is only counted once, and the time it was taken."""
+        run = self._algharb_crew_run(buses, run_id)
+        if not isinstance(points, list) or len(points) > MAX_BATCH:
+            raise UserError(self.env._("Too many positions at once."))
+        now = fields.Datetime.now()
+        start = (run.started_at or now) - timedelta(minutes=2)
+        end = (run.ended_at if run.state == "done" and run.ended_at else now) + timedelta(minutes=2)
+        last_seq = run.last_seq
+        kept, top = [], last_seq
+        for p in points:
+            if not isinstance(p, dict):
+                continue
+            try:
+                seq = float(p.get("seq") or 0)
+                at = datetime.fromtimestamp(float(p.get("at")), timezone.utc).replace(tzinfo=None)
+            except (TypeError, ValueError, OverflowError, OSError):
+                continue
+            if seq <= last_seq:
+                continue  # already received
+            top = max(top, seq)
+            fix = geo.position(p.get("lat"), p.get("lon"), p.get("accuracy"))
+            if fix and start <= at <= end:
+                kept.append((min(at, now), fix, _kmh(p.get("speed"))))
+        if top > last_seq:
+            run.last_seq = top
+        if kept:
+            run._algharb_add_points(kept)
+        return {"ok": True, "state": run.state, "accepted": len(kept), "last_seq": int(top)}
+
+    @api.model
+    def _algharb_crew_mark(self, buses, run_id, student_id, mark):
         """boarded / dropped / absent for a pupil of the trip; no mark clears it."""
-        bus = self._algharb_crew_bus(token)
-        if not bus:
-            raise UserError(self.env._("This link no longer works: ask the school for the new one."))
-        run = self._algharb_crew_run(bus, run_id)
+        run = self._algharb_crew_run(buses, run_id)
         student = run._algharb_riders().filtered(lambda s: s.id == int(student_id or 0))
         if not student:
             raise UserError(self.env._("This pupil is not on this trip."))
@@ -232,18 +252,16 @@ class AlgharbSchoolRun(models.Model):
         if not mark:
             current.unlink()
         elif current:
-            current.write({"state": mark, "at": fields.Datetime.now()})
+            current.write({"state": mark, "at": fields.Datetime.now(), "user_id": self.env.uid})
         else:
-            Boarding.create({"run_id": run.id, "student_id": student.id, "state": mark, "at": fields.Datetime.now()})
+            Boarding.create({"run_id": run.id, "student_id": student.id, "state": mark, "at": fields.Datetime.now(),
+                             "user_id": self.env.uid})
         return {"student_id": student.id, "mark": mark or None}
 
     @api.model
-    def _algharb_crew_stop_here(self, token, run_id, stop_id, lat, lon, accuracy=None):
+    def _algharb_crew_stop_here(self, buses, run_id, stop_id, lat, lon, accuracy=None):
         """Records a stop's position where the bus stands (so parents see how far the bus is from their stop)."""
-        bus = self._algharb_crew_bus(token)
-        if not bus:
-            raise UserError(self.env._("This link no longer works: ask the school for the new one."))
-        run = self._algharb_crew_run(bus, run_id)
+        run = self._algharb_crew_run(buses, run_id)
         stop = run.route_id.stop_ids.filtered(lambda s: s.id == int(stop_id or 0))
         fix = geo.position(lat, lon, accuracy)
         if not stop:
@@ -254,15 +272,19 @@ class AlgharbSchoolRun(models.Model):
         return {"stop_id": stop.id, "lat": fix[0], "lon": fix[1]}
 
     @api.model
-    def _algharb_crew_finish(self, token, run_id):
-        bus = self._algharb_crew_bus(token)
-        if not bus:
-            raise UserError(self.env._("This link no longer works: ask the school for the new one."))
-        run = self._algharb_crew_run(bus, run_id)
-        run.write({"state": "done", "ended_at": fields.Datetime.now()})
+    def _algharb_crew_finish(self, buses, run_id):
+        run = self._algharb_crew_run(buses, run_id)
+        run.write({"state": "done", "ended_at": fields.Datetime.now(), "ended_by_id": self.env.uid})
         return run._algharb_row()
 
     # ------------------------------------------------------------------ housekeeping
+
+    @api.model
+    def _algharb_cron_stalled(self):
+        """Running trips whose phone went silent are flagged for the school's live map (and back when it sends)."""
+        limit = fields.Datetime.now() - timedelta(seconds=STALL_S)
+        runs = self.sudo().search([("state", "=", "running"), ("stalled", "=", False)])
+        runs.filtered(lambda r: (r.position_at or r.started_at or r.create_date) < limit).write({"stalled": True})
 
     @api.model
     def _algharb_cron_tracking(self):
@@ -274,6 +296,14 @@ class AlgharbSchoolRun(models.Model):
         limit = fields.Datetime.now() - timedelta(days=KEEP_POINTS_DAYS)
         self.env["algharb.school.run.point"].sudo().search([("at", "<", limit)]).unlink()
         self.sudo().search([("date", "<", limit.date())]).write({"latitude": 0, "longitude": 0, "position_at": False})
+
+
+def _kmh(speed):
+    """Speed from the phone in m/s, as km/h (0 when unknown, capped)."""
+    try:
+        return max(0.0, min(float(speed or 0) * 3.6, 200.0))
+    except (TypeError, ValueError):
+        return 0.0
 
 
 class AlgharbSchoolRunPoint(models.Model):
@@ -299,22 +329,14 @@ class AlgharbSchoolBoarding(models.Model):
     state = fields.Selection([("boarded", "Boarded"), ("dropped", "Dropped Off"), ("absent", "Absent")],
                              required=True)
     at = fields.Datetime(required=True)
+    user_id = fields.Many2one("res.users", string="Marked By", ondelete="set null")
 
     _run_student_uniq = models.Constraint("UNIQUE(run_id, student_id)", "One mark per pupil and trip.")
 
 
 class AlgharbStudent(models.Model):
-    """Web frontend API: the crew link of each bus and the map of the buses on the road."""
+    """Web frontend API: the map of the buses on the road."""
     _inherit = "algharb.student"
-
-    @api.model
-    def algharb_school_bus_link(self, bus_id, renew=False):
-        """The secret of the bus's crew link (made on first use); renew makes a new one and the old link stops."""
-        self._algharb_check()
-        bus = self._algharb_get("algharb.school.bus", bus_id)
-        if renew or not bus.sudo().tracking_token:
-            bus._algharb_new_token()
-        return {"bus_id": bus.id, "token": bus.sudo().tracking_token}
 
     @api.model
     def algharb_school_live(self):

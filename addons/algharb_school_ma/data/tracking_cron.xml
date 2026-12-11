@@ -8,4 +8,12 @@
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
     </record>
+    <record id="cron_school_bus_stalled" model="ir.cron">
+        <field name="name">School: flag running bus trips whose phone stopped sending</field>
+        <field name="model_id" ref="model_algharb_school_run"/>
+        <field name="state">code</field>
+        <field name="code">model._algharb_cron_stalled()</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+    </record>
 </odoo>

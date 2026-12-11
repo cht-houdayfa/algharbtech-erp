@@ -48,7 +48,7 @@ async function issueKey(odooCookie: string, origin?: Origin): Promise<LoginResul
   await rpc("/web/session/destroy", {}, headers).catch(() => undefined);
   const t = token.reply.result;
   if (!t) return { error: "unavailable" };
-  return { session: { key: t.key, keyId: t.key_id, uid: t.uid, name: t.name, company: t.company, expires: new Date(t.expires + "Z").toISOString(), ...(t.portal ? { portal: true } : {}), ...(t.area === "teacher" ? { area: "teacher" as const } : {}) } };
+  return { session: { key: t.key, keyId: t.key_id, uid: t.uid, name: t.name, company: t.company, expires: new Date(t.expires + "Z").toISOString(), ...(t.portal ? { portal: true } : {}), ...(t.area === "teacher" || t.area === "crew" ? { area: t.area } : {}) } };
 }
 
 /** Step 1: check the password with Odoo. Users with two-factor get a pending session for step 2. */
