@@ -87,17 +87,16 @@ export function resetAdmissionLimits() {
   admissions.clear();
 }
 
-// Bus crew links: a phone sends a position every 15 s and a few marks; far more than that is a script or a leak.
-export const BUS_LIMITS = { link: 40, ip: 120, windowMs: 60 * 1000 } as const;
-const busCalls = new Map<string, number[]>();
+// Bus crew: a phone sends a position every 15 s and a few marks; far more than that is a script or a stolen session.
+export const BUS_LIMITS = { user: 40, windowMs: 60 * 1000 } as const;
+const busCalls = new Map<number, number[]>();
 
-/** Reserves one call of a bus crew link (secret) from an address; false when over the limit. */
-export function takeBusSlot(link: string, ip: string | null, now = Date.now()): boolean {
-  const slots = [[`link:${link}`, BUS_LIMITS.link], ...(ip ? [[`ip:${ip}`, BUS_LIMITS.ip] as const] : [])] as const;
-  const lists = slots.map(([key]) => (busCalls.get(key) ?? []).filter((t) => now - t < BUS_LIMITS.windowMs));
-  if (slots.some(([, limit], i) => lists[i].length >= limit)) return false;
-  slots.forEach(([key], i) => busCalls.set(key, [...lists[i], now]));
-  if (busCalls.size > 5000) for (const [key, list] of busCalls) if (!list.some((t) => now - t < BUS_LIMITS.windowMs)) busCalls.delete(key);
+/** Reserves one call of a signed-in crew member; false when over the limit. */
+export function takeBusSlot(uid: number, now = Date.now()): boolean {
+  const list = (busCalls.get(uid) ?? []).filter((t) => now - t < BUS_LIMITS.windowMs);
+  if (list.length >= BUS_LIMITS.user) return false;
+  busCalls.set(uid, [...list, now]);
+  if (busCalls.size > 5000) for (const [key, calls] of busCalls) if (!calls.some((t) => now - t < BUS_LIMITS.windowMs)) busCalls.delete(key);
   return true;
 }
 

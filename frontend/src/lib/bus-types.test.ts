@@ -1,18 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { crewParams, crewPoints, isCrewOp, MAX_POINTS, validCrewToken, validPairingCode } from "./bus-types";
+import { crewParams, crewPoints, isCrewOp, MAX_POINTS } from "./bus-types";
 
 describe("crew calls", () => {
   it("knows its operations only", () => {
     expect(["start", "ping", "mark", "stop_here", "finish"].every(isCrewOp)).toBe(true);
     expect(isCrewOp("toString")).toBe(false);
     expect(isCrewOp("unlink")).toBe(false);
-  });
-
-  it("accepts Odoo's link secrets only", () => {
-    expect(validCrewToken("Ab3_x-".repeat(6))).toBe(true);
-    expect(validCrewToken("short")).toBe(false);
-    expect(validCrewToken("a".repeat(30) + "/..")).toBe(false);
-    expect(validCrewToken(42)).toBe(false);
   });
 
   it("keeps the parameters of the operation, as numbers", () => {
@@ -35,12 +28,5 @@ describe("crew calls", () => {
     expect(crewPoints([])).toBeNull();
     expect(crewPoints(Array(MAX_POINTS + 1).fill(p))).toBeNull();
     expect(crewParams("positions", { run_id: 3, points: "x" })).toBeNull();
-  });
-
-  it("accepts a phone's key and pairing codes", () => {
-    expect(validCrewToken("dv" + "a".repeat(43))).toBe(true);
-    expect(validPairingCode("Ab3_x-".repeat(4))).toBe(true);
-    expect(validPairingCode("short")).toBe(false);
-    expect(validPairingCode({})).toBe(false);
   });
 });

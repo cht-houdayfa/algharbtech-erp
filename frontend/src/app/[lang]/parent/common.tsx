@@ -8,6 +8,7 @@ import { requireSession, type Session } from "@/lib/session";
 /** The guardian's session; staff are sent back to their own dashboard. */
 export async function parentSession(locale: Locale): Promise<Session> {
   const session = await requireSession(locale);
+  if (session.area === "crew") redirect(`/${locale}/crew`);
   if (!session.portal) redirect(`/${locale}`);
   return session;
 }

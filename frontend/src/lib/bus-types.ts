@@ -5,15 +5,13 @@ export type BusPosition = { lat: number; lon: number; accuracy: number | null; s
 export type BusRun = {
   id: number; trip_id: number; route_id: number; route_name: string; direction: Direction; bus_id: number; bus_name: string;
   driver: string; driver_phone: string; date: string; state: "running" | "done"; started_at: string | null; ended_at: string | null;
-  position: BusPosition | null; riders: number; boarded: number; absent: number; stalled: boolean; device: string;
+  position: BusPosition | null; riders: number; boarded: number; absent: number; stalled: boolean; started_by: string; ended_by: string;
   trail?: [number, number][];
 };
-export type CrewDevice = {
-  id: number; bus_id: number; name: string; platform: string; state: "pending" | "paired" | "revoked";
-  paired_at: string | null; last_seen: string | null; expires: string | null;
+export type CrewMember = {
+  id: number; name: string; role: "driver" | "attendant"; phone: string; email: string; bus_id: number; bus_name: string;
+  state: "none" | "invited" | "active"; login: string; last_login: string | null; sessions: number;
 };
-export type CrewPairing = { bus_id: number; device_id: number; code: string; expires: string; minutes: number };
-export type CrewPaired = { key: string; device_id: number; school: string; bus: { id: number; name: string; plate: string } };
 /** A position the crew app kept (seconds since 1970 for `at`), sent with others in one go. */
 export type CrewPoint = { seq: number; at: number; lat: number; lon: number; accuracy: number | null; speed: number | null };
 export type CrewMark = "boarded" | "dropped" | "absent";
@@ -29,7 +27,7 @@ export type ParentLiveTrip = {
 };
 export type ParentLive = { date: string; trips: ParentLiveTrip[] };
 
-/** Operations the crew's phone can call, with the parameters each one takes besides the link. */
+/** Operations the crew's phone can call (as the signed-in crew member), with the parameters each one takes. */
 export const CREW_OPS = {
   info: [],
   start: ["trip_id"],
@@ -45,11 +43,6 @@ export type CrewOp = keyof typeof CREW_OPS;
 
 export function isCrewOp(value: unknown): value is CrewOp {
   return typeof value === "string" && Object.hasOwn(CREW_OPS, value);
-}
-
-/** A crew link's secret: URL-safe, as Odoo makes them (32 characters). */
-export function validCrewToken(value: unknown): value is string {
-  return typeof value === "string" && /^[A-Za-z0-9_-]{20,64}$/.test(value);
 }
 
 /** Only the parameters an operation takes, as numbers or a mark (nothing else reaches Odoo). */
@@ -91,9 +84,4 @@ export function crewPoints(value: unknown): CrewPoint[] | null {
     out.push({ seq, at, lat, lon, accuracy: num(p.accuracy), speed: num(p.speed) });
   }
   return out;
-}
-
-/** A pairing code from the QR code the office shows (URL-safe, as Odoo makes them). */
-export function validPairingCode(value: unknown): value is string {
-  return typeof value === "string" && /^[A-Za-z0-9_-]{20,40}$/.test(value);
 }

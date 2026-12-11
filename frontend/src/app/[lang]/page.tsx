@@ -53,6 +53,7 @@ async function DashboardData({ dict, locale }: { dict: Dictionary; locale: Local
   await connection();
   const d = dict.dashboard;
   const session = odooConfigured() ? await requireSession(locale) : null;
+  if (session?.area === "crew") redirect(`/${locale}/crew`);
   if (session?.portal) redirect(`/${locale}/parent`);
   if (session?.area === "teacher") redirect(`/${locale}/teacher`);
   let data, obligations, stock;

@@ -1,15 +1,13 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { BusMap } from "@/components/bus-map";
-import { CopyLink } from "@/components/copy-link";
-import { Badge, Button, Card } from "@/components/ui";
+import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { BusRun, CrewDevice, LiveMap } from "@/lib/bus-types";
+import type { BusRun, LiveMap } from "@/lib/bus-types";
 import type { Direction } from "@/lib/school-query";
-import { liveMap, pairBusPhone, renewBusLink, revokeBusPhone, type PairState, type SchoolFormState } from "../../actions";
-import { ErrorNote } from "../../error-note";
+import { liveMap } from "../../actions";
 
 type B = Dictionary["bus"];
 const REFRESH_MS = 15_000;
@@ -83,7 +81,7 @@ function RunRow({ r, t, directions }: { r: BusRun; t: B; directions: Record<Dire
       </div>
       <p className="text-ink-500">
         {directions[r.direction]}
-        {r.device && <> · 📱 <bdi>{r.device}</bdi></>}
+        {r.started_by && <> · 👤 <bdi>{r.started_by}</bdi></>}
         {pos && r.state === "running" && <> · {t.lastSeen} {ageText(t, pos.age)}{pos.speed > 0 && <> · <span dir="ltr">{Math.round(pos.speed)} km/h</span></>}</>}
       </p>
       <p className="text-ink-700">
@@ -91,71 +89,6 @@ function RunRow({ r, t, directions }: { r: BusRun; t: B; directions: Record<Dire
         {r.absent > 0 && <> · {t.absentN.replace("{n}", String(r.absent))}</>}
         {r.driver_phone && <> · <a href={`tel:${r.driver_phone}`} dir="ltr" className="font-semibold text-brand-700 hover:underline">{r.driver_phone}</a></>}
       </p>
-    </li>
-  );
-}
-
-export function RenewLink({ t, b, locale, bus }: { t: Dictionary["school"]; b: B; locale: Locale; bus: number }) {
-  const [state, action, pending] = useActionState<SchoolFormState, FormData>(renewBusLink, {});
-  return (
-    <form action={action} onSubmit={(e) => { if (!window.confirm(b.renewConfirm)) e.preventDefault(); }}>
-      <input type="hidden" name="lang" value={locale} />
-      <input type="hidden" name="bus" value={bus} />
-      <button disabled={pending} className="whitespace-nowrap text-sm font-semibold text-danger-700 hover:underline disabled:opacity-50">{b.renew}</button>
-      <ErrorNote t={t} error={state.error} />
-    </form>
-  );
-}
-
-/** Shows a QR code the crew app scans to pair the phone with the bus (valid a few minutes, once). */
-export function PairPhone({ t, b, locale, bus }: { t: Dictionary["school"]; b: B; locale: Locale; bus: number }) {
-  const [state, action, pending] = useActionState<PairState, FormData>(pairBusPhone, {});
-  return (
-    <div>
-      <form action={action}>
-        <input type="hidden" name="lang" value={locale} />
-        <input type="hidden" name="bus" value={bus} />
-        <Button disabled={pending} variant="secondary" className="whitespace-nowrap">{state.svg ? b.pairAgain : b.pair}</Button>
-        <ErrorNote t={t} error={state.error} />
-      </form>
-      {state.svg && state.url && (
-        <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row">
-          {/* The SVG is made by the server from our own URL: no user input in it. */}
-          <div className="w-48 shrink-0 rounded-card bg-white p-2 ring-1 ring-sand-200" aria-label={b.pairQr}
-            dangerouslySetInnerHTML={{ __html: state.svg }} />
-          <div className="text-sm">
-            <ol className="list-decimal ps-5 text-ink-700">
-              <li>{b.pairStep1}</li>
-              <li>{b.pairStep2}</li>
-              <li>{b.pairStep3}</li>
-            </ol>
-            <p className="mt-2 text-ink-500">{b.pairValid.replace("{n}", String(state.minutes ?? 15))}</p>
-            <p className="mt-2 text-ink-500">{b.pairOrSend}</p>
-            <div className="mt-1"><CopyLink url={state.url} label={b.copy} copied={b.copied} /></div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-export function PhoneRow({ d, t, b, locale }: { d: CrewDevice; t: Dictionary["school"]; b: B; locale: Locale }) {
-  const [state, action, pending] = useActionState<SchoolFormState, FormData>(revokeBusPhone, {});
-  const seen = d.last_seen ? new Date(d.last_seen).toLocaleString(locale === "ar" ? "ar-MA" : locale === "fr" ? "fr-MA" : "en-GB",
-    { dateStyle: "short", timeStyle: "short", timeZone: "Africa/Casablanca", numberingSystem: "latn" }) : "";
-  return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      <span>📱 <bdi className="font-medium">{d.name}</bdi></span>
-      {d.state === "revoked" ? <Badge tone="neutral">{b.phoneRevoked}</Badge> : <Badge tone="success">{b.phonePaired}</Badge>}
-      {seen && <span className="text-ink-500">{b.phoneSeen} <bdi dir="ltr">{seen}</bdi></span>}
-      {d.state === "paired" && (
-        <form action={action} onSubmit={(e) => { if (!window.confirm(b.revokeConfirm)) e.preventDefault(); }}>
-          <input type="hidden" name="lang" value={locale} />
-          <input type="hidden" name="device" value={d.id} />
-          <button disabled={pending} className="font-semibold text-danger-700 hover:underline disabled:opacity-50">{b.revoke}</button>
-          <ErrorNote t={t} error={state.error} />
-        </form>
-      )}
     </li>
   );
 }

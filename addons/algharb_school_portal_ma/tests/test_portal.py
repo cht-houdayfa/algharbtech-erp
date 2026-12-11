@@ -203,19 +203,19 @@ class TestParentsDiaryMessages(TransactionCase):
         S.algharb_school_transport_assign(self.stranger["id"], route["id"])
         self.env["algharb.school.stop"].browse(route["stops"][0]["id"]).write({"latitude": 33.5950, "longitude": -7.6280})
         Run = self.env["algharb.school.run"].sudo()
-        token = S.algharb_school_bus_link(bus["id"])["token"]
+        bus_rec = self.env["algharb.school.bus"].browse(bus["id"])  # the crew's calls, checked by the crew API
         trips = P.algharb_parent_bus_live()["trips"]
         self.assertEqual([(t["child_name"], t["direction"], t["state"]) for t in trips],
                          [("Sara", "to_school", "planned"), ("Sara", "home", "planned")])  # only the family's child
-        run = Run._algharb_crew_start(token, route["trips"][0]["id"])
-        Run._algharb_crew_ping(token, run["id"], 33.6000, -7.6280, 10)  # about 560 m away
+        run = Run._algharb_crew_start(bus_rec, route["trips"][0]["id"])
+        Run._algharb_crew_ping(bus_rec, run["id"], 33.6000, -7.6280, 10)  # about 560 m away
         morning = P.algharb_parent_bus_live()["trips"][0]
         self.assertEqual((morning["state"], morning["approach"], morning["mark"]), ("running", "near", None))
         self.assertAlmostEqual(morning["distance"], 556, delta=10)
-        Run._algharb_crew_ping(token, run["id"], 33.5951, -7.6280, 10)
-        Run._algharb_crew_mark(token, run["id"], self.child["id"], "boarded")
+        Run._algharb_crew_ping(bus_rec, run["id"], 33.5951, -7.6280, 10)
+        Run._algharb_crew_mark(bus_rec, run["id"], self.child["id"], "boarded")
         morning = P.algharb_parent_bus_live()["trips"][0]
         self.assertEqual((morning["approach"], morning["mark"]), ("at_stop", "boarded"))
-        Run._algharb_crew_finish(token, run["id"])
+        Run._algharb_crew_finish(bus_rec, run["id"])
         morning = P.algharb_parent_bus_live()["trips"][0]
         self.assertEqual((morning["state"], morning["position"], morning["mark"]), ("done", None, "boarded"))

@@ -1,19 +1,18 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { CopyLink } from "@/components/copy-link";
 import { SchoolTabs } from "@/components/school-tabs";
 import { Shell } from "@/components/shell";
 import { Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { getCrewDevices, getLiveMap } from "@/lib/bus";
-import { odoo, odooConfigured } from "@/lib/odoo";
+import { getCrew, getLiveMap } from "@/lib/bus";
+import { odooConfigured } from "@/lib/odoo";
 import { getTransport } from "@/lib/school";
 import { requireSession } from "@/lib/session";
-import { requestBaseUrl } from "@/lib/tenant";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../../common";
-import { LivePanel, PairPhone, PhoneRow, RenewLink } from "./live-panel";
+import { CrewForm, CrewRow } from "./crew-panel";
+import { LivePanel } from "./live-panel";
 
 export default async function LivePage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -39,54 +38,30 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const sp = await searchParams;
   const { key } = await requireSession(locale);
   const res = await guarded(locale, t.noAccess, async () => {
-    const [live, transport, phones] = await Promise.all([getLiveMap(locale, key), getTransport(locale, key), getCrewDevices(locale, key)]);
-    const buses = transport.buses.filter((x) => x.active);
-    const links = await Promise.all(buses.map((x) =>
-      odoo<{ bus_id: number; token: string }>(key, "algharb.student", "algharb_school_bus_link", { bus_id: x.id }, locale)));
-    return { live, buses, links, phones };
+    const [live, transport, crew] = await Promise.all([getLiveMap(locale, key), getTransport(locale, key), getCrew(locale, key)]);
+    return { live, buses: transport.buses.filter((x) => x.active).map((x) => ({ id: x.id, name: x.name })), crew };
   });
   if ("denied" in res) return res.denied;
-  const { live, buses, links, phones } = res.data;
-  const base = await requestBaseUrl();
+  const { live, buses, crew } = res.data;
   return (
     <div className="flex flex-col gap-6">
       <DoneNote t={t} done={sp.done} />
       <LivePanel initial={live} locale={locale} t={b} directions={t.transport.directions} />
       <Card>
-        <h2 className="text-lg font-semibold">{b.phonesTitle}</h2>
-        <p className="mb-4 mt-1 max-w-3xl text-sm text-ink-500">{b.phonesHelp}</p>
+        <h2 id="crew" className="scroll-mt-4 text-lg font-semibold">{b.crewTitle}</h2>
+        <p className="mb-2 mt-1 max-w-3xl text-sm text-ink-500">{b.crewHelp}</p>
         {buses.length === 0 ? <p className="text-sm text-ink-500">{t.transport.noBuses}</p> : (
-          <ul className="flex flex-col divide-y divide-sand-200">
-            {buses.map((bus) => {
-              const mine = phones.filter((d) => d.bus_id === bus.id);
-              return (
-                <li key={bus.id} className="flex flex-col gap-3 py-4 lg:flex-row lg:items-start">
-                  <span className="min-w-40 font-medium"><bdi>{bus.name}</bdi></span>
-                  <div className="flex-1">
-                    {mine.length === 0 ? <p className="text-sm text-ink-500">{b.noPhones}</p> : (
-                      <ul className="flex flex-col gap-2">{mine.map((d) => <PhoneRow key={d.id} d={d} t={t} b={b} locale={locale} />)}</ul>
-                    )}
-                  </div>
-                  <PairPhone t={t} b={b} locale={locale} bus={bus.id} />
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Card>
-      <Card>
-        <h2 className="text-lg font-semibold">{b.linksTitle}</h2>
-        <p className="mb-4 mt-1 max-w-3xl text-sm text-ink-500">{b.linksHelp}</p>
-        {buses.length === 0 ? <p className="text-sm text-ink-500">{t.transport.noBuses}</p> : (
-          <ul className="flex flex-col divide-y divide-sand-200">
-            {buses.map((bus, i) => (
-              <li key={bus.id} className="flex flex-col gap-2 py-3 lg:flex-row lg:items-center">
-                <span className="min-w-40 font-medium"><bdi>{bus.name}</bdi>{bus.driver && <span className="ms-2 text-sm font-normal text-ink-500"><bdi>{bus.driver}</bdi></span>}</span>
-                <div className="flex-1"><CopyLink url={`${base}/${locale}/bus/${links[i].token}`} label={b.copy} copied={b.copied} /></div>
-                <RenewLink t={t} b={b} locale={locale} bus={bus.id} />
-              </li>
-            ))}
-          </ul>
+          <>
+            {crew.length === 0 ? <p className="py-3 text-sm text-ink-500">{b.noCrew}</p> : (
+              <ul className="flex flex-col divide-y divide-sand-200">
+                {crew.map((m) => <CrewRow key={m.id} m={m} t={t} b={b} locale={locale} buses={buses} />)}
+              </ul>
+            )}
+            <div className="mt-4 border-t border-sand-200 pt-4">
+              <h3 className="mb-3 font-semibold">{b.crewAdd}</h3>
+              <CrewForm t={t} b={b} locale={locale} buses={buses} />
+            </div>
+          </>
         )}
       </Card>
     </div>

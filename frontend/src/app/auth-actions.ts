@@ -7,6 +7,13 @@ import { requestOrigin } from "@/lib/client-ip";
 import { lockedFor, recordFailure, recordSuccess } from "@/lib/rate-limit";
 import { clearPending, clearSession, getSession, savePending, saveSession, takePending } from "@/lib/session";
 
+/** Where a user lands after login: the bus crew, the parents, the teachers or the staff's dashboard. */
+function homeOf(session: { portal?: boolean; area?: "teacher" | "crew" }, lang: string) {
+  if (session.area === "crew") return `/${lang}/crew`;
+  if (session.portal) return `/${lang}/parent`;
+  return session.area === "teacher" ? `/${lang}/teacher` : `/${lang}`;
+}
+
 export type LoginError = "invalid" | "invalidCode" | "unavailable" | "missing" | "locked" | "expired";
 export type LoginState = { error?: LoginError; login?: string; step?: "password" | "totp"; minutes?: number };
 
@@ -15,7 +22,7 @@ async function finish(result: LoginResult, login: string, ip: string | null, lan
     recordSuccess(login);
     await clearPending();
     await saveSession(result.session);
-    redirect(result.session.portal ? `/${lang}/parent` : result.session.area === "teacher" ? `/${lang}/teacher` : `/${lang}`);
+    redirect(homeOf(result.session, lang));
   }
   if ("totp" in result) {
     await savePending(result.totp.odooCookie, login);

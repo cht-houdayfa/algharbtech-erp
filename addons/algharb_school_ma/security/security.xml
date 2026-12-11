@@ -18,6 +18,11 @@
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 
+    <record id="group_school_crew" model="res.groups">
+        <field name="name">School: Bus Crew</field>
+        <field name="comment">A bus's driver or attendant (portal account): starts their bus's trips, sends its position and ticks the pupils who board. Nothing else.</field>
+    </record>
+
     <record id="rule_school_application_company" model="ir.rule">
         <field name="name">Admission applications: multi-company</field>
         <field name="model_id" ref="model_algharb_school_application"/>
@@ -215,9 +220,9 @@
         <field name="model_id" ref="model_algharb_school_run_point"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
-    <record id="rule_school_bus_device_company" model="ir.rule">
-        <field name="name">Bus crew phones: multi-company</field>
-        <field name="model_id" ref="model_algharb_school_bus_device"/>
+    <record id="rule_school_crew_company" model="ir.rule">
+        <field name="name">Bus crew: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_crew"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
     <record id="rule_school_boarding_company" model="ir.rule">
