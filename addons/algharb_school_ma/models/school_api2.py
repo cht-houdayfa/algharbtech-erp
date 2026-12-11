@@ -1,4 +1,5 @@
 from collections import Counter
+from datetime import datetime, timezone
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -41,30 +42,48 @@ class AlgharbStudent(models.Model):
         }
 
     @api.model
-    def algharb_school_roll_save(self, class_id, date, lines):
-        """Takes (or corrects) the roll of a day: lines [{student_id, status present|absent|late, justified, reason}]."""
+    def algharb_school_roll_save(self, class_id, date, lines, request_id=None, taken_at=None):
+        """Takes (or corrects) the roll of a day: lines [{student_id, status present|absent|late, justified, reason}].
+
+        A roll taken on a phone without signal comes later with request_id (the sending's own number: sent twice, it is
+        applied once) and taken_at (when it was taken, ms since 1970): it does not replace a roll saved after it was
+        taken (conflict), and pupils who left the class meanwhile are skipped."""
         cls, _teacher = self._algharb_teaching(class_id)
         day = _date(self.env, date, self.env._("The date"), required=True)
         if day > fields.Date.context_today(self):
             raise UserError(self.env._("The roll cannot be taken for a future day."))
+        request_id = str(request_id or "")[:64] or False
+        now = fields.Datetime.now()
+        when = now
+        if taken_at not in (None, False, ""):
+            try:
+                when = min(datetime.fromtimestamp(float(taken_at) / 1000, timezone.utc).replace(tzinfo=None), now)
+            except (TypeError, ValueError, OverflowError, OSError):
+                raise UserError(self.env._("The time the roll was taken is not valid.")) from None
         Roll = self.env["algharb.school.roll"]
-        roll = Roll.search([("class_id", "=", cls.id), ("date", "=", day)], limit=1) or Roll.create(
-            {"class_id": cls.id, "date": day})
-        roll.user_id = self.env.user
+        roll = Roll.search([("class_id", "=", cls.id), ("date", "=", day)], limit=1)
+        if roll and request_id and roll.request_id == request_id:
+            return dict(self.algharb_school_roll(cls.id, _ds(day)), duplicate=True)
+        if roll and roll.taken_at and roll.taken_at > when:
+            return dict(self.algharb_school_roll(cls.id, _ds(day)), conflict=True)
         pupils = set(cls.student_ids.ids)
         vals = []
         for line in lines or []:
             sid = int(line.get("student_id") or 0)
             status = line.get("status")
             if sid not in pupils:
+                if request_id:
+                    continue  # left the class after the roll was taken
                 raise UserError(self.env._("A pupil of the roll is not in this class."))
             if status not in ("present", "absent", "late"):
                 raise UserError(self.env._("Choose present, absent or late."))
             if status != "present":
-                vals.append({"roll_id": roll.id, "student_id": sid, "kind": status,
+                vals.append({"student_id": sid, "kind": status,
                              "justified": bool(line.get("justified")), "reason": (line.get("reason") or "").strip()[:128]})
+        roll = roll or Roll.create({"class_id": cls.id, "date": day})
+        roll.write({"user_id": self.env.uid, "taken_at": when, "request_id": request_id})
         roll.line_ids.unlink()
-        self.env["algharb.school.absence"].create(vals)
+        self.env["algharb.school.absence"].create([dict(v, roll_id=roll.id) for v in vals])
         return self.algharb_school_roll(cls.id, _ds(day))
 
     @api.model

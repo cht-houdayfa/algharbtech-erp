@@ -58,7 +58,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
           {roll.taken ? <Badge tone="success">{t.attendance.taken.replace("{name}", roll.taken_by)}</Badge> : <Badge tone="warning">{t.attendance.notTaken}</Badge>}
         </div>
         {roll.pupils.length === 0 ? <p className="text-sm text-ink-500">{t.students.none}</p> : (
-          <RollForm key={`${classId}-${date}-${roll.taken}`} t={t} locale={locale} classId={classId} date={roll.date} pupils={roll.pupils} taken={roll.taken} area="teacher" />
+          <RollForm key={`${classId}-${date}-${roll.taken}`} t={t} locale={locale} classId={classId} className={roll.class.name} date={roll.date} pupils={roll.pupils} taken={roll.taken} area="teacher" />
         )}
       </Card>
     </div>

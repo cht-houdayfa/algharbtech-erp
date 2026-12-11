@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:25+0000\n"
-"PO-Revision-Date: 2026-12-11 13:25+0000\n"
+"POT-Creation-Date: 2026-12-11 14:33+0000\n"
+"PO-Revision-Date: 2026-12-11 14:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1791,6 +1791,11 @@ msgid "Last School Fee Reminder"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__request_id
+msgid "Last Sending"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__write_uid
@@ -2986,6 +2991,11 @@ msgid "Subjects Taught"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__taken_at
+msgid "Taken At"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__user_id
 msgid "Taken by"
 msgstr ""
@@ -3411,6 +3421,12 @@ msgstr ""
 #: code:addons/algharb_school_ma/models/services_api.py:0
 #: code:addons/algharb_school_ma/models/tracking.py:0
 msgid "The stop is not on this route."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "The time the roll was taken is not valid."
 msgstr ""
 
 #. module: algharb_school_ma

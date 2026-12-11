@@ -13,6 +13,10 @@ class AlgharbSchoolRoll(models.Model):
     company_id = fields.Many2one(related="class_id.company_id", store=True, index=True)
     user_id = fields.Many2one("res.users", string="Taken by", default=lambda self: self.env.user)
     line_ids = fields.One2many("algharb.school.absence", "roll_id", string="Absences and Lateness")
+    # A roll taken on a phone without signal is sent later: when it was taken (so an older one never replaces a newer
+    # one) and the number of the sending (so the same one sent twice is applied once).
+    taken_at = fields.Datetime(string="Taken At")
+    request_id = fields.Char(string="Last Sending", copy=False)
 
     _class_date_uniq = models.Constraint("UNIQUE(class_id, date)", "The roll of a class is taken once a day.")
 

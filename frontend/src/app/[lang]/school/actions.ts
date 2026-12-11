@@ -258,27 +258,6 @@ export async function recordPayment(_prev: SchoolFormState, form: FormData): Pro
   redirect(`/${lang}/school/families/${family}?done=paid&receipts=${result.payments.map((p) => p.id).join(",")}`);
 }
 
-export async function saveRoll(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
-  const lang = langOf(form);
-  const cls = id(form.get("class"));
-  const date = text(form, "date", 10);
-  if (!lang || !cls) return { error: "generic" };
-  if (!date || !isDate(date)) return { error: "date" };
-  const pupils = form.getAll("pupil").map((p) => id(p)).filter((p): p is number => p !== null);
-  const lines = pupils.map((p) => ({
-    student_id: p, status: text(form, `status_${p}`, 8) || "present",
-    justified: form.get(`justified_${p}`) === "1", reason: text(form, `reason_${p}`, 128),
-  }));
-  const key = await keyFor(lang);
-  if (!key) return { error: "demo" };
-  try {
-    await odoo(key, M, "algharb_school_roll_save", { class_id: cls, date, lines }, lang);
-  } catch (e) {
-    return { error: message(e) };
-  }
-  redirect(form.get("area") === "teacher" ? `/${lang}/teacher/roll/${cls}?date=${date}&done=roll` : `/${lang}/school/attendance?class=${cls}&date=${date}&done=roll`);
-}
-
 export async function saveGrades(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   const cls = id(form.get("class"));

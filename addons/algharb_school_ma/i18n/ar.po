@@ -1800,6 +1800,11 @@ msgid "Last School Fee Reminder"
 msgstr "آخر تذكير بالرسوم الدراسية"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__request_id
+msgid "Last Sending"
+msgstr "آخر إرسال"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__write_uid
@@ -3006,6 +3011,11 @@ msgid "Subjects Taught"
 msgstr "المواد المدرَّسة"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__taken_at
+msgid "Taken At"
+msgstr "وقت التسجيل"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__user_id
 msgid "Taken by"
 msgstr "أنجزها"
@@ -3444,6 +3454,12 @@ msgstr "المحطة ليست على خط التلميذ."
 #: code:addons/algharb_school_ma/models/tracking.py:0
 msgid "The stop is not on this route."
 msgstr "المحطة ليست على هذا الخط."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "The time the roll was taken is not valid."
+msgstr "وقت تسجيل الحضور غير صالح."
 
 #. module: algharb_school_ma
 #. odoo-python
