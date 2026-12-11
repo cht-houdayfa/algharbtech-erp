@@ -50,6 +50,9 @@ access_school_bus_manager,algharb.school.bus manager,model_algharb_school_bus,gr
 access_school_route_user,algharb.school.route user,model_algharb_school_route,group_school_user,1,1,1,0
 access_school_route_manager,algharb.school.route manager,model_algharb_school_route,group_school_manager,1,1,1,1
 access_school_trip_user,algharb.school.trip user,model_algharb_school_trip,group_school_user,1,1,1,1
+access_school_run_user,algharb.school.run user,model_algharb_school_run,group_school_user,1,0,0,0
+access_school_run_point_user,algharb.school.run.point user,model_algharb_school_run_point,group_school_user,1,0,0,0
+access_school_boarding_user,algharb.school.boarding user,model_algharb_school_boarding,group_school_user,1,0,0,0
 access_school_stop_user,algharb.school.stop user,model_algharb_school_stop,group_school_user,1,1,1,1
 access_school_meal_user,algharb.school.meal user,model_algharb_school_meal,group_school_user,1,1,1,1
 access_school_menu_user,algharb.school.menu user,model_algharb_school_menu,group_school_user,1,1,1,1

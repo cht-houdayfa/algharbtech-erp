@@ -60,6 +60,8 @@
                                     <field name="name"/>
                                     <field name="pickup" widget="float_time"/>
                                     <field name="dropoff" widget="float_time"/>
+                                    <field name="latitude" optional="hide"/>
+                                    <field name="longitude" optional="hide"/>
                                 </list>
                             </field>
                         </page>
@@ -161,10 +163,33 @@
         <field name="view_mode">list</field>
     </record>
 
+    <record id="view_school_run_list" model="ir.ui.view">
+        <field name="name">algharb.school.run.list</field>
+        <field name="model">algharb.school.run</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="trip_id"/>
+                <field name="bus_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'"/>
+                <field name="started_at"/>
+                <field name="ended_at"/>
+                <field name="position_at" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_run" model="ir.actions.act_window">
+        <field name="name">Bus Runs</field>
+        <field name="res_model">algharb.school.run</field>
+        <field name="view_mode">list</field>
+    </record>
+
     <menuitem id="menu_school_transport" name="Transport" parent="menu_school_root" sequence="88"/>
     <menuitem id="menu_school_bus" name="Buses" parent="menu_school_transport" action="action_school_bus" sequence="10"/>
     <menuitem id="menu_school_route" name="Bus Routes" parent="menu_school_transport" action="action_school_route" sequence="20"/>
     <menuitem id="menu_school_trip" name="Bus Trips" parent="menu_school_transport" action="action_school_trip" sequence="30"/>
+    <menuitem id="menu_school_run" name="Bus Runs" parent="menu_school_transport" action="action_school_run" sequence="40"/>
     <menuitem id="menu_school_canteen" name="Canteen" parent="menu_school_root" sequence="89"/>
     <menuitem id="menu_school_menu" name="Menus" parent="menu_school_canteen" action="action_school_menu" sequence="10"/>
     <menuitem id="menu_school_meal" name="Meals" parent="menu_school_canteen" action="action_school_meal" sequence="20"/>

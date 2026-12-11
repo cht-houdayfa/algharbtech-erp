@@ -8,7 +8,8 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { DIRECTIONS } from "@/lib/school-query";
 import { formatDate, formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getParentServices } from "@/lib/parent";
+import { getParentBusLive, getParentServices } from "@/lib/parent";
+import { BusLive } from "./bus-live";
 import { str, type Search } from "../../school/common";
 import { load, parentSession } from "../common";
 
@@ -40,14 +41,15 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const sp = await searchParams;
   const week = /^\d{4}-\d{2}-\d{2}$/.test(str(sp.week)) ? str(sp.week) : "";
   const { key } = await parentSession(locale);
-  const res = await load(locale, t.noAccess, () => getParentServices(locale, key, week));
+  const res = await load(locale, t.noAccess, () => Promise.all([getParentServices(locale, key, week), getParentBusLive(locale, key)]));
   if ("denied" in res) return res.denied;
-  const d = res.data;
+  const [d, live] = res.data;
   const base = `/${locale}/parent/services`;
   const weekday = new Intl.DateTimeFormat(`${localeMeta[locale].intl}-u-nu-latn`, { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" });
   const menus = d.menus.filter((m) => m.starter || m.main || m.dessert || m.note);
   return (
     <div className="flex flex-col gap-6">
+      <BusLive initial={live} locale={locale} t={dict.bus} directions={k.directions} />
       {d.children.length === 0 ? <Card><p className="text-sm text-ink-500">{t.noClass}</p></Card> : (
         <div className="grid gap-4 md:grid-cols-2">
           {d.children.map((ch) => (

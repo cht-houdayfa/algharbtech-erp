@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { ADMISSION_LIMITS, LIMITS, lockedFor, recordFailure, recordSuccess, resetAdmissionLimits, resetRateLimits, resetSignupLimits, SIGNUP_LIMITS, takeAdmissionSlot, takePayLinkSlot, takeSignupSlot } from "./rate-limit";
+import { ADMISSION_LIMITS, LIMITS, lockedFor, recordFailure, recordSuccess, resetAdmissionLimits, resetRateLimits, resetSignupLimits, SIGNUP_LIMITS, BUS_LIMITS, resetBusLimits, takeBusSlot, takeAdmissionSlot, takePayLinkSlot, takeSignupSlot } from "./rate-limit";
 
 const T0 = 1_800_000_000_000;
 
@@ -73,5 +73,16 @@ describe("admission form limit", () => {
     for (let i = 0; i < ADMISSION_LIMITS.school; i++) expect(takeAdmissionSlot("alamal", null, T0 + i)).toBe(true);
     expect(takeAdmissionSlot("alamal", "10.9.9.9", T0 + 100)).toBe(false);
     expect(takeAdmissionSlot("other", "10.9.9.9", T0 + 100)).toBe(true);
+  });
+});
+
+describe("bus crew link limit", () => {
+  beforeEach(resetBusLimits);
+
+  it("caps each link per minute, whatever the address", () => {
+    for (let i = 0; i < BUS_LIMITS.link; i++) expect(takeBusSlot("tok", `10.0.0.${i}`, T0 + i)).toBe(true);
+    expect(takeBusSlot("tok", "10.9.9.9", T0 + 100)).toBe(false);
+    expect(takeBusSlot("other", "10.9.9.9", T0 + 100)).toBe(true);
+    expect(takeBusSlot("tok", "10.9.9.9", T0 + BUS_LIMITS.windowMs + 100)).toBe(true);
   });
 });

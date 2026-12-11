@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { DIRECTIONS, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar, type Direction } from "@/lib/school-query";
+import type { LiveMap } from "@/lib/bus-types";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -1007,4 +1008,31 @@ export async function saveCanteenSettings(_prev: SchoolFormState, form: FormData
     return { error: message(e), values };
   }
   redirect(`/${lang}/school/canteen?done=canteenSettings`);
+}
+
+/** Today's buses on the road, for the live map (polled by the page). */
+export async function liveMap(lang: string): Promise<LiveMap | null> {
+  if (!isLocale(lang) || !odooConfigured()) return null;
+  const session = await getSession();
+  if (!session) return null;
+  try {
+    return await odoo<LiveMap>(session.key, M, "algharb_school_live", {}, lang);
+  } catch {
+    return null;
+  }
+}
+
+/** Makes a new crew link for a bus: the old one stops working at once. */
+export async function renewBusLink(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const bus = id(form.get("bus"));
+  if (!lang || !bus) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_bus_link", { bus_id: bus, renew: true }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/transport/live?done=busLink`);
 }

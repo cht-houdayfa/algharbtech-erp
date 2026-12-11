@@ -86,3 +86,21 @@ export function takeAdmissionSlot(school: string, ip: string | null, now = Date.
 export function resetAdmissionLimits() {
   admissions.clear();
 }
+
+// Bus crew links: a phone sends a position every 15 s and a few marks; far more than that is a script or a leak.
+export const BUS_LIMITS = { link: 40, ip: 120, windowMs: 60 * 1000 } as const;
+const busCalls = new Map<string, number[]>();
+
+/** Reserves one call of a bus crew link (secret) from an address; false when over the limit. */
+export function takeBusSlot(link: string, ip: string | null, now = Date.now()): boolean {
+  const slots = [[`link:${link}`, BUS_LIMITS.link], ...(ip ? [[`ip:${ip}`, BUS_LIMITS.ip] as const] : [])] as const;
+  const lists = slots.map(([key]) => (busCalls.get(key) ?? []).filter((t) => now - t < BUS_LIMITS.windowMs));
+  if (slots.some(([, limit], i) => lists[i].length >= limit)) return false;
+  slots.forEach(([key], i) => busCalls.set(key, [...lists[i], now]));
+  if (busCalls.size > 5000) for (const [key, list] of busCalls) if (!list.some((t) => now - t < BUS_LIMITS.windowMs)) busCalls.delete(key);
+  return true;
+}
+
+export function resetBusLimits() {
+  busCalls.clear();
+}
