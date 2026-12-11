@@ -2863,7 +2863,8 @@
       "billing": "Facturation mensuelle",
       "families": "Familles",
       "attendance": "Présences",
-      "grades": "Notes"
+      "grades": "Notes",
+      "yearEnd": "Fin d'année"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -2879,7 +2880,9 @@
       "mark": "Une note est un nombre entre 0 et 20, par ex. 14,5.",
       "coefficient": "Saisissez un coefficient entre 0 et 20.",
       "email": "Saisissez une adresse e-mail valide.",
-      "cmi": "L'identifiant marchand ne contient que lettres, chiffres ou tirets."
+      "cmi": "L'identifiant marchand ne contient que lettres, chiffres ou tirets.",
+      "passAverage": "Saisissez une moyenne de passage entre 0 et 20, par ex. 10.",
+      "confirmClose": "Cochez la case de confirmation avant de clôturer l'année."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3089,7 +3092,14 @@
       "vatTuitionHelp": "L'enseignement privé est exonéré (art. 91 du CGI).",
       "vatTransport": "TVA transport",
       "vatCanteen": "TVA cantine",
-      "vatCheck": "À confirmer avec votre expert-comptable."
+      "vatCheck": "À confirmer avec votre expert-comptable.",
+      "reregistration": "Frais de réinscription",
+      "reregistrationHelp": "Pour les élèves déjà inscrits ; vide = frais d'inscription.",
+      "nextLevel": "Niveau suivant",
+      "nextLevelHelp": "Niveau où passe l'élève admis.",
+      "lastLevel": "Dernier niveau",
+      "passAverage": "Moyenne de passage (/20)",
+      "passAverageHelp": "Moyenne annuelle nécessaire pour passer au niveau suivant."
     },
     "families": {
       "title": "Familles",
@@ -3225,6 +3235,68 @@
       "keyHelp": "Fournie par le CMI avec votre compte marchand.",
       "live": "Paiements réels (sinon : plateforme de test CMI)",
       "clearKey": "Supprimer la clé enregistrée"
+    },
+    "yearEnd": {
+      "title": "Fin d'année et réinscriptions",
+      "intro": "Le conseil de classe décide pour chaque élève : admis, redouble, scolarité terminée ou quitte l'école, à partir de sa moyenne annuelle. Une fois l'année clôturée, réinscrivez les élèves dans les classes de l'année prochaine et facturez la réinscription à l'avance.",
+      "noYear": "Créez d'abord une année scolaire dans « Classes et frais ».",
+      "open": "Année ouverte",
+      "closedOn": "Clôturée le {date}",
+      "passAverage": "Moyenne de passage : {n} / 20",
+      "undecided": "Sans décision",
+      "decisions": {
+        "promoted": "Admis",
+        "repeat": "Redouble",
+        "graduated": "Scolarité terminée",
+        "left": "Quitte l'école"
+      },
+      "council": "Conseil de classe",
+      "councilHelp": "La décision proposée vient de la moyenne annuelle (moyenne des deux semestres). Le directeur peut la changer avant la clôture.",
+      "closedHelp": "Année clôturée : résultats et décisions conservés, notes figées.",
+      "lastLevel": "dernier niveau",
+      "yearly": "Moyenne annuelle",
+      "proposed": "Proposé",
+      "decision": "Décision",
+      "noMarks": "Sans notes",
+      "saved": "enregistré",
+      "save": "Enregistrer les décisions",
+      "confirmClose": "Je confirme la clôture et le gel des notes",
+      "close": "Clôturer l'année",
+      "reopen": "Rouvrir l'année",
+      "from": "Classe actuelle",
+      "toLevel": "Niveau l'an prochain",
+      "toClass": "Classe l'an prochain",
+      "fee": "Frais annuels",
+      "moved": "installé",
+      "noClass": "Aucune classe de {level} l'an prochain : créez-la dans « Classes et frais ».",
+      "notReenrolled": "Non réinscrit",
+      "free": "{n} places",
+      "reserved": "réservé",
+      "billed": "facturé",
+      "reenrol": "Valider les réinscriptions",
+      "bill": "Facturer les réinscriptions ({n} familles · {total})",
+      "reenrolTitle": "Réinscriptions pour l'année prochaine",
+      "reenrolHelp": "La classe proposée garde la même section si elle a de la place. Les élèves passent dans leur nouvelle classe automatiquement le premier jour de l'année prochaine.",
+      "noNextYear": "Aucune année scolaire après celle-ci : créez-la avec ses classes dans",
+      "toYear": "Année prochaine : {year}, à partir du {date}.",
+      "nobodyStays": "Aucun élève admis ou redoublant.",
+      "billTitle": "Facturer la réinscription maintenant",
+      "billHelp": "Une facture par famille avec les frais de l'année prochaine des élèves réinscrits. Ces frais ne seront pas refacturés en septembre.",
+      "startTitle": "Démarrer la nouvelle année maintenant",
+      "startHelp": "Les élèves passent automatiquement le {date}. N'utilisez ce bouton que si les cours commencent plus tôt : la facturation mensuelle de l'année en cours ne les inclura plus.",
+      "startNow": "Placer les élèves maintenant",
+      "leavers": "Quittent l'école",
+      "certificate": "Certificat de scolarité",
+      "history": "Parcours scolaire",
+      "noHistory": "Aucune année clôturée pour l'instant.",
+      "done": {
+        "decisions": "Décisions enregistrées.",
+        "closed": "Année clôturée : décisions conservées, les élèves sortants quittent l'école le dernier jour de l'année.",
+        "reopened": "Année rouverte.",
+        "reenrolled": "Réinscriptions enregistrées.",
+        "reenrolBilled": "{n} factures de réinscription validées.",
+        "started": "{n} élèves placés dans leur nouvelle classe."
+      }
     }
   },
   "parent": {

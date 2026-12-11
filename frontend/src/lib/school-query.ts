@@ -51,3 +51,6 @@ export function paymentTone(state: string): "success" | "warning" | "danger" | "
   if (state === "not_paid") return "danger";
   return "neutral";
 }
+
+/** Badge tone of each end-of-year decision. */
+export const DECISION_TONE = { promoted: "success", repeat: "warning", graduated: "brand", left: "neutral" } as const;

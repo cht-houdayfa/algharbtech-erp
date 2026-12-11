@@ -106,3 +106,49 @@ def valid_mark(value) -> bool:
         return 0 <= _d(value) <= 20
     except Exception:  # noqa: BLE001 - any unreadable mark is invalid
         return False
+
+
+# ---------------------------------------------------------------- end of year
+
+DECISIONS = ("promoted", "repeat", "graduated", "left")
+
+
+def yearly_average(*term_averages):
+    """Average of the year: mean of the terms' general averages that exist; None without any."""
+    given = [_d(a) for a in term_averages if a is not None]
+    if not given:
+        return None
+    return (sum(given) / len(given)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def proposed_decision(average, pass_average, has_next_level):
+    """Decision the class council starts from: promoted (or graduated after the school's last level) when the
+    yearly average reaches the pass mark, else repeat; None without any mark, the director decides."""
+    if average is None:
+        return None
+    if _d(average) >= _d(pass_average if pass_average is not None else 10):
+        return "promoted" if has_next_level else "graduated"
+    return "repeat"
+
+
+def class_suffix(name):
+    """Section of a class name, kept from one year to the next: CE1-A -> A, 2AC 3 -> 3, CP -> ''."""
+    name = (name or "").strip()
+    match = re.search(r"[-\s/_.]+([A-Za-z0-9]{1,3})$", name)
+    return match.group(1).upper() if match else ""
+
+
+def pick_class(old_name, classes):
+    """Class of the next year proposed to a pupil: same section as last year if it has a free seat, else the
+    class with the most free seats; None when every class is full.
+
+    classes: (key, name, free seats) triples, in their display order."""
+    open_classes = [c for c in classes if c[2] > 0]
+    if not open_classes:
+        return None
+    suffix = class_suffix(old_name)
+    if suffix:
+        for key, name, _free in open_classes:
+            if class_suffix(name) == suffix:
+                return key
+    return max(open_classes, key=lambda c: c[2])[0]

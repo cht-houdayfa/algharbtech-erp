@@ -90,9 +90,10 @@
 
     <template id="report_card">
         <t t-call="web.html_container">
-            <t t-set="term" t-value="(data or {}).get('term') or '1'"/>
+            <t t-set="data_lang" t-value="lang"/>
+            <t t-set="term" t-value="term if term in ('1', '2') else '1'"/>
             <t t-foreach="docs" t-as="o">
-                <t t-set="lang" t-value="(data or {}).get('lang') or o.guardian_id.lang or o.env.lang"/>
+                <t t-set="lang" t-value="data_lang or o.guardian_id.lang or o.env.lang"/>
                 <t t-call="algharb_school_ma.report_card_document" t-lang="lang"/>
             </t>
         </t>
@@ -156,8 +157,9 @@
 
     <template id="report_school_receipt">
         <t t-call="web.html_container">
+            <t t-set="data_lang" t-value="lang"/>
             <t t-foreach="docs" t-as="o">
-                <t t-set="lang" t-value="(data or {}).get('lang') or o.partner_id.lang or o.env.lang"/>
+                <t t-set="lang" t-value="data_lang or o.partner_id.lang or o.env.lang"/>
                 <t t-call="algharb_school_ma.report_school_receipt_document" t-lang="lang"/>
             </t>
         </t>
@@ -214,8 +216,9 @@
 
     <template id="report_family_statement">
         <t t-call="web.html_container">
+            <t t-set="data_lang" t-value="lang"/>
             <t t-foreach="docs" t-as="o">
-                <t t-set="lang" t-value="(data or {}).get('lang') or o.lang or o.env.lang"/>
+                <t t-set="lang" t-value="data_lang or o.lang or o.env.lang"/>
                 <t t-call="algharb_school_ma.report_family_statement_document" t-lang="lang"/>
             </t>
         </t>

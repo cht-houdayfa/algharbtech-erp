@@ -141,16 +141,23 @@ export async function saveYear(_prev: SchoolFormState, form: FormData): Promise<
 export async function saveLevel(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   if (!lang) return { error: "generic" };
-  const values = { name: text(form, "name", 64), cycle: text(form, "cycle", 12), tuition: text(form, "tuition", 12), registration: text(form, "registration", 12), sequence: text(form, "sequence", 4) };
+  const values = {
+    name: text(form, "name", 64), cycle: text(form, "cycle", 12), tuition: text(form, "tuition", 12), registration: text(form, "registration", 12),
+    reregistration: text(form, "reregistration", 12), next_level_id: text(form, "next_level_id", 9), sequence: text(form, "sequence", 4),
+  };
   if (!values.name) return { error: "name", values };
   const tuition = parseAmount(values.tuition);
   const registration = parseAmount(values.registration);
-  if (tuition === null || registration === null) return { error: "amount", values };
+  const reregistration = parseAmount(values.reregistration);
+  if (tuition === null || registration === null || reregistration === null) return { error: "amount", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
     await odoo(key, M, "algharb_school_level_save", {
-      vals: { id: id(form.get("id")) ?? false, name: values.name, cycle: values.cycle, tuition, registration, sequence: Number(values.sequence) || 10, active: form.get("active") !== "0" },
+      vals: {
+        id: id(form.get("id")) ?? false, name: values.name, cycle: values.cycle, tuition, registration, reregistration,
+        next_level_id: id(values.next_level_id) ?? false, sequence: Number(values.sequence) || 10, active: form.get("active") !== "0",
+      },
     }, lang);
   } catch (e) {
     return { error: message(e), values };
@@ -185,7 +192,10 @@ export async function saveSettings(_prev: SchoolFormState, form: FormData): Prom
   const values = {
     transport_fee: text(form, "transport_fee", 12), canteen_fee: text(form, "canteen_fee", 12), sibling_discount: text(form, "sibling_discount", 6),
     vat_tuition: text(form, "vat_tuition", 2), vat_transport: text(form, "vat_transport", 2), vat_canteen: text(form, "vat_canteen", 2),
+    pass_average: text(form, "pass_average", 5),
   };
+  const passAverage = parseAmount(values.pass_average || "10");
+  if (passAverage === null || passAverage > 20) return { error: "passAverage", values };
   const transport = parseAmount(values.transport_fee);
   const canteen = parseAmount(values.canteen_fee);
   const sibling = parsePercent(values.sibling_discount);
@@ -195,7 +205,7 @@ export async function saveSettings(_prev: SchoolFormState, form: FormData): Prom
   if (!key) return { error: "demo", values };
   try {
     await odoo(key, M, "algharb_school_settings_save", {
-      vals: { transport_fee: transport, canteen_fee: canteen, sibling_discount: sibling, vat_tuition: values.vat_tuition, vat_transport: values.vat_transport, vat_canteen: values.vat_canteen },
+      vals: { transport_fee: transport, canteen_fee: canteen, sibling_discount: sibling, vat_tuition: values.vat_tuition, vat_transport: values.vat_transport, vat_canteen: values.vat_canteen, pass_average: passAverage },
     }, lang);
   } catch (e) {
     return { error: message(e), values };
@@ -420,4 +430,103 @@ export async function saveCmi(_prev: SchoolFormState, form: FormData): Promise<S
     return { error: message(e), values };
   }
   redirect(`/${lang}/school/classes?done=cmi`);
+}
+
+// ------------------------------------------------------------------ end of year and re-enrolment
+
+const DECISION_VALUES = ["promoted", "repeat", "graduated", "left"];
+
+/** The class council's decisions: saved, or saved and the year closed (`intent=close`). */
+export async function yearDecisions(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  if (!lang || !year) return { error: "generic" };
+  const decisions: Record<string, string> = {};
+  for (const p of form.getAll("pupil")) {
+    const pid = id(p);
+    const decision = text(form, `d_${pid}`, 12);
+    if (pid && DECISION_VALUES.includes(decision)) decisions[pid] = decision;
+  }
+  const close = form.get("intent") === "close";
+  if (close && form.get("confirm") !== "1") return { error: "confirmClose", values: decisions };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values: decisions };
+  try {
+    if (close) await odoo(key, M, "algharb_school_year_close", { year_id: year, decisions }, lang);
+    else await odoo(key, M, "algharb_school_decisions_save", { year_id: year, decisions }, lang);
+  } catch (e) {
+    return { error: message(e), values: decisions };
+  }
+  redirect(`/${lang}/school/year-end?year=${year}&done=${close ? "closed" : "decisions"}`);
+}
+
+export async function reopenYear(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  if (!lang || !year) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_year_reopen", { year_id: year }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/year-end?year=${year}&done=reopened`);
+}
+
+/** Seats of the next year: one class per pupil, or none to cancel their re-enrolment. */
+export async function reenrolPupils(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  const to = id(form.get("to"));
+  if (!lang || !year || !to) return { error: "generic" };
+  const values: Record<string, string> = {};
+  const lines = form.getAll("pupil").map((p) => {
+    const pid = id(p);
+    const cls = text(form, `c_${pid}`, 9);
+    values[`c_${pid}`] = cls;
+    return { student_id: pid, class_id: id(cls) ?? false };
+  }).filter((l) => l.student_id);
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_reenrol", { year_id: year, to_year_id: to, lines }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/year-end?year=${year}&to=${to}&done=reenrolled`);
+}
+
+export async function billReenrolment(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  const to = id(form.get("to"));
+  if (!lang || !year || !to) return { error: "generic" };
+  const values = { invoice_date: text(form, "invoice_date", 10) };
+  if (!isDate(values.invoice_date)) return { error: "date", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  let result: { count: number };
+  try {
+    result = await odoo(key, M, "algharb_school_reenrol_bill", { year_id: year, to_year_id: to, invoice_date: values.invoice_date || false }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/year-end?year=${year}&to=${to}&done=reenrolBilled&n=${result.count}`);
+}
+
+export async function startYear(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  const to = id(form.get("to"));
+  if (!lang || !year || !to) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  let result: { moved: number };
+  try {
+    result = await odoo(key, M, "algharb_school_year_start", { to_year_id: to }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/year-end?year=${year}&to=${to}&done=started&n=${result.moved}`);
 }

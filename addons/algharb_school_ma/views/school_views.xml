@@ -28,6 +28,8 @@
                 <field name="cycle"/>
                 <field name="tuition"/>
                 <field name="registration"/>
+                <field name="reregistration"/>
+                <field name="next_level_id"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
@@ -184,6 +186,7 @@
                             <field name="algharb_school_transport_fee"/>
                             <field name="algharb_school_canteen_fee"/>
                             <field name="algharb_school_sibling_discount"/>
+                            <field name="algharb_school_pass_average"/>
                         </group>
                         <group string="VAT">
                             <field name="algharb_school_vat_tuition"/>
@@ -264,4 +267,26 @@
     <menuitem id="menu_school_levels" name="Levels and Fees" parent="menu_school_config" action="action_school_level" sequence="20"/>
     <menuitem id="menu_school_classes" name="Classes" parent="menu_school_config" action="action_school_class" sequence="30"/>
     <menuitem id="menu_school_subjects" name="Subjects" parent="menu_school_config" action="action_school_subject" sequence="40"/>
+    <record id="view_school_enrolment_list" model="ir.ui.view">
+        <field name="name">algharb.school.enrolment.list</field>
+        <field name="model">algharb.school.enrolment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="year_id"/>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="average"/>
+                <field name="rank"/>
+                <field name="decision"/>
+                <field name="next_class_id"/>
+                <field name="moved"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_school_enrolment" model="ir.actions.act_window">
+        <field name="name">Results of the Year</field>
+        <field name="res_model">algharb.school.enrolment</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_school_enrolments" name="Results of the Year" parent="menu_school_root" action="action_school_enrolment" sequence="50"/>
 </odoo>

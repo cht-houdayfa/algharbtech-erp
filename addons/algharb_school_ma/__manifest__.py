@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.2.0",
+    "version": "19.0.0.3.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -11,6 +11,9 @@ cash, cheque or transfer settled on the oldest invoices first, and payment recei
 Daily roll call (absent, late, justified), subjects with coefficients per level, marks of four tests per
 term, averages, ranks, mentions and printable report cards; school-branded receipts, family statements
 and overdue fee reminders by email in each family's language.
+End of the school year: yearly averages and ranks, the class council's decision (promoted, repeats, completed,
+leaves) proposed from the pass average, closing of the year, re-enrolment of the pupils in the next year's
+classes with their re-enrolment fee billed ahead, a history of each pupil's years and school certificates.
 
 VAT treatment of each fee kind is a company setting: private education is VAT exempt (CGI art. 91),
 the treatment of transport and canteen is to be confirmed by a chartered accountant.
@@ -25,6 +28,8 @@ the treatment of transport and canteen is to be confirmed by a chartered account
         "views/school_views.xml",
         "report/school_reports.xml",
         "data/mail_templates.xml",
+        "data/year_end_cron.xml",
+        "report/school_certificate.xml",
     ],
     "installable": True,
 }

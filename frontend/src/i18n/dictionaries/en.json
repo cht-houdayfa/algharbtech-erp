@@ -2863,7 +2863,8 @@
       "billing": "Monthly billing",
       "families": "Families",
       "attendance": "Attendance",
-      "grades": "Marks"
+      "grades": "Marks",
+      "yearEnd": "End of year"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -2879,7 +2880,9 @@
       "mark": "A mark is a number between 0 and 20, e.g. 14.5.",
       "coefficient": "Enter a coefficient between 0 and 20.",
       "email": "Enter a valid email address.",
-      "cmi": "The merchant ID has letters, digits or dashes only."
+      "cmi": "The merchant ID has letters, digits or dashes only.",
+      "passAverage": "Enter a pass average between 0 and 20, e.g. 10.",
+      "confirmClose": "Tick the confirmation box before closing the year."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3089,7 +3092,14 @@
       "vatTuitionHelp": "Private education is exempt (CGI art. 91).",
       "vatTransport": "VAT on transport",
       "vatCanteen": "VAT on canteen",
-      "vatCheck": "To confirm with your chartered accountant."
+      "vatCheck": "To confirm with your chartered accountant.",
+      "reregistration": "Re-enrolment fee",
+      "reregistrationHelp": "For returning pupils; empty = the registration fee.",
+      "nextLevel": "Next level",
+      "nextLevelHelp": "Where a promoted pupil moves up to.",
+      "lastLevel": "Last level",
+      "passAverage": "Pass average (/20)",
+      "passAverageHelp": "Yearly average needed to move up a level."
     },
     "families": {
       "title": "Families",
@@ -3225,6 +3235,68 @@
       "keyHelp": "Given by CMI with your merchant account.",
       "live": "Live payments (off: CMI test platform)",
       "clearKey": "Remove the saved key"
+    },
+    "yearEnd": {
+      "title": "End of year and re-enrolment",
+      "intro": "The class council decides for each pupil: promoted, repeats, completed or leaves, from their yearly average. Once the year is closed, re-enrol the pupils in next year's classes and bill the re-enrolment fee ahead.",
+      "noYear": "Create a school year first in “Classes and fees”.",
+      "open": "Year open",
+      "closedOn": "Closed on {date}",
+      "passAverage": "Pass average: {n} / 20",
+      "undecided": "Undecided",
+      "decisions": {
+        "promoted": "Promoted",
+        "repeat": "Repeats",
+        "graduated": "Completed",
+        "left": "Leaves"
+      },
+      "council": "Class council",
+      "councilHelp": "The proposed decision comes from the yearly average (mean of both terms). The director can change it before closing.",
+      "closedHelp": "The year is closed: results and decisions are kept and marks are frozen.",
+      "lastLevel": "last level",
+      "yearly": "Yearly average",
+      "proposed": "Proposed",
+      "decision": "Decision",
+      "noMarks": "No marks",
+      "saved": "saved",
+      "save": "Save decisions",
+      "confirmClose": "I confirm closing the year and freezing its marks",
+      "close": "Close the year",
+      "reopen": "Reopen the year",
+      "from": "This year's class",
+      "toLevel": "Next year's level",
+      "toClass": "Next year's class",
+      "fee": "Yearly fee",
+      "moved": "seated",
+      "noClass": "No {level} class next year: create it in “Classes and fees”.",
+      "notReenrolled": "Not re-enrolled",
+      "free": "{n} seats",
+      "reserved": "reserved",
+      "billed": "billed",
+      "reenrol": "Confirm re-enrolments",
+      "bill": "Bill re-enrolments ({n} families · {total})",
+      "reenrolTitle": "Re-enrolment for next year",
+      "reenrolHelp": "The proposed class keeps the same section when it has room. Pupils move to their new class automatically on the first day of next year.",
+      "noNextYear": "No school year after this one: create it with its classes in",
+      "toYear": "Next year: {year}, starting on {date}.",
+      "nobodyStays": "No promoted or repeating pupil.",
+      "billTitle": "Bill the re-enrolment now",
+      "billHelp": "One invoice per family with next year's fee of the re-enrolled pupils. September's billing leaves it out.",
+      "startTitle": "Start the new year now",
+      "startHelp": "Pupils move automatically on {date}. Use this only if classes start earlier: this year's monthly billing will no longer include them.",
+      "startNow": "Seat the pupils now",
+      "leavers": "Leaving the school",
+      "certificate": "School certificate",
+      "history": "School history",
+      "noHistory": "No closed year yet.",
+      "done": {
+        "decisions": "Decisions saved.",
+        "closed": "Year closed: decisions kept, and pupils leaving the school leave on its last day.",
+        "reopened": "Year reopened.",
+        "reenrolled": "Re-enrolments saved.",
+        "reenrolBilled": "{n} re-enrolment invoices posted.",
+        "started": "{n} pupils seated in their new class."
+      }
     }
   },
   "parent": {

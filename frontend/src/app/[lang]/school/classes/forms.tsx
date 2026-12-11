@@ -27,13 +27,13 @@ export function YearForm({ t, locale }: { t: T; locale: Locale }) {
   );
 }
 
-type LevelInit = { id: number; name: string; cycle: string; tuition: number; registration: number; sequence: number; active: boolean };
+type LevelInit = { id: number; name: string; cycle: string; tuition: number; registration: number; reregistration: number; next_level_id: number | null; sequence: number; active: boolean };
 
-export function LevelForm({ t, locale, level }: { t: T; locale: Locale; level?: LevelInit }) {
+export function LevelForm({ t, locale, level, levels }: { t: T; locale: Locale; level?: LevelInit; levels: { id: number; name: string }[] }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveLevel, {});
   const v = state.values ?? {};
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-6 sm:items-end">
+    <form action={action} className="grid gap-3 sm:grid-cols-4 sm:items-end">
       <input type="hidden" name="lang" value={locale} />
       {level && <input type="hidden" name="id" value={level.id} />}
       <Field label={t.setup.levelName}><input name="name" required maxLength={64} defaultValue={v.name ?? level?.name ?? ""} placeholder="CE1" className={inputClass} /></Field>
@@ -44,6 +44,13 @@ export function LevelForm({ t, locale, level }: { t: T; locale: Locale; level?: 
       </Field>
       <Field label={t.setup.tuition}><input name="tuition" inputMode="decimal" dir="ltr" required defaultValue={v.tuition ?? (level ? String(level.tuition) : "")} className={inputClass} /></Field>
       <Field label={t.setup.registration}><input name="registration" inputMode="decimal" dir="ltr" defaultValue={v.registration ?? (level ? String(level.registration) : "")} className={inputClass} /></Field>
+      <Field label={t.setup.reregistration} help={t.setup.reregistrationHelp}><input name="reregistration" inputMode="decimal" dir="ltr" defaultValue={v.reregistration ?? (level?.reregistration ? String(level.reregistration) : "")} className={inputClass} /></Field>
+      <Field label={t.setup.nextLevel} help={t.setup.nextLevelHelp}>
+        <select name="next_level_id" defaultValue={v.next_level_id ?? String(level?.next_level_id ?? "")} className={inputClass}>
+          <option value="">{t.setup.lastLevel}</option>
+          {levels.filter((l) => l.id !== level?.id).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+        </select>
+      </Field>
       <Field label={t.setup.order}><input name="sequence" inputMode="numeric" dir="ltr" defaultValue={v.sequence ?? String(level?.sequence ?? 10)} className={inputClass} /></Field>
       <div className="flex flex-col gap-2">
         {level && (
@@ -53,7 +60,7 @@ export function LevelForm({ t, locale, level }: { t: T; locale: Locale; level?: 
         )}
         <Button disabled={pending}>{level ? t.setup.save : t.setup.addLevel}</Button>
       </div>
-      <div className="sm:col-span-6"><ErrorNote t={t} error={state.error} /></div>
+      <div className="sm:col-span-4"><ErrorNote t={t} error={state.error} /></div>
     </form>
   );
 }
@@ -83,7 +90,7 @@ export function ClassForm({ t, locale, yearId, levels, cls }: { t: T; locale: Lo
   );
 }
 
-type Settings = { transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: string; vat_transport: string; vat_canteen: string };
+type Settings = { transport_fee: number; canteen_fee: number; sibling_discount: number; pass_average: number; vat_tuition: string; vat_transport: string; vat_canteen: string };
 
 export function SettingsForm({ t, locale, settings }: { t: T; locale: Locale; settings: Settings }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveSettings, {});
@@ -102,6 +109,7 @@ export function SettingsForm({ t, locale, settings }: { t: T; locale: Locale; se
         <Field label={t.setup.transportFee}><input name="transport_fee" inputMode="decimal" dir="ltr" defaultValue={v.transport_fee ?? String(settings.transport_fee)} className={inputClass} /></Field>
         <Field label={t.setup.canteenFee}><input name="canteen_fee" inputMode="decimal" dir="ltr" defaultValue={v.canteen_fee ?? String(settings.canteen_fee)} className={inputClass} /></Field>
         <Field label={t.setup.sibling} help={t.setup.siblingHelp}><input name="sibling_discount" inputMode="decimal" dir="ltr" defaultValue={v.sibling_discount ?? String(settings.sibling_discount)} className={inputClass} /></Field>
+        <Field label={t.setup.passAverage} help={t.setup.passAverageHelp}><input name="pass_average" inputMode="decimal" dir="ltr" defaultValue={v.pass_average ?? String(settings.pass_average ?? 10)} className={inputClass} /></Field>
         {vat("vat_tuition", t.setup.vatTuition, t.setup.vatTuitionHelp)}
         {vat("vat_transport", t.setup.vatTransport, t.setup.vatCheck)}
         {vat("vat_canteen", t.setup.vatCanteen, t.setup.vatCheck)}
