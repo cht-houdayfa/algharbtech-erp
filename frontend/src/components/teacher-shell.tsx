@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { InstallButton } from "./pwa";
+import { ObsOutbox } from "./obs-outbox";
 import { RollOutbox } from "./roll-outbox";
 import { Suspense, type ReactNode } from "react";
 import { logout } from "@/app/auth-actions";
@@ -45,6 +46,7 @@ export function TeacherShell({ locale, dict, active, path, children }: {
         </nav>
       </header>
       <RollOutbox t={dict.school.attendance.offline} />
+      <ObsOutbox t={dict.teacher.observe.offline} />
       <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
     </div>
   );

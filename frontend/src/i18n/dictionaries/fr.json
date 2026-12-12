@@ -2963,7 +2963,8 @@
       "dashboard": "Tableau de bord",
       "transport": "Transport",
       "canteen": "Cantine",
-      "import": "Importer"
+      "import": "Importer",
+      "observations": "En classe"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3049,7 +3050,8 @@
       "crewSaved": "Enregistré.",
       "crewSignedOut": "Déconnecté de tous les appareils.",
       "crewRevoked": "Le compte est fermé.",
-      "crewDeleted": "Retiré de l'équipage."
+      "crewDeleted": "Retiré de l'équipage.",
+      "obsKind": "Type d'observation enregistré."
     },
     "fees": {
       "registration": "Inscription",
@@ -3871,6 +3873,40 @@
         "column": "Colonne",
         "required": "Obligatoire"
       }
+    },
+    "observations": {
+      "title": "Observations en classe",
+      "intro": "Ce que les enseignants ont noté pendant les cours, élève par élève. Ce ne sont pas des notes : elles ne comptent jamais dans les moyennes et ne sont jamais comparées entre élèves pour les familles.",
+      "from": "Du",
+      "to": "Au",
+      "pupil": "Élève",
+      "total": "Total",
+      "unobserved": "{n} élève(s) sans aucune observation sur la période (en couleur) : veillez à n'oublier personne.",
+      "noneForPupil": "Aucune observation sur les huit dernières semaines.",
+      "informed": "Famille informée",
+      "settings": "Types d'observation",
+      "settingsIntro": "Les types que les enseignants choisissent en cours, et ce que les familles reçoivent : les positifs dans le résumé de la semaine ; un type négatif seulement s'il se répète (ex. 3 fois en 14 jours) ; ou jamais, sauf si l'enseignant coche « Informer la famille ».",
+      "directorOnly": "Seul le directeur de l'école règle les types d'observation.",
+      "icon": "Icône",
+      "name": "Nom (vide = par défaut)",
+      "polarity": "Nature",
+      "polarities": {
+        "positive": "Positive",
+        "negative": "À améliorer",
+        "neutral": "Neutre"
+      },
+      "notify": "La famille est informée",
+      "notifies": {
+        "digest": "Dans le résumé de la semaine",
+        "threshold": "Quand cela se répète",
+        "never": "Jamais (sauf demande de l'enseignant)"
+      },
+      "threshold": "Répétition",
+      "timesIn": "fois en",
+      "days": "jours",
+      "active": "Utilisé",
+      "add": "Ajouter",
+      "newKind": "Nouveau type"
     }
   },
   "parent": {
@@ -3930,7 +3966,16 @@
     "noCanteen": "Ne mange pas à la cantine.",
     "mealsThisMonth": "{n} repas ce mois-ci",
     "noMenu": "Aucun menu publié pour cette semaine.",
-    "noTrip": "Ne prend pas ce trajet."
+    "noTrip": "Ne prend pas ce trajet.",
+    "inClass": {
+      "title": "En classe",
+      "intro": "Ce que les enseignants ont remarqué ces quatre dernières semaines. Les moments positifs d'abord ; ce n'est ni une note ni un classement.",
+      "none": "Rien à afficher pour le moment.",
+      "good": "Bravo",
+      "counts": "{week} cette semaine · {period} en 4 semaines",
+      "notes": "Remarques des enseignants",
+      "noNotes": "Aucune remarque à signaler."
+    }
   },
   "teacher": {
     "area": "Espace enseignants",
@@ -3962,7 +4007,40 @@
     "diary": "Cahier",
     "openDiary": "Ouvrir le cahier de textes",
     "diaryIntro": "Choisissez la classe pour noter la séance et les devoirs. Les parents le voient aussitôt.",
-    "announcementsIntro": "Annonces aux parents de vos classes, et celles de l'école."
+    "announcementsIntro": "Annonces aux parents de vos classes, et celles de l'école.",
+    "observe": {
+      "button": "Observer",
+      "title": "Observations",
+      "other": "Autre matière ou jour",
+      "privacy": "Choisissez un type, puis touchez les élèves. Envoyez à la fin du cours. Les familles voient les points positifs dans un résumé de la semaine, jamais de comparaison avec la classe.",
+      "kind": "Type d'observation",
+      "hint": "Touchez les élèves pour « {kind} ».",
+      "hintHomework": "Touchez seulement les élèves qui n'ont PAS fait leurs devoirs.",
+      "noPupils": "Aucun élève dans cette classe.",
+      "noted": "Noté",
+      "toSend": "À envoyer ({n})",
+      "note": "Note",
+      "notePlaceholder": "Une courte note (facultatif)",
+      "inform": "Informer la famille",
+      "remove": "Retirer",
+      "removeFailed": "Impossible de la retirer :",
+      "saved": "Déjà envoyé pour ce cours",
+      "none": "Rien n'est encore noté.",
+      "send": "Envoyer ({n})",
+      "sending": "Envoi…",
+      "waiting": "En attente du réseau…",
+      "undo": "Annuler le dernier",
+      "sent": "{n} observation(s) envoyée(s).",
+      "kept": "Pas de connexion : les observations sont gardées sur ce téléphone et seront envoyées toutes seules au retour du réseau.",
+      "refused": "Les observations ont été refusées :",
+      "offline": {
+        "pending": "{count} lot(s) d'observations gardé(s) sur ce téléphone, pas encore envoyé(s) ({names}) : envoi au retour du réseau.",
+        "dontSignOut": "Ne vous déconnectez pas avant l'envoi.",
+        "sent": "Observations envoyées : {name}.",
+        "conflict": "Observations envoyées : {name}.",
+        "refused": "Les observations {name} ont été refusées :"
+      }
+    }
   },
   "admission": {
     "title": "Pré-inscription",

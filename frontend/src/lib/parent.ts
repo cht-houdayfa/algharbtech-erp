@@ -71,3 +71,12 @@ export type ParentServices = {
 export const getParentServices = (locale: Locale, key: string, week?: string) =>
   odoo<ParentServices>(key, M, "algharb_parent_services", { week: week || false }, locale);
 export const getParentBusLive = (locale: Locale, key: string) => odoo<ParentLive>(key, M, "algharb_parent_bus_live", {}, locale);
+
+// What the teachers noticed during lessons: positive first, never compared with the class.
+export type ParentObservations = {
+  child: { id: number; name: string }; date_from: string; week_from: string;
+  positives: { id: number; name: string; icon: string; week: number; period: number }[];
+  notes: { id: number; date: string; name: string; icon: string; polarity: "negative" | "neutral"; subject: string; note: string }[];
+};
+export const getParentObservations = (locale: Locale, key: string, childId: number) =>
+  odoo<ParentObservations>(key, M, "algharb_parent_observations", { student_id: childId }, locale);

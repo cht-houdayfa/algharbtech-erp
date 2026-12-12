@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:09+0000\n"
-"PO-Revision-Date: 2026-12-11 14:09+0000\n"
+"POT-Creation-Date: 2026-12-11 15:02+0000\n"
+"PO-Revision-Date: 2026-12-11 15:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -40,6 +40,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "%s wrote to the school."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_observations.py:0
+msgid "A note from the school"
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -139,6 +145,7 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_run__display_name
@@ -177,6 +184,7 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_run__id
@@ -294,6 +302,11 @@ msgid "Pupil"
 msgstr ""
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_observation
+msgid "Pupil Observation"
+msgstr ""
+
+#. module: algharb_school_portal_ma
 #: model:ir.actions.act_window,name:algharb_school_portal_ma.action_school_publication
 msgid "Results Published to Parents"
 msgstr ""
@@ -321,6 +334,11 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_parent
 msgid "School Parents' Area"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#: model:ir.actions.server,name:algharb_school_portal_ma.cron_observation_family_ir_actions_server
+msgid "School: tell families about observations (after school)"
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -365,6 +383,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "The school sent you a message."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_observations.py:0
+msgid "The teachers left a note about %s."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_observations.py:0
+msgid "The week at school"
 msgstr ""
 
 #. module: algharb_school_portal_ma

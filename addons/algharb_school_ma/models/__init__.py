@@ -22,3 +22,5 @@ from . import services_api
 from . import import_api
 from . import tracking
 from . import crew
+from . import observation
+from . import observation_api

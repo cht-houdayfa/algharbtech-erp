@@ -56,6 +56,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${l.roll_taken ? "bg-success-100 text-success-700" : "bg-brand-600 text-white hover:bg-brand-700"}`}>
                     {l.roll_taken ? t.rollTaken : t.takeRoll}
                   </Link>
+                  <Link href={`${base}/observe/${l.class_id}?subject=${l.subject_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.observe.button}</Link>
                   <Link href={`${base}/marks/${l.class_id}?subject=${l.subject_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.marks}</Link>
                   <Link href={`${base}/diary/${l.class_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.diary}</Link>
                 </div>
@@ -82,7 +83,10 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                   {c.subjects.map((s) => (
                     <li key={s.id} className="flex items-center justify-between gap-2">
                       <span>{s.name}{s.hours > 0 && <span className="text-xs text-ink-500"> · {formatHours(s.hours)}</span>}</span>
-                      <Link href={`${base}/marks/${c.id}?subject=${s.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.marks}</Link>
+                      <span className="flex gap-3">
+                        <Link href={`${base}/observe/${c.id}?subject=${s.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.observe.button}</Link>
+                        <Link href={`${base}/marks/${c.id}?subject=${s.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.marks}</Link>
+                      </span>
                     </li>
                   ))}
                 </ul>

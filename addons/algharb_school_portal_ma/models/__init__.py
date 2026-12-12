@@ -2,3 +2,4 @@ from . import company, publication, card_payment, staff_api, parent_api
 from . import parent_comm
 from . import parent_services
 from . import notifications
+from . import parent_observations
