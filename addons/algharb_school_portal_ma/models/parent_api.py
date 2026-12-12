@@ -119,6 +119,7 @@ class AlgharbSchoolParent(models.AbstractModel):
                 "average": _f(card["average"]), "rank": card["rank"], "size": card["size"],
                 "mention": mention(card["average"]), "class_average": _f(card["class_average"]),
                 "best": _f(card["best"]), "lowest": _f(card["lowest"]), "remark": card["remark"],
+                "competencies": card.get("competencies", []),
             }
         return result
 

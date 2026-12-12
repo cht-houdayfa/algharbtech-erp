@@ -232,6 +232,8 @@ export type Dashboard = {
   classes?: DashboardClass[];
   late_families?: { id: number; name: string; overdue: number; children: number }[];
   at_risk?: { id: number; name: string; class_name: string; average: number }[];
+  obs_alerts?: ({ kind: "homework"; student_id: number; name: string; class_name: string; subject: string; count: number }
+    | { kind: "unobserved"; student_id: number; name: string; class_name: string; since: string | null })[];
   absentees?: { id: number; name: string; class_name: string; absent: number; unjustified: number; late: number }[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
@@ -255,3 +257,27 @@ export type Canteen = { date: string; week_start: string; week_end: string; take
 export const getTransport = (locale: Locale, key: string) => odoo<Transport>(key, M, "algharb_school_transport", {}, locale);
 export const getRoute = (locale: Locale, key: string, routeId: number) => odoo<RouteDetail>(key, M, "algharb_school_route_detail", { route_id: routeId }, locale);
 export const getCanteen = (locale: Locale, key: string, date?: string) => odoo<Canteen>(key, M, "algharb_school_canteen", { date: date || false }, locale);
+
+// Competency grids and mastery (algharb_school_ma 19.0.0.15.0): three levels as in the pioneer schools; never a mark.
+export type MasteryLevel = "1" | "2" | "3";
+export type Competency = { id: number; code: string; name: string; term: Term; sequence: number; active: boolean; names?: Partial<Record<"ar" | "fr" | "en", string>> };
+export type CompGrid = {
+  levels: Named[]; level_id: number | null; manager: boolean; advised: number; max: number; languages: ("ar" | "fr" | "en")[];
+  subjects: { id: number; name: string; published: boolean; competencies: Competency[] }[];
+};
+export type CompSheet = {
+  class: Named; subject: Named; term: Term; published: boolean; closed: boolean; competencies: Competency[];
+  pupils: Named[]; levels: Record<string, Record<string, MasteryLevel>>; rated: number; expected: number; skipped?: number;
+};
+export type CompEvidence = {
+  term: Term; date_from: string; date_to: string; competencies: number; categories: ObsCategory[];
+  pupils: { id: number; observations: Record<string, number>; mastery: Record<MasteryLevel, number> }[];
+};
+export type CompetencyBlock = { subject: string; items: { code: string; name: string; level: MasteryLevel | null }[] };
+
+export const getCompGrid = (locale: Locale, key: string, levelId: number | null) =>
+  odoo<CompGrid>(key, M, "algharb_school_comp_grid", { level_id: levelId ?? false }, locale);
+export const getCompSheet = (locale: Locale, key: string, classId: number, subjectId: number, term: Term) =>
+  odoo<CompSheet>(key, M, "algharb_school_comp_sheet", { class_id: classId, subject_id: subjectId, term }, locale);
+export const getCompEvidence = (locale: Locale, key: string, classId: number, subjectId: number, term: Term) =>
+  odoo<CompEvidence>(key, M, "algharb_school_comp_evidence", { class_id: classId, subject_id: subjectId, term }, locale);

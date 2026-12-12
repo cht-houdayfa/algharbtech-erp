@@ -57,6 +57,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                     {l.roll_taken ? t.rollTaken : t.takeRoll}
                   </Link>
                   <Link href={`${base}/observe/${l.class_id}?subject=${l.subject_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.observe.button}</Link>
+                  <Link href={`${base}/skills/${l.class_id}?subject=${l.subject_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.skills.button}</Link>
                   <Link href={`${base}/marks/${l.class_id}?subject=${l.subject_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.marks}</Link>
                   <Link href={`${base}/diary/${l.class_id}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.diary}</Link>
                 </div>
@@ -85,6 +86,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                       <span>{s.name}{s.hours > 0 && <span className="text-xs text-ink-500"> · {formatHours(s.hours)}</span>}</span>
                       <span className="flex gap-3">
                         <Link href={`${base}/observe/${c.id}?subject=${s.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.observe.button}</Link>
+                        <Link href={`${base}/skills/${c.id}?subject=${s.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.skills.button}</Link>
                         <Link href={`${base}/marks/${c.id}?subject=${s.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.marks}</Link>
                       </span>
                     </li>

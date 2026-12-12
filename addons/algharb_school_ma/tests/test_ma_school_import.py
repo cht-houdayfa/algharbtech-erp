@@ -63,6 +63,18 @@ class TestSchoolImport(unittest.TestCase):
         self.assertEqual((rows[0]["values"]["coefficient"], rows[0]["errors"]), (3.0, []))
         self.assertEqual(sorted(rows[1]["errors"]), ["coefficient", "level"])
 
+    def test_competencies(self):
+        data = csv_bytes([
+            ["المستوى", "المادة", "الأسدس", "الرمز", "الكفاية (بالعربية)", "الكفاية (بالفرنسية)"],
+            ["CE1", "العربية", "الأسدس الأول", "L1", "يقرأ نصاً قصيراً", "Lire un texte court"],
+            ["CE1", "", "3", "", "", ""],
+        ])
+        rows = si.parse("competencies", "grille.csv", data)["rows"]
+        self.assertEqual(rows[0]["errors"], [])
+        self.assertEqual((rows[0]["values"]["term"], rows[0]["values"]["names"]),
+                         ("1", {"ar": "يقرأ نصاً قصيراً", "fr": "Lire un texte court"}))
+        self.assertEqual(sorted(rows[1]["errors"]), ["code", "competency", "subject", "term"])
+
     def test_excel_and_errors(self):
         from openpyxl import Workbook
         book = Workbook()
@@ -115,6 +127,7 @@ class TestExcelTemplates(unittest.TestCase):
             self.assertEqual(sorted(si.LANGS[si.norm(w)] for w in choices["lang"]), ["ar", "en", "fr"], lang)
             self.assertEqual([si.yes_no(w) for w in choices["yesno"]], [True, False], lang)
             self.assertEqual([si.weekday(w) for w in choices["day"]], ["0", "1", "2", "3", "4", "5"], lang)
+            self.assertEqual([si.term(w) for w in choices["term"]], ["1", "2"], lang)
 
     def test_template_read_back(self):
         from openpyxl import load_workbook
@@ -132,7 +145,7 @@ class TestExcelTemplates(unittest.TestCase):
         self.assertEqual(book.sheetnames, ["Emploi du temps", "Aide", "lists"])
         sheet = book["Emploi du temps"]
         sources = {next(iter(v.sqref.ranges)).min_col: v.formula1 for v in sheet.data_validations.dataValidation}
-        self.assertEqual((sources[1], sources[2]), ("lists!$E$2:$E$3", "lists!$D$2:$D$7"))  # classes, days
+        self.assertEqual((sources[1], sources[2]), ("lists!$F$2:$F$3", "lists!$D$2:$D$7"))  # classes, days
         self.assertNotIn(6, sources)  # no teacher yet: no drop-down
         self.assertEqual(sheet.column_dimensions["C"].number_format, "@")  # times kept as typed
         with self.assertRaises(ValueError):

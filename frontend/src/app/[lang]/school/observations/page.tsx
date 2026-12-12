@@ -42,12 +42,13 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   if ("denied" in setupRes) return setupRes.denied;
   const classes = setupRes.data.classes;
   if (classes.length === 0) return <Card><p className="text-sm text-ink-500">{t.classes.none}</p></Card>;
-  const classId = classes.find((c) => String(c.id) === str(sp.class))?.id ?? classes[0].id;
   const pupilId = Number(str(sp.pupil)) || null;
-  const [res, catsRes, pupilRes] = await Promise.all([
+  const pupilRes = pupilId ? await guarded(locale, t.noAccess, () => getObsPupil(locale, key, pupilId)) : null;
+  const pupilClass = pupilRes && "data" in pupilRes ? pupilRes.data.student.class_id : null;
+  const classId = classes.find((c) => String(c.id) === str(sp.class))?.id ?? classes.find((c) => c.id === pupilClass)?.id ?? classes[0].id;
+  const [res, catsRes] = await Promise.all([
     guarded(locale, t.noAccess, () => getObsSummary(locale, key, classId, from, to)),
     guarded(locale, t.noAccess, () => getObsCategories(locale, key)),
-    pupilId ? guarded(locale, t.noAccess, () => getObsPupil(locale, key, pupilId)) : Promise.resolve(null),
   ]);
   if ("denied" in res) return res.denied;
   const s = res.data;

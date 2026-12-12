@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.14.0",
+    "version": "19.0.0.15.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -34,6 +34,10 @@ the daily list of who ate (per-meal pupils billed the next month), weekly menus 
 
 VAT treatment of each fee kind is a company setting: private education is VAT exempt (CGI art. 91),
 the treatment of transport and canteen is to be confirmed by a chartered accountant.
+
+Quick observations during lessons (never marks), competency grids per subject, level and term that the director
+publishes, and the teachers' ratings of each pupil's mastery (not mastered, in progress, mastered), printed on the
+report card; daily observations are deleted one year after the end of their school year.
 """,
     "category": "Education",
     "author": "algharbtech.ma",
@@ -53,6 +57,7 @@ the treatment of transport and canteen is to be confirmed by a chartered account
         "views/admission_views.xml",
         "views/diary_views.xml",
         "views/services_views.xml",
+        "data/observation_purge_cron.xml",
     ],
     "installable": True,
 }

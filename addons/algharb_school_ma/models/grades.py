@@ -126,4 +126,5 @@ class AlgharbStudent(models.Model):
             "absent": len(absences.filtered(lambda a: a.kind == "absent")),
             "unjustified": len(absences.filtered(lambda a: a.kind == "absent" and not a.justified)),
             "late": len(absences.filtered(lambda a: a.kind == "late")),
+            "competencies": self._algharb_competency_card(term),
         }

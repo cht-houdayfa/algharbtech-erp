@@ -14,3 +14,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_import
     from . import test_tracking
     from . import test_observations
+    from . import test_competencies

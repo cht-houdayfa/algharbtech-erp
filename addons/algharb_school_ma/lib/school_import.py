@@ -68,9 +68,19 @@ TIMETABLE_FIELDS = {
     "teacher": ["teacher", "enseignant", "professeur", "الاستاذ"],
     "room": ["room", "salle", "القاعة"],
 }
-KINDS = {"students": STUDENT_FIELDS, "teachers": TEACHER_FIELDS, "subjects": SUBJECT_FIELDS, "timetable": TIMETABLE_FIELDS}
+COMPETENCY_FIELDS = {
+    "level": SUBJECT_FIELDS["level"],
+    "subject": ["subject", "matiere", "discipline", "المادة"],
+    "term": ["term", "semester", "semestre", "trimestre", "الاسدس", "الأسدس", "الدورة"],
+    "code": ["code", "competency code", "code competence", "الرمز", "رمز الكفاية"],
+    "name_ar": ["competency arabic", "competency (arabic)", "name arabic", "competence arabe", "competence (arabe)", "الكفاية بالعربية", "الكفاية (بالعربية)"],
+    "name_fr": ["competency french", "competency (french)", "name french", "competence francais", "competence (francais)", "competence", "الكفاية بالفرنسية", "الكفاية (بالفرنسية)"],
+    "name_en": ["competency english", "competency (english)", "name english", "competency", "competence anglais", "competence (anglais)", "الكفاية بالانجليزية", "الكفاية (بالانجليزية)"],
+}
+KINDS = {"students": STUDENT_FIELDS, "teachers": TEACHER_FIELDS, "subjects": SUBJECT_FIELDS, "timetable": TIMETABLE_FIELDS,
+         "competencies": COMPETENCY_FIELDS}
 REQUIRED = {"students": ["name", "guardian"], "teachers": ["name"], "subjects": ["level", "name"],
-            "timetable": ["class", "day", "start", "end", "subject"]}
+            "timetable": ["class", "day", "start", "end", "subject"], "competencies": ["level", "subject", "term", "code"]}
 
 DAY_WORDS = {
     "0": ["monday", "mon", "lundi", "lun", "الاثنين", "الإثنين", "اثنين", "1"],
@@ -310,7 +320,42 @@ def parse_timetable(rows):
     return parsed
 
 
-PARSERS = {"students": parse_students, "teachers": parse_teachers, "subjects": parse_subjects, "timetable": parse_timetable}
+TERM_WORDS = {"1": ["1", "first", "first term", "s1", "premier", "premier semestre", "1er semestre", "semestre 1", "الاسدس الاول", "الأسدس الأول", "الاول", "الأول"],
+              "2": ["2", "second", "second term", "s2", "deuxieme", "deuxieme semestre", "2e semestre", "semestre 2", "الاسدس الثاني", "الأسدس الثاني", "الثاني"]}
+
+
+def term(text):
+    key = norm(text)
+    for value, words in TERM_WORDS.items():
+        if key in {norm(w) for w in words}:
+            return value
+    return None
+
+
+def parse_competencies(rows):
+    parsed = _rows(rows, "competencies")
+    for row in parsed["rows"]:
+        v = row["values"]
+        for field in ("level", "subject"):
+            v[field] = _text(row, field)
+            if not v[field]:
+                row["errors"].append(field)
+        v["code"] = _text(row, "code", 12)
+        if not v["code"]:
+            row["errors"].append("code")
+        v["term"] = term(_text(row, "term"))
+        if v["term"] is None:
+            row["errors"].append("term")
+        names = {lang: _text(row, "name_" + lang, 160) for lang in ("ar", "fr", "en")}
+        v["names"] = {k: n for k, n in names.items() if n}
+        v["name"] = next(iter(v["names"].values()), "")
+        if not v["names"]:
+            row["errors"].append("competency")
+    return parsed
+
+
+PARSERS = {"students": parse_students, "teachers": parse_teachers, "subjects": parse_subjects, "timetable": parse_timetable,
+           "competencies": parse_competencies}
 
 
 def parse(kind, filename, data):

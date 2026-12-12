@@ -132,6 +132,23 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           )}
         </Card>
         <Card>
+          <h2 className="mb-1 font-semibold">{k.obsAlerts}</h2>
+          <p className="mb-2 text-xs text-ink-500">{k.obsAlertsHelp}</p>
+          {(d.obs_alerts ?? []).length === 0 ? <p className="text-sm text-ink-500">{k.none}</p> : (
+            <ul className="divide-y divide-sand-100 text-sm">
+              {d.obs_alerts!.map((a) => (
+                <li key={`${a.kind}-${a.student_id}-${a.kind === "homework" ? a.subject : ""}`} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <span><Link href={`${base}/observations?pupil=${a.student_id}`} className="font-semibold text-brand-700 hover:underline">{a.name}</Link> <span className="text-xs text-ink-500">(<bdi>{a.class_name}</bdi>)</span></span>
+                  <span className="text-xs text-warning-700">
+                    {a.kind === "homework" ? k.alertHomework.replace("{n}", String(a.count)).replace("{subject}", a.subject)
+                      : a.since ? k.alertUnobservedSince.replace("{date}", a.since) : k.alertUnobserved}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card>
           <h2 className="mb-3 font-semibold">{k.absentees}</h2>
           {(d.absentees ?? []).length === 0 ? <p className="text-sm text-ink-500">{k.none}</p> : (
             <ul className="divide-y divide-sand-100 text-sm">

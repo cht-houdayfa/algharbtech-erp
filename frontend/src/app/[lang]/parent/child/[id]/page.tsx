@@ -94,6 +94,25 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                 {g.classAverage} <span className="tabular-nums">{num(c.card.class_average)}</span>
                 {c.card.best !== null && <> · {g.best} <span className="tabular-nums">{num(c.card.best)}</span></>}
               </p>
+              {(c.card.competencies ?? []).length > 0 && (
+                <div className="mt-4">
+                  <h3 className="mb-1 text-sm font-semibold">{t.skills.title}</h3>
+                  <p className="mb-2 text-xs text-ink-500">{t.skills.intro}</p>
+                  {c.card.competencies!.map((b) => (
+                    <div key={b.subject} className="mb-3">
+                      <p className="text-xs font-semibold text-ink-500">{b.subject}</p>
+                      <ul className="divide-y divide-sand-100 text-sm">
+                        {b.items.map((i) => (
+                          <li key={i.code} className="flex items-center justify-between gap-3 py-1.5">
+                            <span>{i.name}</span>
+                            <Badge tone={i.level === "3" ? "success" : i.level === "2" ? "brand" : i.level === "1" ? "warning" : "neutral"}>{t.skills.levels[i.level ?? "0"]}</Badge>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
               {c.card.remark && (
                 <div className="mt-4 rounded-xl bg-sand-100 p-4 text-sm">
                   <p className="mb-1 text-xs font-semibold text-ink-500">{g.remark}</p>

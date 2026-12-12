@@ -7,9 +7,10 @@ import { Card, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { odooConfigured } from "@/lib/odoo";
-import { getGradebook, type Term } from "@/lib/school";
+import { getCompEvidence, getGradebook, type Term } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../../../school/common";
+import { EvidenceCard } from "../../../school/grades/evidence";
 import { MarksForm } from "../../../school/grades/forms";
 
 type Params = Promise<{ id: string }>;
@@ -41,6 +42,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
   if ("denied" in res) return <div className="mt-4">{res.denied}</div>;
   const g = res.data;
   const current = g.subjects.find((s) => s.id === g.subject_id);
+  const evidence = current ? await getCompEvidence(locale, key, classId, current.id, term).catch(() => null) : null;
   return (
     <div className="mt-3 flex flex-col gap-4">
       <h1 className="text-2xl font-bold">{dict.teacher.marksTitle} · <bdi>{g.class.name}</bdi></h1>
@@ -66,6 +68,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
           <>
             <h2 className="mb-2 font-semibold">{current.name} · {t.grades.terms[term]}</h2>
             <MarksForm key={`${classId}-${term}-${current.id}`} t={t} locale={locale} classId={classId} term={term} subjectId={current.id} tests={g.tests} pupils={g.pupils} area="teacher" />
+            {evidence && <EvidenceCard t={dict.teacher.evidence} evidence={evidence} pupils={g.pupils} />}
           </>
         )}
       </Card>
