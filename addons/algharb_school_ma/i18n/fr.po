@@ -1125,6 +1125,11 @@ msgid "Competency"
 msgstr "Compétence"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_comp_enabled
+msgid "Competency Assessment"
+msgstr "Évaluation par compétences"
+
+#. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_mastery
 msgid "Competency Mastery"
 msgstr "Maîtrise de compétence"
@@ -2450,6 +2455,11 @@ msgid "Observation Kind"
 msgstr "Type d'observation"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_obs_enabled
+msgid "Observations During Lessons"
+msgstr "Observations en classe"
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/observation_api.py:0
 msgid "Observations can only be recorded for the last week."
@@ -3357,6 +3367,15 @@ msgid "Teachers"
 msgstr "Enseignants"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_obs_enabled
+msgid ""
+"Teachers note quick observations during lessons; families get a weekly "
+"summary."
+msgstr ""
+"Les enseignants notent de courtes observations en classe ; les familles "
+"reçoivent un résumé hebdomadaire."
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/diary_api.py:0
 msgid "Teachers post to the classes they teach."
@@ -3540,6 +3559,15 @@ msgstr ""
 "scolaire %(year)s."
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_comp_enabled
+msgid ""
+"The director publishes competency grids and teachers rate each pupil's "
+"mastery."
+msgstr ""
+"Le directeur publie les grilles de compétences et les enseignants évaluent "
+"la maîtrise de chaque élève."
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/services_api.py:0
 msgid "The drop-off time"
@@ -3721,6 +3749,18 @@ msgstr "La bourse"
 #: code:addons/algharb_school_ma/models/student.py:0
 msgid "The scholarship must be between 0% and 100%."
 msgstr "La bourse doit être comprise entre 0 % et 100 %."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/competency_api.py:0
+msgid "The school has turned competency assessment off."
+msgstr "L'école a désactivé l'évaluation par compétences."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/competency_api.py:0
+msgid "The school has turned this feature off."
+msgstr "L'école a désactivé cette fonctionnalité."
 
 #. module: algharb_school_ma
 #. odoo-python

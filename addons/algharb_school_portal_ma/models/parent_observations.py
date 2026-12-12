@@ -2,6 +2,7 @@ from collections import Counter
 from datetime import timedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 from odoo.addons.algharb_school_ma.models.diary_api import week_of
 
@@ -37,6 +38,8 @@ class AlgharbSchoolParent(models.AbstractModel):
     @api.model
     def algharb_parent_observations(self, student_id, weeks=4):
         child = self._algharb_child(student_id)
+        if not child.company_id.algharb_school_obs_enabled:
+            raise UserError(self.env._("The school has turned this feature off."))
         today = fields.Date.context_today(self)
         start = today - timedelta(weeks=max(1, min(int(weeks or 4), 12)))
         Obs = self.env["algharb.school.observation"].sudo()
@@ -66,7 +69,8 @@ class AlgharbSchoolObservation(models.Model):
         today = fields.Date.context_today(self)
         weekly = today.weekday() == 4 if weekly is None else weekly
         Push = self.env["algharb.push"]
-        recent = self.sudo().search([("date", ">=", today - timedelta(days=90))])
+        recent = self.sudo().search([("date", ">=", today - timedelta(days=90)),
+                                     ("company_id.algharb_school_obs_enabled", "=", True)])
         shown = _visible_negatives(recent)
         alerts = shown.filtered(lambda o: not o.family_notified and o.category_id.polarity != "positive"
                                 and o.date >= today - timedelta(days=7))

@@ -453,4 +453,6 @@ class AlgharbStudent(models.Model):
                 "subjects": [{"id": a.subject_id.id, "name": a.subject_id.name, "hours": a.hours}
                              for a in c.assignment_ids if a.teacher_id == teacher],
             } for c in classes.sorted(lambda c: (c.level_id.sequence, c.name))],
+            "features": {"observations": self._algharb_feature_on("observations"),
+                         "competencies": self._algharb_feature_on("competencies")},
         }

@@ -3075,7 +3075,9 @@
       "crewRevoked": "Le compte est fermé.",
       "crewDeleted": "Retiré de l'équipage.",
       "obsKind": "Type d'observation enregistré.",
-      "competency": "Compétence enregistrée."
+      "competency": "Compétence enregistrée.",
+      "featureOn": "Activé pour l'école.",
+      "featureOff": "Désactivé. Les données sont conservées."
     },
     "fees": {
       "registration": "Inscription",
@@ -3962,6 +3964,12 @@
       },
       "active": "Utilisée",
       "add": "Ajouter"
+    },
+    "features": {
+      "on": "Activé pour l'école : les enseignants l'utilisent et les familles voient ce qui leur est partagé.",
+      "off": "Désactivé : masqué pour les enseignants et les familles. Ce qui a déjà été saisi est conservé.",
+      "turnOn": "Activer",
+      "turnOff": "Désactiver"
     }
   },
   "parent": {
@@ -4147,7 +4155,8 @@
       "pupil": "Élève",
       "mastery": "Compétences",
       "masteryKey": "Compétences : maîtrisées / en cours / non maîtrisées (sur la grille)."
-    }
+    },
+    "featureOff": "L'école a désactivé cette fonctionnalité."
   },
   "admission": {
     "title": "Pré-inscription",

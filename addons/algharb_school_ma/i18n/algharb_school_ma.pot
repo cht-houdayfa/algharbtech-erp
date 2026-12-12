@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:00+0000\n"
-"PO-Revision-Date: 2026-12-12 13:00+0000\n"
+"POT-Creation-Date: 2026-12-12 14:14+0000\n"
+"PO-Revision-Date: 2026-12-12 14:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1104,6 +1104,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_mastery__competency_id
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 msgid "Competency"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_comp_enabled
+msgid "Competency Assessment"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -2427,6 +2432,11 @@ msgid "Observation Kind"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_obs_enabled
+msgid "Observations During Lessons"
+msgstr ""
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/observation_api.py:0
 msgid "Observations can only be recorded for the last week."
@@ -3317,6 +3327,13 @@ msgid "Teachers"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_obs_enabled
+msgid ""
+"Teachers note quick observations during lessons; families get a weekly "
+"summary."
+msgstr ""
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/diary_api.py:0
 msgid "Teachers post to the classes they teach."
@@ -3489,6 +3506,13 @@ msgid ""
 "The director of %(school)s certifies that the pupil %(pupil)s, Massar code "
 "%(massar)s, was enrolled in our school from %(start)s to %(end)s, last in "
 "the class %(class)s (%(level)s) of the school year %(year)s."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_comp_enabled
+msgid ""
+"The director publishes competency grids and teachers rate each pupil's "
+"mastery."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -3666,6 +3690,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_ma/models/student.py:0
 msgid "The scholarship must be between 0% and 100%."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/competency_api.py:0
+msgid "The school has turned competency assessment off."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/competency_api.py:0
+msgid "The school has turned this feature off."
 msgstr ""
 
 #. module: algharb_school_ma

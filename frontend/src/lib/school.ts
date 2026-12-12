@@ -157,7 +157,7 @@ export type Timetable = {
 };
 export type TeacherHome = {
   teacher: Named; school: string; date: string; weekday: string; year: Year | null; closed: boolean; hours: number;
-  today: (Lesson & { roll_taken: boolean })[]; lessons: Lesson[];
+  today: (Lesson & { roll_taken: boolean })[]; lessons: Lesson[]; features?: { observations: boolean; competencies: boolean };
   classes: { id: number; name: string; level_name: string; pupils: number; main: boolean; roll_taken: boolean; subjects: { id: number; name: string; hours: number }[] }[];
 };
 
@@ -281,3 +281,6 @@ export const getCompSheet = (locale: Locale, key: string, classId: number, subje
   odoo<CompSheet>(key, M, "algharb_school_comp_sheet", { class_id: classId, subject_id: subjectId, term }, locale);
 export const getCompEvidence = (locale: Locale, key: string, classId: number, subjectId: number, term: Term) =>
   odoo<CompEvidence>(key, M, "algharb_school_comp_evidence", { class_id: classId, subject_id: subjectId, term }, locale);
+
+export type SchoolFeatures = { observations: boolean; competencies: boolean; manager: boolean };
+export const getFeatures = (locale: Locale, key: string) => odoo<SchoolFeatures>(key, M, "algharb_school_features", {}, locale);

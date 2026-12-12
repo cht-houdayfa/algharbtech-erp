@@ -17,6 +17,38 @@ class AlgharbStudent(models.Model):
     turns into a mark."""
     _inherit = "algharb.student"
 
+    # ------------------------------------------------------------------ the school's switches
+    @api.model
+    def _algharb_feature_on(self, feature):
+        company = self.env.company
+        return bool(company.algharb_school_obs_enabled if feature == "observations" else company.algharb_school_comp_enabled)
+
+    @api.model
+    def _algharb_require(self, feature):
+        if not self._algharb_feature_on(feature):
+            raise UserError(self.env._("The school has turned this feature off.") if feature == "observations"
+                            else self.env._("The school has turned competency assessment off."))
+
+    @api.model
+    def algharb_school_features(self):
+        """Which of the optional teaching features the school uses."""
+        return {"observations": self._algharb_feature_on("observations"),
+                "competencies": self._algharb_feature_on("competencies"),
+                "manager": self.env.user.has_group("algharb_school_ma.group_school_manager")}
+
+    @api.model
+    def algharb_school_features_save(self, vals):
+        """The director turns observations during lessons or competency assessment on or off. Turning off keeps what
+        was recorded: it is hidden, and shown again when turned back on."""
+        self._algharb_check(manager=True)
+        data = {}
+        if "observations" in vals:
+            data["algharb_school_obs_enabled"] = bool(vals["observations"])
+        if "competencies" in vals:
+            data["algharb_school_comp_enabled"] = bool(vals["competencies"])
+        self.env.company.sudo().write(data)
+        return self.algharb_school_features()
+
     # ------------------------------------------------------------------ helpers
     @api.model
     def _algharb_comp_langs(self):
@@ -46,6 +78,8 @@ class AlgharbStudent(models.Model):
     def _algharb_competency_card(self, term):
         """The competencies of self's published grids for a term with self's mastery, subject by subject."""
         self.ensure_one()
+        if not self.company_id.algharb_school_comp_enabled:
+            return []
         year = self.class_id.year_id
         subjects = self.env["algharb.school.subject"].sudo().search(
             [("level_id", "=", self.level_id.id), ("competencies_published", "=", True)])
@@ -132,6 +166,7 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_comp_sheet(self, class_id, subject_id, term="1"):
         """A class's ratings of a subject's published competencies for a term."""
+        self._algharb_require("competencies")
         cls, _teacher = self._algharb_teaching(class_id, subject_id)
         subject = self._algharb_comp_subject(cls, subject_id)
         term = self._algharb_term(term)
@@ -155,6 +190,7 @@ class AlgharbStudent(models.Model):
     def algharb_school_comp_rate(self, class_id, subject_id, term, items, taken_at=None):
         """Records ratings [{student_id, competency_id, level: "1"|"2"|"3"|"" (not rated)}]. A rating sent later from a
         phone without signal never replaces a newer one."""
+        self._algharb_require("competencies")
         cls, _teacher = self._algharb_teaching(class_id, subject_id)
         subject = self._algharb_comp_subject(cls, subject_id)
         term = self._algharb_term(term)
@@ -218,8 +254,11 @@ class AlgharbStudent(models.Model):
         counts = defaultdict(Counter)
         for o in obs:
             counts[o.student_id.id][o.category_id.id] += 1
-        comps = subject.sudo().competency_ids.filtered(lambda c: c.term == term) if subject.competencies_published \
-            else self.env["algharb.school.competency"]
+        comps = subject.sudo().competency_ids.filtered(lambda c: c.term == term) \
+            if subject.competencies_published and self._algharb_feature_on("competencies") else self.env["algharb.school.competency"]
+        if not self._algharb_feature_on("observations"):
+            obs = obs.browse()
+            counts.clear()
         mastery = defaultdict(Counter)
         for m in self.env["algharb.school.mastery"].sudo().search(
                 [("class_id", "=", cls.id), ("competency_id", "in", comps.ids), ("year_id", "=", cls.year_id.id)]):
@@ -227,7 +266,7 @@ class AlgharbStudent(models.Model):
         pupils = cls.student_ids.filtered(lambda s: s.state == "enrolled").sorted("name")
         return {
             "term": term, "date_from": _ds(start), "date_to": _ds(end), "competencies": len(comps),
-            "categories": self._algharb_obs_categories(),
+            "categories": self._algharb_obs_categories() if self._algharb_feature_on("observations") else [],
             "pupils": [{"id": p.id, "observations": {str(k): v for k, v in counts[p.id].items()},
                         "mastery": {lv: mastery[p.id][lv] for lv in ("1", "2", "3")}} for p in pupils],
         }
@@ -237,6 +276,8 @@ class AlgharbStudent(models.Model):
     def _algharb_obs_alerts(self, classes, today):
         """Homework not done three times in a subject within three weeks; pupils of a class whose teachers observe
         who were not observed for two weeks (about ten school days). Never sent to families."""
+        if not self._algharb_feature_on("observations"):
+            return []
         Obs = self.env["algharb.school.observation"].sudo()
         recent = Obs.search([("class_id", "in", classes.ids), ("date", ">=", today - timedelta(days=21))])
         homework = Counter((o.student_id, o.subject_id) for o in recent if o.category_id.code == "homework_missing")

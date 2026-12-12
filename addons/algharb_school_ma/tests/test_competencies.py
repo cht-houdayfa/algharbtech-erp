@@ -128,3 +128,24 @@ class TestCompetencies(TransactionCase):
         # Daily observations are deleted one year after their school year.
         Obs.search([("class_id", "=", self.a["id"])])
         self.assertEqual(Obs._algharb_cron_purge(), 0)
+
+    def test_school_switches(self):
+        S, T = self.S, self.T
+        self._grid()
+        S.algharb_school_comp_publish(self.maths["id"])
+        self.assertEqual(T.algharb_teacher_home()["features"], {"observations": True, "competencies": True})
+        with self.assertRaises(AccessError):
+            T.algharb_school_features_save({"competencies": False})
+        S.algharb_school_features_save({"competencies": False, "observations": False})
+        self.assertEqual(T.algharb_teacher_home()["features"], {"observations": False, "competencies": False})
+        with self.assertRaises(UserError):
+            T.algharb_school_comp_sheet(self.a["id"], self.maths["id"], "1")
+        with self.assertRaises(UserError):
+            T.algharb_school_obs_sheet(self.a["id"], self.maths["id"])
+        self.assertEqual(self.env["algharb.student"].browse(self.p1["id"])._algharb_report_card("1")["competencies"], [])
+        ev = T.algharb_school_comp_evidence(self.a["id"], self.maths["id"], "1")
+        self.assertEqual((ev["competencies"], ev["categories"]), (0, []))
+        self.assertEqual(S._algharb_obs_alerts(self.env["algharb.school.class"].browse(self.a["id"]), date.today()), [])
+        # Turned back on: nothing was lost.
+        S.algharb_school_features_save({"competencies": True})
+        self.assertEqual(len(T.algharb_school_comp_sheet(self.a["id"], self.maths["id"], "1")["competencies"]), 2)

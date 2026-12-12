@@ -376,6 +376,12 @@ msgstr "فضاء أولياء الأمور مخصص للأسر."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_observations.py:0
+msgid "The school has turned this feature off."
+msgstr "أوقفت المدرسة هذه الخاصية."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "The school sent you a message."
 msgstr "أرسلت لك المدرسة رسالة."

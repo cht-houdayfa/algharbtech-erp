@@ -7,10 +7,11 @@ import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { odooConfigured } from "@/lib/odoo";
-import { getCompGrid, type Term } from "@/lib/school";
+import { getCompGrid, getFeatures, type Term } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { publishCompetencies } from "../actions";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../common";
+import { FeatureSwitch } from "../feature-switch";
 import { CompetencyForm } from "./forms";
 
 export default async function CompetenciesPage({ searchParams }: { searchParams: Search }) {
@@ -35,7 +36,10 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   if (!odooConfigured()) return <NeedOdoo t={t} />;
   const sp = await searchParams;
   const { key } = await requireSession(locale);
-  const res = await guarded(locale, t.noAccess, () => getCompGrid(locale, key, Number(str(sp.level)) || null));
+  const [res, features] = await Promise.all([
+    guarded(locale, t.noAccess, () => getCompGrid(locale, key, Number(str(sp.level)) || null)),
+    getFeatures(locale, key).catch(() => null),
+  ]);
   if ("denied" in res) return res.denied;
   const g = res.data;
   const base = `/${locale}/school/competencies`;
@@ -44,6 +48,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
     <div className="flex flex-col gap-5">
       <DoneNote t={t} done={sp.done} />
       {str(sp.error) && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{str(sp.error)}</p>}
+      {features && <FeatureSwitch t={t.features} locale={locale} feature="competencies" on={features.competencies} manager={features.manager} />}
       <div className="flex flex-wrap items-center gap-3">
         <nav aria-label={k.level} className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl bg-sand-100 p-1 text-sm">
           {g.levels.map((lv) => (

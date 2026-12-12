@@ -1130,3 +1130,20 @@ export async function publishCompetencies(form: FormData) {
   }
   redirect(`/${lang}/school/competencies?level=${level}&${error ? `error=${encodeURIComponent(error.slice(0, 200))}` : "done=published"}`);
 }
+
+/** The director turns observations during lessons or competency assessment on or off for the whole school. */
+export async function saveFeature(form: FormData) {
+  const lang = langOf(form);
+  if (!lang) return;
+  const feature = form.get("feature") === "competencies" ? "competencies" : "observations";
+  const back = `/${lang}/school/${feature === "competencies" ? "competencies" : "observations"}`;
+  const key = await keyFor(lang);
+  if (!key) redirect(back);
+  let error = "";
+  try {
+    await odoo(key, M, "algharb_school_features_save", { vals: { [feature]: form.get("on") === "1" } }, lang);
+  } catch (e) {
+    error = message(e);
+  }
+  redirect(`${back}?${error ? `error=${encodeURIComponent(error.slice(0, 200))}` : `done=${form.get("on") === "1" ? "featureOn" : "featureOff"}`}`);
+}

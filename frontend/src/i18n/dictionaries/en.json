@@ -3075,7 +3075,9 @@
       "crewRevoked": "The account is closed.",
       "crewDeleted": "Removed from the bus crew.",
       "obsKind": "Kind of observation saved.",
-      "competency": "Competency saved."
+      "competency": "Competency saved.",
+      "featureOn": "Turned on for the school.",
+      "featureOff": "Turned off. The data is kept."
     },
     "fees": {
       "registration": "Registration",
@@ -3962,6 +3964,12 @@
       },
       "active": "In use",
       "add": "Add"
+    },
+    "features": {
+      "on": "On for the school: teachers use it and families see what is shared with them.",
+      "off": "Off: hidden from teachers and families. What was already recorded is kept.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off"
     }
   },
   "parent": {
@@ -4147,7 +4155,8 @@
       "pupil": "Pupil",
       "mastery": "Competencies",
       "masteryKey": "Competencies: mastered / in progress / not mastered yet (out of the grid)."
-    }
+    },
+    "featureOff": "The school has turned this feature off."
   },
   "admission": {
     "title": "Pre-registration",
