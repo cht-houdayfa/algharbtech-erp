@@ -154,6 +154,29 @@ class TestSchoolLife(TransactionCase):
         with self.assertRaises(UserError):
             S.algharb_school_roll_save(cid, "2999-01-01", [])
 
+    def test_roll_sent_later(self):
+        """A roll taken without signal and sent later: applied once, never over a newer roll."""
+        import time
+        S, cid = self.Student, self.cls["id"]
+        now_ms = time.time() * 1000
+        first = [{"student_id": self.a["id"], "status": "absent"}]
+        roll = S.algharb_school_roll_save(cid, "2024-10-07", first, request_id="r-1", taken_at=now_ms - 600_000)
+        self.assertTrue(roll["taken"])
+        again = S.algharb_school_roll_save(cid, "2024-10-07", first, request_id="r-1", taken_at=now_ms - 600_000)
+        self.assertTrue(again.get("duplicate"))
+        # The office corrects it now; a phone then sends a roll taken before that correction: it is not applied.
+        S.algharb_school_roll_save(cid, "2024-10-07", [{"student_id": self.b["id"], "status": "late"}])
+        late = S.algharb_school_roll_save(cid, "2024-10-07", first, request_id="r-2", taken_at=now_ms - 300_000)
+        self.assertTrue(late.get("conflict"))
+        statuses = {p["id"]: p["status"] for p in late["pupils"]}
+        self.assertEqual((statuses[self.a["id"]], statuses[self.b["id"]]), ("present", "late"))
+        # A pupil no longer in the class is skipped instead of refusing the whole roll; a time in the future counts as now.
+        roll = S.algharb_school_roll_save(cid, "2024-10-08", first + [{"student_id": 999999, "status": "absent"}],
+                                          request_id="r-3", taken_at=now_ms + 86_400_000)
+        self.assertEqual({p["id"]: p["status"] for p in roll["pupils"]}[self.a["id"]], "absent")
+        with self.assertRaises(UserError):
+            S.algharb_school_roll_save(cid, "2024-10-09", first, request_id="r-4", taken_at="yesterday")
+
     def test_grades_and_report_card(self):
         S, cid = self.Student, self.cls["id"]
         book = S.algharb_school_gradebook(cid, "1", self.math["id"])

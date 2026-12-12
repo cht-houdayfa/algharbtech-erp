@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { InstallButton } from "./pwa";
+import { RollOutbox } from "./roll-outbox";
 import { Suspense, type ReactNode } from "react";
 import { logout } from "@/app/auth-actions";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
@@ -43,6 +44,7 @@ export function TeacherShell({ locale, dict, active, path, children }: {
           ))}
         </nav>
       </header>
+      <RollOutbox t={dict.school.attendance.offline} />
       <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
     </div>
   );

@@ -3303,7 +3303,16 @@
       "justified": "Justifiée",
       "reason": "Motif",
       "update": "Mettre à jour l'appel",
-      "save": "Enregistrer l'appel"
+      "save": "Enregistrer l'appel",
+      "offline": {
+        "kept": "Pas de connexion : l'appel est gardé sur ce téléphone et sera envoyé tout seul au retour du réseau. Vous pouvez fermer l'application.",
+        "waiting": "En attente du réseau…",
+        "pending": "{count} appel(s) gardé(s) sur ce téléphone, pas encore envoyé(s) ({names}) : envoi au retour du réseau.",
+        "dontSignOut": "Ne vous déconnectez pas avant l'envoi.",
+        "sent": "Appel envoyé : {name}.",
+        "conflict": "Non appliqué : un appel plus récent a été enregistré entre-temps pour {name}. Vérifiez-le et corrigez si besoin.",
+        "refused": "L'appel {name} a été refusé :"
+      }
     },
     "grades": {
       "title": "Notes et bulletins",

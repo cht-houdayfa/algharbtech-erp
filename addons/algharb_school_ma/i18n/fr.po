@@ -1810,6 +1810,11 @@ msgid "Last School Fee Reminder"
 msgstr "Dernière relance des frais de scolarité"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__request_id
+msgid "Last Sending"
+msgstr "Dernier envoi"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__write_uid
@@ -3021,6 +3026,11 @@ msgid "Subjects Taught"
 msgstr "Matières enseignées"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__taken_at
+msgid "Taken At"
+msgstr "Pris à"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_roll__user_id
 msgid "Taken by"
 msgstr "Fait par"
@@ -3466,6 +3476,12 @@ msgstr "L'arrêt n'est pas sur le circuit de l'élève."
 #: code:addons/algharb_school_ma/models/tracking.py:0
 msgid "The stop is not on this route."
 msgstr "L'arrêt n'est pas sur ce circuit."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api2.py:0
+msgid "The time the roll was taken is not valid."
+msgstr "L'heure de l'appel n'est pas valide."
 
 #. module: algharb_school_ma
 #. odoo-python

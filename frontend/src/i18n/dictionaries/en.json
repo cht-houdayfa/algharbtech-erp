@@ -3303,7 +3303,16 @@
       "justified": "Justified",
       "reason": "Reason",
       "update": "Update the roll",
-      "save": "Save the roll"
+      "save": "Save the roll",
+      "offline": {
+        "kept": "No connection: the roll is saved on this phone and will be sent by itself when the connection is back. You can close the app.",
+        "waiting": "Waiting for the connection…",
+        "pending": "{count} roll(s) saved on this phone, not sent yet ({names}): they will be sent when the connection is back.",
+        "dontSignOut": "Do not sign out before they are sent.",
+        "sent": "Roll sent: {name}.",
+        "conflict": "Not applied: a more recent roll was saved meanwhile for {name}. Check it and correct it if needed.",
+        "refused": "The roll {name} was refused:"
+      }
     },
     "grades": {
       "title": "Marks and report cards",

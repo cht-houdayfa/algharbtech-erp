@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { InstallButton } from "./pwa";
 import { PushButton } from "./push-button";
+import { RollOutbox } from "./roll-outbox";
 import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -59,6 +60,7 @@ export function Shell({ locale, dict, active, path, children }: {
             <UserMenu locale={locale} dict={dict} />
           </Suspense>
         </header>
+        <RollOutbox t={dict.school.attendance.offline} />
         <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8">{children}</main>
       </div>
       <nav aria-label={dict.nav.menu} className="fixed inset-x-0 bottom-0 z-40 border-t border-sand-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
