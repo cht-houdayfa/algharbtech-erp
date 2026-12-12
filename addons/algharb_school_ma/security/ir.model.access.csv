@@ -57,3 +57,8 @@ access_school_boarding_user,algharb.school.boarding user,model_algharb_school_bo
 access_school_stop_user,algharb.school.stop user,model_algharb_school_stop,group_school_user,1,1,1,1
 access_school_meal_user,algharb.school.meal user,model_algharb_school_meal,group_school_user,1,1,1,1
 access_school_menu_user,algharb.school.menu user,model_algharb_school_menu,group_school_user,1,1,1,1
+access_school_obs_category_user,algharb.school.obs.category user,model_algharb_school_obs_category,group_school_user,1,0,0,0
+access_school_obs_category_teacher,algharb.school.obs.category teacher,model_algharb_school_obs_category,group_school_teacher,1,0,0,0
+access_school_obs_category_manager,algharb.school.obs.category manager,model_algharb_school_obs_category,group_school_manager,1,1,1,0
+access_school_observation_user,algharb.school.observation user,model_algharb_school_observation,group_school_user,1,0,0,0
+access_school_observation_teacher,algharb.school.observation teacher,model_algharb_school_observation,group_school_teacher,1,0,0,0

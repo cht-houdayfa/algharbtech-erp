@@ -2963,7 +2963,8 @@
       "dashboard": "Dashboard",
       "transport": "Transport",
       "canteen": "Canteen",
-      "import": "Import"
+      "import": "Import",
+      "observations": "In class"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3049,7 +3050,8 @@
       "crewSaved": "Saved.",
       "crewSignedOut": "Signed out of every device.",
       "crewRevoked": "The account is closed.",
-      "crewDeleted": "Removed from the bus crew."
+      "crewDeleted": "Removed from the bus crew.",
+      "obsKind": "Kind of observation saved."
     },
     "fees": {
       "registration": "Registration",
@@ -3871,6 +3873,40 @@
         "column": "Column",
         "required": "Required"
       }
+    },
+    "observations": {
+      "title": "Observations in class",
+      "intro": "What the teachers noted during lessons, pupil by pupil. These are not marks: they never count in the averages and are never compared between pupils for families.",
+      "from": "From",
+      "to": "To",
+      "pupil": "Pupil",
+      "total": "Total",
+      "unobserved": "{n} pupil(s) with no observation over the period (highlighted): make sure no one is forgotten.",
+      "noneForPupil": "No observation over the last eight weeks.",
+      "informed": "Family told",
+      "settings": "Kinds of observation",
+      "settingsIntro": "The kinds teachers pick during lessons, and what families are told: positives in the weekly summary; a negative kind only once it is repeated (e.g. 3 times in 14 days); or never, unless the teacher ticks \"Tell the family\".",
+      "directorOnly": "Only the school director sets the kinds of observation.",
+      "icon": "Icon",
+      "name": "Name (empty = default)",
+      "polarity": "Kind",
+      "polarities": {
+        "positive": "Positive",
+        "negative": "To improve",
+        "neutral": "Neutral"
+      },
+      "notify": "Family is told",
+      "notifies": {
+        "digest": "In the weekly summary",
+        "threshold": "When repeated",
+        "never": "Never (unless the teacher asks)"
+      },
+      "threshold": "Repeated",
+      "timesIn": "times in",
+      "days": "days",
+      "active": "In use",
+      "add": "Add",
+      "newKind": "New kind"
     }
   },
   "parent": {
@@ -3930,7 +3966,16 @@
     "noCanteen": "Does not eat at the canteen.",
     "mealsThisMonth": "{n} meals this month",
     "noMenu": "No menu published for this week.",
-    "noTrip": "Not on this trip."
+    "noTrip": "Not on this trip.",
+    "inClass": {
+      "title": "In class",
+      "intro": "What the teachers noticed over the last four weeks. Positive moments first; this is not a mark and never a ranking.",
+      "none": "Nothing to show yet.",
+      "good": "Well done",
+      "counts": "{week} this week · {period} in 4 weeks",
+      "notes": "Notes from the teachers",
+      "noNotes": "No note to pass on."
+    }
   },
   "teacher": {
     "area": "Teachers' area",
@@ -3962,7 +4007,40 @@
     "diary": "Diary",
     "openDiary": "Open the class diary",
     "diaryIntro": "Pick a class to write the lesson and the homework. Parents see it at once.",
-    "announcementsIntro": "Notices to the parents of your classes, and the school's own."
+    "announcementsIntro": "Notices to the parents of your classes, and the school's own.",
+    "observe": {
+      "button": "Observe",
+      "title": "Observations",
+      "other": "Another subject or day",
+      "privacy": "Choose a kind, then tap the pupils. Send at the end of the lesson. Families see positives in a weekly summary and never a comparison with the class.",
+      "kind": "Kind of observation",
+      "hint": "Tap the pupils for “{kind}”.",
+      "hintHomework": "Tap only the pupils who did NOT do their homework.",
+      "noPupils": "No pupil in this class.",
+      "noted": "Noted",
+      "toSend": "To send ({n})",
+      "note": "Note",
+      "notePlaceholder": "A short note (optional)",
+      "inform": "Tell the family",
+      "remove": "Remove",
+      "removeFailed": "Could not remove it:",
+      "saved": "Already sent for this lesson",
+      "none": "Nothing noted yet.",
+      "send": "Send ({n})",
+      "sending": "Sending…",
+      "waiting": "Waiting for the connection…",
+      "undo": "Undo last",
+      "sent": "{n} observation(s) sent.",
+      "kept": "No connection: the observations are saved on this phone and will be sent by themselves when the connection is back.",
+      "refused": "The observations were refused:",
+      "offline": {
+        "pending": "{count} set(s) of observations saved on this phone, not sent yet ({names}): they will be sent when the connection is back.",
+        "dontSignOut": "Do not sign out before they are sent.",
+        "sent": "Observations sent: {name}.",
+        "conflict": "Observations sent: {name}.",
+        "refused": "The observations {name} were refused:"
+      }
+    }
   },
   "admission": {
     "title": "Pre-registration",

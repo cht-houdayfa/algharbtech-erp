@@ -168,6 +168,29 @@ export const getTimetable = (locale: Locale, key: string, q: { yearId?: number |
   odoo<Timetable>(key, M, "algharb_school_timetable", { year_id: q.yearId ?? false, class_id: q.classId ?? false, teacher_id: q.teacherId ?? false, room_id: q.roomId ?? false }, locale);
 export const getTeacherHome = (locale: Locale, key: string, date?: string) => odoo<TeacherHome>(key, M, "algharb_teacher_home", date ? { date } : {}, locale);
 
+// Quick observations during a lesson (algharb_school_ma 19.0.0.14.0): separate from the marks out of 20.
+export type ObsPolarity = "positive" | "negative" | "neutral";
+export type ObsNotify = "digest" | "threshold" | "never";
+export type ObsCategory = { id: number; code: string; name: string; custom_name: string; icon: string; polarity: ObsPolarity;
+  notify: ObsNotify; threshold_count: number; threshold_days: number; active: boolean };
+export type Observation = { id: number; student_id: number; category_id: number; date: string; note: string; inform: boolean;
+  subject_name: string; by: string; mine: boolean };
+export type ObsSheet = { class: Named; subject: Named | null; date: string; today: string; categories: ObsCategory[];
+  pupils: Named[]; observations: Observation[] };
+export type ObsSummary = { class: Named; date_from: string; date_to: string; categories: ObsCategory[];
+  pupils: { id: number; name: string; counts: Record<string, number>; total: number }[]; unobserved: number[] };
+export type ObsPupil = { student: { id: number; name: string; class_id: number; class_name: string }; date_from: string; date_to: string;
+  categories: ObsCategory[]; observations: Observation[] };
+
+export const getObsSheet = (locale: Locale, key: string, classId: number, subjectId: number | null, date?: string) =>
+  odoo<ObsSheet>(key, M, "algharb_school_obs_sheet", { class_id: classId, subject_id: subjectId ?? false, date: date || false }, locale);
+export const getObsSummary = (locale: Locale, key: string, classId: number, from?: string, to?: string) =>
+  odoo<ObsSummary>(key, M, "algharb_school_obs_summary", { class_id: classId, date_from: from || false, date_to: to || false }, locale);
+export const getObsPupil = (locale: Locale, key: string, studentId: number, from?: string, to?: string) =>
+  odoo<ObsPupil>(key, M, "algharb_school_obs_pupil", { student_id: studentId, date_from: from || false, date_to: to || false }, locale);
+export const getObsCategories = (locale: Locale, key: string) =>
+  odoo<{ categories: ObsCategory[]; manager: boolean }>(key, M, "algharb_school_obs_categories", {}, locale);
+
 // ------------------------------------------------------------------ class diary, announcements, families' messages
 export type DiaryEntry = { id: number; date: string; subject_id: number; subject_name: string; content: string; homework: string;
   due_date: string | null; teacher_name: string; class_id: number; class_name: string };

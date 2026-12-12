@@ -1059,3 +1059,30 @@ export async function crewAccess(_prev: SchoolFormState, form: FormData): Promis
   crewDone(lang, methods[what][1]);
   return {};
 }
+
+/** The director's settings of a kind of lesson observation, or a new kind. */
+export async function saveObsCategory(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = {
+    id: text(form, "id", 9), name: text(form, "name", 40), icon: text(form, "icon", 4), polarity: text(form, "polarity", 10),
+    notify: text(form, "notify", 10), threshold_count: text(form, "threshold_count", 3), threshold_days: text(form, "threshold_days", 3),
+    active: form.get("active") === "1" ? "1" : "",
+  };
+  const catId = id(values.id);
+  if (!catId && !values.name) return { error: "name", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_obs_category_save", {
+      vals: {
+        id: catId ?? false, name: values.name, icon: values.icon || false, polarity: values.polarity || false, notify: values.notify || false,
+        threshold_count: Number(values.threshold_count) || false, threshold_days: Number(values.threshold_days) || false,
+        active: catId ? values.active === "1" : true,
+      },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/observations/settings?done=obsKind`);
+}

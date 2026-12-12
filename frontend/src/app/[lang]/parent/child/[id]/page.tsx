@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getChild } from "@/lib/parent";
+import { getChild, getParentObservations, type ParentObservations } from "@/lib/parent";
 import { load, parentSession, termTone } from "../../common";
 
 type Params = Promise<{ id: string }>;
@@ -34,7 +34,10 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
   const id = Number((await params).id);
   const sp = await searchParams;
   const { key } = await parentSession(locale);
-  const res = await load(locale, t.noAccess, () => getChild(locale, key, id, typeof sp.term === "string" ? sp.term : undefined));
+  const [res, obs] = await Promise.all([
+    load(locale, t.noAccess, () => getChild(locale, key, id, typeof sp.term === "string" ? sp.term : undefined)),
+    getParentObservations(locale, key, id).catch(() => null),
+  ]);
   if ("denied" in res) return res.denied;
   const c = res.data;
   const base = `/${locale}/parent/child/${c.id}`;
@@ -123,6 +126,50 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
           {c.unjustified > 0 && <p className="mt-3 text-xs text-ink-500">{t.justifyHelp}</p>}
         </Card>
       </div>
+      {obs && <InClass t={t.inClass} locale={locale} obs={obs} />}
     </>
+  );
+}
+
+/** What the teachers noticed during lessons: the good first, then the notes the family should know of. */
+function InClass({ t, locale, obs }: { t: Dictionary["parent"]["inClass"]; locale: Locale; obs: ParentObservations }) {
+  return (
+    <Card className="mt-6">
+      <h2 className="font-semibold">{t.title}</h2>
+      <p className="mb-4 mt-1 text-xs text-ink-500">{t.intro}</p>
+      {obs.positives.length === 0 && obs.notes.length === 0 ? <p className="text-sm text-ink-500">{t.none}</p> : (
+        <div className="grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 className="mb-2 text-sm font-semibold text-success-700">{t.good}</h3>
+            {obs.positives.length === 0 ? <p className="text-sm text-ink-500">—</p> : (
+              <ul className="flex flex-col gap-2 text-sm">
+                {obs.positives.map((p) => (
+                  <li key={p.id} className="flex items-center gap-2 rounded-xl bg-success-100/60 px-3 py-2">
+                    <span aria-hidden className="text-lg">{p.icon}</span>
+                    <span className="flex-1">{p.name}</span>
+                    <span className="text-xs text-ink-500">{t.counts.replace("{week}", String(p.week)).replace("{period}", String(p.period))}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div>
+            <h3 className="mb-2 text-sm font-semibold">{t.notes}</h3>
+            {obs.notes.length === 0 ? <p className="text-sm text-ink-500">{t.noNotes}</p> : (
+              <ul className="divide-y divide-sand-100 text-sm">
+                {obs.notes.map((n) => (
+                  <li key={n.id} className="flex items-start gap-2 py-2">
+                    <span aria-hidden>{n.icon}</span>
+                    <span className="flex-1">{n.name}{n.subject && <span className="text-xs text-ink-500"> · {n.subject}</span>}
+                      {n.note && <span className="block text-xs text-ink-700">{n.note}</span>}</span>
+                    <span className="text-xs text-ink-500"><bdi>{formatDate(n.date, locale)}</bdi></span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+    </Card>
   );
 }

@@ -252,4 +252,26 @@
         <field name="domain_force">[(1, '=', 1)]</field>
         <field name="groups" eval="[(4, ref('group_school_user'))]"/>
     </record>
+    <record id="rule_school_obs_category_company" model="ir.rule">
+        <field name="name">Observation kinds: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_obs_category"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_observation_company" model="ir.rule">
+        <field name="name">Observations: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_observation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_observation_teacher" model="ir.rule">
+        <field name="name">Observations: a teacher's own classes</field>
+        <field name="model_id" ref="model_algharb_school_observation"/>
+        <field name="domain_force">['|', ('class_id.assignment_ids.teacher_id.user_id', '=', user.id), ('class_id.main_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+    </record>
+    <record id="rule_school_observation_staff" model="ir.rule">
+        <field name="name">Observations: all for the school's staff</field>
+        <field name="model_id" ref="model_algharb_school_observation"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_user'))]"/>
+    </record>
 </odoo>

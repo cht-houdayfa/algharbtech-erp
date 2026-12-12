@@ -264,3 +264,45 @@ class TestParentsDiaryMessages(TransactionCase):
             self.assertEqual(len(office), 1)
             self.assertTrue(office[0]["url"].endswith(f"/school/messages/{self.guardian.id}"))
             self.assertEqual(len(pushes("https://push.example.com/parent")), 2)  # not told of their own message
+
+    def test_observations_for_the_family(self):
+        import json
+        from unittest.mock import patch
+        S, P = self.Student, self.P
+        sheet = S.algharb_school_obs_sheet(self.mine["id"], self.math["id"])
+        cat = {c["code"]: c["id"] for c in sheet["categories"]}
+        sara = self.child["id"]
+
+        def save(*items):
+            S.algharb_school_obs_save(self.mine["id"], self.math["id"], None, list(items))
+
+        save({"student_id": sara, "category_id": cat["participation"]},
+             {"student_id": sara, "category_id": cat["homework_missing"], "note": "Exercice 3"},
+             {"student_id": sara, "category_id": cat["homework_missing"]})
+        out = P.algharb_parent_observations(sara)
+        self.assertEqual([(p["week"], p["period"]) for p in out["positives"]], [(1, 1)])
+        self.assertEqual(out["notes"], [])  # twice only: not told yet
+        save({"student_id": sara, "category_id": cat["homework_missing"]})
+        notes = P.algharb_parent_observations(sara)["notes"]
+        self.assertEqual(len(notes), 3)  # the third time: the family sees them
+        self.assertEqual({n["note"] for n in notes}, {""})  # a teacher's note stays private unless passed on
+        save({"student_id": sara, "category_id": cat["behaviour"], "note": "Bavardage", "inform": True})
+        self.assertIn("Bavardage", [n["note"] for n in P.algharb_parent_observations(sara)["notes"]])
+        with self.assertRaises(UserError):  # not one of the family's children
+            P.algharb_parent_observations(self.stranger["id"])
+
+        self.env["res.users"].with_user(P.env.user).algharb_push_subscribe("https://push.example.com/obs", {"p256dh": "x", "auth": "y"})
+        Obs = self.env["algharb.school.observation"]
+
+        def pushes():
+            return [json.loads(p.payload) for p in self.env["mail.push"].sudo().search(
+                [("mail_push_device_id.endpoint", "=", "https://push.example.com/obs")])]
+
+        with patch.object(type(self.env["ir.cron"]), "_trigger"):
+            Obs._algharb_cron_family(weekly=True)
+            sent = pushes()
+            self.assertEqual(len(sent), 2)  # the note to pass on, and the week's summary
+            self.assertTrue(any(p["url"] == f"/fr/parent/child/{sara}" for p in sent))
+            self.assertTrue(any("✋1" in p["body"] for p in sent))
+            Obs._algharb_cron_family(weekly=True)
+            self.assertEqual(len(pushes()), 2)  # told once
