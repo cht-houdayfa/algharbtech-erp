@@ -1086,3 +1086,64 @@ export async function saveObsCategory(_prev: SchoolFormState, form: FormData): P
   }
   redirect(`/${lang}/school/observations/settings?done=obsKind`);
 }
+
+/** The director adds or changes a competency of a subject's grid (names in each language). */
+export async function saveCompetency(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = {
+    id: text(form, "id", 9), subject_id: text(form, "subject_id", 9), level_id: text(form, "level_id", 9), term: text(form, "term", 1),
+    code: text(form, "code", 12), name_ar: text(form, "name_ar", 160), name_fr: text(form, "name_fr", 160), name_en: text(form, "name_en", 160),
+    active: form.get("active") === "1" ? "1" : "",
+  };
+  const compId = id(values.id);
+  if (!values.code) return { error: "code", values };
+  if (!compId && !values.name_ar && !values.name_fr && !values.name_en) return { error: "name", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  const names: Record<string, string> = {};
+  for (const l of ["ar", "fr", "en"] as const) if (form.has(`name_${l}`)) names[l] = values[`name_${l}`];
+  try {
+    await odoo(key, M, "algharb_school_comp_save", {
+      vals: { id: compId ?? false, subject_id: id(values.subject_id) ?? false, term: values.term || "1", code: values.code, names,
+        ...(compId ? { active: values.active === "1" } : {}) },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/competencies?level=${id(values.level_id) ?? ""}&done=competency`);
+}
+
+/** Publishes a subject's grid to its teachers (or takes it back). */
+export async function publishCompetencies(form: FormData) {
+  const lang = langOf(form);
+  if (!lang) return;
+  const key = await keyFor(lang);
+  const subject = id(form.get("subject_id"));
+  const level = id(form.get("level_id")) ?? "";
+  if (!key || !subject) redirect(`/${lang}/school/competencies?level=${level}`);
+  let error = "";
+  try {
+    await odoo(key, M, "algharb_school_comp_publish", { subject_id: subject, published: form.get("published") === "1" }, lang);
+  } catch (e) {
+    error = message(e);
+  }
+  redirect(`/${lang}/school/competencies?level=${level}&${error ? `error=${encodeURIComponent(error.slice(0, 200))}` : "done=published"}`);
+}
+
+/** The director turns observations during lessons or competency assessment on or off for the whole school. */
+export async function saveFeature(form: FormData) {
+  const lang = langOf(form);
+  if (!lang) return;
+  const feature = form.get("feature") === "competencies" ? "competencies" : "observations";
+  const back = `/${lang}/school/${feature === "competencies" ? "competencies" : "observations"}`;
+  const key = await keyFor(lang);
+  if (!key) redirect(back);
+  let error = "";
+  try {
+    await odoo(key, M, "algharb_school_features_save", { vals: { [feature]: form.get("on") === "1" } }, lang);
+  } catch (e) {
+    error = message(e);
+  }
+  redirect(`${back}?${error ? `error=${encodeURIComponent(error.slice(0, 200))}` : `done=${form.get("on") === "1" ? "featureOn" : "featureOff"}`}`);
+}

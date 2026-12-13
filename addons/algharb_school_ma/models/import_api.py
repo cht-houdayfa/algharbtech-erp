@@ -116,6 +116,16 @@ class AlgharbStudent(models.Model):
                 errors.append("level_unknown")
             elif level and v["name"]:
                 match = self._algharb_by_name("algharb.school.subject", v["name"], [("level_id", "=", level.id)])
+        elif kind == "competencies":
+            level = self._algharb_by_name("algharb.school.level", v["level"], [("company_id", "=", self.env.company.id)])
+            subject = level and self._algharb_by_name("algharb.school.subject", v["subject"], [("level_id", "=", level.id)])
+            if v["level"] and not level:
+                errors.append("level_unknown")
+            elif v["subject"] and not subject:
+                errors.append("subject_unknown")
+            elif subject and v["term"] and v["code"]:
+                match = self.env["algharb.school.competency"].with_context(active_test=False).search(
+                    [("subject_id", "=", subject.id), ("term", "=", v["term"]), ("code", "=", v["code"])], limit=1)
         elif kind == "timetable":
             cls = self._algharb_import_class(v["class"], year)
             if v["class"] and not cls:
@@ -247,6 +257,13 @@ class AlgharbStudent(models.Model):
             else:
                 vals.update(coefficient=v.get("coefficient") or 1, sequence=v["order"] if v.get("order") is not None else 10)
             return self.algharb_school_subject_save(vals)
+        if kind == "competencies":
+            level = self._algharb_by_name("algharb.school.level", v["level"], [("company_id", "=", self.env.company.id)])
+            subject = self._algharb_by_name("algharb.school.subject", v["subject"], [("level_id", "=", level.id)])
+            vals = {"subject_id": subject.id, "term": v["term"], "code": v["code"], "names": v["names"], "active": True}
+            if existing_id:
+                vals["id"] = existing_id
+            return self.algharb_school_comp_save(vals)
         # timetable
         company = [("company_id", "=", self.env.company.id)]
         cls = self._algharb_import_class(v["class"], year)

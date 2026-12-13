@@ -1004,6 +1004,15 @@
         "subject": "Matière",
         "teacher": "Enseignant",
         "room": "Salle"
+      },
+      "competencies": {
+        "level": "Niveau",
+        "subject": "Matière",
+        "term": "Semestre",
+        "code": "Code",
+        "name_ar": "Compétence (arabe)",
+        "name_fr": "Compétence (français)",
+        "name_en": "Compétence (anglais)"
       }
     },
     "columnHelp": {
@@ -1076,6 +1085,15 @@
         "subject": "Une matière du niveau de la classe",
         "teacher": "Vide : l'enseignant de la matière dans la classe",
         "room": "Créée si nouvelle"
+      },
+      "competencies": {
+        "level": "Obligatoire, comme dans les niveaux de l'école",
+        "subject": "Obligatoire, une matière du niveau",
+        "term": "Obligatoire : 1er ou 2e semestre",
+        "code": "Obligatoire, court (ex. L1) ; met à jour la compétence du même code",
+        "name_ar": "Au moins un des trois noms",
+        "name_fr": "Au moins un des trois noms",
+        "name_en": "Au moins un des trois noms"
       }
     },
     "step2": "2. Vérifier le fichier",
@@ -1147,7 +1165,10 @@
       "class_unknown": "Aucune classe de ce nom cette année",
       "level_unknown": "Aucun niveau de ce nom",
       "subject_unknown": "Aucune matière de ce nom pour le niveau",
-      "teacher_unknown": "Aucun enseignant de ce nom : importez d'abord les enseignants"
+      "teacher_unknown": "Aucun enseignant de ce nom : importez d'abord les enseignants",
+      "code": "Code manquant",
+      "term": "Semestre non compris (1er ou 2e)",
+      "competency": "Nom de la compétence manquant"
     },
     "errors": {
       "file": "Choisissez un fichier Excel (.xlsx) ou CSV de 5 Mo au plus.",
@@ -2964,7 +2985,8 @@
       "transport": "Transport",
       "canteen": "Cantine",
       "import": "Importer",
-      "observations": "En classe"
+      "observations": "En classe",
+      "competencies": "Compétences"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -2996,7 +3018,8 @@
       "messageEmpty": "Écrivez le message.",
       "seats": "Le nombre de places doit être entre 1 et 120.",
       "pupilChoice": "Choisissez un élève.",
-      "plan": "Choisissez une formule de cantine."
+      "plan": "Choisissez une formule de cantine.",
+      "code": "Donnez un code court à la compétence, ex. L1."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3014,7 +3037,7 @@
       "remarks": "Appréciations enregistrées.",
       "subject": "Matière enregistrée.",
       "revoked": "L'accès parent est fermé.",
-      "published": "Résultats publiés aux parents.",
+      "published": "Grille mise à jour pour les enseignants.",
       "unpublished": "Résultats masqués aux parents.",
       "cmi": "Paramètres de paiement par carte enregistrés.",
       "teacher": "Enseignant enregistré.",
@@ -3051,7 +3074,10 @@
       "crewSignedOut": "Déconnecté de tous les appareils.",
       "crewRevoked": "Le compte est fermé.",
       "crewDeleted": "Retiré de l'équipage.",
-      "obsKind": "Type d'observation enregistré."
+      "obsKind": "Type d'observation enregistré.",
+      "competency": "Compétence enregistrée.",
+      "featureOn": "Activé pour l'école.",
+      "featureOff": "Désactivé. Les données sont conservées."
     },
     "fees": {
       "registration": "Inscription",
@@ -3352,7 +3378,8 @@
       "publish": "Publier aux parents",
       "unpublish": "Masquer aux parents",
       "publishedNote": "Publié : les parents voient ces notes et le bulletin.",
-      "unpublishedNote": "Non publié : les parents ne voient pas encore ces notes."
+      "unpublishedNote": "Non publié : les parents ne voient pas encore ces notes.",
+      "term": "Semestre"
     },
     "remind": {
       "title": "Relance des frais",
@@ -3716,7 +3743,12 @@
       "atRisk": "Élèves sous la moyenne",
       "atRiskHelp": "Moyenne inférieure à {avg} au {term}",
       "absentees": "Les plus absents (30 jours)",
-      "none": "Rien à signaler."
+      "none": "Rien à signaler.",
+      "obsAlerts": "À suivre",
+      "obsAlertsHelp": "Tiré des observations en classe des dernières semaines. Jamais envoyé aux familles.",
+      "alertHomework": "Devoirs non faits {n} fois en {subject}",
+      "alertUnobserved": "Pas encore observé",
+      "alertUnobservedSince": "Pas observé depuis le {date}"
     },
     "transport": {
       "title": "Transport scolaire",
@@ -3854,7 +3886,8 @@
         "students": "Élèves et familles",
         "teachers": "Enseignants",
         "subjects": "Matières",
-        "timetable": "Emploi du temps"
+        "timetable": "Emploi du temps",
+        "competencies": "Compétences"
       },
       "order": "Ordre conseillé : matières, enseignants, emploi du temps, puis élèves.",
       "year": "Les classes sont celles de l'année {year}.",
@@ -3907,6 +3940,36 @@
       "active": "Utilisé",
       "add": "Ajouter",
       "newKind": "Nouveau type"
+    },
+    "competencies": {
+      "title": "Grilles de compétences",
+      "intro": "Les compétences de chaque matière par niveau et semestre. Une fois la grille publiée, les enseignants évaluent chaque élève sur trois niveaux. La maîtrise ne se transforme jamais en note ; elle figure sur le bulletin.",
+      "level": "Niveau",
+      "importLink": "Importer une grille depuis Excel",
+      "levelsHelp": "Niveaux : non maîtrisé · en cours d'acquisition · maîtrisé (comme dans les écoles pionnières).",
+      "noSubjects": "Aucune matière pour ce niveau : ajoutez d'abord les matières.",
+      "published": "Publiée",
+      "draft": "Non publiée",
+      "publish": "Publier aux enseignants",
+      "unpublish": "Retirer",
+      "count": "{n} compétences",
+      "tooMany": "Plus de {n} compétences par semestre alourdissent le travail des enseignants : gardez l'essentiel.",
+      "none": "Aucune compétence pour ce semestre.",
+      "new": "Nouvelle compétence",
+      "code": "Code",
+      "names": {
+        "ar": "Nom en arabe",
+        "fr": "Nom en français",
+        "en": "Nom en anglais"
+      },
+      "active": "Utilisée",
+      "add": "Ajouter"
+    },
+    "features": {
+      "on": "Activé pour l'école : les enseignants l'utilisent et les familles voient ce qui leur est partagé.",
+      "off": "Désactivé : masqué pour les enseignants et les familles. Ce qui a déjà été saisi est conservé.",
+      "turnOn": "Activer",
+      "turnOff": "Désactiver"
     }
   },
   "parent": {
@@ -3975,6 +4038,16 @@
       "counts": "{week} cette semaine · {period} en 4 semaines",
       "notes": "Remarques des enseignants",
       "noNotes": "Aucune remarque à signaler."
+    },
+    "skills": {
+      "title": "Compétences",
+      "intro": "Où en est votre enfant pour chaque compétence du semestre, selon ses enseignants.",
+      "levels": {
+        "0": "Pas encore évalué",
+        "1": "Pas encore maîtrisé",
+        "2": "En cours d'acquisition",
+        "3": "Maîtrisé"
+      }
     }
   },
   "teacher": {
@@ -4040,7 +4113,50 @@
         "conflict": "Observations envoyées : {name}.",
         "refused": "Les observations {name} ont été refusées :"
       }
-    }
+    },
+    "skills": {
+      "button": "Compétences",
+      "title": "Compétences",
+      "overall": "{n} évaluations sur {total}",
+      "notPublished": "Le directeur n'a pas encore publié les compétences de cette matière pour ce semestre.",
+      "competency": "Compétence",
+      "complete": "tous évalués",
+      "progress": "{n} élèves évalués sur {total}. Touchez un niveau ; touchez-le encore pour effacer.",
+      "rest": "Tous les élèves non évalués :",
+      "levels": {
+        "1": "Non maîtrisé",
+        "2": "En cours d'acquisition",
+        "3": "Maîtrisé"
+      },
+      "short": {
+        "1": "Non",
+        "2": "En cours",
+        "3": "Maîtrisé"
+      },
+      "save": "Enregistrer ({n})",
+      "sending": "Envoi…",
+      "waiting": "En attente du réseau…",
+      "discard": "Annuler les changements",
+      "sent": "{n} évaluation(s) enregistrée(s).",
+      "someSkipped": "Enregistré. Certaines évaluations n'ont pas été appliquées : une évaluation plus récente existe, ou l'élève a quitté la classe.",
+      "kept": "Pas de connexion : les évaluations sont gardées sur ce téléphone et seront envoyées toutes seules au retour du réseau.",
+      "refused": "Les évaluations ont été refusées :",
+      "offline": {
+        "pending": "{count} lot(s) d'évaluations de compétences gardé(s) sur ce téléphone ({names}) : envoi au retour du réseau.",
+        "dontSignOut": "Ne vous déconnectez pas avant l'envoi.",
+        "sent": "Évaluations de compétences envoyées : {name}.",
+        "conflict": "Évaluations envoyées : {name}. Certaines n'ont pas été appliquées car une évaluation plus récente existe.",
+        "refused": "Les évaluations {name} ont été refusées :"
+      }
+    },
+    "evidence": {
+      "title": "Éléments du semestre",
+      "intro": "Observations en classe et maîtrise des compétences de chaque élève dans cette matière, pour éclairer vos notes. Aucune note n'est proposée.",
+      "pupil": "Élève",
+      "mastery": "Compétences",
+      "masteryKey": "Compétences : maîtrisées / en cours / non maîtrisées (sur la grille)."
+    },
+    "featureOff": "L'école a désactivé cette fonctionnalité."
   },
   "admission": {
     "title": "Pré-inscription",

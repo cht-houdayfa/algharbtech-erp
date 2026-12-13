@@ -51,6 +51,7 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_obs_sheet(self, class_id, subject_id=None, date=None):
         """The lesson's sheet: the kinds, the pupils and the day's observations in this class (and subject)."""
+        self._algharb_require("observations")
         cls, subject, _teacher, day = self._algharb_obs_lesson(class_id, subject_id, date)
         pupils = cls.student_ids.filtered(lambda s: s.state == "enrolled" and s.enrolment_date <= day).sorted("name")
         domain = [("class_id", "=", cls.id), ("date", "=", day)]
@@ -69,6 +70,7 @@ class AlgharbStudent(models.Model):
     def algharb_school_obs_save(self, class_id, subject_id, date, items, request_id=None, taken_at=None):
         """Records the lesson's observations [{student_id, category_id, note, inform}] in one sending. A sending (its
         request_id) is applied once; pupils who left the class meanwhile are skipped."""
+        self._algharb_require("observations")
         cls, subject, teacher, day = self._algharb_obs_lesson(class_id, subject_id, date)
         Obs = self.env["algharb.school.observation"].sudo()
         request_id = str(request_id or "")[:64] or False

@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, DiaryEntry, FamilyMessage, Mention, Term } from "./school";
+import type { Announcement, CompetencyBlock, DiaryEntry, FamilyMessage, Mention, Term } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -22,6 +22,7 @@ export type ReportCard = {
   subjects: { name: string; coefficient: number; marks: (number | null)[]; average: number | null; rank: number | null }[];
   average: number | null; rank: number | null; size: number; mention: Mention | null;
   class_average: number | null; best: number | null; lowest: number | null; remark: string;
+  competencies?: CompetencyBlock[];
 };
 export type ChildDetail = Omit<ParentChild, "terms"> & {
   teacher: string; terms: TermResult[]; term: Term | null; card: ReportCard | null;

@@ -24,3 +24,5 @@ from . import tracking
 from . import crew
 from . import observation
 from . import observation_api
+from . import competency
+from . import competency_api

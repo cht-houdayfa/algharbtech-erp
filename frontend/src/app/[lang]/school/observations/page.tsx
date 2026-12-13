@@ -8,9 +8,10 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getObsCategories, getObsPupil, getObsSummary, getSetup } from "@/lib/school";
+import { getFeatures, getObsCategories, getObsPupil, getObsSummary, getSetup } from "@/lib/school";
 import { requireSession } from "@/lib/session";
-import { guarded, NeedOdoo, str, type Search } from "../common";
+import { DoneNote, guarded, NeedOdoo, str, type Search } from "../common";
+import { FeatureSwitch } from "../feature-switch";
 
 export default async function ObservationsPage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -42,12 +43,14 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   if ("denied" in setupRes) return setupRes.denied;
   const classes = setupRes.data.classes;
   if (classes.length === 0) return <Card><p className="text-sm text-ink-500">{t.classes.none}</p></Card>;
-  const classId = classes.find((c) => String(c.id) === str(sp.class))?.id ?? classes[0].id;
   const pupilId = Number(str(sp.pupil)) || null;
-  const [res, catsRes, pupilRes] = await Promise.all([
+  const pupilRes = pupilId ? await guarded(locale, t.noAccess, () => getObsPupil(locale, key, pupilId)) : null;
+  const pupilClass = pupilRes && "data" in pupilRes ? pupilRes.data.student.class_id : null;
+  const classId = classes.find((c) => String(c.id) === str(sp.class))?.id ?? classes.find((c) => c.id === pupilClass)?.id ?? classes[0].id;
+  const [res, catsRes, features] = await Promise.all([
     guarded(locale, t.noAccess, () => getObsSummary(locale, key, classId, from, to)),
     guarded(locale, t.noAccess, () => getObsCategories(locale, key)),
-    pupilId ? guarded(locale, t.noAccess, () => getObsPupil(locale, key, pupilId)) : Promise.resolve(null),
+    getFeatures(locale, key).catch(() => null),
   ]);
   if ("denied" in res) return res.denied;
   const s = res.data;
@@ -57,6 +60,9 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const unobserved = new Set(s.unobserved);
   return (
     <div className="flex flex-col gap-6">
+      <DoneNote t={t} done={sp.done} />
+      {str(sp.error) && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{str(sp.error)}</p>}
+      {features && <FeatureSwitch t={t.features} locale={locale} feature="observations" on={features.observations} manager={features.manager} />}
       <Card>
         <div className="mb-5 flex flex-wrap items-end gap-3">
           <form action={base} className="flex flex-wrap items-end gap-3">

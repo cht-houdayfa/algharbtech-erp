@@ -6,7 +6,7 @@ export type ImportKind = (typeof IMPORT_KINDS)[number];
 export const IMPORT_TABS = [...IMPORT_KINDS, "opening"] as const;
 export type ImportTab = (typeof IMPORT_TABS)[number];
 /** The school's lists (algharb_school_ma), imported from the School area. */
-export const SCHOOL_IMPORT_KINDS = ["students", "teachers", "subjects", "timetable"] as const;
+export const SCHOOL_IMPORT_KINDS = ["students", "teachers", "subjects", "timetable", "competencies"] as const;
 export type SchoolImportKind = (typeof SCHOOL_IMPORT_KINDS)[number];
 /** Downloadable templates: one per file the pages read. */
 export const TEMPLATE_KINDS = [...IMPORT_KINDS, "balances", "items", ...SCHOOL_IMPORT_KINDS] as const;

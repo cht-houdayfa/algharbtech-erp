@@ -380,6 +380,12 @@ msgstr "L'espace parents est réservé aux familles."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_observations.py:0
+msgid "The school has turned this feature off."
+msgstr "L'école a désactivé cette fonctionnalité."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "The school sent you a message."
 msgstr "L'école vous a envoyé un message."

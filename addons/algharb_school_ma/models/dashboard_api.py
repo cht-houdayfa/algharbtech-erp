@@ -176,5 +176,6 @@ class AlgharbStudent(models.Model):
             "late_families": [{"id": pid, "name": guardians[pid].name, "overdue": round(amount, 2),
                                "children": len(pupils.filtered(lambda s, g=pid: s.guardian_id.id == g))}
                               for pid, amount in late_families],
+            "obs_alerts": self._algharb_obs_alerts(classes, today),
             "at_risk": at_risk[:10], "absentees": [r for r in absentees if r["absent"] or r["late"]][:8],
         }

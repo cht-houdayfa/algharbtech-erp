@@ -1004,6 +1004,15 @@
         "subject": "Subject",
         "teacher": "Teacher",
         "room": "Room"
+      },
+      "competencies": {
+        "level": "Level",
+        "subject": "Subject",
+        "term": "Term",
+        "code": "Code",
+        "name_ar": "Competency (Arabic)",
+        "name_fr": "Competency (French)",
+        "name_en": "Competency (English)"
       }
     },
     "columnHelp": {
@@ -1076,6 +1085,15 @@
         "subject": "A subject of the class's level",
         "teacher": "Empty: the subject's teacher in the class",
         "room": "Created if new"
+      },
+      "competencies": {
+        "level": "Required, as in the school's levels",
+        "subject": "Required, a subject of the level",
+        "term": "Required: first or second term",
+        "code": "Required, short (e.g. L1); updates the competency with the same code",
+        "name_ar": "At least one of the three names",
+        "name_fr": "At least one of the three names",
+        "name_en": "At least one of the three names"
       }
     },
     "step2": "2. Check the file",
@@ -1147,7 +1165,10 @@
       "class_unknown": "No class with this name this year",
       "level_unknown": "No level with this name",
       "subject_unknown": "No subject with this name for the class's level",
-      "teacher_unknown": "No teacher with this name: import the teachers first"
+      "teacher_unknown": "No teacher with this name: import the teachers first",
+      "code": "Code missing",
+      "term": "Term not understood (first or second)",
+      "competency": "Competency name missing"
     },
     "errors": {
       "file": "Choose an Excel (.xlsx) or CSV file of 5 MB at most.",
@@ -2964,7 +2985,8 @@
       "transport": "Transport",
       "canteen": "Canteen",
       "import": "Import",
-      "observations": "In class"
+      "observations": "In class",
+      "competencies": "Competencies"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -2996,7 +3018,8 @@
       "messageEmpty": "Write the message.",
       "seats": "The number of seats must be between 1 and 120.",
       "pupilChoice": "Choose a pupil.",
-      "plan": "Choose a canteen plan."
+      "plan": "Choose a canteen plan.",
+      "code": "Give the competency a short code, e.g. L1."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3014,7 +3037,7 @@
       "remarks": "Remarks saved.",
       "subject": "Subject saved.",
       "revoked": "The parents' access is closed.",
-      "published": "Results published to the parents.",
+      "published": "Grid updated for the teachers.",
       "unpublished": "Results hidden from the parents.",
       "cmi": "Card payment settings saved.",
       "teacher": "Teacher saved.",
@@ -3051,7 +3074,10 @@
       "crewSignedOut": "Signed out of every device.",
       "crewRevoked": "The account is closed.",
       "crewDeleted": "Removed from the bus crew.",
-      "obsKind": "Kind of observation saved."
+      "obsKind": "Kind of observation saved.",
+      "competency": "Competency saved.",
+      "featureOn": "Turned on for the school.",
+      "featureOff": "Turned off. The data is kept."
     },
     "fees": {
       "registration": "Registration",
@@ -3352,7 +3378,8 @@
       "publish": "Publish to parents",
       "unpublish": "Hide from parents",
       "publishedNote": "Published: parents see these marks and the report card.",
-      "unpublishedNote": "Not published: parents do not see these marks yet."
+      "unpublishedNote": "Not published: parents do not see these marks yet.",
+      "term": "Term"
     },
     "remind": {
       "title": "Fee reminder",
@@ -3716,7 +3743,12 @@
       "atRisk": "Pupils below the pass mark",
       "atRiskHelp": "Average below {avg} in {term}",
       "absentees": "Most absent (30 days)",
-      "none": "Nothing to report."
+      "none": "Nothing to report.",
+      "obsAlerts": "To follow up",
+      "obsAlertsHelp": "From the lesson observations of the last weeks. Never sent to families.",
+      "alertHomework": "Homework not done {n} times in {subject}",
+      "alertUnobserved": "Not observed yet",
+      "alertUnobservedSince": "Not observed since {date}"
     },
     "transport": {
       "title": "School transport",
@@ -3854,7 +3886,8 @@
         "students": "Pupils and families",
         "teachers": "Teachers",
         "subjects": "Subjects",
-        "timetable": "Timetable"
+        "timetable": "Timetable",
+        "competencies": "Competencies"
       },
       "order": "Suggested order: subjects, teachers, timetable, then pupils.",
       "year": "Classes are those of the year {year}.",
@@ -3907,6 +3940,36 @@
       "active": "In use",
       "add": "Add",
       "newKind": "New kind"
+    },
+    "competencies": {
+      "title": "Competency grids",
+      "intro": "The competencies of each subject per level and term. Once you publish a grid, teachers rate each pupil on three levels. Mastery never turns into a mark; it is printed on the report card.",
+      "level": "Level",
+      "importLink": "Import a grid from Excel",
+      "levelsHelp": "Levels: not mastered yet · in progress · mastered (as in the pioneer schools).",
+      "noSubjects": "No subject for this level yet: add the subjects first.",
+      "published": "Published",
+      "draft": "Not published",
+      "publish": "Publish to teachers",
+      "unpublish": "Take back",
+      "count": "{n} competencies",
+      "tooMany": "More than {n} competencies in a term weigh on teachers: keep the essential ones.",
+      "none": "No competency for this term.",
+      "new": "New competency",
+      "code": "Code",
+      "names": {
+        "ar": "Name in Arabic",
+        "fr": "Name in French",
+        "en": "Name in English"
+      },
+      "active": "In use",
+      "add": "Add"
+    },
+    "features": {
+      "on": "On for the school: teachers use it and families see what is shared with them.",
+      "off": "Off: hidden from teachers and families. What was already recorded is kept.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off"
     }
   },
   "parent": {
@@ -3975,6 +4038,16 @@
       "counts": "{week} this week · {period} in 4 weeks",
       "notes": "Notes from the teachers",
       "noNotes": "No note to pass on."
+    },
+    "skills": {
+      "title": "Competencies",
+      "intro": "Where your child stands on each competency of the term, as the teachers rated it.",
+      "levels": {
+        "0": "Not assessed yet",
+        "1": "Not mastered yet",
+        "2": "In progress",
+        "3": "Mastered"
+      }
     }
   },
   "teacher": {
@@ -4040,7 +4113,50 @@
         "conflict": "Observations sent: {name}.",
         "refused": "The observations {name} were refused:"
       }
-    }
+    },
+    "skills": {
+      "button": "Competencies",
+      "title": "Competencies",
+      "overall": "{n} of {total} ratings",
+      "notPublished": "The director has not published the competencies of this subject for this term yet.",
+      "competency": "Competency",
+      "complete": "all rated",
+      "progress": "{n} of {total} pupils rated. Tap a level; tap it again to clear.",
+      "rest": "All pupils not rated yet:",
+      "levels": {
+        "1": "Not mastered yet",
+        "2": "In progress",
+        "3": "Mastered"
+      },
+      "short": {
+        "1": "Not yet",
+        "2": "In progress",
+        "3": "Mastered"
+      },
+      "save": "Save ({n})",
+      "sending": "Sending…",
+      "waiting": "Waiting for the connection…",
+      "discard": "Discard changes",
+      "sent": "{n} rating(s) saved.",
+      "someSkipped": "Saved. Some ratings were not applied: a newer rating exists, or the pupil left the class.",
+      "kept": "No connection: the ratings are saved on this phone and will be sent by themselves when the connection is back.",
+      "refused": "The ratings were refused:",
+      "offline": {
+        "pending": "{count} set(s) of competency ratings saved on this phone, not sent yet ({names}): they will be sent when the connection is back.",
+        "dontSignOut": "Do not sign out before they are sent.",
+        "sent": "Competency ratings sent: {name}.",
+        "conflict": "Ratings sent: {name}. Some were not applied because a newer rating exists.",
+        "refused": "The ratings {name} were refused:"
+      }
+    },
+    "evidence": {
+      "title": "Evidence for this term",
+      "intro": "Lesson observations and competency mastery of each pupil in this subject, to inform your marks. No mark is suggested.",
+      "pupil": "Pupil",
+      "mastery": "Competencies",
+      "masteryKey": "Competencies: mastered / in progress / not mastered yet (out of the grid)."
+    },
+    "featureOff": "The school has turned this feature off."
   },
   "admission": {
     "title": "Pre-registration",

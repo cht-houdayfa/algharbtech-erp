@@ -22,3 +22,9 @@ class ResCompany(models.Model):
     algharb_school_vat_canteen = fields.Selection(
         VAT_CHOICES, string="VAT on Canteen", default="0", help="To be confirmed by your chartered accountant.",
     )
+    algharb_school_obs_enabled = fields.Boolean(
+        string="Observations During Lessons", default=True,
+        help="Teachers note quick observations during lessons; families get a weekly summary.")
+    algharb_school_comp_enabled = fields.Boolean(
+        string="Competency Assessment", default=True,
+        help="The director publishes competency grids and teachers rate each pupil's mastery.")

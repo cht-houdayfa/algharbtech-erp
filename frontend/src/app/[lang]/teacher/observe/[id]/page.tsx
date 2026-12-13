@@ -39,6 +39,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
   const { key } = await requireSession(locale);
   const homeRes = await guarded(locale, t.notYours, () => getTeacherHome(locale, key), "teacher");
   if ("denied" in homeRes) return <div className="mt-4">{homeRes.denied}</div>;
+  if (homeRes.data.features?.observations === false) return <p className="mt-4 rounded-xl bg-sand-100 px-4 py-3 text-sm text-ink-700">{t.featureOff}</p>;
   const subjects = homeRes.data.classes.find((c) => c.id === classId)?.subjects ?? [];
   const subjectId = subjects.find((s) => String(s.id) === str(sp.subject))?.id ?? subjects[0]?.id ?? null;
   if (!subjectId) return <p className="mt-4 text-sm text-ink-500">{t.noSubject}</p>;

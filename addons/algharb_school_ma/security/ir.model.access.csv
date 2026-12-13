@@ -62,3 +62,8 @@ access_school_obs_category_teacher,algharb.school.obs.category teacher,model_alg
 access_school_obs_category_manager,algharb.school.obs.category manager,model_algharb_school_obs_category,group_school_manager,1,1,1,0
 access_school_observation_user,algharb.school.observation user,model_algharb_school_observation,group_school_user,1,0,0,0
 access_school_observation_teacher,algharb.school.observation teacher,model_algharb_school_observation,group_school_teacher,1,0,0,0
+access_school_competency_user,algharb.school.competency user,model_algharb_school_competency,group_school_user,1,0,0,0
+access_school_competency_teacher,algharb.school.competency teacher,model_algharb_school_competency,group_school_teacher,1,0,0,0
+access_school_competency_manager,algharb.school.competency manager,model_algharb_school_competency,group_school_manager,1,1,1,1
+access_school_mastery_user,algharb.school.mastery user,model_algharb_school_mastery,group_school_user,1,0,0,0
+access_school_mastery_teacher,algharb.school.mastery teacher,model_algharb_school_mastery,group_school_teacher,1,0,0,0
