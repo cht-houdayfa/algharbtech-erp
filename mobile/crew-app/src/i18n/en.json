@@ -1,0 +1,87 @@
+{
+  "appTitle": "Algharb Bus",
+  "school": {
+    "title": "Your school",
+    "intro": "Enter your school's address, as the school gave it to you (for example: alamal).",
+    "label": "School address",
+    "next": "Continue",
+    "invalid": "This address is not valid. Check it with the school.",
+    "change": "Change school"
+  },
+  "login": {
+    "title": "Sign in",
+    "intro": "Sign in with the account the school opened for you.",
+    "login": "Mobile number or e-mail",
+    "password": "Password",
+    "submit": "Sign in",
+    "code": "Code from your authenticator app",
+    "verify": "Confirm",
+    "errors": {
+      "invalid": "Wrong number, e-mail or password.",
+      "invalidCode": "Wrong code. Try again.",
+      "missing": "Fill in both fields.",
+      "locked": "Too many attempts. Try again in {n} min.",
+      "expired": "Too slow: enter your password again.",
+      "notCrew": "This account is not a bus driver's or attendant's. Use the school's website instead."
+    }
+  },
+  "trips": {
+    "title": "Trips of the day",
+    "none": "No trip for this bus today.",
+    "pick": "Start the trip when the bus leaves: its position is then shared with the school and the parents.",
+    "pupilsN": "{n} pupils",
+    "start": "Start",
+    "restart": "Resume",
+    "done": "Ended",
+    "refresh": "Refresh"
+  },
+  "directions": {
+    "to_school": "To school",
+    "home": "Home"
+  },
+  "run": {
+    "running": "Trip in progress",
+    "background": "The position is shared even with the screen off or another app open, until you end the trip.",
+    "position": "Position",
+    "gpsWaiting": "Looking for the position…",
+    "gpsOk": "Located (±{m} m)",
+    "permission": "The app may not use the location: allow it in the phone's settings, then start the trip again.",
+    "openSettings": "Open the settings",
+    "sentAt": "sent at {time}",
+    "pending": "{n} positions kept on the phone, sent when the network is back",
+    "onBoard": "On board",
+    "noStop": "No stop",
+    "stopHere": "Save the stop here",
+    "stopAgain": "Move the stop here",
+    "stopSaved": "Stop saved where the bus stands.",
+    "call": "Call",
+    "finish": "End the trip",
+    "confirmFinish": "End this trip? The position will no longer be shared.",
+    "notShared": "This phone is not sharing the bus's position for this trip.",
+    "shareHere": "Share it from this phone",
+    "noFix": "Wait for the position before saving the stop."
+  },
+  "marks": {
+    "boarded": "On board",
+    "dropped": "Dropped",
+    "absent": "Absent",
+    "kept": "{n} marks kept on the phone, sent when the network is back"
+  },
+  "notification": {
+    "channel": "Trip in progress",
+    "title": "Trip in progress: {route}",
+    "text": "The bus's position is shared with the school and the parents."
+  },
+  "account": {
+    "signedIn": "{name} · {school}",
+    "signOut": "Sign out",
+    "confirmSignOut": "Sign out of this phone? A trip in progress stops being shared.",
+    "signedOut": "You were signed out (the session ended or the school closed it). Sign in again; the kept positions are not lost."
+  },
+  "errors": {
+    "offline": "No network. Check the connection and try again.",
+    "unavailable": "The school's server cannot be reached. Try again in a moment.",
+    "generic": "Something went wrong. Try again."
+  },
+  "language": "Language"
+}

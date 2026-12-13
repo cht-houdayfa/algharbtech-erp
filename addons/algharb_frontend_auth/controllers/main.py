@@ -8,21 +8,28 @@ from odoo.http import request
 
 KEY_PREFIX = "Algharb frontend"
 SESSION_HOURS = 12
+# The crew app on a bus driver's or attendant's phone stays signed in this long (the school can sign it out at
+# any time by closing the crew member's sessions, which removes their keys).
+APP_DAYS = 30
 
 
 class AlgharbFrontendAuth(http.Controller):
     @http.route("/algharb/auth/token", type="jsonrpc", auth="user", methods=["POST"])
-    def issue_token(self):
+    def issue_token(self, app=False):
         """Issue a short-lived API key for the user of the current (password-authenticated) session.
 
         The frontend calls this right after /web/session/authenticate, keeps the key
         server-side in an encrypted cookie, and destroys the Odoo session.
+        With app=True (the crew app on a phone), a bus crew member's key lasts APP_DAYS
+        instead; anyone else still gets the short key.
         """
         user = request.env.user
-        name = f"{KEY_PREFIX} {secrets.token_hex(4)}"
-        expires = datetime.now() + timedelta(hours=SESSION_HOURS)
+        long_lived = bool(app) and user._algharb_frontend_area() == "crew"
+        name = f"{KEY_PREFIX} {'app ' if long_lived else ''}{secrets.token_hex(4)}"
+        expires = datetime.now() + (timedelta(days=APP_DAYS) if long_lived else timedelta(hours=SESSION_HOURS))
         keys = request.env["res.users.apikeys"]
-        key = keys._generate(scope="rpc", name=name, expiration_date=expires)
+        # Beyond what the user's groups allow on their own (a day for portal users), so in sudo; still their key.
+        key = (keys.sudo() if long_lived else keys)._generate(scope="rpc", name=name, expiration_date=expires)
         key_id = keys.search([("user_id", "=", user.id), ("name", "=", name)], limit=1).id
         return {
             "key": key,

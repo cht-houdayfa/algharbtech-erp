@@ -1,0 +1,87 @@
+{
+  "appTitle": "Algharb Bus",
+  "school": {
+    "title": "Votre école",
+    "intro": "Saisissez l'adresse de votre école, telle que l'école vous l'a donnée (par exemple : alamal).",
+    "label": "Adresse de l'école",
+    "next": "Continuer",
+    "invalid": "Cette adresse n'est pas valide. Vérifiez-la auprès de l'école.",
+    "change": "Changer d'école"
+  },
+  "login": {
+    "title": "Connexion",
+    "intro": "Connectez-vous avec le compte que l'école vous a ouvert.",
+    "login": "Numéro de mobile ou e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "code": "Code de votre application d'authentification",
+    "verify": "Valider",
+    "errors": {
+      "invalid": "Identifiant ou mot de passe incorrect.",
+      "invalidCode": "Code incorrect. Réessayez.",
+      "missing": "Remplissez les deux champs.",
+      "locked": "Trop de tentatives. Réessayez dans {n} min.",
+      "expired": "Délai dépassé : saisissez à nouveau votre mot de passe.",
+      "notCrew": "Ce compte n'est pas celui d'un chauffeur ou accompagnateur. Utilisez le site de l'école."
+    }
+  },
+  "trips": {
+    "title": "Trajets du jour",
+    "none": "Aucun trajet pour ce bus aujourd'hui.",
+    "pick": "Démarrez le trajet au départ du bus : sa position est alors partagée avec l'école et les parents.",
+    "pupilsN": "{n} élèves",
+    "start": "Démarrer",
+    "restart": "Reprendre",
+    "done": "Terminé",
+    "refresh": "Actualiser"
+  },
+  "directions": {
+    "to_school": "Aller (vers l'école)",
+    "home": "Retour (vers la maison)"
+  },
+  "run": {
+    "running": "Trajet en cours",
+    "background": "La position est partagée même écran éteint ou avec une autre application ouverte, jusqu'à la fin du trajet.",
+    "position": "Position",
+    "gpsWaiting": "Recherche de la position…",
+    "gpsOk": "Localisé (±{m} m)",
+    "permission": "L'application n'a pas accès à la localisation : autorisez-la dans les réglages du téléphone, puis redémarrez le trajet.",
+    "openSettings": "Ouvrir les réglages",
+    "sentAt": "envoyée à {time}",
+    "pending": "{n} positions gardées sur le téléphone, envoyées au retour du réseau",
+    "onBoard": "À bord",
+    "noStop": "Sans arrêt",
+    "stopHere": "Enregistrer l'arrêt ici",
+    "stopAgain": "Déplacer l'arrêt ici",
+    "stopSaved": "Arrêt enregistré à l'emplacement du bus.",
+    "call": "Appeler",
+    "finish": "Terminer le trajet",
+    "confirmFinish": "Terminer ce trajet ? La position ne sera plus partagée.",
+    "notShared": "Ce téléphone ne partage pas la position du bus pour ce trajet.",
+    "shareHere": "La partager depuis ce téléphone",
+    "noFix": "Attendez la position avant d'enregistrer l'arrêt."
+  },
+  "marks": {
+    "boarded": "Monté",
+    "dropped": "Déposé",
+    "absent": "Absent",
+    "kept": "{n} pointages gardés sur le téléphone, envoyés au retour du réseau"
+  },
+  "notification": {
+    "channel": "Trajet en cours",
+    "title": "Trajet en cours : {route}",
+    "text": "La position du bus est partagée avec l'école et les parents."
+  },
+  "account": {
+    "signedIn": "{name} · {school}",
+    "signOut": "Se déconnecter",
+    "confirmSignOut": "Se déconnecter de ce téléphone ? Un trajet en cours ne sera plus partagé.",
+    "signedOut": "Vous avez été déconnecté (session terminée ou fermée par l'école). Reconnectez-vous ; les positions gardées ne sont pas perdues."
+  },
+  "errors": {
+    "offline": "Pas de réseau. Vérifiez la connexion et réessayez.",
+    "unavailable": "Le serveur de l'école est injoignable. Réessayez dans un instant.",
+    "generic": "Une erreur est survenue. Réessayez."
+  },
+  "language": "Langue"
+}

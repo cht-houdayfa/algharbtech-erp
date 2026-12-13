@@ -42,9 +42,10 @@ export type LoginResult =
 type Token = { key: string; key_id: number; uid: number; name: string; company?: string; expires: string; portal?: boolean; area?: string | null };
 
 /** Swap a fully authenticated Odoo session for a short-lived key, then end that session. */
-async function issueKey(odooCookie: string, origin?: Origin): Promise<LoginResult> {
+async function issueKey(odooCookie: string, origin?: Origin, app = false): Promise<LoginResult> {
   const headers = { Cookie: odooCookie, ...(await sessionRoute(origin)) };
-  const token = await rpc<Token>("/algharb/auth/token", {}, headers);
+  // app: the crew app on a phone, whose key lasts weeks (Odoo grants that to bus crew only).
+  const token = await rpc<Token>("/algharb/auth/token", app ? { app: true } : {}, headers);
   await rpc("/web/session/destroy", {}, headers).catch(() => undefined);
   const t = token.reply.result;
   if (!t) return { error: "unavailable" };
@@ -52,7 +53,7 @@ async function issueKey(odooCookie: string, origin?: Origin): Promise<LoginResul
 }
 
 /** Step 1: check the password with Odoo. Users with two-factor get a pending session for step 2. */
-export async function loginWithOdoo(login: string, password: string, origin?: Origin): Promise<LoginResult> {
+export async function loginWithOdoo(login: string, password: string, origin?: Origin, app = false): Promise<LoginResult> {
   const db = await currentDb();
   if (!db && tenantMode()) return { error: "unavailable" }; // main site: the company is chosen first
   let auth;
@@ -67,11 +68,11 @@ export async function loginWithOdoo(login: string, password: string, origin?: Or
   const cookie = sessionCookie(auth.res);
   if (!cookie) return { error: "unavailable" };
   if (!auth.reply.result?.uid) return { totp: { odooCookie: cookie } };
-  return issueKey(cookie, origin);
+  return issueKey(cookie, origin, app);
 }
 
 /** Step 2 (two-factor users only): check the authenticator code on the pending Odoo session. */
-export async function verifyTotp(odooCookie: string, code: string, origin?: Origin): Promise<LoginResult> {
+export async function verifyTotp(odooCookie: string, code: string, origin?: Origin, app = false): Promise<LoginResult> {
   let check;
   try {
     check = await rpc<{ ok: boolean; error?: string }>(
@@ -82,7 +83,7 @@ export async function verifyTotp(odooCookie: string, code: string, origin?: Orig
   }
   if (!check.reply.result?.ok) return { error: "invalid" };
   // Odoo rotates the session id when the login completes.
-  return issueKey(sessionCookie(check.res) ?? odooCookie, origin);
+  return issueKey(sessionCookie(check.res) ?? odooCookie, origin, app);
 }
 
 export async function revokeKey(session: Session) {

@@ -1,0 +1,47 @@
+/* Big targets and plain colours: the app is used standing in a bus, often in sunlight. */
+:root { --brand: #0f766e; --brand-dark: #115e59; --ink: #1f2937; --muted: #6b7280; --sand: #f5f3ef; --line: #e7e2da; --danger: #b91c1c; --danger-bg: #fee2e2; --ok-bg: #ccfbf1; --warn-bg: #fef3c7; color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--sand); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--brand); color: #fff; }
+.bar select { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 8px; padding: 6px 8px; font: inherit; }
+.bar option { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.page { display: flex; flex-direction: column; gap: 12px; padding: 16px; max-width: 640px; margin: 0 auto; }
+.stack, .run { display: flex; flex-direction: column; gap: 12px; }
+.card { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 0; }
+.card.live { border: 2px solid var(--brand); }
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+h1 { font-size: 1.4rem; } h2 { font-size: 1.15rem; } h3 { font-size: 1rem; }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: .9rem; }
+.eyebrow { color: var(--brand-dark); font-size: .8rem; font-weight: 700; text-transform: uppercase; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; }
+input { font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+input:focus, button:focus-visible, select:focus-visible { outline: 3px solid #5eead4; outline-offset: 1px; }
+button { font: inherit; font-weight: 600; border-radius: 12px; padding: 14px 16px; border: 0; cursor: pointer; }
+button:disabled { opacity: .5; }
+.primary { background: var(--brand); color: #fff; }
+.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.danger { background: var(--ink); color: #fff; padding: 16px; }
+.link { background: none; color: var(--brand-dark); padding: 8px 0; text-decoration: underline; }
+.alert { background: var(--danger-bg); color: var(--danger); border-radius: 12px; padding: 10px 12px; }
+.note { background: var(--ok-bg); color: var(--brand-dark); border-radius: 12px; padding: 10px 12px; }
+.warn { display: flex; flex-direction: column; gap: 8px; background: var(--warn-bg); border-radius: 12px; padding: 10px 12px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: .95rem; }
+dt { color: var(--muted); } dd { margin: 0; font-weight: 600; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.trips, .stops, .pupils { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.trip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+.badge { justify-self: end; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--sand); color: var(--muted); }
+.badge.live { background: var(--brand); color: #fff; }
+.stop-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pupils > li { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pupil { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.call { flex-shrink: 0; color: var(--brand-dark); font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.marks { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.mark { background: #fff; color: var(--ink); border: 1px solid var(--line); padding: 14px 6px; }
+.mark.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+.mark.on.absent { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+.who { padding: 0 4px; }
+.stop-head h3 .muted, h2 .muted { margin-inline-start: 6px; font-weight: 400; }
