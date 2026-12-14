@@ -136,6 +136,9 @@ with step("users"):
          ["purchase.group_purchase_user", "stock.group_stock_user", "account.group_account_invoice"])
     user("secretariat@demo.algharbtech.ma", "Houda Lamrani", "ar_001", ["algharb_school_ma.group_school_user"])
 
+# From here on the work is done by the director, as on the screens (authors, "taken by", etc.).
+env = env(user=env["res.users"].search([("login", "=", "salma@demo.algharbtech.ma")]).id)
+company = env.company
 S = env["algharb.student"]
 Partner = env["res.partner"]
 Product = env["product.product"]
@@ -445,26 +448,24 @@ with step("attendance"):
         for cls in ("CE2-A", "CE2-B", "CM2-A"):
             roll = S.algharb_school_roll(school["classes"][cls]["id"], d(day))
             lines = []
-            for i, pupil in enumerate(roll.get("students") or roll.get("lines") or []):
+            for i, pupil in enumerate(roll["pupils"]):
                 status = "present"
                 if (i + day.day) % 11 == 0:
                     status = "absent"
                 elif (i + day.day) % 7 == 0:
                     status = "late"
-                lines.append({"student_id": pupil.get("student_id") or pupil.get("id"), "status": status})
+                lines.append({"student_id": pupil["id"], "status": status, "justified": status == "absent" and i % 2 == 0})
             S.algharb_school_roll_save(school["classes"][cls]["id"], d(day), lines)
 
 with step("marks for term 1 and publication"):
     for cls in ("CE2-A", "CE2-B"):
         class_id = school["classes"][cls]["id"]
         book = S.algharb_school_gradebook(class_id, "1")
-        pupils = book.get("students") or []
-        for subject in book.get("subjects") or S.algharb_school_subjects(school["levels"]["CE2"]["id"]):
-            marks = []
-            for i, pupil in enumerate(pupils):
-                base = 11 + ((i * 7 + subject["id"]) % 9)
-                marks.append({"student_id": pupil.get("id") or pupil.get("student_id"),
-                              "marks": [base, min(base + 1.5, 20), max(base - 1, 0), base]})
+        for subject in book["subjects"]:
+            marks = {}
+            for i, pupil in enumerate(book["pupils"]):
+                base = 9 + ((i * 7 + subject["id"]) % 10)
+                marks[pupil["id"]] = [base, min(base + 1.5, 20), max(base - 1, 0), base + 0.5]
             S.algharb_school_grades_save(class_id, "1", subject["id"], marks)
         S.algharb_school_publish(class_id, "1", True)
 
