@@ -1,0 +1,74 @@
+# Deploys the latest main to the demo server (erp.algharbtech.ma) over SSH.
+# Repository secrets: DEMO_SSH_KEY (private key allowed on the server) and DEMO_PASSWORD
+# (password of every demo account, used when the demo database is first created).
+# Variables (optional): DEMO_HOST (default 65.21.244.227), DEMO_USER (default deploy).
+# "Run workflow" with reset=true rebuilds the demo database from scratch.
+name: Deploy demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: "Rebuild the demo database (all demo changes are lost)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
+      USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the secrets
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Add the DEMO_SSH_KEY secret (see deploy/demo/README.md)."
+            exit 1
+          fi
+
+      - name: SSH key
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts
+
+      - name: Copy the code
+        run: |
+          rsync -az --delete \
+            --exclude .git --exclude node_modules --exclude .next \
+            --exclude deploy/demo/.env --exclude deploy/demo/runtime \
+            ./ "$USER_NAME@$HOST:algharb-demo/"
+
+      - name: Build and start
+        env:
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          RESET: ${{ inputs.reset && '1' || '0' }}
+        run: |
+          printf '%s' "$DEMO_PASSWORD" | ssh "$USER_NAME@$HOST" \
+            "DEMO_PASSWORD=\$(cat) RESET_DEMO=$RESET bash algharb-demo/deploy/demo/deploy.sh"
+
+      - name: Check the site
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://erp.algharbtech.ma/ar/login || true)
+            echo "HTTP $code"; [ "$code" = "200" ] && exit 0; sleep 10
+          done
+          echo "::warning::The site does not answer yet (DNS or certificate may still be pending)."

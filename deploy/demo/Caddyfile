@@ -1,0 +1,22 @@
+{$DEMO_DOMAIN} {
+	encode zstd gzip
+
+	# A demo: keep it out of search engines.
+	header X-Robots-Tag "noindex, nofollow"
+	header Strict-Transport-Security "max-age=31536000"
+
+	# Odoo's own back office and its callbacks (CMI payment return, PDFs, live chat).
+	@websocket path /websocket*
+	reverse_proxy @websocket odoo:8072
+
+	@odoo path /odoo* /web /web/* /algharb/* /mail/* /longpolling/* /report/* /my* /portal/*
+	handle @odoo {
+		# The database manager is never public.
+		@dbmanager path /web/database*
+		respond @dbmanager 404
+		reverse_proxy odoo:8069
+	}
+
+	# Everything else is the Algharb interface.
+	reverse_proxy frontend:3000
+}
