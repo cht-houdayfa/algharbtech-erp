@@ -56,6 +56,7 @@ services:
       - "443:443/udp"
     environment:
       DEMO_DOMAIN: ${DEMO_DOMAIN:?}
+      DEMO_SITE: ${DEMO_DOMAIN:?}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data

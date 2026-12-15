@@ -21,6 +21,12 @@ fi
 set -a; source .env; set +a
 DB="${DEMO_DB:-demo}"
 
+# Another reverse proxy already owns ports 80/443 (shared server): go behind it.
+if [[ -n "${EDGE_NETWORK:-}" ]] && docker network inspect "${EDGE_NETWORK}" >/dev/null 2>&1; then
+  export EDGE_NETWORK COMPOSE_FILE="docker-compose.yml:docker-compose.edge.yml"
+  echo "Behind the edge proxy on network ${EDGE_NETWORK}: route ${DEMO_DOMAIN} to http://algharb-demo-caddy:80 there."
+fi
+
 mkdir -p runtime
 umask 077
 sed -e "s|__ODOO_MASTER_PASSWORD__|${ODOO_MASTER_PASSWORD}|" \
