@@ -1,4 +1,11 @@
-{$DEMO_DOMAIN} {
+{
+	servers {
+		# Behind the server's edge proxy: keep the visitor's address from X-Forwarded-For.
+		trusted_proxies static private_ranges
+	}
+}
+
+{$DEMO_SITE} {
 	encode zstd gzip
 
 	# A demo: keep it out of search engines.
