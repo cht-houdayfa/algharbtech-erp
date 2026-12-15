@@ -528,6 +528,7 @@ with step("no outgoing mail on the demo"):
     env["mail.mail"].search([("state", "=", "outgoing")]).write({"state": "cancel"})
     env["ir.config_parameter"].set_param("mail.catchall.domain", "demo.algharbtech.ma")
 
+env["ir.config_parameter"].sudo().set_param("algharb_demo.seeded", fields.Datetime.to_string(fields.Datetime.now()))
 env.cr.commit()
 print("\n[demo] summary")
 for state, name, error in REPORT:

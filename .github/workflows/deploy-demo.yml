@@ -30,7 +30,7 @@ jobs:
       HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
       USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check the secrets
         env:
@@ -48,7 +48,18 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts
+          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts || { echo "::error title=SSH::Cannot reach $HOST on port 22."; exit 1; }
+
+      - name: Check the server
+        run: |
+          out=$(ssh -o BatchMode=yes "$USER_NAME@$HOST" '
+            command -v rsync >/dev/null || echo "rsync is missing: sudo apt-get install -y rsync"
+            docker info >/dev/null 2>&1 || echo "docker does not answer for this user: sudo usermod -aG docker $USER, then reconnect"
+            docker compose version >/dev/null 2>&1 || echo "docker compose v2 is missing: sudo apt-get install -y docker-compose-plugin"
+            df -Pk ~ | awk "NR==2 && \$4 < 10485760 {print \"less than 10 GB free on disk\"}"
+          ' 2>&1) || { echo "::error title=SSH login::${out//$'\n'/%0A}"; exit 1; }
+          if [ -n "$out" ]; then echo "::error title=Server not ready::${out//$'\n'/%0A}"; exit 1; fi
+          echo "Server ready."
 
       - name: Copy the code
         run: |
@@ -62,8 +73,14 @@ jobs:
           DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
           RESET: ${{ inputs.reset && '1' || '0' }}
         run: |
-          printf '%s' "$DEMO_PASSWORD" | ssh "$USER_NAME@$HOST" \
-            "DEMO_PASSWORD=\$(cat) RESET_DEMO=$RESET bash algharb-demo/deploy/demo/deploy.sh"
+          set -o pipefail
+          if ! printf '%s' "$DEMO_PASSWORD" | ssh "$USER_NAME@$HOST" \
+              "DEMO_PASSWORD=\$(cat) RESET_DEMO=$RESET bash algharb-demo/deploy/demo/deploy.sh" 2>&1 | tee deploy.log; then
+            # The last lines become an annotation, readable on the run's summary page.
+            tail -n 40 deploy.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' > tail.txt
+            echo "::error title=Deploy failed (last lines)::$(cat tail.txt)"
+            exit 1
+          fi
 
       - name: Check the site
         run: |

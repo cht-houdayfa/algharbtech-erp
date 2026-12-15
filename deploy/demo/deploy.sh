@@ -47,12 +47,24 @@ if [[ "${RESET_DEMO:-0}" == "1" ]] && db_exists; then
   docker compose run --rm -T odoo rm -rf "/var/lib/odoo/filestore/${DB}"
 fi
 
+seeded() {
+  docker compose exec -T db psql -U odoo -d "${DB}" -tAc \
+    "SELECT 1 FROM ir_config_parameter WHERE key='algharb_demo.seeded'" 2>/dev/null | grep -q 1
+}
+check_password() {
+  export DEMO_PASSWORD
+  if [[ ${#DEMO_PASSWORD} -lt 8 ]]; then
+    echo "DEMO_PASSWORD (GitHub secret) is missing or shorter than 8 characters." >&2
+    exit 1
+  fi
+}
+
 if db_exists; then
   echo "Updating modules in ${DB}..."
   docker compose stop odoo || true
   odoo -d "${DB}" -u "${MODULES}" --stop-after-init
 else
-  export DEMO_PASSWORD; : "${DEMO_PASSWORD:?DEMO_PASSWORD is needed to create the demo accounts}"
+  check_password
   echo "Creating ${DB}..."
   odoo -d "${DB}" -i base --stop-after-init --load-language=ar_001,fr_FR
   # The company must be Moroccan before accounting is installed, so it gets the Moroccan chart.
@@ -63,9 +75,15 @@ env.ref("base.MAD").active = True
 env.cr.commit()
 PY
   odoo -d "${DB}" -i "${MODULES}" --stop-after-init
+fi
+
+# Demo data, once (also when an earlier first run stopped before it).
+if ! seeded; then
+  check_password
   echo "Loading demo data..."
   RUN_ENV=(-e DEMO_PASSWORD -e DEMO_DOMAIN)
   odoo_shell -d "${DB}" < seed/demo.py
+  seeded || { echo "The demo data did not finish loading (see the [demo] lines above)." >&2; exit 1; }
 fi
 
 docker compose up -d --remove-orphans
