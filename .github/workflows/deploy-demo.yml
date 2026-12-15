@@ -31,6 +31,9 @@ jobs:
       USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
       # Docker network of the reverse proxy that owns ports 80/443 on the server ("" = the demo owns them).
       EDGE_NETWORK: ${{ vars.DEMO_EDGE_NETWORK || 'vigilis_edge' }}
+      # Its Caddyfile (on the server) and container: the demo's site block is added there once.
+      EDGE_CADDYFILE: ${{ vars.DEMO_EDGE_CADDYFILE || '/home/deploy/vigilis/Caddyfile' }}
+      EDGE_CONTAINER: ${{ vars.DEMO_EDGE_CONTAINER || 'vigilis-caddy-1' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -77,7 +80,7 @@ jobs:
         run: |
           set -o pipefail
           if ! printf '%s' "$DEMO_PASSWORD" | ssh "$USER_NAME@$HOST" \
-              "DEMO_PASSWORD=\$(cat) RESET_DEMO=$RESET EDGE_NETWORK=$EDGE_NETWORK bash algharb-demo/deploy/demo/deploy.sh" 2>&1 | tee deploy.log; then
+              "DEMO_PASSWORD=\$(cat) RESET_DEMO=$RESET EDGE_NETWORK=$EDGE_NETWORK EDGE_CADDYFILE=$EDGE_CADDYFILE EDGE_CONTAINER=$EDGE_CONTAINER bash algharb-demo/deploy/demo/deploy.sh" 2>&1 | tee deploy.log; then
             # The last lines become an annotation, readable on the run's summary page.
             tail -n 40 deploy.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' > tail.txt
             echo "::error title=Deploy failed (last lines)::$(cat tail.txt)"

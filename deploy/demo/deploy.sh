@@ -93,5 +93,31 @@ if ! seeded; then
 fi
 
 docker compose up -d --remove-orphans
+
+# Behind the edge proxy: give it a site block for the demo once (asked by the server's owner).
+# The file is bind-mounted into the edge container, so it is appended to in place (same inode),
+# validated inside the container, and restored if Caddy refuses it.
+if [[ -n "${COMPOSE_FILE:-}" && -n "${EDGE_CADDYFILE:-}" && -n "${EDGE_CONTAINER:-}" && -f "${EDGE_CADDYFILE}" ]]; then
+  if ! grep -qE "^${DEMO_DOMAIN//./\\.}[[:space:]]*\{" "${EDGE_CADDYFILE}"; then
+    backup="${EDGE_CADDYFILE}.bak-$(date +%Y%m%d%H%M%S)"
+    cp -p "${EDGE_CADDYFILE}" "${backup}"
+    cat >> "${EDGE_CADDYFILE}" <<CADDY
+
+# Algharb ERP demo (algharbtech-erp deploy/demo): container algharb-demo-caddy on network ${EDGE_NETWORK}.
+${DEMO_DOMAIN} {
+	encode gzip
+	reverse_proxy algharb-demo-caddy:80
+}
+CADDY
+    if docker exec "${EDGE_CONTAINER}" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 \
+       && docker exec "${EDGE_CONTAINER}" caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile; then
+      echo "Added ${DEMO_DOMAIN} to ${EDGE_CADDYFILE} and reloaded ${EDGE_CONTAINER} (backup: ${backup})."
+    else
+      cat "${backup}" > "${EDGE_CADDYFILE}"
+      echo "The edge proxy refused the new site block; ${EDGE_CADDYFILE} restored unchanged." >&2
+      exit 1
+    fi
+  fi
+fi
 docker image prune -f >/dev/null
 echo "Demo is up at https://${DEMO_DOMAIN}"
