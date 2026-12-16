@@ -1147,3 +1147,101 @@ export async function saveFeature(form: FormData) {
   }
   redirect(`${back}?${error ? `error=${encodeURIComponent(error.slice(0, 200))}` : `done=${form.get("on") === "1" ? "featureOn" : "featureOff"}`}`);
 }
+
+const EXAM_KINDS = ["test", "exam", "oral"];
+
+/** Plans or moves a class test or exam. A day with too many tests for the class is reported back, not refused. */
+export async function saveExam(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { pair: text(form, "pair", 20), date: text(form, "date", 10), kind: text(form, "kind", 8), start: text(form, "start", 5),
+    duration: text(form, "duration", 3), test: text(form, "test", 1), topics: text(form, "topics", 2000), id: text(form, "id", 9) };
+  const [cls, subject] = values.pair.split(":").map((x) => id(x));
+  if (!cls || !subject) return { error: "subjectChoice", values };
+  if (!values.date || !isDate(values.date)) return { error: "date", values };
+  if (values.start && !/^\d{1,2}:\d{2}$/.test(values.start)) return { error: "time", values };
+  if (!EXAM_KINDS.includes(values.kind) || !/^[1-4]$/.test(values.test)) return { error: "generic", values };
+  const duration = Number(values.duration) || 60;
+  if (duration < 5 || duration > 480) return { error: "examDuration", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  let crowded = false;
+  try {
+    const res = await odoo<{ crowded: boolean }>(key, M, "algharb_school_exam_save", { vals: { id: id(values.id) || false, class_id: cls,
+      subject_id: subject, date: values.date, kind: values.kind, start: values.start || false, duration, test: Number(values.test),
+      topics: values.topics } }, lang);
+    crowded = res.crowded;
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/exams", crowded ? "examCrowded" : "examSaved").replace(/([?&])edit=[^&]*&?/, "$1"));
+}
+
+export async function deleteExam(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const exam = id(form.get("exam"));
+  if (!lang || !exam) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_exam_delete", { exam_id: exam }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/exams", "examRemoved").replace(/([?&])edit=[^&]*&?/, "$1"));
+}
+
+export type MassarSheet = { name: string; pupils: number; columns: { index: number; header: string; filled: number }[] };
+export type MassarFilled = { filename: string; data: string; scale: number; written: number; unknown: number;
+  no_mark: { code: string; name: string }[]; missing: { code: string; name: string }[]; no_code: string[] };
+export type MassarResult = { error?: string; sheets?: MassarSheet[]; filled?: MassarFilled };
+
+const MASSAR_MAX = 4 * 1024 * 1024;
+
+async function massarFile(form: FormData) {
+  const file = form.get("file");
+  if (!(file instanceof File) || file.size === 0) return { error: "massarFile" };
+  if (file.size > MASSAR_MAX || !/\.xlsx$/i.test(file.name)) return { error: "massarFile" };
+  return { file, data: Buffer.from(await file.arrayBuffer()).toString("base64") };
+}
+
+/** Reads a marks file exported from Massar: its sheets of pupils and the columns marks can go to. */
+export async function scanMassar(form: FormData): Promise<MassarResult> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const f = await massarFile(form);
+  if ("error" in f) return { error: f.error };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    const res = await odoo<{ sheets: MassarSheet[] }>(key, M, "algharb_school_massar_scan", { data_b64: f.data }, lang);
+    return { sheets: res.sheets };
+  } catch (e) {
+    return { error: message(e) };
+  }
+}
+
+/** Writes the class's marks of one subject, term and test into the chosen column, and gives the file back. */
+export async function fillMassar(form: FormData): Promise<MassarResult> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const [cls, subject] = text(form, "pair", 20).split(":").map((x) => id(x));
+  const column = id(form.get("column"));
+  const term = text(form, "term", 1);
+  const test = text(form, "test", 1);
+  const scale = text(form, "scale", 2);
+  if (!cls || !subject) return { error: "subjectChoice" };
+  if (!column || !["1", "2"].includes(term) || !/^[1-4]$/.test(test)) return { error: "massarChoice" };
+  const f = await massarFile(form);
+  if ("error" in f) return { error: f.error };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    const filled = await odoo<MassarFilled>(key, M, "algharb_school_massar_fill", { data_b64: f.data, sheet: text(form, "sheet", 64),
+      column, class_id: cls, subject_id: subject, term, test: Number(test), scale: ["10", "20"].includes(scale) ? Number(scale) : false,
+      filename: f.file.name.slice(0, 120) }, lang);
+    return { filled };
+  } catch (e) {
+    return { error: message(e) };
+  }
+}

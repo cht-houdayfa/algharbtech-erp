@@ -1,6 +1,7 @@
 from . import test_ma_school
 from . import test_ma_school_import
 from . import test_ma_geo
+from . import test_ma_massar
 
 # Odoo tests need the server; plain `python3 -m unittest` only runs the helpers' tests.
 if __name__.startswith("odoo.addons."):
@@ -16,3 +17,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_observations
     from . import test_competencies
     from . import test_crew_app
+    from . import test_exams

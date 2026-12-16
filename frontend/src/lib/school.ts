@@ -209,6 +209,16 @@ export type Conversation = { family: { id: number; name: string; phone: string; 
 
 export const getDiary = (locale: Locale, key: string, classId: number, week?: string) =>
   odoo<Diary>(key, M, "algharb_school_diary", { class_id: classId, week: week || false }, locale);
+export type ExamKind = "test" | "exam" | "oral";
+export type Exam = {
+  id: number; class_id: number; class_name: string; subject_id: number; subject_name: string; kind: ExamKind; date: string;
+  start: string; duration: number; term: "1" | "2"; test: number; topics: string; teacher_name: string; crowded: boolean;
+};
+export type ExamChoice = { class_id: number; class_name: string; subject_id: number; subject_name: string; primary: boolean };
+export type ExamCalendar = { date_from: string; date_to: string; exams: Exam[]; max_day: number; kinds: ExamKind[]; staff: boolean; choices: ExamChoice[] };
+/** Tests and exams between two dates (60 days from `from` by default): a teacher's classes, or the whole school. */
+export const getExams = (locale: Locale, key: string, from?: string, to?: string, classId?: number) =>
+  odoo<ExamCalendar>(key, M, "algharb_school_exams", { date_from: from || false, date_to: to || false, class_id: classId || false }, locale);
 export const getAnnouncements = (locale: Locale, key: string) => odoo<Announcements>(key, M, "algharb_school_announcements", {}, locale);
 export const getInbox = (locale: Locale, key: string, search = "") => odoo<Inbox>(key, M, "algharb_school_inbox", { search: search || false }, locale);
 export const getConversation = (locale: Locale, key: string, partnerId: number) =>

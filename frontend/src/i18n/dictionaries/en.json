@@ -2986,7 +2986,9 @@
       "canteen": "Canteen",
       "import": "Import",
       "observations": "In class",
-      "competencies": "Competencies"
+      "competencies": "Competencies",
+      "exams": "Tests and exams",
+      "massar": "Massar"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3019,7 +3021,10 @@
       "seats": "The number of seats must be between 1 and 120.",
       "pupilChoice": "Choose a pupil.",
       "plan": "Choose a canteen plan.",
-      "code": "Give the competency a short code, e.g. L1."
+      "code": "Give the competency a short code, e.g. L1.",
+      "examDuration": "The duration must be between 5 and 480 minutes.",
+      "massarFile": "Choose the Excel file (.xlsx) exported from Massar, up to 4 MB.",
+      "massarChoice": "Choose the column, the term and the mark."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3077,7 +3082,10 @@
       "obsKind": "Kind of observation saved.",
       "competency": "Competency saved.",
       "featureOn": "Turned on for the school.",
-      "featureOff": "Turned off. The data is kept."
+      "featureOff": "Turned off. The data is kept.",
+      "examSaved": "Test saved. Families of the class see it on their homework page.",
+      "examCrowded": "Test saved, but the class already has more than 2 tests that day: consider moving one.",
+      "examRemoved": "Test removed."
     },
     "fees": {
       "registration": "Registration",
@@ -3970,6 +3978,74 @@
       "off": "Off: hidden from teachers and families. What was already recorded is kept.",
       "turnOn": "Turn on",
       "turnOff": "Turn off"
+    },
+    "exams": {
+      "title": "Tests and exams",
+      "intro": "The calendar of class tests and exams. A day with more than 2 tests for a class is flagged, and families are told when a test is planned within 30 days.",
+      "classSubject": "Class and subject",
+      "kind": "Kind",
+      "kinds": {
+        "test": "Class test",
+        "exam": "Exam",
+        "oral": "Oral test"
+      },
+      "test": "Mark",
+      "testHelp": "Which of the term's four marks it gives.",
+      "testN": "Mark {n}",
+      "date": "Day",
+      "start": "Time",
+      "duration": "Minutes",
+      "topics": "What to revise",
+      "topicsHelp": "Families and pupils see it.",
+      "add": "Plan the test",
+      "remove": "Remove",
+      "edit": "Change",
+      "crowded": "More than 2 tests this day",
+      "minutes": "{n} min",
+      "termTest": "term {term}, mark {n}",
+      "earlier": "Earlier",
+      "upcoming": "Coming up",
+      "later": "Later",
+      "none": "No test planned in this period.",
+      "addTitle": "Plan a test",
+      "editTitle": "Change the test",
+      "addHelp": "You will be warned if the class already has more than {n} tests that day.",
+      "noChoices": "No class and subject this year: set up the classes and teachers first.",
+      "cancelEdit": "Cancel",
+      "allClasses": "All classes",
+      "upcomingTitle": "Upcoming tests",
+      "noneUpcoming": "No test planned for now."
+    },
+    "massar": {
+      "title": "Marks to Massar",
+      "intro": "Massar takes back the marks file it exported. Upload that file here: the marks are written next to each pupil's Massar code, the layout is left untouched, and you import the file back into Massar.",
+      "step1": "In Massar, export the class's marks file (Excel export).",
+      "step2": "Upload it here and choose the column of the mark, then fill.",
+      "step3": "Download the filled file and import it into Massar without changing it.",
+      "file": "Marks file exported from Massar",
+      "fileHelp": "Excel file (.xlsx), as Massar gives it.",
+      "read": "Read the file",
+      "reread": "Read again",
+      "sheet": "Sheet",
+      "pupils": "{n} pupils",
+      "column": "Column of the mark",
+      "columnHelp": "As titled in Massar's file.",
+      "columnN": "Column {n}",
+      "filled": "{n} already filled",
+      "term": "Term",
+      "termN": "Term {n}",
+      "scale": "Marks out of",
+      "scaleHelp": "Marks are kept out of 20 here; primary school marks go to Massar out of 10.",
+      "scaleAuto": "Automatic (out of {n})",
+      "outOf": "Out of {n}",
+      "fill": "Fill the file",
+      "written": "{n} marks written, out of {scale}.",
+      "download": "Download",
+      "uploadBack": "Import this file into Massar as it is, then check and validate the marks there.",
+      "noMark": "No mark entered here yet (left empty):",
+      "missing": "Pupils of the class not found in the file:",
+      "noCode": "Pupils without a Massar code here (add it on their page):",
+      "unknown": "{n} pupils of the file are not in this class here; their cells were left as they were."
     }
   },
   "parent": {
@@ -4056,7 +4132,9 @@
       "today": "Today",
       "timetable": "My timetable",
       "diary": "Class diary",
-      "announcements": "Notices"
+      "announcements": "Notices",
+      "exams": "Tests",
+      "massar": "Massar"
     },
     "noAccess": "This area is for the school's teachers. Ask the school to invite you.",
     "hello": "Hello {name}",
@@ -4156,7 +4234,8 @@
       "mastery": "Competencies",
       "masteryKey": "Competencies: mastered / in progress / not mastered yet (out of the grid)."
     },
-    "featureOff": "The school has turned this feature off."
+    "featureOff": "The school has turned this feature off.",
+    "examsIntro": "Plan the tests of your classes. Families see them in advance with what to revise."
   },
   "admission": {
     "title": "Pre-registration",

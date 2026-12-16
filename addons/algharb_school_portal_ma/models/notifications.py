@@ -1,6 +1,7 @@
 import logging
 
-from odoo import api, models
+from odoo import api, fields, models
+from odoo.tools import format_date
 
 from odoo.addons.algharb_school_ma.lib import geo
 
@@ -76,3 +77,28 @@ class AlgharbSchoolMessage(models.Model):
                     env._("Message from a family"), env._("%s wrote to the school.", family)),
                     f"/school/messages/{msg.guardian_id.id}", tag=f"family-{msg.guardian_id.id}")
         return messages
+
+
+class AlgharbSchoolExam(models.Model):
+    """A test planned for the coming weeks reaches the families of the class."""
+    _inherit = "algharb.school.exam"
+
+    NOTIFY_DAYS = 30
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        exams = super().create(vals_list)
+        Push = self.env["algharb.push"]
+        today = fields.Date.context_today(self)
+        for exam in exams.filtered(lambda e: today <= e.date <= fields.Date.add(today, days=self.NOTIFY_DAYS)):
+            pupils = self.env["algharb.student"].sudo().search([("class_id", "=", exam.class_id.id), ("state", "=", "enrolled")])
+            subject, day = exam.subject_id.name, exam.date
+            for guardian, kids in pupils.grouped("guardian_id").items():
+                if not guardian.user_ids:
+                    continue
+                names = ", ".join(kids.mapped("name"))
+                Push._send(guardian.user_ids, lambda env, subject=subject, day=day, names=names: (
+                    env._("Test planned: %s", subject),
+                    env._("%(names)s: %(subject)s test on %(date)s.", names=names, subject=subject, date=format_date(env, day)),
+                ), "/parent/homework", tag=f"exam-{exam.id}", key=f"exam:{exam.id}:{guardian.id}")
+        return exams
