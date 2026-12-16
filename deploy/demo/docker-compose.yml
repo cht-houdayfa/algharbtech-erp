@@ -1,0 +1,69 @@
+# Demo server for erp.algharbtech.ma: Odoo 19 (official image, untouched) + our addons,
+# the Next.js frontend, PostgreSQL and Caddy (automatic HTTPS from Let's Encrypt).
+# Secrets come from .env next to this file, written on the server by deploy.sh: never commit it.
+name: algharb-demo
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      retries: 20
+
+  odoo:
+    build: ./odoo
+    image: algharb-demo-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["odoo", "-c", "/etc/odoo/odoo.conf"]
+    volumes:
+      - ../../addons:/mnt/extra-addons:ro
+      - ./runtime/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./seed:/mnt/seed:ro
+      - odoo-data:/var/lib/odoo
+
+  frontend:
+    build: ../../frontend
+    image: algharb-demo-frontend
+    restart: unless-stopped
+    depends_on:
+      - odoo
+    environment:
+      ODOO_URL: http://odoo:8069
+      ODOO_DB: ${DEMO_DB:-demo}
+      SESSION_SECRET: ${SESSION_SECRET:?}
+      TRUST_PROXY: "1"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - odoo
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DEMO_DOMAIN: ${DEMO_DOMAIN:?}
+      DEMO_SITE: ${DEMO_DOMAIN:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  db-data:
+  odoo-data:
+  caddy-data:
+  caddy-config:

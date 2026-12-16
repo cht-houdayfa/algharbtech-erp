@@ -1,0 +1,19 @@
+# On a server whose ports 80/443 already belong to another reverse proxy (the "edge"):
+# the demo's Caddy publishes no port, serves plain HTTP and joins the edge's Docker network,
+# where the edge reaches it as "algharb-demo-caddy" and terminates HTTPS itself.
+# deploy.sh adds this file when EDGE_NETWORK names an existing Docker network.
+services:
+  caddy:
+    ports: !reset []
+    environment:
+      DEMO_SITE: http://${DEMO_DOMAIN:?}
+    networks:
+      default:
+      edge:
+        aliases:
+          - algharb-demo-caddy
+
+networks:
+  edge:
+    external: true
+    name: ${EDGE_NETWORK:?}
