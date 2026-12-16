@@ -1,0 +1,50 @@
+# Builds the bus crew's Android app (mobile/crew-app) and keeps the APK as a download of the run.
+name: Crew app (Android)
+
+on:
+  pull_request:
+    paths: ["mobile/crew-app/**", ".github/workflows/crew-app.yml"]
+  push:
+    branches: [main]
+    paths: ["mobile/crew-app/**", ".github/workflows/crew-app.yml"]
+  workflow_dispatch:
+    inputs:
+      root_domain:
+        description: "Domain of the schools' addresses (alamal -> alamal.<domain>)"
+        default: "algharb.ma"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile/crew-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/crew-app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run check:i18n
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build the screens
+        run: npx esbuild src/main.ts --bundle --minify --target=es2020 --outfile=www/app.js --define:ROOT_DOMAIN='"${{ inputs.root_domain || 'algharb.ma' }}"'
+      - run: npx cap sync android
+      - name: Build the APK
+        working-directory: mobile/crew-app/android
+        run: ./gradlew --no-daemon assembleDebug lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: algharb-bus-debug-apk
+          path: mobile/crew-app/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

@@ -1,0 +1,23 @@
+{
+  "name": "algharb-crew-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android app of the school bus driver and attendant (Capacitor): trips of the day, pupils, bus position in the background.",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --minify --target=es2020 --outfile=www/app.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "sync": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "~8.7.1",
+    "@capacitor/core": "~8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "~8.7.1",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

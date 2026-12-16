@@ -42,6 +42,13 @@ export async function getSession(): Promise<Session | null> {
   return value ? unseal<Session>(value) : null;
 }
 
+/** The crew app on a phone sends its sealed session as a Bearer token instead of a cookie (it is not a browser). */
+export function bearerSession(request: Request): Session | null {
+  const auth = request.headers.get("authorization") ?? "";
+  const match = /^Bearer ([A-Za-z0-9_-]{40,4096})$/.exec(auth);
+  return match ? unseal<Session>(match[1]) : null;
+}
+
 export async function requireSession(locale: Locale): Promise<Session> {
   const session = await getSession();
   if (!session) redirect(`/${locale}/login`);
