@@ -1,3 +1,4 @@
+import base64
 from datetime import date, timedelta
 
 from odoo.exceptions import AccessError, UserError
@@ -62,6 +63,42 @@ class TestDiaryAndMessages(TransactionCase):
         self.assertEqual(len(self.S.algharb_school_diary(self.a["id"], str(day))["entries"]), 2)
         T.algharb_school_diary_save({"class_id": self.a["id"], "subject_id": self.maths["id"], "date": str(day)})
         self.assertEqual([e["subject_name"] for e in self.S.algharb_school_diary(self.a["id"], str(day))["entries"]], ["Français"])
+
+    def test_diary_files(self):
+        T, day = self.T, self.today
+        entry = T.algharb_school_diary_save({"class_id": self.a["id"], "subject_id": self.maths["id"], "date": str(day),
+                                             "homework": "Ex. 3", "due_date": str(day + timedelta(days=2))})["entry"]
+        pdf = base64.b64encode(b"%PDF-1.4\n1 0 obj<<>>endobj\n%%EOF").decode()
+        added = T.algharb_school_diary_attach(entry["id"], "C:\\docs\\exercice.pdf", pdf)["file"]
+        self.assertEqual((added["name"], added["mimetype"]), ("exercice.pdf", "application/pdf"))
+        view = T.algharb_school_diary(self.a["id"], str(day))
+        self.assertEqual([f["name"] for f in view["entries"][0]["files"]], ["exercice.pdf"])
+        self.assertEqual(base64.b64decode(T.algharb_school_diary_download(added["id"])["data"])[:4], b"%PDF")
+        att = self.env["ir.attachment"].browse(added["id"])
+        self.assertFalse(att.public)
+        with self.assertRaises(UserError):  # a web page is not a school file, whatever its name
+            T.algharb_school_diary_attach(entry["id"], "page.pdf", base64.b64encode(b"<html><script>x</script></html>").decode())
+        with self.assertRaises(UserError):
+            T.algharb_school_diary_attach(entry["id"], "run.exe", pdf)
+        with self.assertRaises(UserError):  # too large
+            T.algharb_school_diary_attach(entry["id"], "big.pdf", base64.b64encode(b"%PDF" + b"0" * (10 * 1024 * 1024)).decode())
+        for i in range(4):
+            T.algharb_school_diary_attach(entry["id"], f"p{i}.pdf", pdf)
+        with self.assertRaises(UserError):  # five per lesson
+            T.algharb_school_diary_attach(entry["id"], "p5.pdf", pdf)
+        # Only the subject's teacher or the office adds or removes a lesson's files.
+        S = self.S
+        office = S.algharb_school_diary_save({"class_id": self.a["id"], "subject_id": self.french["id"], "date": str(day),
+                                              "content": "Dictée"})["entry"]
+        theirs = S.algharb_school_diary_attach(office["id"], "dictee.pdf", pdf)["file"]
+        with self.assertRaises(AccessError):  # Karim does not teach French
+            T.algharb_school_diary_detach(theirs["id"])
+        T.algharb_school_diary_detach(added["id"])  # his own
+        S.algharb_school_diary_detach(theirs["id"])  # the office removes any
+        # Deleting the lesson takes its files with it.
+        ids = [f["id"] for f in T.algharb_school_diary(self.a["id"], str(day))["entries"][0]["files"]]
+        T.algharb_school_diary_delete(entry["id"])
+        self.assertFalse(self.env["ir.attachment"].browse(ids).exists())
 
     def test_announcements(self):
         mails = self.env["mail.mail"].search_count([])

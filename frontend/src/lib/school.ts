@@ -194,8 +194,9 @@ export const getObsCategories = (locale: Locale, key: string) =>
   odoo<{ categories: ObsCategory[]; manager: boolean }>(key, M, "algharb_school_obs_categories", {}, locale);
 
 // ------------------------------------------------------------------ class diary, announcements, families' messages
+export type DiaryFile = { id: number; name: string; size: number; mimetype: string };
 export type DiaryEntry = { id: number; date: string; subject_id: number; subject_name: string; content: string; homework: string;
-  due_date: string | null; teacher_name: string; class_id: number; class_name: string };
+  due_date: string | null; teacher_name: string; class_id: number; class_name: string; files?: DiaryFile[] };
 export type Diary = {
   class: SchoolClass; week_start: string; week_end: string; today: string; closed: boolean; teacher: boolean;
   subjects: { id: number; name: string; editable: boolean; teacher_name: string }[];

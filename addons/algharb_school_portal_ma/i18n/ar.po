@@ -600,3 +600,21 @@ msgstr "اكتب الرسالة."
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "You cover %(subject)s with %(cls)s on %(date)s at %(time)s."
 msgstr "تعوّض حصة %(subject)s مع %(cls)s يوم %(date)s على الساعة %(time)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "This file no longer exists."
+msgstr "هذا الملف لم يعد موجوداً."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "Homework with a file: %s"
+msgstr "واجب مع ملف: %s"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "%(names)s: %(subject)s homework due %(date)s, with a file to open."
+msgstr "%(names)s: واجب %(subject)s ليوم %(date)s، ومعه ملف للاطلاع."

@@ -5429,3 +5429,50 @@ msgstr "par ex. Mathématiques, Physique"
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_room__name
 msgid "e.g. Room 4, Science lab"
 msgstr "par ex. Salle 4, laboratoire"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_files.py:0
+msgid "Save the lesson or homework first, then add its files."
+msgstr "Enregistrez d'abord la séance ou le devoir, puis ajoutez ses fichiers."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_files.py:0
+msgid "At most %s files per lesson."
+msgstr "%s fichiers au plus par séance."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_files.py:0
+msgid "The file is empty or could not be read."
+msgstr "Le fichier est vide ou illisible."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_files.py:0
+msgid "The file is larger than 10 MB."
+msgstr "Le fichier dépasse 10 Mo."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_files.py:0
+msgid "Send a PDF, a photo or a Word, Excel or PowerPoint file."
+msgstr "Envoyez un PDF, une photo ou un fichier Word, Excel ou PowerPoint."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_files.py:0
+msgid "Only the person who added this file, or the school's office, can remove it."
+msgstr "Seule la personne qui a ajouté ce fichier, ou l'administration de l'école, peut le retirer."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_files.py:0
+msgid "This file no longer exists."
+msgstr "Ce fichier n'existe plus."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__attachment_ids
+msgid "Files"
+msgstr "Fichiers"

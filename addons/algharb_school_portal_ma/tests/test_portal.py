@@ -1,3 +1,5 @@
+import base64
+
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -81,6 +83,23 @@ class TestParentsPortal(TransactionCase):
             self.Student.with_user(user).algharb_school_family(self.guardian.id)
         with self.assertRaises(AccessError):
             self.env["algharb.school.parent"].algharb_parent_home()  # an internal user
+
+    def test_parent_opens_diary_files(self):
+        self._invite()
+        user = self.env["res.users"].search([("login", "=", "sara.parent@example.ma")])
+        S = self.Student
+        entry = S.algharb_school_diary_save({"class_id": self.cls["id"], "subject_id": self.math["id"], "date": "2024-10-07",
+                                             "homework": "Ex. 3", "due_date": "2024-10-09"})["entry"]
+        f = S.algharb_school_diary_attach(entry["id"], "tableau.png", base64.b64encode(
+            b"\x89PNG\r\n\x1a\n" + b"0" * 32).decode())["file"]
+        P = self.env["algharb.school.parent"].with_user(user)
+        diary = P.algharb_parent_diary(self.a["id"], "2024-10-07")
+        self.assertEqual([x["name"] for x in diary["entries"][0]["files"]], ["tableau.png"])
+        self.assertEqual(P.algharb_parent_diary_download(self.a["id"], f["id"])["mimetype"], "image/png")
+        with self.assertRaises(UserError):  # not one of the family's children
+            P.algharb_parent_diary_download(self.b["id"], f["id"])
+        with self.assertRaises(AccessError):  # the staff download stays closed to parents
+            S.with_user(user).algharb_school_diary_download(f["id"])
 
     def test_card_payment(self):
         self._invite()

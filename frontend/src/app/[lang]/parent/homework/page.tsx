@@ -81,12 +81,12 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
           </Card>
           <Card>
             <h2 className="mb-3 font-semibold">{dict.school.diary.homeworkTitle}</h2>
-            <HomeworkList dict={dict} locale={locale} homework={d.homework} today={d.today} />
+            <HomeworkList dict={dict} locale={locale} homework={d.homework} today={d.today} student={child.id} />
           </Card>
         </div>
         <div className="flex flex-col gap-4 lg:col-span-2">
           <WeekNav dict={dict} locale={locale} start={d.week_start} end={d.week_end} href={(w) => href(child.id, w)} />
-          <DiaryWeek dict={dict} locale={locale} start={d.week_start} today={d.today} entries={d.entries} empty={dict.school.diary.noLesson} />
+          <DiaryWeek dict={dict} locale={locale} start={d.week_start} today={d.today} entries={d.entries} empty={dict.school.diary.noLesson} student={child.id} />
         </div>
       </div>
     </div>

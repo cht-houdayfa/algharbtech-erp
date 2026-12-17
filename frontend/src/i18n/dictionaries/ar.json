@@ -3720,7 +3720,21 @@
       "editTitle": "تعديل الحصة",
       "write": "تسجيل حصة",
       "cancel": "إلغاء",
-      "homeworkTitle": "الواجبات القادمة"
+      "homeworkTitle": "الواجبات القادمة",
+      "files": "الملفات",
+      "addFiles": "إرفاق ملفات",
+      "takePhoto": "التقاط صورة",
+      "filesHelp": "PDF أو صور أو Word أو Excel أو PowerPoint، حتى 5 ملفات بحجم 10 ميغا للملف.",
+      "uploading": "جارٍ إرسال الملفات… {done}/{total}",
+      "removeFile": "حذف",
+      "continue": "متابعة",
+      "fileFailed": "تعذّر إرسال الملف.",
+      "fileProblems": {
+        "type": "نوع غير مقبول",
+        "size": "أكبر من 10 ميغا",
+        "empty": "الملف فارغ",
+        "tooMany": "{n} ملفات كحد أقصى لكل حصة"
+      }
     },
     "messages": {
       "title": "التواصل مع الأسر",

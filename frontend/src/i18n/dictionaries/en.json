@@ -3720,7 +3720,21 @@
       "editTitle": "Edit the lesson",
       "write": "Write a lesson",
       "cancel": "Cancel",
-      "homeworkTitle": "Homework to come"
+      "homeworkTitle": "Homework to come",
+      "files": "Files",
+      "addFiles": "Attach files",
+      "takePhoto": "Take a photo",
+      "filesHelp": "PDF, photos, Word, Excel or PowerPoint: up to 5 files of 10 MB each.",
+      "uploading": "Sending the files… {done}/{total}",
+      "removeFile": "Remove",
+      "continue": "Continue",
+      "fileFailed": "The file could not be sent.",
+      "fileProblems": {
+        "type": "type not accepted",
+        "size": "larger than 10 MB",
+        "empty": "empty file",
+        "tooMany": "{n} files at most per lesson"
+      }
     },
     "messages": {
       "title": "Communication with families",

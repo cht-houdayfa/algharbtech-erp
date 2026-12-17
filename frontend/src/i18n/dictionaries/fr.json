@@ -3720,7 +3720,21 @@
       "editTitle": "Modifier la séance",
       "write": "Noter une séance",
       "cancel": "Annuler",
-      "homeworkTitle": "Devoirs à venir"
+      "homeworkTitle": "Devoirs à venir",
+      "files": "Fichiers",
+      "addFiles": "Joindre des fichiers",
+      "takePhoto": "Prendre une photo",
+      "filesHelp": "PDF, photos, Word, Excel ou PowerPoint : jusqu'à 5 fichiers de 10 Mo chacun.",
+      "uploading": "Envoi des fichiers… {done}/{total}",
+      "removeFile": "Retirer",
+      "continue": "Continuer",
+      "fileFailed": "Le fichier n'a pas pu être envoyé.",
+      "fileProblems": {
+        "type": "type non accepté",
+        "size": "plus de 10 Mo",
+        "empty": "fichier vide",
+        "tooMany": "{n} fichiers au plus par séance"
+      }
     },
     "messages": {
       "title": "Communication avec les familles",

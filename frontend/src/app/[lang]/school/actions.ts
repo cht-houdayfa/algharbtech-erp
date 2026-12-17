@@ -8,7 +8,7 @@ import type { CrewMember, LiveMap } from "@/lib/bus-types";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
-export type SchoolFormState = { error?: string; values?: Record<string, string> };
+export type SchoolFormState = { error?: string; values?: Record<string, string>; entry?: number; next?: string };
 export type FamilyHit = { id: number; name: string; phone: string; children: string };
 
 const M = "algharb.student";
@@ -755,13 +755,17 @@ export async function saveDiary(_prev: SchoolFormState, form: FormData): Promise
   if (values.homework && !values.due_date) return { error: "dueDate", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
+  let saved: { entry: { id: number } | null };
   try {
-    await odoo(key, M, "algharb_school_diary_save", { vals: { class_id: cls, subject_id: Number(values.subject), date: values.date,
+    saved = await odoo(key, M, "algharb_school_diary_save", { vals: { class_id: cls, subject_id: Number(values.subject), date: values.date,
       content: values.content, homework: values.homework, due_date: values.due_date || false } }, lang);
   } catch (e) {
     return { error: message(e), values };
   }
-  redirect(backTo(form, lang, "/school/diary", "diary").replace(/([?&])edit=[^&]*&?/, "$1"));
+  const next = backTo(form, lang, "/school/diary", "diary").replace(/([?&])edit=[^&]*&?/, "$1");
+  // Files chosen in the form are sent next by the browser (one request each), then it goes on to `next`.
+  if (form.get("with_files") === "1" && saved.entry) return { entry: saved.entry.id, next, values };
+  redirect(next);
 }
 
 export async function deleteDiary(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
