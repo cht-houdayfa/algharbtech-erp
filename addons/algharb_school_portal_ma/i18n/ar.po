@@ -184,6 +184,7 @@ msgid "Discipline Incident"
 msgstr "مخالفة انضباطية"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_calendar__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__display_name
@@ -228,6 +229,7 @@ msgid "Hello %(name)s,"
 msgstr "مرحباً %(name)s،"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_calendar__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__id
@@ -320,9 +322,27 @@ msgstr "رسالة من أسرة %s"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "No lessons from %(first)s to %(last)s."
+msgstr "لا دراسة من %(first)s إلى %(last)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "No lessons on %s."
+msgstr "لا دراسة يوم %s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
 msgid "No pupil is linked to your account."
 msgstr "لا يوجد أي تلميذ مرتبط بحسابك."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "No school: %s"
+msgstr "لا دراسة: %s"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_card_payment__state__failed
@@ -404,6 +424,11 @@ msgstr "رمز الرد"
 #: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_run
 msgid "School Bus Run"
 msgstr "رحلة الحافلة المدرسية"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_calendar
+msgid "School Calendar Day"
+msgstr "يوم في التقويم المدرسي"
 
 #. module: algharb_school_portal_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_portal_ma.view_company_form_school_cmi

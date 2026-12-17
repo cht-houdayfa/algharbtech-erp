@@ -443,8 +443,11 @@ class AlgharbStudent(models.Model):
             "school": self.env.company.name, "date": _ds(day), "weekday": weekday,
             "year": self._algharb_year_row(year) if year else None,
             "closed": bool(year) and year.state == "closed",
+            "day_off": self.env["algharb.school.calendar"]._algharb_closed_on(day, classes.level_id if len(classes.level_id) == 1 else self.env["algharb.school.level"]),
             "today": [{**self._algharb_lesson_row(s), "roll_taken": s.class_id.id in taken}
-                      for s in slots if s.weekday == weekday],
+                      for s in slots if s.weekday == weekday
+                      and not self.env["algharb.school.calendar"]._algharb_closed_on(day, s.class_id.level_id)],
+            "upcoming": self._algharb_calendar_upcoming(classes.level_id, days=45, limit=4),
             "lessons": [self._algharb_lesson_row(s) for s in slots],
             "hours": round(sum(s.end - s.start for s in slots), 2),
             "classes": [{

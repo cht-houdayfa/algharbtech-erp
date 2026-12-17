@@ -1405,3 +1405,58 @@ export async function saveVisit(_prev: SchoolFormState, form: FormData): Promise
   }
   redirect(backTo(form, lang, "/school/life", "visitSaved"));
 }
+
+const CAL_KINDS = ["public", "vacation", "closure", "event"];
+
+/** Adds or changes a day off or an event of the school calendar. */
+export async function saveCalendarEntry(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const levels = form.getAll("level").map((x) => id(x)).filter((x): x is number => Boolean(x));
+  const values = { id: text(form, "id", 9), name: text(form, "name", 120), kind: text(form, "kind", 10), date_from: text(form, "date_from", 10),
+    date_to: text(form, "date_to", 10), estimated: form.get("estimated") === "1" ? "1" : "", note: text(form, "note", 200), levels: levels.join(",") };
+  if (!values.name) return { error: "calendarName", values };
+  if (!CAL_KINDS.includes(values.kind)) return { error: "generic", values };
+  if (!values.date_from || !isDate(values.date_from) || !isDate(values.date_to)) return { error: "date", values };
+  if (values.date_to && values.date_to < values.date_from) return { error: "calendarDates", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_calendar_save", { vals: { id: id(values.id) || false, name: values.name, kind: values.kind,
+      date_from: values.date_from, date_to: values.date_to || values.date_from, level_ids: levels, estimated: Boolean(values.estimated),
+      note: values.note } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/calendar", "calendarSaved"));
+}
+
+export async function deleteCalendarEntry(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const entry = id(form.get("entry"));
+  if (!lang || !entry) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_calendar_delete", { entry_id: entry }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/calendar", "calendarRemoved"));
+}
+
+/** Loads Morocco's public holidays and the Ministry's school breaks into a school year. */
+export async function loadOfficialCalendar(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  if (!lang || !year) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  let added = 0;
+  try {
+    added = (await odoo<{ added: number }>(key, M, "algharb_school_calendar_load", { year_id: year }, lang)).added;
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/calendar?year=${year}&done=${added ? "calendarLoaded" : "calendarUpToDate"}`);
+}

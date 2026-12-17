@@ -52,6 +52,9 @@ class AlgharbStudent(models.Model):
         day = _date(self.env, date, self.env._("The date"), required=True)
         if day > fields.Date.context_today(self):
             raise UserError(self.env._("The roll cannot be taken for a future day."))
+        off = self.env["algharb.school.calendar"]._algharb_closed_on(day, cls.level_id)
+        if off:
+            raise UserError(self.env._("No school on that day (%s): there is no roll to take.", off))
         request_id = str(request_id or "")[:64] or False
         now = fields.Datetime.now()
         when = now

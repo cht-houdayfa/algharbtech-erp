@@ -10,6 +10,7 @@ import { odooConfigured } from "@/lib/odoo";
 import { getTeacherHome } from "@/lib/school";
 import { formatHours, weekdayName } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
+import { UpcomingCalendar } from "../school/calendar/common";
 import { guarded, NeedOdoo } from "../school/common";
 
 export default async function TeacherHomePage() {
@@ -42,6 +43,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <p className="mt-1 text-sm text-ink-500">{day && `${day} · `}<bdi>{formatDate(h.date, locale)}</bdi>{h.year && <> · <bdi>{h.year.name}</bdi></>}</p>
       </div>
       {h.closed && <p className="rounded-xl bg-warning-100 px-4 py-3 text-sm text-warning-700">{t.closed}</p>}
+      {h.day_off && <p role="status" className="rounded-xl bg-success-100 px-4 py-3 text-sm font-semibold text-success-700">{dict.school.calendar.dayOff.replace("{name}", h.day_off)}</p>}
       <Card>
         <h2 className="mb-3 font-semibold">{t.today}</h2>
         {h.today.length === 0 ? <p className="text-sm text-ink-500">{t.noLessons}</p> : (
@@ -68,6 +70,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           </ul>
         )}
       </Card>
+      {(h.upcoming?.length ?? 0) > 0 && <Card><UpcomingCalendar dict={dict} locale={locale} entries={h.upcoming!} /></Card>}
       {(h.covers?.length ?? 0) > 0 && (
         <Card className="ring-accent-500/40">
           <h2 className="mb-3 font-semibold">{t.coversTitle}</h2>

@@ -2990,7 +2990,8 @@
       "exams": "Tests and exams",
       "massar": "Massar",
       "absences": "Teacher absences",
-      "life": "School life"
+      "life": "School life",
+      "calendar": "Calendar"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3031,7 +3032,9 @@
       "incidentEmpty": "Describe what happened.",
       "exclusion": "For an exclusion, give the first day and 1 to 30 days.",
       "pickedBy": "Give the name of the person taking the pupil.",
-      "complaint": "Write why the pupil came."
+      "complaint": "Write why the pupil came.",
+      "calendarName": "Give the day off or the event a name.",
+      "calendarDates": "The last day comes before the first one."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3102,7 +3105,11 @@
       "incidentSaved": "Incident saved.",
       "exitSaved": "Exit allowed. The family is told.",
       "exitBack": "Return recorded.",
-      "visitSaved": "Visit saved. The family is told."
+      "visitSaved": "Visit saved. The family is told.",
+      "calendarSaved": "Calendar saved.",
+      "calendarRemoved": "Removed from the calendar.",
+      "calendarLoaded": "Official holidays and breaks added.",
+      "calendarUpToDate": "The official calendar was already loaded."
     },
     "fees": {
       "registration": "Registration",
@@ -4235,6 +4242,41 @@
         "exits": "Check the ID of the person taking the pupil. The family is told at once.",
         "infirmary": "The family is told of the visit and its outcome."
       }
+    },
+    "calendar": {
+      "title": "School calendar",
+      "intro": "Public holidays, school breaks, exceptional closures and school events. On a day without school there is no roll, no canteen, no test and no homework due, and an absent teacher has no lesson to cover.",
+      "kinds": {
+        "public": "Public holiday",
+        "vacation": "School break",
+        "closure": "School closed",
+        "event": "School event"
+      },
+      "estimated": "Date to confirm",
+      "upcoming": "Days off and events ahead",
+      "name": "Name",
+      "kind": "Kind",
+      "from": "First day",
+      "to": "Last day",
+      "toHelp": "Leave empty for one day.",
+      "levels": "Levels",
+      "levelsHelp": "None ticked: the whole school.",
+      "note": "Note",
+      "estimatedHelp": "Date to confirm (moon sighting)",
+      "add": "Add to the calendar",
+      "remove": "Remove",
+      "edit": "Change",
+      "loadOfficial": "Load the official calendar",
+      "officialTitle": "Official calendar",
+      "officialHelp": "Adds Morocco's public holidays and the school breaks of the Ministry's decree for this year. Religious holidays are marked to confirm: move them by a day if the moon sighting differs. Days already loaded are kept.",
+      "officialPartial": "Adds Morocco's fixed public holidays. The Ministry's school breaks for this year are not known yet: add them by hand.",
+      "addTitle": "Add a day off or an event",
+      "addHelp": "Families are told on their phone of a closure in the next two weeks.",
+      "noYear": "Create a school year first.",
+      "schoolDays": "School days (Monday to Saturday)",
+      "daysOff": "Days off on school days",
+      "none": "Nothing in the calendar yet. Load the official calendar to start.",
+      "dayOff": "No school today: {name}."
     }
   },
   "parent": {

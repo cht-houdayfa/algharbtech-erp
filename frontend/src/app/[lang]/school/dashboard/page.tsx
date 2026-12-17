@@ -12,6 +12,7 @@ import { odooConfigured } from "@/lib/odoo";
 import { getDashboard, type DashboardClass } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { guarded, NeedOdoo } from "../common";
+import { UpcomingCalendar } from "../calendar/common";
 import { FeesChart } from "./fees-chart";
 
 export default async function DashboardPage() {
@@ -72,6 +73,7 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           <bdi>{d.year.name}</bdi> · <bdi>{formatDate(d.today ?? "", locale)}</bdi>
         </p>
       </div>
+      {d.day_off && <p role="status" className="rounded-xl bg-success-100 px-4 py-3 text-sm font-semibold text-success-700">{dict.school.calendar.dayOff.replace("{name}", d.day_off)}</p>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Tile label={k.pupils} value={<>{x.students} <span className="text-base font-normal text-ink-500">/ {x.capacity}</span></>}
           sub={<>{k.fill.replace("{p}", fill === null ? "—" : String(fill))} · {k.families.replace("{n}", String(x.families))}</>} href={`${base}/classes`} />
@@ -91,6 +93,7 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <Tile label={k.inbox} value={<>{x.unread} <span className="text-base font-normal text-ink-500">· {x.admissions}</span></>}
           sub={k.inboxSub.replace("{m}", String(x.unread)).replace("{a}", String(x.admissions))} href={`${base}/messages`} />
       </div>
+      {(d.upcoming?.length ?? 0) > 0 && <Card><UpcomingCalendar dict={dict} locale={locale} entries={d.upcoming!} /></Card>}
       <Card>
         <h2 className="mb-3 font-semibold">{k.feesTitle}</h2>
         <FeesChart locale={locale} currency={d.currency} months={months}

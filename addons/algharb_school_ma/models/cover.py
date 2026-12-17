@@ -67,11 +67,17 @@ class AlgharbSchoolTeacherAbsence(models.Model):
         Year = self.env["algharb.school.year"].sudo()
         out = []
         slots = self.teacher_id.sudo().slot_ids
+        Cal = self.env["algharb.school.calendar"].sudo().with_company(self.company_id)
+        closed = {}
+        for level in slots.class_id.level_id:
+            closed[level.id] = Cal._algharb_closed_days(self.date_from, self.date_to, level)
         for day in days_between(self.date_from, self.date_to):
             year = Year.with_company(self.company_id)._current(day)
             if not year or not year.date_start <= day <= year.date_end:
                 continue
             for slot in slots.filtered(lambda s, y=year, d=day: s.year_id == y and s.weekday == str(d.weekday())):
+                if day in closed.get(slot.class_id.level_id.id, {}):
+                    continue  # holiday or school break: no lesson to cover
                 if self._hits_hours(slot.start, slot.end):
                     out.append((day, slot))
         return sorted(out, key=lambda x: (x[0], x[1].start))

@@ -2990,7 +2990,8 @@
       "exams": "Devoirs et examens",
       "massar": "Massar",
       "absences": "Absences des enseignants",
-      "life": "Vie scolaire"
+      "life": "Vie scolaire",
+      "calendar": "Calendrier"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3031,7 +3032,9 @@
       "incidentEmpty": "Décrivez les faits.",
       "exclusion": "Pour une exclusion, indiquez le premier jour et 1 à 30 jours.",
       "pickedBy": "Indiquez le nom de la personne qui récupère l'élève.",
-      "complaint": "Indiquez pourquoi l'élève est venu."
+      "complaint": "Indiquez pourquoi l'élève est venu.",
+      "calendarName": "Donnez un nom au congé ou à l'événement.",
+      "calendarDates": "Le dernier jour précède le premier."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3102,7 +3105,11 @@
       "incidentSaved": "Incident enregistré.",
       "exitSaved": "Sortie autorisée. La famille est prévenue.",
       "exitBack": "Retour enregistré.",
-      "visitSaved": "Passage enregistré. La famille est prévenue."
+      "visitSaved": "Passage enregistré. La famille est prévenue.",
+      "calendarSaved": "Calendrier enregistré.",
+      "calendarRemoved": "Retiré du calendrier.",
+      "calendarLoaded": "Jours fériés et vacances officiels ajoutés.",
+      "calendarUpToDate": "Le calendrier officiel était déjà chargé."
     },
     "fees": {
       "registration": "Inscription",
@@ -4235,6 +4242,41 @@
         "exits": "Vérifiez la CIN de la personne qui récupère l'élève. La famille est prévenue aussitôt.",
         "infirmary": "La famille est prévenue du passage et de la suite donnée."
       }
+    },
+    "calendar": {
+      "title": "Calendrier scolaire",
+      "intro": "Jours fériés, vacances, fermetures exceptionnelles et événements. Un jour sans école : pas d'appel, pas de cantine, pas de contrôle ni de devoir à rendre, et rien à remplacer pour un enseignant absent.",
+      "kinds": {
+        "public": "Jour férié",
+        "vacation": "Vacances scolaires",
+        "closure": "Fermeture exceptionnelle",
+        "event": "Événement"
+      },
+      "estimated": "Date à confirmer",
+      "upcoming": "Congés et événements à venir",
+      "name": "Nom",
+      "kind": "Type",
+      "from": "Premier jour",
+      "to": "Dernier jour",
+      "toHelp": "Laissez vide pour un seul jour.",
+      "levels": "Niveaux",
+      "levelsHelp": "Aucun coché : toute l'école.",
+      "note": "Note",
+      "estimatedHelp": "Date à confirmer (observation de la lune)",
+      "add": "Ajouter au calendrier",
+      "remove": "Supprimer",
+      "edit": "Modifier",
+      "loadOfficial": "Charger le calendrier officiel",
+      "officialTitle": "Calendrier officiel",
+      "officialHelp": "Ajoute les jours fériés du Maroc et les vacances fixées par l'arrêté du Ministère pour cette année. Les fêtes religieuses sont à confirmer : décalez-les d'un jour si l'observation de la lune diffère. Les jours déjà chargés sont conservés.",
+      "officialPartial": "Ajoute les jours fériés fixes du Maroc. Les vacances du Ministère pour cette année ne sont pas encore connues : ajoutez-les à la main.",
+      "addTitle": "Ajouter un congé ou un événement",
+      "addHelp": "Les familles sont prévenues sur leur téléphone d'une fermeture dans les deux semaines.",
+      "noYear": "Créez d'abord une année scolaire.",
+      "schoolDays": "Jours de classe (lundi au samedi)",
+      "daysOff": "Jours sans classe en semaine",
+      "none": "Rien dans le calendrier. Chargez le calendrier officiel pour commencer.",
+      "dayOff": "Pas d'école aujourd'hui : {name}."
     }
   },
   "parent": {

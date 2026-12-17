@@ -11,6 +11,7 @@ import { getParentDiary, getParentHome } from "@/lib/parent";
 import { DiaryWeek, HomeworkList, WeekNav } from "../../school/diary/panel";
 import { ExamList } from "../../school/exams/panel";
 import { str, type Search } from "../../school/common";
+import { UpcomingCalendar } from "../../school/calendar/common";
 import { load, parentSession } from "../common";
 
 export default async function ParentHomeworkPage({ searchParams }: { searchParams: Search }) {
@@ -73,6 +74,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
               </ul>
             </Card>
           )}
+          {(d.calendar?.length ?? 0) > 0 && <Card><UpcomingCalendar dict={dict} locale={locale} entries={d.calendar!} /></Card>}
           <Card>
             <h2 className="mb-3 font-semibold">{dict.school.exams.upcomingTitle}</h2>
             <ExamList dict={dict} locale={locale} exams={d.exams ?? []} empty={dict.school.exams.noneUpcoming} />
