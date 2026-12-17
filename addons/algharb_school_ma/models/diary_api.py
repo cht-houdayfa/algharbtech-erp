@@ -90,6 +90,9 @@ class AlgharbStudent(models.Model):
             raise UserError(self.env._("Write the homework due on that date."))
         if homework and not due:
             raise UserError(self.env._("Choose when the homework is due."))
+        off = due and self.env["algharb.school.calendar"]._algharb_closed_on(due, cls.level_id)
+        if off:
+            raise UserError(self.env._("No school on the due date (%s): choose a school day.", off))
         Diary = self.env["algharb.school.diary"].sudo()
         entry = Diary.search([("class_id", "=", cls.id), ("subject_id", "=", subject.id), ("date", "=", day)], limit=1)
         if not content and not homework:

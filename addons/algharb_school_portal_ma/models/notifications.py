@@ -207,3 +207,35 @@ class AlgharbSchoolInfirmary(models.Model):
                           name=name, complaint=complaint),
                 ), f"/parent/child/{v.student_id.id}", tag=f"visit-{v.id}", key=f"visit:{v.id}")
         return visits
+
+
+class AlgharbSchoolCalendar(models.Model):
+    """An unplanned closure in the coming two weeks reaches the families it concerns (the official holidays and
+    breaks loaded at the start of the year do not)."""
+    _inherit = "algharb.school.calendar"
+
+    NOTIFY_DAYS = 14
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        entries = super().create(vals_list)
+        if self.env.context.get("algharb_calendar_load"):
+            return entries
+        today = fields.Date.context_today(self)
+        Push = self.env["algharb.push"]
+        for entry in entries.filtered(lambda e: e.kind == "closure"
+                                      and today <= e.date_from <= fields.Date.add(today, days=self.NOTIFY_DAYS)):
+            domain = [("company_id", "=", entry.company_id.id), ("state", "=", "enrolled")]
+            if entry.level_ids:
+                domain.append(("class_id.level_id", "in", entry.level_ids.ids))
+            pupils = self.env["algharb.student"].sudo().search(domain)
+            users = pupils.guardian_id.user_ids
+            if not users:
+                continue
+            first, last = entry.date_from, entry.date_to
+            Push._send(users, lambda env, entry=entry, first=first, last=last: (
+                env._("No school: %s", entry.with_context(lang=env.lang).name),
+                env._("No lessons on %s.", format_date(env, first)) if first == last else
+                env._("No lessons from %(first)s to %(last)s.", first=format_date(env, first), last=format_date(env, last)),
+            ), "/parent/homework", tag=f"calendar-{entry.id}", key=f"calendar:{entry.id}")
+        return entries

@@ -76,6 +76,8 @@ class AlgharbSchoolParent(models.AbstractModel):
                         for c in self.env["algharb.school.cover"].sudo().search(
                             [("class_id", "=", cls.id), ("date", ">=", today), ("date", "<=", fields.Date.add(today, days=14))])]
             if cls else [],
+            # Holidays, school breaks, closures and events of the coming two months.
+            "calendar": Student._algharb_calendar_upcoming(cls.level_id, days=60, limit=8) if cls else [],
         }
 
     @api.model

@@ -285,6 +285,9 @@ class AlgharbStudent(models.Model):
         day = _date(self.env, date, self.env._("The date"), True)
         if day > fields.Date.context_today(self):
             raise UserError(self.env._("Meals are recorded on the day or after, not ahead."))
+        off = self.env["algharb.school.calendar"]._algharb_closed_on(day, self.env["algharb.school.level"])
+        if off and student_ids:
+            raise UserError(self.env._("No school on that day (%s): the canteen is closed.", off))
         pupils = self.search([("company_id", "=", self.env.company.id), ("canteen", "=", True),
                               ("id", "in", [int(i) for i in student_ids or []])])
         Meal = self.env["algharb.school.meal"]

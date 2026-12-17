@@ -171,6 +171,24 @@ class TestParentsDiaryMessages(TransactionCase):
         with self.assertRaises(UserError):
             P.algharb_parent_message_send("   ")
 
+    def test_calendar_for_the_family(self):
+        import json
+        from datetime import date, timedelta
+        S, P = self.Student, self.P
+        self.env["res.users"].with_user(P.env.user).algharb_push_subscribe("https://push.example.com/cal", {"p256dh": "x", "auth": "y"})
+        soon = date.today() + timedelta(days=3)
+        level = self.env["algharb.school.class"].browse(self.mine["id"]).level_id
+        other = self.env["algharb.school.class"].browse(self.other["id"]).level_id
+        S.algharb_school_calendar_save({"name": "Grève", "kind": "closure", "date_from": str(soon), "level_ids": [level.id]})
+        S.algharb_school_calendar_save({"name": "Sortie CE1", "kind": "closure", "date_from": str(soon), "level_ids": [other.id]})
+        S.algharb_school_calendar_save({"name": "Fête de fin d'année", "kind": "event", "date_from": str(soon + timedelta(days=5))})
+        names = [c["name"] for c in P.algharb_parent_diary(self.child["id"])["calendar"]]
+        self.assertEqual(names, ["Grève", "Fête de fin d'année"])  # not the other level's outing
+        payloads = [json.loads(p.payload) for p in self.env["mail.push"].sudo().search(
+            [("mail_push_device_id.endpoint", "=", "https://push.example.com/cal")])]
+        self.assertEqual(len(payloads), 1)  # the closure of the child's level only; events are not pushed
+        self.assertIn("Grève", payloads[0]["title"])
+
     def test_bus_and_canteen(self):
         S, P = self.Student, self.P
         bus = S.algharb_school_bus_save({"name": "Bus 2", "seats": 20, "driver": "Hamid", "driver_phone": "0661000000"})

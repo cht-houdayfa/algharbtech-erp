@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
+import type { Announcement, CalendarEntry, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -56,7 +56,7 @@ export const startCard = (locale: Locale, key: string, invoiceId: number, okUrl:
 
 export type ParentDiary = { id: number; name: string; class_name: string; week_start: string; week_end: string; today: string;
   entries: DiaryEntry[]; homework: DiaryEntry[]; exams?: Omit<Exam, "crowded">[];
-  changes?: { date: string; start: string; end: string; subject_name: string; state: CoverState }[] };
+  changes?: { date: string; start: string; end: string; subject_name: string; state: CoverState }[]; calendar?: CalendarEntry[] };
 export type ParentMessages = { school: string; announcements: Announcement[]; messages: FamilyMessage[]; children: { id: number; name: string }[] };
 
 export const getParentDiary = (locale: Locale, key: string, childId: number, week?: string) =>

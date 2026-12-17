@@ -100,6 +100,9 @@ class AlgharbStudent(models.Model):
         if not subject or subject.level_id != cls.level_id:
             raise UserError(self.env._("Choose a subject of this class's level."))
         day = _date(self.env, vals.get("date"), self.env._("The date"), required=True)
+        off = self.env["algharb.school.calendar"]._algharb_closed_on(day, cls.level_id)
+        if off:
+            raise UserError(self.env._("No school on that day (%s): choose another day for the test.", off))
         kind = vals.get("kind") or "test"
         if kind not in dict(KINDS):
             raise UserError(self.env._("Unknown kind of test."))

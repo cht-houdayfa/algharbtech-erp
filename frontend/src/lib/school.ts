@@ -158,6 +158,7 @@ export type Timetable = {
 export type TeacherHome = {
   teacher: Named; school: string; date: string; weekday: string; year: Year | null; closed: boolean; hours: number;
   today: (Lesson & { roll_taken: boolean })[]; lessons: Lesson[]; features?: { observations: boolean; competencies: boolean };
+  day_off?: string | false; upcoming?: CalendarEntry[];
   covers?: { date: string; start: string; end: string; class_id: number; class_name: string; subject_name: string; room_name: string; absent_name: string; note: string }[];
   classes: { id: number; name: string; level_name: string; pupils: number; main: boolean; roll_taken: boolean; subjects: { id: number; name: string; hours: number }[] }[];
 };
@@ -285,6 +286,7 @@ export type Dashboard = {
   obs_alerts?: ({ kind: "homework"; student_id: number; name: string; class_name: string; subject: string; count: number }
     | { kind: "unobserved"; student_id: number; name: string; class_name: string; since: string | null })[];
   absentees?: { id: number; name: string; class_name: string; absent: number; unjustified: number; late: number }[];
+  day_off?: string | false; upcoming?: CalendarEntry[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
 
@@ -334,3 +336,11 @@ export const getCompEvidence = (locale: Locale, key: string, classId: number, su
 
 export type SchoolFeatures = { observations: boolean; competencies: boolean; manager: boolean };
 export const getFeatures = (locale: Locale, key: string) => odoo<SchoolFeatures>(key, M, "algharb_school_features", {}, locale);
+
+export type CalendarKind = "public" | "vacation" | "closure" | "event";
+export type CalendarEntry = { id: number; name: string; kind: CalendarKind; date_from: string; date_to: string; closed: boolean;
+  estimated: boolean; note: string; official: boolean; level_ids: number[]; levels: string[] };
+export type SchoolCalendar = { year: Year | null; years: Year[]; entries: CalendarEntry[]; staff: boolean; kinds: CalendarKind[];
+  levels: Named[]; today: string; school_days?: number; days_off?: number; has_official?: boolean };
+export const getSchoolCalendar = (locale: Locale, key: string, yearId?: number) =>
+  odoo<SchoolCalendar>(key, M, "algharb_school_calendar", { year_id: yearId || false }, locale);
