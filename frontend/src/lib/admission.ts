@@ -9,7 +9,7 @@ import { currentDb, routeHeaders } from "./tenant";
 export type AdmissionState = "new" | "review" | "waitlist" | "accepted" | "refused" | "cancelled";
 export type AdmissionLevel = { id: number; name: string; cycle: string; tuition: number; registration: number; full: boolean };
 export type AdmissionInfo = {
-  school: string; open: boolean; year: { id: number; name: string; date_start: string } | null; levels: AdmissionLevel[];
+  school: string; company_id?: number; logo?: boolean; open: boolean; year: { id: number; name: string; date_start: string } | null; levels: AdmissionLevel[];
   note: string; currency: string; transport: boolean; canteen: boolean; transport_fee: number; canteen_fee: number;
 };
 export type ApplyResult = { ok: true; ref: string; token: string; state: AdmissionState; emailed: boolean } | { ok: false; error: string; message?: string };

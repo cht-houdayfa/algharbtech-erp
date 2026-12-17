@@ -173,6 +173,8 @@
   "login": {
     "title": "Connexion",
     "subtitle": "Utilisez votre compte Algharb ERP.",
+    "subtitleSchool": "Utilisez votre compte de l'école.",
+    "schoolTagline": "Espace de l'école",
     "login": "E-mail, numéro de mobile ou identifiant",
     "password": "Mot de passe",
     "submit": "Se connecter",
