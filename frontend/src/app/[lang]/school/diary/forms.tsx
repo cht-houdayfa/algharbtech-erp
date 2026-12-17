@@ -113,16 +113,11 @@ export function DiaryForm({ t, locale, classId, back, subjects, draft, editing, 
         {files.length > 0 && <DiaryFileList t={t} locale={locale} files={files} />}
         {room > 0 ? (
           <>
-            <div className="flex flex-wrap gap-2">
-              <label className="cursor-pointer rounded-lg bg-white px-3 py-1.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">
-                📎 {k.addFiles}
-                <input type="file" multiple accept={DIARY_FILE_ACCEPT} className="sr-only" onChange={(e) => { pick(e.target.files); e.target.value = ""; }} />
-              </label>
-              <label className="cursor-pointer rounded-lg bg-white px-3 py-1.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">
-                📷 {k.takePhoto}
-                <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => { pick(e.target.files); e.target.value = ""; }} />
-              </label>
-            </div>
+            {/* One button: on a phone the system itself offers the camera, the photo library or a file. */}
+            <label className="w-fit cursor-pointer rounded-lg bg-white px-3 py-1.5 text-sm font-semibold ring-1 ring-sand-200 focus-within:ring-2 focus-within:ring-brand-500 hover:bg-sand-100">
+              📎 {k.addFiles}
+              <input type="file" multiple accept={DIARY_FILE_ACCEPT} className="sr-only" onChange={(e) => { pick(e.target.files); e.target.value = ""; }} />
+            </label>
             <p className="text-xs text-ink-500">{k.filesHelp}</p>
           </>
         ) : <p className="text-xs text-ink-500">{k.fileProblems.tooMany.replace("{n}", String(DIARY_FILES_PER_ENTRY))}</p>}
