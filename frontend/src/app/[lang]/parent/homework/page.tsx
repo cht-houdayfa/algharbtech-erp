@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { ParentShell } from "@/components/parent-shell";
 import { Card } from "@/components/ui";
+import { formatDate } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { odooConfigured } from "@/lib/odoo";
@@ -56,6 +57,22 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
       )}
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="flex h-fit flex-col gap-4 lg:order-last">
+          {(d.changes?.length ?? 0) > 0 && (
+            <Card className="ring-warning-500/40">
+              <h2 className="mb-3 font-semibold">{dict.school.absences.changesTitle}</h2>
+              <ul className="flex flex-col divide-y divide-sand-100 text-sm">
+                {d.changes!.map((c, i) => (
+                  <li key={i} className="py-2">
+                    <p className="flex flex-wrap items-baseline justify-between gap-2">
+                      <bdi className="font-semibold">{c.subject_name}</bdi>
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${c.state === "cancelled" ? "bg-danger-100 text-danger-700" : "bg-sand-100"}`}>{dict.school.absences.familyStates[c.state]}</span>
+                    </p>
+                    <p className="text-xs text-ink-500"><bdi>{formatDate(c.date, locale)}</bdi> · <bdi dir="ltr">{c.start} – {c.end}</bdi></p>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
           <Card>
             <h2 className="mb-3 font-semibold">{dict.school.exams.upcomingTitle}</h2>
             <ExamList dict={dict} locale={locale} exams={d.exams ?? []} empty={dict.school.exams.noneUpcoming} />

@@ -2988,7 +2988,9 @@
       "observations": "En classe",
       "competencies": "Compétences",
       "exams": "Devoirs et examens",
-      "massar": "Massar"
+      "massar": "Massar",
+      "absences": "Absences des enseignants",
+      "life": "Vie scolaire"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3024,7 +3026,12 @@
       "code": "Donnez un code court à la compétence, ex. L1.",
       "examDuration": "La durée doit être entre 5 et 480 minutes.",
       "massarFile": "Choisissez le fichier Excel (.xlsx) exporté de Massar, 4 Mo au plus.",
-      "massarChoice": "Choisissez la colonne, le trimestre et la note."
+      "massarChoice": "Choisissez la colonne, le trimestre et la note.",
+      "substituteChoice": "Choisissez l'enseignant remplaçant.",
+      "incidentEmpty": "Décrivez les faits.",
+      "exclusion": "Pour une exclusion, indiquez le premier jour et 1 à 30 jours.",
+      "pickedBy": "Indiquez le nom de la personne qui récupère l'élève.",
+      "complaint": "Indiquez pourquoi l'élève est venu."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3085,7 +3092,17 @@
       "featureOff": "Désactivé. Les données sont conservées.",
       "examSaved": "Devoir enregistré. Les familles de la classe le voient sur leur page des devoirs.",
       "examCrowded": "Devoir enregistré, mais la classe a déjà plus de 2 devoirs ce jour-là : pensez à en déplacer un.",
-      "examRemoved": "Devoir supprimé."
+      "examRemoved": "Devoir supprimé.",
+      "absenceSaved": "Absence enregistrée. Décidez ci-dessous ce que devient chaque séance.",
+      "absenceRemoved": "Absence supprimée, avec les décisions sur ses séances.",
+      "coverSaved": "Enregistré. Le remplaçant est prévenu sur son téléphone.",
+      "coverCancelled": "Séance annulée. Les familles de la classe sont prévenues.",
+      "incidentReported": "Signalement transmis à la direction.",
+      "incidentDecided": "Décision enregistrée. La famille est prévenue si une mesure est prise.",
+      "incidentSaved": "Incident enregistré.",
+      "exitSaved": "Sortie autorisée. La famille est prévenue.",
+      "exitBack": "Retour enregistré.",
+      "visitSaved": "Passage enregistré. La famille est prévenue."
     },
     "fees": {
       "registration": "Inscription",
@@ -4046,6 +4063,178 @@
       "missing": "Élèves de la classe absents du fichier :",
       "noCode": "Élèves sans code Massar ici (ajoutez-le sur leur fiche) :",
       "unknown": "{n} élèves du fichier ne sont pas dans cette classe ici ; leurs cases sont restées telles quelles."
+    },
+    "absences": {
+      "title": "Absences des enseignants",
+      "intro": "Enregistrez l'absence d'un enseignant : les séances concernées sont tirées de l'emploi du temps. Pour chacune, choisissez un remplaçant libre, une étude surveillée, ou annulez-la et les familles sont prévenues.",
+      "teacher": "Enseignant",
+      "partial": "Une partie de la journée seulement",
+      "day": "Jour",
+      "from": "Du",
+      "to": "Au",
+      "toHelp": "Laissez vide pour un seul jour.",
+      "fromTime": "De",
+      "toTime": "À",
+      "reason": "Motif",
+      "reasons": {
+        "sick": "Maladie",
+        "training": "Formation",
+        "official": "Mission officielle",
+        "personal": "Congé personnel",
+        "other": "Autre"
+      },
+      "note": "Note",
+      "justified": "Justifiée (certificat ou autorisation remis)",
+      "justifiedShort": "justifiée",
+      "add": "Enregistrer l'absence",
+      "remove": "Supprimer cette absence",
+      "addTitle": "Enregistrer une absence",
+      "addHelp": "Vous choisissez ensuite ce que devient chaque séance.",
+      "editTitle": "Modifier l'absence",
+      "noTeachers": "Ajoutez d'abord les enseignants.",
+      "none": "Aucune absence d'enseignant ce mois-ci.",
+      "toDecide": "{n} séances manquées de la semaine à venir attendent encore une décision.",
+      "reportLink": "Rapport du mois",
+      "noLesson": "Aucune séance de l'emploi du temps pendant cette absence.",
+      "openN": "{n} à décider",
+      "coveredN": "{n} remplacées",
+      "studyN": "{n} en étude",
+      "cancelledN": "{n} annulées",
+      "back": "← Absences des enseignants",
+      "lessonsTitle": "Séances manquées",
+      "lessonsHelp": "Seuls les enseignants libres à cette heure sont proposés : d'abord ceux qui enseignent la matière, puis ceux qui connaissent la classe, puis ceux qui ont le moins remplacé ce mois-ci.",
+      "decision": "Décision",
+      "undecided": "À décider",
+      "states": {
+        "covered": "Remplaçant",
+        "study": "Étude surveillée",
+        "cancelled": "Annulée"
+      },
+      "familyStates": {
+        "covered": "Enseignant remplaçant",
+        "study": "Étude surveillée",
+        "cancelled": "Annulé"
+      },
+      "changesTitle": "Changements de cours",
+      "coveredBy": "Remplacé par {name}",
+      "substitute": "Remplaçant",
+      "noneFree": "Aucun enseignant n'est libre à cette heure.",
+      "sameSubject": "enseigne la matière",
+      "sameClass": "connaît la classe",
+      "coversMonth": "{n} remplacements ce mois",
+      "reportTitle": "Absences et remplacements du mois",
+      "reportIntro": "Par enseignant : jours d'absence, heures manquées et ce qu'elles sont devenues, et heures de remplacement assurées (à payer en heures supplémentaires).",
+      "cols": {
+        "days": "Jours d'absence",
+        "missed": "Heures manquées",
+        "covered": "Remplacées",
+        "study": "Étude",
+        "cancelled": "Annulées",
+        "open": "Sans décision",
+        "given": "Remplacements assurés"
+      }
+    },
+    "life": {
+      "title": "Vie scolaire",
+      "intro": "Signalements et décisions disciplinaires, autorisations de sortie et passages à l'infirmerie. Les familles sont prévenues des décisions, sorties et passages sur leur téléphone.",
+      "tabs": {
+        "discipline": "Discipline",
+        "exits": "Sorties",
+        "infirmary": "Infirmerie"
+      },
+      "pupil": "Élève",
+      "kind": "Type",
+      "kinds": {
+        "behaviour": "Comportement perturbateur",
+        "disrespect": "Manque de respect",
+        "violence": "Violence ou bagarre",
+        "cheating": "Triche",
+        "phone": "Téléphone en classe",
+        "damage": "Dégradation",
+        "uniform": "Tenue",
+        "other": "Autre"
+      },
+      "date": "Date",
+      "description": "Faits",
+      "descriptionHelp": "Les faits seulement : quand, où, ce qui a été dit ou fait.",
+      "report": "Envoyer le signalement",
+      "decision": "Décision",
+      "states": {
+        "reported": "En attente de décision",
+        "decided": "Mesure prise",
+        "dismissed": "Sans suite"
+      },
+      "measure": "Mesure",
+      "measures": {
+        "note": "Mot à la famille",
+        "warning": "Avertissement",
+        "formal_warning": "Avertissement écrit",
+        "reprimand": "Blâme",
+        "exclusion": "Exclusion temporaire",
+        "council": "Conseil de discipline"
+      },
+      "exclusionFrom": "Exclusion à partir du",
+      "exclusionDays": "Jours de classe",
+      "exclusionText": "{n} jours à partir du",
+      "decisionNote": "Note pour la famille",
+      "reason": "Motif",
+      "reasons": {
+        "medical": "Malade ou médical",
+        "family": "Raison familiale",
+        "appointment": "Rendez-vous",
+        "other": "Autre"
+      },
+      "outAt": "Heure de sortie",
+      "nowHelp": "Laissez vide pour maintenant.",
+      "pickedBy": "Récupéré par",
+      "relation": "Lien",
+      "relations": {
+        "father": "Père",
+        "mother": "Mère",
+        "guardian": "Tuteur",
+        "relative": "Proche",
+        "other": "Autre (autorisé)"
+      },
+      "idNumber": "N° de CIN",
+      "note": "Note",
+      "allowExit": "Autoriser la sortie",
+      "markBack": "De retour",
+      "complaint": "Motif de la visite",
+      "at": "Heure",
+      "action": "Suite donnée",
+      "actions": {
+        "returned": "Retour en classe",
+        "rest": "Repos à l'infirmerie",
+        "parents_called": "Parents appelés",
+        "sent_home": "Renvoyé à la maison",
+        "emergency": "Urgences"
+      },
+      "careNote": "Note de soins (interne)",
+      "careNoteHelp": "Non visible par la famille.",
+      "saveVisit": "Enregistrer le passage",
+      "withPerson": "Avec {name}",
+      "backAt": "retour à",
+      "onlyPupil": "Seulement {name}",
+      "allPupils": "Tous les élèves",
+      "repeatTitle": "Élèves avec {n} signalements ou plus en {days} jours",
+      "pendingTitle": "En attente de décision",
+      "pendingHelp": "Signalements des enseignants et du personnel. La famille n'est prévenue qu'une fois la mesure décidée.",
+      "noPending": "Rien en attente.",
+      "recentIncidents": "Décisions",
+      "none": "Rien pour l'instant.",
+      "changeDecision": "Modifier la décision",
+      "recentExits": "Sorties",
+      "recentVisits": "Passages",
+      "formTitles": {
+        "discipline": "Signaler un incident",
+        "exits": "Autorisation de sortie",
+        "infirmary": "Passage à l'infirmerie"
+      },
+      "formHelps": {
+        "discipline": "Enregistré en attente de décision.",
+        "exits": "Vérifiez la CIN de la personne qui récupère l'élève. La famille est prévenue aussitôt.",
+        "infirmary": "La famille est prévenue du passage et de la suite donnée."
+      }
     }
   },
   "parent": {
@@ -4124,6 +4313,10 @@
         "2": "En cours d'acquisition",
         "3": "Maîtrisé"
       }
+    },
+    "life": {
+      "title": "Vie scolaire",
+      "intro": "Décisions disciplinaires, sorties anticipées et passages à l'infirmerie cette année."
     }
   },
   "teacher": {
@@ -4134,7 +4327,8 @@
       "diary": "Cahier de textes",
       "announcements": "Annonces",
       "exams": "Devoirs",
-      "massar": "Massar"
+      "massar": "Massar",
+      "report": "Signaler"
     },
     "noAccess": "Cet espace est réservé aux enseignants de l'école. Demandez à l'école de vous inviter.",
     "hello": "Bonjour {name}",
@@ -4235,7 +4429,12 @@
       "masteryKey": "Compétences : maîtrisées / en cours / non maîtrisées (sur la grille)."
     },
     "featureOff": "L'école a désactivé cette fonctionnalité.",
-    "examsIntro": "Planifiez les devoirs de vos classes. Les familles les voient à l'avance avec ce qu'il faut réviser."
+    "examsIntro": "Planifiez les devoirs de vos classes. Les familles les voient à l'avance avec ce qu'il faut réviser.",
+    "coversTitle": "Séances que vous remplacez",
+    "coversToday": "Aujourd'hui",
+    "coversFor": "Pour {name}",
+    "reportIntro": "Signalez à la vie scolaire ce qui s'est passé en classe. La direction décide de la suite ; la famille ne voit que la décision.",
+    "myReports": "Mes signalements (60 jours)"
   },
   "admission": {
     "title": "Pré-inscription",

@@ -68,6 +68,24 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           </ul>
         )}
       </Card>
+      {(h.covers?.length ?? 0) > 0 && (
+        <Card className="ring-accent-500/40">
+          <h2 className="mb-3 font-semibold">{t.coversTitle}</h2>
+          <ul className="divide-y divide-sand-100">
+            {h.covers!.map((c, i) => (
+              <li key={i} className="flex flex-wrap items-center gap-3 py-3">
+                <span className="w-40 text-sm text-ink-500">
+                  {c.date === h.date ? t.coversToday : <bdi>{formatDate(c.date, locale)}</bdi>} · <bdi dir="ltr" className="tabular-nums">{c.start} – {c.end}</bdi>
+                </span>
+                <div className="min-w-40 flex-1">
+                  <p className="font-semibold">{c.subject_name} · <bdi>{c.class_name}</bdi></p>
+                  <p className="text-xs text-ink-500">{t.coversFor.replace("{name}", c.absent_name)}{c.room_name && <> · <bdi>{c.room_name}</bdi></>}{c.note && <> · <bdi>{c.note}</bdi></>}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       <div>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-semibold">{t.classes}</h2>

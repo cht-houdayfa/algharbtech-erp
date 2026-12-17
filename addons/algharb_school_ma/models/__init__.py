@@ -28,3 +28,7 @@ from . import competency
 from . import competency_api
 from . import exam
 from . import exam_api
+from . import cover
+from . import cover_api
+from . import conduct
+from . import conduct_api

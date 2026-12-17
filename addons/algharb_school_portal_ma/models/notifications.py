@@ -4,6 +4,7 @@ from odoo import api, fields, models
 from odoo.tools import format_date
 
 from odoo.addons.algharb_school_ma.lib import geo
+from odoo.addons.algharb_school_ma.lib.school import format_time
 
 _logger = logging.getLogger(__name__)
 
@@ -102,3 +103,107 @@ class AlgharbSchoolExam(models.Model):
                     env._("%(names)s: %(subject)s test on %(date)s.", names=names, subject=subject, date=format_date(env, day)),
                 ), "/parent/homework", tag=f"exam-{exam.id}", key=f"exam:{exam.id}:{guardian.id}")
         return exams
+
+
+class AlgharbSchoolCover(models.Model):
+    """A lesson cancelled because its teacher is away reaches the families of the class; a teacher asked to cover a
+    lesson is told on their phone."""
+    _inherit = "algharb.school.cover"
+
+    NOTIFY_DAYS = 14
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        covers = super().create(vals_list)
+        covers._algharb_notify()
+        return covers
+
+    def write(self, vals):
+        res = super().write(vals)
+        if "state" in vals or "substitute_id" in vals:
+            self._algharb_notify()
+        return res
+
+    def _algharb_notify(self):
+        Push = self.env["algharb.push"]
+        today = fields.Date.context_today(self)
+        for cover in self.filtered(lambda c: today <= c.date <= fields.Date.add(today, days=self.NOTIFY_DAYS)):
+            subject, day, start = cover.subject_id.name, cover.date, format_time(cover.start)
+            if cover.state == "cancelled":
+                pupils = self.env["algharb.student"].sudo().search(
+                    [("class_id", "=", cover.class_id.id), ("state", "=", "enrolled")])
+                for guardian, kids in pupils.grouped("guardian_id").items():
+                    if not guardian.user_ids:
+                        continue
+                    names = ", ".join(kids.mapped("name"))
+                    Push._send(guardian.user_ids, lambda env, subject=subject, day=day, start=start, names=names: (
+                        env._("Lesson cancelled: %s", subject),
+                        env._("%(names)s: no %(subject)s lesson on %(date)s at %(time)s, the teacher is away.",
+                              names=names, subject=subject, date=format_date(env, day), time=start),
+                    ), "/parent/homework", tag=f"cover-{cover.id}", key=f"cover:{cover.id}:cancelled:{guardian.id}")
+            elif cover.state == "covered" and cover.substitute_id.user_id:
+                cls = cover.class_id.name
+                Push._send(cover.substitute_id.user_id, lambda env, subject=subject, day=day, start=start, cls=cls: (
+                    env._("Lesson to cover: %s", cls),
+                    env._("You cover %(subject)s with %(cls)s on %(date)s at %(time)s.", subject=subject, cls=cls,
+                          date=format_date(env, day), time=start),
+                ), "/teacher", tag=f"cover-{cover.id}",
+                    key=f"cover:{cover.id}:covered:{cover.substitute_id.id}")
+
+
+def _guardian_users(student):
+    return student.guardian_id.user_ids if student.guardian_id else student.env["res.users"]
+
+
+class AlgharbSchoolIncident(models.Model):
+    """The family is told when the office decides a measure (not when a teacher only reports)."""
+    _inherit = "algharb.school.incident"
+
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get("state") == "decided":
+            for incident in self:
+                users = _guardian_users(incident.student_id)
+                if users:
+                    name = incident.student_id.name
+                    self.env["algharb.push"]._send(users, lambda env, name=name: (
+                        env._("School life: %s", name),
+                        env._("The school has written to you about %s's behaviour. Open the child's page for details.", name),
+                    ), f"/parent/child/{incident.student_id.id}", tag=f"incident-{incident.id}",
+                        key=f"incident:{incident.id}:{incident.measure}")
+        return res
+
+
+class AlgharbSchoolExit(models.Model):
+    _inherit = "algharb.school.exit"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        exits = super().create(vals_list)
+        for e in exits:
+            users = _guardian_users(e.student_id)
+            if users:
+                name, picked = e.student_id.name, e.picked_by
+                self.env["algharb.push"]._send(users, lambda env, name=name, picked=picked: (
+                    env._("%s left school", name),
+                    env._("%(name)s left school with %(picked)s.", name=name, picked=picked),
+                ), f"/parent/child/{e.student_id.id}", tag=f"exit-{e.id}", key=f"exit:{e.id}")
+        return exits
+
+
+class AlgharbSchoolInfirmary(models.Model):
+    _inherit = "algharb.school.infirmary"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        visits = super().create(vals_list)
+        for v in visits:
+            users = _guardian_users(v.student_id)
+            if users:
+                name, complaint = v.student_id.name, v.complaint
+                self.env["algharb.push"]._send(users, lambda env, name=name, complaint=complaint: (
+                    env._("Infirmary: %s", name),
+                    env._("%(name)s was seen at the infirmary (%(complaint)s). Open the child's page for details.",
+                          name=name, complaint=complaint),
+                ), f"/parent/child/{v.student_id.id}", tag=f"visit-{v.id}", key=f"visit:{v.id}")
+        return visits

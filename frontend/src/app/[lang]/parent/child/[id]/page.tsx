@@ -8,6 +8,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getChild, getParentObservations, type ParentObservations } from "@/lib/parent";
+import { ExitLine, IncidentLine, VisitLine } from "../../../school/life/lists";
 import { load, parentSession, termTone } from "../../common";
 
 type Params = Promise<{ id: string }>;
@@ -146,6 +147,22 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
         </Card>
       </div>
       {obs && <InClass t={t.inClass} locale={locale} obs={obs} />}
+      {c.life && (c.life.incidents.length + c.life.exits.length + c.life.visits.length) > 0 && (
+        <Card className="mt-6">
+          <h2 className="font-semibold">{t.life.title}</h2>
+          <p className="mb-4 mt-1 text-xs text-ink-500">{t.life.intro}</p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {([["discipline", c.life.incidents.map((i) => <li key={i.id} className="py-2"><IncidentLine dict={dict} locale={locale} i={i} showPupil={false} /></li>)],
+              ["exits", c.life.exits.map((e) => <li key={e.id} className="py-2"><ExitLine dict={dict} locale={locale} e={e} showPupil={false} /></li>)],
+              ["infirmary", c.life.visits.map((v) => <li key={v.id} className="py-2"><VisitLine dict={dict} locale={locale} v={v} showPupil={false} /></li>)]] as const).map(([tab, rows]) => (
+              <div key={tab}>
+                <h3 className="mb-2 text-sm font-semibold">{dict.school.life.tabs[tab]}</h3>
+                {rows.length === 0 ? <p className="text-sm text-ink-500">—</p> : <ul className="divide-y divide-sand-100 text-sm">{rows}</ul>}
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
     </>
   );
 }

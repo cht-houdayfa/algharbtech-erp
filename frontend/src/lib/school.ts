@@ -158,6 +158,7 @@ export type Timetable = {
 export type TeacherHome = {
   teacher: Named; school: string; date: string; weekday: string; year: Year | null; closed: boolean; hours: number;
   today: (Lesson & { roll_taken: boolean })[]; lessons: Lesson[]; features?: { observations: boolean; competencies: boolean };
+  covers?: { date: string; start: string; end: string; class_id: number; class_name: string; subject_name: string; room_name: string; absent_name: string; note: string }[];
   classes: { id: number; name: string; level_name: string; pupils: number; main: boolean; roll_taken: boolean; subjects: { id: number; name: string; hours: number }[] }[];
 };
 
@@ -219,6 +220,45 @@ export type ExamCalendar = { date_from: string; date_to: string; exams: Exam[]; 
 /** Tests and exams between two dates (60 days from `from` by default): a teacher's classes, or the whole school. */
 export const getExams = (locale: Locale, key: string, from?: string, to?: string, classId?: number) =>
   odoo<ExamCalendar>(key, M, "algharb_school_exams", { date_from: from || false, date_to: to || false, class_id: classId || false }, locale);
+export type AbsenceReason = "sick" | "training" | "official" | "personal" | "other";
+export type CoverState = "covered" | "study" | "cancelled";
+export type TeacherAbsence = {
+  id: number; teacher_id: number; teacher_name: string; date_from: string; date_to: string; partial: boolean; start: string; end: string;
+  reason: AbsenceReason; justified: boolean; note: string; lessons: number; open: number; covered: number; study: number; cancelled: number;
+};
+export type Absences = { month: string; date_from: string; date_to: string; today: string; absences: TeacherAbsence[]; to_decide: number;
+  teachers: { id: number; name: string }[]; reasons: AbsenceReason[]; states: CoverState[] };
+export type CoverCandidate = { id: number; name: string; same_subject: boolean; same_class: boolean; covers: number };
+export type MissedLesson = { slot_id: number; date: string; weekday: string; start: string; end: string; class_id: number; class_name: string;
+  subject_name: string; room_name: string; cover: { state: CoverState; substitute_id: number | null; substitute_name: string; note: string } | null;
+  candidates: CoverCandidate[] };
+export type AbsenceDetail = { absence: TeacherAbsence; lessons: MissedLesson[]; states: CoverState[]; reasons: AbsenceReason[]; teachers: { id: number; name: string }[] };
+export type CoverReport = { month: string; date_from: string; date_to: string; rows: { teacher_id: number; teacher_name: string; days: number; missed: number;
+  covered: number; study: number; cancelled: number; open: number; given: number; given_count: number }[] };
+export const getAbsences = (locale: Locale, key: string, month?: string) => odoo<Absences>(key, M, "algharb_school_absences", { month: month || false }, locale);
+export const getAbsence = (locale: Locale, key: string, id: number) => odoo<AbsenceDetail>(key, M, "algharb_school_absence_detail", { absence_id: id }, locale);
+export const getCoverReport = (locale: Locale, key: string, month?: string) => odoo<CoverReport>(key, M, "algharb_school_cover_report", { month: month || false }, locale);
+export type IncidentKind = "behaviour" | "disrespect" | "violence" | "cheating" | "phone" | "damage" | "uniform" | "other";
+export type Measure = "note" | "warning" | "formal_warning" | "reprimand" | "exclusion" | "council";
+export type ExitReason = "medical" | "family" | "appointment" | "other";
+export type Relation = "father" | "mother" | "guardian" | "relative" | "other";
+export type CareAction = "returned" | "rest" | "parents_called" | "sent_home" | "emergency";
+export type Incident = { id: number; student_id: number; student_name: string; class_name: string; date: string; kind: IncidentKind;
+  description: string; reported_by: string; state: "reported" | "decided" | "dismissed"; measure: Measure | null; exclusion_from: string | null;
+  exclusion_days: number; decision_note: string; decided_by: string };
+export type PupilExit = { id: number; student_id: number; student_name: string; class_name: string; out_at: string; back_at: string | null;
+  reason: ExitReason; note: string; picked_by: string; relation: Relation; id_number: string; authorised_by: string };
+export type InfirmaryVisit = { id: number; student_id: number; student_name: string; class_name: string; at: string; complaint: string;
+  action: CareAction; care_note?: string; by?: string };
+export type LifePupil = { id: number; name: string; class_id: number; class_name: string; guardian_name: string };
+export type SchoolLife = { date_from: string; date_to: string; today: string; incidents: Incident[]; pending: Incident[]; exits: PupilExit[];
+  visits: InfirmaryVisit[]; repeat: { student_id: number; student_name: string; count: number }[]; repeat_min: number; repeat_days: number;
+  pupils: LifePupil[]; kinds: IncidentKind[]; measures: Measure[]; reasons: ExitReason[]; relations: Relation[]; actions: CareAction[] };
+export type TeacherIncidents = { pupils: LifePupil[]; kinds: IncidentKind[]; today: string; reports: Incident[] };
+export const getSchoolLife = (locale: Locale, key: string, q: { from?: string; to?: string; classId?: number; studentId?: number } = {}) =>
+  odoo<SchoolLife>(key, M, "algharb_school_life", { date_from: q.from || false, date_to: q.to || false, class_id: q.classId || false,
+    student_id: q.studentId || false }, locale);
+export const getTeacherIncidents = (locale: Locale, key: string) => odoo<TeacherIncidents>(key, M, "algharb_teacher_incidents", {}, locale);
 export const getAnnouncements = (locale: Locale, key: string) => odoo<Announcements>(key, M, "algharb_school_announcements", {}, locale);
 export const getInbox = (locale: Locale, key: string, search = "") => odoo<Inbox>(key, M, "algharb_school_inbox", { search: search || false }, locale);
 export const getConversation = (locale: Locale, key: string, partnerId: number) =>

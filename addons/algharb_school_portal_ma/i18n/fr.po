@@ -23,8 +23,34 @@ msgstr "%(family)s a écrit à l'école%(about)s :"
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(name)s left school with %(picked)s."
+msgstr "%(name)s a quitté l'école avec %(picked)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid ""
+"%(name)s was seen at the infirmary (%(complaint)s). Open the child's page "
+"for details."
+msgstr ""
+"%(name)s est passé à l'infirmerie (%(complaint)s). Ouvrez la page de "
+"l'enfant pour les détails."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "%(names)s: %(subject)s test on %(date)s."
 msgstr "%(names)s : devoir de %(subject)s le %(date)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid ""
+"%(names)s: no %(subject)s lesson on %(date)s at %(time)s, the teacher is "
+"away."
+msgstr ""
+"%(names)s : pas de cours de %(subject)s le %(date)s à %(time)s, l'enseignant"
+" est absent."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -37,6 +63,12 @@ msgstr ""
 "%(school)s vous ouvre son espace parents : l'assiduité, les notes et les "
 "bulletins de vos enfants, vos factures et reçus, et le paiement des frais de"
 " scolarité par carte."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%s left school"
+msgstr "%s a quitté l'école"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -152,8 +184,17 @@ msgid "Declined"
 msgstr "Refusé"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_incident
+msgid "Discipline Incident"
+msgstr "Incident de discipline"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exit__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_incident__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_infirmary__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__display_name
@@ -193,7 +234,11 @@ msgstr "Bonjour %(name)s,"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exit__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_incident__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_infirmary__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__id
@@ -203,6 +248,17 @@ msgstr "Bonjour %(name)s,"
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__id
 msgid "ID"
 msgstr "ID"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_infirmary
+msgid "Infirmary Visit"
+msgstr "Passage à l'infirmerie"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Infirmary: %s"
+msgstr "Infirmerie : %s"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -232,6 +288,23 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_cover
+msgid "Lesson Cover"
+msgstr "Remplacement de séance"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Lesson cancelled: %s"
+msgstr "Cours annulé : %s"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Lesson to cover: %s"
+msgstr "Séance à remplacer : %s"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__cmi_error
@@ -314,6 +387,11 @@ msgid "Pupil"
 msgstr "Élève"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_exit
+msgid "Pupil Exit Permit"
+msgstr "Autorisation de sortie"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_observation
 msgid "Pupil Observation"
 msgstr "Observation d'élève"
@@ -347,6 +425,12 @@ msgstr "Paiement des frais de scolarité par carte (CMI)"
 #: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_parent
 msgid "School Parents' Area"
 msgstr "Espace parents de l'école"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "School life: %s"
+msgstr "Vie scolaire : %s"
 
 #. module: algharb_school_portal_ma
 #: model:ir.actions.server,name:algharb_school_portal_ma.cron_observation_family_ir_actions_server
@@ -402,6 +486,16 @@ msgstr "L'espace parents est réservé aux familles."
 #: code:addons/algharb_school_portal_ma/models/parent_observations.py:0
 msgid "The school has turned this feature off."
 msgstr "L'école a désactivé cette fonctionnalité."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid ""
+"The school has written to you about %s's behaviour. Open the child's page "
+"for details."
+msgstr ""
+"L'école vous a écrit au sujet du comportement de %s. Ouvrez la page de "
+"l'enfant pour les détails."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -485,3 +579,9 @@ msgstr "En attente du CMI"
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "Write the message."
 msgstr "Écrivez le message."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "You cover %(subject)s with %(cls)s on %(date)s at %(time)s."
+msgstr "Vous remplacez %(subject)s avec %(cls)s le %(date)s à %(time)s."
