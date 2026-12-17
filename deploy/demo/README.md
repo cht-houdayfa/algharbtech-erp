@@ -44,3 +44,13 @@ erp.algharbtech.ma {
 	reverse_proxy algharb-demo-caddy:80
 }
 ```
+
+## نسخة المدارس فقط: demoatelfath.vscol.ma
+مسار `.github/workflows/deploy-school-demo.yml` ينشر على نفس الخادم نسخة ثانية خاصة بالمدارس باسم
+"مدرسة الفتح الخاصة" (القنيطرة 14000) وشعارها `seed/logo-alfath.png`:
+- مجلد مستقل `~/algharb-school` ومشروع Compose `algharb-school` بقاعدة بياناته وأسراره (`.env`) وأحجامه الخاصة.
+- `DEMO_EDITION=school`: وحدات التعليم وما تحتاجه فقط (الفوترة، التحصيل، الإعدادات، الدخول، الإشعارات)،
+  والواجهة تعرض قوائم المدرسة فقط وتفتح على لوحة قيادة المدير.
+- الوكيل يصل إليها باسم `algharb-school-caddy`، ويضيف `deploy.sh` كتلتها إلى Caddyfile الوكيل مرة واحدة.
+- الحسابات: salma@ وdirecteur@ وsecretariat@ والأستاذان والولي والطاقم كما في الجدول أعلاه (بدون comptable@ وventes@ وachats@).
+- النطاق قابل للتغيير بمتغير المستودع `SCHOOL_DEMO_DOMAIN`. يحتاج سجل DNS من نوع A نحو الخادم.
