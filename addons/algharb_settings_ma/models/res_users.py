@@ -20,7 +20,13 @@ ROLES = {
     "purchase": ["purchase.group_purchase_user", "account.group_account_invoice", "base.group_partner_manager"],
     "stock": ["stock.group_stock_user"],
     "hr": ["hr.group_hr_manager"],
+    # Private schools (algharb_school_ma). Teachers, bus crews and parents are not roles: each account is tied to
+    # its own record (classes, bus, children) and is invited from that screen.
+    "school_director": ["algharb_school_ma.group_school_manager"],
+    "school_secretary": ["algharb_school_ma.group_school_user"],
 }
+SCHOOL_TEACHER = "algharb_school_ma.group_school_teacher"
+SCHOOL_CREW = "algharb_school_ma.group_school_crew"
 
 
 class ResUsers(models.Model):
@@ -42,8 +48,27 @@ class ResUsers(models.Model):
         return out
 
     def _algharb_roles(self, role_groups):
+        """The user's roles, leaving out a role that another of them already includes (a director is a secretary too)."""
         self.ensure_one()
-        return [role for role, groups in role_groups.items() if groups[0] in self.all_group_ids]
+        held = [role for role, groups in role_groups.items() if groups[0] in self.all_group_ids]
+        return [role for role in held if not any(
+            other != role and role_groups[role][0] in role_groups[other][0].all_implied_ids for other in held)]
+
+    @api.model
+    def _algharb_school_accounts(self):
+        """Accounts managed from the school's own screens, counted for the users screen (None without the school)."""
+        teacher, crew = self.env.ref(SCHOOL_TEACHER, raise_if_not_found=False), self.env.ref(SCHOOL_CREW, raise_if_not_found=False)
+        if not teacher or "algharb.student" not in self.env:
+            return None
+        company = self.env.company
+
+        def mine(users):
+            return users.filtered(lambda u: u.active and company in u.company_ids)
+        guardians = self.env["algharb.student"].sudo().search([("company_id", "=", company.id)]).guardian_id
+        parents = mine(guardians.with_context(active_test=False).user_ids).filtered(
+            lambda u: u.share and not (crew and crew in u.all_group_ids))
+        return {"teachers": len(mine(teacher.sudo().all_user_ids)),
+                "crew": len(mine(crew.sudo().all_user_ids)) if crew else 0, "parents": len(parents)}
 
     @api.model
     def _algharb_staff_domain(self):
@@ -109,16 +134,18 @@ class ResUsers(models.Model):
     def algharb_users(self):
         self._algharb_check_admin()
         role_groups = self._algharb_role_groups()
+        teacher = self.env.ref(SCHOOL_TEACHER, raise_if_not_found=False)
         users = self.sudo().with_context(active_test=False).search(
             self._algharb_staff_domain() + [("company_ids", "in", self.env.company.id)], order="active desc, name")
         rows = [{
             "id": u.id, "name": u.name, "login": u.login, "email": u.email or "", "active": u.active,
             "roles": u._algharb_roles(role_groups), "me": u == self.env.user,
+            "teacher": bool(teacher and teacher in u.all_group_ids),
             "pending": not u.login_date, "last_login": u.login_date and u.login_date.isoformat() or False,
         } for u in users]
         info = self._algharb_subscription() if hasattr(self, "_algharb_subscription") else {"maxUsers": 0}
         return {"users": rows, "roles": list(role_groups), "max_users": info.get("maxUsers", 0),
-                "active_count": sum(1 for r in rows if r["active"])}
+                "active_count": sum(1 for r in rows if r["active"]), "school_accounts": self._algharb_school_accounts()}
 
     @api.model
     def algharb_invite_user(self, name, email, roles, lang="fr", link_base=""):
@@ -165,7 +192,9 @@ class ResUsers(models.Model):
         self._algharb_check_admin()
         user = self._algharb_get_staff(user_id)
         roles = list(dict.fromkeys(roles or []))
-        if not roles:
+        teacher = self.env.ref(SCHOOL_TEACHER, raise_if_not_found=False)
+        # A teacher keeps their account without any office role (the teachers' area).
+        if not roles and not (teacher and teacher in user.all_group_ids):
             raise UserError(self.env._("Choose at least one role."))
         if "admin" not in roles and user == self.env.user:
             raise UserError(self.env._("You cannot remove your own administrator role."))

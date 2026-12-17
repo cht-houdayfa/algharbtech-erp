@@ -1460,7 +1460,16 @@
       "newLink": "New invitation link",
       "deactivateConfirm": "Deactivate {name}? They will be signed out and can no longer sign in.",
       "full": "Your plan's user limit is reached.",
-      "changePlan": "Change plan"
+      "changePlan": "Change plan",
+      "school": {
+        "title": "Other school accounts",
+        "intro": "Teachers, bus crews and parents are invited from their own screens: each account is tied to its classes, bus or children.",
+        "teachers": "Teachers",
+        "crew": "Bus crews",
+        "parents": "Parents",
+        "teacher": "Teacher",
+        "manage": "Manage"
+      }
     },
     "roles": {
       "admin": "Administrator",
@@ -1468,7 +1477,9 @@
       "sales": "Sales",
       "purchase": "Purchasing",
       "stock": "Stock",
-      "hr": "HR and payroll"
+      "hr": "HR and payroll",
+      "school_director": "School director",
+      "school_secretary": "Secretariat"
     },
     "roleHelp": {
       "admin": "Everything, including settings and users",
@@ -1476,7 +1487,9 @@
       "sales": "Customers, quotations, orders and invoices",
       "purchase": "Suppliers, purchase orders and bills",
       "stock": "Products, stock and deliveries",
-      "hr": "Employees, payslips and declarations"
+      "hr": "Employees, payslips and declarations",
+      "school_director": "The whole school, including years, levels and fees",
+      "school_secretary": "Pupils and families, billing and payments, absences"
     }
   },
   "invite": {

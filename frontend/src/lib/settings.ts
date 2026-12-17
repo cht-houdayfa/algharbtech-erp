@@ -15,9 +15,14 @@ export type CompanySettings = {
 };
 export type UserRow = {
   id: number; name: string; login: string; email: string; active: boolean; roles: Role[];
-  me: boolean; pending: boolean; last_login: string | false;
+  me: boolean; pending: boolean; last_login: string | false; teacher?: boolean;
 };
-export type UsersData = { source: "odoo" | "demo"; users: UserRow[]; roles: Role[]; max_users: number; active_count: number };
+/** Accounts managed from the school's own screens (teachers, bus crews, parents); null without the school module. */
+export type SchoolAccounts = { teachers: number; crew: number; parents: number };
+export type UsersData = {
+  source: "odoo" | "demo"; users: UserRow[]; roles: Role[]; max_users: number; active_count: number;
+  school_accounts?: SchoolAccounts | null;
+};
 
 export async function getCompanySettings(locale: Locale, key: string | null): Promise<CompanySettings> {
   if (!odooConfigured() || !key) return DEMO_COMPANY;

@@ -93,7 +93,8 @@ export async function setRoles(_p: SettingsState, form: FormData): Promise<Setti
   const id = await userId(form);
   if (!ctx || !id) return { error: "Invalid request." };
   const roles = parseRoles(form.getAll("roles"), String(form.get("available") ?? "").split(","));
-  if (!roles.length) return { error: "invalid", invalid: ["roles"] };
+  // A teacher may keep no office role (Odoo checks it).
+  if (!roles.length && form.get("teacher") !== "1") return { error: "invalid", invalid: ["roles"] };
   const r = await call(ctx, "res.users", "algharb_set_roles", { user_id: id, roles });
   if ("error" in r) return { error: r.error };
   revalidatePath(`/${ctx.lang}/settings`);

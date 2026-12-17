@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Company settings and users",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.2.0",
     "summary": "Company profile, Moroccan identifiers, logo, users, roles and invitations for the Algharb frontend",
     "description": """
 Settings screen of the Algharb frontend, for the company's administrators:
@@ -9,7 +9,7 @@ Settings screen of the Algharb frontend, for the company's administrators:
   printed on invoices and declarations (ICE, IF, RC, TP, CNSS), plus the VAT and payroll declaration
   settings when those modules are installed.
 * Users: list, invite by email with simple roles (administrator, accountant, sales, purchasing,
-  stock, HR), change roles, deactivate and reactivate. Roles map to Odoo's own groups; the company always
+  stock, HR, school director, school secretary), change roles, deactivate and reactivate. Roles map to Odoo's own groups; the company always
   keeps at least one active administrator. The plan's user limit (algharb_saas_tenant_ma) still applies.
 * Invitations: a signed Odoo signup token (auth_signup) that the frontend turns into a link where the new
   user chooses a password. The link is shown to the administrator, to share by email or messaging, and
