@@ -159,13 +159,16 @@ export function InviteForm({ t, locale, available }: { t: T; locale: Locale; ava
   );
 }
 
-export function RolesForm({ t, locale, id, available, selected }: { t: T; locale: Locale; id: number; available: Role[]; selected: Role[] }) {
+export function RolesForm({ t, locale, id, available, selected, teacher = false }: {
+  t: T; locale: Locale; id: number; available: Role[]; selected: Role[]; teacher?: boolean;
+}) {
   const [state, action, pending] = useActionState<SettingsState, FormData>(setRoles, {});
   return (
     <form action={action} className="flex flex-col gap-2">
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="available" value={available.join(",")} />
+      {teacher && <input type="hidden" name="teacher" value="1" />}
       <RoleChecks t={t} available={available} selected={selected} />
       <div className="flex items-center gap-3">
         <Button variant="secondary" disabled={pending} className="px-3 py-1.5 text-xs">{pending ? t.working : t.users.saveRoles}</Button>

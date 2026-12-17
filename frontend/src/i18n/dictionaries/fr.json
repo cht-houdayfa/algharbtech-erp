@@ -1460,7 +1460,16 @@
       "newLink": "Nouveau lien d'invitation",
       "deactivateConfirm": "Désactiver {name} ? La personne sera déconnectée et ne pourra plus se connecter.",
       "full": "La limite d'utilisateurs de votre formule est atteinte.",
-      "changePlan": "Changer de formule"
+      "changePlan": "Changer de formule",
+      "school": {
+        "title": "Autres comptes de l'école",
+        "intro": "Enseignants, équipages et parents sont invités depuis leurs écrans : chaque compte est lié à ses classes, à son bus ou à ses enfants.",
+        "teachers": "Enseignants",
+        "crew": "Équipages de bus",
+        "parents": "Parents",
+        "teacher": "Enseignant",
+        "manage": "Gérer"
+      }
     },
     "roles": {
       "admin": "Administrateur",
@@ -1468,7 +1477,9 @@
       "sales": "Ventes",
       "purchase": "Achats",
       "stock": "Stock",
-      "hr": "RH et paie"
+      "hr": "RH et paie",
+      "school_director": "Directeur de l'école",
+      "school_secretary": "Secrétariat"
     },
     "roleHelp": {
       "admin": "Tout, y compris les paramètres et les utilisateurs",
@@ -1476,7 +1487,9 @@
       "sales": "Clients, devis, commandes et factures",
       "purchase": "Fournisseurs, commandes d'achat et factures fournisseurs",
       "stock": "Produits, stock et livraisons",
-      "hr": "Salariés, bulletins de paie et déclarations"
+      "hr": "Salariés, bulletins de paie et déclarations",
+      "school_director": "Toute l'école, y compris années, niveaux et frais",
+      "school_secretary": "Élèves et familles, facturation et paiements, absences"
     }
   },
   "invite": {
