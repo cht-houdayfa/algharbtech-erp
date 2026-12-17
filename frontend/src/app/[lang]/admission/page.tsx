@@ -22,7 +22,7 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const info = await getAdmissionInfo(locale);
   const money = (n: number) => formatMoney(n, info?.currency, locale);
   return (
-    <AdmissionShell dict={dict} locale={locale} school={info?.school ?? ""} path="/admission">
+    <AdmissionShell dict={dict} locale={locale} school={info?.school ?? ""} logo={!!info?.logo} path="/admission">
       <section className="rounded-card bg-white p-6 shadow-sm ring-1 ring-sand-200 sm:p-8">
         <h1 className="text-2xl font-bold">{t.title}</h1>
         {!info || !info.open || !info.year ? (
