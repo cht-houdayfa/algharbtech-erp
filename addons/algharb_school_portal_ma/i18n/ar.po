@@ -22,6 +22,12 @@ msgstr "كتبت %(family)s إلى المدرسة%(about)s:"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(names)s: %(subject)s test on %(date)s."
+msgstr "%(names)s: فرض %(subject)s يوم %(date)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/staff_api.py:0
 msgid ""
 "%(school)s opens its parents' area to you: your children's attendance, marks"
@@ -100,6 +106,11 @@ msgid "Class"
 msgstr "القسم"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_exam
+msgid "Class Test or Exam"
+msgstr "فرض أو امتحان"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model,name:algharb_school_portal_ma.model_res_company
 msgid "Companies"
 msgstr "الشركات"
@@ -139,6 +150,7 @@ msgstr "مرفوض"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__display_name
@@ -178,6 +190,7 @@ msgstr "مرحباً %(name)s،"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__id
@@ -350,6 +363,12 @@ msgstr "الحالة"
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__term
 msgid "Term"
 msgstr "الدورة"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Test planned: %s"
+msgstr "فرض مبرمج: %s"
 
 #. module: algharb_school_portal_ma
 #. odoo-python

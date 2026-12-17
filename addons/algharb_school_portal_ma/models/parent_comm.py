@@ -65,6 +65,10 @@ class AlgharbSchoolParent(models.AbstractModel):
             "week_end": _ds(end), "today": _ds(today),
             "entries": [Student._algharb_diary_row(e) for e in entries],
             "homework": [Student._algharb_diary_row(e) for e in homework],
+            # Tests and exams of the coming weeks, so the family can help revise.
+            "exams": [Student._algharb_exam_row(e) for e in self.env["algharb.school.exam"].sudo().search(
+                [("class_id", "=", cls.id), ("date", ">=", today), ("date", "<=", fields.Date.add(today, days=45))],
+                limit=40)] if cls else [],
         }
 
     @api.model

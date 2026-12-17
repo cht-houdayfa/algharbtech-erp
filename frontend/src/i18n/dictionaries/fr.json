@@ -2986,7 +2986,9 @@
       "canteen": "Cantine",
       "import": "Importer",
       "observations": "En classe",
-      "competencies": "Compétences"
+      "competencies": "Compétences",
+      "exams": "Devoirs et examens",
+      "massar": "Massar"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3019,7 +3021,10 @@
       "seats": "Le nombre de places doit être entre 1 et 120.",
       "pupilChoice": "Choisissez un élève.",
       "plan": "Choisissez une formule de cantine.",
-      "code": "Donnez un code court à la compétence, ex. L1."
+      "code": "Donnez un code court à la compétence, ex. L1.",
+      "examDuration": "La durée doit être entre 5 et 480 minutes.",
+      "massarFile": "Choisissez le fichier Excel (.xlsx) exporté de Massar, 4 Mo au plus.",
+      "massarChoice": "Choisissez la colonne, le trimestre et la note."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3077,7 +3082,10 @@
       "obsKind": "Type d'observation enregistré.",
       "competency": "Compétence enregistrée.",
       "featureOn": "Activé pour l'école.",
-      "featureOff": "Désactivé. Les données sont conservées."
+      "featureOff": "Désactivé. Les données sont conservées.",
+      "examSaved": "Devoir enregistré. Les familles de la classe le voient sur leur page des devoirs.",
+      "examCrowded": "Devoir enregistré, mais la classe a déjà plus de 2 devoirs ce jour-là : pensez à en déplacer un.",
+      "examRemoved": "Devoir supprimé."
     },
     "fees": {
       "registration": "Inscription",
@@ -3970,6 +3978,74 @@
       "off": "Désactivé : masqué pour les enseignants et les familles. Ce qui a déjà été saisi est conservé.",
       "turnOn": "Activer",
       "turnOff": "Désactiver"
+    },
+    "exams": {
+      "title": "Devoirs et examens",
+      "intro": "Le calendrier des devoirs surveillés et examens. Un jour avec plus de 2 devoirs pour une classe est signalé, et les familles sont prévenues quand un devoir est prévu dans les 30 jours.",
+      "classSubject": "Classe et matière",
+      "kind": "Type",
+      "kinds": {
+        "test": "Devoir surveillé",
+        "exam": "Examen",
+        "oral": "Interrogation orale"
+      },
+      "test": "Note",
+      "testHelp": "Laquelle des quatre notes du trimestre il donne.",
+      "testN": "Note {n}",
+      "date": "Jour",
+      "start": "Heure",
+      "duration": "Minutes",
+      "topics": "À réviser",
+      "topicsHelp": "Les familles et les élèves le voient.",
+      "add": "Planifier le devoir",
+      "remove": "Supprimer",
+      "edit": "Modifier",
+      "crowded": "Plus de 2 devoirs ce jour",
+      "minutes": "{n} min",
+      "termTest": "trimestre {term}, note {n}",
+      "earlier": "Avant",
+      "upcoming": "À venir",
+      "later": "Après",
+      "none": "Aucun devoir prévu sur cette période.",
+      "addTitle": "Planifier un devoir",
+      "editTitle": "Modifier le devoir",
+      "addHelp": "Vous serez prévenu si la classe a déjà plus de {n} devoirs ce jour-là.",
+      "noChoices": "Aucune classe ni matière cette année : configurez d'abord les classes et les enseignants.",
+      "cancelEdit": "Annuler",
+      "allClasses": "Toutes les classes",
+      "upcomingTitle": "Devoirs à venir",
+      "noneUpcoming": "Aucun devoir prévu pour le moment."
+    },
+    "massar": {
+      "title": "Notes vers Massar",
+      "intro": "Massar reprend le fichier de notes qu'il a exporté. Déposez ce fichier ici : les notes sont écrites en face du code Massar de chaque élève, sans toucher à la mise en page, puis vous réimportez le fichier dans Massar.",
+      "step1": "Dans Massar, exportez le fichier de notes de la classe (export Excel).",
+      "step2": "Déposez-le ici, choisissez la colonne de la note puis remplissez.",
+      "step3": "Téléchargez le fichier rempli et importez-le dans Massar sans le modifier.",
+      "file": "Fichier de notes exporté de Massar",
+      "fileHelp": "Fichier Excel (.xlsx), tel que Massar le donne.",
+      "read": "Lire le fichier",
+      "reread": "Relire",
+      "sheet": "Feuille",
+      "pupils": "{n} élèves",
+      "column": "Colonne de la note",
+      "columnHelp": "Telle que titrée dans le fichier Massar.",
+      "columnN": "Colonne {n}",
+      "filled": "{n} déjà remplies",
+      "term": "Trimestre",
+      "termN": "Trimestre {n}",
+      "scale": "Notes sur",
+      "scaleHelp": "Les notes sont gardées sur 20 ici ; au primaire elles vont à Massar sur 10.",
+      "scaleAuto": "Automatique (sur {n})",
+      "outOf": "Sur {n}",
+      "fill": "Remplir le fichier",
+      "written": "{n} notes écrites, sur {scale}.",
+      "download": "Télécharger",
+      "uploadBack": "Importez ce fichier dans Massar tel quel, puis vérifiez et validez les notes là-bas.",
+      "noMark": "Pas encore de note saisie ici (laissé vide) :",
+      "missing": "Élèves de la classe absents du fichier :",
+      "noCode": "Élèves sans code Massar ici (ajoutez-le sur leur fiche) :",
+      "unknown": "{n} élèves du fichier ne sont pas dans cette classe ici ; leurs cases sont restées telles quelles."
     }
   },
   "parent": {
@@ -4056,7 +4132,9 @@
       "today": "Aujourd'hui",
       "timetable": "Mon emploi du temps",
       "diary": "Cahier de textes",
-      "announcements": "Annonces"
+      "announcements": "Annonces",
+      "exams": "Devoirs",
+      "massar": "Massar"
     },
     "noAccess": "Cet espace est réservé aux enseignants de l'école. Demandez à l'école de vous inviter.",
     "hello": "Bonjour {name}",
@@ -4156,7 +4234,8 @@
       "mastery": "Compétences",
       "masteryKey": "Compétences : maîtrisées / en cours / non maîtrisées (sur la grille)."
     },
-    "featureOff": "L'école a désactivé cette fonctionnalité."
+    "featureOff": "L'école a désactivé cette fonctionnalité.",
+    "examsIntro": "Planifiez les devoirs de vos classes. Les familles les voient à l'avance avec ce qu'il faut réviser."
   },
   "admission": {
     "title": "Pré-inscription",

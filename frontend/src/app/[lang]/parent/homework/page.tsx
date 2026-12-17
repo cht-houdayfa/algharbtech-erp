@@ -8,6 +8,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { odooConfigured } from "@/lib/odoo";
 import { getParentDiary, getParentHome } from "@/lib/parent";
 import { DiaryWeek, HomeworkList, WeekNav } from "../../school/diary/panel";
+import { ExamList } from "../../school/exams/panel";
 import { str, type Search } from "../../school/common";
 import { load, parentSession } from "../common";
 
@@ -54,10 +55,16 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         </nav>
       )}
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="h-fit lg:order-last">
-          <h2 className="mb-3 font-semibold">{dict.school.diary.homeworkTitle}</h2>
-          <HomeworkList dict={dict} locale={locale} homework={d.homework} today={d.today} />
-        </Card>
+        <div className="flex h-fit flex-col gap-4 lg:order-last">
+          <Card>
+            <h2 className="mb-3 font-semibold">{dict.school.exams.upcomingTitle}</h2>
+            <ExamList dict={dict} locale={locale} exams={d.exams ?? []} empty={dict.school.exams.noneUpcoming} />
+          </Card>
+          <Card>
+            <h2 className="mb-3 font-semibold">{dict.school.diary.homeworkTitle}</h2>
+            <HomeworkList dict={dict} locale={locale} homework={d.homework} today={d.today} />
+          </Card>
+        </div>
         <div className="flex flex-col gap-4 lg:col-span-2">
           <WeekNav dict={dict} locale={locale} start={d.week_start} end={d.week_end} href={(w) => href(child.id, w)} />
           <DiaryWeek dict={dict} locale={locale} start={d.week_start} today={d.today} entries={d.entries} empty={dict.school.diary.noLesson} />

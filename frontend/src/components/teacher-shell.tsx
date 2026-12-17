@@ -10,11 +10,11 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { getSession } from "@/lib/session";
 import { CompanyName } from "./user-menu";
 
-const tabs = [["today", ""], ["timetable", "/timetable"], ["diary", "/diary"], ["announcements", "/announcements"]] as const;
+const tabs = [["today", ""], ["timetable", "/timetable"], ["diary", "/diary"], ["exams", "/exams"], ["massar", "/massar"], ["announcements", "/announcements"]] as const;
 
 /** The teachers' area: the school's name, two tabs, the language and sign-out. Works on a phone first. */
 export function TeacherShell({ locale, dict, active, path, children }: {
-  locale: Locale; dict: Dictionary; active: "today" | "timetable" | "diary" | "announcements" | "class"; path: string; children: ReactNode;
+  locale: Locale; dict: Dictionary; active: "today" | "timetable" | "diary" | "exams" | "massar" | "announcements" | "class"; path: string; children: ReactNode;
 }) {
   const t = dict.teacher;
   return (

@@ -26,3 +26,5 @@ from . import observation
 from . import observation_api
 from . import competency
 from . import competency_api
+from . import exam
+from . import exam_api
