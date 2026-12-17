@@ -19,3 +19,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_crew_app
     from . import test_exams
     from . import test_covers
+    from . import test_conduct

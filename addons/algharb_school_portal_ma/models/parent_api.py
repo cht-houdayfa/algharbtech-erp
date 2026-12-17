@@ -109,6 +109,7 @@ class AlgharbSchoolParent(models.AbstractModel):
             "absences": [{"date": _ds(a.date), "kind": a.kind, "justified": a.justified, "reason": a.reason or ""}
                          for a in absences.sorted("date", reverse=True)[:60]],
             **counts, "card": None,
+            "life": self._algharb_parent_life(child),
         }
         if term:
             card = child._algharb_report_card(term)
@@ -122,6 +123,28 @@ class AlgharbSchoolParent(models.AbstractModel):
                 "competencies": card.get("competencies", []),
             }
         return result
+
+    @api.model
+    def _algharb_parent_life(self, child):
+        """School life the family sees: decided discipline measures, exit permits and infirmary visits (without the
+        office's care note) of the school year."""
+        Student = self.env["algharb.student"].sudo()
+        since = child.class_id.year_id.date_start or fields.Date.subtract(fields.Date.context_today(self), days=365)
+        incidents = self.env["algharb.school.incident"].sudo().search(
+            [("student_id", "=", child.id), ("state", "=", "decided"), ("date", ">=", since)], limit=50)
+        exits = self.env["algharb.school.exit"].sudo().search([("student_id", "=", child.id), ("out_at", ">=", since)], limit=50)
+        visits = self.env["algharb.school.infirmary"].sudo().search([("student_id", "=", child.id), ("at", ">=", since)], limit=50)
+        rows = []
+        for i in incidents:
+            row = Student._algharb_incident_row(i)
+            rows.append({k: row[k] for k in ("id", "date", "kind", "description", "measure", "exclusion_from",
+                                             "exclusion_days", "decision_note")})
+        return {
+            "incidents": rows,
+            "exits": [{k: v for k, v in Student._algharb_exit_row(e).items()
+                       if k in ("id", "out_at", "back_at", "reason", "picked_by", "relation")} for e in exits],
+            "visits": [Student._algharb_visit_row(v, staff=False) for v in visits],
+        }
 
     @api.model
     def algharb_parent_account(self):

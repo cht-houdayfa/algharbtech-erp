@@ -2989,7 +2989,8 @@
       "competencies": "Competencies",
       "exams": "Tests and exams",
       "massar": "Massar",
-      "absences": "Teacher absences"
+      "absences": "Teacher absences",
+      "life": "School life"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3026,7 +3027,11 @@
       "examDuration": "The duration must be between 5 and 480 minutes.",
       "massarFile": "Choose the Excel file (.xlsx) exported from Massar, up to 4 MB.",
       "massarChoice": "Choose the column, the term and the mark.",
-      "substituteChoice": "Choose the substitute teacher."
+      "substituteChoice": "Choose the substitute teacher.",
+      "incidentEmpty": "Describe what happened.",
+      "exclusion": "For an exclusion, give the first day and 1 to 30 days.",
+      "pickedBy": "Give the name of the person taking the pupil.",
+      "complaint": "Write why the pupil came."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3091,7 +3096,13 @@
       "absenceSaved": "Absence saved. Decide below what happens to each lesson.",
       "absenceRemoved": "Absence removed, with the decisions on its lessons.",
       "coverSaved": "Saved. A substitute teacher is told on their phone.",
-      "coverCancelled": "Lesson cancelled. The families of the class are told."
+      "coverCancelled": "Lesson cancelled. The families of the class are told.",
+      "incidentReported": "Report sent to the office.",
+      "incidentDecided": "Decision saved. The family is told when a measure is taken.",
+      "incidentSaved": "Incident saved.",
+      "exitSaved": "Exit allowed. The family is told.",
+      "exitBack": "Return recorded.",
+      "visitSaved": "Visit saved. The family is told."
     },
     "fees": {
       "registration": "Registration",
@@ -4122,6 +4133,108 @@
         "open": "Undecided",
         "given": "Covers given"
       }
+    },
+    "life": {
+      "title": "School life",
+      "intro": "Discipline reports and decisions, early exit permits and visits to the school nurse. Families are told of decisions, exits and visits on their phone.",
+      "tabs": {
+        "discipline": "Discipline",
+        "exits": "Exit permits",
+        "infirmary": "Infirmary"
+      },
+      "pupil": "Pupil",
+      "kind": "What happened",
+      "kinds": {
+        "behaviour": "Disruptive behaviour",
+        "disrespect": "Disrespect",
+        "violence": "Violence or fighting",
+        "cheating": "Cheating",
+        "phone": "Phone in class",
+        "damage": "Damage to property",
+        "uniform": "Uniform or dress",
+        "other": "Other"
+      },
+      "date": "Date",
+      "description": "What happened",
+      "descriptionHelp": "Facts only: when, where, what was said or done.",
+      "report": "Send the report",
+      "decision": "Decision",
+      "states": {
+        "reported": "Waiting for a decision",
+        "decided": "Measure taken",
+        "dismissed": "No follow-up"
+      },
+      "measure": "Measure",
+      "measures": {
+        "note": "Note to the family",
+        "warning": "Warning",
+        "formal_warning": "Written warning",
+        "reprimand": "Reprimand",
+        "exclusion": "Temporary exclusion",
+        "council": "Discipline council"
+      },
+      "exclusionFrom": "Exclusion from",
+      "exclusionDays": "School days",
+      "exclusionText": "{n} days from",
+      "decisionNote": "Note for the family",
+      "reason": "Reason",
+      "reasons": {
+        "medical": "Sick or medical",
+        "family": "Family reason",
+        "appointment": "Appointment",
+        "other": "Other"
+      },
+      "outAt": "Leaving at",
+      "nowHelp": "Leave empty for now.",
+      "pickedBy": "Picked up by",
+      "relation": "Relation",
+      "relations": {
+        "father": "Father",
+        "mother": "Mother",
+        "guardian": "Guardian",
+        "relative": "Relative",
+        "other": "Other (authorised)"
+      },
+      "idNumber": "ID card number",
+      "note": "Note",
+      "allowExit": "Allow the exit",
+      "markBack": "Back at school",
+      "complaint": "Complaint",
+      "at": "Time",
+      "action": "Outcome",
+      "actions": {
+        "returned": "Back to class",
+        "rest": "Rested at the infirmary",
+        "parents_called": "Parents called",
+        "sent_home": "Sent home",
+        "emergency": "Emergency services"
+      },
+      "careNote": "Care note (office only)",
+      "careNoteHelp": "Not shown to the family.",
+      "saveVisit": "Save the visit",
+      "withPerson": "With {name}",
+      "backAt": "back at",
+      "onlyPupil": "Only {name}",
+      "allPupils": "All pupils",
+      "repeatTitle": "Pupils with {n} or more reports in {days} days",
+      "pendingTitle": "Waiting for a decision",
+      "pendingHelp": "Reports from teachers and staff. The family is told only once you decide on a measure.",
+      "noPending": "Nothing waiting.",
+      "recentIncidents": "Decisions",
+      "none": "Nothing yet.",
+      "changeDecision": "Change the decision",
+      "recentExits": "Exits",
+      "recentVisits": "Visits",
+      "formTitles": {
+        "discipline": "Report an incident",
+        "exits": "Early exit permit",
+        "infirmary": "Infirmary visit"
+      },
+      "formHelps": {
+        "discipline": "Recorded as waiting for a decision.",
+        "exits": "Check the ID of the person taking the pupil. The family is told at once.",
+        "infirmary": "The family is told of the visit and its outcome."
+      }
     }
   },
   "parent": {
@@ -4200,6 +4313,10 @@
         "2": "In progress",
         "3": "Mastered"
       }
+    },
+    "life": {
+      "title": "School life",
+      "intro": "Discipline decisions, early exits and visits to the school nurse this school year."
     }
   },
   "teacher": {
@@ -4210,7 +4327,8 @@
       "diary": "Class diary",
       "announcements": "Notices",
       "exams": "Tests",
-      "massar": "Massar"
+      "massar": "Massar",
+      "report": "Report"
     },
     "noAccess": "This area is for the school's teachers. Ask the school to invite you.",
     "hello": "Hello {name}",
@@ -4314,7 +4432,9 @@
     "examsIntro": "Plan the tests of your classes. Families see them in advance with what to revise.",
     "coversTitle": "Lessons you cover",
     "coversToday": "Today",
-    "coversFor": "For {name}"
+    "coversFor": "For {name}",
+    "reportIntro": "Tell the office what happened in your class. The office decides on any measure; the family sees only the decision.",
+    "myReports": "My reports (60 days)"
   },
   "admission": {
     "title": "Pre-registration",

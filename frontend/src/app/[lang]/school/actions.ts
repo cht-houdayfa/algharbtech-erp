@@ -1308,3 +1308,100 @@ export async function setCover(_prev: SchoolFormState, form: FormData): Promise<
   }
   redirect(`/${lang}/school/absences/${absence}?done=${values.state === "cancelled" ? "coverCancelled" : "coverSaved"}#l${slot}-${date}`);
 }
+
+const KINDS = ["behaviour", "disrespect", "violence", "cheating", "phone", "damage", "uniform", "other"];
+
+/** Reports an incident (a teacher for their own classes, or the office); the office decides the measure later. */
+export async function reportIncident(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { student: text(form, "student", 9), kind: text(form, "kind", 12), date: text(form, "date", 10), description: text(form, "description", 2000) };
+  if (!id(values.student)) return { error: "pupilChoice", values };
+  if (!KINDS.includes(values.kind) || !isDate(values.date)) return { error: "generic", values };
+  if (!values.description) return { error: "incidentEmpty", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_incident_report", { vals: { student_id: Number(values.student), kind: values.kind,
+      date: values.date || false, description: values.description } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/life", "incidentReported"));
+}
+
+/** The office's decision on an incident. */
+export async function decideIncident(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const incident = id(form.get("incident"));
+  if (!lang || !incident) return { error: "generic" };
+  const values = { state: text(form, "state", 10), measure: text(form, "measure", 16), exclusion_from: text(form, "exclusion_from", 10),
+    exclusion_days: text(form, "exclusion_days", 2), note: text(form, "note", 1000) };
+  if (!["decided", "dismissed", "reported"].includes(values.state) || !isDate(values.exclusion_from)) return { error: "generic", values };
+  if (values.state === "decided" && values.measure === "exclusion" && (!values.exclusion_from || !(Number(values.exclusion_days) >= 1))) {
+    return { error: "exclusion", values };
+  }
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_incident_decide", { incident_id: incident, state: values.state, measure: values.measure || false,
+      exclusion_from: values.exclusion_from || false, exclusion_days: Number(values.exclusion_days) || 0, note: values.note }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/life", values.state === "decided" ? "incidentDecided" : "incidentSaved"));
+}
+
+/** Lets a pupil leave school during the day. */
+export async function saveExit(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { student: text(form, "student", 9), reason: text(form, "reason", 12), relation: text(form, "relation", 10),
+    picked_by: text(form, "picked_by", 120), id_number: text(form, "id_number", 20), out_at: text(form, "out_at", 16), note: text(form, "note", 200) };
+  if (!id(values.student)) return { error: "pupilChoice", values };
+  if (!values.picked_by) return { error: "pickedBy", values };
+  if (values.out_at && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(values.out_at)) return { error: "date", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_exit_save", { vals: { student_id: Number(values.student), reason: values.reason, relation: values.relation,
+      picked_by: values.picked_by, id_number: values.id_number, out_at: values.out_at || false, note: values.note } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/life", "exitSaved"));
+}
+
+export async function exitBack(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const exit = id(form.get("exit"));
+  if (!lang || !exit) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_exit_back", { exit_id: exit }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/life", "exitBack"));
+}
+
+/** Records a visit to the infirmary. */
+export async function saveVisit(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { student: text(form, "student", 9), complaint: text(form, "complaint", 200), action: text(form, "action", 16),
+    at: text(form, "at", 16), care_note: text(form, "care_note", 2000) };
+  if (!id(values.student)) return { error: "pupilChoice", values };
+  if (!values.complaint) return { error: "complaint", values };
+  if (values.at && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(values.at)) return { error: "date", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_infirmary_save", { vals: { student_id: Number(values.student), complaint: values.complaint,
+      action: values.action, at: values.at || false, care_note: values.care_note } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/life", "visitSaved"));
+}

@@ -71,3 +71,6 @@ access_school_exam_user,algharb.school.exam user,model_algharb_school_exam,group
 access_school_exam_teacher,algharb.school.exam teacher,model_algharb_school_exam,group_school_teacher,1,0,0,0
 access_school_teacher_absence_user,algharb.school.teacher.absence user,model_algharb_school_teacher_absence,group_school_user,1,1,1,1
 access_school_cover_user,algharb.school.cover user,model_algharb_school_cover,group_school_user,1,1,1,1
+access_school_incident_user,algharb.school.incident user,model_algharb_school_incident,group_school_user,1,1,1,1
+access_school_exit_user,algharb.school.exit user,model_algharb_school_exit,group_school_user,1,1,1,1
+access_school_infirmary_user,algharb.school.infirmary user,model_algharb_school_infirmary,group_school_user,1,1,1,1

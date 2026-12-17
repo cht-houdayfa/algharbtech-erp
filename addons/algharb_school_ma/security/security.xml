@@ -190,6 +190,21 @@
         <field name="model_id" ref="model_algharb_school_cover"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_incident_company" model="ir.rule">
+        <field name="name">Discipline incidents: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_incident"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_exit_company" model="ir.rule">
+        <field name="name">Exit permits: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_exit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_infirmary_company" model="ir.rule">
+        <field name="name">Infirmary visits: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_infirmary"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_school_diary_company" model="ir.rule">
         <field name="name">Class diary: multi-company</field>
         <field name="model_id" ref="model_algharb_school_diary"/>
