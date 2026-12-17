@@ -28,6 +28,16 @@ msgstr "%(names)s : devoir de %(subject)s le %(date)s."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid ""
+"%(names)s: no %(subject)s lesson on %(date)s at %(time)s, the teacher is "
+"away."
+msgstr ""
+"%(names)s : pas de cours de %(subject)s le %(date)s à %(time)s, l'enseignant"
+" est absent."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/staff_api.py:0
 msgid ""
 "%(school)s opens its parents' area to you: your children's attendance, marks"
@@ -153,6 +163,7 @@ msgstr "Refusé"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__display_name
@@ -193,6 +204,7 @@ msgstr "Bonjour %(name)s,"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__id
@@ -232,6 +244,23 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_cover
+msgid "Lesson Cover"
+msgstr "Remplacement de séance"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Lesson cancelled: %s"
+msgstr "Cours annulé : %s"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Lesson to cover: %s"
+msgstr "Séance à remplacer : %s"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__cmi_error
@@ -485,3 +514,9 @@ msgstr "En attente du CMI"
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "Write the message."
 msgstr "Écrivez le message."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "You cover %(subject)s with %(cls)s on %(date)s at %(time)s."
+msgstr "Vous remplacez %(subject)s avec %(cls)s le %(date)s à %(time)s."

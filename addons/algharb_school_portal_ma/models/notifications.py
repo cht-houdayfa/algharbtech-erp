@@ -4,6 +4,7 @@ from odoo import api, fields, models
 from odoo.tools import format_date
 
 from odoo.addons.algharb_school_ma.lib import geo
+from odoo.addons.algharb_school_ma.lib.school import format_time
 
 _logger = logging.getLogger(__name__)
 
@@ -102,3 +103,49 @@ class AlgharbSchoolExam(models.Model):
                     env._("%(names)s: %(subject)s test on %(date)s.", names=names, subject=subject, date=format_date(env, day)),
                 ), "/parent/homework", tag=f"exam-{exam.id}", key=f"exam:{exam.id}:{guardian.id}")
         return exams
+
+
+class AlgharbSchoolCover(models.Model):
+    """A lesson cancelled because its teacher is away reaches the families of the class; a teacher asked to cover a
+    lesson is told on their phone."""
+    _inherit = "algharb.school.cover"
+
+    NOTIFY_DAYS = 14
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        covers = super().create(vals_list)
+        covers._algharb_notify()
+        return covers
+
+    def write(self, vals):
+        res = super().write(vals)
+        if "state" in vals or "substitute_id" in vals:
+            self._algharb_notify()
+        return res
+
+    def _algharb_notify(self):
+        Push = self.env["algharb.push"]
+        today = fields.Date.context_today(self)
+        for cover in self.filtered(lambda c: today <= c.date <= fields.Date.add(today, days=self.NOTIFY_DAYS)):
+            subject, day, start = cover.subject_id.name, cover.date, format_time(cover.start)
+            if cover.state == "cancelled":
+                pupils = self.env["algharb.student"].sudo().search(
+                    [("class_id", "=", cover.class_id.id), ("state", "=", "enrolled")])
+                for guardian, kids in pupils.grouped("guardian_id").items():
+                    if not guardian.user_ids:
+                        continue
+                    names = ", ".join(kids.mapped("name"))
+                    Push._send(guardian.user_ids, lambda env, subject=subject, day=day, start=start, names=names: (
+                        env._("Lesson cancelled: %s", subject),
+                        env._("%(names)s: no %(subject)s lesson on %(date)s at %(time)s, the teacher is away.",
+                              names=names, subject=subject, date=format_date(env, day), time=start),
+                    ), "/parent/homework", tag=f"cover-{cover.id}", key=f"cover:{cover.id}:cancelled:{guardian.id}")
+            elif cover.state == "covered" and cover.substitute_id.user_id:
+                cls = cover.class_id.name
+                Push._send(cover.substitute_id.user_id, lambda env, subject=subject, day=day, start=start, cls=cls: (
+                    env._("Lesson to cover: %s", cls),
+                    env._("You cover %(subject)s with %(cls)s on %(date)s at %(time)s.", subject=subject, cls=cls,
+                          date=format_date(env, day), time=start),
+                ), "/teacher", tag=f"cover-{cover.id}",
+                    key=f"cover:{cover.id}:covered:{cover.substitute_id.id}")

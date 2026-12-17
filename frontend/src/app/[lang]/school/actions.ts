@@ -1245,3 +1245,66 @@ export async function fillMassar(form: FormData): Promise<MassarResult> {
     return { error: message(e) };
   }
 }
+
+const REASONS = ["sick", "training", "official", "personal", "other"];
+
+/** Records or changes a teacher's absence, then opens it to decide what happens to the lessons it hits. */
+export async function saveAbsence(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { id: text(form, "id", 9), teacher: text(form, "teacher", 9), date_from: text(form, "date_from", 10), date_to: text(form, "date_to", 10),
+    partial: form.get("partial") === "1" ? "1" : "", start: text(form, "start", 5), end: text(form, "end", 5), reason: text(form, "reason", 10),
+    justified: form.get("justified") === "1" ? "1" : "", note: text(form, "note", 200) };
+  if (!id(values.teacher)) return { error: "teacherChoice", values };
+  if (!values.date_from || !isDate(values.date_from) || !isDate(values.date_to)) return { error: "date", values };
+  if (values.partial && (!/^\d{1,2}:\d{2}$/.test(values.start) || !/^\d{1,2}:\d{2}$/.test(values.end))) return { error: "time", values };
+  if (!REASONS.includes(values.reason)) return { error: "generic", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  let absence: number;
+  try {
+    const res = await odoo<{ absence: { id: number } }>(key, M, "algharb_school_absence_save", { vals: { id: id(values.id) || false,
+      teacher_id: Number(values.teacher), date_from: values.date_from, date_to: values.partial ? values.date_from : values.date_to || values.date_from,
+      partial: Boolean(values.partial), start: values.start || false, end: values.end || false, reason: values.reason,
+      justified: Boolean(values.justified), note: values.note } }, lang);
+    absence = res.absence.id;
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/absences/${absence}?done=absenceSaved`);
+}
+
+export async function deleteAbsence(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const absence = id(form.get("absence"));
+  if (!lang || !absence) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_absence_delete", { absence_id: absence }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/absences?done=absenceRemoved`);
+}
+
+/** Decides one missed lesson: a substitute, supervised study, cancelled (families told), or undecided again. */
+export async function setCover(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const absence = id(form.get("absence"));
+  const slot = id(form.get("slot"));
+  const date = text(form, "date", 10);
+  if (!lang || !absence || !slot || !date || !isDate(date)) return { error: "generic" };
+  const values = { state: text(form, "state", 10), substitute: text(form, "substitute", 9), note: text(form, "note", 200) };
+  if (values.state && !["covered", "study", "cancelled"].includes(values.state)) return { error: "generic", values };
+  if (values.state === "covered" && !id(values.substitute)) return { error: "substituteChoice", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_cover_set", { absence_id: absence, slot_id: slot, date, state: values.state || false,
+      substitute_id: values.state === "covered" ? Number(values.substitute) : false, note: values.note }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/absences/${absence}?done=${values.state === "cancelled" ? "coverCancelled" : "coverSaved"}#l${slot}-${date}`);
+}

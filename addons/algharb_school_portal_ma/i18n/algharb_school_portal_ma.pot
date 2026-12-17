@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 06:56+0000\n"
-"PO-Revision-Date: 2026-12-16 06:56+0000\n"
+"POT-Creation-Date: 2026-12-17 07:42+0000\n"
+"PO-Revision-Date: 2026-12-17 07:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -31,6 +31,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "%(names)s: %(subject)s test on %(date)s."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid ""
+"%(names)s: no %(subject)s lesson on %(date)s at %(time)s, the teacher is "
+"away."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -155,6 +163,7 @@ msgstr ""
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__display_name
@@ -195,6 +204,7 @@ msgstr ""
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_message__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__id
@@ -233,6 +243,23 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__write_date
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_cover
+msgid "Lesson Cover"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Lesson cancelled: %s"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Lesson to cover: %s"
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -483,4 +510,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "Write the message."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "You cover %(subject)s with %(cls)s on %(date)s at %(time)s."
 msgstr ""

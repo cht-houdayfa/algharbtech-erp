@@ -5,6 +5,7 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.algharb_school_ma.lib.school import format_time
 from odoo.addons.algharb_school_ma.models.diary_api import week_of
 
 
@@ -69,6 +70,12 @@ class AlgharbSchoolParent(models.AbstractModel):
             "exams": [Student._algharb_exam_row(e) for e in self.env["algharb.school.exam"].sudo().search(
                 [("class_id", "=", cls.id), ("date", ">=", today), ("date", "<=", fields.Date.add(today, days=45))],
                 limit=40)] if cls else [],
+            # Lessons of the coming two weeks changed because their teacher is away.
+            "changes": [{"date": _ds(c.date), "start": format_time(c.start), "end": format_time(c.end),
+                         "subject_name": c.subject_id.name, "state": c.state}
+                        for c in self.env["algharb.school.cover"].sudo().search(
+                            [("class_id", "=", cls.id), ("date", ">=", today), ("date", "<=", fields.Date.add(today, days=14))])]
+            if cls else [],
         }
 
     @api.model

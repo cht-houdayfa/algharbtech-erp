@@ -2988,7 +2988,8 @@
       "observations": "In class",
       "competencies": "Competencies",
       "exams": "Tests and exams",
-      "massar": "Massar"
+      "massar": "Massar",
+      "absences": "Teacher absences"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3024,7 +3025,8 @@
       "code": "Give the competency a short code, e.g. L1.",
       "examDuration": "The duration must be between 5 and 480 minutes.",
       "massarFile": "Choose the Excel file (.xlsx) exported from Massar, up to 4 MB.",
-      "massarChoice": "Choose the column, the term and the mark."
+      "massarChoice": "Choose the column, the term and the mark.",
+      "substituteChoice": "Choose the substitute teacher."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3085,7 +3087,11 @@
       "featureOff": "Turned off. The data is kept.",
       "examSaved": "Test saved. Families of the class see it on their homework page.",
       "examCrowded": "Test saved, but the class already has more than 2 tests that day: consider moving one.",
-      "examRemoved": "Test removed."
+      "examRemoved": "Test removed.",
+      "absenceSaved": "Absence saved. Decide below what happens to each lesson.",
+      "absenceRemoved": "Absence removed, with the decisions on its lessons.",
+      "coverSaved": "Saved. A substitute teacher is told on their phone.",
+      "coverCancelled": "Lesson cancelled. The families of the class are told."
     },
     "fees": {
       "registration": "Registration",
@@ -4046,6 +4052,76 @@
       "missing": "Pupils of the class not found in the file:",
       "noCode": "Pupils without a Massar code here (add it on their page):",
       "unknown": "{n} pupils of the file are not in this class here; their cells were left as they were."
+    },
+    "absences": {
+      "title": "Teacher absences",
+      "intro": "Record a teacher's absence: the lessons it hits are taken from the timetable. For each one, pick a free substitute, turn it into supervised study, or cancel it and the families are told.",
+      "teacher": "Teacher",
+      "partial": "Part of a day only",
+      "day": "Day",
+      "from": "From",
+      "to": "To",
+      "toHelp": "Leave empty for one day.",
+      "fromTime": "From",
+      "toTime": "To",
+      "reason": "Reason",
+      "reasons": {
+        "sick": "Sick leave",
+        "training": "Training",
+        "official": "Official duty",
+        "personal": "Personal leave",
+        "other": "Other"
+      },
+      "note": "Note",
+      "justified": "Justified (certificate or authorisation handed in)",
+      "justifiedShort": "justified",
+      "add": "Record the absence",
+      "remove": "Remove this absence",
+      "addTitle": "Record an absence",
+      "addHelp": "You then choose what happens to each lesson.",
+      "editTitle": "Change the absence",
+      "noTeachers": "Add the teachers first.",
+      "none": "No teacher absence this month.",
+      "toDecide": "{n} missed lessons in the coming week still need a decision.",
+      "reportLink": "Monthly report",
+      "noLesson": "No lesson in the timetable during this absence.",
+      "openN": "{n} to decide",
+      "coveredN": "{n} covered",
+      "studyN": "{n} supervised study",
+      "cancelledN": "{n} cancelled",
+      "back": "← Teacher absences",
+      "lessonsTitle": "Missed lessons",
+      "lessonsHelp": "Only teachers free at that time are offered: who teaches the subject first, then who knows the class, then who has covered least this month.",
+      "decision": "Decision",
+      "undecided": "To decide",
+      "states": {
+        "covered": "Substitute teacher",
+        "study": "Supervised study",
+        "cancelled": "Cancelled"
+      },
+      "familyStates": {
+        "covered": "Replacement teacher",
+        "study": "Supervised study",
+        "cancelled": "Cancelled"
+      },
+      "changesTitle": "Lesson changes",
+      "coveredBy": "Covered by {name}",
+      "substitute": "Substitute",
+      "noneFree": "No teacher is free at that time.",
+      "sameSubject": "teaches the subject",
+      "sameClass": "knows the class",
+      "coversMonth": "{n} covers this month",
+      "reportTitle": "Absences and covers of the month",
+      "reportIntro": "Per teacher: days away, hours missed and what became of them, and hours covered for colleagues (to pay as overtime).",
+      "cols": {
+        "days": "Days away",
+        "missed": "Hours missed",
+        "covered": "Covered",
+        "study": "Study",
+        "cancelled": "Cancelled",
+        "open": "Undecided",
+        "given": "Covers given"
+      }
     }
   },
   "parent": {
@@ -4235,7 +4311,10 @@
       "masteryKey": "Competencies: mastered / in progress / not mastered yet (out of the grid)."
     },
     "featureOff": "The school has turned this feature off.",
-    "examsIntro": "Plan the tests of your classes. Families see them in advance with what to revise."
+    "examsIntro": "Plan the tests of your classes. Families see them in advance with what to revise.",
+    "coversTitle": "Lessons you cover",
+    "coversToday": "Today",
+    "coversFor": "For {name}"
   },
   "admission": {
     "title": "Pre-registration",
