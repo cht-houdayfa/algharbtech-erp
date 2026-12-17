@@ -6,11 +6,12 @@ import { RollOutbox } from "./roll-outbox";
 import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { editionNav, editionQuick, type NavKey } from "@/lib/edition";
 
-const navItems = ["dashboard", "crm", "sales", "pos", "invoices", "collection", "purchases", "approvals", "inventory", "manufacturing", "projects", "school", "import", "accounting", "payroll", "subscription", "settings"] as const;
+const navItems = editionNav();
 // The phone's bottom bar: the most used screens, the rest under "More".
-const quick = [["dashboard", "🏠"], ["sales", "💼"], ["invoices", "🧾"], ["school", "🏫"]] as const;
-const hrefs: Partial<Record<(typeof navItems)[number], string>> = {
+const quick = editionQuick();
+const hrefs: Partial<Record<NavKey, string>> = {
   dashboard: "", crm: "/crm", invoices: "/invoices", collection: "/collection", sales: "/sales", pos: "/pos", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", manufacturing: "/manufacturing", projects: "/projects", school: "/school", import: "/import", accounting: "/bank", payroll: "/payroll", subscription: "/subscription", settings: "/settings",
 };
 
