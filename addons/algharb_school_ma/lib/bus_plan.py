@@ -70,3 +70,23 @@ def skip_deadline(day, departure, minutes, tz_name):
     else:
         local = datetime.combine(day + timedelta(days=1), time(0, 0), tzinfo=tz)
     return local.astimezone(timezone.utc).replace(tzinfo=None)
+
+
+CITY_KMH = 18.0  # a school bus's average speed in town, stops included
+
+
+def eta_minutes(now_min, planned_min=None, delay_min=0.0, calibrated=False, distance=None, speed_kmh=0.0):
+    """Minutes until the bus reaches a stop, or None when nothing tells it.
+    Once the bus has passed a stop of its trip (calibrated), the timetable moved by the delay seen there is used.
+    Before that, the distance at the bus's speed (a town average when slow or stopped), but not earlier than the
+    timetable (a bus waiting near the stop before its time is not "arriving"); with neither, the timetable as if on
+    time. Never below 0."""
+    by_time = None if planned_min is None else planned_min + ((delay_min or 0.0) if calibrated else 0.0) - now_min
+    by_distance = None if distance is None else distance / (max(speed_kmh or 0.0, CITY_KMH) * 1000 / 60)
+    if calibrated and by_time is not None:
+        value = by_time
+    elif by_distance is not None:
+        value = by_distance if by_time is None else max(by_distance, by_time)
+    else:
+        value = by_time
+    return None if value is None else max(0, int(round(value)))

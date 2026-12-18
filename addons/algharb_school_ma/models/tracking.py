@@ -149,17 +149,23 @@ class AlgharbSchoolRun(models.Model):
                 "start": format_time(trip.start) if trip.end > trip.start else "",
                 "end": format_time(trip.end) if trip.end > trip.start else "",
                 "run": run._algharb_row() if run else None, "stops": stops,
-                "pupils": [{"id": s.id, "name": s.name, "class_name": s.class_id.name or "",
-                            "stop_id": self._algharb_stop_of(s, trip.direction).id or None,
-                            "guardian_name": s.guardian_id.name or "", "guardian_phone": s.guardian_id.phone or "",
-                            "time": format_time(t) if (t := trip._pupil_time(s)) is not None else "",
-                            "skip": skips.get(s.id) or None,
-                            "mark": marks.get(s.id)} for s in riders.sorted("name")],
+                "pupils": [self._algharb_crew_pupil(trip, s, today, skips, marks) for s in riders.sorted("name")],
             })
         return {"school": bus.company_id.name, "date": fields.Date.to_string(today), "day_off": day_off or "",
                 "bus": {"id": bus.id, "name": bus.name, "plate": bus.plate or "", "driver": bus.driver or "",
                         "attendant": bus.attendant or ""},
                 "trips": trips}
+
+    @api.model
+    def _algharb_crew_pupil(self, trip, student, day, skips, marks):
+        stop, time = trip._algharb_day_stop(student, day)
+        change = student._algharb_ride_change(trip.direction, day)
+        return {"id": student.id, "name": student.name, "class_name": student.class_id.name or "",
+                "stop_id": stop.id or None, "guardian_name": student.guardian_id.name or "",
+                "guardian_phone": student.guardian_id.phone or "",
+                "time": format_time(time) if time is not None else "", "skip": skips.get(student.id) or None,
+                "changed": bool(change), "note": change.note or "" if change else "",
+                "mark": marks.get(student.id)}
 
     @api.model
     def _algharb_crew_start(self, bus, trip_id):

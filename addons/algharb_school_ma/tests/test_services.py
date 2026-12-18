@@ -201,3 +201,74 @@ class TestTransportAndCanteen(TransactionCase):
             self.assertEqual(S.algharb_school_ride_skip(a.id, str(today), "home", True), [])
         with self.assertRaises(UserError):
             S.algharb_school_ride_skip(a.id, "2001-01-01", "both")
+
+    def test_bus_day(self):
+        """One-day changes (seats of the day checked), the office's view of the day, the bus's delay and arrival time,
+        and a family's door placed from their phone."""
+        from datetime import timedelta
+        S, Student = self.S, self.env["algharb.student"]
+        Run = self.env["algharb.school.run"].sudo()
+        big = S.algharb_school_bus_save({"name": "Bus D1", "seats": 3})
+        small = S.algharb_school_bus_save({"name": "Bus D2", "seats": 1})
+        r1 = S.algharb_school_route_save({"name": "Agdal", "bus_id": big["id"], "stops": [
+            {"name": "Ibn Sina", "pickup": "07:10", "dropoff": "16:50"}, {"name": "Fal Ould Oumeir", "pickup": "07:25",
+                                                                          "dropoff": "17:05"}]})
+        r2 = S.algharb_school_route_save({"name": "Souissi", "bus_id": small["id"], "stops": [
+            {"name": "Mohammed VI", "pickup": "07:00", "dropoff": "17:00"}]})
+        self.env["algharb.school.trip"].search([]).write({"weekdays": "0123456"})  # whatever day the tests run
+        S.algharb_school_transport_assign(self.a["id"], r1["id"], r1["stops"][0]["id"])
+        S.algharb_school_transport_assign(self.b["id"], r2["id"], r2["stops"][0]["id"])
+        today = Run._algharb_today(self.env.company)
+        day = today + timedelta(days=2)
+        z = r2["stops"][0]["id"]
+        with self.assertRaises(UserError):  # Bus D2 has one seat, taken that day
+            S.algharb_school_ride_change_save(self.a["id"], str(day), "home", r2["id"], z, "Chez sa grand-mère")
+        S.algharb_school_bus_save({**small, "seats": 2})
+        [change] = S.algharb_school_ride_change_save(self.a["id"], str(day), "home", r2["id"], z, "Chez sa grand-mère")
+        self.assertEqual((change["state"], change["stop"], change["time"]), ("approved", "Mohammed VI", "17:00"))
+        a = Student.browse(self.a["id"])
+        trip1 = self.env["algharb.school.trip"].browse(r1["trips"][1]["id"])
+        trip2 = self.env["algharb.school.trip"].browse(r2["trips"][1]["id"])
+        self.assertNotIn(a, trip1._riders_on(day))
+        self.assertIn(a, trip2._riders_on(day))
+        self.assertIn(a, trip1._riders_on(day + timedelta(days=1)))  # one day only
+        self.assertIn(a, self.env["algharb.school.trip"].browse(r1["trips"][0]["id"])._riders_on(day))  # morning unchanged
+        view = S.algharb_school_transport_today(str(day))
+        row = next(t for t in view["trips"] if t["id"] == trip2.id)
+        self.assertEqual((row["riders"], row["moved_in"]), (2, 1))
+        self.assertEqual([c["name"] for c in view["changes"]], ["Anas"])
+        # A family's request waits for the office; refusing needs a reason.
+        asked = Student.browse(self.c["id"])._algharb_ride_change_ask(
+            day, "to_school", self.env["algharb.school.route"].browse(r1["id"]),
+            self.env["algharb.school.stop"].browse(r1["stops"][1]["id"]), family=True)
+        self.assertEqual(asked.state, "requested")
+        self.assertIn(asked.id, [r["id"] for r in S.algharb_school_transport_today()["requests"]])
+        with self.assertRaises(UserError):
+            S.algharb_school_ride_change_decide(asked.id, False, "")
+        self.assertEqual(S.algharb_school_ride_change_decide(asked.id, True)["state"], "approved")
+        with self.assertRaises(UserError):  # answered once
+            S.algharb_school_ride_change_decide(asked.id, False, "Complet")
+        # The bus's delay at a stop it passes gives its arrival time at the next ones.
+        stops = self.env["algharb.school.stop"].browse([s["id"] for s in r1["stops"]])
+        stops[0].write({"latitude": 33.9900, "longitude": -6.8500})
+        stops[1].write({"latitude": 33.9700, "longitude": -6.8500})
+        run = Run.browse(Run._algharb_crew_start(self.env["algharb.school.bus"].browse(big["id"]), r1["trips"][0]["id"])["id"])
+        minutes = run._algharb_minutes(run.started_at)
+        if 30 < minutes < 23 * 60:
+            stops[0].pickup = (minutes - 5) / 60.0
+            stops[1].pickup = (minutes + 10) / 60.0
+            run._algharb_add_points([(run.started_at, (33.9901, -6.8500, 10.0), 0.0)])
+            self.assertEqual(run.delay_stop_id, stops[0])
+            self.assertAlmostEqual(run.delay_min, 5, delta=1.5)
+            self.assertAlmostEqual(run._algharb_eta(stops[1], stops[1].pickup), 15, delta=2)
+            self.assertEqual(run._algharb_eta(stops[0], stops[0].pickup), 0)  # at the stop
+        # A family's door placed from their phone waits for the office.
+        S.algharb_school_transport_assign(self.c["id"], r1["id"], "home")
+        door = Student.browse(self.c["id"]).stop_id
+        with self.assertRaises(UserError):  # not precise enough
+            door._algharb_propose_location(33.98, -6.86, 400)
+        door._algharb_propose_location(33.98, -6.86, 12)
+        self.assertTrue(door.location_consent_at)
+        self.assertEqual([d["id"] for d in S.algharb_school_transport_today()["doors"]], [door.id])
+        S.algharb_school_stop_location(door.id, True)
+        self.assertEqual((round(door.latitude, 2), door.proposed_at), (33.98, False))

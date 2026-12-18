@@ -3050,7 +3050,10 @@
       "complaint": "Write why the pupil came.",
       "calendarName": "Give the day off or the event a name.",
       "calendarDates": "The last day comes before the first one.",
-      "shift": "The adjustment is a number of minutes between -90 and 90."
+      "shift": "The adjustment is a number of minutes between -90 and 90.",
+      "stopChoice": "Choose the route and stop.",
+      "noPosition": "No position yet: tap \"Find my position\" first.",
+      "reason": "Say why the request is refused: the family will read it."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3128,7 +3131,17 @@
       "calendarUpToDate": "The official calendar was already loaded.",
       "rideSkip": "Noted: the bus will not wait.",
       "rideBack": "Noted: the pupil takes the bus.",
-      "busShift": "The pupil's own time is saved."
+      "busShift": "The pupil's own time is saved.",
+      "rideChangeAsked": "Request sent: the school will answer in the app.",
+      "rideChangeCancelled": "Change cancelled.",
+      "doorSent": "Position sent: the school will check it.",
+      "doorCleared": "Position taken back.",
+      "changeApproved": "Change approved: the family is told.",
+      "changeRefused": "Request refused: the family is told.",
+      "changeSaved": "Change saved: the crew will see it.",
+      "changeCancelled": "Change cancelled.",
+      "doorAccepted": "The bus will use this position.",
+      "doorRefused": "Position refused."
     },
     "fees": {
       "registration": "Registration",
@@ -3927,7 +3940,62 @@
         "family": "said by the family",
         "school": "said by the school"
       },
-      "date": "Day"
+      "date": "Day",
+      "changeTitle": "Change the bus for one day",
+      "changeParentHelp": "Another route or stop for one day (a grandparent's, a friend's). The school confirms it; ask until {n} minutes before the bus leaves.",
+      "changeTo": "Route and stop that day",
+      "changeNote": "Note for the school",
+      "changeNoteHint": "Who takes the child, the address…",
+      "changeAsk": "Ask the school",
+      "changeCancel": "Cancel",
+      "changeStates": {
+        "requested": "Waiting for the school",
+        "approved": "Approved",
+        "refused": "Refused",
+        "cancelled": "Cancelled"
+      },
+      "doorTitle": "Your door on the map",
+      "doorHelp": "Stand at your door and send its position: the bus will know where to stop and you will be told when it is near. The school checks it first.",
+      "doorKnown": "The bus knows where your door is. You can move it if it is wrong.",
+      "doorWaiting": "Position sent: the school is checking it.",
+      "doorConsent": "I agree that the school keeps my door's position, only for the school bus. I can ask the school to remove it.",
+      "doorLocate": "Find my position",
+      "doorMove": "Place it again here",
+      "doorLocating": "Locating…",
+      "doorFix": "Found (±{m} m)",
+      "doorSend": "Send to the school",
+      "doorTakeBack": "Take it back",
+      "doorNoGps": "The phone could not give its position: allow location for this site and try again outside.",
+      "todayTitle": "Transport of the day",
+      "todayIntro": "Each trip of the day with its pupils and seats, the families' requests to answer, the day's changes and the pupils not riding.",
+      "todayWord": "Today",
+      "dayBefore": "‹ Day before",
+      "dayAfter": "Day after ›",
+      "dayClosed": "No school this day: {name}.",
+      "requestsTitle": "{n} requests from families to answer",
+      "requestsHelp": "Approving checks the seats of the bus that day; the family is told either way.",
+      "changeApprove": "Approve",
+      "changeRefuse": "Refuse",
+      "changeReason": "Reason (if refused)",
+      "noTripToday": "No trip this day.",
+      "changesTitle": "Changes of the day",
+      "changeAdd": "Note a change (family's call)",
+      "changeSave": "Save the change",
+      "doorsTitle": "Doors placed by families",
+      "doorsHelp": "Check each position on the map before the bus uses it.",
+      "doorOnMap": "See on the map",
+      "doorReplaces": "replaces the current position",
+      "doorAccept": "Use it",
+      "doorRefuse": "Refuse",
+      "runStates": {
+        "planned": "Planned",
+        "running": "On the road",
+        "done": "Finished",
+        "stalled": "No signal"
+      },
+      "dayCounts": "{b} on board · {a} absent · {s} not riding · {m} moved here today",
+      "late": "{n} min late",
+      "early": "{n} min early"
     },
     "canteen": {
       "title": "Canteen",
@@ -4746,7 +4814,10 @@
       "school": "Not riding today (school)"
     },
     "dayOff": "No school today ({name}): no trip.",
-    "ownTime": "own time {time}"
+    "ownTime": "own time {time}",
+    "eta": "Arrives in about {n} min",
+    "etaNow": "Arriving now",
+    "changedToday": "Today only: another route or stop (approved by the school)"
   },
   "pwa": {
     "name": "Algharb ERP",

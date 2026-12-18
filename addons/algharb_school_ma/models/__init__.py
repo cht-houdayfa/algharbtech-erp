@@ -36,3 +36,4 @@ from . import calendar
 from . import calendar_api
 from . import diary_files
 from . import bus_schedule
+from . import bus_day

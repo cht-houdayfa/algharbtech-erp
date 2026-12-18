@@ -307,6 +307,7 @@ class TestParentsDiaryMessages(TransactionCase):
         def pushes(endpoint):
             return [json.loads(p.payload) for p in Push.search([("mail_push_device_id.endpoint", "=", endpoint)])]
 
+        self.env.company.algharb_school_bus_alert_minutes = 3  # at the town speed: about 900 m
         bus = S.algharb_school_bus_save({"name": "Bus N", "seats": 20})
         route = S.algharb_school_route_save({"name": "Notif", "bus_id": bus["id"],
                                              "stops": [{"name": "Mosquée", "pickup": "07:20", "dropoff": "17:05"}]})
@@ -336,6 +337,78 @@ class TestParentsDiaryMessages(TransactionCase):
             self.assertEqual(len(office), 1)
             self.assertTrue(office[0]["url"].endswith(f"/school/messages/{self.guardian.id}"))
             self.assertEqual(len(pushes("https://push.example.com/parent")), 2)  # not told of their own message
+
+    def test_bus_day_for_the_family(self):
+        """A family asks to change a trip for a day (the office is told, then the family), the crew see the child on
+        the other trip, the family is told when the child gets on and off, and places their door."""
+        import json
+        from datetime import timedelta
+        from unittest.mock import patch
+        S, P = self.Student, self.P
+        parent = P.env.user
+        Users = self.env["res.users"]
+        keys = {"p256dh": "BPkey", "auth": "authkey"}
+        Users.with_user(parent).algharb_push_subscribe("https://push.example.com/parent-d", keys)
+        director = Users.create({"name": "Directrice D", "login": "directrice.day@example.ma",
+                                 "group_ids": [(4, self.env.ref("algharb_school_ma.group_school_manager").id)]})
+        Users.with_user(director).algharb_push_subscribe("https://push.example.com/office-d", keys)
+        Push = self.env["mail.push"].sudo()
+
+        def pushes(endpoint):
+            return [json.loads(p.payload) for p in Push.search([("mail_push_device_id.endpoint", "=", endpoint)])]
+
+        bus = S.algharb_school_bus_save({"name": "Bus J", "seats": 20})
+        home = S.algharb_school_route_save({"name": "Jour", "bus_id": bus["id"], "stops": [
+            {"name": "Mosquée", "pickup": "00:40", "dropoff": "23:30"}]})
+        bus2 = S.algharb_school_bus_save({"name": "Bus M", "seats": 20})
+        other = S.algharb_school_route_save({"name": "Mamie", "bus_id": bus2["id"], "stops": [
+            {"name": "Place", "pickup": "00:45", "dropoff": "23:35"}]})
+        self.env["algharb.school.trip"].search([]).write({"weekdays": "0123456"})  # whatever day the tests run
+        self.env["algharb.school.trip"].browse(other["trips"][1]["id"]).write({"start": 23.75, "end": 23.9})
+        self.env["algharb.school.trip"].browse(home["trips"][1]["id"]).write({"start": 23.4, "end": 23.6})
+        S.algharb_school_transport_assign(self.child["id"], home["id"], home["stops"][0]["id"])
+        Run = self.env["algharb.school.run"].sudo()
+        today = Run._algharb_today(self.env.company)
+        services = P.algharb_parent_services(self.day)
+        self.assertIn("Mamie", [r["name"] for r in services["routes"]])
+        with patch.object(type(self.env["ir.cron"]), "_trigger"):
+            changes = P.algharb_parent_ride_change(self.child["id"], str(today), "home", other["id"],
+                                                   other["stops"][0]["id"], "Chez sa grand-mère")
+            self.assertEqual([c["state"] for c in changes], ["requested"])
+            self.assertEqual(len(pushes("https://push.example.com/office-d")), 1)
+            with self.assertRaises(UserError):  # a stop of another route
+                P.algharb_parent_ride_change(self.child["id"], str(today), "home", other["id"], home["stops"][0]["id"])
+            S.algharb_school_ride_change_decide(changes[0]["id"], True)
+            told = pushes("https://push.example.com/parent-d")
+            self.assertEqual(len(told), 1)
+            # The crew of the other trip see the child, marked as a change of the day.
+            info = Run._algharb_crew_info(self.env["algharb.school.bus"].browse(bus2["id"]))
+            mamie = next(t for t in info["trips"] if t["route_name"] == "Mamie" and t["direction"] == "home")
+            pupil = next(p for p in mamie["pupils"] if p["name"] == "Sara")
+            self.assertEqual((pupil["changed"], pupil["stop_id"], pupil["time"]), (True, other["stops"][0]["id"], "23:35"))
+            jour = Run._algharb_crew_info(self.env["algharb.school.bus"].browse(bus["id"]))["trips"]
+            self.assertFalse(any(p["name"] == "Sara" for t in jour if t["direction"] == "home" for p in t["pupils"]))
+            live = next(t for t in P.algharb_parent_bus_live()["trips"] if t["direction"] == "home")
+            self.assertEqual((live["route"], live["changed"]), ("Mamie", True))
+            # Told when the child gets on and off the bus, once each.
+            bus_rec = self.env["algharb.school.bus"].browse(bus2["id"])
+            run = Run._algharb_crew_start(bus_rec, mamie["id"])
+            Run._algharb_crew_mark(bus_rec, run["id"], self.child["id"], "boarded")
+            Run._algharb_crew_mark(bus_rec, run["id"], self.child["id"], "boarded")
+            Run._algharb_crew_mark(bus_rec, run["id"], self.child["id"], "dropped")
+            told = pushes("https://push.example.com/parent-d")
+            self.assertEqual(len(told), 3)
+            self.assertIn("Place", told[-1]["body"])
+        # The family's door, placed from their phone after agreeing.
+        S.algharb_school_transport_assign(self.child["id"], home["id"], "home")
+        doors = P.algharb_parent_services(self.day)["children"][0]["transport"]["doors"]
+        self.assertEqual(len(doors), 1)
+        with self.assertRaises(UserError):
+            P.algharb_parent_door_location(self.child["id"], doors[0]["stop_id"], 33.6, -7.6, 10)
+        doors = P.algharb_parent_door_location(self.child["id"], doors[0]["stop_id"], 33.6, -7.6, 10, True)
+        self.assertEqual((doors[0]["proposed"], doors[0]["located"]), (True, False))
+        with self.assertRaises(UserError):  # only the family's own door
+            P.algharb_parent_door_location(self.child["id"], other["stops"][0]["id"], 33.6, -7.6, 10, True)
 
     def test_observations_for_the_family(self):
         import json

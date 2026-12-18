@@ -1534,3 +1534,71 @@ export async function loadOfficialCalendar(_prev: SchoolFormState, form: FormDat
   }
   redirect(`/${lang}/school/calendar?year=${year}&done=${added ? "calendarLoaded" : "calendarUpToDate"}`);
 }
+
+// ------------------------------------------------------------------ the bus on a day (one-day changes, doors)
+
+/** The office answers a family's one-day bus change: approved (seats checked) or refused with a reason. */
+export async function decideRideChange(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const change = id(form.get("change"));
+  if (!lang || !change) return { error: "generic" };
+  const approve = form.get("approve") === "1";
+  const values = { reason: text(form, "reason", 200) };
+  if (!approve && !values.reason) return { error: "reason", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_ride_change_decide", { change_id: change, approve, reason: values.reason }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/transport/today", approve ? "changeApproved" : "changeRefused"));
+}
+
+/** The office notes a one-day change itself (approved at once), or cancels one. */
+export async function saveRideChange(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const cancel = id(form.get("cancel"));
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  if (cancel) {
+    try {
+      await odoo(key, M, "algharb_school_ride_change_cancel", { change_id: cancel }, lang);
+    } catch (e) {
+      return { error: message(e) };
+    }
+    redirect(backTo(form, lang, "/school/transport/today", "changeCancelled"));
+  }
+  const values = { student: text(form, "student", 9), date: text(form, "date", 10), direction: text(form, "direction", 12) || "home",
+    stop: text(form, "stop", 20), note: text(form, "note", 200) };
+  const student = id(values.student);
+  const [route, stop] = values.stop.split(":").map(id);
+  if (!student) return { error: "pupilChoice", values };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date)) return { error: "date", values };
+  if (!["both", ...DIRECTIONS].includes(values.direction)) return { error: "generic", values };
+  if (!route || !stop) return { error: "stopChoice", values };
+  try {
+    await odoo(key, M, "algharb_school_ride_change_save", { student_id: student, date: values.date, direction: values.direction,
+      route_id: route, stop_id: stop, note: values.note }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/transport/today", "changeSaved"));
+}
+
+/** The office accepts (the bus will use it) or refuses the position a family gave for its door. */
+export async function decideDoor(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const stop = id(form.get("stop"));
+  if (!lang || !stop) return { error: "generic" };
+  const accept = form.get("accept") === "1";
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_stop_location", { stop_id: stop, accept }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/transport/today", accept ? "doorAccepted" : "doorRefused"));
+}

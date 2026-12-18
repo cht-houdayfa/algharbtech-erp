@@ -5615,3 +5615,176 @@ msgstr "الرحلة %s لا تسير في أي يوم."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__weekdays
 msgid "Weekdays"
 msgstr "أيام الأسبوع"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "%(bus)s is full that day (%(seats)s seats)."
+msgstr "%(bus)s ممتلئة في ذلك اليوم (%(seats)s مقعدًا)."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "%(route)s has no trip that day."
+msgstr "لا توجد رحلة على %(route)s في ذلك اليوم."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "A change is already approved for that day: cancel it first."
+msgstr "يوجد تغيير مقبول لهذا اليوم: ألغه أولًا."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_ride_change__state__approved
+msgid "Approved"
+msgstr "مقبول"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__requested_by_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__source
+msgid "Asked By"
+msgstr "طلبه"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_bus_alert_minutes
+msgid "Bus Alert (min)"
+msgstr "تنبيه الحافلة (د)"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "Choose the route."
+msgstr "اختر المسار."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__decided_at
+msgid "Decided At"
+msgstr "تاريخ القرار"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__decided_by_id
+msgid "Decided By"
+msgstr "قرّره"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__delay_min
+msgid "Delay (min)"
+msgstr "التأخر (د)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_bus_alert_minutes
+msgid "Families are told when their child's bus is this many minutes from their stop (or 800 m when its arrival time is not known)."
+msgstr "تُنبَّه الأسر عندما تكون حافلة طفلها على بعد هذا العدد من الدقائق من محطتها (أو 800 م إذا لم يُعرف وقت وصولها)."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__location_consent_at
+msgid "Family's Consent"
+msgstr "موافقة الأسرة"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_run__delay_min
+msgid "How late (or early, below 0) the bus was at the last stop it passed."
+msgstr "تأخر الحافلة (أو تقدّمها إذا كان أقل من 0) عند آخر محطة مرّت بها."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "It is too late to change this trip online: please call the school (%s)."
+msgstr "فات وقت تغيير هذه الرحلة عبر التطبيق: يرجى الاتصال بالمدرسة (%s)."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__delay_stop_id
+msgid "Last Stop Passed"
+msgstr "آخر محطة مرّت بها"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "No position to check for this stop."
+msgstr "لا يوجد موقع للتحقق منه لهذه المحطة."
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_ride_change
+msgid "One-Day Bus Change"
+msgstr "تغيير الحافلة ليوم واحد"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__proposed_accuracy
+msgid "Proposed Accuracy (m)"
+msgstr "الدقة المقترحة (م)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__proposed_at
+msgid "Proposed At"
+msgstr "تاريخ الاقتراح"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__proposed_by_id
+msgid "Proposed By"
+msgstr "اقترحه"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__proposed_latitude
+msgid "Proposed Latitude"
+msgstr "خط العرض المقترح"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__proposed_longitude
+msgid "Proposed Longitude"
+msgstr "خط الطول المقترح"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__reason
+msgid "Reason for Refusal"
+msgstr "سبب الرفض"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_ride_change__state__requested
+msgid "Requested"
+msgstr "مطلوب"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "Say why the request is refused: the family will read it."
+msgstr "اذكر سبب رفض الطلب: ستقرؤه الأسرة."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "The phone gave no position: allow location for this site and try again."
+msgstr "لم يُعطِ الهاتف أي موقع: اسمح بتحديد الموقع لهذا الموقع وأعد المحاولة."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "The phone's position is not precise enough yet: wait a moment outside your door and try again."
+msgstr "موقع الهاتف ليس دقيقًا بما يكفي بعد: انتظر قليلًا أمام بابك وأعد المحاولة."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "This change no longer exists."
+msgstr "هذا التغيير لم يعد موجودًا."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "This request was already answered."
+msgstr "تمّ الرد على هذا الطلب سابقًا."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_day.py:0
+msgid "This stop is another family's door: choose a shared stop."
+msgstr "هذه المحطة باب أسرة أخرى: اختر محطة مشتركة."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_stop__location_consent_at
+msgid "When the family agreed that the school keeps their door's position, only for the bus."
+msgstr "تاريخ موافقة الأسرة على احتفاظ المدرسة بموقع بابها لاستعمال الحافلة فقط."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_ride_change__note
+msgid "Who takes the child, the address..."
+msgstr "من يستلم الطفل، العنوان..."
