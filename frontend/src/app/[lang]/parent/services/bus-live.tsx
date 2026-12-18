@@ -71,6 +71,7 @@ function TripCard({ x, t, locale, directions }: { x: ParentLiveTrip; t: B; local
     <div className={`rounded-xl p-3 ring-1 ${near ? "bg-warning-100 ring-warning-700" : "ring-sand-200"}`}>
       <p className="font-semibold"><bdi>{x.child_name}</bdi> · {directions[x.direction]}</p>
       <p className="text-sm text-ink-500"><bdi>{x.route}</bdi>{x.stop && <> · <bdi>{x.stop}</bdi></>}</p>
+      {x.changed && <p className="mt-2 rounded-lg bg-brand-50 px-2 py-1 text-sm text-brand-700">{t.changedToday}</p>}
       {x.skip && <p className="mt-2 rounded-lg bg-sand-100 px-2 py-1 text-sm font-semibold text-ink-700">{t.notRidingToday}</p>}
       <p className={`mt-2 text-sm font-semibold ${near ? "text-warning-700" : "text-ink-900"}`}>
         {x.state === "planned" ? t.planned.replace("{time}", x.start)
@@ -81,6 +82,9 @@ function TripCard({ x, t, locale, directions }: { x: ParentLiveTrip; t: B; local
           : x.distance !== null ? (near ? t.nearStop : t.onTheWay).replace("{d}", distanceText(t, x.distance))
           : t.running}
       </p>
+      {x.state === "running" && x.eta != null && x.approach !== "at_stop" && pos && !pos.stale && (
+        <p className="mt-1 text-sm font-semibold text-brand-700">⏱ {x.eta <= 1 ? t.etaNow : t.eta.replace("{n}", String(x.eta))}</p>
+      )}
       {markText && <p className="mt-1 text-sm text-brand-700">✓ {markText}</p>}
       {x.state === "running" && pos && (
         <div className="mt-3">

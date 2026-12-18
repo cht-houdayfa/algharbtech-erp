@@ -314,6 +314,21 @@ export type Canteen = { date: string; week_start: string; week_end: string; take
   currency: string; allergies: number; pupils: (Student & { ate: boolean; month_meals: number })[];
   candidates: { id: number; name: string; class_name: string }[] };
 
+/** A one-day change of route or stop: asked by the family (the office answers) or noted by the office. */
+export type RideChange = { id: number; student_id: number; name: string; class_name: string; date: string; direction: Direction;
+  route_id: number; route: string; stop_id: number; stop: string; note: string; time: string;
+  state: "requested" | "approved" | "refused" | "cancelled"; source: "family" | "school"; reason: string; requested_by: string; decided_by: string };
+export type RouteChoice = { id: number; name: string; stops: { id: number; name: string; home: boolean }[] };
+export type TodayTrip = Trip & { boarded: number; dropped: number; absent: number; not_riding: number; moved_in: number;
+  run_state: "planned" | "running" | "done"; stalled: boolean; delay: number | null };
+export type TransportToday = { date: string; today: string; day_off: string; trips: TodayTrip[]; requests: RideChange[]; changes: RideChange[];
+  skips: { id: number; student_id: number; name: string; class_name: string; direction: Direction; source: "family" | "school" }[];
+  doors: { id: number; name: string; route: string; route_id: number; current: { lat: number; lon: number } | null;
+    proposed: { lat: number; lon: number; accuracy: number | null; at: string; by: string } | null }[];
+  routes: RouteChoice[]; pupils: { id: number; name: string; class_name: string }[] };
+export const getTransportToday = (locale: Locale, key: string, date?: string) =>
+  odoo<TransportToday>(key, M, "algharb_school_transport_today", { date: date || false }, locale);
+
 export const getTransport = (locale: Locale, key: string) => odoo<Transport>(key, M, "algharb_school_transport", {}, locale);
 export const getRoute = (locale: Locale, key: string, routeId: number) => odoo<RouteDetail>(key, M, "algharb_school_route_detail", { route_id: routeId }, locale);
 export const getCanteen = (locale: Locale, key: string, date?: string) => odoo<Canteen>(key, M, "algharb_school_canteen", { date: date || false }, locale);

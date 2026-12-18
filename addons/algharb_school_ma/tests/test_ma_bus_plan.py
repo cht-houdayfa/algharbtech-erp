@@ -37,6 +37,18 @@ class TestBusPlan(unittest.TestCase):
         self.assertEqual(end, datetime(2026, 12, 21, 6, 30))
         self.assertEqual(bp.skip_deadline(date(2026, 12, 21), 0, 30, "UTC"), datetime(2026, 12, 22, 0, 0))
 
+    def test_eta(self):
+        # Calibrated: the stop at 07:40 planned, 5 minutes late, it is 07:30 -> 15 min.
+        self.assertEqual(bp.eta_minutes(450, 460, 5, True, 3000, 30), 15)
+        # Not calibrated yet: 3 km at the town speed (18 km/h) -> 10 min.
+        self.assertEqual(bp.eta_minutes(450, 460, 0, False, 3000, 5), 10)
+        self.assertEqual(bp.eta_minutes(450, 470, 0, False, 3000, 36), 20)  # close but early: not before its time
+        self.assertEqual(bp.eta_minutes(450, None, 0, False, 3000, 36), 5)  # faster on the boulevard
+        self.assertEqual(bp.eta_minutes(480, 460, 0, False, 3000, 5), 10)  # late: the distance tells
+        self.assertEqual(bp.eta_minutes(450, 460), 10)  # timetable only
+        self.assertEqual(bp.eta_minutes(470, 460, 0, True), 0)  # late: never below 0
+        self.assertIsNone(bp.eta_minutes(450))
+
 
 if __name__ == "__main__":
     unittest.main()

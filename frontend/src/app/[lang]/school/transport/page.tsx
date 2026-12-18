@@ -48,7 +48,10 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         {k.summary.replace("{riders}", String(d.riders)).replace("{routes}", String(routes.length))}
         {" · "}{k.defaultFee} <bdi>{formatMoney(d.fee, d.currency, locale)}</bdi>
       </p>
+        <span className="flex flex-wrap gap-2">
+        <Link href={`${base}/today`} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-brand-700 ring-1 ring-sand-200 hover:bg-sand-100">🗓 {k.todayTitle}</Link>
         <Link href={`${base}/live`} className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">📍 {dict.bus.liveTitle}</Link>
+        </span>
       </div>
 
       {d.waiting.length > 0 && (

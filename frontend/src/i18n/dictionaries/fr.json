@@ -3050,7 +3050,10 @@
       "complaint": "Indiquez pourquoi l'élève est venu.",
       "calendarName": "Donnez un nom au congé ou à l'événement.",
       "calendarDates": "Le dernier jour précède le premier.",
-      "shift": "Le décalage est un nombre de minutes entre -90 et 90."
+      "shift": "Le décalage est un nombre de minutes entre -90 et 90.",
+      "stopChoice": "Choisissez le circuit et l'arrêt.",
+      "noPosition": "Pas encore de position : touchez d'abord « Trouver ma position ».",
+      "reason": "Indiquez pourquoi la demande est refusée : la famille le lira."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3128,7 +3131,17 @@
       "calendarUpToDate": "Le calendrier officiel était déjà chargé.",
       "rideSkip": "C'est noté : le bus n'attendra pas.",
       "rideBack": "C'est noté : l'élève prend le bus.",
-      "busShift": "L'heure propre de l'élève est enregistrée."
+      "busShift": "L'heure propre de l'élève est enregistrée.",
+      "rideChangeAsked": "Demande envoyée : l'école répondra dans l'application.",
+      "rideChangeCancelled": "Changement annulé.",
+      "doorSent": "Position envoyée : l'école va la vérifier.",
+      "doorCleared": "Position retirée.",
+      "changeApproved": "Changement accepté : la famille est prévenue.",
+      "changeRefused": "Demande refusée : la famille est prévenue.",
+      "changeSaved": "Changement enregistré : l'équipe du bus le verra.",
+      "changeCancelled": "Changement annulé.",
+      "doorAccepted": "Le bus utilisera cette position.",
+      "doorRefused": "Position refusée."
     },
     "fees": {
       "registration": "Inscription",
@@ -3927,7 +3940,62 @@
         "family": "signalé par la famille",
         "school": "signalé par l'école"
       },
-      "date": "Jour"
+      "date": "Jour",
+      "changeTitle": "Changer de bus pour un jour",
+      "changeParentHelp": "Un autre circuit ou arrêt pour un jour (chez les grands-parents, un ami). L'école confirme ; demandez jusqu'à {n} minutes avant le départ du bus.",
+      "changeTo": "Circuit et arrêt ce jour-là",
+      "changeNote": "Note pour l'école",
+      "changeNoteHint": "Qui récupère l'enfant, l'adresse…",
+      "changeAsk": "Demander à l'école",
+      "changeCancel": "Annuler",
+      "changeStates": {
+        "requested": "En attente de l'école",
+        "approved": "Accepté",
+        "refused": "Refusé",
+        "cancelled": "Annulé"
+      },
+      "doorTitle": "Votre porte sur la carte",
+      "doorHelp": "Placez-vous devant votre porte et envoyez sa position : le bus saura où s'arrêter et vous serez prévenu à son approche. L'école la vérifie d'abord.",
+      "doorKnown": "Le bus connaît l'emplacement de votre porte. Vous pouvez le corriger s'il est faux.",
+      "doorWaiting": "Position envoyée : l'école la vérifie.",
+      "doorConsent": "J'accepte que l'école garde la position de ma porte, uniquement pour le bus scolaire. Je peux demander à l'école de la supprimer.",
+      "doorLocate": "Trouver ma position",
+      "doorMove": "La replacer ici",
+      "doorLocating": "Localisation…",
+      "doorFix": "Trouvée (±{m} m)",
+      "doorSend": "Envoyer à l'école",
+      "doorTakeBack": "La retirer",
+      "doorNoGps": "Le téléphone n'a pas donné sa position : autorisez la localisation pour ce site et réessayez dehors.",
+      "todayTitle": "Transport du jour",
+      "todayIntro": "Chaque trajet du jour avec ses élèves et ses places, les demandes des familles à traiter, les changements du jour et les élèves absents du bus.",
+      "todayWord": "Aujourd'hui",
+      "dayBefore": "‹ Veille",
+      "dayAfter": "Lendemain ›",
+      "dayClosed": "Pas d'école ce jour-là : {name}.",
+      "requestsTitle": "{n} demandes des familles à traiter",
+      "requestsHelp": "Accepter vérifie les places du bus ce jour-là ; la famille est prévenue dans les deux cas.",
+      "changeApprove": "Accepter",
+      "changeRefuse": "Refuser",
+      "changeReason": "Motif (en cas de refus)",
+      "noTripToday": "Aucun trajet ce jour-là.",
+      "changesTitle": "Changements du jour",
+      "changeAdd": "Noter un changement (appel de la famille)",
+      "changeSave": "Enregistrer le changement",
+      "doorsTitle": "Portes placées par les familles",
+      "doorsHelp": "Vérifiez chaque position sur la carte avant que le bus l'utilise.",
+      "doorOnMap": "Voir sur la carte",
+      "doorReplaces": "remplace la position actuelle",
+      "doorAccept": "L'utiliser",
+      "doorRefuse": "Refuser",
+      "runStates": {
+        "planned": "Prévu",
+        "running": "En route",
+        "done": "Terminé",
+        "stalled": "Sans signal"
+      },
+      "dayCounts": "{b} à bord · {a} absents · {s} ne prennent pas le bus · {m} ajoutés ce jour",
+      "late": "{n} min de retard",
+      "early": "{n} min d'avance"
     },
     "canteen": {
       "title": "Cantine",
@@ -4746,7 +4814,10 @@
       "school": "Absent du bus aujourd'hui (école)"
     },
     "dayOff": "Pas d'école aujourd'hui ({name}) : aucun trajet.",
-    "ownTime": "heure propre {time}"
+    "ownTime": "heure propre {time}",
+    "eta": "Arrive dans environ {n} min",
+    "etaNow": "Arrive maintenant",
+    "changedToday": "Aujourd'hui seulement : autre circuit ou arrêt (accepté par l'école)"
   },
   "pwa": {
     "name": "Algharb ERP",

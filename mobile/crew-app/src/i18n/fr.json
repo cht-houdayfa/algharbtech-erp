@@ -39,7 +39,8 @@
       "family": "Absent du bus aujourd'hui (famille)",
       "school": "Absent du bus aujourd'hui (école)"
     },
-    "dayOff": "Pas d'école aujourd'hui ({name}) : aucun trajet."
+    "dayOff": "Pas d'école aujourd'hui ({name}) : aucun trajet.",
+    "changedToday": "Changement du jour"
   },
   "directions": {
     "to_school": "Aller (vers l'école)",

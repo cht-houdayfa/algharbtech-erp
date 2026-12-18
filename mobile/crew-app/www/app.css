@@ -46,5 +46,6 @@ dt { color: var(--muted); } dd { margin: 0; font-weight: 600; }
 .who { padding: 0 4px; }
 .stop-head h3 .muted, h2 .muted { margin-inline-start: 6px; font-weight: 400; }
 .badge.skip { display: block; width: fit-content; margin-top: 4px; background: #fdf0d5; color: #8a5a00; }
+.badge.changed { display: block; width: fit-content; margin-top: 4px; background: #e6f0fb; color: #1d4f91; }
 .pupil.skipped { opacity: .6; }
 .pupil.skipped bdi { text-decoration: line-through; }

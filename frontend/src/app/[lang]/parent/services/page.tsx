@@ -11,6 +11,7 @@ import { odooConfigured } from "@/lib/odoo";
 import { getParentBusLive, getParentServices } from "@/lib/parent";
 import { BusLive } from "./bus-live";
 import { ParentRideBack, ParentRideSkipForm } from "./ride-skip";
+import { ParentDoorForm, ParentRideChangeCancel, ParentRideChangeForm } from "./ride-change";
 import { DoneNote, str, type Search } from "../../school/common";
 import { load, parentSession } from "../common";
 
@@ -121,6 +122,29 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                             </ul>
                           )}
                         </div>
+                        {(d.routes ?? []).length > 0 && (
+                          <div className="rounded-xl bg-sand-50 p-3 ring-1 ring-sand-200">
+                            <p className="font-semibold">{k.changeTitle}</p>
+                            <p className="mb-2 text-xs text-ink-500">{k.changeParentHelp.replace("{n}", String(d.skip_minutes ?? 30))}</p>
+                            <ParentRideChangeForm t={dict.school} locale={locale} student={ch.id} today={d.today} routes={d.routes ?? []} />
+                            {(ch.transport.changes ?? []).length > 0 && (
+                              <ul className="mt-3 divide-y divide-sand-200">
+                                {(ch.transport.changes ?? []).map((x) => (
+                                  <li key={x.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5">
+                                    <span className="font-medium"><bdi>{formatDate(x.date, locale)}</bdi></span>
+                                    <span className="text-ink-500">{k.short[x.direction]} · <bdi>{x.route}</bdi> · <bdi>{x.stop}</bdi>{x.time && <> · <span dir="ltr">{x.time}</span></>}</span>
+                                    <span className={`rounded px-1.5 text-xs ${x.state === "approved" ? "bg-success-100 text-success-700" : x.state === "refused" ? "bg-danger-100 text-danger-700" : "bg-warning-100 text-warning-700"}`}>{k.changeStates[x.state]}</span>
+                                    {x.state === "refused" && x.reason && <span className="w-full text-xs text-danger-700"><bdi>{x.reason}</bdi></span>}
+                                    {x.state !== "refused" && <span className="ms-auto"><ParentRideChangeCancel t={dict.school} locale={locale} student={ch.id} change={x.id} /></span>}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        )}
+                        {(ch.transport.doors ?? []).map((door) => (
+                          <ParentDoorForm key={door.stop_id} t={dict.school} locale={locale} student={ch.id} door={door} />
+                        ))}
                       </div>
                     )}
                 </section>
