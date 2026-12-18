@@ -1,3 +1,5 @@
+import base64
+
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -81,6 +83,23 @@ class TestParentsPortal(TransactionCase):
             self.Student.with_user(user).algharb_school_family(self.guardian.id)
         with self.assertRaises(AccessError):
             self.env["algharb.school.parent"].algharb_parent_home()  # an internal user
+
+    def test_parent_opens_diary_files(self):
+        self._invite()
+        user = self.env["res.users"].search([("login", "=", "sara.parent@example.ma")])
+        S = self.Student
+        entry = S.algharb_school_diary_save({"class_id": self.cls["id"], "subject_id": self.math["id"], "date": "2024-10-07",
+                                             "homework": "Ex. 3", "due_date": "2024-10-09"})["entry"]
+        f = S.algharb_school_diary_attach(entry["id"], "tableau.png", base64.b64encode(
+            b"\x89PNG\r\n\x1a\n" + b"0" * 32).decode())["file"]
+        P = self.env["algharb.school.parent"].with_user(user)
+        diary = P.algharb_parent_diary(self.a["id"], "2024-10-07")
+        self.assertEqual([x["name"] for x in diary["entries"][0]["files"]], ["tableau.png"])
+        self.assertEqual(P.algharb_parent_diary_download(self.a["id"], f["id"])["mimetype"], "image/png")
+        with self.assertRaises(UserError):  # not one of the family's children
+            P.algharb_parent_diary_download(self.b["id"], f["id"])
+        with self.assertRaises(AccessError):  # the staff download stays closed to parents
+            S.with_user(user).algharb_school_diary_download(f["id"])
 
     def test_card_payment(self):
         self._invite()
@@ -217,6 +236,7 @@ class TestParentsDiaryMessages(TransactionCase):
         bus = S.algharb_school_bus_save({"name": "Bus L", "seats": 20, "driver_phone": "0661000000"})
         route = S.algharb_school_route_save({"name": "Live", "bus_id": bus["id"],
                                              "stops": [{"name": "Mosquée", "pickup": "07:20", "dropoff": "17:05"}]})
+        self.env["algharb.school.trip"].search([]).write({"weekdays": "0123456"})  # whatever day the tests run
         S.algharb_school_transport_assign(self.child["id"], route["id"], route["stops"][0]["id"])
         S.algharb_school_transport_assign(self.stranger["id"], route["id"])
         self.env["algharb.school.stop"].browse(route["stops"][0]["id"]).write({"latitude": 33.5950, "longitude": -7.6280})
@@ -238,6 +258,39 @@ class TestParentsDiaryMessages(TransactionCase):
         morning = P.algharb_parent_bus_live()["trips"][0]
         self.assertEqual((morning["state"], morning["position"], morning["mark"]), ("done", None, "boarded"))
 
+    def test_bus_week_and_not_riding(self):
+        from datetime import timedelta
+        from odoo.exceptions import AccessError
+        S, P = self.Student, self.P
+        bus = S.algharb_school_bus_save({"name": "Bus S", "seats": 20, "driver_phone": "0661000000"})
+        route = S.algharb_school_route_save({"name": "Skip", "bus_id": bus["id"],
+                                             "stops": [{"name": "Mosquée", "pickup": "00:40", "dropoff": "17:05"}],
+                                             "trips": [{"direction": "to_school", "start": "00:30", "end": "01:00"},
+                                                       {"direction": "home", "start": "16:50", "end": "17:20"}]})
+        self.env["algharb.school.trip"].search([]).write({"weekdays": "0123456"})  # whatever day the tests run
+        S.algharb_school_transport_assign(self.child["id"], route["id"], route["stops"][0]["id"])
+        S.algharb_school_transport_assign(self.stranger["id"], route["id"])
+        transport = P.algharb_parent_services(self.day)["children"][0]["transport"]
+        self.assertEqual(len(transport["week"]), 6)
+        self.assertEqual((transport["week"][0]["to_school"]["time"], transport["week"][0]["home"]["time"]), ("00:40", "17:05"))
+        Run = self.env["algharb.school.run"].sudo()
+        today = Run._algharb_today(self.env.company)
+        later = today + timedelta(days=3)
+        skips = P.algharb_parent_ride_skip(self.child["id"], str(later), "both")
+        self.assertEqual(sorted((s["date"], s["direction"], s["source"]) for s in skips),
+                         [(str(later), "home", "family"), (str(later), "to_school", "family")])
+        self.assertEqual(P.algharb_parent_ride_skip(self.child["id"], str(later), "both", True), [])
+        with self.assertRaises(UserError):  # the morning bus left at half past midnight
+            P.algharb_parent_ride_skip(self.child["id"], str(today), "to_school")
+        with self.assertRaises(AccessError):  # another family's child
+            P.algharb_parent_ride_skip(self.stranger["id"], str(later), "both")
+        # The school office may still note it; the crew see it.
+        S.algharb_school_ride_skip(self.child["id"], str(today), "to_school")
+        info = Run._algharb_crew_info(self.env["algharb.school.bus"].browse(bus["id"]))
+        morning = next(t for t in info["trips"] if t["direction"] == "to_school")
+        self.assertEqual({p["name"]: p["skip"] for p in morning["pupils"]}["Sara"], "school")
+        self.assertTrue(next(t for t in P.algharb_parent_bus_live()["trips"] if t["direction"] == "to_school")["skip"])
+
     def test_notifications(self):
         import json
         from unittest.mock import patch
@@ -257,6 +310,7 @@ class TestParentsDiaryMessages(TransactionCase):
         bus = S.algharb_school_bus_save({"name": "Bus N", "seats": 20})
         route = S.algharb_school_route_save({"name": "Notif", "bus_id": bus["id"],
                                              "stops": [{"name": "Mosquée", "pickup": "07:20", "dropoff": "17:05"}]})
+        self.env["algharb.school.trip"].search([]).write({"weekdays": "0123456"})  # whatever day the tests run
         S.algharb_school_transport_assign(self.child["id"], route["id"], route["stops"][0]["id"])
         self.env["algharb.school.stop"].browse(route["stops"][0]["id"]).write({"latitude": 33.5950, "longitude": -7.6280})
         Run = self.env["algharb.school.run"].sudo()

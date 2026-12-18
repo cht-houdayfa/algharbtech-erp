@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, CalendarEntry, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
+import type { Announcement, BusDay, RideSkip, CalendarEntry, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -67,11 +67,11 @@ export const getParentMessages = (locale: Locale, key: string) => odoo<ParentMes
 export type ParentTrip = { route: string; stop: string; time: string; start: string; end: string; bus: string; plate: string;
   driver: string; driver_phone: string; attendant: string };
 export type ParentServices = {
-  week_start: string; week_end: string; today: string; meal_price: number; currency: string;
+  week_start: string; week_end: string; today: string; meal_price: number; currency: string; skip_minutes?: number;
   menus: { date: string; starter: string; main: string; dessert: string; note: string }[];
   children: {
     id: number; name: string; class_name: string; allergies: string;
-    transport: { to_school: ParentTrip | null; home: ParentTrip | null; waiting: boolean } | null;
+    transport: { to_school: ParentTrip | null; home: ParentTrip | null; waiting: boolean; week?: BusDay[]; skips?: RideSkip[] } | null;
     canteen: { plan: "month" | "meal"; meals: number } | null;
   }[];
 };

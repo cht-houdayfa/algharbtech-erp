@@ -3,6 +3,7 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from ..lib import bus_plan
 from ..lib.school import format_time, month_start, parse_time
 from .diary_api import week_of
 from .school_api import _date, _ds, _num
@@ -24,7 +25,9 @@ class AlgharbStudent(models.Model):
         bus = trip._bus()
         return {"id": trip.id, "direction": trip.direction, "route_id": trip.route_id.id, "route_name": trip.route_id.name,
                 "bus_id": bus.id or None, "bus_name": bus.name or "", "own_bus": bool(trip.bus_id),
-                "seats": bus.seats or 0, "riders": len(trip.route_id._riders(trip.direction)),
+                "seats": bus.seats or 0, "riders": len(trip._riders_by_days()),
+                "is_main": trip.is_main, "weekdays": bus_plan.days_string(trip._days()),
+                "level_ids": trip.level_ids.ids, "levels": trip.level_ids.mapped("name"),
                 "start": format_time(trip.start) if trip.end > trip.start else "",
                 "end": format_time(trip.end) if trip.end > trip.start else ""}
 
@@ -32,7 +35,7 @@ class AlgharbStudent(models.Model):
     def _algharb_bus_trips(self, bus):
         """The bus's day: every trip it makes (on its routes or lent to another route's trip), earliest first."""
         Trip = self.env["algharb.school.trip"]
-        trips = Trip.search([("company_id", "=", bus.company_id.id),
+        trips = Trip.search([("company_id", "=", bus.company_id.id), ("retired", "=", False),
                              "|", ("bus_id", "=", bus.id), "&", ("bus_id", "=", False), ("route_id.bus_id", "=", bus.id)])
         return trips.sorted(lambda t: (t.end <= t.start, t.start, t.route_id.name))
 
@@ -47,13 +50,17 @@ class AlgharbStudent(models.Model):
     @api.model
     def _algharb_route_row(self, route):
         morning, home = route._riders("to_school"), route._riders("home")
-        trips = {t.direction: t for t in route.trip_ids}
+        mains = [route._main_trip(d) for d in ("to_school", "home")]
+        specials = route.trip_ids.filtered(lambda t: not t.is_main and not t.retired).sorted(lambda t: (t.direction != "to_school", t.start, t.id))
         return {"id": route.id, "name": route.name, "bus_id": route.bus_id.id or None, "bus_name": route.bus_id.name or "",
                 "seats": route.bus_id.seats or 0, "fee": route.fee, "riders": len(morning | home), "active": route.active,
                 "driver": route.bus_id.driver or "", "driver_phone": route.bus_id.driver_phone or "",
-                "trips": [self._algharb_trip_row(trips[d]) for d in ("to_school", "home") if d in trips],
+                "trips": [self._algharb_trip_row(t) for t in mains if t],
+                "specials": [{**self._algharb_trip_row(t), "times": [
+                    format_time(x) if x is not None else "" for x in (t._stop_time(s) for s in route.stop_ids)]}
+                    for t in specials],
                 "stops": [{"id": s.id, "name": s.name, "pickup": format_time(s.pickup) if s.pickup else "",
-                           "dropoff": format_time(s.dropoff) if s.dropoff else "",
+                           "dropoff": format_time(s.dropoff) if s.dropoff else "", "home": bool(s.family_id),
                            "riders": len(morning.filtered(lambda r, st=s: r.stop_id == st)),
                            "riders_home": len(home.filtered(lambda r, st=s: r.return_stop_id == st))}
                           for s in route.stop_ids]}
@@ -61,7 +68,7 @@ class AlgharbStudent(models.Model):
     @api.model
     def _algharb_check_seats(self, trip, extra=0):
         bus = trip._bus()
-        riders = len(trip.route_id._riders(trip.direction)) + extra
+        riders = len(trip._riders_by_days()) + extra
         if bus and riders > bus.seats:
             raise UserError(self.env._("%(trip)s would carry %(riders)s pupils but %(bus)s has %(seats)s seats.",
                                        trip=trip.display_name, riders=riders, bus=bus.name, seats=bus.seats))
@@ -95,7 +102,7 @@ class AlgharbStudent(models.Model):
         if vals.get("id"):
             bus = self._algharb_get("algharb.school.bus", vals["id"])
             trips = self._algharb_bus_trips(bus)
-            riders = max([len(t.route_id._riders(t.direction)) for t in trips] or [0])
+            riders = max([len(t._riders_by_days()) for t in trips] or [0])
             if riders > data["seats"]:
                 raise UserError(self.env._("A trip of this bus already has %s pupils: keep enough seats.", riders))
             bus.write(data)
@@ -115,8 +122,10 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_route_save(self, vals):
         """Adds or changes a route, its stops in order ([{id?, name, pickup, dropoff}]; a stop left out is removed and
-        its pupils keep the route without a stop) and its two trips ([{direction, bus_id, start, end}]: a trip's own
-        bus and times; empty times are taken from the stops)."""
+        its pupils keep the route without a stop), its two main trips ([{direction, bus_id, start, end, weekdays}]: a
+        trip's own bus, times and days; empty times are taken from the stops) and, when given, its special trips
+        ([{id?, direction, weekdays, level_ids, bus_id, start, end}]: special days or levels; one left out is
+        removed)."""
         self._algharb_check()
         name = _text(vals.get("name"), 60)
         if not name:
@@ -148,6 +157,10 @@ class AlgharbStudent(models.Model):
                 "bus_id": trip_bus.id if trip_bus and trip_bus != bus else False,
                 "start": self._algharb_parse_time(trip.get("start"), self.env._("The departure time"), directions[direction], True),
                 "end": self._algharb_parse_time(trip.get("end"), self.env._("The arrival time"), directions[direction], True)}
+            if trip.get("weekdays") is not None:
+                trip_vals[direction]["weekdays"] = self._algharb_weekdays(trip["weekdays"], directions[direction])
+        specials = None if vals.get("specials") is None else [
+            self._algharb_special_vals(sp, bus, directions) for sp in vals["specials"][:12] if isinstance(sp, dict)]
         if route:
             route.write(data)
         else:
@@ -166,7 +179,9 @@ class AlgharbStudent(models.Model):
         self.search([("stop_id", "in", removed.ids)]).write({"stop_id": False})
         self.search([("return_stop_id", "in", removed.ids)]).write({"return_stop_id": False})
         removed.unlink()
-        for trip in route.trip_ids:
+        if specials is not None:
+            self._algharb_save_specials(route, specials)
+        for trip in route.trip_ids.filtered(lambda t: t.is_main and not t.retired):
             values = trip_vals.get(trip.direction)
             if values is None:
                 values = {} if trip.end > trip.start else dict(zip(("start", "end"), route._default_times(trip.direction)))
@@ -174,8 +189,54 @@ class AlgharbStudent(models.Model):
                 values.update(zip(("start", "end"), route._default_times(trip.direction)))
             if values:
                 trip.write(values)
+        for trip in route.trip_ids.filtered(lambda t: not t.retired):
             self._algharb_check_seats(trip)
         return self._algharb_route_row(route)
+
+    @api.model
+    def _algharb_weekdays(self, raw, what):
+        days = bus_plan.days_string(bus_plan.weekdays(raw))
+        if not days:
+            raise UserError(self.env._("Choose the days of the trip %s.", what))
+        return days
+
+    @api.model
+    def _algharb_special_vals(self, sp, bus, directions):
+        direction = sp.get("direction")
+        if direction not in directions:
+            raise UserError(self.env._("Choose the way of the special trip: to school or home."))
+        what = directions[direction]
+        trip_bus = self._algharb_get("algharb.school.bus", sp["bus_id"]) if sp.get("bus_id") else None
+        levels = self.env["algharb.school.level"].browse([int(i) for i in sp.get("level_ids") or []]).exists()
+        if levels.filtered(lambda lv: lv.company_id != self.env.company):
+            raise UserError(self.env._("This record no longer exists."))
+        start = self._algharb_parse_time(sp.get("start"), self.env._("The departure time"), what, True)
+        end = self._algharb_parse_time(sp.get("end"), self.env._("The arrival time"), what, True)
+        if not start or not end:
+            raise UserError(self.env._("Give the special trip %s its departure and arrival times.", what))
+        return {"id": int(sp.get("id") or 0), "direction": direction, "weekdays": self._algharb_weekdays(sp.get("weekdays"), what),
+                "level_ids": [(6, 0, levels.ids)], "bus_id": trip_bus.id if trip_bus and trip_bus != bus else False,
+                "start": start, "end": end}
+
+    @api.model
+    def _algharb_save_specials(self, route, specials):
+        """Replaces the route's special trips: kept ones are changed, new ones added, the others removed (kept, out
+        of use, when they already ran, for their history)."""
+        Trip = self.env["algharb.school.trip"]
+        current = route.trip_ids.filtered(lambda t: not t.is_main and not t.retired)
+        keep = Trip
+        for sp in specials:
+            tid = sp.pop("id")
+            trip = current.filtered(lambda t, i=tid: t.id == i)
+            if trip:
+                trip.write(sp)
+            else:
+                trip = Trip.create({**sp, "route_id": route.id, "is_main": False})
+            keep |= trip
+        gone = current - keep
+        ran = self.env["algharb.school.run"].sudo().search([("trip_id", "in", gone.ids)]).trip_id
+        (gone & ran).write({"retired": True})
+        (gone - ran).unlink()
 
     @api.model
     def algharb_school_route_archive(self, route_id):
@@ -202,8 +263,12 @@ class AlgharbStudent(models.Model):
         row["bus"] = self._algharb_bus_row(route.bus_id) if route.bus_id else None
         row["pupils"] = [{**s._algharb_row(), "guardian_email": s.guardian_id.email or "",
                           "to_school": s in morning, "home": s in home,
+                          "pickup_shift": s.bus_pickup_shift, "dropoff_shift": s.bus_dropoff_shift,
                           "address": ", ".join(filter(None, [s.guardian_id.street, s.guardian_id.city]))} for s in riders]
         row["school"] = self.env.company.name
+        row["skips"] = self.algharb_school_ride_skips(route.id)
+        row["levels"] = [{"id": lv.id, "name": lv.name} for lv in self.env["algharb.school.level"].search(
+            [("company_id", "=", self.env.company.id)])]
         row["candidates"] = [{"id": s.id, "name": s.name, "class_name": s.class_id.name or ""} for s in self.search([
             ("company_id", "=", self.env.company.id), ("state", "=", "enrolled"), ("route_id", "!=", route.id),
             ("return_route_id", "!=", route.id)])]
@@ -212,7 +277,9 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_transport_assign(self, student_id, route_id=None, stop_id=None, direction="both"):
         """Puts a pupil on a route (and stop) for the morning trip, the afternoon trip or both, checking the seats of
-        each trip's bus. No route takes the pupil off that trip; with neither trip left, off the bus."""
+        each trip's bus. stop_id "home": the stop at the family's door on that route (made when missing, at the end
+        of the route; brothers and sisters share it). No route takes the pupil off that trip; with neither trip
+        left, off the bus."""
         self._algharb_check()
         student = self._algharb_get("algharb.student", student_id)
         if direction not in ("both", "to_school", "home"):
@@ -225,18 +292,33 @@ class AlgharbStudent(models.Model):
                 values.update(dict.fromkeys(fields_of[way], False))
         else:
             route = self._algharb_get("algharb.school.route", route_id)
-            stop = route.stop_ids.filtered(lambda s: s.id == int(stop_id or 0))
-            if stop_id and not stop:
-                raise UserError(self.env._("The stop is not on this route."))
+            if stop_id == "home":
+                stop = self._algharb_home_stop(route, student)
+            else:
+                stop = route.stop_ids.filtered(lambda s: s.id == int(stop_id or 0))
+                if stop_id and not stop:
+                    raise UserError(self.env._("The stop is not on this route."))
             for way in ways:
                 route_field, stop_field = fields_of[way]
-                trip = route.trip_ids.filtered(lambda t, w=way: t.direction == w)
-                if trip and student[route_field] != route:
-                    self._algharb_check_seats(trip, 1 if student.state == "enrolled" else 0)
                 values.update({route_field: route.id, stop_field: stop.id or False})
         student.write(values)
         student.transport = bool(student.route_id or student.return_route_id)
+        for route in student.route_id | student.return_route_id:
+            for trip in route.trip_ids.filtered(lambda t: not t.retired and t.direction in ways):
+                self._algharb_check_seats(trip)
         return student._algharb_row()
+
+    @api.model
+    def _algharb_home_stop(self, route, student):
+        family = student.guardian_id
+        if not family:
+            raise UserError(self.env._("Give the pupil a guardian first: the stop is at the family's door."))
+        stop = route.stop_ids.filtered(lambda s: s.family_id == family)[:1]
+        if not stop:
+            stop = self.env["algharb.school.stop"].create({
+                "route_id": route.id, "family_id": family.id, "name": family.name,
+                "sequence": max(route.stop_ids.mapped("sequence") or [0]) + 10})
+        return stop
 
     # ------------------------------------------------------------------ canteen
 

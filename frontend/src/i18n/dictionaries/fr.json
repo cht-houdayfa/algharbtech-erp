@@ -3049,7 +3049,8 @@
       "pickedBy": "Indiquez le nom de la personne qui récupère l'élève.",
       "complaint": "Indiquez pourquoi l'élève est venu.",
       "calendarName": "Donnez un nom au congé ou à l'événement.",
-      "calendarDates": "Le dernier jour précède le premier."
+      "calendarDates": "Le dernier jour précède le premier.",
+      "shift": "Le décalage est un nombre de minutes entre -90 et 90."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3124,7 +3125,10 @@
       "calendarSaved": "Calendrier enregistré.",
       "calendarRemoved": "Retiré du calendrier.",
       "calendarLoaded": "Jours fériés et vacances officiels ajoutés.",
-      "calendarUpToDate": "Le calendrier officiel était déjà chargé."
+      "calendarUpToDate": "Le calendrier officiel était déjà chargé.",
+      "rideSkip": "C'est noté : le bus n'attendra pas.",
+      "rideBack": "C'est noté : l'élève prend le bus.",
+      "busShift": "L'heure propre de l'élève est enregistrée."
     },
     "fees": {
       "registration": "Inscription",
@@ -3720,7 +3724,20 @@
       "editTitle": "Modifier la séance",
       "write": "Noter une séance",
       "cancel": "Annuler",
-      "homeworkTitle": "Devoirs à venir"
+      "homeworkTitle": "Devoirs à venir",
+      "files": "Fichiers",
+      "addFiles": "Joindre",
+      "filesHelp": "Photo (appareil ou galerie), PDF, Word, Excel ou PowerPoint : jusqu'à 5 fichiers de 10 Mo chacun.",
+      "uploading": "Envoi des fichiers… {done}/{total}",
+      "removeFile": "Retirer",
+      "continue": "Continuer",
+      "fileFailed": "Le fichier n'a pas pu être envoyé.",
+      "fileProblems": {
+        "type": "type non accepté",
+        "size": "plus de 10 Mo",
+        "empty": "fichier vide",
+        "tooMany": "{n} fichiers au plus par séance"
+      }
     },
     "messages": {
       "title": "Communication avec les familles",
@@ -3878,7 +3895,39 @@
         "home": "Retour seulement"
       },
       "takeOffTrip": "Retirer de ce trajet",
-      "listAll": "Les deux trajets"
+      "listAll": "Les deux trajets",
+      "week": "Semaine du bus",
+      "special": "Spécial",
+      "specials": "Trajets spéciaux",
+      "specialsHelp": "Trajets qui remplacent le trajet principal certains jours (la demi-journée du mercredi) ou pour certains niveaux (le collège qui sort plus tard). Ils passent par les mêmes arrêts, décalés d'autant que leur départ.",
+      "addSpecial": "Ajouter un trajet spécial",
+      "removeSpecial": "Retirer",
+      "days": "Jours",
+      "levels": "Niveaux",
+      "allLevels": "Tous les niveaux",
+      "mainDays": "Jours du trajet principal",
+      "everyDay": "Tous les jours de classe",
+      "homeStop": "🏠 Devant la maison de la famille",
+      "homeStopTag": "Porte",
+      "shift": "Heure propre",
+      "shiftHelp": "Minutes ajoutées à l'heure de l'arrêt pour cet élève (ex. 5 ou -10).",
+      "pickupShift": "Matin (min)",
+      "dropoffShift": "Après-midi (min)",
+      "saveShift": "Enregistrer",
+      "shiftN": "{n} min",
+      "notRiding": "Ne prend pas le bus",
+      "notRidingTitle": "Ne prendra pas le bus",
+      "notRidingHelp": "Le chauffeur le voit sur sa liste et n'attend pas à l'arrêt.",
+      "notRidingParentHelp": "Prévenez le bus jusqu'à {n} minutes avant son départ. Ensuite, appelez le chauffeur.",
+      "notRidingSave": "Prévenir le bus",
+      "notRidingList": "Jours sans bus",
+      "noSkips": "Aucun.",
+      "rideBack": "Prend le bus finalement",
+      "skipBy": {
+        "family": "signalé par la famille",
+        "school": "signalé par l'école"
+      },
+      "date": "Jour"
     },
     "canteen": {
       "title": "Cantine",
@@ -4690,7 +4739,14 @@
     "signOutConfirm": "Déconnecter cette personne de tous ses téléphones et navigateurs ? Elle devra se reconnecter.",
     "remove": "Retirer",
     "deleteConfirm": "Retirer cette personne de l'équipage ? Son compte est fermé.",
-    "edit": "Modifier"
+    "edit": "Modifier",
+    "notRidingToday": "Ne prend pas le bus aujourd'hui",
+    "notRidingBy": {
+      "family": "Absent du bus aujourd'hui (famille)",
+      "school": "Absent du bus aujourd'hui (école)"
+    },
+    "dayOff": "Pas d'école aujourd'hui ({name}) : aucun trajet.",
+    "ownTime": "heure propre {time}"
   },
   "pwa": {
     "name": "Algharb ERP",

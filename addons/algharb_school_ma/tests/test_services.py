@@ -138,3 +138,66 @@ class TestTransportAndCanteen(TransactionCase):
         # Billed once: November does not bill September's meals again.
         november = {(l["student"], l["kind"]) for f in S.algharb_school_billing("2093-11-01")["families"] for l in f["lines"]}
         self.assertNotIn(("Badr", "canteen"), november)
+
+    def test_bus_week(self):
+        """Special trips (Wednesday's half day, a level leaving later), a pupil's own time, the family's door stop
+        and the days a pupil will not ride."""
+        S, Student = self.S, self.env["algharb.student"]
+        level = Student.browse(self.a["id"]).level_id
+        bus = S.algharb_school_bus_save({"name": "Bus W", "seats": 3})
+        route = S.algharb_school_route_save({"name": "Hay Riad", "bus_id": bus["id"], "stops": [
+            {"name": "Mahaj", "pickup": "07:10", "dropoff": "16:50"}, {"name": "Souissi", "pickup": "07:25", "dropoff": "17:05"}],
+            "trips": [{"direction": "to_school", "start": "07:00", "end": "07:45"},
+                      {"direction": "home", "start": "16:30", "end": "17:15"}]})
+        route = S.algharb_school_route_save({**route, "specials": [
+            {"direction": "home", "weekdays": "25", "level_ids": [], "start": "12:15", "end": "13:00"}]})
+        special = route["specials"][0]
+        self.assertEqual(special["times"], ["12:35", "12:50"])  # the stops moved with the earlier departure
+        mahaj = route["stops"][0]["id"]
+        S.algharb_school_transport_assign(self.a["id"], route["id"], mahaj)
+        week = S.algharb_school_bus_week(self.a["id"])["week"]
+        monday, wednesday = week[0], week[2]
+        self.assertEqual((monday["to_school"]["time"], monday["home"]["time"]), ("07:10", "16:50"))
+        self.assertEqual((wednesday["home"]["time"], wednesday["home"]["special"]), ("12:35", True))
+        # A pupil's own adjustment.
+        S.algharb_school_bus_shift(self.a["id"], 5, -10)
+        week = S.algharb_school_bus_week(self.a["id"])["week"]
+        self.assertEqual((week[0]["to_school"]["time"], week[0]["home"]["time"], week[2]["home"]["time"]),
+                         ("07:15", "16:40", "12:25"))
+        with self.assertRaises(UserError):
+            S.algharb_school_bus_shift(self.a["id"], 120, 0)
+        # Two special trips claiming the same pupils on the same day are refused.
+        with self.assertRaises(ValidationError):
+            S.algharb_school_route_save({**route, "specials": [
+                {**special, "level_ids": []},
+                {"direction": "home", "weekdays": "2", "level_ids": [], "start": "13:30", "end": "14:00"}]})
+        # A level's own trip wins over the trip for everyone.
+        S.algharb_school_route_save({**route, "specials": [
+            {**special, "level_ids": []},
+            {"direction": "home", "weekdays": "0", "level_ids": [level.id], "start": "18:00", "end": "18:45"}]})
+        week = S.algharb_school_bus_week(self.a["id"])["week"]
+        self.assertEqual(week[0]["home"]["time"], "18:10")  # 16:50 + 1h30, less 10 min
+        # The family's door: made once, shared by brothers and sisters.
+        b = Student.browse(self.b["id"])
+        b.guardian_id = Student.browse(self.c["id"]).guardian_id
+        S.algharb_school_transport_assign(self.b["id"], route["id"], "home")
+        S.algharb_school_transport_assign(self.c["id"], route["id"], "home")
+        self.assertEqual(b.stop_id, Student.browse(self.c["id"]).stop_id)
+        self.assertEqual((b.stop_id.family_id, b.stop_id.name), (b.guardian_id, b.guardian_id.name))
+        # Seats are counted per trip and day: a fourth pupil does not fit the bus.
+        d = S.algharb_school_student_create({"name": "Dina", "class_id": self.cls["id"], "enrolment_date": "2093-09-01",
+                                             "guardian": {"name": "Famille Dina"}})
+        with self.assertRaises(UserError):
+            S.algharb_school_transport_assign(d["id"], route["id"], mahaj)
+        # Not riding: the office any time, a removed special trip that ran is kept out of use.
+        Run = self.env["algharb.school.run"]
+        today = Run._algharb_today(self.env.company)
+        a = Student.browse(self.a["id"])
+        if a._algharb_bus_trip("home", today.weekday()):
+            skips = S.algharb_school_ride_skip(a.id, str(today), "home")
+            self.assertEqual([s["direction"] for s in skips], ["home"])
+            trip = a._algharb_bus_trip("home", today.weekday())
+            self.assertEqual(trip._skips_on(today), {a.id: "school"})
+            self.assertEqual(S.algharb_school_ride_skip(a.id, str(today), "home", True), [])
+        with self.assertRaises(UserError):
+            S.algharb_school_ride_skip(a.id, "2001-01-01", "both")

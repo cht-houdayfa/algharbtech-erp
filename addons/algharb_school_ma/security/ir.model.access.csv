@@ -76,3 +76,4 @@ access_school_exit_user,algharb.school.exit user,model_algharb_school_exit,group
 access_school_infirmary_user,algharb.school.infirmary user,model_algharb_school_infirmary,group_school_user,1,1,1,1
 access_school_calendar_user,algharb.school.calendar user,model_algharb_school_calendar,group_school_user,1,1,1,1
 access_school_calendar_teacher,algharb.school.calendar teacher,model_algharb_school_calendar,group_school_teacher,1,0,0,0
+access_school_ride_skip_user,algharb.school.ride.skip user,model_algharb_school_ride_skip,group_school_user,1,1,1,1

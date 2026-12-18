@@ -75,8 +75,9 @@ class AlgharbSchoolRun(models.Model):
         return int((fields.Datetime.now() - self.position_at).total_seconds()) if self.position_at else None
 
     def _algharb_riders(self):
+        """The pupils of the trip on the run's day (those whose trip that weekday it is, school open for them)."""
         self.ensure_one()
-        return self.trip_id.route_id._riders(self.direction)
+        return self.trip_id._riders_on(self.date)
 
     @staticmethod
     def _algharb_stop_of(student, direction):
@@ -125,18 +126,23 @@ class AlgharbSchoolRun(models.Model):
 
     @api.model
     def _algharb_crew_info(self, bus):
-        """What the crew's phone shows: the bus's trips of the day, each with its stops (times and positions), its
-        pupils (stop, parent's phone, boarded or not) and its run if started."""
+        """What the crew's phone shows: the bus's trips of the day (those running on this weekday with pupils, none on
+        a day without school), each with its stops (times and positions), its pupils (stop, time, parent's phone,
+        boarded or not, not riding today) and its run if started."""
         today = self._algharb_today(bus.company_id)
         runs = {r.trip_id.id: r for r in self.sudo().search([("bus_id", "=", bus.id), ("date", "=", today)])}
+        day_off = self.env["algharb.school.calendar"].sudo().with_company(bus.company_id)._algharb_closed_on(
+            today, self.env["algharb.school.level"])
         trips = []
         for trip in self._algharb_bus_trips(bus):
             run = runs.get(trip.id)
+            riders = trip._riders_on(today)
+            if not run and (day_off or not riders):
+                continue
             marks = {b.student_id.id: b.state for b in run.boarding_ids} if run else {}
-            riders = trip.route_id._riders(trip.direction)
+            skips = trip._skips_on(today)
             stops = [{"id": s.id, "name": s.name,
-                      "time": format_time(s.pickup if trip.direction == "to_school" else s.dropoff)
-                      if (s.pickup if trip.direction == "to_school" else s.dropoff) else "",
+                      "time": format_time(t) if (t := trip._stop_time(s)) is not None else "",
                       "lat": s.latitude or None, "lon": s.longitude or None} for s in trip.route_id.stop_ids]
             trips.append({
                 "id": trip.id, "route_name": trip.route_id.name, "direction": trip.direction,
@@ -146,9 +152,11 @@ class AlgharbSchoolRun(models.Model):
                 "pupils": [{"id": s.id, "name": s.name, "class_name": s.class_id.name or "",
                             "stop_id": self._algharb_stop_of(s, trip.direction).id or None,
                             "guardian_name": s.guardian_id.name or "", "guardian_phone": s.guardian_id.phone or "",
+                            "time": format_time(t) if (t := trip._pupil_time(s)) is not None else "",
+                            "skip": skips.get(s.id) or None,
                             "mark": marks.get(s.id)} for s in riders.sorted("name")],
             })
-        return {"school": bus.company_id.name, "date": fields.Date.to_string(today),
+        return {"school": bus.company_id.name, "date": fields.Date.to_string(today), "day_off": day_off or "",
                 "bus": {"id": bus.id, "name": bus.name, "plate": bus.plate or "", "driver": bus.driver or "",
                         "attendant": bus.attendant or ""},
                 "trips": trips}
@@ -157,7 +165,7 @@ class AlgharbSchoolRun(models.Model):
     def _algharb_crew_start(self, bus, trip_id):
         """Starts (or resumes) a trip of the day; a trip the bus left running is finished first."""
         trip = self.env["algharb.school.trip"].sudo().browse(int(trip_id or 0)).exists()
-        if not trip or not trip.active or trip._bus() != bus:
+        if not trip or not trip.active or trip.retired or trip._bus() != bus:
             raise UserError(self.env._("This trip is not this bus's."))
         today = self._algharb_today(bus.company_id)
         now = fields.Datetime.now()

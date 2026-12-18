@@ -3,14 +3,34 @@ import { Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
-import type { Diary, DiaryEntry } from "@/lib/school";
+import { diaryFileHref, fileSize } from "@/lib/diary-files";
+import type { Diary, DiaryEntry, DiaryFile } from "@/lib/school";
 import { addDays, weekDays, weekdayName } from "@/lib/school-query";
 import { DeleteDiary, DiaryForm, type DiaryDraft } from "./forms";
 
+/** The files of an entry, to open or download (`student`: a parent's link for that child). */
+export function DiaryFiles({ dict, locale, files, student }: { dict: Dictionary; locale: Locale; files?: DiaryFile[]; student?: number }) {
+  if (!files?.length) return null;
+  return (
+    <ul aria-label={dict.school.diary.files} className="mt-1.5 flex flex-wrap gap-2">
+      {files.map((f) => (
+        <li key={f.id}>
+          <a href={diaryFileHref(f.id, student)} target="_blank" rel="noopener"
+            className="inline-flex max-w-64 items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs ring-1 ring-sand-200 hover:bg-sand-100">
+            <span aria-hidden>{f.mimetype.startsWith("image/") ? "🖼️" : "📄"}</span>
+            <bdi className="truncate font-semibold text-brand-700">{f.name}</bdi>
+            <bdi dir="ltr" className="shrink-0 text-ink-500">{fileSize(f.size, locale)}</bdi>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** One school week of a class diary, day by day (read-only; `edit` builds the link to change an entry). */
-export function DiaryWeek({ dict, locale, start, today, entries, edit, empty }: {
+export function DiaryWeek({ dict, locale, start, today, entries, edit, empty, student }: {
   dict: Dictionary; locale: Locale; start: string; today: string; entries: DiaryEntry[];
-  edit?: (e: DiaryEntry) => string | null; empty: string;
+  edit?: (e: DiaryEntry) => string | null; empty: string; student?: number;
 }) {
   const k = dict.school.diary;
   return (
@@ -39,6 +59,7 @@ export function DiaryWeek({ dict, locale, start, today, entries, edit, empty }: 
                           <span dir="auto" className="block whitespace-pre-line text-start">{e.homework}</span>
                         </p>
                       )}
+                      <DiaryFiles dict={dict} locale={locale} files={e.files} student={student} />
                     </li>
                   );
                 })}
@@ -52,7 +73,9 @@ export function DiaryWeek({ dict, locale, start, today, entries, edit, empty }: 
 }
 
 /** Homework still to do, by due date. */
-export function HomeworkList({ dict, locale, homework, today }: { dict: Dictionary; locale: Locale; homework: DiaryEntry[]; today: string }) {
+export function HomeworkList({ dict, locale, homework, today, student }: {
+  dict: Dictionary; locale: Locale; homework: DiaryEntry[]; today: string; student?: number;
+}) {
   const k = dict.school.diary;
   if (homework.length === 0) return <p className="text-sm text-ink-500">{k.noHomework}</p>;
   return (
@@ -66,6 +89,7 @@ export function HomeworkList({ dict, locale, homework, today }: { dict: Dictiona
             </span>
           </p>
           <p dir="auto" className="mt-0.5 whitespace-pre-line text-start">{h.homework}</p>
+          <DiaryFiles dict={dict} locale={locale} files={h.files} student={student} />
         </li>
       ))}
     </ul>
@@ -119,7 +143,8 @@ export function DiaryPanel({ dict, locale, diary, base, query = {}, editId }: {
         {diary.closed ? <Card><p className="text-sm text-warning-700">{k.closed}</p></Card> : canWrite && (
           <Card>
             <h2 className="mb-3 font-semibold">{editing ? k.editTitle : k.write}</h2>
-            <DiaryFormSlot dict={dict} locale={locale} diary={diary} back={back} subjects={editable} draft={draft} editing={Boolean(editing)} />
+            <DiaryFormSlot dict={dict} locale={locale} diary={diary} back={back} subjects={editable} draft={draft} editing={Boolean(editing)}
+              files={editing?.files ?? []} />
             {editing && (
               <div className="mt-3 flex items-center justify-between gap-3">
                 <Link href={back} className="text-xs text-ink-500 hover:underline">{k.cancel}</Link>
@@ -137,11 +162,11 @@ export function DiaryPanel({ dict, locale, diary, base, query = {}, editId }: {
   );
 }
 
-function DiaryFormSlot({ dict, locale, diary, back, subjects, draft, editing }: {
+function DiaryFormSlot({ dict, locale, diary, back, subjects, draft, editing, files }: {
   dict: Dictionary; locale: Locale; diary: Diary; back: string;
-  subjects: { id: number; name: string }[]; draft: DiaryDraft; editing: boolean;
+  subjects: { id: number; name: string }[]; draft: DiaryDraft; editing: boolean; files: DiaryFile[];
 }) {
   // Remounted per entry so the uncontrolled fields take the entry's values.
   return <DiaryForm key={`${draft.subject}-${draft.date}-${editing}`} t={dict.school} locale={locale} classId={diary.class.id}
-    back={back} subjects={subjects} draft={draft} editing={editing} min={diary.week_start} max={diary.week_end} />;
+    back={back} subjects={subjects} draft={draft} editing={editing} min={diary.week_start} max={diary.week_end} files={files} />;
 }

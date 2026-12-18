@@ -255,6 +255,11 @@
         <field name="model_id" ref="model_algharb_school_crew"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_ride_skip_company" model="ir.rule">
+        <field name="name">Not taking the bus: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_ride_skip"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_school_boarding_company" model="ir.rule">
         <field name="name">Bus boarding: multi-company</field>
         <field name="model_id" ref="model_algharb_school_boarding"/>

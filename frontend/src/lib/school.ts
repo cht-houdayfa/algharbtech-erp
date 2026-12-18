@@ -194,8 +194,9 @@ export const getObsCategories = (locale: Locale, key: string) =>
   odoo<{ categories: ObsCategory[]; manager: boolean }>(key, M, "algharb_school_obs_categories", {}, locale);
 
 // ------------------------------------------------------------------ class diary, announcements, families' messages
+export type DiaryFile = { id: number; name: string; size: number; mimetype: string };
 export type DiaryEntry = { id: number; date: string; subject_id: number; subject_name: string; content: string; homework: string;
-  due_date: string | null; teacher_name: string; class_id: number; class_name: string };
+  due_date: string | null; teacher_name: string; class_id: number; class_name: string; files?: DiaryFile[] };
 export type Diary = {
   class: SchoolClass; week_start: string; week_end: string; today: string; closed: boolean; teacher: boolean;
   subjects: { id: number; name: string; editable: boolean; teacher_name: string }[];
@@ -291,15 +292,22 @@ export type Dashboard = {
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
 
 export type Trip = { id: number; direction: Direction; route_id: number; route_name: string; bus_id: number | null; bus_name: string;
-  own_bus: boolean; seats: number; riders: number; start: string; end: string };
+  own_bus: boolean; seats: number; riders: number; start: string; end: string;
+  /** The route's everyday trip; the others are special trips for some days or levels. */
+  is_main: boolean; weekdays: string; level_ids: number[]; levels: string[] };
+/** A special trip with the time it passes each stop of its route (in the route's order). */
+export type SpecialTrip = Trip & { times: string[] };
+export type RideSkip = { id: number; date: string; direction: Direction; source: "family" | "school" };
+export type BusDay = { weekday: number } & Record<Direction, { trip_id: number; route: string; stop: string; time: string; start: string; special: boolean } | null>;
 export type Bus = { id: number; name: string; plate: string; seats: number; driver: string; driver_phone: string; attendant: string;
   active: boolean; routes: string[]; trips: Trip[] };
-export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number; riders_home: number };
+export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number; riders_home: number; home?: boolean };
 export type BusRoute = { id: number; name: string; bus_id: number | null; bus_name: string; seats: number; fee: number; riders: number;
-  active: boolean; driver: string; driver_phone: string; stops: RouteStop[]; trips: Trip[] };
+  active: boolean; driver: string; driver_phone: string; stops: RouteStop[]; trips: Trip[]; specials: SpecialTrip[] };
 export type Transport = { buses: Bus[]; routes: BusRoute[]; waiting: Student[]; fee: number; currency: string; riders: number };
 export type RouteDetail = BusRoute & { bus: Bus | null; school: string;
-  pupils: (Student & { guardian_email: string; address: string; to_school: boolean; home: boolean })[];
+  pupils: (Student & { guardian_email: string; address: string; to_school: boolean; home: boolean; pickup_shift: number; dropoff_shift: number })[];
+  skips: (RideSkip & { student_id: number; name: string })[]; levels: { id: number; name: string }[];
   candidates: { id: number; name: string; class_name: string }[] };
 export type Menu = { date: string; starter: string; main: string; dessert: string; note: string };
 export type Canteen = { date: string; week_start: string; week_end: string; taken: boolean; menus: Menu[]; fee: number; meal_price: number;

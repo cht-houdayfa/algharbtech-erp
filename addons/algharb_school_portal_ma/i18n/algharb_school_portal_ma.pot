@@ -603,3 +603,33 @@ msgstr ""
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "You cover %(subject)s with %(cls)s on %(date)s at %(time)s."
 msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "This file no longer exists."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "Homework with a file: %s"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "%(names)s: %(subject)s homework due %(date)s, with a file to open."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "Choose the day."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "This child is not yours."
+msgstr ""

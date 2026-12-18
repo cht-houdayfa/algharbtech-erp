@@ -8,7 +8,7 @@ import type { CrewMember, LiveMap } from "@/lib/bus-types";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
-export type SchoolFormState = { error?: string; values?: Record<string, string> };
+export type SchoolFormState = { error?: string; values?: Record<string, string>; entry?: number; next?: string };
 export type FamilyHit = { id: number; name: string; phone: string; children: string };
 
 const M = "algharb.student";
@@ -755,13 +755,17 @@ export async function saveDiary(_prev: SchoolFormState, form: FormData): Promise
   if (values.homework && !values.due_date) return { error: "dueDate", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
+  let saved: { entry: { id: number } | null };
   try {
-    await odoo(key, M, "algharb_school_diary_save", { vals: { class_id: cls, subject_id: Number(values.subject), date: values.date,
+    saved = await odoo(key, M, "algharb_school_diary_save", { vals: { class_id: cls, subject_id: Number(values.subject), date: values.date,
       content: values.content, homework: values.homework, due_date: values.due_date || false } }, lang);
   } catch (e) {
     return { error: message(e), values };
   }
-  redirect(backTo(form, lang, "/school/diary", "diary").replace(/([?&])edit=[^&]*&?/, "$1"));
+  const next = backTo(form, lang, "/school/diary", "diary").replace(/([?&])edit=[^&]*&?/, "$1");
+  // Files chosen in the form are sent next by the browser (one request each), then it goes on to `next`.
+  if (form.get("with_files") === "1" && saved.entry) return { entry: saved.entry.id, next, values };
+  redirect(next);
 }
 
 export async function deleteDiary(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
@@ -863,17 +867,21 @@ export async function saveRoute(_prev: SchoolFormState, form: FormData): Promise
   const tripBuses = form.getAll("trip_bus").map((v) => String(v));
   const starts = form.getAll("trip_start").map((v) => String(v).trim());
   const ends = form.getAll("trip_end").map((v) => String(v).trim());
+  const days = form.getAll("trip_days").map((v) => String(v).replace(/[^0-6]/g, "").slice(0, 7));
   const trips = form.getAll("trip_direction").map((v) => String(v)).slice(0, 2)
     .filter((d): d is Direction => (DIRECTIONS as string[]).includes(d))
-    .map((direction, i) => ({ direction, bus_id: id(tripBuses[i]) ?? 0, start: starts[i] ?? "", end: ends[i] ?? "" }));
-  const echo = { ...values, stops: JSON.stringify(stops), trips: JSON.stringify(trips) };
+    .map((direction, i) => ({ direction, bus_id: id(tripBuses[i]) ?? 0, start: starts[i] ?? "", end: ends[i] ?? "", weekdays: days[i] ?? "012345" }));
+  const specialsRaw = form.get("specials");
+  const specials = specialsRaw === null ? null : parseSpecials(String(specialsRaw));
+  const echo = { ...values, stops: JSON.stringify(stops), trips: JSON.stringify(trips), ...(specialsRaw !== null ? { specials: String(specialsRaw).slice(0, 20000) } : {}) };
+  if (specials === undefined) return { error: "generic", values: echo };
   if (!values.name) return { error: "name", values: echo };
   const fee = parseAmount(values.fee || "0");
   if (fee === null) return { error: "amount", values: echo };
   for (const s of stops) {
     if ((s.pickup && parseTime(s.pickup) === null) || (s.dropoff && parseTime(s.dropoff) === null)) return { error: "time", values: echo };
   }
-  for (const tr of trips) {
+  for (const tr of [...trips, ...(specials ?? [])]) {
     if ((tr.start && parseTime(tr.start) === null) || (tr.end && parseTime(tr.end) === null)) return { error: "time", values: echo };
   }
   const key = await keyFor(lang);
@@ -882,7 +890,8 @@ export async function saveRoute(_prev: SchoolFormState, form: FormData): Promise
   try {
     row = await odoo<{ id: number }>(key, M, "algharb_school_route_save", {
       vals: { id: id(values.id) ?? false, name: values.name, bus_id: id(values.bus_id) ?? false, fee, stops,
-        trips: trips.map((tr) => ({ ...tr, bus_id: tr.bus_id || false })) } }, lang);
+        trips: trips.map((tr) => ({ ...tr, bus_id: tr.bus_id || false })),
+        ...(specials ? { specials: specials.map((sp) => ({ ...sp, id: sp.id || false, bus_id: sp.bus_id || false })) } : {}) } }, lang);
   } catch (e) {
     return { error: message(e), values: echo };
   }
@@ -903,19 +912,84 @@ export async function archiveRoute(_prev: SchoolFormState, form: FormData): Prom
   redirect(`/${lang}/school/transport?done=routeArchived`);
 }
 
+type SpecialVals = { id: number; direction: Direction; weekdays: string; level_ids: number[]; bus_id: number; start: string; end: string };
+
+/** The special trips the route form sends (as JSON): only known fields, at most 12; undefined when malformed. */
+function parseSpecials(raw: string): SpecialVals[] | undefined {
+  let rows: unknown;
+  try {
+    rows = JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+  if (!Array.isArray(rows) || rows.length > 12) return undefined;
+  const out: SpecialVals[] = [];
+  for (const r of rows) {
+    if (!r || typeof r !== "object") return undefined;
+    const x = r as Record<string, unknown>;
+    if (!(DIRECTIONS as readonly unknown[]).includes(x.direction)) return undefined;
+    out.push({ id: id(String(x.id ?? "")) ?? 0, direction: x.direction as Direction,
+      weekdays: String(x.weekdays ?? "").replace(/[^0-6]/g, "").slice(0, 7),
+      level_ids: Array.isArray(x.level_ids) ? x.level_ids.map((v) => Number(v)).filter((v) => Number.isInteger(v) && v > 0).slice(0, 50) : [],
+      bus_id: id(String(x.bus_id ?? "")) ?? 0, start: String(x.start ?? "").trim().slice(0, 8), end: String(x.end ?? "").trim().slice(0, 8) });
+  }
+  return out;
+}
+
+/** A pupil's own bus times: minutes added to (or taken from) their stop's morning and afternoon times. */
+export async function saveBusShift(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const student = id(form.get("student"));
+  if (!lang || !student) return { error: "generic" };
+  const values = { pickup: text(form, "pickup", 4) || "0", dropoff: text(form, "dropoff", 4) || "0" };
+  const minutes = (v: string) => (/^-?\d{1,3}$/.test(v) && Math.abs(Number(v)) <= 90 ? Number(v) : null);
+  const pickup = minutes(values.pickup), dropoff = minutes(values.dropoff);
+  if (pickup === null || dropoff === null) return { error: "shift", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_bus_shift", { student_id: student, pickup_shift: pickup, dropoff_shift: dropoff }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/transport", "busShift"));
+}
+
+/** The school notes that a pupil will not ride on a day (one way or both), or cancels it. */
+export async function schoolRideSkip(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const student = id(form.get("student"));
+  if (!lang) return { error: "generic" };
+  const values = { student: text(form, "student", 9), date: text(form, "date", 10), direction: text(form, "direction", 12) || "both",
+    cancel: form.get("cancel") ? "1" : "" };
+  if (!student) return { error: "pupilChoice", values };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date)) return { error: "date", values };
+  if (!["both", ...DIRECTIONS].includes(values.direction)) return { error: "generic", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_ride_skip", { student_id: student, date: values.date, direction: values.direction,
+      cancel: Boolean(values.cancel) }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/transport", values.cancel ? "rideBack" : "rideSkip"));
+}
+
 export async function assignTransport(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   const student = id(form.get("student"));
   if (!lang) return { error: "generic" };
   const values = { student: text(form, "student", 9), route: text(form, "route", 9), stop: text(form, "stop", 9),
     direction: text(form, "direction", 12) || "both" };
+  const stop = values.stop === "home" ? "home" : id(values.stop) ?? false;
   if (!student) return { error: "pupilChoice", values };
   if (!["both", ...DIRECTIONS].includes(values.direction)) return { error: "generic", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
     await odoo(key, M, "algharb_school_transport_assign", { student_id: student, route_id: id(values.route) ?? false,
-      stop_id: id(values.stop) ?? false, direction: values.direction }, lang);
+      stop_id: stop, direction: values.direction }, lang);
   } catch (e) {
     return { error: message(e), values };
   }

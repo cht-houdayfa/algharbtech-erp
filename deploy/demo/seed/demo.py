@@ -513,6 +513,15 @@ with step("transport: buses, routes, crew"):
     S.algharb_school_crew_invite(crew_id, lang="ar", link_base=LINK)
     set_password("0661234567")
 
+with step("transport: half days, door stops, own times"):
+    # Wednesday and Saturday afternoons: the bus leaves at 12:15 (the stops move with it).
+    route1 = S.algharb_school_route_save({**route1, "specials": [
+        {"direction": "home", "weekdays": "25", "level_ids": [], "start": "12:15", "end": "13:00"}]})
+    riders = S.search([("route_id", "=", route1["id"])], order="id")
+    if riders:
+        S.algharb_school_transport_assign(riders[0].id, route1["id"], "home")  # picked up at the family's door
+        S.algharb_school_bus_shift(riders[-1].id, 5, -5)
+
 with step("canteen menus and meals"):
     for i, day in enumerate(schooldays(5, TODAY + timedelta(days=4))):
         S.algharb_school_menu_save({"date": d(day), "menu": ["Couscous aux légumes", "طاجين الدجاج بالبرقوق",

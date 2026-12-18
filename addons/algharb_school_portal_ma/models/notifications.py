@@ -29,8 +29,11 @@ class AlgharbSchoolRun(models.Model):
         if not any(position):
             return
         marks = {b.student_id.id: b.state for b in self.boarding_ids}
+        skips = self.trip_id._skips_on(self.date)
         by_stop = {}
         for child in self._algharb_riders():
+            if child.id in skips:
+                continue
             mark = marks.get(child.id)
             # Morning: children still waiting at their stop. Afternoon: children on the bus, not yet dropped off.
             if (self.direction == "to_school" and mark) or (self.direction == "home" and mark != "boarded"):
