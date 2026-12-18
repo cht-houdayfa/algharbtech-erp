@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.algharb_school_ma.lib import geo
 from odoo.addons.algharb_school_ma.lib.school import format_time, month_start
@@ -17,16 +18,16 @@ class AlgharbSchoolParent(models.AbstractModel):
 
     @api.model
     def _algharb_trip_block(self, child, direction):
-        """The child's bus one way: the route, its stop and time (pick-up in the morning, drop-off in the afternoon),
-        the bus of that trip and its crew."""
+        """The child's bus one way: the route, its stop and time (pick-up in the morning, drop-off in the afternoon)
+        on its main trip, the bus of that trip and its crew. The times of each weekday are in the week."""
         route, stop = (child.route_id, child.stop_id) if direction == "to_school" else \
             (child.return_route_id, child.return_stop_id)
         if not route:
             return None
-        trip = route.trip_ids.filtered(lambda t: t.direction == direction)[:1]
+        trip = route._main_trip(direction)
         bus = trip._bus() if trip else route.bus_id
-        time = stop.pickup if direction == "to_school" else stop.dropoff
-        return {"route": route.name, "stop": stop.name or "", "time": format_time(time) if time else "",
+        time = trip._pupil_time(child) if trip else None
+        return {"route": route.name, "stop": stop.name or "", "time": format_time(time) if time is not None else "",
                 "start": format_time(trip.start) if trip and trip.end > trip.start else "",
                 "end": format_time(trip.end) if trip and trip.end > trip.start else "",
                 "bus": bus.name or "", "plate": bus.plate or "", "driver": bus.driver or "",
@@ -47,13 +48,15 @@ class AlgharbSchoolParent(models.AbstractModel):
             trips = {d: self._algharb_trip_block(child, d) for d in ("to_school", "home")}
             rows.append({
                 "id": child.id, "name": child.name, "class_name": child.class_id.name or "",
-                "transport": {**trips, "waiting": False} if any(trips.values())
+                "transport": {**trips, "waiting": False, "week": child._algharb_bus_week(),
+                              "skips": child._algharb_ride_skips()} if any(trips.values())
                 else {"to_school": None, "home": None, "waiting": True} if child.transport else None,
                 "canteen": {"plan": child.canteen_plan, "meals": meals.get(child, 0)} if child.canteen else None,
                 "allergies": child.allergies or "",
             })
         Student = Student.with_company(company)
         return {"week_start": _ds(monday), "week_end": _ds(saturday), "today": _ds(today),
+                "skip_minutes": company.algharb_school_ride_skip_minutes,
                 "menus": Student._algharb_menu_rows(monday, saturday), "children": rows,
                 "meal_price": company.algharb_school_meal_price, "currency": company.currency_id.name}
 
@@ -67,9 +70,10 @@ class AlgharbSchoolParent(models.AbstractModel):
         today = Run._algharb_today(company)
         rows = []
         for child in children.filtered(lambda c: c.state == "enrolled"):
+            skips = {s["direction"] for s in child._algharb_ride_skips(today) if s["date"] == _ds(today)}
             for direction, route in (("to_school", child.route_id), ("home", child.return_route_id)):
-                trip = route.trip_ids.filtered(lambda t, d=direction: t.direction == d)[:1]
-                if not trip:
+                trip = child._algharb_bus_trip(direction, today.weekday())
+                if not trip or not trip._riders_on(today) & child:
                     continue
                 run = Run.search([("trip_id", "=", trip.id), ("date", "=", today)], limit=1)
                 stop = Run._algharb_stop_of(child, direction)
@@ -84,6 +88,8 @@ class AlgharbSchoolParent(models.AbstractModel):
                     "stop_lon": coords[1] if coords else None,
                     "start": format_time(trip.start) if trip.end > trip.start else "",
                     "end": format_time(trip.end) if trip.end > trip.start else "",
+                    "time": format_time(t) if (t := trip._pupil_time(child)) is not None else "",
+                    "skip": direction in skips,
                     "state": run.state if run else "planned", "bus": (run.bus_id if run else trip._bus()).name or "",
                     "driver_phone": (run.bus_id if run else trip._bus()).driver_phone or "",
                     "position": position if run and run.state == "running" else None,
@@ -92,3 +98,16 @@ class AlgharbSchoolParent(models.AbstractModel):
                     "ended_at": _iso(run.ended_at) if run and run.state == "done" else None,
                 })
         return {"date": _ds(today), "trips": rows}
+
+    @api.model
+    def algharb_parent_ride_skip(self, student_id, date, direction="both", cancel=False):
+        """The family says their child will not take the bus on a day (or takes it after all), until shortly before
+        the trip leaves; the crew see it on their list."""
+        _guardian, children, company = self._algharb_parent()
+        child = children.filtered(lambda c: c.id == int(student_id or 0) and c.state == "enrolled")
+        if not child:
+            raise AccessError(self.env._("This child is not yours."))
+        day = fields.Date.to_date(date) if date else None
+        if not day:
+            raise UserError(self.env._("Choose the day."))
+        return child.with_company(company)._algharb_ride_skip(day, direction, cancel=bool(cancel), family=True)

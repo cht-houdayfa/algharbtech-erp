@@ -33,7 +33,13 @@
     "start": "Start",
     "restart": "Resume",
     "done": "Ended",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "ownTime": "own time {time}",
+    "notRiding": {
+      "family": "Not riding today (family)",
+      "school": "Not riding today (school)"
+    },
+    "dayOff": "No school today ({name}): no trip."
   },
   "directions": {
     "to_school": "To school",

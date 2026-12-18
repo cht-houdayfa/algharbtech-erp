@@ -628,3 +628,15 @@ msgstr "Devoir avec fichier : %s"
 #: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
 msgid "%(names)s: %(subject)s homework due %(date)s, with a file to open."
 msgstr "%(names)s : devoir de %(subject)s pour le %(date)s, avec un fichier à ouvrir."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "Choose the day."
+msgstr "Choisissez le jour."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "This child is not yours."
+msgstr "Cet enfant n'est pas le vôtre."

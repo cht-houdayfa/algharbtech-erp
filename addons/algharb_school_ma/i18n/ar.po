@@ -5424,3 +5424,194 @@ msgstr "هذا الملف لم يعد موجوداً."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_diary__attachment_ids
 msgid "Files"
 msgstr "الملفات"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "%(trip)s and %(other)s run on the same day for the same pupils: change their days or levels."
+msgstr "%(trip)s و%(other)s تسيران في اليوم نفسه للتلاميذ أنفسهم: غيّر أيامهما أو مستوياتهما."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "%s has no bus on that day."
+msgstr "ليست لـ%s حافلة في ذلك اليوم."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "A level belongs to another school."
+msgstr "أحد المستويات تابع لمدرسة أخرى."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "A route has one main trip each way."
+msgstr "للخط رحلة رئيسية واحدة في كل اتجاه."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_trip__level_ids
+msgid "A special trip only for these levels. Empty: every level."
+msgstr "رحلة خاصة بهذه المستويات فقط. فارغ: كل المستويات."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_trip__retired
+msgid "A special trip removed after it ran: kept for its history."
+msgstr "رحلة خاصة حُذفت بعد أن سارت: تُحفظ لأجل سجلها."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_stop__family_id
+msgid "A stop at a family's door (door-to-door bus): its children share it."
+msgstr "محطة أمام باب عائلة (نقل من الباب إلى الباب): يتقاسمها أبناؤها."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_ride_skip_skip_uniq
+msgid "Already noted for this day and trip."
+msgstr "مسجَّل مسبقاً لهذا اليوم وهذه الرحلة."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "Choose a day between today and the next two months."
+msgstr "اختر يوماً بين اليوم والشهرين القادمين."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Choose the days of the trip %s."
+msgstr "اختر أيام الرحلة %s."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Choose the way of the special trip: to school or home."
+msgstr "اختر اتجاه الرحلة الخاصة: إلى المدرسة أو إلى المنزل."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__bus_dropoff_shift
+msgid "Drop-off Adjustment (min)"
+msgstr "تعديل وقت النزول (دقيقة)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_ride_skip_minutes
+msgid "Families may say their child will not take the bus until this many minutes before the trip leaves."
+msgstr "يمكن للعائلات الإعلان أن طفلها لن يركب الحافلة حتى هذا العدد من الدقائق قبل انطلاق الرحلة."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__family_id
+msgid "Family's Door"
+msgstr "باب العائلة"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Give the pupil a guardian first: the stop is at the family's door."
+msgstr "حدّد ولي أمر التلميذ أولاً: المحطة أمام باب العائلة."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services_api.py:0
+msgid "Give the special trip %s its departure and arrival times."
+msgstr "حدّد وقتي انطلاق ووصول الرحلة الخاصة %s."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "It is too late to change today's %(trip)s online: please call the bus (%(phone)s)."
+msgstr "فات وقت تغيير %(trip)s اليوم عبر الإنترنت: اتصل بالحافلة (%(phone)s)."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__is_main
+msgid "Main Trip"
+msgstr "الرحلة الرئيسية"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__bus_dropoff_shift
+msgid "Minutes added to (or taken from) the stop's afternoon time for this pupil."
+msgstr "دقائق تضاف إلى وقت المحطة مساءً (أو تُطرح منه) لهذا التلميذ."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__bus_pickup_shift
+msgid "Minutes added to (or taken from) the stop's morning time for this pupil."
+msgstr "دقائق تضاف إلى وقت المحطة صباحاً (أو تُطرح منه) لهذا التلميذ."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__retired
+msgid "No Longer Used"
+msgstr "لم تعد مستعملة"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "No school on that day (%s): there is no bus."
+msgstr "لا دراسة في ذلك اليوم (%s): لا توجد حافلة."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_ride_skip_minutes
+msgid "Not Riding: Notice (min)"
+msgstr "عدم الركوب: مهلة الإعلام (دقيقة)"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_ride_skip
+msgid "Not Taking the Bus"
+msgstr "لن يركب الحافلة"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__bus_pickup_shift
+msgid "Pick-up Adjustment (min)"
+msgstr "تعديل وقت الركوب (دقيقة)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__user_id
+msgid "Recorded By"
+msgstr "سجّله"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__source
+msgid "Said By"
+msgstr "أعلنه"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "Sunday"
+msgstr "الأحد"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "The adjustment is %s minutes at most: otherwise choose another stop."
+msgstr "أقصى تعديل %s دقيقة: وإلا فاختر محطة أخرى."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "The adjustment is a number of minutes, e.g. 5 or -10."
+msgstr "التعديل عدد من الدقائق، مثلاً 5 أو ‎-10."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_trip__weekdays
+msgid "The days the trip runs: 0 Monday ... 5 Saturday."
+msgstr "أيام سير الرحلة: 0 الإثنين ... 5 السبت."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "The main trip is for every level."
+msgstr "الرحلة الرئيسية لكل المستويات."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_trip__is_main
+msgid "The route's everyday trip this way; the others are special trips for some weekdays or levels."
+msgstr "الرحلة اليومية للخط في هذا الاتجاه؛ والأخرى رحلات خاصة لبعض الأيام أو المستويات."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/services.py:0
+msgid "The trip %s runs on no day."
+msgstr "الرحلة %s لا تسير في أي يوم."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__weekdays
+msgid "Weekdays"
+msgstr "أيام الأسبوع"

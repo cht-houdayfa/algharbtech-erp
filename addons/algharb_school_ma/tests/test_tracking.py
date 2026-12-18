@@ -28,6 +28,7 @@ class TestBusTracking(TransactionCase):
         cls.route = S.algharb_school_route_save({"name": "Gauthier", "bus_id": cls.bus["id"], "stops": [
             {"name": "Gauthier", "pickup": "07:10", "dropoff": "17:10"}, {"name": "Lusitania", "pickup": "07:25", "dropoff": "17:00"}]})
         cls.stop1, cls.stop2 = cls.route["stops"][0]["id"], cls.route["stops"][1]["id"]
+        cls.env["algharb.school.trip"].search([]).write({"weekdays": "0123456"})  # whatever day the tests run
         S.algharb_school_transport_assign(cls.a["id"], cls.route["id"], cls.stop2)
         S.algharb_school_transport_assign(cls.b["id"], cls.route["id"], cls.stop1, "to_school")
         cls.to_school, cls.home = (t["id"] for t in cls.route["trips"])

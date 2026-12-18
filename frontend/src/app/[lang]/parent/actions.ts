@@ -52,3 +52,23 @@ export async function parentBusLive(lang: string): Promise<ParentLive | null> {
     return null;
   }
 }
+
+/** The family says their child will not take the bus on a day (one way or both), or cancels it. */
+export async function parentRideSkip(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "generic" };
+  const values = { student: String(form.get("student") ?? "").slice(0, 9), date: String(form.get("date") ?? "").slice(0, 10),
+    direction: String(form.get("direction") ?? "both").slice(0, 12), cancel: form.get("cancel") ? "1" : "" };
+  if (!/^\d{1,9}$/.test(values.student) || !/^\d{4}-\d{2}-\d{2}$/.test(values.date) || !["both", "to_school", "home"].includes(values.direction)) {
+    return { error: "generic", values };
+  }
+  const session = await getSession();
+  if (!session?.portal) return { error: "generic", values };
+  try {
+    await odoo(session.key, "algharb.school.parent", "algharb_parent_ride_skip",
+      { student_id: Number(values.student), date: values.date, direction: values.direction, cancel: Boolean(values.cancel) }, lang);
+  } catch (e) {
+    return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic", values };
+  }
+  redirect(`/${lang}/parent/services?done=${values.cancel ? "rideBack" : "rideSkip"}`);
+}

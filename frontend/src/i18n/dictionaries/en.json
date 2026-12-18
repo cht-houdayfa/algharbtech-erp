@@ -3049,7 +3049,8 @@
       "pickedBy": "Give the name of the person taking the pupil.",
       "complaint": "Write why the pupil came.",
       "calendarName": "Give the day off or the event a name.",
-      "calendarDates": "The last day comes before the first one."
+      "calendarDates": "The last day comes before the first one.",
+      "shift": "The adjustment is a number of minutes between -90 and 90."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3124,7 +3125,10 @@
       "calendarSaved": "Calendar saved.",
       "calendarRemoved": "Removed from the calendar.",
       "calendarLoaded": "Official holidays and breaks added.",
-      "calendarUpToDate": "The official calendar was already loaded."
+      "calendarUpToDate": "The official calendar was already loaded.",
+      "rideSkip": "Noted: the bus will not wait.",
+      "rideBack": "Noted: the pupil takes the bus.",
+      "busShift": "The pupil's own time is saved."
     },
     "fees": {
       "registration": "Registration",
@@ -3891,7 +3895,39 @@
         "home": "Afternoon only"
       },
       "takeOffTrip": "Take off this trip",
-      "listAll": "Both trips"
+      "listAll": "Both trips",
+      "week": "Bus week",
+      "special": "Special",
+      "specials": "Special trips",
+      "specialsHelp": "Trips that replace the main one on some days (Wednesday's half day) or for some levels (the middle school leaving later). They pass the same stops, as much earlier or later as they leave.",
+      "addSpecial": "Add a special trip",
+      "removeSpecial": "Remove",
+      "days": "Days",
+      "levels": "Levels",
+      "allLevels": "All levels",
+      "mainDays": "Days of the main trip",
+      "everyDay": "Every school day",
+      "homeStop": "🏠 At the family's door",
+      "homeStopTag": "Door",
+      "shift": "Own time",
+      "shiftHelp": "Minutes added to the stop's time for this pupil (e.g. 5 or -10).",
+      "pickupShift": "Morning (min)",
+      "dropoffShift": "Afternoon (min)",
+      "saveShift": "Save",
+      "shiftN": "{n} min",
+      "notRiding": "Not riding",
+      "notRidingTitle": "Will not take the bus",
+      "notRidingHelp": "The driver sees it on their list and does not wait at the stop.",
+      "notRidingParentHelp": "Tell the bus until {n} minutes before it leaves. After that, call the driver.",
+      "notRidingSave": "Tell the bus",
+      "notRidingList": "Days without the bus",
+      "noSkips": "None.",
+      "rideBack": "Takes the bus after all",
+      "skipBy": {
+        "family": "said by the family",
+        "school": "said by the school"
+      },
+      "date": "Day"
     },
     "canteen": {
       "title": "Canteen",
@@ -4703,7 +4739,14 @@
     "signOutConfirm": "Sign this person out of every phone and browser? They will have to sign in again.",
     "remove": "Remove",
     "deleteConfirm": "Remove this person from the bus crew? Their account is closed.",
-    "edit": "Edit"
+    "edit": "Edit",
+    "notRidingToday": "Not riding today",
+    "notRidingBy": {
+      "family": "Not riding today (family)",
+      "school": "Not riding today (school)"
+    },
+    "dayOff": "No school today ({name}): no trip.",
+    "ownTime": "own time {time}"
   },
   "pwa": {
     "name": "Algharb ERP",

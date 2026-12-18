@@ -71,6 +71,7 @@ function TripCard({ x, t, locale, directions }: { x: ParentLiveTrip; t: B; local
     <div className={`rounded-xl p-3 ring-1 ${near ? "bg-warning-100 ring-warning-700" : "ring-sand-200"}`}>
       <p className="font-semibold"><bdi>{x.child_name}</bdi> · {directions[x.direction]}</p>
       <p className="text-sm text-ink-500"><bdi>{x.route}</bdi>{x.stop && <> · <bdi>{x.stop}</bdi></>}</p>
+      {x.skip && <p className="mt-2 rounded-lg bg-sand-100 px-2 py-1 text-sm font-semibold text-ink-700">{t.notRidingToday}</p>}
       <p className={`mt-2 text-sm font-semibold ${near ? "text-warning-700" : "text-ink-900"}`}>
         {x.state === "planned" ? t.planned.replace("{time}", x.start)
           : x.state === "done" ? (x.ended_at ? t.ended.replace("{time}", hhmm(x.ended_at, locale)) : t.done)

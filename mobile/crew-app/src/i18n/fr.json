@@ -33,7 +33,13 @@
     "start": "Démarrer",
     "restart": "Reprendre",
     "done": "Terminé",
-    "refresh": "Actualiser"
+    "refresh": "Actualiser",
+    "ownTime": "heure propre {time}",
+    "notRiding": {
+      "family": "Absent du bus aujourd'hui (famille)",
+      "school": "Absent du bus aujourd'hui (école)"
+    },
+    "dayOff": "Pas d'école aujourd'hui ({name}) : aucun trajet."
   },
   "directions": {
     "to_school": "Aller (vers l'école)",
