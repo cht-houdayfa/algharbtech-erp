@@ -11,6 +11,7 @@ export type BusRun = {
 export type CrewMember = {
   id: number; name: string; role: "driver" | "attendant"; phone: string; email: string; bus_id: number; bus_name: string;
   state: "none" | "invited" | "active"; login: string; last_login: string | null; sessions: number;
+  invite?: { expires: string; sent_at: string | null } | null;
 };
 /** A position the crew app kept (seconds since 1970 for `at`), sent with others in one go. */
 export type CrewPoint = { seq: number; at: number; lat: number; lon: number; accuracy: number | null; speed: number | null };

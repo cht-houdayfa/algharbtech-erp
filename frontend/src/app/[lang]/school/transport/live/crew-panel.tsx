@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { CopyLink } from "@/components/copy-link";
+import { InviteShare, InviteValidity } from "@/components/invite-share";
 import { Badge, Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -47,7 +47,7 @@ export function CrewForm({ t, b, locale, buses, member }: { t: T; b: B; locale: 
 }
 
 /** A crew member's account: open it (activation link to send), sign out every device, close it. */
-export function CrewRow({ m, t, b, locale, buses }: { m: CrewMember; t: T; b: B; locale: Locale; buses: { id: number; name: string }[] }) {
+export function CrewRow({ m, t, b, s, locale, buses }: { m: CrewMember; t: T; b: B; s: Dictionary["share"]; locale: Locale; buses: { id: number; name: string }[] }) {
   const [invite, inviteAction, inviting] = useActionState<CrewInviteState, FormData>(inviteCrew, {});
   const [access, accessAction, working] = useActionState<SchoolFormState, FormData>(crewAccess, {});
   const tone = m.state === "active" ? "success" : m.state === "invited" ? "warning" : "neutral";
@@ -68,6 +68,13 @@ export function CrewRow({ m, t, b, locale, buses }: { m: CrewMember; t: T; b: B;
           <form action={inviteAction}>{hidden}
             <Button variant="secondary" disabled={inviting} className="px-3 py-1.5">{m.state === "invited" ? b.inviteAgain : b.invite}</Button>
           </form>
+        )}
+        {m.state === "invited" && !invite.url && (
+          <InviteValidity t={s} locale={locale} invite={m.invite}>
+            <form action={accessAction} onSubmit={ask(s.cancelConfirm)}>{hidden}<input type="hidden" name="what" value="cancel_invite" />
+              <button disabled={working} className="font-semibold text-danger-700 hover:underline disabled:opacity-50">{s.cancel}</button>
+            </form>
+          </InviteValidity>
         )}
         {m.state !== "none" && m.sessions > 0 && (
           <form action={accessAction} onSubmit={ask(b.signOutConfirm)}>{hidden}<input type="hidden" name="what" value="sign_out" />
@@ -94,7 +101,7 @@ export function CrewRow({ m, t, b, locale, buses }: { m: CrewMember; t: T; b: B;
           {invite.url ? (
             <>
               <p className="mt-1 text-ink-500">{invite.emailed ? b.inviteSendEmailed : b.inviteSend}</p>
-              <div className="mt-2"><CopyLink url={invite.url} label={b.copy} copied={b.copied} /></div>
+              <div className="mt-2"><InviteShare t={s} locale={locale} url={invite.url} phone={m.phone} invite={invite.invite} name={m.name} /></div>
             </>
           ) : <p className="mt-1 text-ink-500">{b.inviteReopened}</p>}
         </div>

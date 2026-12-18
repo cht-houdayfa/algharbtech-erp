@@ -16,7 +16,8 @@ export type SchoolSettings = {
   // With the parents' portal (algharb_school_portal_ma): the school's CMI merchant account (the store key is never sent).
   cmi_client_id?: string; cmi_key_set?: boolean; cmi_live?: boolean;
 };
-export type ParentAccess = { state: "none" | "invited" | "active" | "revoked"; login: string; last_login: string | null };
+export type InviteLink = { expires: string; sent_at: string | null } | null;
+export type ParentAccess = { state: "none" | "invited" | "active" | "revoked"; login: string; last_login: string | null; invite?: InviteLink };
 
 export type Overview = {
   year: Year | null; students: number; unassigned: number; families: number; classes: SchoolClass[];
@@ -137,7 +138,7 @@ export type Lesson = {
   id: number; weekday: Weekday; start: string; end: string; hours: number; class_id: number; class_name: string;
   subject_id: number; subject_name: string; teacher_id: number | null; teacher_name: string; room_id: number | null; room_name: string;
 };
-export type TeacherLogin = { state: "none" | "invited" | "active"; login: string; last_login?: string | null };
+export type TeacherLogin = { state: "none" | "invited" | "active"; login: string; last_login?: string | null; invite?: InviteLink };
 export type Teacher = {
   id: number; name: string; phone: string; email: string; specialty: string; weekly_hours: number; active: boolean; note: string;
   assigned: number; scheduled: number; classes: string[]; login: TeacherLogin;

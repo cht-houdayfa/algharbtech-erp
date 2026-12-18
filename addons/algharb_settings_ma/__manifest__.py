@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Company settings and users",
-    "version": "19.0.0.2.0",
+    "version": "19.0.0.3.0",
     "summary": "Company profile, Moroccan identifiers, logo, users, roles and invitations for the Algharb frontend",
     "description": """
 Settings screen of the Algharb frontend, for the company's administrators:

@@ -187,3 +187,9 @@ msgstr "لا يمكنك إزالة دور المسؤول عن نفسك."
 #: code:addons/algharb_settings_ma/models/res_users.py:0
 msgid "Your access to %(company)s on Algharb ERP"
 msgstr "حسابك لدى %(company)s على الغرب ERP"
+
+#. module: algharb_settings_ma
+#. odoo-python
+#: code:addons/algharb_settings_ma/models/res_users.py:0
+msgid "This teacher already has a login or no longer exists."
+msgstr "هذا الأستاذ لديه حساب بالفعل أو لم يعد موجودًا."

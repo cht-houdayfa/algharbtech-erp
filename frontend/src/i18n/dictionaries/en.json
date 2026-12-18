@@ -1469,7 +1469,10 @@
         "parents": "Parents",
         "teacher": "Teacher",
         "manage": "Manage"
-      }
+      },
+      "teacherRecord": "Teacher's record",
+      "teacherNew": "New record with this name",
+      "teacherHelp": "Opens the teachers' area (timetable, roll call, marks of their own classes). Classes and subjects are given from the teacher's page."
     },
     "roles": {
       "admin": "Administrator",
@@ -3141,7 +3144,8 @@
       "changeSaved": "Change saved: the crew will see it.",
       "changeCancelled": "Change cancelled.",
       "doorAccepted": "The bus will use this position.",
-      "doorRefused": "Position refused."
+      "doorRefused": "Position refused.",
+      "inviteCancelled": "Invitation link cancelled: the account stays, you can send a new link."
     },
     "fees": {
       "registration": "Registration",
@@ -4835,5 +4839,16 @@
     "turnOff": "Turn off notifications on this device",
     "blocked": "Notifications are blocked for this site: allow them in the browser settings.",
     "failed": "Notifications could not be turned on. Try again."
+  },
+  "share": {
+    "link": "Invitation link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "whatsapp": "Send by WhatsApp",
+    "validUntil": "Link valid until {date}",
+    "message": "Hello {name}, here is your link to choose your password: {link}",
+    "messageUntil": "Hello {name}, here is your link to choose your password (valid until {date}): {link}",
+    "cancel": "Cancel the link",
+    "cancelConfirm": "Cancel this invitation link? It will stop working at once. The account stays: you can send a new link later."
   }
 }

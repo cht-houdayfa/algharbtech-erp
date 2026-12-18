@@ -38,11 +38,16 @@ class TestParentsPortal(TransactionCase):
         result = self._invite()
         self.assertTrue(result["url"].startswith("https://ecole.algharb.ma/fr/invite?token="))
         self.assertEqual(result["parent"]["state"], "invited")
+        self.assertTrue(result["parent"]["invite"]["expires"])
+        # The link alone can be cancelled: the access stays, a new link can be sent.
+        cancelled = self.Student.algharb_school_parent_invite_cancel(self.guardian.id)["parent"]
+        self.assertEqual((cancelled["state"], cancelled["invite"]), ("invited", None))
+        result = self._invite()
         user = self.env["res.users"].search([("login", "=", "sara.parent@example.ma")])
         self.assertTrue(user._is_portal())
         self.assertEqual(user.partner_id, self.guardian)
         self.assertEqual(self.guardian.email, "sara.parent@example.ma")
-        mail = self.env["mail.mail"].search([("email_to", "=", "sara.parent@example.ma")])
+        mail = self.env["mail.mail"].search([("email_to", "=", "sara.parent@example.ma")], order="id desc", limit=1)
         self.assertIn(result["url"].replace("&", "&amp;"), mail.body_html)
         # The same address cannot open a second account.
         other = self.env["res.partner"].browse(self.b["guardian_id"])

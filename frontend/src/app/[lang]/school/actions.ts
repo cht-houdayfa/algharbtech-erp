@@ -5,6 +5,7 @@ import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { DIRECTIONS, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar, type Direction } from "@/lib/school-query";
 import type { CrewMember, LiveMap } from "@/lib/bus-types";
+import type { InviteLink } from "@/lib/school";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -351,7 +352,7 @@ export async function remindFamilies(_prev: SchoolFormState, form: FormData): Pr
   redirect(family ? `/${lang}/school/families/${family}?${q}` : `/${lang}/school/families?${q}`);
 }
 
-export type InviteState = SchoolFormState & { url?: string };
+export type InviteState = SchoolFormState & { url?: string; invite?: InviteLink };
 
 export async function inviteParent(_prev: InviteState, form: FormData): Promise<InviteState> {
   const lang = langOf(form);
@@ -362,9 +363,9 @@ export async function inviteParent(_prev: InviteState, form: FormData): Promise<
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
-    const result = await odoo<{ url: string }>(key, M, "algharb_school_parent_invite",
+    const result = await odoo<{ url: string; parent: { invite?: InviteLink } }>(key, M, "algharb_school_parent_invite",
       { partner_id: family, email: values.email, lang, link_base: await requestBaseUrl() }, lang);
-    return { url: result.url, values };
+    return { url: result.url, invite: result.parent.invite ?? null, values };
   } catch (e) {
     return { error: message(e), values };
   }
@@ -579,9 +580,9 @@ export async function inviteTeacher(_prev: InviteState, form: FormData): Promise
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
-    const result = await odoo<{ url: string }>(key, M, "algharb_school_teacher_invite",
+    const result = await odoo<{ url: string; teacher: { login: { invite?: InviteLink } } }>(key, M, "algharb_school_teacher_invite",
       { teacher_id: teacher, email: values.email, lang, link_base: await requestBaseUrl() }, lang);
-    return { url: result.url || "-", values };
+    return { url: result.url || "-", invite: result.teacher.login.invite ?? null, values };
   } catch (e) {
     return { error: message(e), values };
   }
@@ -1094,7 +1095,7 @@ export async function saveCrew(_prev: SchoolFormState, form: FormData): Promise<
   return {};
 }
 
-export type CrewInviteState = SchoolFormState & { url?: string; login?: string; emailed?: boolean };
+export type CrewInviteState = SchoolFormState & { url?: string; login?: string; emailed?: boolean; invite?: InviteLink };
 
 /** Opens the crew member's account: a link to choose a password (to send by WhatsApp or SMS, emailed if possible). */
 export async function inviteCrew(_prev: CrewInviteState, form: FormData): Promise<CrewInviteState> {
@@ -1106,7 +1107,7 @@ export async function inviteCrew(_prev: CrewInviteState, form: FormData): Promis
   try {
     const r = await odoo<{ url: string; login: string; emailed: boolean; crew: CrewMember }>(key, M, "algharb_school_crew_invite",
       { crew_id: crew, lang, link_base: await requestBaseUrl() }, lang);
-    return { url: r.url, login: r.login, emailed: r.emailed };
+    return { url: r.url, login: r.login, emailed: r.emailed, invite: r.crew.invite ?? null };
   } catch (e) {
     return { error: message(e) };
   }
@@ -1121,6 +1122,7 @@ export async function crewAccess(_prev: SchoolFormState, form: FormData): Promis
     sign_out: ["algharb_school_crew_sign_out", "crewSignedOut"],
     revoke: ["algharb_school_crew_revoke", "crewRevoked"],
     delete: ["algharb_school_crew_delete", "crewDeleted"],
+    cancel_invite: ["algharb_school_crew_invite_cancel", "inviteCancelled"],
   };
   if (!lang || !crew || !Object.hasOwn(methods, what)) return { error: "generic" };
   const key = await keyFor(lang);
@@ -1601,4 +1603,25 @@ export async function decideDoor(_prev: SchoolFormState, form: FormData): Promis
     return { error: message(e) };
   }
   redirect(backTo(form, lang, "/school/transport/today", accept ? "doorAccepted" : "doorRefused"));
+}
+
+/** The invitation link of a teacher or a family stops working; the access stays, a new link can be sent. */
+export async function cancelInvite(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const kind = String(form.get("kind") ?? "");
+  const target = id(form.get("id"));
+  const methods: Record<string, [string, string, string]> = {
+    teacher: ["algharb_school_teacher_invite_cancel", "teacher_id", "/school/teachers/"],
+    parent: ["algharb_school_parent_invite_cancel", "partner_id", "/school/families/"],
+  };
+  if (!lang || !target || !Object.hasOwn(methods, kind)) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  const [method, param, page] = methods[kind];
+  try {
+    await odoo(key, M, method, { [param]: target }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}${page}${target}?done=inviteCancelled`);
 }

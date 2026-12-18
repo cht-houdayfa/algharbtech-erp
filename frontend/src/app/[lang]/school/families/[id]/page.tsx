@@ -142,7 +142,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             <Card className="h-fit">
               <h2 className="mb-1 font-semibold">{t.parentAccess.title}</h2>
               <p className="mb-3 text-xs text-ink-500">{t.parentAccess.help}</p>
-              <ParentAccess t={t} locale={locale} family={f.id} email={f.email} access={f.parent} />
+              <ParentAccess t={t} s={dict.share} locale={locale} family={f.id} email={f.email} phone={f.phone} name={f.name} access={f.parent} />
             </Card>
           )}
         </div>

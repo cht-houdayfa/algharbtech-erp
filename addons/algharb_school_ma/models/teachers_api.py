@@ -35,7 +35,8 @@ class AlgharbStudent(models.Model):
         if not user or not user.active:
             return {"state": "none", "login": ""}
         return {"state": "active" if user.login_date else "invited", "login": user.login,
-                "last_login": _ds(user.login_date)}
+                "last_login": _ds(user.login_date),
+                "invite": user.partner_id._algharb_invite_info() if not user.login_date else None}
 
     @api.model
     def _algharb_teacher_row(self, teacher, year=None):
@@ -346,9 +347,7 @@ class AlgharbStudent(models.Model):
         teacher.write({"user_id": user.id, "email": teacher.email or email})
         url = ""
         if not user.login_date:
-            partner = user.partner_id
-            partner.signup_prepare(signup_type="signup")
-            url = f"{link_base}/{lang}/invite?{urlencode({'token': partner._generate_signup_token()})}"
+            url = f"{link_base}/{lang}/invite?{urlencode({'token': user.partner_id._algharb_invite_token()})}"
         self._algharb_teacher_invite_email(user, url, link_base, lang)
         return {"url": url, "emailed": True, "teacher": self._algharb_teacher_row(teacher, self._algharb_year())}
 
@@ -387,6 +386,14 @@ class AlgharbStudent(models.Model):
             self.env["res.users.apikeys"].sudo().search([("user_id", "=", user.id)])._remove()
             user.write({"active": False})
         teacher.sudo().user_id = False
+
+    @api.model
+    def algharb_school_teacher_invite_cancel(self, teacher_id):
+        """The teacher's invitation link stops working; the login stays (a new link can be sent)."""
+        self._algharb_check(manager=True)
+        teacher = self._algharb_get("algharb.school.teacher", teacher_id)
+        teacher.sudo().user_id.partner_id._algharb_invite_cancel()
+        return {"teacher": self._algharb_teacher_row(teacher, self._algharb_year())}
 
     @api.model
     def algharb_school_teacher_revoke(self, teacher_id):

@@ -116,7 +116,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
             <Card>
               <h2 className="mb-1 font-semibold">{k.access}</h2>
               <p className="mb-3 text-xs text-ink-500">{k.accessHelp}</p>
-              <TeacherAccess t={t} locale={locale} teacher={id} email={x.email} login={x.login} />
+              <TeacherAccess t={t} s={dict.share} locale={locale} teacher={id} email={x.email} phone={x.phone} name={x.name} login={x.login} />
             </Card>
           )}
           {d.manager && (
