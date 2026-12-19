@@ -5,7 +5,9 @@ import { Badge, Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Teacher, TeacherLogin } from "@/lib/school";
-import { deleteAssignment, inviteTeacher, revokeTeacher, saveAssignment, saveRoom, saveTeacher, type InviteState, type SchoolFormState } from "../actions";
+import { CancelInvite } from "@/components/cancel-invite";
+import { InviteShare, InviteValidity } from "@/components/invite-share";
+import { cancelInvite, deleteAssignment, inviteTeacher, revokeTeacher, saveAssignment, saveRoom, saveTeacher, type InviteState, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
@@ -63,7 +65,9 @@ export function RoomForm({ t, locale, back, room }: { t: T; locale: Locale; back
 const LOGIN_TONES = { none: "neutral", invited: "warning", active: "success" } as const;
 
 /** Gives the teacher a login to the teachers' area (link emailed and shown to share), or closes it. */
-export function TeacherAccess({ t, locale, teacher, email, login }: { t: T; locale: Locale; teacher: number; email: string; login: TeacherLogin }) {
+export function TeacherAccess({ t, s, locale, teacher, email, phone, name, login }: {
+  t: T; s: Dictionary["share"]; locale: Locale; teacher: number; email: string; phone?: string; name?: string; login: TeacherLogin;
+}) {
   const [state, action, pending] = useActionState<InviteState, FormData>(inviteTeacher, {});
   const [revoked, revoke, revoking] = useActionState<SchoolFormState, FormData>(revokeTeacher, {});
   const k = t.teachers;
@@ -73,10 +77,16 @@ export function TeacherAccess({ t, locale, teacher, email, login }: { t: T; loca
         <Badge tone={LOGIN_TONES[login.state]}>{k.loginStates[login.state]}</Badge>
         {login.login && <span dir="ltr" className="text-xs text-ink-500">{login.login}</span>}
       </div>
+      {!state.url && login.state === "invited" && (
+        <InviteValidity t={s} locale={locale} invite={login.invite}>
+          <CancelInvite action={cancelInvite} fields={{ lang: locale, kind: "teacher", id: teacher }} label={s.cancel} confirm={s.cancelConfirm}
+            errorText={(e) => (t.errors as Record<string, string>)[e] ?? e} />
+        </InviteValidity>
+      )}
       {state.url ? (
         <div className="rounded-xl bg-success-100 p-3 text-sm text-success-700">
           <p className={state.url === "-" ? "" : "mb-2"}>{state.url === "-" ? k.sentExisting : k.sent}</p>
-          {state.url !== "-" && <input readOnly value={state.url} dir="ltr" aria-label={t.parentAccess.link} onFocus={(e) => e.currentTarget.select()} className={`${inputClass} text-xs`} />}
+          {state.url !== "-" && <InviteShare t={s} locale={locale} url={state.url} phone={phone} invite={state.invite} name={name} />}
         </div>
       ) : login.state !== "active" && (
         <form action={action} className="flex flex-col gap-3">

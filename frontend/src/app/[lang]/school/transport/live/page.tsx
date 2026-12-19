@@ -54,7 +54,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
           <>
             {crew.length === 0 ? <p className="py-3 text-sm text-ink-500">{b.noCrew}</p> : (
               <ul className="flex flex-col divide-y divide-sand-200">
-                {crew.map((m) => <CrewRow key={m.id} m={m} t={t} b={b} locale={locale} buses={buses} />)}
+                {crew.map((m) => <CrewRow key={m.id} m={m} t={t} b={b} s={dict.share} locale={locale} buses={buses} />)}
               </ul>
             )}
             <div className="mt-4 border-t border-sand-200 pt-4">

@@ -1469,7 +1469,10 @@
         "parents": "Parents",
         "teacher": "Enseignant",
         "manage": "Gérer"
-      }
+      },
+      "teacherRecord": "Fiche de l'enseignant",
+      "teacherNew": "Nouvelle fiche avec ce nom",
+      "teacherHelp": "Ouvre l'espace enseignant (emploi du temps, appel, notes de ses classes). Les classes et matières se donnent depuis la fiche de l'enseignant."
     },
     "roles": {
       "admin": "Administrateur",
@@ -3141,7 +3144,8 @@
       "changeSaved": "Changement enregistré : l'équipe du bus le verra.",
       "changeCancelled": "Changement annulé.",
       "doorAccepted": "Le bus utilisera cette position.",
-      "doorRefused": "Position refusée."
+      "doorRefused": "Position refusée.",
+      "inviteCancelled": "Lien d'invitation annulé : le compte reste, vous pouvez envoyer un nouveau lien."
     },
     "fees": {
       "registration": "Inscription",
@@ -4835,5 +4839,16 @@
     "turnOff": "Désactiver les notifications sur cet appareil",
     "blocked": "Les notifications sont bloquées pour ce site : autorisez-les dans les réglages du navigateur.",
     "failed": "Impossible d'activer les notifications. Réessayez."
+  },
+  "share": {
+    "link": "Lien d'invitation",
+    "copy": "Copier",
+    "copied": "Copié",
+    "whatsapp": "Envoyer par WhatsApp",
+    "validUntil": "Lien valable jusqu'au {date}",
+    "message": "Bonjour {name}, voici votre lien pour choisir votre mot de passe : {link}",
+    "messageUntil": "Bonjour {name}, voici votre lien pour choisir votre mot de passe (valable jusqu'au {date}) : {link}",
+    "cancel": "Annuler le lien",
+    "cancelConfirm": "Annuler ce lien d'invitation ? Il cessera de fonctionner aussitôt. Le compte reste : vous pourrez envoyer un nouveau lien."
   }
 }

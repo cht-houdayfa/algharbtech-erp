@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_frontend_auth
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 23:01+0000\n"
+"PO-Revision-Date: 2026-12-18 23:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_frontend_auth
+#: model:ir.model,name:algharb_frontend_auth.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: algharb_frontend_auth
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_partner__display_name
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_users__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: algharb_frontend_auth
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_partner__id
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_users__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: algharb_frontend_auth
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_partner__algharb_invite_expires
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_users__algharb_invite_expires
+msgid "Invitation Link Expires"
+msgstr "انتهاء رابط الدعوة"
+
+#. module: algharb_frontend_auth
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_partner__algharb_invite_sent_at
+#: model:ir.model.fields,field_description:algharb_frontend_auth.field_res_users__algharb_invite_sent_at
+msgid "Invitation Link Made"
+msgstr "تاريخ إنشاء رابط الدعوة"
+
+#. module: algharb_frontend_auth
+#: model:ir.model,name:algharb_frontend_auth.model_res_users
+msgid "User"
+msgstr "المستخدم"
