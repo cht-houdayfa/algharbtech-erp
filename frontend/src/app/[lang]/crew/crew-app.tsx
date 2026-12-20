@@ -289,7 +289,9 @@ function RunView({ trip, t, locale, directions, gps, fix, sentAt, awake, busy, o
                       <span><bdi className={`font-medium ${p.skip ? "line-through" : ""}`}>{p.name}</bdi> <span className="text-xs text-ink-500">· <bdi>{p.class_name}</bdi></span>
                         {p.time && p.time !== s.time && <span className="ms-1 text-xs text-ink-500">· {t.ownTime.replace("{time}", "")}<span dir="ltr">{p.time}</span></span>}
                         {p.skip && <span className="mt-1 block w-fit rounded bg-warning-100 px-1.5 text-xs font-semibold text-warning-700">{t.notRidingBy[p.skip]}</span>}
-                        {p.changed && <span className="mt-1 block w-fit rounded bg-brand-50 px-1.5 text-xs font-semibold text-brand-700">{t.changedToday}{p.note && <> · <bdi>{p.note}</bdi></>}</span>}</span>
+                        {p.changed && <span className="mt-1 block w-fit rounded bg-brand-50 px-1.5 text-xs font-semibold text-brand-700">{t.changedToday}{p.note && <> · <bdi>{p.note}</bdi></>}</span>}
+                        {p.health && p.health.length > 0 && <span className={`mt-1 block w-fit rounded px-1.5 text-xs font-semibold ${p.severe ? "bg-danger-100 text-danger-700" : "bg-warning-100 text-warning-700"}`}><span aria-hidden>⚕ </span>{p.health.join(" · ")}</span>}
+                        {p.emergency_phone && p.emergency_phone !== p.guardian_phone && <a href={`tel:${p.emergency_phone}`} className="mt-1 block w-fit text-xs font-semibold text-danger-700 underline">{t.emergencyCall} <span dir="ltr">{p.emergency_phone}</span></a>}</span>
                       {p.guardian_phone && <a href={`tel:${p.guardian_phone}`} className="shrink-0 rounded-lg px-2 py-1 text-sm font-semibold text-brand-700 ring-1 ring-sand-200" aria-label={`${t.call} ${p.guardian_name}`}>📞 {t.call}</a>}
                     </div>
                     <div className="grid grid-flow-col gap-2">

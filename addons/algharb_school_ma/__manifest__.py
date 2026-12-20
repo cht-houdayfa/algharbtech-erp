@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.23.0",
+    "version": "19.0.0.24.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -58,6 +58,7 @@ report card; daily observations are deleted one year after the end of their scho
         "views/diary_views.xml",
         "views/services_views.xml",
         "data/observation_purge_cron.xml",
+        "data/health_purge_cron.xml",
     ],
     "installable": True,
 }

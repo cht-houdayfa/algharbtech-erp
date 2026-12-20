@@ -3009,7 +3009,8 @@
       "massar": "Massar",
       "absences": "Teacher absences",
       "life": "School life",
-      "calendar": "Calendar"
+      "calendar": "Calendar",
+      "health": "Health"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3056,7 +3057,10 @@
       "shift": "The adjustment is a number of minutes between -90 and 90.",
       "stopChoice": "Choose the route and stop.",
       "noPosition": "No position yet: tap \"Find my position\" first.",
-      "reason": "Say why the request is refused: the family will read it."
+      "reason": "Say why the request is refused: the family will read it.",
+      "allergyWhat": "Write what the pupil is allergic to.",
+      "phone": "A phone number is not valid.",
+      "contactPhone": "Give the emergency contact's phone."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3145,7 +3149,8 @@
       "changeCancelled": "Change cancelled.",
       "doorAccepted": "The bus will use this position.",
       "doorRefused": "Position refused.",
-      "inviteCancelled": "Invitation link cancelled: the account stays, you can send a new link."
+      "inviteCancelled": "Invitation link cancelled: the account stays, you can send a new link.",
+      "healthSaved": "Health record saved."
     },
     "fees": {
       "registration": "Registration",
@@ -4413,6 +4418,73 @@
       "daysOff": "Days off on school days",
       "none": "Nothing in the calendar yet. Load the official calendar to start.",
       "dayOff": "No school today: {name}."
+    },
+    "health": {
+      "title": "Health record",
+      "intro": "What the school must know to keep each pupil safe: allergies, chronic conditions, treatment, who to call. Families check it at the start of each school year; teachers, the bus crew and the canteen only see the short alert, and only when the family agreed.",
+      "records": "Records filled",
+      "confirmed": "Checked by the family this year",
+      "withAlerts": "With an alert",
+      "severeCount": "Severe",
+      "shared": "Shared with the staff",
+      "filter": "Class",
+      "allClasses": "All classes",
+      "show": "Show",
+      "everyone": "Everyone",
+      "onlyAlerts": "With an alert",
+      "onlyTodo": "Not checked this year",
+      "none": "No pupil here.",
+      "empty": "Empty",
+      "isConfirmed": "Checked",
+      "notConfirmed": "To check",
+      "notShared": "Not shared",
+      "privacy": "Health data is sensitive (law 09-08): only the office sees the full record. Records of pupils who left are deleted one year later.",
+      "guardian": "Guardian",
+      "confirmedOn": "Checked by the family on {date}",
+      "notConfirmedYet": "Not yet checked by the family this school year",
+      "updatedBy": "last change by {name} on {date}",
+      "cardHelp": "Allergies, conditions, treatment and emergency contacts.",
+      "open": "Open the health record",
+      "allergiesTitle": "Allergies",
+      "allergyLevel": "Allergies",
+      "levels": {
+        "none": "No known allergy",
+        "mild": "Allergy (mild)",
+        "severe": "Severe allergy (risk of anaphylaxis)"
+      },
+      "allergies": "Allergic to",
+      "allergiesHelp": "Foods, medicines, insects… e.g. peanuts, penicillin",
+      "epipen": "An adrenaline auto-injector is kept at school",
+      "conditionsTitle": "Conditions and treatment",
+      "asthma": "Asthma",
+      "diabetes": "Diabetes",
+      "epilepsy": "Epilepsy",
+      "heart": "Heart condition",
+      "conditionsNote": "Other condition",
+      "medication": "Treatment to give at school",
+      "medicationHelp": "Name, dose and time, with the doctor's prescription.",
+      "emergencyPlan": "What to do in an emergency",
+      "emergencyPlanHelp": "The steps the doctor asked for (individual care plan).",
+      "bloodGroup": "Blood group",
+      "unknown": "Unknown",
+      "contactsTitle": "Who to call",
+      "contactsHelp": "The first person to call if the guardian can't be reached.",
+      "contactName": "Emergency contact",
+      "relation": "Relation",
+      "phone": "Phone",
+      "contact2Name": "Second contact",
+      "doctor": "Family doctor",
+      "doctorPhone": "Doctor's phone",
+      "insurance": "Health insurance",
+      "insuranceHelp": "e.g. AMO CNSS, CNOPS, private insurer and policy number",
+      "vaccinesOk": "Vaccinations are up to date (national programme)",
+      "vaccinesNote": "Vaccination note",
+      "shareTitle": "Sharing",
+      "share": "I agree that teachers, the bus crew and the canteen see the short alert (e.g. \"Severe allergy: peanuts\")",
+      "shareHelp": "They never see the rest of the record. Without this agreement, only the office knows.",
+      "agreedBy": "Agreed by {name}",
+      "familyConfirm": "Saving confirms that the record is correct for this school year.",
+      "saveFamily": "Save and confirm"
     }
   },
   "parent": {
@@ -4495,6 +4567,15 @@
     "life": {
       "title": "School life",
       "intro": "Discipline decisions, early exits and visits to the school nurse this school year."
+    },
+    "health": {
+      "todo": "Check {name}'s health record for this school year",
+      "saved": "Health record saved. Thank you.",
+      "pleaseCheck": "Please check it for this school year.",
+      "nothing": "Nothing reported.",
+      "edit": "Update",
+      "check": "Check the record",
+      "intro": "Only the school office sees this record. Tick the box at the end if teachers, the bus crew and the canteen may see the short alert."
     }
   },
   "teacher": {
@@ -4821,7 +4902,8 @@
     "ownTime": "own time {time}",
     "eta": "Arrives in about {n} min",
     "etaNow": "Arriving now",
-    "changedToday": "Today only: another route or stop (approved by the school)"
+    "changedToday": "Today only: another route or stop (approved by the school)",
+    "emergencyCall": "Emergency contact"
   },
   "pwa": {
     "name": "Algharb ERP",

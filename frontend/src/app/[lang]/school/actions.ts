@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { readHealthForm } from "@/lib/health-form";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { DIRECTIONS, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar, type Direction } from "@/lib/school-query";
@@ -1624,4 +1625,21 @@ export async function cancelInvite(_prev: SchoolFormState, form: FormData): Prom
     return { error: message(e) };
   }
   redirect(`/${lang}${page}${target}?done=inviteCancelled`);
+}
+
+/** The office saves a pupil's health record. */
+export async function saveHealth(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const student = id(form.get("student"));
+  if (!lang || !student) return { error: "generic" };
+  const { values, vals, error } = readHealthForm(form);
+  if (error) return { error, values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_health_save", { student_id: student, vals }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/health/${student}?done=healthSaved`);
 }

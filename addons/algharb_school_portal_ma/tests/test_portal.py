@@ -141,13 +141,14 @@ class TestParentsDiaryMessages(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        from datetime import date
+        from datetime import date, timedelta
         cls.env.user.group_ids = [(4, cls.env.ref("algharb_school_ma.group_school_manager").id)]
         cls.env.company.email = "contact@ecole.example.ma"
         S = cls.Student = cls.env["algharb.student"]
         today = date.today()
         start = date(today.year - (today.month < 9), 9, 1)
-        cls.day = str(min(today, date(start.year + 1, 6, 20)))
+        day = min(today, date(start.year + 1, 6, 20))
+        cls.day = str(day - timedelta(days=day.weekday() == 6))  # Sunday belongs to no school week
         year = S.algharb_school_year_save({"name": "P-year", "date_start": str(start), "date_end": str(date(start.year + 1, 6, 30))})
         level = S.algharb_school_level_save({"name": "CE2-P", "cycle": "primary", "tuition": 1200})
         other_level = S.algharb_school_level_save({"name": "CE1-P", "cycle": "primary", "tuition": 1100})
@@ -414,6 +415,19 @@ class TestParentsDiaryMessages(TransactionCase):
         self.assertEqual((doors[0]["proposed"], doors[0]["located"]), (True, False))
         with self.assertRaises(UserError):  # only the family's own door
             P.algharb_parent_door_location(self.child["id"], other["stops"][0]["id"], 33.6, -7.6, 10, True)
+
+    def test_health_record_by_the_family(self):
+        S, P = self.Student, self.P
+        self.assertTrue(next(c for c in P.algharb_parent_home()["children"] if c["id"] == self.child["id"])["health_todo"])
+        row = P.algharb_parent_health_save(self.child["id"], {"allergy_level": "mild", "allergies": "Lactose",
+                                                               "share_alerts": True, "contact1_name": "Oncle",
+                                                               "contact1_phone": "+212 661 000 000"})
+        self.assertTrue(row["confirmed"] and row["share_alerts"])
+        self.assertEqual(row["consent_by"], P.env.user.name)
+        self.assertFalse(next(c for c in P.algharb_parent_home()["children"] if c["id"] == self.child["id"])["health_todo"])
+        self.assertEqual(S.algharb_school_health(self.child["id"])["allergies"], "Lactose")  # the office sees it
+        with self.assertRaises(UserError):  # not one of the family's children
+            P.algharb_parent_health(self.stranger["id"])
 
     def test_observations_for_the_family(self):
         import json

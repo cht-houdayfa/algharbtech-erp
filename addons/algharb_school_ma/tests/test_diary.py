@@ -16,6 +16,8 @@ class TestDiaryAndMessages(TransactionCase):
         today = cls.today = date.today()
         start = date(today.year - (today.month < 9), 9, 1)
         cls.today = min(today, date(start.year + 1, 6, 20))  # a lesson day inside the year, even in summer
+        if cls.today.weekday() == 6:  # no lessons on Sunday: it belongs to no school week
+            cls.today -= timedelta(days=1)
         cls.year = S.algharb_school_year_save({"name": "D-year", "date_start": str(start),
                                                "date_end": str(date(start.year + 1, 6, 30))})
         level = cls.level = S.algharb_school_level_save({"name": "5AP-D", "cycle": "primary", "tuition": 2000})

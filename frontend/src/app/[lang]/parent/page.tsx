@@ -58,8 +58,13 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           {h.balance > 0 && h.card ? t.payNow : t.seeAccount}
         </Link>
       </Card>
-      {((h.homework_due ?? 0) > 0 || (h.unread ?? 0) > 0) && (
+      {((h.homework_due ?? 0) > 0 || (h.unread ?? 0) > 0 || h.children.some((c) => c.health_todo)) && (
         <div className="mb-6 flex flex-wrap gap-3">
+          {h.children.filter((c) => c.health_todo).map((c) => (
+            <Link key={`health-${c.id}`} href={`/${locale}/parent/child/${c.id}/health`} className="rounded-xl bg-warning-100 px-4 py-2.5 text-sm font-semibold text-warning-700 hover:bg-warning-100/70">
+              ⚕ {t.health.todo.replace("{name}", c.name)}
+            </Link>
+          ))}
           {(h.homework_due ?? 0) > 0 && (
             <Link href={`/${locale}/parent/homework`} className="rounded-xl bg-accent-500/10 px-4 py-2.5 text-sm font-semibold hover:bg-accent-500/20">
               {t.homeworkDue.replace("{n}", String(h.homework_due))}

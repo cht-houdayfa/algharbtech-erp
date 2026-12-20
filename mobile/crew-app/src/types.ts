@@ -7,6 +7,8 @@ export type Pupil = { id: number; name: string; class_name: string; stop_id: num
   /** The pupil's own time at their stop; skip: the family or the school said the pupil will not ride today. */
   time?: string; skip?: "family" | "school" | null;
   /** On this trip or at this stop today only (approved by the school), with the family's note. */
-  changed?: boolean; note?: string };
+  changed?: boolean; note?: string;
+  /** What the crew must know (allergy, asthma…), only when the family agreed to share it, and who to call first. */
+  health?: string[]; severe?: boolean; emergency_phone?: string };
 export type Trip = { id: number; route_name: string; direction: Direction; start: string; end: string; run: Run | null; stops: Stop[]; pupils: Pupil[] };
 export type Info = { school: string; date: string; day_off?: string; bus: { id: number; name: string; plate: string; driver: string; attendant: string }; trips: Trip[] };

@@ -84,6 +84,8 @@ class AlgharbSchoolParent(models.AbstractModel):
                 "id": child.id, "name": child.name, "class_name": child.class_id.name or "",
                 "level_name": child.level_id.name or "", "year_name": child.class_id.year_id.name or "",
                 "state": child.state, "terms": self._algharb_terms(child), **counts,
+                # The family is asked to check the health record once every school year.
+                "health_todo": child.state == "enrolled" and not child._algharb_health_row()["confirmed"],
             })
         next_due = self._algharb_open_invoices(guardian, company)[:1]
         return {

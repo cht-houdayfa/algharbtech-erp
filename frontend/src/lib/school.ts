@@ -83,7 +83,7 @@ export type Term = "1" | "2";
 export type RollStatus = "present" | "absent" | "late";
 export type Roll = {
   class: SchoolClass; date: string; taken: boolean; taken_by: string;
-  pupils: { id: number; name: string; status: RollStatus; justified: boolean; reason: string }[];
+  pupils: { id: number; name: string; status: RollStatus; justified: boolean; reason: string; health?: string[]; severe?: boolean }[];
   recent: { date: string; absent: number; late: number }[];
 };
 export type Subject = { id: number; name: string; level_id: number; coefficient: number; sequence: number; active: boolean };
@@ -312,7 +312,7 @@ export type RouteDetail = BusRoute & { bus: Bus | null; school: string;
   candidates: { id: number; name: string; class_name: string }[] };
 export type Menu = { date: string; starter: string; main: string; dessert: string; note: string };
 export type Canteen = { date: string; week_start: string; week_end: string; taken: boolean; menus: Menu[]; fee: number; meal_price: number;
-  currency: string; allergies: number; pupils: (Student & { ate: boolean; month_meals: number })[];
+  currency: string; allergies: number; pupils: (Student & { ate: boolean; month_meals: number; health_allergy?: string; health_severe?: boolean })[];
   candidates: { id: number; name: string; class_name: string }[] };
 
 /** A one-day change of route or stop: asked by the family (the office answers) or noted by the office. */
@@ -368,3 +368,24 @@ export type SchoolCalendar = { year: Year | null; years: Year[]; entries: Calend
   levels: Named[]; today: string; school_days?: number; days_off?: number; has_official?: boolean };
 export const getSchoolCalendar = (locale: Locale, key: string, yearId?: number) =>
   odoo<SchoolCalendar>(key, M, "algharb_school_calendar", { year_id: yearId || false }, locale);
+
+export type BloodGroup = "A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-";
+export type AllergyLevel = "none" | "mild" | "severe";
+export type HealthRecord = {
+  student_id: number; name: string; class_name: string; guardian_name: string; guardian_phone: string; exists: boolean;
+  alerts: string[]; severe: boolean; confirmed_on: string | null; confirmed: boolean; consent_by: string; consent_on: string | null;
+  updated_by?: string; updated_on: string | null; blood_group: BloodGroup | ""; allergy_level: AllergyLevel; share_alerts: boolean;
+  allergies: string; conditions_note: string; medication: string; emergency_plan: string; doctor_name: string; insurance: string;
+  vaccines_note: string; contact1_name: string; contact1_relation: string; contact2_name: string; contact2_relation: string;
+  doctor_phone: string; contact1_phone: string; contact2_phone: string;
+  epipen: boolean; vaccines_ok: boolean; asthma: boolean; diabetes: boolean; epilepsy: boolean; heart: boolean;
+};
+export type HealthOverview = {
+  pupils: { id: number; name: string; class_id: number | null; class_name: string; exists: boolean; alerts: string[]; severe: boolean;
+    share_alerts: boolean; confirmed: boolean; contact: string }[];
+  classes: Named[]; counts: { pupils: number; records: number; confirmed: number; alerts: number; severe: number; shared: number };
+};
+export const getHealth = (locale: Locale, key: string, studentId: number) =>
+  odoo<HealthRecord>(key, M, "algharb_school_health", { student_id: studentId }, locale);
+export const getHealthOverview = (locale: Locale, key: string, classId?: number) =>
+  odoo<HealthOverview>(key, M, "algharb_school_health_overview", { class_id: classId || false }, locale);

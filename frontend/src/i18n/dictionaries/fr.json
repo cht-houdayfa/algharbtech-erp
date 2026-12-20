@@ -3009,7 +3009,8 @@
       "massar": "Massar",
       "absences": "Absences des enseignants",
       "life": "Vie scolaire",
-      "calendar": "Calendrier"
+      "calendar": "Calendrier",
+      "health": "Santé"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3056,7 +3057,10 @@
       "shift": "Le décalage est un nombre de minutes entre -90 et 90.",
       "stopChoice": "Choisissez le circuit et l'arrêt.",
       "noPosition": "Pas encore de position : touchez d'abord « Trouver ma position ».",
-      "reason": "Indiquez pourquoi la demande est refusée : la famille le lira."
+      "reason": "Indiquez pourquoi la demande est refusée : la famille le lira.",
+      "allergyWhat": "Indiquez à quoi l'élève est allergique.",
+      "phone": "Un numéro de téléphone n'est pas valide.",
+      "contactPhone": "Indiquez le téléphone du contact d'urgence."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3145,7 +3149,8 @@
       "changeCancelled": "Changement annulé.",
       "doorAccepted": "Le bus utilisera cette position.",
       "doorRefused": "Position refusée.",
-      "inviteCancelled": "Lien d'invitation annulé : le compte reste, vous pouvez envoyer un nouveau lien."
+      "inviteCancelled": "Lien d'invitation annulé : le compte reste, vous pouvez envoyer un nouveau lien.",
+      "healthSaved": "Fiche santé enregistrée."
     },
     "fees": {
       "registration": "Inscription",
@@ -4413,6 +4418,73 @@
       "daysOff": "Jours sans classe en semaine",
       "none": "Rien dans le calendrier. Chargez le calendrier officiel pour commencer.",
       "dayOff": "Pas d'école aujourd'hui : {name}."
+    },
+    "health": {
+      "title": "Fiche santé",
+      "intro": "Ce que l'école doit savoir pour la sécurité de chaque élève : allergies, maladies chroniques, traitement, qui appeler. Les familles la vérifient à chaque rentrée ; les enseignants, l'équipe du bus et la cantine ne voient que l'alerte courte, et seulement avec l'accord de la famille.",
+      "records": "Fiches remplies",
+      "confirmed": "Vérifiées par la famille cette année",
+      "withAlerts": "Avec une alerte",
+      "severeCount": "Graves",
+      "shared": "Partagées avec l'équipe",
+      "filter": "Classe",
+      "allClasses": "Toutes les classes",
+      "show": "Afficher",
+      "everyone": "Tous",
+      "onlyAlerts": "Avec une alerte",
+      "onlyTodo": "Non vérifiées cette année",
+      "none": "Aucun élève ici.",
+      "empty": "Vide",
+      "isConfirmed": "Vérifiée",
+      "notConfirmed": "À vérifier",
+      "notShared": "Non partagée",
+      "privacy": "Les données de santé sont sensibles (loi 09-08) : seule l'administration voit la fiche complète. Les fiches des élèves partis sont supprimées un an après.",
+      "guardian": "Responsable",
+      "confirmedOn": "Vérifiée par la famille le {date}",
+      "notConfirmedYet": "Pas encore vérifiée par la famille cette année",
+      "updatedBy": "dernière modification par {name} le {date}",
+      "cardHelp": "Allergies, maladies, traitement et contacts d'urgence.",
+      "open": "Ouvrir la fiche santé",
+      "allergiesTitle": "Allergies",
+      "allergyLevel": "Allergies",
+      "levels": {
+        "none": "Aucune allergie connue",
+        "mild": "Allergie (légère)",
+        "severe": "Allergie grave (risque d'anaphylaxie)"
+      },
+      "allergies": "Allergique à",
+      "allergiesHelp": "Aliments, médicaments, insectes… ex. arachide, pénicilline",
+      "epipen": "Un stylo d'adrénaline est déposé à l'école",
+      "conditionsTitle": "Maladies et traitement",
+      "asthma": "Asthme",
+      "diabetes": "Diabète",
+      "epilepsy": "Épilepsie",
+      "heart": "Problème cardiaque",
+      "conditionsNote": "Autre maladie",
+      "medication": "Traitement à donner à l'école",
+      "medicationHelp": "Nom, dose et heure, avec l'ordonnance du médecin.",
+      "emergencyPlan": "Que faire en cas d'urgence",
+      "emergencyPlanHelp": "Les gestes demandés par le médecin (projet d'accueil individualisé).",
+      "bloodGroup": "Groupe sanguin",
+      "unknown": "Inconnu",
+      "contactsTitle": "Qui appeler",
+      "contactsHelp": "La première personne à appeler si le responsable est injoignable.",
+      "contactName": "Contact d'urgence",
+      "relation": "Lien",
+      "phone": "Téléphone",
+      "contact2Name": "Deuxième contact",
+      "doctor": "Médecin traitant",
+      "doctorPhone": "Téléphone du médecin",
+      "insurance": "Assurance maladie",
+      "insuranceHelp": "ex. AMO CNSS, CNOPS, assurance privée et numéro",
+      "vaccinesOk": "Les vaccins sont à jour (programme national)",
+      "vaccinesNote": "Remarque vaccins",
+      "shareTitle": "Partage",
+      "share": "J'accepte que les enseignants, l'équipe du bus et la cantine voient l'alerte courte (ex. « Allergie grave : arachide »)",
+      "shareHelp": "Ils ne voient jamais le reste de la fiche. Sans cet accord, seule l'administration sait.",
+      "agreedBy": "Accord donné par {name}",
+      "familyConfirm": "Enregistrer confirme que la fiche est exacte pour cette année scolaire.",
+      "saveFamily": "Enregistrer et confirmer"
     }
   },
   "parent": {
@@ -4495,6 +4567,15 @@
     "life": {
       "title": "Vie scolaire",
       "intro": "Décisions disciplinaires, sorties anticipées et passages à l'infirmerie cette année."
+    },
+    "health": {
+      "todo": "Vérifiez la fiche santé de {name} pour cette année",
+      "saved": "Fiche santé enregistrée. Merci.",
+      "pleaseCheck": "Merci de la vérifier pour cette année scolaire.",
+      "nothing": "Rien de signalé.",
+      "edit": "Mettre à jour",
+      "check": "Vérifier la fiche",
+      "intro": "Seule l'administration de l'école voit cette fiche. Cochez la case à la fin si les enseignants, l'équipe du bus et la cantine peuvent voir l'alerte courte."
     }
   },
   "teacher": {
@@ -4821,7 +4902,8 @@
     "ownTime": "heure propre {time}",
     "eta": "Arrive dans environ {n} min",
     "etaNow": "Arrive maintenant",
-    "changedToday": "Aujourd'hui seulement : autre circuit ou arrêt (accepté par l'école)"
+    "changedToday": "Aujourd'hui seulement : autre circuit ou arrêt (accepté par l'école)",
+    "emergencyCall": "Contact d'urgence"
   },
   "pwa": {
     "name": "Algharb ERP",

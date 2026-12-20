@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 09:14+0000\n"
-"PO-Revision-Date: 2026-12-17 09:14+0000\n"
+"POT-Creation-Date: 2026-12-20 20:40+0000\n"
+"PO-Revision-Date: 2026-12-20 20:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,8 +23,32 @@ msgstr ""
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(bus)s will reach %(stop)s in about %(minutes)s min (%(names)s)."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "%(family)s wrote to the school%(about)s:"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(name)s got off %(bus)s at %(stop)s at %(time)s."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(name)s got off %(bus)s at school at %(time)s."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(name)s got on %(bus)s at %(time)s."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -39,6 +63,31 @@ msgstr ""
 msgid ""
 "%(name)s was seen at the infirmary (%(complaint)s). Open the child's page "
 "for details."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(name)s's family asks to change the bus on %(date)s."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%(name)s: the change of %(date)s is approved."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid ""
+"%(name)s: the change of %(date)s is refused. Open the app for the reason."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "%(names)s: %(subject)s homework due %(date)s, with a file to open."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -67,7 +116,25 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%s arrived at school"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%s is on the bus"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "%s left school"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "%s was dropped off"
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -85,6 +152,24 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__amount
 msgid "Amount"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Bus change approved"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Bus change asked"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/notifications.py:0
+msgid "Bus change refused"
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -125,6 +210,18 @@ msgstr ""
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
 msgid ""
 "Card payment is not available: the school has not set up its CMI account."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "Choose the day."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "Choose the route."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -198,6 +295,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_ride_change__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_run__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_student__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__display_name
@@ -232,6 +330,12 @@ msgid "Hello %(name)s,"
 msgstr ""
 
 #. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "Homework with a file: %s"
+msgstr ""
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_calendar__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__id
@@ -243,6 +347,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_observation__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_parent__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_ride_change__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_run__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_student__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__id
@@ -358,6 +463,17 @@ msgid "Off: CMI's test platform. On: real card payments."
 msgstr ""
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_ride_change
+msgid "One-Day Bus Change"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "Only a stop at your own door can be placed from your phone."
+msgstr ""
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__name
 msgid "Order Reference"
 msgstr ""
@@ -376,6 +492,12 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__payment_id
 msgid "Payment"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "Please agree that the school keeps your door's position for the bus."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -542,6 +664,12 @@ msgstr ""
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
+msgid "This child is not yours."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/staff_api.py:0
 msgid "This contact is a staff member: parents' access is for families only."
 msgstr ""
@@ -550,6 +678,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/staff_api.py:0
 msgid "This email address is already used by another account."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
+msgid "This file no longer exists."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -602,130 +736,4 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "You cover %(subject)s with %(cls)s on %(date)s at %(time)s."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
-msgid "This file no longer exists."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
-msgid "Homework with a file: %s"
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
-msgid "%(names)s: %(subject)s homework due %(date)s, with a file to open."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
-msgid "Choose the day."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
-msgid "This child is not yours."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%(bus)s will reach %(stop)s in about %(minutes)s min (%(names)s)."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%(name)s got off %(bus)s at %(stop)s at %(time)s."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%(name)s got off %(bus)s at school at %(time)s."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%(name)s got on %(bus)s at %(time)s."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%(name)s's family asks to change the bus on %(date)s."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%(name)s: the change of %(date)s is approved."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%(name)s: the change of %(date)s is refused. Open the app for the reason."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%s arrived at school"
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%s is on the bus"
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "%s was dropped off"
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "Bus change approved"
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "Bus change asked"
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/notifications.py:0
-msgid "Bus change refused"
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
-msgid "Choose the route."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
-msgid "Only a stop at your own door can be placed from your phone."
-msgstr ""
-
-#. module: algharb_school_portal_ma
-#. odoo-python
-#: code:addons/algharb_school_portal_ma/models/parent_services.py:0
-msgid "Please agree that the school keeps your door's position for the bus."
 msgstr ""

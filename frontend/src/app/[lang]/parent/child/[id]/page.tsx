@@ -7,7 +7,8 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getChild, getParentObservations, type ParentObservations } from "@/lib/parent";
+import { getChild, getParentHealth, getParentObservations, type ParentObservations } from "@/lib/parent";
+import { HealthAlerts } from "../../../school/health/form";
 import { ExitLine, IncidentLine, VisitLine } from "../../../school/life/lists";
 import { load, parentSession, termTone } from "../../common";
 
@@ -35,9 +36,10 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
   const id = Number((await params).id);
   const sp = await searchParams;
   const { key } = await parentSession(locale);
-  const [res, obs] = await Promise.all([
+  const [res, obs, health] = await Promise.all([
     load(locale, t.noAccess, () => getChild(locale, key, id, typeof sp.term === "string" ? sp.term : undefined)),
     getParentObservations(locale, key, id).catch(() => null),
+    getParentHealth(locale, key, id).catch(() => null),
   ]);
   if ("denied" in res) return res.denied;
   const c = res.data;
@@ -46,6 +48,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
     <>
       <Link href={`/${locale}/parent`} className="text-sm text-brand-700 hover:underline"><span className="inline-block rtl:rotate-180">←</span> {t.tabs.home}</Link>
       <h1 className="mt-2 text-2xl font-bold">{c.name}</h1>
+      {sp.done === "healthSaved" && <p role="status" className="mt-3 rounded-xl bg-success-100 px-4 py-2.5 text-sm text-success-700">{t.health.saved}</p>}
       <p className="mb-6 text-sm text-ink-500">
         {c.class_name ? <><bdi>{c.class_name}</bdi> · {c.level_name} · <bdi>{c.year_name}</bdi></> : t.noClass}
         {c.teacher && <> · {t.teacher} {c.teacher}</>}
@@ -146,6 +149,20 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
           {c.unjustified > 0 && <p className="mt-3 text-xs text-ink-500">{t.justifyHelp}</p>}
         </Card>
       </div>
+      {health && (
+        <Card className="mt-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex flex-col gap-1">
+              <h2 className="font-semibold">{dict.school.health.title}</h2>
+              <p className="text-xs text-ink-500">{health.confirmed ? dict.school.health.confirmedOn.replace("{date}", formatDate(health.confirmed_on ?? "", locale)) : t.health.pleaseCheck}</p>
+              {health.alerts.length > 0 ? <HealthAlerts alerts={health.alerts} severe={health.severe} /> : <p className="text-sm text-ink-500">{t.health.nothing}</p>}
+            </div>
+            <Link href={`${base}/health`} className={`rounded-xl px-4 py-2 text-sm font-semibold ${health.confirmed ? "bg-white ring-1 ring-sand-200 hover:bg-sand-100" : "bg-brand-600 text-white hover:bg-brand-700"}`}>
+              {health.confirmed ? t.health.edit : t.health.check}
+            </Link>
+          </div>
+        </Card>
+      )}
       {obs && <InClass t={t.inClass} locale={locale} obs={obs} />}
       {c.life && (c.life.incidents.length + c.life.exits.length + c.life.visits.length) > 0 && (
         <Card className="mt-6">

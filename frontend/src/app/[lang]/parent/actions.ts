@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { odoo, OdooError } from "@/lib/odoo";
 import type { ParentLive } from "@/lib/bus-types";
 import { getParentBusLive, startCard, type CardForm } from "@/lib/parent";
+import { readHealthForm } from "@/lib/health-form";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -129,4 +130,21 @@ export async function parentDoorLocation(_prev: ParentFormState, form: FormData)
     lat, lon, accuracy, consent: form.get("consent") === "1", clear });
   if (error) return { error };
   redirect(`/${lang}/parent/services?done=${clear ? "doorCleared" : "doorSent"}`);
+}
+
+/** The family fills in or checks a child's health record. */
+export async function saveParentHealth(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  const student = String(form.get("student") ?? "");
+  if (!isLocale(lang) || !/^\d{1,9}$/.test(student)) return { error: "generic" };
+  const { values, vals, error } = readHealthForm(form);
+  if (error) return { error, values };
+  const session = await getSession();
+  if (!session?.portal) return { error: "generic", values };
+  try {
+    await odoo(session.key, "algharb.school.parent", "algharb_parent_health_save", { student_id: Number(student), vals }, lang);
+  } catch (e) {
+    return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic", values };
+  }
+  redirect(`/${lang}/parent/child/${student}?done=healthSaved`);
 }

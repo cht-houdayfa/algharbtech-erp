@@ -160,12 +160,17 @@ class AlgharbSchoolRun(models.Model):
     def _algharb_crew_pupil(self, trip, student, day, skips, marks):
         stop, time = trip._algharb_day_stop(student, day)
         change = student._algharb_ride_change(trip.direction, day)
+        health = student._algharb_health_record()
+        shared = health if health and health.share_alerts else None
         return {"id": student.id, "name": student.name, "class_name": student.class_id.name or "",
                 "stop_id": stop.id or None, "guardian_name": student.guardian_id.name or "",
                 "guardian_phone": student.guardian_id.phone or "",
                 "time": format_time(time) if time is not None else "", "skip": skips.get(student.id) or None,
                 "changed": bool(change), "note": change.note or "" if change else "",
-                "mark": marks.get(student.id)}
+                "mark": marks.get(student.id),
+                # What the family agreed the crew should know, and who to call in an emergency.
+                "health": shared._alerts() if shared else [], "severe": shared._severe() if shared else False,
+                "emergency_phone": (shared.contact1_phone or "") if shared else ""}
 
     @api.model
     def _algharb_crew_start(self, bus, trip_id):

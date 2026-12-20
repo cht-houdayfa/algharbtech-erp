@@ -9,7 +9,7 @@ import { assignCanteen, saveCanteenSettings, saveMeals, saveMenus, type SchoolFo
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
-type Pupil = { id: number; name: string; class_name: string; ate: boolean; canteen_plan?: "month" | "meal"; allergies?: string; month_meals: number };
+type Pupil = { id: number; name: string; class_name: string; ate: boolean; canteen_plan?: "month" | "meal"; allergies?: string; month_meals: number; health_allergy?: string; health_severe?: boolean };
 
 /** Who ate at the canteen today: one tap per pupil, allergies shown in red next to the name. */
 export function MealsForm({ t, locale, date, pupils, taken }: { t: T; locale: Locale; date: string; pupils: Pupil[]; taken: boolean }) {
@@ -38,6 +38,7 @@ export function MealsForm({ t, locale, date, pupils, taken }: { t: T; locale: Lo
               <span className="text-xs text-ink-500"><bdi>{p.class_name}</bdi></span>
               <span className="rounded-full bg-sand-100 px-2 py-0.5 text-xs text-ink-700">{p.canteen_plan === "meal" ? k.plans.meal : k.plans.month}</span>
               {p.allergies && <span className="rounded-full bg-danger-100 px-2 py-0.5 text-xs font-semibold text-danger-700">⚠ <bdi>{p.allergies}</bdi></span>}
+              {p.health_allergy && p.health_allergy !== p.allergies && <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.health_severe ? "bg-danger-100 text-danger-700" : "bg-warning-100 text-warning-700"}`}>⚕ <bdi>{p.health_allergy}</bdi></span>}
               {p.canteen_plan === "meal" && <span className="ms-auto text-xs text-ink-500">{k.monthMeals.replace("{n}", String(p.month_meals))}</span>}
             </label>
           </li>
