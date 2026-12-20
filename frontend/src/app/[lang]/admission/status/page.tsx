@@ -36,7 +36,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const query = ref && token ? `?${new URLSearchParams({ ref, token })}` : "";
   const link = `${await requestBaseUrl()}/${locale}/admission/status${query}`;
   return (
-    <AdmissionShell dict={dict} locale={locale} school={(status?.ok && status.school) || info?.school || ""} path={`/admission/status${query}`}>
+    <AdmissionShell dict={dict} locale={locale} school={(status?.ok && status.school) || info?.school || ""} logo={!!info?.logo} path={`/admission/status${query}`}>
       <section className="rounded-card bg-white p-6 shadow-sm ring-1 ring-sand-200 sm:p-8">
         <h1 className="text-2xl font-bold">{t.statusTitle}</h1>
         {!status?.ok ? (

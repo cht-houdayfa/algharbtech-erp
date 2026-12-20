@@ -203,7 +203,8 @@ class AlgharbSchoolApplication(models.Model):
         year = company.algharb_school_admission_year_id
         today = fields.Date.context_today(self)
         is_open = bool(year and year.state == "open" and year.date_end >= today)
-        info = {"school": company.name, "open": is_open, "year": None, "levels": [],
+        info = {"school": company.name, "company_id": company.id, "logo": bool(company.logo),
+                "open": is_open, "year": None, "levels": [],
                 "note": company.algharb_school_admission_note or "", "currency": company.currency_id.name,
                 "transport": bool(company.algharb_school_transport_fee), "canteen": bool(company.algharb_school_canteen_fee),
                 "transport_fee": company.algharb_school_transport_fee, "canteen_fee": company.algharb_school_canteen_fee}

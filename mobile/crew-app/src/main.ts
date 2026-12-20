@@ -362,8 +362,11 @@ function runView(trip: Trip) {
         g.stop.id !== 0 && h("button", { class: "link", onclick: () => void stopHere(trip, g.stop.id) },
           g.stop.lat !== null ? k.run.stopAgain : k.run.stopHere)),
       g.pupils.length === 0 ? h("p", { class: "muted" }, "—") : h("ul", { class: "pupils" }, g.pupils.map((p) => h("li", {},
-        h("div", { class: "pupil" },
-          h("span", {}, bdi(p.name), h("small", { class: "muted" }, " · ", bdi(p.class_name))),
+        h("div", { class: `pupil${p.skip && !p.mark ? " skipped" : ""}` },
+          h("span", {}, bdi(p.name), h("small", { class: "muted" }, " · ", bdi(p.class_name)),
+            p.time && p.time !== g.stop.time ? h("small", { class: "muted" }, " · ", fill(k.trips.ownTime, { time: "" }), h("span", { dir: "ltr" }, p.time)) : null,
+            p.skip ? h("span", { class: "badge skip" }, k.trips.notRiding[p.skip]) : null,
+            p.changed ? h("span", { class: "badge changed" }, k.trips.changedToday, p.note ? [" · ", bdi(p.note)] : null) : null),
           p.guardian_phone && h("a", { class: "call", href: `tel:${p.guardian_phone}`, "aria-label": `${k.run.call} ${p.guardian_name}` }, k.run.call)),
         h("div", { class: "marks" }, marks.map((m) => h("button", {
           class: `mark ${p.mark === m ? (m === "absent" ? "on absent" : "on") : ""}`,
@@ -383,7 +386,7 @@ function tripsScreen() {
     h("section", {},
       h("div", { class: "row" }, h("h2", {}, k.trips.title, info ? h("span", { class: "muted", dir: "ltr" }, info.date) : ""),
         h("button", { class: "link", disabled: state.busy, onclick: () => void loadInfo() }, k.trips.refresh)),
-      info && info.trips.length === 0 ? h("p", { class: "card muted" }, k.trips.none) : null,
+      info && info.trips.length === 0 ? h("p", { class: "card muted" }, info.day_off ? fill(k.trips.dayOff, { name: info.day_off }) : k.trips.none) : null,
       info ? h("ul", { class: "trips" }, info.trips.map(tripCard)) : null),
     h("button", { class: "link", onclick: () => void signOut() }, k.account.signOut));
 }

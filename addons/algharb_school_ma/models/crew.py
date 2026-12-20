@@ -49,7 +49,8 @@ class AlgharbSchoolCrew(models.Model):
         return {"id": self.id, "name": self.name, "role": self.role, "phone": self.phone or "", "email": self.email or "",
                 "bus_id": self.bus_id.id, "bus_name": self.bus_id.name, "state": state,
                 "login": user.login if user and user.active else "", "last_login": _iso(user.login_date) if user else None,
-                "sessions": sessions}
+                "sessions": sessions,
+                "invite": user.partner_id._algharb_invite_info() if user and user.active and not user.login_date else None}
 
 
 class ResUsers(models.Model):
@@ -185,12 +186,18 @@ class AlgharbStudent(models.Model):
             user.write({"active": True})
         url = ""
         if not user.login_date:
-            partner = user.partner_id
-            partner.signup_prepare(signup_type="signup")
-            url = f"{link_base}/{lang}/invite?{urlencode({'token': partner._generate_signup_token()})}"
+            url = f"{link_base}/{lang}/invite?{urlencode({'token': user.partner_id._algharb_invite_token()})}"
         if crew.email:
             self._algharb_crew_invite_email(user, url, link_base, lang)
         return {"url": url, "login": user.login, "emailed": bool(crew.email), "crew": crew._algharb_row()}
+
+    @api.model
+    def algharb_school_crew_invite_cancel(self, crew_id):
+        """The crew member's invitation link stops working; the account stays (a new link can be sent)."""
+        self._algharb_check(manager=True)
+        crew = self._algharb_get("algharb.school.crew", crew_id)
+        crew.sudo().user_id.partner_id._algharb_invite_cancel()
+        return crew._algharb_row()
 
     @api.model
     def _algharb_crew_invite_email(self, user, url, link_base, lang):

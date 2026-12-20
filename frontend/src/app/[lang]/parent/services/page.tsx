@@ -5,12 +5,14 @@ import { ParentShell } from "@/components/parent-shell";
 import { Card } from "@/components/ui";
 import { localeMeta, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { DIRECTIONS } from "@/lib/school-query";
+import { DIRECTIONS, weekdayName } from "@/lib/school-query";
 import { formatDate, formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getParentBusLive, getParentServices } from "@/lib/parent";
 import { BusLive } from "./bus-live";
-import { str, type Search } from "../../school/common";
+import { ParentRideBack, ParentRideSkipForm } from "./ride-skip";
+import { ParentDoorForm, ParentRideChangeCancel, ParentRideChangeForm } from "./ride-change";
+import { DoneNote, str, type Search } from "../../school/common";
 import { load, parentSession } from "../common";
 
 export default async function ParentServicesPage({ searchParams }: { searchParams: Search }) {
@@ -49,6 +51,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const menus = d.menus.filter((m) => m.starter || m.main || m.dessert || m.note);
   return (
     <div className="flex flex-col gap-6">
+      <DoneNote t={dict.school} done={sp.done} />
       <BusLive initial={live} locale={locale} t={dict.bus} directions={k.directions} />
       {d.children.length === 0 ? <Card><p className="text-sm text-ink-500">{t.noClass}</p></Card> : (
         <div className="grid gap-4 md:grid-cols-2">
@@ -81,6 +84,67 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                             </div>
                           );
                         })}
+                        {ch.transport.week && ch.transport.week.some((day) => day.to_school || day.home) && (
+                          <div className="overflow-x-auto">
+                            <p className="mb-1 font-semibold">{k.week}</p>
+                            <table className="w-full text-start text-sm">
+                              <thead><tr className="text-xs text-ink-500"><th className="py-1 text-start font-medium" />
+                                {DIRECTIONS.map((w) => <th key={w} className="py-1 text-start font-medium">{k.short[w]}</th>)}</tr></thead>
+                              <tbody className="divide-y divide-sand-200">
+                                {ch.transport.week.map((day) => (
+                                  <tr key={day.weekday}>
+                                    <td className="py-1 pe-3 text-ink-500">{weekdayName(locale, day.weekday)}</td>
+                                    {DIRECTIONS.map((w) => {
+                                      const x = day[w];
+                                      return <td key={w} className="py-1 pe-3">{!x ? "—" : <>
+                                        <span dir="ltr" className="font-semibold">{x.time || x.start || "·"}</span>
+                                        {x.special && <span className="ms-1 rounded bg-warning-100 px-1 text-xs text-warning-700">{k.special}</span>}</>}</td>;
+                                    })}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                        <div className="rounded-xl bg-sand-50 p-3 ring-1 ring-sand-200">
+                          <p className="font-semibold">{k.notRidingTitle}</p>
+                          <p className="mb-2 text-xs text-ink-500">{k.notRidingParentHelp.replace("{n}", String(d.skip_minutes ?? 30))}</p>
+                          <ParentRideSkipForm t={dict.school} locale={locale} student={ch.id} today={d.today} />
+                          {(ch.transport.skips ?? []).length > 0 && (
+                            <ul className="mt-3 divide-y divide-sand-200">
+                              {(ch.transport.skips ?? []).map((x) => (
+                                <li key={x.id} className="flex flex-wrap items-center gap-x-3 py-1.5">
+                                  <span className="font-medium"><bdi>{formatDate(x.date, locale)}</bdi></span>
+                                  <span className="text-ink-500">{k.short[x.direction]} · {k.skipBy[x.source]}</span>
+                                  <span className="ms-auto"><ParentRideBack t={dict.school} locale={locale} student={ch.id} date={x.date} direction={x.direction} /></span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                        {(d.routes ?? []).length > 0 && (
+                          <div className="rounded-xl bg-sand-50 p-3 ring-1 ring-sand-200">
+                            <p className="font-semibold">{k.changeTitle}</p>
+                            <p className="mb-2 text-xs text-ink-500">{k.changeParentHelp.replace("{n}", String(d.skip_minutes ?? 30))}</p>
+                            <ParentRideChangeForm t={dict.school} locale={locale} student={ch.id} today={d.today} routes={d.routes ?? []} />
+                            {(ch.transport.changes ?? []).length > 0 && (
+                              <ul className="mt-3 divide-y divide-sand-200">
+                                {(ch.transport.changes ?? []).map((x) => (
+                                  <li key={x.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5">
+                                    <span className="font-medium"><bdi>{formatDate(x.date, locale)}</bdi></span>
+                                    <span className="text-ink-500">{k.short[x.direction]} · <bdi>{x.route}</bdi> · <bdi>{x.stop}</bdi>{x.time && <> · <span dir="ltr">{x.time}</span></>}</span>
+                                    <span className={`rounded px-1.5 text-xs ${x.state === "approved" ? "bg-success-100 text-success-700" : x.state === "refused" ? "bg-danger-100 text-danger-700" : "bg-warning-100 text-warning-700"}`}>{k.changeStates[x.state]}</span>
+                                    {x.state === "refused" && x.reason && <span className="w-full text-xs text-danger-700"><bdi>{x.reason}</bdi></span>}
+                                    {x.state !== "refused" && <span className="ms-auto"><ParentRideChangeCancel t={dict.school} locale={locale} student={ch.id} change={x.id} /></span>}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        )}
+                        {(ch.transport.doors ?? []).map((door) => (
+                          <ParentDoorForm key={door.stop_id} t={dict.school} locale={locale} student={ch.id} door={door} />
+                        ))}
                       </div>
                     )}
                 </section>

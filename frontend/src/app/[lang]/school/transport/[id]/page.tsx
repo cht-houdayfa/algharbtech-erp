@@ -7,13 +7,13 @@ import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { formatMoney } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getRoute, getTransport } from "@/lib/school";
-import { DIRECTIONS } from "@/lib/school-query";
+import { DIRECTIONS, weekdayName } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../../common";
-import { ArchiveRoute, AssignForm, RouteForm, TakeOffBus } from "../forms";
+import { ArchiveRoute, AssignForm, RideBack, RideSkipForm, RouteForm, ShiftForm, TakeOffBus } from "../forms";
 
 type Params = Promise<{ id: string }>;
 
@@ -43,9 +43,13 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
   const [r, all] = res.data;
   const base = `/${locale}/school/transport`;
   const back = `/school/transport/${r.id}`;
+  const here = `/${locale}/school/transport/${r.id}`;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca" }).format(new Date());
+  const days = (w: string) => w === "012345" ? k.everyDay : w.split("").map((d) => weekdayName(locale, d, "short")).join(" · ");
+  const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
   const full = r.trips.some((tr) => tr.seats > 0 && tr.riders >= tr.seats);
   // A pupil is listed at the stop of each trip they take on this route (once when it is the same stop both ways).
-  const byStop = [...r.stops.map((s) => ({ id: s.id as number | null, name: s.name, pickup: s.pickup, dropoff: s.dropoff })),
+  const byStop = [...r.stops.map((s) => ({ id: s.id as number | null, name: s.name, pickup: s.pickup, dropoff: s.dropoff, home: s.home })),
     { id: null, name: k.noStop, pickup: "", dropoff: "" }]
     .map((s) => ({ ...s, pupils: r.pupils.flatMap((p) => {
       const ways = DIRECTIONS.filter((w) => p[w] && ((w === "to_school" ? p.stop_id : p.return_stop_id) ?? null) === s.id);
@@ -77,18 +81,22 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {r.trips.map((tr) => {
+        {[...r.trips.map((tr) => ({ ...tr, times: [] as string[] })), ...r.specials].map((tr) => {
           const tripFull = tr.seats > 0 && tr.riders >= tr.seats;
           return (
             <Card key={tr.id}>
               <div className="flex items-start justify-between gap-2">
-                <h2 className="font-semibold">{k.directions[tr.direction]}</h2>
+                <h2 className="font-semibold">{k.directions[tr.direction]}{!tr.is_main && <span className="ms-2 rounded bg-warning-100 px-1.5 text-xs font-semibold text-warning-700">{k.special}</span>}</h2>
                 <Badge tone={tripFull ? "danger" : "success"}>{tr.seats ? k.ridersOf.replace("{n}", String(tr.riders)).replace("{s}", String(tr.seats)) : k.ridersN.replace("{n}", String(tr.riders))}</Badge>
               </div>
               <p className="mt-1 text-sm text-ink-500">
                 {tr.start ? <><span dir="ltr" className="font-semibold text-ink-900">{tr.start}–{tr.end}</span> · </> : <>{k.noTimes} · </>}
                 {tr.bus_name ? <bdi>{tr.bus_name}</bdi> : k.noBus}
               </p>
+              <p className="mt-1 text-xs text-ink-500">{days(tr.weekdays)}{tr.levels.length > 0 && <> · <bdi>{tr.levels.join(", ")}</bdi></>}</p>
+              {tr.times.some(Boolean) && (
+                <p className="mt-1 text-xs text-ink-500">{r.stops.map((s, i) => tr.times[i] ? `${s.name} ${tr.times[i]}` : null).filter(Boolean).join(" · ")}</p>
+              )}
             </Card>
           );
         })}
@@ -104,6 +112,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
                   <h3 className="flex flex-wrap items-baseline gap-x-3 font-semibold">
                     {s.id !== null && <span className="text-ink-500">{i + 1}.</span>}
                     <bdi>{s.name}</bdi>
+                    {"home" in s && s.home && <span className="rounded bg-sand-100 px-1.5 text-xs font-semibold text-ink-700">🏠 {k.homeStopTag}</span>}
                     {(s.pickup || s.dropoff) && <span className="text-xs font-normal text-ink-500">
                       {s.pickup && <>{k.pickup} <span dir="ltr">{s.pickup}</span></>}{s.pickup && s.dropoff && " · "}{s.dropoff && <>{k.dropoff} <span dir="ltr">{s.dropoff}</span></>}
                     </span>}
@@ -117,11 +126,18 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
                             {p.ways.map((w) => <span key={w} className={`rounded px-1.5 text-xs font-semibold ${w === "to_school" ? "bg-brand-50 text-brand-700" : "bg-sand-100 text-ink-700"}`}>{k.short[w]}</span>)}
                           </span>
                           <span className="text-ink-500"><bdi>{p.class_name}</bdi></span>
+                          {(p.pickup_shift !== 0 || p.dropoff_shift !== 0) && (
+                            <span className="rounded bg-sand-100 px-1.5 text-xs text-ink-700" title={k.shift}>⏱ <span dir="ltr">{signed(p.pickup_shift)} / {signed(p.dropoff_shift)}</span></span>
+                          )}
                           <span className="text-ink-500"><bdi>{p.guardian_name}</bdi>{p.guardian_phone && <> · <a href={`tel:${p.guardian_phone}`} dir="ltr" className="hover:underline">{p.guardian_phone}</a></>}</span>
                           <span className="ms-auto flex items-center gap-3">
                             <details className="text-xs">
                               <summary className="cursor-pointer font-semibold text-brand-700">{k.changeStop}</summary>
-                              <div className="mt-2"><AssignForm t={t} locale={locale} routes={all.routes.filter((x) => x.active)} student={p.id} back={back} compact /></div>
+                              <div className="mt-2 flex flex-col gap-3">
+                                <AssignForm t={t} locale={locale} routes={all.routes.filter((x) => x.active)} student={p.id} back={back} compact />
+                                <div><p className="mb-1 font-semibold">{k.shift}</p>
+                                  <ShiftForm t={t} locale={locale} student={p.id} pickup={p.pickup_shift} dropoff={p.dropoff_shift} back={here} /></div>
+                              </div>
                             </details>
                             {p.ways.length === 2
                               ? <TakeOffBus t={t} locale={locale} student={p.id} back={back} />
@@ -143,10 +159,30 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
           )}
         </Card>
         <div className="flex flex-col gap-6">
+          {r.pupils.length > 0 && (
+            <Card>
+              <h2 className="mb-1 text-lg font-semibold">{k.notRidingTitle}</h2>
+              <p className="mb-3 text-sm text-ink-500">{k.notRidingHelp}</p>
+              <RideSkipForm t={t} locale={locale} pupils={r.pupils} today={today} back={here} />
+              <h3 className="mb-2 mt-4 text-sm font-semibold">{k.notRidingList}</h3>
+              {r.skips.length === 0 ? <p className="text-sm text-ink-500">{k.noSkips}</p> : (
+                <ul className="divide-y divide-sand-200 text-sm">
+                  {r.skips.map((x) => (
+                    <li key={x.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+                      <span className="font-medium"><bdi>{formatDate(x.date, locale)}</bdi></span>
+                      <bdi>{x.name}</bdi>
+                      <span className="text-ink-500">{k.short[x.direction]} · {k.skipBy[x.source]}</span>
+                      <span className="ms-auto"><RideBack t={t} locale={locale} student={x.student_id} date={x.date} direction={x.direction} back={here} /></span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          )}
           <Card>
             <h2 className="mb-1 text-lg font-semibold">{k.editRoute}</h2>
             <p className="mb-4 text-sm text-ink-500">{k.monthly} <bdi>{formatMoney(r.fee || all.fee, all.currency, locale)}</bdi></p>
-            <RouteForm key={JSON.stringify(r.stops)} t={t} locale={locale} buses={all.buses} route={r} currency={all.currency} />
+            <RouteForm key={JSON.stringify([r.stops, r.specials])} t={t} locale={locale} buses={all.buses} route={r} currency={all.currency} levels={r.levels} />
           </Card>
           {r.active && (
             <Card>

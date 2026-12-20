@@ -14,11 +14,14 @@ import { OdooError, odooConfigured } from "@/lib/odoo";
 import { redirect } from "next/navigation";
 import { requireSession } from "@/lib/session";
 import { CreatedBanner } from "./created-banner";
+import { isSchoolEdition } from "@/lib/edition";
 
 const statusTone: Record<string, Tone> = { paid: "success", sent: "brand", draft: "neutral", overdue: "danger" };
 
 export default async function DashboardPage() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  // The schools edition has no business dashboard: its home is the director's dashboard.
+  if (isSchoolEdition()) redirect(`/${locale}/school/dashboard`);
   const d = dict.dashboard;
   return (
     <Shell locale={locale} dict={dict} active="dashboard" path="">

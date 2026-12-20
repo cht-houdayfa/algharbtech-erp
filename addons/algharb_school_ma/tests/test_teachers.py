@@ -78,6 +78,9 @@ class TestTeachers(TransactionCase):
     def _invite_karim(self):
         result = self.S.algharb_school_teacher_invite(self.karim["id"], lang="fr", link_base="https://ecole.example")
         self.assertIn("/fr/invite?token=", result["url"])
+        self.assertTrue(result["teacher"]["login"]["invite"]["expires"])
+        row = self.S.algharb_school_teacher_invite_cancel(self.karim["id"])["teacher"]
+        self.assertEqual((row["login"]["state"], row["login"]["invite"]), ("invited", None))
         user = self.env["algharb.school.teacher"].browse(self.karim["id"]).user_id
         self.assertTrue(user.has_group("algharb_school_ma.group_school_teacher"))
         self.assertFalse(user.has_group("algharb_school_ma.group_school_user"))

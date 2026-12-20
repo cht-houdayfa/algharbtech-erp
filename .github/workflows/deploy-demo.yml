@@ -16,7 +16,7 @@ on:
         default: false
 
 concurrency:
-  group: deploy-demo
+  group: demo-server  # one deploy at a time on the shared server (also the schools demo)
   cancel-in-progress: false
 
 permissions:

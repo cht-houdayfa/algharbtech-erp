@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+from ..lib import bus_plan
+
 
 class AlgharbSchoolBus(models.Model):
     _name = "algharb.school.bus"
@@ -56,16 +58,27 @@ class AlgharbSchoolRoute(models.Model):
     def create(self, vals_list):
         routes = super().create(vals_list)
         for route in routes:
-            missing = {"to_school", "home"} - set(route.trip_ids.mapped("direction"))
+            missing = {"to_school", "home"} - set(route.trip_ids.filtered("is_main").mapped("direction"))
             if missing:
-                self.env["algharb.school.trip"].create([{"route_id": route.id, "direction": d} for d in sorted(missing)])
+                self.env["algharb.school.trip"].create([{"route_id": route.id, "direction": d, "is_main": True}
+                                                        for d in sorted(missing)])
         return routes
 
     def _riders(self, direction):
-        """The enrolled pupils of the route's trip in this direction."""
+        """The enrolled pupils of the route in this direction (whichever of its trips they take on a day)."""
         self.ensure_one()
         pupils = self.student_ids if direction == "to_school" else self.return_student_ids
         return pupils.filtered(lambda s: s.state == "enrolled")
+
+    def _trips(self, direction):
+        """The route's trips this way still in use: the main one first, then the special ones."""
+        self.ensure_one()
+        return self.trip_ids.filtered(lambda t: t.direction == direction and not t.retired).sorted(
+            lambda t: (not t.is_main, t.start, t.id))
+
+    def _main_trip(self, direction):
+        self.ensure_one()
+        return self._trips(direction).filtered("is_main")[:1]
 
     def _default_times(self, direction):
         """A trip window from the stops' times: the morning trip from the first pick-up to a quarter of an hour after
@@ -81,8 +94,10 @@ class AlgharbSchoolRoute(models.Model):
 
 
 class AlgharbSchoolTrip(models.Model):
-    """One run of a route: the morning trip to school or the afternoon trip home. Each trip has its own bus (the
-    route's by default) and time window, so one bus can make several trips a day as long as they do not overlap."""
+    """One run of a route: to school or home. Each route has a main trip each way, on the school days it runs; special
+    trips take over on some weekdays (Wednesday's half day) or for some levels (the middle school leaving later). A
+    special trip passes the same stops, as much earlier or later as it leaves. Each trip has its own bus (the route's
+    by default) and time window, so one bus can make several trips a day as long as they do not overlap."""
     _name = "algharb.school.trip"
     _description = "School Bus Trip"
     _order = "start, route_id, direction"
@@ -95,31 +110,113 @@ class AlgharbSchoolTrip(models.Model):
                              help="Leave empty to use the route's bus.")
     start = fields.Float(string="Departure")
     end = fields.Float(string="Arrival")
+    is_main = fields.Boolean(string="Main Trip", help="The route's everyday trip this way; the others are special "
+                                                      "trips for some weekdays or levels.")
+    weekdays = fields.Char(string="Weekdays", default=bus_plan.SCHOOL_DAYS, required=True,
+                           help="The days the trip runs: 0 Monday ... 5 Saturday.")
+    level_ids = fields.Many2many("algharb.school.level", string="Levels",
+                                 help="A special trip only for these levels. Empty: every level.")
+    retired = fields.Boolean(string="No Longer Used", help="A special trip removed after it ran: kept for its history.")
 
-    _direction_uniq = models.Constraint("UNIQUE(route_id, direction)", "A route has one trip each way.")
-
-    @api.depends("route_id.name", "direction")
+    @api.depends("route_id.name", "direction", "is_main", "weekdays", "level_ids")
     def _compute_display_name(self):
         labels = dict(self._fields["direction"]._description_selection(self.env))
         for trip in self:
-            trip.display_name = "%s (%s)" % (trip.route_id.name or "", labels.get(trip.direction, ""))
+            name = "%s (%s)" % (trip.route_id.name or "", labels.get(trip.direction, ""))
+            if not trip.is_main:
+                name += " – " + ", ".join(filter(None, [trip._days_label(), ", ".join(trip.level_ids.mapped("name"))]))
+            trip.display_name = name
+
+    def _days_label(self):
+        self.ensure_one()
+        days = bus_plan.weekdays(self.weekdays)
+        if days == bus_plan.weekdays(bus_plan.SCHOOL_DAYS):
+            return ""
+        names = dict(self.env["algharb.school.slot"]._fields["weekday"]._description_selection(self.env))
+        names["6"] = self.env._("Sunday")
+        return " ".join(names[str(d)] for d in sorted(days))
 
     def _bus(self):
         self.ensure_one()
         return self.bus_id or self.route_id.bus_id
 
-    @api.constrains("start", "end", "bus_id", "active")
+    def _days(self):
+        self.ensure_one()
+        return bus_plan.weekdays(self.weekdays)
+
+    def _stop_time(self, stop):
+        """The time this trip passes a stop (hours), or None: the stop's own time on the main trip, moved by as much
+        as a special trip leaves earlier or later."""
+        self.ensure_one()
+        base = stop.pickup if self.direction == "to_school" else stop.dropoff
+        main = self.route_id._main_trip(self.direction)
+        return bus_plan.shifted(base, main.start, self.start, self.is_main or not main)
+
+    def _pupil_time(self, student):
+        """The time the pupil is picked up (to school) or dropped off (home) on this trip, their own adjustment
+        included; None when unknown."""
+        self.ensure_one()
+        stop = student.stop_id if self.direction == "to_school" else student.return_stop_id
+        if not stop or stop.route_id != self.route_id:
+            return None
+        shift = student.bus_pickup_shift if self.direction == "to_school" else student.bus_dropoff_shift
+        return bus_plan.with_minutes(self._stop_time(stop), shift)
+
+    def _riders_by_days(self):
+        """The route's pupils this way who take this trip on at least one of its days (for the seats)."""
+        self.ensure_one()
+        days = self._days()
+        return self.route_id._riders(self.direction).filtered(
+            lambda s: any(s._algharb_bus_trip(self.direction, d) == self for d in days))
+
+    def _riders_on(self, day):
+        """The pupils who take this trip on a date: its route's pupils whose trip that weekday is this one, except
+        on a day without school for their level."""
+        self.ensure_one()
+        if day.weekday() not in self._days():
+            return self.env["algharb.student"]
+        pupils = self.route_id._riders(self.direction).filtered(
+            lambda s: s._algharb_bus_trip(self.direction, day.weekday()) == self)
+        Calendar = self.env["algharb.school.calendar"].sudo().with_company(self.company_id)
+        closed = {}
+        for level in pupils.level_id:
+            closed[level.id] = Calendar._algharb_closed_on(day, level)
+        return pupils.filtered(lambda s: not closed.get(s.level_id.id))
+
+    @api.constrains("weekdays", "level_ids", "is_main", "direction", "route_id", "retired")
+    def _check_specials(self):
+        for trip in self:
+            if not trip._days():
+                raise ValidationError(self.env._("The trip %s runs on no day.", trip.display_name))
+            if trip.level_ids.filtered(lambda lv: lv.company_id != trip.company_id):
+                raise ValidationError(self.env._("A level belongs to another school."))
+            if trip.is_main and trip.level_ids:
+                raise ValidationError(self.env._("The main trip is for every level."))
+            if trip.retired:
+                continue
+            same = trip.route_id.trip_ids.filtered(lambda o: o != trip and o.direction == trip.direction and not o.retired)
+            if trip.is_main and same.filtered("is_main"):
+                raise ValidationError(self.env._("A route has one main trip each way."))
+            for other in same.filtered(lambda o: not o.is_main and not trip.is_main):
+                if bus_plan.specials_clash((trip._days(), set(trip.level_ids.ids)), (other._days(), set(other.level_ids.ids))):
+                    raise ValidationError(self.env._(
+                        "%(trip)s and %(other)s run on the same day for the same pupils: change their days or levels.",
+                        trip=trip.display_name, other=other.display_name))
+
+    @api.constrains("start", "end", "bus_id", "active", "weekdays", "retired")
     def _check_clash(self):
         for trip in self:
             if trip.bus_id and trip.bus_id.company_id != trip.company_id:
                 raise ValidationError(self.env._("The bus belongs to another school."))
             if (trip.start or trip.end) and trip.end <= trip.start:
                 raise ValidationError(self.env._("The trip %s must end after it starts.", trip.display_name))
-        for trip in self.filtered(lambda t: t.active and t.end > t.start and t._bus()):
+        for trip in self.filtered(lambda t: t.active and not t.retired and t.end > t.start and t._bus()):
             bus = trip._bus()
-            others = self.search([("company_id", "=", trip.company_id.id), ("id", "!=", trip.id),
+            others = self.search([("company_id", "=", trip.company_id.id), ("id", "!=", trip.id), ("retired", "=", False),
                                   ("start", "<", trip.end), ("end", ">", trip.start)])
-            clash = others.filtered(lambda o, b=bus: o._bus() == b)[:1]
+            # Two trips of a route the same way are never made together: one takes over from the other.
+            clash = others.filtered(lambda o, b=bus: o._bus() == b and o._days() & trip._days() and not (
+                o.route_id == trip.route_id and o.direction == trip.direction))[:1]
             if clash:
                 raise ValidationError(self.env._(
                     "%(bus)s cannot make %(trip)s: it is on %(other)s at that time.",
@@ -137,6 +234,8 @@ class AlgharbSchoolStop(models.Model):
     sequence = fields.Integer(default=10)
     pickup = fields.Float(string="Morning Pick-up")
     dropoff = fields.Float(string="Afternoon Drop-off")
+    family_id = fields.Many2one("res.partner", string="Family's Door", ondelete="set null", index=True,
+                                help="A stop at a family's door (door-to-door bus): its children share it.")
 
 
 class AlgharbSchoolMeal(models.Model):
@@ -177,6 +276,10 @@ class AlgharbStudent(models.Model):
                                       tracking=True, help="The route that takes the pupil home; it can differ from "
                                                           "the morning one (another address, after-school care).")
     return_stop_id = fields.Many2one("algharb.school.stop", string="Afternoon Stop", ondelete="set null", tracking=True)
+    bus_pickup_shift = fields.Integer(string="Pick-up Adjustment (min)",
+                                      help="Minutes added to (or taken from) the stop's morning time for this pupil.")
+    bus_dropoff_shift = fields.Integer(string="Drop-off Adjustment (min)",
+                                       help="Minutes added to (or taken from) the stop's afternoon time for this pupil.")
     canteen_plan = fields.Selection([("month", "Monthly Subscription"), ("meal", "Per Meal")], string="Canteen Plan",
                                     default="month", required=True, tracking=True)
     allergies = fields.Char(string="Allergies and Diet")
@@ -189,6 +292,18 @@ class AlgharbStudent(models.Model):
                 raise ValidationError(self.env._("The stop is not on the pupil's route."))
             if student.return_stop_id and student.return_stop_id.route_id != student.return_route_id:
                 raise ValidationError(self.env._("The stop is not on the pupil's route."))
+
+    def _algharb_bus_trip(self, direction, weekday):
+        """The trip the pupil takes on a weekday (0 Monday) one way, or an empty record (no bus that day)."""
+        self.ensure_one()
+        route = self.route_id if direction == "to_school" else self.return_route_id
+        Trip = self.env["algharb.school.trip"]
+        if not route or not route.active:
+            return Trip
+        trips = route._trips(direction)
+        found = bus_plan.pick_trip([(t.id, t.is_main, t._days(), set(t.level_ids.ids)) for t in trips], weekday,
+                                   self.level_id.id)
+        return trips.filtered(lambda t: t.id == found)
 
     def _algharb_transport_fee(self):
         """The monthly transport fee of the pupil: the higher fee of its two routes, else the school's."""

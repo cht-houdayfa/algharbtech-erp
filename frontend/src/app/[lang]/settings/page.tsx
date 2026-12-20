@@ -9,8 +9,8 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
-import { getCompanySettings, getUsers } from "@/lib/settings";
-import { CompanyForm, InviteForm, LogoForm, RolesForm, UserButton } from "./settings-forms";
+import { getCompanySettings, getUsers, type SchoolAccounts } from "@/lib/settings";
+import { CompanyForm, InviteForm, InviteStatus, LogoForm, RolesForm, UserButton } from "./settings-forms";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
@@ -89,6 +89,30 @@ function CompanyView({ dict, locale, company }: { dict: Dictionary; locale: Loca
   );
 }
 
+/** Teachers, bus crews and parents are invited from the school's screens: each account belongs to its record. */
+function SchoolAccountsCard({ t, locale, counts }: { t: Dictionary["settings"]; locale: Locale; counts: SchoolAccounts }) {
+  const s = t.users.school;
+  const rows = [
+    ["teachers", counts.teachers, "/school/teachers"],
+    ["crew", counts.crew, "/school/transport"],
+    ["parents", counts.parents, "/school/families"],
+  ] as const;
+  return (
+    <Card>
+      <h2 className="text-lg font-semibold">{s.title}</h2>
+      <p className="mt-1 mb-4 text-sm text-ink-500">{s.intro}</p>
+      <ul className="flex flex-col gap-2">
+        {rows.map(([k, n, href]) => (
+          <li key={k} className="flex items-center justify-between gap-3 rounded-xl bg-sand-50 px-3 py-2 text-sm">
+            <span>{s[k]} <Badge tone="neutral">{n}</Badge></span>
+            <Link href={`/${locale}${href}`} className="font-semibold text-brand-700 hover:underline">{s.manage}</Link>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 async function UsersView({ dict, locale, keyValue }: { dict: Dictionary; locale: Locale; keyValue: string | null }) {
   const t = dict.settings;
   const data = await getUsers(locale, keyValue);
@@ -115,28 +139,38 @@ async function UsersView({ dict, locale, keyValue }: { dict: Dictionary; locale:
                   </Badge>
                   {u.last_login && t.users.lastLogin.replace("{date}", formatDate(u.last_login.slice(0, 10), locale))}
                 </p>
+                {u.active && u.pending && !u.me && <div className="mt-1"><InviteStatus t={t} s={dict.share} locale={locale} id={u.id} invite={u.invite} /></div>}
+                {u.teacher && (
+                  <p className="mt-2 text-xs">
+                    <Badge tone="brand">{t.users.school.teacher}</Badge>{" "}
+                    <Link href={`/${locale}/school/teachers`} className="font-semibold text-brand-700 hover:underline">{t.users.school.manage}</Link>
+                  </p>
+                )}
               </div>
               <div className="flex-1">
                 {u.active
-                  ? <RolesForm t={t} locale={locale} id={u.id} available={data.roles} selected={u.roles} />
+                  ? <RolesForm t={t} locale={locale} id={u.id} available={data.roles} selected={u.roles} teacher={u.teacher} />
                   : <p className="text-sm text-ink-500">{u.roles.map((r) => t.roles[r]).join("، ") || "—"}</p>}
               </div>
               {!u.me && (
                 <div className="flex flex-col gap-2 lg:items-end">
-                  {u.active && u.pending && <UserButton t={t} locale={locale} id={u.id} name={u.name} kind="link" />}
-                  <UserButton t={t} locale={locale} id={u.id} name={u.name} kind={u.active ? "deactivate" : "reactivate"} />
+                  {u.active && u.pending && <UserButton t={t} s={dict.share} locale={locale} id={u.id} name={u.name} kind="link" />}
+                  <UserButton t={t} s={dict.share} locale={locale} id={u.id} name={u.name} kind={u.active ? "deactivate" : "reactivate"} />
                 </div>
               )}
             </li>
           ))}
         </ul>
       </Card>
-      <Card>
-        <h2 className="mb-4 text-lg font-semibold">{t.users.inviteTitle}</h2>
-        {full
-          ? <p className="text-sm text-warning-700">{t.users.full} <Link href={`/${locale}/subscription`} className="font-semibold underline">{t.users.changePlan}</Link></p>
-          : <InviteForm t={t} locale={locale} available={data.roles} />}
-      </Card>
+      <div className="flex flex-col gap-6">
+        <Card>
+          <h2 className="mb-4 text-lg font-semibold">{t.users.inviteTitle}</h2>
+          {full
+            ? <p className="text-sm text-warning-700">{t.users.full} <Link href={`/${locale}/subscription`} className="font-semibold underline">{t.users.changePlan}</Link></p>
+            : <InviteForm t={t} s={dict.share} locale={locale} available={data.roles} teachers={data.teachers} />}
+        </Card>
+        {data.school_accounts && <SchoolAccountsCard t={t} locale={locale} counts={data.school_accounts} />}
+      </div>
     </div>
   );
 }

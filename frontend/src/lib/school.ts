@@ -16,7 +16,8 @@ export type SchoolSettings = {
   // With the parents' portal (algharb_school_portal_ma): the school's CMI merchant account (the store key is never sent).
   cmi_client_id?: string; cmi_key_set?: boolean; cmi_live?: boolean;
 };
-export type ParentAccess = { state: "none" | "invited" | "active" | "revoked"; login: string; last_login: string | null };
+export type InviteLink = { expires: string; sent_at: string | null } | null;
+export type ParentAccess = { state: "none" | "invited" | "active" | "revoked"; login: string; last_login: string | null; invite?: InviteLink };
 
 export type Overview = {
   year: Year | null; students: number; unassigned: number; families: number; classes: SchoolClass[];
@@ -137,7 +138,7 @@ export type Lesson = {
   id: number; weekday: Weekday; start: string; end: string; hours: number; class_id: number; class_name: string;
   subject_id: number; subject_name: string; teacher_id: number | null; teacher_name: string; room_id: number | null; room_name: string;
 };
-export type TeacherLogin = { state: "none" | "invited" | "active"; login: string; last_login?: string | null };
+export type TeacherLogin = { state: "none" | "invited" | "active"; login: string; last_login?: string | null; invite?: InviteLink };
 export type Teacher = {
   id: number; name: string; phone: string; email: string; specialty: string; weekly_hours: number; active: boolean; note: string;
   assigned: number; scheduled: number; classes: string[]; login: TeacherLogin;
@@ -194,8 +195,9 @@ export const getObsCategories = (locale: Locale, key: string) =>
   odoo<{ categories: ObsCategory[]; manager: boolean }>(key, M, "algharb_school_obs_categories", {}, locale);
 
 // ------------------------------------------------------------------ class diary, announcements, families' messages
+export type DiaryFile = { id: number; name: string; size: number; mimetype: string };
 export type DiaryEntry = { id: number; date: string; subject_id: number; subject_name: string; content: string; homework: string;
-  due_date: string | null; teacher_name: string; class_id: number; class_name: string };
+  due_date: string | null; teacher_name: string; class_id: number; class_name: string; files?: DiaryFile[] };
 export type Diary = {
   class: SchoolClass; week_start: string; week_end: string; today: string; closed: boolean; teacher: boolean;
   subjects: { id: number; name: string; editable: boolean; teacher_name: string }[];
@@ -291,20 +293,42 @@ export type Dashboard = {
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
 
 export type Trip = { id: number; direction: Direction; route_id: number; route_name: string; bus_id: number | null; bus_name: string;
-  own_bus: boolean; seats: number; riders: number; start: string; end: string };
+  own_bus: boolean; seats: number; riders: number; start: string; end: string;
+  /** The route's everyday trip; the others are special trips for some days or levels. */
+  is_main: boolean; weekdays: string; level_ids: number[]; levels: string[] };
+/** A special trip with the time it passes each stop of its route (in the route's order). */
+export type SpecialTrip = Trip & { times: string[] };
+export type RideSkip = { id: number; date: string; direction: Direction; source: "family" | "school" };
+export type BusDay = { weekday: number } & Record<Direction, { trip_id: number; route: string; stop: string; time: string; start: string; special: boolean } | null>;
 export type Bus = { id: number; name: string; plate: string; seats: number; driver: string; driver_phone: string; attendant: string;
   active: boolean; routes: string[]; trips: Trip[] };
-export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number; riders_home: number };
+export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number; riders_home: number; home?: boolean };
 export type BusRoute = { id: number; name: string; bus_id: number | null; bus_name: string; seats: number; fee: number; riders: number;
-  active: boolean; driver: string; driver_phone: string; stops: RouteStop[]; trips: Trip[] };
+  active: boolean; driver: string; driver_phone: string; stops: RouteStop[]; trips: Trip[]; specials: SpecialTrip[] };
 export type Transport = { buses: Bus[]; routes: BusRoute[]; waiting: Student[]; fee: number; currency: string; riders: number };
 export type RouteDetail = BusRoute & { bus: Bus | null; school: string;
-  pupils: (Student & { guardian_email: string; address: string; to_school: boolean; home: boolean })[];
+  pupils: (Student & { guardian_email: string; address: string; to_school: boolean; home: boolean; pickup_shift: number; dropoff_shift: number })[];
+  skips: (RideSkip & { student_id: number; name: string })[]; levels: { id: number; name: string }[];
   candidates: { id: number; name: string; class_name: string }[] };
 export type Menu = { date: string; starter: string; main: string; dessert: string; note: string };
 export type Canteen = { date: string; week_start: string; week_end: string; taken: boolean; menus: Menu[]; fee: number; meal_price: number;
   currency: string; allergies: number; pupils: (Student & { ate: boolean; month_meals: number })[];
   candidates: { id: number; name: string; class_name: string }[] };
+
+/** A one-day change of route or stop: asked by the family (the office answers) or noted by the office. */
+export type RideChange = { id: number; student_id: number; name: string; class_name: string; date: string; direction: Direction;
+  route_id: number; route: string; stop_id: number; stop: string; note: string; time: string;
+  state: "requested" | "approved" | "refused" | "cancelled"; source: "family" | "school"; reason: string; requested_by: string; decided_by: string };
+export type RouteChoice = { id: number; name: string; stops: { id: number; name: string; home: boolean }[] };
+export type TodayTrip = Trip & { boarded: number; dropped: number; absent: number; not_riding: number; moved_in: number;
+  run_state: "planned" | "running" | "done"; stalled: boolean; delay: number | null };
+export type TransportToday = { date: string; today: string; day_off: string; trips: TodayTrip[]; requests: RideChange[]; changes: RideChange[];
+  skips: { id: number; student_id: number; name: string; class_name: string; direction: Direction; source: "family" | "school" }[];
+  doors: { id: number; name: string; route: string; route_id: number; current: { lat: number; lon: number } | null;
+    proposed: { lat: number; lon: number; accuracy: number | null; at: string; by: string } | null }[];
+  routes: RouteChoice[]; pupils: { id: number; name: string; class_name: string }[] };
+export const getTransportToday = (locale: Locale, key: string, date?: string) =>
+  odoo<TransportToday>(key, M, "algharb_school_transport_today", { date: date || false }, locale);
 
 export const getTransport = (locale: Locale, key: string) => odoo<Transport>(key, M, "algharb_school_transport", {}, locale);
 export const getRoute = (locale: Locale, key: string, routeId: number) => odoo<RouteDetail>(key, M, "algharb_school_route_detail", { route_id: routeId }, locale);

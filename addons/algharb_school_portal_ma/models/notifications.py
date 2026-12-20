@@ -24,35 +24,121 @@ class AlgharbSchoolRun(models.Model):
         return res
 
     def _algharb_notify_approaching(self):
+        """Families whose child waits at a stop (morning) or is on the bus (afternoon) are told once per trip and stop
+        when the bus is a few minutes away (its arrival time from the delay seen at the stops it passed, or its
+        distance), or 800 m away when that is not known."""
         self.ensure_one()
         position = (self.latitude, self.longitude)
         if not any(position):
             return
         marks = {b.student_id.id: b.state for b in self.boarding_ids}
+        skips = self.trip_id._skips_on(self.date)
+        alert = self.company_id.algharb_school_bus_alert_minutes or 0
         by_stop = {}
         for child in self._algharb_riders():
+            if child.id in skips:
+                continue
             mark = marks.get(child.id)
             # Morning: children still waiting at their stop. Afternoon: children on the bus, not yet dropped off.
             if (self.direction == "to_school" and mark) or (self.direction == "home" and mark != "boarded"):
                 continue
-            stop = self._algharb_stop_of(child, self.direction)
+            stop, planned = self.trip_id._algharb_day_stop(child, self.date)
             coords = stop._algharb_coords() if stop else None
-            if coords and geo.approach(round(geo.distance_m(*position, *coords))) in ("near", "at_stop"):
-                by_stop.setdefault(stop, self.env["algharb.student"])
-                by_stop[stop] |= child
+            near = coords and geo.approach(round(geo.distance_m(*position, *coords))) in ("near", "at_stop")
+            eta = self._algharb_eta(stop, planned) if stop else None
+            if near or (eta is not None and eta <= alert):
+                entry = by_stop.setdefault(stop, [self.env["algharb.student"], eta])
+                entry[0] |= child
+                if eta is not None and (entry[1] is None or eta < entry[1]):
+                    entry[1] = eta
         Push = self.env["algharb.push"]
         bus = self.bus_id.name or ""
-        for stop, children in by_stop.items():
+        morning = self.direction == "to_school"
+        for stop, (children, eta) in by_stop.items():
             for guardian, kids in children.grouped("guardian_id").items():
                 names = ", ".join(kids.mapped("name"))
                 users = guardian.user_ids
                 if not users:
                     continue
-                morning = self.direction == "to_school"
-                Push._send(users, lambda env, names=names, stop=stop, morning=morning: (
+                Push._send(users, lambda env, names=names, stop=stop, eta=eta: (
                     env._("The bus is approaching") if morning else env._("The bus is nearly home"),
+                    env._("%(bus)s will reach %(stop)s in about %(minutes)s min (%(names)s).", bus=bus,
+                          stop=stop.name, minutes=eta, names=names) if eta else
                     env._("%(bus)s is about to reach %(stop)s (%(names)s).", bus=bus, stop=stop.name, names=names),
                 ), "/parent/services", tag=f"bus-{self.id}", key=f"bus-near:{self.id}:{stop.id}:{guardian.id}")
+
+    @api.model
+    def _algharb_crew_mark(self, buses, run_id, student_id, mark):
+        """The family is told when the crew mark their child on the bus or dropped off (once each per trip)."""
+        res = super()._algharb_crew_mark(buses, run_id, student_id, mark)
+        if mark in ("boarded", "dropped"):
+            try:
+                with self.env.cr.savepoint():
+                    run = self.sudo().browse(int(run_id))
+                    run._algharb_notify_mark(run.trip_id._riders_on(run.date).filtered(
+                        lambda s: s.id == int(student_id)), mark)
+            except Exception:  # noqa: BLE001 - the crew's mark is kept whatever happens to the notification
+                _logger.exception("Bus boarding notification failed for run %s", run_id)
+        return res
+
+    def _algharb_notify_mark(self, child, mark):
+        self.ensure_one()
+        users = _guardian_users(child)
+        if not child or not users:
+            return
+        stop = self._algharb_stop_for(child)
+        minutes = self._algharb_minutes(fields.Datetime.now())
+        at = format_time(minutes / 60.0)
+        name, bus, place = child.name, self.bus_id.name or "", stop.name or ""
+        morning = self.direction == "to_school"
+        if mark == "boarded":
+            title = lambda env: env._("%s is on the bus", name)  # noqa: E731
+            body = lambda env: env._("%(name)s got on %(bus)s at %(time)s.", name=name, bus=bus, time=at)  # noqa: E731
+        elif morning:
+            title = lambda env: env._("%s arrived at school", name)  # noqa: E731
+            body = lambda env: env._("%(name)s got off %(bus)s at school at %(time)s.", name=name, bus=bus, time=at)  # noqa: E731
+        else:
+            title = lambda env: env._("%s was dropped off", name)  # noqa: E731
+            body = lambda env: env._("%(name)s got off %(bus)s at %(stop)s at %(time)s.", name=name, bus=bus,
+                                     stop=place, time=at)  # noqa: E731
+        self.env["algharb.push"]._send(users, lambda env: (title(env), body(env)), "/parent/services",
+                                       tag=f"bus-{self.id}-{child.id}", key=f"boarding:{self.id}:{child.id}:{mark}")
+
+
+class AlgharbSchoolRideChange(models.Model):
+    """A family's request to change a trip reaches the office's phones; the office's answer reaches the family."""
+    _inherit = "algharb.school.ride.change"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        changes = super().create(vals_list)
+        asked = changes.filtered(lambda c: c.state == "requested")
+        for company, group in asked.grouped("company_id").items():
+            office = self.env.ref("algharb_school_ma.group_school_user").sudo().all_user_ids.filtered(
+                lambda u, c=company: c in u.company_ids and not u.share)
+            for change in group:
+                name, day = change.student_id.name, change.date
+                self.env["algharb.push"]._send(office, lambda env, name=name, day=day: (
+                    env._("Bus change asked"),
+                    env._("%(name)s's family asks to change the bus on %(date)s.", name=name, date=format_date(env, day)),
+                ), "/school/transport/today", tag="bus-changes", key=f"ride-change:{change.id}:requested")
+        return changes
+
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get("state") in ("approved", "refused"):
+            for change in self.filtered(lambda c: c.source == "family"):
+                users = _guardian_users(change.student_id)
+                if not users:
+                    continue
+                name, day, ok = change.student_id.name, change.date, change.state == "approved"
+                self.env["algharb.push"]._send(users, lambda env, name=name, day=day, ok=ok: (
+                    env._("Bus change approved") if ok else env._("Bus change refused"),
+                    env._("%(name)s: the change of %(date)s is approved.", name=name, date=format_date(env, day)) if ok
+                    else env._("%(name)s: the change of %(date)s is refused. Open the app for the reason.", name=name,
+                               date=format_date(env, day)),
+                ), "/parent/services", tag=f"ride-change-{change.id}", key=f"ride-change:{change.id}:{change.state}")
+        return res
 
 
 class AlgharbSchoolMessage(models.Model):

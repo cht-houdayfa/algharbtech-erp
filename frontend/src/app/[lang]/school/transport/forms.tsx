@@ -5,8 +5,8 @@ import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Bus, BusRoute, RouteStop, Trip } from "@/lib/school";
-import { DIRECTIONS, type Direction } from "@/lib/school-query";
-import { archiveRoute, assignTransport, saveBus, saveRoute, type SchoolFormState } from "../actions";
+import { DIRECTIONS, weekdayName, type Direction } from "@/lib/school-query";
+import { archiveRoute, assignTransport, saveBus, saveBusShift, saveRoute, schoolRideSkip, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
@@ -37,11 +37,30 @@ export function BusForm({ t, locale, bus }: { t: T; locale: Locale; bus?: Bus })
 }
 
 type StopRow = { key: number; id: number; name: string; pickup: string; dropoff: string };
-type TripRow = { direction: Direction; bus_id: string; start: string; end: string };
+type TripRow = { direction: Direction; bus_id: string; start: string; end: string; weekdays: string };
+type SpecialRow = { key: number; id: number; direction: Direction; weekdays: string; level_ids: number[]; bus_id: string; start: string; end: string };
+type Level = { id: number; name: string };
+const ALL_DAYS = ["0", "1", "2", "3", "4", "5", "6"] as const;
+const SCHOOL_DAYS = "012345";
+const toggleDay = (days: string, d: string) => ALL_DAYS.filter((x) => (x === d ? !days.includes(x) : days.includes(x))).join("");
+
+/** The days a trip runs, as small toggles (Monday to Sunday). */
+function DayPicker({ locale, value, onChange, label }: { locale: Locale; value: string; onChange: (v: string) => void; label: string }) {
+  return (
+    <span role="group" aria-label={label} className="flex flex-wrap gap-1">
+      {ALL_DAYS.map((d) => (
+        <button key={d} type="button" aria-pressed={value.includes(d)} onClick={() => onChange(toggleDay(value, d))}
+          className={`rounded-lg px-2 py-1 text-xs font-semibold ring-1 ${value.includes(d) ? "bg-brand-600 text-white ring-brand-600" : "bg-white text-ink-500 ring-sand-200"}`}>
+          {weekdayName(locale, d, "short")}
+        </button>
+      ))}
+    </span>
+  );
+}
 
 /** Adds or edits a route: its bus, its monthly fee, its stops in order with their times, and its two trips (each with
  * its own bus if needed, and its departure and arrival). */
-export function RouteForm({ t, locale, buses, route, currency }: { t: T; locale: Locale; buses: Bus[]; route?: BusRoute; currency: string }) {
+export function RouteForm({ t, locale, buses, route, currency, levels }: { t: T; locale: Locale; buses: Bus[]; route?: BusRoute; currency: string; levels?: Level[] }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveRoute, {});
   const k = t.transport;
   const v = { name: route?.name ?? "", bus_id: String(route?.bus_id ?? ""), fee: route?.fee ? String(route.fee) : "", ...state.values };
@@ -49,16 +68,23 @@ export function RouteForm({ t, locale, buses, route, currency }: { t: T; locale:
   const [stops, setStops] = useState<StopRow[]>(() => (initial.length ? initial : [{ id: 0, name: "", pickup: "", dropoff: "", riders: 0 }])
     .map((s, i) => ({ key: i, id: s.id, name: s.name, pickup: s.pickup, dropoff: s.dropoff })));
   const [next, setNext] = useState(1000);
-  const sentTrips: { direction: Direction; bus_id: number; start: string; end: string }[] | null =
+  const sentTrips: { direction: Direction; bus_id: number; start: string; end: string; weekdays?: string }[] | null =
     state.values?.trips ? JSON.parse(state.values.trips) : null;
   const [trips, setTrips] = useState<TripRow[]>(() => DIRECTIONS.map((direction) => {
     const sent = sentTrips?.find((x) => x.direction === direction);
-    if (sent) return { direction, bus_id: sent.bus_id ? String(sent.bus_id) : "", start: sent.start, end: sent.end };
+    if (sent) return { direction, bus_id: sent.bus_id ? String(sent.bus_id) : "", start: sent.start, end: sent.end, weekdays: sent.weekdays ?? SCHOOL_DAYS };
     const trip: Trip | undefined = route?.trips.find((x) => x.direction === direction);
-    return { direction, bus_id: trip?.own_bus && trip.bus_id ? String(trip.bus_id) : "", start: trip?.start ?? "", end: trip?.end ?? "" };
+    return { direction, bus_id: trip?.own_bus && trip.bus_id ? String(trip.bus_id) : "", start: trip?.start ?? "", end: trip?.end ?? "",
+      weekdays: trip?.weekdays ?? SCHOOL_DAYS };
   }));
-  const editTrip = (direction: Direction, field: "bus_id" | "start" | "end", value: string) =>
+  const editTrip = (direction: Direction, field: "bus_id" | "start" | "end" | "weekdays", value: string) =>
     setTrips((rows) => rows.map((r) => (r.direction === direction ? { ...r, [field]: value } : r)));
+  const sentSpecials: SpecialRow[] | null = state.values?.specials ? JSON.parse(state.values.specials) : null;
+  const [specials, setSpecials] = useState<SpecialRow[]>(() => sentSpecials ?? (route?.specials ?? []).map((sp, i) => ({
+    key: i, id: sp.id, direction: sp.direction, weekdays: sp.weekdays, level_ids: sp.level_ids,
+    bus_id: sp.own_bus && sp.bus_id ? String(sp.bus_id) : "", start: sp.start, end: sp.end })));
+  const editSpecial = (key: number, patch: Partial<SpecialRow>) =>
+    setSpecials((rows) => rows.map((r) => (r.key === key ? { ...r, ...patch } : r)));
   // Controlled: React resets uncontrolled fields after an action, which would lose the stops typed.
   const edit = (key: number, field: "name" | "pickup" | "dropoff", value: string) =>
     setStops((rows) => rows.map((r) => (r.key === key ? { ...r, [field]: value } : r)));
@@ -127,10 +153,54 @@ export function RouteForm({ t, locale, buses, route, currency }: { t: T; locale:
               </select>
               <input name="trip_start" dir="ltr" value={tr.start} onChange={(e) => editTrip(tr.direction, "start", e.target.value)} aria-label={k.departure} placeholder={tr.direction === "to_school" ? "07:00" : "16:30"} className={inputClass} />
               <input name="trip_end" dir="ltr" value={tr.end} onChange={(e) => editTrip(tr.direction, "end", e.target.value)} aria-label={k.arrival} placeholder={tr.direction === "to_school" ? "07:45" : "17:30"} className={inputClass} />
+              <input type="hidden" name="trip_days" value={tr.weekdays} />
+              <span className="col-span-2 @lg:col-span-4">
+                <DayPicker locale={locale} value={tr.weekdays} onChange={(v) => editTrip(tr.direction, "weekdays", v)} label={`${k.mainDays} · ${k.directions[tr.direction]}`} />
+              </span>
             </div>
           ))}
         </div>
       </div>
+      {levels && (
+        <div>
+          <p className="text-sm font-medium text-ink-700">{k.specials}</p>
+          <p className="mb-2 text-xs text-ink-500">{k.specialsHelp}</p>
+          <input type="hidden" name="specials" value={JSON.stringify(specials)} />
+          <div className="flex flex-col gap-3">
+            {specials.map((sp) => (
+              <fieldset key={sp.key} className="flex flex-col gap-2 rounded-xl p-3 ring-1 ring-sand-200">
+                <div className="grid grid-cols-2 gap-2 @lg:grid-cols-[1fr_9rem_6rem_6rem]">
+                  <select value={sp.direction} onChange={(e) => editSpecial(sp.key, { direction: e.target.value as Direction })} aria-label={k.trips} className={`${inputClass} col-span-2 @lg:col-span-1`}>
+                    {DIRECTIONS.map((w) => <option key={w} value={w}>{k.directions[w]}</option>)}
+                  </select>
+                  <select value={sp.bus_id} onChange={(e) => editSpecial(sp.key, { bus_id: e.target.value })} aria-label={k.bus} className={`${inputClass} col-span-2 @lg:col-span-1`}>
+                    <option value="">{k.routeBus}</option>
+                    {buses.filter((b) => b.active).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                  </select>
+                  <input dir="ltr" value={sp.start} onChange={(e) => editSpecial(sp.key, { start: e.target.value })} aria-label={k.departure} placeholder="12:15" className={inputClass} />
+                  <input dir="ltr" value={sp.end} onChange={(e) => editSpecial(sp.key, { end: e.target.value })} aria-label={k.arrival} placeholder="13:00" className={inputClass} />
+                </div>
+                <DayPicker locale={locale} value={sp.weekdays} onChange={(v) => editSpecial(sp.key, { weekdays: v })} label={k.days} />
+                <span role="group" aria-label={k.levels} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span className="text-xs text-ink-500">{k.levels}:</span>
+                  {levels.map((lv) => (
+                    <label key={lv.id} className="flex items-center gap-1">
+                      <input type="checkbox" checked={sp.level_ids.includes(lv.id)}
+                        onChange={(e) => editSpecial(sp.key, { level_ids: e.target.checked ? [...sp.level_ids, lv.id] : sp.level_ids.filter((x) => x !== lv.id) })} />
+                      <bdi>{lv.name}</bdi>
+                    </label>
+                  ))}
+                  {sp.level_ids.length === 0 && <span className="text-xs text-ink-500">({k.allLevels})</span>}
+                </span>
+                <button type="button" onClick={() => setSpecials((rows) => rows.filter((r) => r.key !== sp.key))}
+                  className="w-fit text-xs font-semibold text-danger-700 hover:underline">{k.removeSpecial}</button>
+              </fieldset>
+            ))}
+          </div>
+          <button type="button" onClick={() => { setSpecials((rows) => [...rows, { key: next, id: 0, direction: "home", weekdays: "2", level_ids: [], bus_id: "", start: "", end: "" }]); setNext(next + 1); }}
+            className="mt-2 text-sm font-semibold text-brand-700 hover:underline">+ {k.addSpecial}</button>
+        </div>
+      )}
       <ErrorNote t={t} error={state.error} />
       <Button className="w-fit" disabled={pending}>{pending ? t.form.working : route ? t.setup.save : k.addRoute}</Button>
     </form>
@@ -170,9 +240,10 @@ export function AssignForm({ t, locale, routes, pupils, student, route, back, co
         {!compact && <span className="mb-1.5 block font-medium text-ink-700">{k.stop}</span>}
         <select key={`s${chosen}-${state.values?.stop ?? ""}`} name="stop" defaultValue={state.values?.stop ?? ""} aria-label={k.stop} className={inputClass}>
           <option value="">{k.noStop}</option>
+          <option value="home">{k.homeStop}</option>
           {stops.map((s) => {
             const time = ways === "home" ? s.dropoff : s.pickup;
-            return <option key={s.id} value={s.id}>{s.name}{time && ` · ${time}`}</option>;
+            return <option key={s.id} value={s.id}>{s.home ? "🏠 " : ""}{s.name}{time && ` · ${time}`}</option>;
           })}
         </select>
       </label>
@@ -210,6 +281,68 @@ export function ArchiveRoute({ t, locale, route }: { t: T; locale: Locale; route
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="route" value={route} />
       <button disabled={pending} className="text-sm font-semibold text-danger-700 hover:underline disabled:opacity-50">{t.transport.archive}</button>
+      <ErrorNote t={t} error={state.error} />
+    </form>
+  );
+}
+
+/** A pupil's own time: minutes added to their stop's morning and afternoon times. */
+export function ShiftForm({ t, locale, student, pickup, dropoff, back }: { t: T; locale: Locale; student: number; pickup: number; dropoff: number; back: string }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveBusShift, {});
+  const k = t.transport;
+  return (
+    <form action={action} className="flex flex-wrap items-end gap-2">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="student" value={student} />
+      <input type="hidden" name="back" value={back} />
+      <label className="text-xs"><span className="mb-1 block text-ink-500">{k.pickupShift}</span>
+        <input name="pickup" type="number" min={-90} max={90} dir="ltr" defaultValue={state.values?.pickup ?? String(pickup)} className={`${inputClass} w-24`} /></label>
+      <label className="text-xs"><span className="mb-1 block text-ink-500">{k.dropoffShift}</span>
+        <input name="dropoff" type="number" min={-90} max={90} dir="ltr" defaultValue={state.values?.dropoff ?? String(dropoff)} className={`${inputClass} w-24`} /></label>
+      <Button className="w-fit" disabled={pending}>{pending ? t.form.working : k.saveShift}</Button>
+      <p className="w-full text-xs text-ink-500">{k.shiftHelp}</p>
+      <ErrorNote t={t} error={state.error} />
+    </form>
+  );
+}
+
+/** The school notes that a pupil will not ride on a day, one way or both (the crew see it on their list). */
+export function RideSkipForm({ t, locale, pupils, today, back }: { t: T; locale: Locale; pupils: Pupil[]; today: string; back: string }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(schoolRideSkip, {});
+  const k = t.transport;
+  return (
+    <form action={action} className="flex flex-wrap items-end gap-2">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="back" value={back} />
+      <label className="text-sm"><span className="mb-1 block text-xs text-ink-500">{k.pupil}</span>
+        <select key={`p${state.values?.student ?? ""}`} name="student" required defaultValue={state.values?.student ?? ""} className={inputClass}>
+          <option value="" disabled>—</option>
+          {pupils.map((p) => <option key={p.id} value={p.id}>{p.name} · {p.class_name}</option>)}
+        </select></label>
+      <label className="text-sm"><span className="mb-1 block text-xs text-ink-500">{k.date}</span>
+        <input name="date" type="date" required min={today} dir="ltr" defaultValue={state.values?.date ?? today} className={inputClass} /></label>
+      <label className="text-sm"><span className="mb-1 block text-xs text-ink-500">{k.trips}</span>
+        <select key={`d${state.values?.direction ?? ""}`} name="direction" defaultValue={state.values?.direction ?? "both"} className={inputClass}>
+          {(["both", ...DIRECTIONS] as const).map((w) => <option key={w} value={w}>{k.ways[w]}</option>)}
+        </select></label>
+      <Button className="w-fit" disabled={pending}>{pending ? t.form.working : k.notRidingSave}</Button>
+      <ErrorNote t={t} error={state.error} />
+    </form>
+  );
+}
+
+/** Cancels a "not riding" note: the pupil takes the bus after all. */
+export function RideBack({ t, locale, student, date, direction, back }: { t: T; locale: Locale; student: number; date: string; direction: Direction; back: string }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(schoolRideSkip, {});
+  return (
+    <form action={action}>
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="student" value={student} />
+      <input type="hidden" name="date" value={date} />
+      <input type="hidden" name="direction" value={direction} />
+      <input type="hidden" name="cancel" value="1" />
+      <input type="hidden" name="back" value={back} />
+      <button disabled={pending} className="text-xs font-semibold text-brand-700 hover:underline disabled:opacity-50">{t.transport.rideBack}</button>
       <ErrorNote t={t} error={state.error} />
     </form>
   );

@@ -1,6 +1,6 @@
 "use server";
 
-import { isLocale } from "@/i18n/config";
+import { isLocale, type Locale } from "@/i18n/config";
 import { redirect } from "next/navigation";
 import { odoo, OdooError } from "@/lib/odoo";
 import type { ParentLive } from "@/lib/bus-types";
@@ -51,4 +51,82 @@ export async function parentBusLive(lang: string): Promise<ParentLive | null> {
   } catch {
     return null;
   }
+}
+
+/** The family says their child will not take the bus on a day (one way or both), or cancels it. */
+export async function parentRideSkip(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "generic" };
+  const values = { student: String(form.get("student") ?? "").slice(0, 9), date: String(form.get("date") ?? "").slice(0, 10),
+    direction: String(form.get("direction") ?? "both").slice(0, 12), cancel: form.get("cancel") ? "1" : "" };
+  if (!/^\d{1,9}$/.test(values.student) || !/^\d{4}-\d{2}-\d{2}$/.test(values.date) || !["both", "to_school", "home"].includes(values.direction)) {
+    return { error: "generic", values };
+  }
+  const session = await getSession();
+  if (!session?.portal) return { error: "generic", values };
+  try {
+    await odoo(session.key, "algharb.school.parent", "algharb_parent_ride_skip",
+      { student_id: Number(values.student), date: values.date, direction: values.direction, cancel: Boolean(values.cancel) }, lang);
+  } catch (e) {
+    return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic", values };
+  }
+  redirect(`/${lang}/parent/services?done=${values.cancel ? "rideBack" : "rideSkip"}`);
+}
+
+async function parentCall(lang: Locale, method: string, params: Record<string, unknown>): Promise<string | null> {
+  const session = await getSession();
+  if (!session?.portal) return "generic";
+  try {
+    await odoo(session.key, "algharb.school.parent", method, params, lang);
+    return null;
+  } catch (e) {
+    return e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic";
+  }
+}
+
+/** The family asks that their child takes another route or stop on a day (the school office answers). */
+export async function parentRideChange(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "generic" };
+  const values = { student: String(form.get("student") ?? "").slice(0, 9), date: String(form.get("date") ?? "").slice(0, 10),
+    direction: String(form.get("direction") ?? "home").slice(0, 12), stop: String(form.get("stop") ?? "").slice(0, 20),
+    note: String(form.get("note") ?? "").trim().slice(0, 200) };
+  const [route, stop] = values.stop.split(":");
+  if (!/^\d{1,9}$/.test(values.student) || !/^\d{4}-\d{2}-\d{2}$/.test(values.date) || !["both", "to_school", "home"].includes(values.direction)) {
+    return { error: "generic", values };
+  }
+  if (!/^\d{1,9}$/.test(route ?? "") || !/^\d{1,9}$/.test(stop ?? "")) return { error: "stopChoice", values };
+  const error = await parentCall(lang, "algharb_parent_ride_change", { student_id: Number(values.student), date: values.date,
+    direction: values.direction, route_id: Number(route), stop_id: Number(stop), note: values.note });
+  if (error) return { error, values };
+  redirect(`/${lang}/parent/services?done=rideChangeAsked`);
+}
+
+export async function parentRideChangeCancel(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "generic" };
+  const student = String(form.get("student") ?? ""), change = String(form.get("change") ?? "");
+  if (!/^\d{1,9}$/.test(student) || !/^\d{1,9}$/.test(change)) return { error: "generic" };
+  const error = await parentCall(lang, "algharb_parent_ride_change_cancel", { student_id: Number(student), change_id: Number(change) });
+  if (error) return { error };
+  redirect(`/${lang}/parent/services?done=rideChangeCancelled`);
+}
+
+/** The family gives their door's position from their phone (after agreeing), or takes back one not checked yet. */
+export async function parentDoorLocation(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "generic" };
+  const student = String(form.get("student") ?? ""), stop = String(form.get("stop") ?? "");
+  if (!/^\d{1,9}$/.test(student) || !/^\d{1,9}$/.test(stop)) return { error: "generic" };
+  const clear = Boolean(form.get("clear"));
+  const num = (name: string) => {
+    const n = Number(form.get(name));
+    return form.get(name) !== null && form.get(name) !== "" && Number.isFinite(n) ? n : null;
+  };
+  const lat = num("lat"), lon = num("lon"), accuracy = num("accuracy");
+  if (!clear && (lat === null || lon === null)) return { error: "noPosition" };
+  const error = await parentCall(lang, "algharb_parent_door_location", { student_id: Number(student), stop_id: Number(stop),
+    lat, lon, accuracy, consent: form.get("consent") === "1", clear });
+  if (error) return { error };
+  redirect(`/${lang}/parent/services?done=${clear ? "doorCleared" : "doorSent"}`);
 }

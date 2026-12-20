@@ -16,6 +16,8 @@ PASSWORD = os.environ.get("DEMO_PASSWORD") or ""
 if len(PASSWORD) < 8:
     raise SystemExit("DEMO_PASSWORD must have at least 8 characters.")
 DOMAIN = os.environ.get("DEMO_DOMAIN") or "erp.algharbtech.ma"
+# "school": the schools-only demo (one private school, no trading business).
+SCHOOL = os.environ.get("DEMO_EDITION") == "school"
 LINK = "https://" + DOMAIN if not DOMAIN.startswith(":") else "http://localhost"
 SEED = "/mnt/seed/"
 TODAY = fields.Date.today()
@@ -103,11 +105,20 @@ MA = env.ref("base.ma")
 with step("company"):
     for code in ("ar_001", "fr_FR"):
         env["res.lang"]._activate_lang(code)
-    company.write({
-        "name": "Algharb Démo SARL", "street": "12, Boulevard Zerktouni", "city": "Casablanca", "zip": "20000",
-        "country_id": MA.id, "phone": "0522 00 00 00", "email": "contact@demo.algharbtech.ma",
-        "website": "https://algharbtech.ma",
-    })
+    if SCHOOL:
+        with open(SEED + "logo-alfath.png", "rb") as f:
+            logo = base64.b64encode(f.read())
+        company.write({
+            "name": "مدرسة الفتح الخاصة", "city": "Kénitra", "zip": "14000",
+            "country_id": MA.id, "phone": "0537 00 00 00", "email": "contact@demo.algharbtech.ma",
+            "website": LINK, "logo": logo,
+        })
+    else:
+        company.write({
+            "name": "Algharb Démo SARL", "street": "12, Boulevard Zerktouni", "city": "Casablanca", "zip": "20000",
+            "country_id": MA.id, "phone": "0522 00 00 00", "email": "contact@demo.algharbtech.ma",
+            "website": "https://algharbtech.ma",
+        })
     partner_vals = {"ma_ice": "002345678000091", "ma_if": "40123456", "ma_rc": "512345", "ma_tp": "35700123",
                     "ma_cnss": "7654321"}
     company.partner_id.write({k: v for k, v in partner_vals.items() if k in company.partner_id._fields})
@@ -127,13 +138,14 @@ with step("users"):
     admin.password = PASSWORD
     user("salma@demo.algharbtech.ma", "سلمى بنعلي", "ar_001", ALL_RIGHTS)
     user("directeur@demo.algharbtech.ma", "Mehdi Tazi", "fr_FR", ALL_RIGHTS)
-    user("comptable@demo.algharbtech.ma", "Nadia El Fassi", "fr_FR",
-         ["account.group_account_manager", "base.group_partner_manager", "hr.group_hr_manager"])
-    user("ventes@demo.algharbtech.ma", "Youssef Amrani", "ar_001",
-         ["sales_team.group_sale_salesman_all_leads", "stock.group_stock_user", "point_of_sale.group_pos_user",
-          "base.group_partner_manager"])
-    user("achats@demo.algharbtech.ma", "Karim Alaoui", "fr_FR",
-         ["purchase.group_purchase_user", "stock.group_stock_user", "account.group_account_invoice"])
+    if not SCHOOL:
+        user("comptable@demo.algharbtech.ma", "Nadia El Fassi", "fr_FR",
+             ["account.group_account_manager", "base.group_partner_manager", "hr.group_hr_manager"])
+        user("ventes@demo.algharbtech.ma", "Youssef Amrani", "ar_001",
+             ["sales_team.group_sale_salesman_all_leads", "stock.group_stock_user", "point_of_sale.group_pos_user",
+              "base.group_partner_manager"])
+        user("achats@demo.algharbtech.ma", "Karim Alaoui", "fr_FR",
+             ["purchase.group_purchase_user", "stock.group_stock_user", "account.group_account_invoice"])
     user("secretariat@demo.algharbtech.ma", "Houda Lamrani", "ar_001", ["algharb_school_ma.group_school_user"])
 
 # From here on the work is done by the director, as on the screens (authors, "taken by", etc.).
@@ -143,200 +155,201 @@ S = env["algharb.student"]
 Partner = env["res.partner"]
 Product = env["product.product"]
 
-# --- Imports: the files the person would upload ------------------------------------------
-with step("import customers and suppliers"):
-    env["algharb.import"].algharb_import_apply("contacts", "clients.xlsx", xlsx("import-clients-exemple.xlsx"))
-with step("import products"):
-    env["algharb.import"].algharb_import_apply("products", "produits.xlsx", xlsx("import-produits-exemple.xlsx"))
-with step("import employees"):
-    env["algharb.import"].algharb_import_apply("employees", "salaries.xlsx", xlsx("import-salaries-exemple.xlsx"))
-with step("opening balances"):
-    env["algharb.opening"].algharb_opening_apply(
-        d(date(TODAY.year, 1, 1)),
-        {"filename": "balance.xlsx", "data_b64": xlsx("balance-ouverture-exemple.xlsx")},
-        {"filename": "impayes.xlsx", "data_b64": xlsx("impayes-ouverture-exemple.xlsx")})
+if not SCHOOL:  # the trading business: full ERP edition only
+    # --- Imports: the files the person would upload ------------------------------------------
+    with step("import customers and suppliers"):
+        env["algharb.import"].algharb_import_apply("contacts", "clients.xlsx", xlsx("import-clients-exemple.xlsx"))
+    with step("import products"):
+        env["algharb.import"].algharb_import_apply("products", "produits.xlsx", xlsx("import-produits-exemple.xlsx"))
+    with step("import employees"):
+        env["algharb.import"].algharb_import_apply("employees", "salaries.xlsx", xlsx("import-salaries-exemple.xlsx"))
+    with step("opening balances"):
+        env["algharb.opening"].algharb_opening_apply(
+            d(date(TODAY.year, 1, 1)),
+            {"filename": "balance.xlsx", "data_b64": xlsx("balance-ouverture-exemple.xlsx")},
+            {"filename": "impayes.xlsx", "data_b64": xlsx("impayes-ouverture-exemple.xlsx")})
 
-# --- Customers and products of the trading business ---------------------------------------
-CUSTOMERS = [
-    ("Hypermarché Al Amal SA", "001122334000055", "Casablanca", "fr_FR", "achats@alamal-hyper.ma"),
-    ("Souk Pro SARL", "002233445000066", "Rabat", "fr_FR", "compta@soukpro.ma"),
-    ("مقاولة الأطلس للتوزيع", "003344556000077", "فاس", "ar_001", "atlas@example.ma"),
-    ("Riad Fès Hospitality", "004455667000088", "Fès", "fr_FR", "riad@example.ma"),
-    ("Client Lyon SAS", "", "Lyon", "fr_FR", "lyon@example.fr"),
-]
-SUPPLIERS = [
-    ("Moulins du Sebou SA", "005566778000099", "Kénitra"),
-    ("Emballages du Nord SARL", "006677889000011", "Tanger"),
-]
-with step("customers, suppliers, products"):
-    cust = {}
-    for name, ice, city, lang, email in CUSTOMERS:
-        country = env.ref("base.fr") if city == "Lyon" else MA
-        p = Partner.search([("name", "=", name)], limit=1) or Partner.create({
-            "name": name, "is_company": True, "city": city, "country_id": country.id, "lang": lang, "email": email,
-            "customer_rank": 1, **({"ma_ice": ice} if ice and "ma_ice" in Partner._fields else {})})
-        cust[name] = p
-    for name, ice, city in SUPPLIERS:
-        Partner.search([("name", "=", name)], limit=1) or Partner.create({
-            "name": name, "is_company": True, "city": city, "country_id": MA.id, "supplier_rank": 1,
-            **({"ma_ice": ice} if "ma_ice" in Partner._fields else {})})
-    sale_taxes = company.algharb_ma_sale_taxes() if hasattr(company, "algharb_ma_sale_taxes") else {}
-    tax20 = env["account.tax"].search([("company_id", "=", company.id), ("type_tax_use", "=", "sale"),
-                                       ("amount", "=", 20), ("active", "=", True)], limit=1)
-    for code, name, price, cost, qty in [
-        ("THE-500", "Thé vert Mint 500g", 45, 28, 400), ("SUC-1K", "Sucre en morceaux 1kg", 14, 10, 600),
-        ("CAF-250", "Café moulu 250g", 38, 24, 250), ("EAU-6", "Eau minérale pack 6x1.5L", 30, 21, 300),
-        ("HUI-1L", "Huile de table 1L", 22, 16, 350),
-    ]:
-        p = Product.search([("default_code", "=", code)], limit=1) or Product.create({
-            "name": name, "default_code": code, "type": "consu", "is_storable": True, "list_price": price,
-            "standard_price": cost, "available_in_pos": True, "sale_ok": True, "purchase_ok": True,
-            "taxes_id": [(6, 0, tax20.ids)]})
-        p.algharb_set_quantity(qty)
+    # --- Customers and products of the trading business ---------------------------------------
+    CUSTOMERS = [
+        ("Hypermarché Al Amal SA", "001122334000055", "Casablanca", "fr_FR", "achats@alamal-hyper.ma"),
+        ("Souk Pro SARL", "002233445000066", "Rabat", "fr_FR", "compta@soukpro.ma"),
+        ("مقاولة الأطلس للتوزيع", "003344556000077", "فاس", "ar_001", "atlas@example.ma"),
+        ("Riad Fès Hospitality", "004455667000088", "Fès", "fr_FR", "riad@example.ma"),
+        ("Client Lyon SAS", "", "Lyon", "fr_FR", "lyon@example.fr"),
+    ]
+    SUPPLIERS = [
+        ("Moulins du Sebou SA", "005566778000099", "Kénitra"),
+        ("Emballages du Nord SARL", "006677889000011", "Tanger"),
+    ]
+    with step("customers, suppliers, products"):
+        cust = {}
+        for name, ice, city, lang, email in CUSTOMERS:
+            country = env.ref("base.fr") if city == "Lyon" else MA
+            p = Partner.search([("name", "=", name)], limit=1) or Partner.create({
+                "name": name, "is_company": True, "city": city, "country_id": country.id, "lang": lang, "email": email,
+                "customer_rank": 1, **({"ma_ice": ice} if ice and "ma_ice" in Partner._fields else {})})
+            cust[name] = p
+        for name, ice, city in SUPPLIERS:
+            Partner.search([("name", "=", name)], limit=1) or Partner.create({
+                "name": name, "is_company": True, "city": city, "country_id": MA.id, "supplier_rank": 1,
+                **({"ma_ice": ice} if "ma_ice" in Partner._fields else {})})
+        sale_taxes = company.algharb_ma_sale_taxes() if hasattr(company, "algharb_ma_sale_taxes") else {}
+        tax20 = env["account.tax"].search([("company_id", "=", company.id), ("type_tax_use", "=", "sale"),
+                                           ("amount", "=", 20), ("active", "=", True)], limit=1)
+        for code, name, price, cost, qty in [
+            ("THE-500", "Thé vert Mint 500g", 45, 28, 400), ("SUC-1K", "Sucre en morceaux 1kg", 14, 10, 600),
+            ("CAF-250", "Café moulu 250g", 38, 24, 250), ("EAU-6", "Eau minérale pack 6x1.5L", 30, 21, 300),
+            ("HUI-1L", "Huile de table 1L", 22, 16, 350),
+        ]:
+            p = Product.search([("default_code", "=", code)], limit=1) or Product.create({
+                "name": name, "default_code": code, "type": "consu", "is_storable": True, "list_price": price,
+                "standard_price": cost, "available_in_pos": True, "sale_ok": True, "purchase_ok": True,
+                "taxes_id": [(6, 0, tax20.ids)]})
+            p.algharb_set_quantity(qty)
 
-# --- Sales, deliveries, invoices, payments -------------------------------------------------
-def sell(partner, lines, when, deliver=True, invoice=True, pay=False):
-    order = env["sale.order"].create({
-        "partner_id": partner.id, "date_order": fields.Datetime.to_datetime(d(when)),
-        "order_line": [(0, 0, {"product_id": Product.search([("default_code", "=", c)], limit=1).id,
-                               "product_uom_qty": q}) for c, q in lines]})
-    order.action_confirm()
-    if deliver:
-        for picking in order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel")):
-            for move in picking.move_ids:
-                move.quantity = move.product_uom_qty
-            picking.with_context(skip_backorder=True, skip_sms=True).button_validate()
-    if invoice:
-        move = order._create_invoices()
-        move.invoice_date = when
-        move.action_post()
-        if pay:
-            env["account.payment.register"].with_context(active_model="account.move", active_ids=move.ids).create(
-                {"payment_date": when + timedelta(days=12)})._create_payments()
-        return order, move
-    return order, None
-
-
-with step("sales orders and invoices"):
-    c = {n: Partner.search([("name", "=", n)], limit=1) for n, *_ in CUSTOMERS}
-    sell(c["Hypermarché Al Amal SA"], [("THE-500", 60), ("SUC-1K", 100)], TODAY - timedelta(days=95), pay=True)
-    sell(c["Souk Pro SARL"], [("CAF-250", 40), ("EAU-6", 50)], TODAY - timedelta(days=70), pay=True)
-    sell(c["Hypermarché Al Amal SA"], [("HUI-1L", 120)], TODAY - timedelta(days=65))  # overdue: collection
-    sell(c["مقاولة الأطلس للتوزيع"], [("THE-500", 30), ("CAF-250", 20)], TODAY - timedelta(days=40))
-    sell(c["Riad Fès Hospitality"], [("EAU-6", 80)], TODAY - timedelta(days=20), pay=True)
-    sell(c["Souk Pro SARL"], [("SUC-1K", 80), ("HUI-1L", 40)], TODAY - timedelta(days=8))
-    sell(c["Riad Fès Hospitality"], [("THE-500", 10)], TODAY - timedelta(days=2), deliver=False, invoice=False)
-    quote = env["sale.order"].create({"partner_id": c["مقاولة الأطلس للتوزيع"].id, "order_line": [
-        (0, 0, {"product_id": Product.search([("default_code", "=", "CAF-250")], limit=1).id, "product_uom_qty": 60})]})
-
-with step("purchases and vendor bills"):
-    vendor = Partner.search([("name", "=", "Moulins du Sebou SA")], limit=1)
-    pack = Partner.search([("name", "=", "Emballages du Nord SARL")], limit=1)
-    for partner, code, qty, back, bill in [(vendor, "SUC-1K", 300, 50, True), (pack, "EAU-6", 200, 25, True),
-                                           (vendor, "HUI-1L", 150, 3, False)]:
-        product = Product.search([("default_code", "=", code)], limit=1)
-        po = env["purchase.order"].create({"partner_id": partner.id, "date_order": fields.Datetime.to_datetime(
-            d(TODAY - timedelta(days=back))), "order_line": [(0, 0, {
-                "product_id": product.id, "product_qty": qty, "price_unit": product.standard_price})]})
-        po.button_confirm()
-        if bill:
-            for picking in po.picking_ids:
+    # --- Sales, deliveries, invoices, payments -------------------------------------------------
+    def sell(partner, lines, when, deliver=True, invoice=True, pay=False):
+        order = env["sale.order"].create({
+            "partner_id": partner.id, "date_order": fields.Datetime.to_datetime(d(when)),
+            "order_line": [(0, 0, {"product_id": Product.search([("default_code", "=", c)], limit=1).id,
+                                   "product_uom_qty": q}) for c, q in lines]})
+        order.action_confirm()
+        if deliver:
+            for picking in order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel")):
                 for move in picking.move_ids:
                     move.quantity = move.product_uom_qty
-                picking.with_context(skip_backorder=True).button_validate()
-            po.action_create_invoice()
-            for move in po.invoice_ids:
-                move.write({"invoice_date": TODAY - timedelta(days=back - 2), "ref": f"F-{po.name}"})
-                move.action_post()
+                picking.with_context(skip_backorder=True, skip_sms=True).button_validate()
+        if invoice:
+            move = order._create_invoices()
+            move.invoice_date = when
+            move.action_post()
+            if pay:
+                env["account.payment.register"].with_context(active_model="account.move", active_ids=move.ids).create(
+                    {"payment_date": when + timedelta(days=12)})._create_payments()
+            return order, move
+        return order, None
 
-with step("CRM pipeline"):
-    Lead = env["crm.lead"]
-    stages = env["crm.stage"].search([], order="sequence")
-    for i, (name, comp, contact, revenue) in enumerate([
-        ("Approvisionnement annuel thé", "Café Maure Rabat", "Omar Benjelloun", 120000),
-        ("توريد مواد غذائية للفندق", "فندق المنارة مراكش", "سعيد الإدريسي", 85000),
-        ("Contrat cantine scolaire", "Groupe Scolaire Ibn Sina", "Leila Chraibi", 240000),
-        ("Distribution région Souss", "Souss Distribution SARL", "Hassan Ait Ali", 60000),
-        ("Ouverture supérette", "Mini Market Agdal", "Rachid Naciri", 30000),
-        ("عرض أسعار للمخابز", "مخبزة النخيل", "عبد الله", 18000),
-    ]):
-        lead = Lead.browse(Lead.algharb_create_opportunity(name=name, company=comp, contact=contact, revenue=revenue,
-                                                          deadline=d(TODAY + timedelta(days=15 + 10 * i))))
-        if len(stages) > 1:
-            lead.algharb_set_stage(stages[min(i % 4, len(stages) - 1)].id)
-    Lead.search([("name", "=", "Ouverture supérette")]).algharb_mark_won()
 
-with step("manufacturing"):
-    Bom, Production = env["mrp.bom"], env["mrp.production"]
-    category = env["product.category"].create({"name": "Conditionnement", "property_cost_method": "average"})
-    bulk = Product.create({"name": "Thé vert vrac (kg)", "default_code": "THE-VRAC", "type": "consu",
-                           "is_storable": True, "standard_price": 50, "categ_id": category.id})
-    box = Product.create({"name": "Boîte métal 500g", "default_code": "BOX-500", "type": "consu",
-                          "is_storable": True, "standard_price": 4, "categ_id": category.id})
-    tea = Product.search([("default_code", "=", "THE-500")], limit=1)
-    tea.categ_id = category
-    bulk.algharb_set_quantity(200)
-    box.algharb_set_quantity(500)
-    bom = Bom.browse(Bom.algharb_bom_save({"product_id": tea.id, "quantity": 10, "code": "MISE-THE", "lines": [
-        {"product_id": bulk.id, "qty": 5}, {"product_id": box.id, "qty": 10}]}))
-    done = Production.browse(Production.algharb_production_create(bom.id, 100, extra_cost=1))
-    done.algharb_production_produce(100)
-    Production.algharb_production_create(bom.id, 60)
+    with step("sales orders and invoices"):
+        c = {n: Partner.search([("name", "=", n)], limit=1) for n, *_ in CUSTOMERS}
+        sell(c["Hypermarché Al Amal SA"], [("THE-500", 60), ("SUC-1K", 100)], TODAY - timedelta(days=95), pay=True)
+        sell(c["Souk Pro SARL"], [("CAF-250", 40), ("EAU-6", 50)], TODAY - timedelta(days=70), pay=True)
+        sell(c["Hypermarché Al Amal SA"], [("HUI-1L", 120)], TODAY - timedelta(days=65))  # overdue: collection
+        sell(c["مقاولة الأطلس للتوزيع"], [("THE-500", 30), ("CAF-250", 20)], TODAY - timedelta(days=40))
+        sell(c["Riad Fès Hospitality"], [("EAU-6", 80)], TODAY - timedelta(days=20), pay=True)
+        sell(c["Souk Pro SARL"], [("SUC-1K", 80), ("HUI-1L", 40)], TODAY - timedelta(days=8))
+        sell(c["Riad Fès Hospitality"], [("THE-500", 10)], TODAY - timedelta(days=2), deliver=False, invoice=False)
+        quote = env["sale.order"].create({"partner_id": c["مقاولة الأطلس للتوزيع"].id, "order_line": [
+            (0, 0, {"product_id": Product.search([("default_code", "=", "CAF-250")], limit=1).id, "product_uom_qty": 60})]})
 
-with step("point of sale"):
-    seller = env["res.users"].search([("login", "=", "salma@demo.algharbtech.ma")])
-    Config = env["pos.config"].with_user(seller)
-    warehouse = env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
-    config = Config.browse(Config.algharb_pos_create("Magasin Maârif", warehouse.id))
-    session = env["pos.session"].with_user(seller).browse(config.algharb_pos_open(500))
-    methods = {m.type: m.id for m in config._algharb_methods()}
-    for code, qty, method in [("THE-500", 2, "cash"), ("CAF-250", 3, "bank"), ("EAU-6", 1, "cash")]:
-        product = Product.search([("default_code", "=", code)], limit=1)
-        price = session.algharb_pos_catalog(code)[0]["price"] * qty
-        session.algharb_pos_sell([{"product_id": product.id, "qty": qty}], [{"method_id": methods[method], "amount": price}])
+    with step("purchases and vendor bills"):
+        vendor = Partner.search([("name", "=", "Moulins du Sebou SA")], limit=1)
+        pack = Partner.search([("name", "=", "Emballages du Nord SARL")], limit=1)
+        for partner, code, qty, back, bill in [(vendor, "SUC-1K", 300, 50, True), (pack, "EAU-6", 200, 25, True),
+                                               (vendor, "HUI-1L", 150, 3, False)]:
+            product = Product.search([("default_code", "=", code)], limit=1)
+            po = env["purchase.order"].create({"partner_id": partner.id, "date_order": fields.Datetime.to_datetime(
+                d(TODAY - timedelta(days=back))), "order_line": [(0, 0, {
+                    "product_id": product.id, "product_qty": qty, "price_unit": product.standard_price})]})
+            po.button_confirm()
+            if bill:
+                for picking in po.picking_ids:
+                    for move in picking.move_ids:
+                        move.quantity = move.product_uom_qty
+                    picking.with_context(skip_backorder=True).button_validate()
+                po.action_create_invoice()
+                for move in po.invoice_ids:
+                    move.write({"invoice_date": TODAY - timedelta(days=back - 2), "ref": f"F-{po.name}"})
+                    move.action_post()
 
-with step("payroll"):
-    Payslip = env["algharb.payslip"]
-    previous = month_start(1)
-    Payslip.algharb_generate_month(previous.year, previous.month)
-    Payslip.algharb_validate_month(previous.year, previous.month)
-    Payslip.algharb_book_month(previous.year, previous.month)
-    this = month_start(0)
-    Payslip.algharb_generate_month(this.year, this.month)
+    with step("CRM pipeline"):
+        Lead = env["crm.lead"]
+        stages = env["crm.stage"].search([], order="sequence")
+        for i, (name, comp, contact, revenue) in enumerate([
+            ("Approvisionnement annuel thé", "Café Maure Rabat", "Omar Benjelloun", 120000),
+            ("توريد مواد غذائية للفندق", "فندق المنارة مراكش", "سعيد الإدريسي", 85000),
+            ("Contrat cantine scolaire", "Groupe Scolaire Ibn Sina", "Leila Chraibi", 240000),
+            ("Distribution région Souss", "Souss Distribution SARL", "Hassan Ait Ali", 60000),
+            ("Ouverture supérette", "Mini Market Agdal", "Rachid Naciri", 30000),
+            ("عرض أسعار للمخابز", "مخبزة النخيل", "عبد الله", 18000),
+        ]):
+            lead = Lead.browse(Lead.algharb_create_opportunity(name=name, company=comp, contact=contact, revenue=revenue,
+                                                              deadline=d(TODAY + timedelta(days=15 + 10 * i))))
+            if len(stages) > 1:
+                lead.algharb_set_stage(stages[min(i % 4, len(stages) - 1)].id)
+        Lead.search([("name", "=", "Ouverture supérette")]).algharb_mark_won()
 
-with step("fixed assets"):
-    cats = {c.key: c for c in env["algharb.asset.category"].search([("company_id", "=", company.id)])}
-    taxes = company.algharb_ma_purchase_taxes()
-    supplier = Partner.create({"name": "Atlas Informatique SARL", "is_company": True, "supplier_rank": 1,
-                               "country_id": MA.id})
-    for name, key, amount, when in [("Serveur Dell PowerEdge", "computers", 48000, date(TODAY.year, 2, 10)),
-                                    ("Mobilier de bureau", "furniture", 22000, date(TODAY.year, 4, 5))]:
-        bill = env["account.move"].create({
-            "move_type": "in_invoice", "partner_id": supplier.id, "invoice_date": when, "ref": f"AI-{when:%m%d}",
-            "invoice_line_ids": [(0, 0, {
-                "name": name, "quantity": 1, "price_unit": amount, "account_id": cats[key].account_asset_id.id,
-                "algharb_asset_category_id": cats[key].id, "tax_ids": [(6, 0, [taxes["assets_20"]])]})]})
-        bill.action_post()
+    with step("manufacturing"):
+        Bom, Production = env["mrp.bom"], env["mrp.production"]
+        category = env["product.category"].create({"name": "Conditionnement", "property_cost_method": "average"})
+        bulk = Product.create({"name": "Thé vert vrac (kg)", "default_code": "THE-VRAC", "type": "consu",
+                               "is_storable": True, "standard_price": 50, "categ_id": category.id})
+        box = Product.create({"name": "Boîte métal 500g", "default_code": "BOX-500", "type": "consu",
+                              "is_storable": True, "standard_price": 4, "categ_id": category.id})
+        tea = Product.search([("default_code", "=", "THE-500")], limit=1)
+        tea.categ_id = category
+        bulk.algharb_set_quantity(200)
+        box.algharb_set_quantity(500)
+        bom = Bom.browse(Bom.algharb_bom_save({"product_id": tea.id, "quantity": 10, "code": "MISE-THE", "lines": [
+            {"product_id": bulk.id, "qty": 5}, {"product_id": box.id, "qty": 10}]}))
+        done = Production.browse(Production.algharb_production_create(bom.id, 100, extra_cost=1))
+        done.algharb_production_produce(100)
+        Production.algharb_production_create(bom.id, 60)
 
-with step("project and timesheets"):
-    Project = env["project.project"]
-    customer = Partner.search([("name", "=", "Riad Fès Hospitality")], limit=1)
-    project = Project.browse(Project.algharb_project_create({
-        "name": "Mise en place ERP – Riad Fès", "partner_id": customer.id, "allocated_hours": 60, "rate": 450,
-        "date_start": d(TODAY - timedelta(days=30)), "date": d(TODAY + timedelta(days=45))}))
-    employee = env["hr.employee"].search([], limit=1)
-    for task_name, hours in [("Paramétrage comptable", 8), ("Import des données", 5), ("Formation équipe", 6)]:
-        task = project.algharb_task_create({"name": task_name, "allocated_hours": hours + 4})
-        env["project.task"].browse(task["id"]).algharb_task_log(hours, d(TODAY - timedelta(days=hours)),
-                                                                task_name, employee_id=employee.id)
+    with step("point of sale"):
+        seller = env["res.users"].search([("login", "=", "salma@demo.algharbtech.ma")])
+        Config = env["pos.config"].with_user(seller)
+        warehouse = env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
+        config = Config.browse(Config.algharb_pos_create("Magasin Maârif", warehouse.id))
+        session = env["pos.session"].with_user(seller).browse(config.algharb_pos_open(500))
+        methods = {m.type: m.id for m in config._algharb_methods()}
+        for code, qty, method in [("THE-500", 2, "cash"), ("CAF-250", 3, "bank"), ("EAU-6", 1, "cash")]:
+            product = Product.search([("default_code", "=", code)], limit=1)
+            price = session.algharb_pos_catalog(code)[0]["price"] * qty
+            session.algharb_pos_sell([{"product_id": product.id, "qty": qty}], [{"method_id": methods[method], "amount": price}])
 
-with step("bank statement"):
-    Bank = env["account.journal"].search([("type", "=", "bank"), ("company_id", "=", company.id)], limit=1)
-    with open(SEED + "releve-banque-exemple.csv", "rb") as f:
-        data = base64.b64encode(f.read()).decode()
-    importer = getattr(Bank, "algharb_bank_import", None)
-    if importer:
-        importer("releve.csv", data)
+    with step("payroll"):
+        Payslip = env["algharb.payslip"]
+        previous = month_start(1)
+        Payslip.algharb_generate_month(previous.year, previous.month)
+        Payslip.algharb_validate_month(previous.year, previous.month)
+        Payslip.algharb_book_month(previous.year, previous.month)
+        this = month_start(0)
+        Payslip.algharb_generate_month(this.year, this.month)
+
+    with step("fixed assets"):
+        cats = {c.key: c for c in env["algharb.asset.category"].search([("company_id", "=", company.id)])}
+        taxes = company.algharb_ma_purchase_taxes()
+        supplier = Partner.create({"name": "Atlas Informatique SARL", "is_company": True, "supplier_rank": 1,
+                                   "country_id": MA.id})
+        for name, key, amount, when in [("Serveur Dell PowerEdge", "computers", 48000, date(TODAY.year, 2, 10)),
+                                        ("Mobilier de bureau", "furniture", 22000, date(TODAY.year, 4, 5))]:
+            bill = env["account.move"].create({
+                "move_type": "in_invoice", "partner_id": supplier.id, "invoice_date": when, "ref": f"AI-{when:%m%d}",
+                "invoice_line_ids": [(0, 0, {
+                    "name": name, "quantity": 1, "price_unit": amount, "account_id": cats[key].account_asset_id.id,
+                    "algharb_asset_category_id": cats[key].id, "tax_ids": [(6, 0, [taxes["assets_20"]])]})]})
+            bill.action_post()
+
+    with step("project and timesheets"):
+        Project = env["project.project"]
+        customer = Partner.search([("name", "=", "Riad Fès Hospitality")], limit=1)
+        project = Project.browse(Project.algharb_project_create({
+            "name": "Mise en place ERP – Riad Fès", "partner_id": customer.id, "allocated_hours": 60, "rate": 450,
+            "date_start": d(TODAY - timedelta(days=30)), "date": d(TODAY + timedelta(days=45))}))
+        employee = env["hr.employee"].search([], limit=1)
+        for task_name, hours in [("Paramétrage comptable", 8), ("Import des données", 5), ("Formation équipe", 6)]:
+            task = project.algharb_task_create({"name": task_name, "allocated_hours": hours + 4})
+            env["project.task"].browse(task["id"]).algharb_task_log(hours, d(TODAY - timedelta(days=hours)),
+                                                                    task_name, employee_id=employee.id)
+
+    with step("bank statement"):
+        Bank = env["account.journal"].search([("type", "=", "bank"), ("company_id", "=", company.id)], limit=1)
+        with open(SEED + "releve-banque-exemple.csv", "rb") as f:
+            data = base64.b64encode(f.read()).decode()
+        importer = getattr(Bank, "algharb_bank_import", None)
+        if importer:
+            importer("releve.csv", data)
 
 # --- School ------------------------------------------------------------------------------
 LEVELS = [("CE1", "primary", 1800, 2500), ("CE2", "primary", 1900, 2500), ("CM2", "primary", 2100, 2500),
@@ -499,6 +512,15 @@ with step("transport: buses, routes, crew"):
     crew_id = crew.get("id") or (crew.get("crew") or {}).get("id")
     S.algharb_school_crew_invite(crew_id, lang="ar", link_base=LINK)
     set_password("0661234567")
+
+with step("transport: half days, door stops, own times"):
+    # Wednesday and Saturday afternoons: the bus leaves at 12:15 (the stops move with it).
+    route1 = S.algharb_school_route_save({**route1, "specials": [
+        {"direction": "home", "weekdays": "25", "level_ids": [], "start": "12:15", "end": "13:00"}]})
+    riders = S.search([("route_id", "=", route1["id"])], order="id")
+    if riders:
+        S.algharb_school_transport_assign(riders[0].id, route1["id"], "home")  # picked up at the family's door
+        S.algharb_school_bus_shift(riders[-1].id, 5, -5)
 
 with step("canteen menus and meals"):
     for i, day in enumerate(schooldays(5, TODAY + timedelta(days=4))):

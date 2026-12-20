@@ -57,7 +57,8 @@ class AlgharbStudent(models.Model):
         if not user or not user.share:
             return {"state": "none", "login": "", "last_login": None}
         state = "revoked" if not user.active else ("active" if user.login_date else "invited")
-        return {"state": state, "login": user.login, "last_login": _ds(user.login_date)}
+        return {"state": state, "login": user.login, "last_login": _ds(user.login_date),
+                "invite": user.partner_id._algharb_invite_info() if state == "invited" else None}
 
     @api.model
     def algharb_school_family(self, partner_id):
@@ -98,9 +99,7 @@ class AlgharbStudent(models.Model):
                 "company_id": company.id, "company_ids": [(6, 0, [company.id])],
                 "group_ids": [(6, 0, [self.env.ref("base.group_portal").id])],
             })
-        partner = user.partner_id.sudo()
-        partner.signup_prepare(signup_type="signup")
-        url = f"{link_base}/{lang}/invite?{urlencode({'token': partner._generate_signup_token()})}"
+        url = f"{link_base}/{lang}/invite?{urlencode({'token': user.partner_id._algharb_invite_token()})}"
         self._algharb_parent_invite_email(user, url)
         return {"url": url, "emailed": True, "parent": self._algharb_parent_row(guardian)}
 
@@ -125,6 +124,16 @@ class AlgharbStudent(models.Model):
             "body_html": body,
             "auto_delete": True,
         })
+
+    @api.model
+    def algharb_school_parent_invite_cancel(self, partner_id):
+        """The guardian's invitation link stops working; the access stays open for a new link."""
+        self._algharb_check()
+        guardian = self._algharb_family(partner_id)
+        user = self._algharb_parent_user(guardian)
+        if user and user.share:
+            user.partner_id._algharb_invite_cancel()
+        return {"parent": self._algharb_parent_row(guardian)}
 
     @api.model
     def algharb_school_parent_revoke(self, partner_id):

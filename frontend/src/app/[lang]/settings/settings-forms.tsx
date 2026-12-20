@@ -5,11 +5,14 @@ import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Role } from "@/lib/settings-form";
+import { CancelInvite } from "@/components/cancel-invite";
+import { InviteShare, InviteValidity, type InviteInfo } from "@/components/invite-share";
 import {
-  inviteUser, newInviteLink, saveCompany, setActive, setRoles, uploadLogo, type SettingsState,
+  cancelInviteLink, inviteUser, newInviteLink, saveCompany, setActive, setRoles, uploadLogo, type SettingsState,
 } from "./actions";
 
 type T = Dictionary["settings"];
+type S = Dictionary["share"];
 
 export function ErrorText({ t, error }: { t: T; error?: string }) {
   if (!error) return null;
@@ -112,24 +115,52 @@ function RoleChecks({ t, available, selected, name = "roles" }: { t: T; availabl
   );
 }
 
-function InviteLink({ t, state }: { t: T; state: SettingsState }) {
-  const [copied, setCopied] = useState(false);
+function InviteLink({ t, s, locale, state }: { t: T; s: S; locale: Locale; state: SettingsState }) {
   if (!state.url) return null;
   return (
     <div role="status" className="flex flex-col gap-2 rounded-xl bg-success-100 p-4 text-sm text-success-700">
       <p className="font-semibold">{t.users.linkTitle.replace("{name}", state.name ?? "")}</p>
       <p>{state.emailed ? t.users.emailed : t.users.linkHelp}</p>
-      <div className="flex gap-2">
-        <input readOnly value={state.url} dir="ltr" className={`${inputClass} text-xs`} onFocus={(e) => e.target.select()} />
-        <Button type="button" variant="secondary" onClick={() => { void navigator.clipboard?.writeText(state.url!); setCopied(true); }}>
-          {copied ? t.users.copied : t.users.copy}
-        </Button>
-      </div>
+      <InviteShare t={s} locale={locale} url={state.url} invite={state.invite} name={state.name} />
     </div>
   );
 }
 
-export function InviteForm({ t, locale, available }: { t: T; locale: Locale; available: Role[] }) {
+/** "Link valid until ..." on a user still invited, with a way to cancel that link alone. */
+export function InviteStatus({ t, s, locale, id, invite }: { t: T; s: S; locale: Locale; id: number; invite: InviteInfo }) {
+  return (
+    <InviteValidity t={s} locale={locale} invite={invite}>
+      <CancelInvite action={cancelInviteLink} fields={{ lang: locale, id }} label={s.cancel} confirm={s.cancelConfirm}
+        errorText={(e) => (t.errors as Record<string, string>)[e] ?? e} />
+    </InviteValidity>
+  );
+}
+
+/** The teachers' area for the new account: tied to a teacher's record of the school (chosen, or made from the name). */
+function TeacherChoice({ t, teachers, checked, chosen }: { t: T; teachers: { id: number; name: string; email: string }[]; checked: boolean; chosen: string }) {
+  const [on, setOn] = useState(checked);
+  return (
+    <div className="flex flex-col gap-2 rounded-xl bg-sand-50 p-3 ring-1 ring-sand-200">
+      <label className="flex items-center gap-1.5 text-sm" title={t.users.teacherHelp}>
+        <input type="checkbox" name="teacher" value="1" checked={on} onChange={(e) => setOn(e.target.checked)} className="size-4 accent-brand-700" />
+        {t.users.school.teacher}
+      </label>
+      {on && (
+        <label className="text-sm"><span className="mb-1 block text-xs text-ink-500">{t.users.teacherRecord}</span>
+          <select name="teacher_id" defaultValue={chosen} className={inputClass}>
+            <option value="">{t.users.teacherNew}</option>
+            {teachers.map((x) => <option key={x.id} value={x.id}>{x.name}{x.email ? ` · ${x.email}` : ""}</option>)}
+          </select>
+        </label>
+      )}
+      <p className="text-xs text-ink-500">{t.users.teacherHelp}</p>
+    </div>
+  );
+}
+
+export function InviteForm({ t, s, locale, available, teachers }: {
+  t: T; s: S; locale: Locale; available: Role[]; teachers?: { id: number; name: string; email: string }[] | null;
+}) {
   const [state, action, pending] = useActionState<SettingsState, FormData>(inviteUser, {});
   const invalid = new Set(state.invalid ?? []);
   return (
@@ -148,24 +179,28 @@ export function InviteForm({ t, locale, available }: { t: T; locale: Locale; ava
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium text-ink-700">{t.users.roles}</span>
           <RoleChecks t={t} available={available} selected={(state.values?.roles ?? "").split(",") as Role[]} />
+          {teachers && <TeacherChoice key={state.url ?? state.error ?? "new"} t={t} teachers={teachers} checked={state.values?.teacher === "1"} chosen={state.values?.teacher_id ?? ""} />}
           {invalid.has("roles") && <span className="text-sm text-danger-700">{t.users.pickRole}</span>}
         </div>
         <p className="text-xs text-ink-500">{t.users.inviteHelp}</p>
         <div><Button disabled={pending}>{pending ? t.working : t.users.inviteButton}</Button></div>
         <ErrorText t={t} error={state.error === "invalid" ? undefined : state.error} />
       </form>
-      <InviteLink t={t} state={state} />
+      <InviteLink t={t} s={s} locale={locale} state={state} />
     </div>
   );
 }
 
-export function RolesForm({ t, locale, id, available, selected }: { t: T; locale: Locale; id: number; available: Role[]; selected: Role[] }) {
+export function RolesForm({ t, locale, id, available, selected, teacher = false }: {
+  t: T; locale: Locale; id: number; available: Role[]; selected: Role[]; teacher?: boolean;
+}) {
   const [state, action, pending] = useActionState<SettingsState, FormData>(setRoles, {});
   return (
     <form action={action} className="flex flex-col gap-2">
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="available" value={available.join(",")} />
+      {teacher && <input type="hidden" name="teacher" value="1" />}
       <RoleChecks t={t} available={available} selected={selected} />
       <div className="flex items-center gap-3">
         <Button variant="secondary" disabled={pending} className="px-3 py-1.5 text-xs">{pending ? t.working : t.users.saveRoles}</Button>
@@ -176,7 +211,7 @@ export function RolesForm({ t, locale, id, available, selected }: { t: T; locale
   );
 }
 
-export function UserButton({ t, locale, id, name, kind }: { t: T; locale: Locale; id: number; name: string; kind: "deactivate" | "reactivate" | "link" }) {
+export function UserButton({ t, s, locale, id, name, kind }: { t: T; s: S; locale: Locale; id: number; name: string; kind: "deactivate" | "reactivate" | "link" }) {
   const [state, action, pending] = useActionState<SettingsState, FormData>(kind === "link" ? newInviteLink : setActive, {});
   const label = kind === "link" ? t.users.newLink : kind === "deactivate" ? t.users.deactivate : t.users.reactivate;
   return (
@@ -191,7 +226,7 @@ export function UserButton({ t, locale, id, name, kind }: { t: T; locale: Locale
         <Button variant="secondary" disabled={pending} className="px-3 py-1.5 text-xs">{pending ? t.working : label}</Button>
       </form>
       <ErrorText t={t} error={state.error} />
-      <InviteLink t={t} state={state} />
+      <InviteLink t={t} s={s} locale={locale} state={state} />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 # Demo server for erp.algharbtech.ma: Odoo 19 (official image, untouched) + our addons,
 # the Next.js frontend, PostgreSQL and Caddy (automatic HTTPS from Let's Encrypt).
 # Secrets come from .env next to this file, written on the server by deploy.sh: never commit it.
-name: algharb-demo
+# The Compose project name comes from deploy.sh (COMPOSE_PROJECT_NAME, default algharb-demo),
+# so one server can run several copies (the full ERP demo and the schools-only demo).
 
 services:
   db:
@@ -20,7 +21,6 @@ services:
 
   odoo:
     build: ./odoo
-    image: algharb-demo-odoo
     restart: unless-stopped
     depends_on:
       db:
@@ -33,8 +33,11 @@ services:
       - odoo-data:/var/lib/odoo
 
   frontend:
-    build: ../../frontend
-    image: algharb-demo-frontend
+    build:
+      context: ../../frontend
+      args:
+        # "school": the schools-only edition (school menus only, home = school dashboard).
+        APP_EDITION: ${DEMO_EDITION:-}
     restart: unless-stopped
     depends_on:
       - odoo

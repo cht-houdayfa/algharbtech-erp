@@ -173,6 +173,8 @@
   "login": {
     "title": "Sign in",
     "subtitle": "Use your Algharb ERP account.",
+    "subtitleSchool": "Use your school account.",
+    "schoolTagline": "School portal",
     "login": "Email, mobile number or username",
     "password": "Password",
     "submit": "Sign in",
@@ -1458,7 +1460,19 @@
       "newLink": "New invitation link",
       "deactivateConfirm": "Deactivate {name}? They will be signed out and can no longer sign in.",
       "full": "Your plan's user limit is reached.",
-      "changePlan": "Change plan"
+      "changePlan": "Change plan",
+      "school": {
+        "title": "Other school accounts",
+        "intro": "Teachers, bus crews and parents are invited from their own screens: each account is tied to its classes, bus or children.",
+        "teachers": "Teachers",
+        "crew": "Bus crews",
+        "parents": "Parents",
+        "teacher": "Teacher",
+        "manage": "Manage"
+      },
+      "teacherRecord": "Teacher's record",
+      "teacherNew": "New record with this name",
+      "teacherHelp": "Opens the teachers' area (timetable, roll call, marks of their own classes). Classes and subjects are given from the teacher's page."
     },
     "roles": {
       "admin": "Administrator",
@@ -1466,7 +1480,9 @@
       "sales": "Sales",
       "purchase": "Purchasing",
       "stock": "Stock",
-      "hr": "HR and payroll"
+      "hr": "HR and payroll",
+      "school_director": "School director",
+      "school_secretary": "Secretariat"
     },
     "roleHelp": {
       "admin": "Everything, including settings and users",
@@ -1474,7 +1490,9 @@
       "sales": "Customers, quotations, orders and invoices",
       "purchase": "Suppliers, purchase orders and bills",
       "stock": "Products, stock and deliveries",
-      "hr": "Employees, payslips and declarations"
+      "hr": "Employees, payslips and declarations",
+      "school_director": "The whole school, including years, levels and fees",
+      "school_secretary": "Pupils and families, billing and payments, absences"
     }
   },
   "invite": {
@@ -3034,7 +3052,11 @@
       "pickedBy": "Give the name of the person taking the pupil.",
       "complaint": "Write why the pupil came.",
       "calendarName": "Give the day off or the event a name.",
-      "calendarDates": "The last day comes before the first one."
+      "calendarDates": "The last day comes before the first one.",
+      "shift": "The adjustment is a number of minutes between -90 and 90.",
+      "stopChoice": "Choose the route and stop.",
+      "noPosition": "No position yet: tap \"Find my position\" first.",
+      "reason": "Say why the request is refused: the family will read it."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3109,7 +3131,21 @@
       "calendarSaved": "Calendar saved.",
       "calendarRemoved": "Removed from the calendar.",
       "calendarLoaded": "Official holidays and breaks added.",
-      "calendarUpToDate": "The official calendar was already loaded."
+      "calendarUpToDate": "The official calendar was already loaded.",
+      "rideSkip": "Noted: the bus will not wait.",
+      "rideBack": "Noted: the pupil takes the bus.",
+      "busShift": "The pupil's own time is saved.",
+      "rideChangeAsked": "Request sent: the school will answer in the app.",
+      "rideChangeCancelled": "Change cancelled.",
+      "doorSent": "Position sent: the school will check it.",
+      "doorCleared": "Position taken back.",
+      "changeApproved": "Change approved: the family is told.",
+      "changeRefused": "Request refused: the family is told.",
+      "changeSaved": "Change saved: the crew will see it.",
+      "changeCancelled": "Change cancelled.",
+      "doorAccepted": "The bus will use this position.",
+      "doorRefused": "Position refused.",
+      "inviteCancelled": "Invitation link cancelled: the account stays, you can send a new link."
     },
     "fees": {
       "registration": "Registration",
@@ -3705,7 +3741,20 @@
       "editTitle": "Edit the lesson",
       "write": "Write a lesson",
       "cancel": "Cancel",
-      "homeworkTitle": "Homework to come"
+      "homeworkTitle": "Homework to come",
+      "files": "Files",
+      "addFiles": "Attach",
+      "filesHelp": "A photo (camera or gallery), PDF, Word, Excel or PowerPoint: up to 5 files of 10 MB each.",
+      "uploading": "Sending the files… {done}/{total}",
+      "removeFile": "Remove",
+      "continue": "Continue",
+      "fileFailed": "The file could not be sent.",
+      "fileProblems": {
+        "type": "type not accepted",
+        "size": "larger than 10 MB",
+        "empty": "empty file",
+        "tooMany": "{n} files at most per lesson"
+      }
     },
     "messages": {
       "title": "Communication with families",
@@ -3863,7 +3912,94 @@
         "home": "Afternoon only"
       },
       "takeOffTrip": "Take off this trip",
-      "listAll": "Both trips"
+      "listAll": "Both trips",
+      "week": "Bus week",
+      "special": "Special",
+      "specials": "Special trips",
+      "specialsHelp": "Trips that replace the main one on some days (Wednesday's half day) or for some levels (the middle school leaving later). They pass the same stops, as much earlier or later as they leave.",
+      "addSpecial": "Add a special trip",
+      "removeSpecial": "Remove",
+      "days": "Days",
+      "levels": "Levels",
+      "allLevels": "All levels",
+      "mainDays": "Days of the main trip",
+      "everyDay": "Every school day",
+      "homeStop": "🏠 At the family's door",
+      "homeStopTag": "Door",
+      "shift": "Own time",
+      "shiftHelp": "Minutes added to the stop's time for this pupil (e.g. 5 or -10).",
+      "pickupShift": "Morning (min)",
+      "dropoffShift": "Afternoon (min)",
+      "saveShift": "Save",
+      "shiftN": "{n} min",
+      "notRiding": "Not riding",
+      "notRidingTitle": "Will not take the bus",
+      "notRidingHelp": "The driver sees it on their list and does not wait at the stop.",
+      "notRidingParentHelp": "Tell the bus until {n} minutes before it leaves. After that, call the driver.",
+      "notRidingSave": "Tell the bus",
+      "notRidingList": "Days without the bus",
+      "noSkips": "None.",
+      "rideBack": "Takes the bus after all",
+      "skipBy": {
+        "family": "said by the family",
+        "school": "said by the school"
+      },
+      "date": "Day",
+      "changeTitle": "Change the bus for one day",
+      "changeParentHelp": "Another route or stop for one day (a grandparent's, a friend's). The school confirms it; ask until {n} minutes before the bus leaves.",
+      "changeTo": "Route and stop that day",
+      "changeNote": "Note for the school",
+      "changeNoteHint": "Who takes the child, the address…",
+      "changeAsk": "Ask the school",
+      "changeCancel": "Cancel",
+      "changeStates": {
+        "requested": "Waiting for the school",
+        "approved": "Approved",
+        "refused": "Refused",
+        "cancelled": "Cancelled"
+      },
+      "doorTitle": "Your door on the map",
+      "doorHelp": "Stand at your door and send its position: the bus will know where to stop and you will be told when it is near. The school checks it first.",
+      "doorKnown": "The bus knows where your door is. You can move it if it is wrong.",
+      "doorWaiting": "Position sent: the school is checking it.",
+      "doorConsent": "I agree that the school keeps my door's position, only for the school bus. I can ask the school to remove it.",
+      "doorLocate": "Find my position",
+      "doorMove": "Place it again here",
+      "doorLocating": "Locating…",
+      "doorFix": "Found (±{m} m)",
+      "doorSend": "Send to the school",
+      "doorTakeBack": "Take it back",
+      "doorNoGps": "The phone could not give its position: allow location for this site and try again outside.",
+      "todayTitle": "Transport of the day",
+      "todayIntro": "Each trip of the day with its pupils and seats, the families' requests to answer, the day's changes and the pupils not riding.",
+      "todayWord": "Today",
+      "dayBefore": "‹ Day before",
+      "dayAfter": "Day after ›",
+      "dayClosed": "No school this day: {name}.",
+      "requestsTitle": "{n} requests from families to answer",
+      "requestsHelp": "Approving checks the seats of the bus that day; the family is told either way.",
+      "changeApprove": "Approve",
+      "changeRefuse": "Refuse",
+      "changeReason": "Reason (if refused)",
+      "noTripToday": "No trip this day.",
+      "changesTitle": "Changes of the day",
+      "changeAdd": "Note a change (family's call)",
+      "changeSave": "Save the change",
+      "doorsTitle": "Doors placed by families",
+      "doorsHelp": "Check each position on the map before the bus uses it.",
+      "doorOnMap": "See on the map",
+      "doorReplaces": "replaces the current position",
+      "doorAccept": "Use it",
+      "doorRefuse": "Refuse",
+      "runStates": {
+        "planned": "Planned",
+        "running": "On the road",
+        "done": "Finished",
+        "stalled": "No signal"
+      },
+      "dayCounts": "{b} on board · {a} absent · {s} not riding · {m} moved here today",
+      "late": "{n} min late",
+      "early": "{n} min early"
     },
     "canteen": {
       "title": "Canteen",
@@ -4675,7 +4811,17 @@
     "signOutConfirm": "Sign this person out of every phone and browser? They will have to sign in again.",
     "remove": "Remove",
     "deleteConfirm": "Remove this person from the bus crew? Their account is closed.",
-    "edit": "Edit"
+    "edit": "Edit",
+    "notRidingToday": "Not riding today",
+    "notRidingBy": {
+      "family": "Not riding today (family)",
+      "school": "Not riding today (school)"
+    },
+    "dayOff": "No school today ({name}): no trip.",
+    "ownTime": "own time {time}",
+    "eta": "Arrives in about {n} min",
+    "etaNow": "Arriving now",
+    "changedToday": "Today only: another route or stop (approved by the school)"
   },
   "pwa": {
     "name": "Algharb ERP",
@@ -4693,5 +4839,16 @@
     "turnOff": "Turn off notifications on this device",
     "blocked": "Notifications are blocked for this site: allow them in the browser settings.",
     "failed": "Notifications could not be turned on. Try again."
+  },
+  "share": {
+    "link": "Invitation link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "whatsapp": "Send by WhatsApp",
+    "validUntil": "Link valid until {date}",
+    "message": "Hello {name}, here is your link to choose your password: {link}",
+    "messageUntil": "Hello {name}, here is your link to choose your password (valid until {date}): {link}",
+    "cancel": "Cancel the link",
+    "cancelConfirm": "Cancel this invitation link? It will stop working at once. The account stays: you can send a new link later."
   }
 }

@@ -10,6 +10,7 @@ import { requestBaseUrl } from "@/lib/tenant";
 
 export type SettingsState = {
   error?: string; invalid?: string[]; url?: string; emailed?: boolean; name?: string; done?: boolean;
+  invite?: { expires: string; sent_at: string | null } | null;
   /** What was typed, so a refused form shows it again (React resets forms after an action). */
   values?: Record<string, string>;
 };
@@ -73,14 +74,18 @@ export async function inviteUser(_p: SettingsState, form: FormData): Promise<Set
   const name = String(form.get("name") ?? "").trim().slice(0, 120);
   const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 200);
   const roles = parseRoles(form.getAll("roles"), String(form.get("available") ?? "").split(","));
-  const invalid = [...(name ? [] : ["name"]), ...(validEmail(email) ? [] : ["email"]), ...(roles.length ? [] : ["roles"])];
-  const kept = { name, email, roles: roles.join(",") };
+  // The teachers' area (with the school): the account is tied to a teacher's record, chosen or made.
+  const teacher = form.get("teacher") === "1";
+  const teacherId = Number(form.get("teacher_id"));
+  const invalid = [...(name ? [] : ["name"]), ...(validEmail(email) ? [] : ["email"]), ...(roles.length || teacher ? [] : ["roles"])];
+  const kept = { name, email, roles: roles.join(","), teacher: teacher ? "1" : "", teacher_id: String(form.get("teacher_id") ?? "") };
   if (invalid.length) return { error: "invalid", invalid, values: kept };
-  const r = await call(ctx, "res.users", "algharb_invite_user", { name, email, roles, lang: ctx.lang, link_base: await requestBaseUrl() });
+  const r = await call(ctx, "res.users", "algharb_invite_user", { name, email, roles: teacher ? [...roles, "teacher"] : roles,
+    lang: ctx.lang, link_base: await requestBaseUrl(), teacher_id: teacher && Number.isInteger(teacherId) && teacherId > 0 ? teacherId : null });
   if ("error" in r) return { error: r.error, values: kept };
   revalidatePath(`/${ctx.lang}/settings`);
-  const result = r.result as { url: string; emailed: boolean };
-  return { url: result.url, emailed: result.emailed, name };
+  const result = r.result as { url: string; emailed: boolean; invite?: SettingsState["invite"] };
+  return { url: result.url, emailed: result.emailed, name, invite: result.invite ?? null };
 }
 
 async function userId(form: FormData) {
@@ -93,7 +98,8 @@ export async function setRoles(_p: SettingsState, form: FormData): Promise<Setti
   const id = await userId(form);
   if (!ctx || !id) return { error: "Invalid request." };
   const roles = parseRoles(form.getAll("roles"), String(form.get("available") ?? "").split(","));
-  if (!roles.length) return { error: "invalid", invalid: ["roles"] };
+  // A teacher may keep no office role (Odoo checks it).
+  if (!roles.length && form.get("teacher") !== "1") return { error: "invalid", invalid: ["roles"] };
   const r = await call(ctx, "res.users", "algharb_set_roles", { user_id: id, roles });
   if ("error" in r) return { error: r.error };
   revalidatePath(`/${ctx.lang}/settings`);
@@ -116,6 +122,18 @@ export async function newInviteLink(_p: SettingsState, form: FormData): Promise<
   if (!ctx || !id) return { error: "Invalid request." };
   const r = await call(ctx, "res.users", "algharb_invite_link", { user_id: id, lang: ctx.lang, link_base: await requestBaseUrl() });
   if ("error" in r) return { error: r.error };
-  const result = r.result as { url: string; emailed: boolean };
-  return { url: result.url, emailed: result.emailed, name: String(form.get("name") ?? "") };
+  const result = r.result as { url: string; emailed: boolean; invite?: SettingsState["invite"] };
+  revalidatePath(`/${ctx.lang}/settings`);
+  return { url: result.url, emailed: result.emailed, name: String(form.get("name") ?? ""), invite: result.invite ?? null };
+}
+
+/** The user's invitation link stops working (the account stays; a new link can be made). */
+export async function cancelInviteLink(_p: SettingsState, form: FormData): Promise<SettingsState> {
+  const ctx = await context(form);
+  const id = await userId(form);
+  if (!ctx || !id) return { error: "Invalid request." };
+  const r = await call(ctx, "res.users", "algharb_invite_cancel", { user_id: id });
+  if ("error" in r) return { error: r.error };
+  revalidatePath(`/${ctx.lang}/settings`);
+  return { done: true };
 }

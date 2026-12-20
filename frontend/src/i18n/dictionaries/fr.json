@@ -173,6 +173,8 @@
   "login": {
     "title": "Connexion",
     "subtitle": "Utilisez votre compte Algharb ERP.",
+    "subtitleSchool": "Utilisez votre compte de l'école.",
+    "schoolTagline": "Espace de l'école",
     "login": "E-mail, numéro de mobile ou identifiant",
     "password": "Mot de passe",
     "submit": "Se connecter",
@@ -1458,7 +1460,19 @@
       "newLink": "Nouveau lien d'invitation",
       "deactivateConfirm": "Désactiver {name} ? La personne sera déconnectée et ne pourra plus se connecter.",
       "full": "La limite d'utilisateurs de votre formule est atteinte.",
-      "changePlan": "Changer de formule"
+      "changePlan": "Changer de formule",
+      "school": {
+        "title": "Autres comptes de l'école",
+        "intro": "Enseignants, équipages et parents sont invités depuis leurs écrans : chaque compte est lié à ses classes, à son bus ou à ses enfants.",
+        "teachers": "Enseignants",
+        "crew": "Équipages de bus",
+        "parents": "Parents",
+        "teacher": "Enseignant",
+        "manage": "Gérer"
+      },
+      "teacherRecord": "Fiche de l'enseignant",
+      "teacherNew": "Nouvelle fiche avec ce nom",
+      "teacherHelp": "Ouvre l'espace enseignant (emploi du temps, appel, notes de ses classes). Les classes et matières se donnent depuis la fiche de l'enseignant."
     },
     "roles": {
       "admin": "Administrateur",
@@ -1466,7 +1480,9 @@
       "sales": "Ventes",
       "purchase": "Achats",
       "stock": "Stock",
-      "hr": "RH et paie"
+      "hr": "RH et paie",
+      "school_director": "Directeur de l'école",
+      "school_secretary": "Secrétariat"
     },
     "roleHelp": {
       "admin": "Tout, y compris les paramètres et les utilisateurs",
@@ -1474,7 +1490,9 @@
       "sales": "Clients, devis, commandes et factures",
       "purchase": "Fournisseurs, commandes d'achat et factures fournisseurs",
       "stock": "Produits, stock et livraisons",
-      "hr": "Salariés, bulletins de paie et déclarations"
+      "hr": "Salariés, bulletins de paie et déclarations",
+      "school_director": "Toute l'école, y compris années, niveaux et frais",
+      "school_secretary": "Élèves et familles, facturation et paiements, absences"
     }
   },
   "invite": {
@@ -3034,7 +3052,11 @@
       "pickedBy": "Indiquez le nom de la personne qui récupère l'élève.",
       "complaint": "Indiquez pourquoi l'élève est venu.",
       "calendarName": "Donnez un nom au congé ou à l'événement.",
-      "calendarDates": "Le dernier jour précède le premier."
+      "calendarDates": "Le dernier jour précède le premier.",
+      "shift": "Le décalage est un nombre de minutes entre -90 et 90.",
+      "stopChoice": "Choisissez le circuit et l'arrêt.",
+      "noPosition": "Pas encore de position : touchez d'abord « Trouver ma position ».",
+      "reason": "Indiquez pourquoi la demande est refusée : la famille le lira."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3109,7 +3131,21 @@
       "calendarSaved": "Calendrier enregistré.",
       "calendarRemoved": "Retiré du calendrier.",
       "calendarLoaded": "Jours fériés et vacances officiels ajoutés.",
-      "calendarUpToDate": "Le calendrier officiel était déjà chargé."
+      "calendarUpToDate": "Le calendrier officiel était déjà chargé.",
+      "rideSkip": "C'est noté : le bus n'attendra pas.",
+      "rideBack": "C'est noté : l'élève prend le bus.",
+      "busShift": "L'heure propre de l'élève est enregistrée.",
+      "rideChangeAsked": "Demande envoyée : l'école répondra dans l'application.",
+      "rideChangeCancelled": "Changement annulé.",
+      "doorSent": "Position envoyée : l'école va la vérifier.",
+      "doorCleared": "Position retirée.",
+      "changeApproved": "Changement accepté : la famille est prévenue.",
+      "changeRefused": "Demande refusée : la famille est prévenue.",
+      "changeSaved": "Changement enregistré : l'équipe du bus le verra.",
+      "changeCancelled": "Changement annulé.",
+      "doorAccepted": "Le bus utilisera cette position.",
+      "doorRefused": "Position refusée.",
+      "inviteCancelled": "Lien d'invitation annulé : le compte reste, vous pouvez envoyer un nouveau lien."
     },
     "fees": {
       "registration": "Inscription",
@@ -3705,7 +3741,20 @@
       "editTitle": "Modifier la séance",
       "write": "Noter une séance",
       "cancel": "Annuler",
-      "homeworkTitle": "Devoirs à venir"
+      "homeworkTitle": "Devoirs à venir",
+      "files": "Fichiers",
+      "addFiles": "Joindre",
+      "filesHelp": "Photo (appareil ou galerie), PDF, Word, Excel ou PowerPoint : jusqu'à 5 fichiers de 10 Mo chacun.",
+      "uploading": "Envoi des fichiers… {done}/{total}",
+      "removeFile": "Retirer",
+      "continue": "Continuer",
+      "fileFailed": "Le fichier n'a pas pu être envoyé.",
+      "fileProblems": {
+        "type": "type non accepté",
+        "size": "plus de 10 Mo",
+        "empty": "fichier vide",
+        "tooMany": "{n} fichiers au plus par séance"
+      }
     },
     "messages": {
       "title": "Communication avec les familles",
@@ -3863,7 +3912,94 @@
         "home": "Retour seulement"
       },
       "takeOffTrip": "Retirer de ce trajet",
-      "listAll": "Les deux trajets"
+      "listAll": "Les deux trajets",
+      "week": "Semaine du bus",
+      "special": "Spécial",
+      "specials": "Trajets spéciaux",
+      "specialsHelp": "Trajets qui remplacent le trajet principal certains jours (la demi-journée du mercredi) ou pour certains niveaux (le collège qui sort plus tard). Ils passent par les mêmes arrêts, décalés d'autant que leur départ.",
+      "addSpecial": "Ajouter un trajet spécial",
+      "removeSpecial": "Retirer",
+      "days": "Jours",
+      "levels": "Niveaux",
+      "allLevels": "Tous les niveaux",
+      "mainDays": "Jours du trajet principal",
+      "everyDay": "Tous les jours de classe",
+      "homeStop": "🏠 Devant la maison de la famille",
+      "homeStopTag": "Porte",
+      "shift": "Heure propre",
+      "shiftHelp": "Minutes ajoutées à l'heure de l'arrêt pour cet élève (ex. 5 ou -10).",
+      "pickupShift": "Matin (min)",
+      "dropoffShift": "Après-midi (min)",
+      "saveShift": "Enregistrer",
+      "shiftN": "{n} min",
+      "notRiding": "Ne prend pas le bus",
+      "notRidingTitle": "Ne prendra pas le bus",
+      "notRidingHelp": "Le chauffeur le voit sur sa liste et n'attend pas à l'arrêt.",
+      "notRidingParentHelp": "Prévenez le bus jusqu'à {n} minutes avant son départ. Ensuite, appelez le chauffeur.",
+      "notRidingSave": "Prévenir le bus",
+      "notRidingList": "Jours sans bus",
+      "noSkips": "Aucun.",
+      "rideBack": "Prend le bus finalement",
+      "skipBy": {
+        "family": "signalé par la famille",
+        "school": "signalé par l'école"
+      },
+      "date": "Jour",
+      "changeTitle": "Changer de bus pour un jour",
+      "changeParentHelp": "Un autre circuit ou arrêt pour un jour (chez les grands-parents, un ami). L'école confirme ; demandez jusqu'à {n} minutes avant le départ du bus.",
+      "changeTo": "Circuit et arrêt ce jour-là",
+      "changeNote": "Note pour l'école",
+      "changeNoteHint": "Qui récupère l'enfant, l'adresse…",
+      "changeAsk": "Demander à l'école",
+      "changeCancel": "Annuler",
+      "changeStates": {
+        "requested": "En attente de l'école",
+        "approved": "Accepté",
+        "refused": "Refusé",
+        "cancelled": "Annulé"
+      },
+      "doorTitle": "Votre porte sur la carte",
+      "doorHelp": "Placez-vous devant votre porte et envoyez sa position : le bus saura où s'arrêter et vous serez prévenu à son approche. L'école la vérifie d'abord.",
+      "doorKnown": "Le bus connaît l'emplacement de votre porte. Vous pouvez le corriger s'il est faux.",
+      "doorWaiting": "Position envoyée : l'école la vérifie.",
+      "doorConsent": "J'accepte que l'école garde la position de ma porte, uniquement pour le bus scolaire. Je peux demander à l'école de la supprimer.",
+      "doorLocate": "Trouver ma position",
+      "doorMove": "La replacer ici",
+      "doorLocating": "Localisation…",
+      "doorFix": "Trouvée (±{m} m)",
+      "doorSend": "Envoyer à l'école",
+      "doorTakeBack": "La retirer",
+      "doorNoGps": "Le téléphone n'a pas donné sa position : autorisez la localisation pour ce site et réessayez dehors.",
+      "todayTitle": "Transport du jour",
+      "todayIntro": "Chaque trajet du jour avec ses élèves et ses places, les demandes des familles à traiter, les changements du jour et les élèves absents du bus.",
+      "todayWord": "Aujourd'hui",
+      "dayBefore": "‹ Veille",
+      "dayAfter": "Lendemain ›",
+      "dayClosed": "Pas d'école ce jour-là : {name}.",
+      "requestsTitle": "{n} demandes des familles à traiter",
+      "requestsHelp": "Accepter vérifie les places du bus ce jour-là ; la famille est prévenue dans les deux cas.",
+      "changeApprove": "Accepter",
+      "changeRefuse": "Refuser",
+      "changeReason": "Motif (en cas de refus)",
+      "noTripToday": "Aucun trajet ce jour-là.",
+      "changesTitle": "Changements du jour",
+      "changeAdd": "Noter un changement (appel de la famille)",
+      "changeSave": "Enregistrer le changement",
+      "doorsTitle": "Portes placées par les familles",
+      "doorsHelp": "Vérifiez chaque position sur la carte avant que le bus l'utilise.",
+      "doorOnMap": "Voir sur la carte",
+      "doorReplaces": "remplace la position actuelle",
+      "doorAccept": "L'utiliser",
+      "doorRefuse": "Refuser",
+      "runStates": {
+        "planned": "Prévu",
+        "running": "En route",
+        "done": "Terminé",
+        "stalled": "Sans signal"
+      },
+      "dayCounts": "{b} à bord · {a} absents · {s} ne prennent pas le bus · {m} ajoutés ce jour",
+      "late": "{n} min de retard",
+      "early": "{n} min d'avance"
     },
     "canteen": {
       "title": "Cantine",
@@ -4675,7 +4811,17 @@
     "signOutConfirm": "Déconnecter cette personne de tous ses téléphones et navigateurs ? Elle devra se reconnecter.",
     "remove": "Retirer",
     "deleteConfirm": "Retirer cette personne de l'équipage ? Son compte est fermé.",
-    "edit": "Modifier"
+    "edit": "Modifier",
+    "notRidingToday": "Ne prend pas le bus aujourd'hui",
+    "notRidingBy": {
+      "family": "Absent du bus aujourd'hui (famille)",
+      "school": "Absent du bus aujourd'hui (école)"
+    },
+    "dayOff": "Pas d'école aujourd'hui ({name}) : aucun trajet.",
+    "ownTime": "heure propre {time}",
+    "eta": "Arrive dans environ {n} min",
+    "etaNow": "Arrive maintenant",
+    "changedToday": "Aujourd'hui seulement : autre circuit ou arrêt (accepté par l'école)"
   },
   "pwa": {
     "name": "Algharb ERP",
@@ -4693,5 +4839,16 @@
     "turnOff": "Désactiver les notifications sur cet appareil",
     "blocked": "Les notifications sont bloquées pour ce site : autorisez-les dans les réglages du navigateur.",
     "failed": "Impossible d'activer les notifications. Réessayez."
+  },
+  "share": {
+    "link": "Lien d'invitation",
+    "copy": "Copier",
+    "copied": "Copié",
+    "whatsapp": "Envoyer par WhatsApp",
+    "validUntil": "Lien valable jusqu'au {date}",
+    "message": "Bonjour {name}, voici votre lien pour choisir votre mot de passe : {link}",
+    "messageUntil": "Bonjour {name}, voici votre lien pour choisir votre mot de passe (valable jusqu'au {date}) : {link}",
+    "cancel": "Annuler le lien",
+    "cancelConfirm": "Annuler ce lien d'invitation ? Il cessera de fonctionner aussitôt. Le compte reste : vous pourrez envoyer un nouveau lien."
   }
 }

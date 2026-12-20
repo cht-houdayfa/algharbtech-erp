@@ -4,6 +4,8 @@
 # First run: creates .env with random secrets, the "demo" database with every algharb module
 # in Arabic and French, and the demo data (seed/demo.py). Later runs: update the modules.
 # Reset the demo data: RESET_DEMO=1 (drops the database and rebuilds it).
+# A second copy on the same server (e.g. the schools-only demo) runs from its own directory with
+# COMPOSE_PROJECT_NAME, DEMO_DOMAIN, DEMO_EDITION=school and EDGE_ALIAS set by its workflow.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -15,16 +17,21 @@ SESSION_SECRET=$(openssl rand -base64 48 | tr -d '\n')
 ODOO_MASTER_PASSWORD=$(openssl rand -hex 24)
 DEMO_DOMAIN=${DEMO_DOMAIN:-erp.algharbtech.ma}
 DEMO_DB=demo
+DEMO_EDITION=${DEMO_EDITION:-}
 ENV
   echo "Created .env with new random secrets."
 fi
 set -a; source .env; set +a
 DB="${DEMO_DB:-demo}"
+export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-algharb-demo}"
+export DEMO_EDITION="${DEMO_EDITION:-}"
+EDGE_ALIAS="${EDGE_ALIAS:-algharb-demo-caddy}"
+export EDGE_ALIAS
 
 # Another reverse proxy already owns ports 80/443 (shared server): go behind it.
 if [[ -n "${EDGE_NETWORK:-}" ]] && docker network inspect "${EDGE_NETWORK}" >/dev/null 2>&1; then
   export EDGE_NETWORK COMPOSE_FILE="docker-compose.yml:docker-compose.edge.yml"
-  echo "Behind the edge proxy on network ${EDGE_NETWORK}: route ${DEMO_DOMAIN} to http://algharb-demo-caddy:80 there."
+  echo "Behind the edge proxy on network ${EDGE_NETWORK}: route ${DEMO_DOMAIN} to http://${EDGE_ALIAS}:80 there."
 fi
 
 mkdir -p runtime
@@ -36,6 +43,10 @@ chmod 644 runtime/odoo.conf
 umask 022
 
 MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_vat_ma,algharb_bank_ma,algharb_financial_ma,algharb_corporate_tax_ma,algharb_payment_delays_ma,algharb_collection_ma,algharb_currency_ma,algharb_customs_ma,algharb_assets_ma,algharb_sale_stock_ma,algharb_purchase_ma,algharb_approval_ma,algharb_crm_ma,algharb_payroll_account_ma,algharb_payroll_holidays_ma,algharb_import_ma,algharb_settings_ma,algharb_pos_ma,algharb_mrp_ma,algharb_project_ma,algharb_school_ma,algharb_school_portal_ma"
+if [[ "${DEMO_EDITION}" == "school" ]]; then
+  # Schools only: the school modules and what they need (invoices, collection, settings, login).
+  MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_collection_ma,algharb_settings_ma,algharb_school_ma,algharb_school_portal_ma"
+fi
 
 docker compose build
 docker compose up -d --wait db
@@ -87,7 +98,7 @@ fi
 if ! seeded; then
   check_password
   echo "Loading demo data..."
-  RUN_ENV=(-e DEMO_PASSWORD -e DEMO_DOMAIN)
+  RUN_ENV=(-e DEMO_PASSWORD -e DEMO_DOMAIN -e DEMO_EDITION)
   odoo_shell -d "${DB}" < seed/demo.py
   seeded || { echo "The demo data did not finish loading (see the [demo] lines above)." >&2; exit 1; }
 fi
@@ -103,10 +114,10 @@ if [[ -n "${COMPOSE_FILE:-}" && -n "${EDGE_CADDYFILE:-}" && -n "${EDGE_CONTAINER
     cp -p "${EDGE_CADDYFILE}" "${backup}"
     cat >> "${EDGE_CADDYFILE}" <<CADDY
 
-# Algharb ERP demo (algharbtech-erp deploy/demo): container algharb-demo-caddy on network ${EDGE_NETWORK}.
+# Algharb ERP demo (algharbtech-erp deploy/demo): container ${EDGE_ALIAS} on network ${EDGE_NETWORK}.
 ${DEMO_DOMAIN} {
 	encode gzip
-	reverse_proxy algharb-demo-caddy:80
+	reverse_proxy ${EDGE_ALIAS}:80
 }
 CADDY
     if docker exec "${EDGE_CONTAINER}" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 \
