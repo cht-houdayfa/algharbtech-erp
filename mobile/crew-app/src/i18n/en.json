@@ -66,7 +66,8 @@
     "confirmFinish": "End this trip? The position will no longer be shared.",
     "notShared": "This phone is not sharing the bus's position for this trip.",
     "shareHere": "Share it from this phone",
-    "noFix": "Wait for the position before saving the stop."
+    "noFix": "Wait for the position before saving the stop.",
+    "emergency": "Emergency contact"
   },
   "marks": {
     "boarded": "On board",

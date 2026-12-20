@@ -31,12 +31,15 @@ class AlgharbStudent(models.Model):
         lines = {line.student_id.id: line for line in roll.line_ids}
         pupils = cls.student_ids.filtered(lambda s: s.state == "enrolled" and s.enrolment_date <= day).sorted("name")
         rolls = self.env["algharb.school.roll"].search([("class_id", "=", cls.id)], limit=10)
+        health = self._algharb_health_alerts_map(pupils)  # only what the families agreed to share
         return {
             "class": self._algharb_class_row(cls), "date": _ds(day), "taken": bool(roll),
             "taken_by": roll.user_id.name or "",
             "pupils": [{"id": p.id, "name": p.name, "status": lines[p.id].kind if p.id in lines else "present",
                         "justified": lines[p.id].justified if p.id in lines else False,
-                        "reason": (lines[p.id].reason or "") if p.id in lines else ""} for p in pupils],
+                        "reason": (lines[p.id].reason or "") if p.id in lines else "",
+                        "health": health[p.id]["alerts"] if p.id in health else [],
+                        "severe": health[p.id]["severe"] if p.id in health else False} for p in pupils],
             "recent": [{"date": _ds(r.date), "absent": len(r.line_ids.filtered(lambda l: l.kind == "absent")),
                         "late": len(r.line_ids.filtered(lambda l: l.kind == "late"))} for r in rolls],
         }

@@ -104,6 +104,11 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             )}
           </Card>
           <Card>
+            <h2 className="mb-1 font-semibold">{t.health.title}</h2>
+            <p className="mb-2 text-xs text-ink-500">{t.health.cardHelp}</p>
+            <Link href={`/${locale}/school/health/${s.id}`} className="text-sm font-semibold text-brand-700 hover:underline">{t.health.open}</Link>
+          </Card>
+          <Card>
             <h2 className="mb-3 font-semibold">{t.detail.reportCards}</h2>
             {!s.class_name ? <p className="text-sm text-ink-500">{t.detail.noClassYet}</p> : (
               <ul className="divide-y divide-sand-100">

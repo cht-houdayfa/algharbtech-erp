@@ -366,7 +366,10 @@ function runView(trip: Trip) {
           h("span", {}, bdi(p.name), h("small", { class: "muted" }, " · ", bdi(p.class_name)),
             p.time && p.time !== g.stop.time ? h("small", { class: "muted" }, " · ", fill(k.trips.ownTime, { time: "" }), h("span", { dir: "ltr" }, p.time)) : null,
             p.skip ? h("span", { class: "badge skip" }, k.trips.notRiding[p.skip]) : null,
-            p.changed ? h("span", { class: "badge changed" }, k.trips.changedToday, p.note ? [" · ", bdi(p.note)] : null) : null),
+            p.changed ? h("span", { class: "badge changed" }, k.trips.changedToday, p.note ? [" · ", bdi(p.note)] : null) : null,
+            p.health && p.health.length ? h("span", { class: `badge health${p.severe ? " severe" : ""}` }, "⚕ ", p.health.join(" · ")) : null,
+            p.emergency_phone && p.emergency_phone !== p.guardian_phone
+              ? h("a", { class: "emergency", href: `tel:${p.emergency_phone}` }, k.run.emergency, " ", h("span", { dir: "ltr" }, p.emergency_phone)) : null),
           p.guardian_phone && h("a", { class: "call", href: `tel:${p.guardian_phone}`, "aria-label": `${k.run.call} ${p.guardian_name}` }, k.run.call)),
         h("div", { class: "marks" }, marks.map((m) => h("button", {
           class: `mark ${p.mark === m ? (m === "absent" ? "on absent" : "on") : ""}`,

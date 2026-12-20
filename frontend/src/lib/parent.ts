@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
+import type { Announcement, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -11,7 +11,7 @@ const M = "algharb.school.parent";
 export type TermResult = { term: Term; published: false } | { term: Term; published: true; average: number | null; rank: number | null; size: number; mention: Mention | null };
 export type ParentChild = {
   id: number; name: string; class_name: string; level_name: string; year_name: string; state: "enrolled" | "left";
-  terms: TermResult[]; absent: number; unjustified: number; late: number;
+  terms: TermResult[]; absent: number; unjustified: number; late: number; health_todo?: boolean;
 };
 export type ParentHome = {
   name: string; school: string; school_email: string; school_phone: string; children: ParentChild[];
@@ -92,3 +92,6 @@ export type ParentObservations = {
 };
 export const getParentObservations = (locale: Locale, key: string, childId: number) =>
   odoo<ParentObservations>(key, M, "algharb_parent_observations", { student_id: childId }, locale);
+
+export const getParentHealth = (locale: Locale, key: string, childId: number) =>
+  odoo<HealthRecord>(key, M, "algharb_parent_health", { student_id: childId }, locale);

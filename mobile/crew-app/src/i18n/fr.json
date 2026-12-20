@@ -66,7 +66,8 @@
     "confirmFinish": "Terminer ce trajet ? La position ne sera plus partagée.",
     "notShared": "Ce téléphone ne partage pas la position du bus pour ce trajet.",
     "shareHere": "La partager depuis ce téléphone",
-    "noFix": "Attendez la position avant d'enregistrer l'arrêt."
+    "noFix": "Attendez la position avant d'enregistrer l'arrêt.",
+    "emergency": "Contact d'urgence"
   },
   "marks": {
     "boarded": "Monté",

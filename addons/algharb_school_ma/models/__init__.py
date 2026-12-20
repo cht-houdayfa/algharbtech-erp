@@ -37,3 +37,5 @@ from . import calendar_api
 from . import diary_files
 from . import bus_schedule
 from . import bus_day
+from . import health
+from . import health_api

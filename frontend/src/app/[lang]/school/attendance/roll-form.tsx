@@ -9,8 +9,9 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { deliverRoll, keepRoll, newRequestId, type RollItem, type RollLine } from "@/lib/roll-outbox";
 import { sendRoll } from "../roll-actions";
 import { ErrorNote } from "../error-note";
+import { HealthAlerts } from "../health/form";
 
-type Pupil = { id: number; name: string; status: "present" | "absent" | "late"; justified: boolean; reason: string };
+type Pupil = { id: number; name: string; status: "present" | "absent" | "late"; justified: boolean; reason: string; health?: string[]; severe?: boolean };
 const STATUSES = ["present", "absent", "late"] as const;
 const TONES = { present: "bg-success-100 text-success-700 ring-success-700", absent: "bg-danger-100 text-danger-700 ring-danger-700", late: "bg-warning-100 text-warning-700 ring-warning-700" };
 
@@ -55,7 +56,7 @@ export function RollForm({ t, locale, classId, className, date, pupils, taken, a
       <ul className="divide-y divide-sand-100">
         {pupils.map((p) => (
           <li key={p.id} className="flex flex-wrap items-center gap-3 py-2.5">
-            <span className="min-w-48 flex-1 text-sm font-medium">{p.name}</span>
+            <span className="flex min-w-48 flex-1 flex-col items-start gap-1 text-sm font-medium">{p.name}{p.health && <HealthAlerts alerts={p.health} severe={p.severe} />}</span>
             <span role="radiogroup" aria-label={p.name} className="flex gap-1">
               {STATUSES.map((s) => (
                 <button key={s} type="button" role="radio" aria-checked={status[p.id] === s} onClick={() => setStatus({ ...status, [p.id]: s })}

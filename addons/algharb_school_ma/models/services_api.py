@@ -348,14 +348,19 @@ class AlgharbStudent(models.Model):
         month_meals = dict(self.env["algharb.school.meal"]._read_group(
             [("student_id", "in", pupils.ids), ("date", ">=", first), ("date", "<=", day)], ["student_id"], ["__count"]))
         monday, saturday = week_of(day)
+        # Allergies from the health records, next to the canteen's own diet note.
+        health = {r.student_id.id: r for r in self.env["algharb.school.health"].sudo().search(
+            [("student_id", "in", pupils.ids), ("allergy_level", "!=", "none")])}
         return {
             "date": _ds(day), "week_start": _ds(monday), "week_end": _ds(saturday),
-            "pupils": [{**p._algharb_row(), "ate": p.id in ate, "month_meals": month_meals.get(p, 0)}
+            "pupils": [{**p._algharb_row(), "ate": p.id in ate, "month_meals": month_meals.get(p, 0),
+                        "health_allergy": (health[p.id].allergies or "") if p.id in health else "",
+                        "health_severe": health[p.id].allergy_level == "severe" if p.id in health else False}
                        for p in pupils.sorted(lambda p: (p.class_id.name or "", p.name))],
             "taken": bool(meals), "menus": self._algharb_menu_rows(monday, saturday),
             "fee": company.algharb_school_canteen_fee, "meal_price": company.algharb_school_meal_price,
             "currency": company.currency_id.name,
-            "allergies": len(pupils.filtered("allergies")),
+            "allergies": len(pupils.filtered(lambda p: p.allergies or p.id in health)),
             "candidates": [{"id": s.id, "name": s.name, "class_name": s.class_id.name or ""} for s in self.search([
                 ("company_id", "=", company.id), ("state", "=", "enrolled"), ("canteen", "=", False)])],
         }
