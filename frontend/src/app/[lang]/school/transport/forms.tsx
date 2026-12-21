@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Bus, BusRoute, RouteStop, Trip } from "@/lib/school";
 import { DIRECTIONS, weekdayName, type Direction } from "@/lib/school-query";
-import { archiveRoute, assignTransport, saveBus, saveBusShift, saveRoute, schoolRideSkip, type SchoolFormState } from "../actions";
+import { archiveRoute, assignTransport, saveBus, saveBusTimes, saveRoute, schoolRideSkip, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
@@ -286,21 +286,63 @@ export function ArchiveRoute({ t, locale, route }: { t: T; locale: Locale; route
   );
 }
 
-/** A pupil's own time: minutes added to their stop's morning and afternoon times. */
-export function ShiftForm({ t, locale, student, pickup, dropoff, back }: { t: T; locale: Locale; student: number; pickup: number; dropoff: number; back: string }) {
-  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveBusShift, {});
+export type TimesRow = { id: number; name: string; class_name: string; stop: string; return_stop: string; to_school: boolean; home: boolean;
+  pickup_time: string; dropoff_time: string; pickup_stop_time: string; dropoff_stop_time: string };
+
+/** Each pupil's own times on a route, all in one table: the time the bus picks them up in the morning and drops them
+ * off in the afternoon. Left empty, the pupil keeps their stop's time (shown in grey). */
+export function TimesForm({ t, locale, route, rows, morning, afternoon, back }: {
+  t: T; locale: Locale; route: number; rows: TimesRow[]; back: string;
+  morning?: { start: string; end: string }; afternoon?: { start: string; end: string } }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveBusTimes, {});
   const k = t.transport;
+  const cell = (row: TimesRow, way: "pickup" | "dropoff") => {
+    const rides = way === "pickup" ? row.to_school : row.home;
+    if (!rides) return <span className="text-ink-300">—</span>;
+    const name = `${way}_${row.id}`;
+    const own = way === "pickup" ? row.pickup_time : row.dropoff_time;
+    const stopTime = way === "pickup" ? row.pickup_stop_time : row.dropoff_stop_time;
+    const window = way === "pickup" ? morning : afternoon;
+    return (
+      <input name={name} type="time" step={60} dir="ltr" aria-label={`${row.name} · ${way === "pickup" ? k.timePickup : k.timeDropoff}`}
+        key={`${name}:${state.values?.[name] ?? own}`} defaultValue={state.values?.[name] ?? own} placeholder={stopTime}
+        min={window?.start || undefined} max={window?.end || undefined}
+        className={`${inputClass} w-28 ${own || state.values?.[name] ? "" : "text-ink-500"}`} />
+    );
+  };
   return (
-    <form action={action} className="flex flex-wrap items-end gap-2">
+    <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="lang" value={locale} />
-      <input type="hidden" name="student" value={student} />
+      <input type="hidden" name="route" value={route} />
       <input type="hidden" name="back" value={back} />
-      <label className="text-xs"><span className="mb-1 block text-ink-500">{k.pickupShift}</span>
-        <input name="pickup" type="number" min={-90} max={90} dir="ltr" defaultValue={state.values?.pickup ?? String(pickup)} className={`${inputClass} w-24`} /></label>
-      <label className="text-xs"><span className="mb-1 block text-ink-500">{k.dropoffShift}</span>
-        <input name="dropoff" type="number" min={-90} max={90} dir="ltr" defaultValue={state.values?.dropoff ?? String(dropoff)} className={`${inputClass} w-24`} /></label>
-      <Button className="w-fit" disabled={pending}>{pending ? t.form.working : k.saveShift}</Button>
-      <p className="w-full text-xs text-ink-500">{k.shiftHelp}</p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-sm">
+          <thead>
+            <tr className="border-b border-sand-200 text-xs text-ink-500">
+              <th className="py-2 text-start font-medium">{k.pupil}</th>
+              <th className="py-2 text-start font-medium">{k.stop}</th>
+              <th className="py-2 text-start font-medium">{k.timePickup}{morning?.start && <span className="block font-normal" dir="ltr">{morning.start}–{morning.end}</span>}</th>
+              <th className="py-2 text-start font-medium">{k.timeDropoff}{afternoon?.start && <span className="block font-normal" dir="ltr">{afternoon.start}–{afternoon.end}</span>}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-sand-200">
+            {rows.map((row) => (
+              <tr key={row.id}>
+                <td className="py-2 pe-3"><input type="hidden" name="pupil" value={row.id} />
+                  <span className="font-medium"><bdi>{row.name}</bdi></span> <span className="text-xs text-ink-500"><bdi>{row.class_name}</bdi></span></td>
+                <td className="py-2 pe-3 text-xs text-ink-500"><bdi>{row.stop || row.return_stop}</bdi>
+                  {row.return_stop && row.stop && row.return_stop !== row.stop && <> / <bdi>{row.return_stop}</bdi></>}</td>
+                <td className="py-2 pe-3">{cell(row, "pickup")}
+                  {row.to_school && !row.pickup_time && row.pickup_stop_time && <span className="ms-2 text-xs text-ink-500">{k.stopTimeIs.replace("{time}", row.pickup_stop_time)}</span>}</td>
+                <td className="py-2">{cell(row, "dropoff")}
+                  {row.home && !row.dropoff_time && row.dropoff_stop_time && <span className="ms-2 text-xs text-ink-500">{k.stopTimeIs.replace("{time}", row.dropoff_stop_time)}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-ink-500">{k.timesHelp}</p>
+      <Button className="w-fit" disabled={pending}>{pending ? t.form.working : k.timesSave}</Button>
       <ErrorNote t={t} error={state.error} />
     </form>
   );

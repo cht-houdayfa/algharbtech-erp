@@ -67,13 +67,19 @@
     "notShared": "Ce téléphone ne partage pas la position du bus pour ce trajet.",
     "shareHere": "La partager depuis ce téléphone",
     "noFix": "Attendez la position avant d'enregistrer l'arrêt.",
-    "emergency": "Contact d'urgence"
+    "emergency": "Contact d'urgence",
+    "droppedN": "{n} descendu(s)",
+    "dropAll": "Tout le monde descend à l'école ({n})",
+    "dropAllConfirm": "Noter la descente de {n} élève(s) à l'école maintenant ?",
+    "gotOn": "Monté",
+    "gotOff": "Descendu"
   },
   "marks": {
     "boarded": "Monté",
     "dropped": "Déposé",
     "absent": "Absent",
-    "kept": "{n} pointages gardés sur le téléphone, envoyés au retour du réseau"
+    "kept": "{n} pointages gardés sur le téléphone, envoyés au retour du réseau",
+    "atSchool": "À l'école"
   },
   "notification": {
     "channel": "Trajet en cours",

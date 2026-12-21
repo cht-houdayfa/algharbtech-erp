@@ -67,13 +67,19 @@
     "notShared": "This phone is not sharing the bus's position for this trip.",
     "shareHere": "Share it from this phone",
     "noFix": "Wait for the position before saving the stop.",
-    "emergency": "Emergency contact"
+    "emergency": "Emergency contact",
+    "droppedN": "{n} got off",
+    "dropAll": "Everyone off at school ({n})",
+    "dropAllConfirm": "Mark {n} pupil(s) as off the bus at school now?",
+    "gotOn": "On",
+    "gotOff": "Off"
   },
   "marks": {
     "boarded": "On board",
     "dropped": "Dropped",
     "absent": "Absent",
-    "kept": "{n} marks kept on the phone, sent when the network is back"
+    "kept": "{n} marks kept on the phone, sent when the network is back",
+    "atSchool": "At school"
   },
   "notification": {
     "channel": "Trip in progress",

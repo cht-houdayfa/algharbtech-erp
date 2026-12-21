@@ -2,7 +2,8 @@
 // a run replaces an older one still waiting.
 import type { Mark } from "./types";
 
-export type PendingMark = { run_id: number; student_id: number; mark: Mark | null };
+/** at: when the pupil was ticked (seconds since 1970): the school keeps that time, not the time the mark arrives. */
+export type PendingMark = { run_id: number; student_id: number; mark: Mark | null; at?: number };
 type Store = Pick<Storage, "getItem" | "setItem">;
 const KEY = "crew-marks";
 

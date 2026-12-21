@@ -159,13 +159,21 @@ class TestTransportAndCanteen(TransactionCase):
         monday, wednesday = week[0], week[2]
         self.assertEqual((monday["to_school"]["time"], monday["home"]["time"]), ("07:10", "16:50"))
         self.assertEqual((wednesday["home"]["time"], wednesday["home"]["special"]), ("12:35", True))
-        # A pupil's own adjustment.
-        S.algharb_school_bus_shift(self.a["id"], 5, -10)
-        week = S.algharb_school_bus_week(self.a["id"])["week"]
-        self.assertEqual((week[0]["to_school"]["time"], week[0]["home"]["time"], week[2]["home"]["time"]),
+        # A pupil's own times, typed as times: a special trip moves them as it moves the stops.
+        detail = S.algharb_school_bus_times(route["id"], [{"student_id": self.a["id"], "pickup": "07:15", "dropoff": "16:40"}])
+        pupil = next(p for p in detail["pupils"] if p["id"] == self.a["id"])
+        self.assertEqual((pupil["pickup_time"], pupil["dropoff_time"], pupil["pickup_stop_time"], pupil["dropoff_stop_time"]),
+                         ("07:15", "16:40", "07:10", "16:50"))
+        week = S.algharb_school_bus_week(self.a["id"])
+        self.assertEqual((week["week"][0]["to_school"]["time"], week["week"][0]["home"]["time"], week["week"][2]["home"]["time"]),
                          ("07:15", "16:40", "12:25"))
+        self.assertEqual((week["pickup_time"], week["dropoff_time"]), ("07:15", "16:40"))
+        with self.assertRaises(UserError):  # outside the morning trip (07:00 - 07:45)
+            S.algharb_school_bus_times(route["id"], [{"student_id": self.a["id"], "pickup": "09:00"}])
         with self.assertRaises(UserError):
-            S.algharb_school_bus_shift(self.a["id"], 120, 0)
+            S.algharb_school_bus_times(route["id"], [{"student_id": self.a["id"], "pickup": "7h99"}])
+        with self.assertRaises(UserError):  # not a rider of this route
+            S.algharb_school_bus_times(route["id"], [{"student_id": self.b["id"], "pickup": "07:20"}])
         # Two special trips claiming the same pupils on the same day are refused.
         with self.assertRaises(ValidationError):
             S.algharb_school_route_save({**route, "specials": [
@@ -189,6 +197,10 @@ class TestTransportAndCanteen(TransactionCase):
                                              "guardian": {"name": "Famille Dina"}})
         with self.assertRaises(UserError):
             S.algharb_school_transport_assign(d["id"], route["id"], mahaj)
+        # Moved to another stop: the own time of the old stop is dropped (the afternoon one stays).
+        a = Student.browse(self.a["id"])
+        S.algharb_school_transport_assign(a.id, route["id"], route["stops"][1]["id"], "to_school")
+        self.assertEqual((a.bus_pickup_time, round(a.bus_dropoff_time, 4)), (0.0, round(16 + 40 / 60, 4)))
         # Not riding: the office any time, a removed special trip that ran is kept out of use.
         Run = self.env["algharb.school.run"]
         today = Run._algharb_today(self.env.company)

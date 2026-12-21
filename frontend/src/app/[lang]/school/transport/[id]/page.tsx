@@ -13,7 +13,7 @@ import { getRoute, getTransport } from "@/lib/school";
 import { DIRECTIONS, weekdayName } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../../common";
-import { ArchiveRoute, AssignForm, RideBack, RideSkipForm, RouteForm, ShiftForm, TakeOffBus } from "../forms";
+import { ArchiveRoute, AssignForm, RideBack, RideSkipForm, RouteForm, TakeOffBus, TimesForm } from "../forms";
 
 type Params = Promise<{ id: string }>;
 
@@ -46,7 +46,11 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
   const here = `/${locale}/school/transport/${r.id}`;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca" }).format(new Date());
   const days = (w: string) => w === "012345" ? k.everyDay : w.split("").map((d) => weekdayName(locale, d, "short")).join(" · ");
-  const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
+  const stopName = (sid: number | null | undefined) => r.stops.find((x) => x.id === sid)?.name ?? "";
+  const mainTrip = (w: "to_school" | "home") => r.trips.find((x) => x.direction === w && x.start);
+  const timeRows = r.pupils.map((p) => ({ id: p.id, name: p.name, class_name: p.class_name, to_school: p.to_school, home: p.home,
+    stop: p.to_school ? stopName(p.stop_id) : "", return_stop: p.home ? stopName(p.return_stop_id) : "",
+    pickup_time: p.pickup_time, dropoff_time: p.dropoff_time, pickup_stop_time: p.pickup_stop_time, dropoff_stop_time: p.dropoff_stop_time }));
   const full = r.trips.some((tr) => tr.seats > 0 && tr.riders >= tr.seats);
   // A pupil is listed at the stop of each trip they take on this route (once when it is the same stop both ways).
   const byStop = [...r.stops.map((s) => ({ id: s.id as number | null, name: s.name, pickup: s.pickup, dropoff: s.dropoff, home: s.home })),
@@ -77,6 +81,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
             <Link key={w} href={`${base}/${r.id}/list?trip=${w}`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{k.short[w]}</Link>
           ))}
           <Link href={`${base}/${r.id}/list`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{k.listAll}</Link>
+          <Link href={`${base}/times?route=${r.id}`} className="rounded-xl bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">⏱ {k.timesReport}</Link>
         </div>
       </div>
 
@@ -102,6 +107,21 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
         })}
       </div>
 
+      {r.pupils.length > 0 && (
+        <Card>
+          <details open={sp.done === "busTimes" || undefined}>
+            <summary className="cursor-pointer">
+              <span className="text-lg font-semibold">{k.timesTitle}</span>
+              <span className="ms-3 text-sm text-ink-500">{k.timesIntro}</span>
+            </summary>
+            <div className="mt-4">
+              <TimesForm t={t} locale={locale} route={r.id} rows={timeRows} back={here}
+                morning={mainTrip("to_school")} afternoon={mainTrip("home")} />
+            </div>
+          </details>
+        </Card>
+      )}
+
       <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
         <Card>
           <h2 className="mb-4 text-lg font-semibold">{k.riders}</h2>
@@ -126,17 +146,20 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
                             {p.ways.map((w) => <span key={w} className={`rounded px-1.5 text-xs font-semibold ${w === "to_school" ? "bg-brand-50 text-brand-700" : "bg-sand-100 text-ink-700"}`}>{k.short[w]}</span>)}
                           </span>
                           <span className="text-ink-500"><bdi>{p.class_name}</bdi></span>
-                          {(p.pickup_shift !== 0 || p.dropoff_shift !== 0) && (
-                            <span className="rounded bg-sand-100 px-1.5 text-xs text-ink-700" title={k.shift}>⏱ <span dir="ltr">{signed(p.pickup_shift)} / {signed(p.dropoff_shift)}</span></span>
-                          )}
+                          {p.ways.map((w) => {
+                            const own = w === "to_school" ? p.pickup_time : p.dropoff_time;
+                            const time = own || (w === "to_school" ? p.pickup_stop_time : p.dropoff_stop_time);
+                            return time ? (
+                              <span key={w} className={`rounded px-1.5 text-xs ${own ? "bg-brand-50 font-semibold text-brand-700" : "text-ink-500"}`} title={own ? k.ownTime : k.stopTime}>
+                                {own && "⏱ "}{k.short[w]} <span dir="ltr">{time}</span></span>
+                            ) : null;
+                          })}
                           <span className="text-ink-500"><bdi>{p.guardian_name}</bdi>{p.guardian_phone && <> · <a href={`tel:${p.guardian_phone}`} dir="ltr" className="hover:underline">{p.guardian_phone}</a></>}</span>
                           <span className="ms-auto flex items-center gap-3">
                             <details className="text-xs">
                               <summary className="cursor-pointer font-semibold text-brand-700">{k.changeStop}</summary>
                               <div className="mt-2 flex flex-col gap-3">
                                 <AssignForm t={t} locale={locale} routes={all.routes.filter((x) => x.active)} student={p.id} back={back} compact />
-                                <div><p className="mb-1 font-semibold">{k.shift}</p>
-                                  <ShiftForm t={t} locale={locale} student={p.id} pickup={p.pickup_shift} dropoff={p.dropoff_shift} back={here} /></div>
                               </div>
                             </details>
                             {p.ways.length === 2

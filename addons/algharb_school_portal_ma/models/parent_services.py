@@ -101,6 +101,8 @@ class AlgharbSchoolParent(models.AbstractModel):
                     "position": position if run and run.state == "running" else None,
                     "distance": distance, "approach": geo.approach(distance),
                     "mark": mark.state if mark else None, "mark_at": _iso(mark.at) if mark else None,
+                    "boarded_at": _iso(mark.boarded_at) if mark else None,
+                    "dropped_at": _iso(mark.dropped_at) if mark else None,
                     "ended_at": _iso(run.ended_at) if run and run.state == "done" else None,
                 })
         return {"date": _ds(today), "trips": rows}

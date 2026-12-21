@@ -310,7 +310,9 @@ export type BusRoute = { id: number; name: string; bus_id: number | null; bus_na
   active: boolean; driver: string; driver_phone: string; stops: RouteStop[]; trips: Trip[]; specials: SpecialTrip[] };
 export type Transport = { buses: Bus[]; routes: BusRoute[]; waiting: Student[]; fee: number; currency: string; riders: number };
 export type RouteDetail = BusRoute & { bus: Bus | null; school: string;
-  pupils: (Student & { guardian_email: string; address: string; to_school: boolean; home: boolean; pickup_shift: number; dropoff_shift: number })[];
+  pupils: (Student & { guardian_email: string; address: string; to_school: boolean; home: boolean; pickup_time: string; dropoff_time: string;
+    /** The stop's time on the main trip: the pupil's time when they have none of their own. */
+    pickup_stop_time: string; dropoff_stop_time: string })[];
   skips: (RideSkip & { student_id: number; name: string })[]; levels: { id: number; name: string }[];
   candidates: { id: number; name: string; class_name: string }[] };
 export type Menu = { date: string; starter: string; main: string; dessert: string; note: string };
@@ -332,6 +334,17 @@ export type TransportToday = { date: string; today: string; day_off: string; tri
   routes: RouteChoice[]; pupils: { id: number; name: string; class_name: string }[] };
 export const getTransportToday = (locale: Locale, key: string, date?: string) =>
   odoo<TransportToday>(key, M, "algharb_school_transport_today", { date: date || false }, locale);
+
+/** A day's bus times pupil by pupil: each pupil's time against when they got on and got off (local "HH:MM");
+ * gap: minutes after (above 0) or before their time, at their stop (picked up in the morning, dropped off after). */
+export type TimesPupil = { id: number; name: string; class_name: string; stop: string; time: string; own_time: boolean;
+  boarded: string; dropped: string; state: "boarded" | "dropped" | "absent" | "skip" | null; gap: number | null; late: boolean; by: string };
+export type TimesTrip = Trip & { run_state: "planned" | "running" | "done"; started: string; ended: string; pupils: TimesPupil[];
+  late: number; on_board: number };
+export type TransportTimes = { date: string; today: string; route_id: number | null; late_minutes: number; trips: TimesTrip[];
+  routes: { id: number; name: string }[] };
+export const getTransportTimes = (locale: Locale, key: string, date?: string, routeId?: number) =>
+  odoo<TransportTimes>(key, M, "algharb_school_transport_times", { date: date || false, route_id: routeId || false }, locale);
 
 export const getTransport = (locale: Locale, key: string) => odoo<Transport>(key, M, "algharb_school_transport", {}, locale);
 export const getRoute = (locale: Locale, key: string, routeId: number) => odoo<RouteDetail>(key, M, "algharb_school_route_detail", { route_id: routeId }, locale);

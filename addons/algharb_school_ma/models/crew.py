@@ -101,8 +101,12 @@ class AlgharbSchoolCrewApp(models.AbstractModel):
         return self._run()._algharb_crew_positions(self._algharb_bus(), run_id, points)
 
     @api.model
-    def algharb_crew_mark(self, run_id, student_id, mark=None):
-        return self._run()._algharb_crew_mark(self._algharb_bus(), run_id, student_id, mark)
+    def algharb_crew_mark(self, run_id, student_id, mark=None, at=None):
+        return self._run()._algharb_crew_mark(self._algharb_bus(), run_id, student_id, mark, at)
+
+    @api.model
+    def algharb_crew_drop_all(self, run_id, at=None):
+        return self._run()._algharb_crew_drop_all(self._algharb_bus(), run_id, at)
 
     @api.model
     def algharb_crew_stop_here(self, run_id, stop_id, lat, lon, accuracy=None):

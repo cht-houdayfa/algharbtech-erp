@@ -389,6 +389,64 @@ class AlgharbStudent(models.Model):
                     [("company_id", "=", company.id), ("state", "=", "enrolled")], order="name")]}
 
     @api.model
+    def algharb_school_transport_times(self, date=None, route_id=None):
+        """A day's times pupil by pupil (today by default, one route or all): for each trip that ran or runs that
+        day, each rider's stop and own time, when they got on and got off, and how late (or early) that was against
+        their time: picked up (morning) or dropped off (afternoon)."""
+        self._algharb_check()
+        company = self.env.company
+        Run = self.env["algharb.school.run"]
+        today = Run._algharb_today(company)
+        day = _date(self.env, date, self.env._("The date"), False) or today
+        domain = [("company_id", "=", company.id), ("retired", "=", False)]
+        if route_id:
+            domain.append(("route_id", "=", self._algharb_get("algharb.school.route", route_id).id))
+        runs = {r.trip_id.id: r for r in Run.search([("company_id", "=", company.id), ("date", "=", day)])}
+        trips = []
+        for trip in self.env["algharb.school.trip"].search(domain):
+            run = runs.get(trip.id)
+            riders = trip._riders_on(day)
+            if not run and (not riders or day.weekday() not in trip._days()):
+                continue
+            marks = {b.student_id.id: b for b in run.boarding_ids} if run else {}
+            skips = trip._skips_on(day)
+            # A pupil marked on the run but no longer a rider (moved since) still shows what happened.
+            pupils = riders | self.browse(list(marks)).exists()
+            rows = []
+            for student in pupils:
+                stop, planned = trip._algharb_day_stop(student, day)
+                b = marks.get(student.id)
+                on = run._algharb_minutes(b.boarded_at) if b and b.boarded_at else None
+                off = run._algharb_minutes(b.dropped_at) if b and b.dropped_at else None
+                gap = bus_plan.gap_minutes(planned, on if trip.direction == "to_school" else off)
+                rows.append({
+                    "id": student.id, "name": student.name, "class_name": student.class_id.name or "",
+                    "stop": stop.name or "", "stop_sequence": stop.sequence if stop else 10**6,
+                    "time": format_time(planned) if planned is not None else "",
+                    "own_time": bool(student.bus_pickup_time if trip.direction == "to_school" else student.bus_dropoff_time),
+                    "boarded": format_time(on / 60.0) if on is not None else "",
+                    "dropped": format_time(off / 60.0) if off is not None else "",
+                    "state": b.state if b else ("skip" if student.id in skips else None),
+                    "gap": gap, "late": bus_plan.is_late(gap),
+                    "by": (b.dropped_by_id or b.boarded_by_id or b.user_id).name or "" if b else "",
+                })
+            rows.sort(key=lambda r: (r["time"] or "99", r["stop_sequence"], r["name"]))
+            for r in rows:
+                r.pop("stop_sequence")
+            bus = run.bus_id if run else trip._bus()
+            trips.append({**self._algharb_trip_row(trip), "bus_name": bus.name or "",
+                          "run_state": run.state if run else "planned",
+                          "started": format_time(run._algharb_minutes(run.started_at) / 60.0) if run and run.started_at else "",
+                          "ended": format_time(run._algharb_minutes(run.ended_at) / 60.0) if run and run.ended_at else "",
+                          "pupils": rows, "late": sum(1 for r in rows if r["late"]),
+                          "on_board": sum(1 for r in rows if r["state"] == "boarded")})
+        trips.sort(key=lambda t: (t["start"] or "99", t["route_name"]))
+        routes = self.env["algharb.school.route"].search([("company_id", "=", company.id)])
+        return {"date": _ds(day), "today": _ds(today), "route_id": int(route_id) if route_id else None,
+                "late_minutes": bus_plan.LATE_MINUTES, "trips": trips,
+                "routes": [{"id": r.id, "name": r.name} for r in routes]}
+
+    @api.model
     def algharb_school_ride_change_decide(self, change_id, approve, reason=None):
         self._algharb_check()
         change = self._algharb_get("algharb.school.ride.change", change_id)

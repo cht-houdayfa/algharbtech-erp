@@ -39,7 +39,8 @@ export type BusOp =
   | { op: "info" }
   | { op: "start"; trip_id: number }
   | { op: "finish"; run_id: number }
-  | { op: "mark"; run_id: number; student_id: number; mark: Mark | null }
+  | { op: "mark"; run_id: number; student_id: number; mark: Mark | null; at?: number }
+  | { op: "drop_all"; run_id: number; at: number }
   | { op: "stop_here"; run_id: number; stop_id: number; lat: number; lon: number; accuracy: number | null };
 
 export const bus = <T>(base: string, token: string, lang: string, body: BusOp) =>

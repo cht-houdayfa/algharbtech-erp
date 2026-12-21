@@ -2,7 +2,8 @@
 // The position itself is taken and sent by the phone (tracker.ts), also when this screen is closed.
 import { bus, login, logout, verifyCode, type LoginReply } from "./api";
 import { DICTS, deviceLang, fill, isLang, LANG_NAMES, LANGS, type Dict, type Lang } from "./i18n";
-import { deliverMarks, keepMark, pendingMarks } from "./outbox";
+import { markLocally, nextMark } from "./marks";
+import { deliverMarks, keepMark, pendingMarks, type PendingMark } from "./outbox";
 import { schoolLabel, schoolOrigin } from "./school";
 import { CrewTracker, type TrackerStatus } from "./tracker";
 import type { Info, Mark, Run, Trip } from "./types";
@@ -152,7 +153,7 @@ async function finishTrip(trip: Trip) {
   await loadInfo();
 }
 
-async function sendMark(item: { run_id: number; student_id: number; mark: Mark | null }): Promise<"sent" | "refused" | "offline"> {
+async function sendMark(item: PendingMark): Promise<"sent" | "refused" | "offline"> {
   if (!state.base || !state.token) return "offline";
   const reply = await bus(state.base, state.token, state.lang, { op: "mark", ...item });
   if (reply.ok) return "sent";
@@ -166,16 +167,36 @@ async function sendMarks() {
 
 async function mark(trip: Trip, pupilId: number, value: Mark) {
   if (!trip.run) return;
-  const pupil = trip.pupils.find((p) => p.id === pupilId);
-  if (!pupil) return;
-  const next = pupil.mark === value ? null : value;
-  pupil.mark = next;
+  const index = trip.pupils.findIndex((p) => p.id === pupilId);
+  if (index < 0) return;
+  const next = nextMark(trip.pupils[index], value);
+  const at = Date.now() / 1000;
+  trip.pupils[index] = markLocally(trip.pupils[index], next, at);
   render();
-  const item = { run_id: trip.run.id, student_id: pupilId, mark: next };
+  const item: PendingMark = { run_id: trip.run.id, student_id: pupilId, mark: next, at };
   await sendMarks(); // older marks first, so the newest one wins
   const result = pendingMarks(localStorage).length ? "offline" : await sendMark(item);
   if (result === "offline") keepMark(localStorage, item);
   if (result === "refused") state.error = t().errors.generic;
+  render();
+}
+
+/** Arrival at school: every pupil still on the bus gets off now. One call when the network is there; otherwise each
+ * pupil's drop-off is kept on the phone, with this time, and sent later. */
+async function dropAll(trip: Trip) {
+  if (!trip.run || !state.base || !state.token) return;
+  const onBoard = trip.pupils.filter((p) => p.mark === "boarded");
+  if (!onBoard.length || !window.confirm(fill(t().run.dropAllConfirm, { n: onBoard.length }))) return;
+  const at = Date.now() / 1000;
+  trip.pupils = trip.pupils.map((p) => (p.mark === "boarded" ? markLocally(p, "dropped", at) : p));
+  render();
+  await sendMarks();
+  const reply = pendingMarks(localStorage).length ? null : await bus(state.base, state.token, state.lang, { op: "drop_all", run_id: trip.run.id, at });
+  if (!reply || (!reply.ok && (reply.error === "offline" || reply.error === "unavailable" || reply.error === "session" || reply.error === "busy"))) {
+    for (const p of onBoard) keepMark(localStorage, { run_id: trip.run.id, student_id: p.id, mark: "dropped", at });
+  } else if (!reply.ok) {
+    state.error = reply.message ?? t().errors.generic;
+  }
   render();
 }
 
@@ -335,8 +356,12 @@ function runView(trip: Trip) {
   const run = trip.run!;
   const s = state.tracker;
   const here = s?.runId === run.id;
-  const marks: Mark[] = trip.direction === "to_school" ? ["boarded", "absent"] : ["boarded", "dropped", "absent"];
-  const onBoard = trip.pupils.filter((p) => p.mark === "boarded" || p.mark === "dropped").length;
+  const marks: Mark[] = ["boarded", "dropped", "absent"];
+  const morning = trip.direction === "to_school";
+  const label = (m: Mark) => (m === "dropped" && morning ? k.marks.atSchool : k.marks[m]);
+  const onBoard = trip.pupils.filter((p) => p.mark === "boarded").length;
+  const droppedN = trip.pupils.filter((p) => p.mark === "dropped").length;
+  const at = (iso: string | null | undefined) => (iso ? clock(Date.parse(iso)) : "");
   const kept = pendingMarks(localStorage).length;
   const groups = [...trip.stops, { id: 0, name: k.run.noStop, time: "", lat: null, lon: null }]
     .map((stop) => ({ stop, pupils: trip.pupils.filter((p) => (p.stop_id ?? 0) === stop.id) }))
@@ -353,7 +378,10 @@ function runView(trip: Trip) {
         ? h("button", { class: "secondary", onclick: () => void CrewTracker.openSettings() }, k.run.openSettings) : null,
       h("dl", {},
         h("dt", {}, k.run.position), h("dd", {}, trackerLine()),
-        h("dt", {}, k.run.onBoard), h("dd", { dir: "ltr" }, `${onBoard} / ${trip.pupils.length}`)),
+        h("dt", {}, k.run.onBoard), h("dd", {}, h("span", { dir: "ltr" }, `${onBoard} / ${trip.pupils.length}`),
+          droppedN ? h("span", { class: "muted" }, " · ", fill(k.run.droppedN, { n: droppedN })) : null)),
+      morning && onBoard ? h("button", { class: "primary", disabled: state.busy, onclick: () => void dropAll(trip) },
+        fill(k.run.dropAll, { n: onBoard })) : null,
       here && s && s.pending > 1 ? h("p", { class: "muted", id: "pending" }, fill(k.run.pending, { n: s.pending })) : null,
       kept ? h("p", { class: "muted" }, fill(k.marks.kept, { n: kept })) : null),
     h("ol", { class: "stops" }, groups.map((g, i) => h("li", { class: "card" },
@@ -365,6 +393,10 @@ function runView(trip: Trip) {
         h("div", { class: `pupil${p.skip && !p.mark ? " skipped" : ""}` },
           h("span", {}, bdi(p.name), h("small", { class: "muted" }, " · ", bdi(p.class_name)),
             p.time && p.time !== g.stop.time ? h("small", { class: "muted" }, " · ", fill(k.trips.ownTime, { time: "" }), h("span", { dir: "ltr" }, p.time)) : null,
+            p.boarded_at || p.dropped_at ? h("small", { class: "times" },
+              p.boarded_at ? [k.run.gotOn, " ", h("span", { dir: "ltr" }, at(p.boarded_at))] : null,
+              p.boarded_at && p.dropped_at ? " · " : null,
+              p.dropped_at ? [k.run.gotOff, " ", h("span", { dir: "ltr" }, at(p.dropped_at))] : null) : null,
             p.skip ? h("span", { class: "badge skip" }, k.trips.notRiding[p.skip]) : null,
             p.changed ? h("span", { class: "badge changed" }, k.trips.changedToday, p.note ? [" · ", bdi(p.note)] : null) : null,
             p.health && p.health.length ? h("span", { class: `badge health${p.severe ? " severe" : ""}` }, "⚕ ", p.health.join(" · ")) : null,
@@ -375,7 +407,7 @@ function runView(trip: Trip) {
           class: `mark ${p.mark === m ? (m === "absent" ? "on absent" : "on") : ""}`,
           "aria-pressed": p.mark === m ? "true" : "false",
           onclick: () => void mark(trip, p.id, m),
-        }, k.marks[m]))))))))),
+        }, label(m)))))))))),
     h("button", { class: "danger", disabled: state.busy, onclick: () => void finishTrip(trip) }, k.run.finish));
 }
 

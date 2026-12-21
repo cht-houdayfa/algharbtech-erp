@@ -20,7 +20,7 @@ export type CrewStop = { id: number; name: string; time: string; lat: number | n
 /** time: the pupil's own time at their stop; skip: the family or the school said the pupil will not ride today;
  * changed: on this trip (or at this stop) today only, approved by the office, with the family's note. */
 export type CrewPupil = { id: number; name: string; class_name: string; stop_id: number | null; guardian_name: string; guardian_phone: string;
-  mark: CrewMark | null; time?: string; skip?: "family" | "school" | null; changed?: boolean; note?: string;
+  mark: CrewMark | null; time?: string; boarded_at?: string | null; dropped_at?: string | null; skip?: "family" | "school" | null; changed?: boolean; note?: string;
   health?: string[]; severe?: boolean; emergency_phone?: string };
 export type CrewTrip = { id: number; route_name: string; direction: Direction; start: string; end: string; run: BusRun | null; stops: CrewStop[]; pupils: CrewPupil[] };
 export type CrewInfo = { school: string; date: string; day_off?: string; bus: { id: number; name: string; plate: string; driver: string; attendant: string }; trips: CrewTrip[] };
@@ -29,6 +29,8 @@ export type ParentLiveTrip = {
   child_id: number; child_name: string; direction: Direction; route: string; stop: string; stop_lat: number | null; stop_lon: number | null;
   start: string; end: string; state: "planned" | "running" | "done"; bus: string; driver_phone: string; position: BusPosition | null;
   distance: number | null; approach: "at_stop" | "near" | "far" | null; mark: CrewMark | null; mark_at: string | null; ended_at: string | null;
+  /** When the child got on and got off the bus (ISO, UTC). */
+  boarded_at?: string | null; dropped_at?: string | null;
   time?: string; skip?: boolean;
   /** Minutes until the bus reaches the child's stop (from its delay at the stops it passed, or its distance). */
   eta?: number | null; changed?: boolean;
@@ -40,7 +42,10 @@ export const CREW_OPS = {
   info: [],
   start: ["trip_id"],
   ping: ["run_id", "lat", "lon", "accuracy", "speed"],
-  mark: ["run_id", "student_id", "mark"],
+  /** at: when the pupil was ticked (seconds since 1970), for marks kept on a phone with no network. */
+  mark: ["run_id", "student_id", "mark", "at"],
+  /** Everyone still on the bus gets off (arrival at school). */
+  drop_all: ["run_id", "at"],
   stop_here: ["run_id", "stop_id", "lat", "lon", "accuracy"],
   finish: ["run_id"],
   positions: ["run_id", "points"],
@@ -68,7 +73,7 @@ export function crewParams(op: CrewOp, body: Record<string, unknown>): Record<st
       if (value !== null && value !== "boarded" && value !== "dropped" && value !== "absent") return null;
       out[key] = value;
     } else if (value === null || value === undefined) {
-      if (key === "accuracy" || key === "speed") out[key] = null;
+      if (key === "accuracy" || key === "speed" || key === "at") out[key] = null;
       else return null;
     } else {
       const n = Number(value);

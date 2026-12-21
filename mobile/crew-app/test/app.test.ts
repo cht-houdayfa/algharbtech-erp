@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { deviceLang, fill } from "../src/i18n";
+import { markLocally, nextMark } from "../src/marks";
 import { deliverMarks, keepMark, pendingMarks } from "../src/outbox";
+import type { Pupil } from "../src/types";
 import { schoolLabel, schoolOrigin } from "../src/school";
 
 class Memory {
@@ -54,5 +56,28 @@ describe("marks kept offline", () => {
     const store = new Memory();
     store.setItem("crew-marks", "{oops");
     expect(pendingMarks(store)).toEqual([]);
+  });
+});
+
+describe("got on, got off", () => {
+  const pupil: Pupil = { id: 1, name: "Adam", class_name: "CE2", stop_id: 3, guardian_name: "", guardian_phone: "", mark: null };
+  const t1 = Date.UTC(2026, 11, 21, 6, 12) / 1000, t2 = Date.UTC(2026, 11, 21, 6, 57) / 1000;
+  it("keeps the boarding time when the pupil gets off", () => {
+    const on = markLocally(pupil, nextMark(pupil, "boarded"), t1);
+    expect([on.mark, on.boarded_at, on.dropped_at]).toEqual(["boarded", "2026-12-21T06:12:00.000Z", null]);
+    const off = markLocally(on, nextMark(on, "dropped"), t2);
+    expect([off.mark, off.boarded_at, off.dropped_at]).toEqual(["dropped", "2026-12-21T06:12:00.000Z", "2026-12-21T06:57:00.000Z"]);
+    // Tapping "off" again takes the drop-off back: the pupil is on the bus, boarded at the same time.
+    expect(nextMark(off, "dropped")).toBe("boarded");
+    const back = markLocally(off, "boarded", t2 + 60);
+    expect([back.mark, back.boarded_at, back.dropped_at]).toEqual(["boarded", "2026-12-21T06:12:00.000Z", null]);
+    // Absent clears both times; the same button again clears the mark.
+    expect(markLocally(back, "absent", t2).boarded_at).toBeNull();
+    expect(nextMark({ ...pupil, mark: "absent" }, "absent")).toBeNull();
+  });
+  it("keeps the time a mark was made with no network", () => {
+    const store = new Memory();
+    keepMark(store, { run_id: 1, student_id: 7, mark: "dropped", at: t2 });
+    expect(pendingMarks(store)).toEqual([{ run_id: 1, student_id: 7, mark: "dropped", at: t2 }]);
   });
 });

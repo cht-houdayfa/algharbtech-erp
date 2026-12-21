@@ -2082,11 +2082,6 @@ msgid "Driver's Phone"
 msgstr "Téléphone du chauffeur"
 
 #. module: algharb_school_ma
-#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__bus_dropoff_shift
-msgid "Drop-off Adjustment (min)"
-msgstr "Décalage de dépose (min)"
-
-#. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_boarding__state__dropped
 msgid "Dropped Off"
 msgstr "Déposé"
@@ -3328,22 +3323,6 @@ msgid "Middle school"
 msgstr "Collège"
 
 #. module: algharb_school_ma
-#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__bus_dropoff_shift
-msgid ""
-"Minutes added to (or taken from) the stop's afternoon time for this pupil."
-msgstr ""
-"Minutes ajoutées à (ou retirées de) l'heure de l'arrêt l'après-midi pour cet"
-" élève."
-
-#. module: algharb_school_ma
-#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__bus_pickup_shift
-msgid ""
-"Minutes added to (or taken from) the stop's morning time for this pupil."
-msgstr ""
-"Minutes ajoutées à (ou retirées de) l'heure de l'arrêt le matin pour cet "
-"élève."
-
-#. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_incident__kind__phone
 msgid "Mobile Phone"
 msgstr "Téléphone portable"
@@ -3940,11 +3919,6 @@ msgstr "Congé personnel"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__phone
 msgid "Phone"
 msgstr "Téléphone"
-
-#. module: algharb_school_ma
-#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__bus_pickup_shift
-msgid "Pick-up Adjustment (min)"
-msgstr "Décalage de ramassage (min)"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_exit__picked_by
@@ -5155,19 +5129,6 @@ msgstr "Contrôle 3"
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 msgid "Test 4"
 msgstr "Contrôle 4"
-
-#. module: algharb_school_ma
-#. odoo-python
-#: code:addons/algharb_school_ma/models/bus_schedule.py:0
-msgid "The adjustment is %s minutes at most: otherwise choose another stop."
-msgstr ""
-"Le décalage est de %s minutes au plus : sinon choisissez un autre arrêt."
-
-#. module: algharb_school_ma
-#. odoo-python
-#: code:addons/algharb_school_ma/models/bus_schedule.py:0
-msgid "The adjustment is a number of minutes, e.g. 5 or -10."
-msgstr "Le décalage est un nombre de minutes, ex. 5 ou -10."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -6755,3 +6716,80 @@ msgid "School: email the announcements whose files never all arrived"
 msgstr ""
 "École : envoyer par e-mail les annonces dont les fichiers ne sont pas tous "
 "arrivés"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "%(name)s does not take this bus."
+msgstr "%(name)s ne prend pas ce bus."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "%(name)s: %(time)s is outside the trip (%(start)s - %(end)s)."
+msgstr "%(name)s : %(time)s est en dehors du trajet (%(start)s - %(end)s)."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "%(name)s: write the time as 07:20."
+msgstr "%(name)s : écrivez l'heure ainsi : 07:20."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__boarded_by_id
+msgid "Boarding Marked By"
+msgstr "Montée notée par"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__dropped_by_id
+msgid "Drop-off Marked By"
+msgstr "Descente notée par"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__dropped_at
+msgid "Got Off At"
+msgstr "Descendu à"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__boarded_at
+msgid "Got On At"
+msgstr "Monté à"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/bus_schedule.py:0
+msgid "Nothing to save."
+msgstr "Rien à enregistrer."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__bus_dropoff_time
+msgid "Own Drop-off Time"
+msgstr "Heure de dépose propre"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__bus_pickup_time
+msgid "Own Pick-up Time"
+msgstr "Heure de montée propre"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__bus_dropoff_time
+msgid ""
+"The time the bus drops this pupil off in the afternoon, when it is not their"
+" stop's time (empty: the stop's time)."
+msgstr ""
+"L'heure à laquelle le bus dépose cet élève le soir, si ce n'est pas l'heure "
+"de son arrêt (vide : l'heure de l'arrêt)."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__bus_pickup_time
+msgid ""
+"The time the bus picks this pupil up in the morning, when it is not their "
+"stop's time (empty: the stop's time)."
+msgstr ""
+"L'heure à laquelle le bus prend cet élève le matin, si ce n'est pas l'heure "
+"de son arrêt (vide : l'heure de l'arrêt)."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_boarding__at
+msgid "When the pupil's status last changed."
+msgstr "Dernier changement de l'état de l'élève."
