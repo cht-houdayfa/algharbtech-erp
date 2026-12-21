@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.24.0",
+    "version": "19.0.0.25.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -38,6 +38,11 @@ the treatment of transport and canteen is to be confirmed by a chartered account
 Quick observations during lessons (never marks), competency grids per subject, level and term that the director
 publishes, and the teachers' ratings of each pupil's mastery (not mastered, in progress, mastered), printed on the
 report card; daily observations are deleted one year after the end of their school year.
+
+School-family contract (standard contract of 2023, framework bill 59.21 art. 50): the fees of each level per school
+year (fixed once the year starts, increases with their reason announced before re-enrolment), the school's clauses in
+each language, one contract per pupil and year with that pupil's fees, signed online by the guardian or recorded as
+signed on paper, with a SHA-256 fingerprint; pupils' document requests issued within 72 hours.
 """,
     "category": "Education",
     "author": "algharbtech.ma",
@@ -59,6 +64,7 @@ report card; daily observations are deleted one year after the end of their scho
         "views/services_views.xml",
         "data/observation_purge_cron.xml",
         "data/health_purge_cron.xml",
+        "report/school_contract.xml",
     ],
     "installable": True,
 }

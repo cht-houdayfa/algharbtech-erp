@@ -22,6 +22,12 @@ msgstr "ستصل %(bus)s إلى %(stop)s بعد نحو %(minutes)s دقيقة (%
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid "%(doc)s of %(name)s is ready at the school office."
+msgstr "%(doc)s الخاصة بـ%(name)s جاهزة بإدارة المؤسسة."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "%(family)s wrote to the school%(about)s:"
 msgstr "كتبت %(family)s إلى المدرسة%(about)s:"
@@ -217,6 +223,12 @@ msgstr "اختر اليوم."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid "Choose the document."
+msgstr "اختر الوثيقة."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_services.py:0
 msgid "Choose the route."
 msgstr "اختر المسار."
@@ -247,6 +259,12 @@ msgstr "الشركات"
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_publication__company_id
 msgid "Company"
 msgstr "الشركة"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid "Contract %(year)s to sign"
+msgstr "عقد %(year)s للتوقيع"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__create_uid
@@ -283,7 +301,9 @@ msgstr "مخالفة انضباطية"
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_calendar__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_contract__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_doc_request__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exit__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_incident__display_name
@@ -298,6 +318,12 @@ msgstr "مخالفة انضباطية"
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_res_company__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid "Document ready: %s"
+msgstr "وثيقة جاهزة: %s"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -335,7 +361,9 @@ msgstr "واجب مع ملف: %s"
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_calendar__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_contract__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_doc_request__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exam__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_exit__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_incident__id
@@ -523,6 +551,11 @@ msgid "Pupil"
 msgstr "التلميذ"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_doc_request
+msgid "Pupil Document Request"
+msgstr "طلب وثيقة تلميذ"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_exit
 msgid "Pupil Exit Permit"
 msgstr "إذن خروج تلميذ"
@@ -572,6 +605,16 @@ msgstr "فضاء أولياء أمور التلاميذ"
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "School life: %s"
 msgstr "الحياة المدرسية: %s"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_contract
+msgid "School-Family Contract"
+msgstr "العقد بين المؤسسة والأسرة"
+
+#. module: algharb_school_portal_ma
+#: model:ir.actions.server,name:algharb_school_portal_ma.cron_contract_remind_ir_actions_server
+msgid "School: remind families of contracts to sign"
+msgstr "المدرسة: تذكير الأسر بالعقود غير الموقعة"
 
 #. module: algharb_school_portal_ma
 #: model:ir.actions.server,name:algharb_school_portal_ma.cron_observation_family_ir_actions_server
@@ -644,6 +687,15 @@ msgstr "أرسلت لك المدرسة رسالة."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid ""
+"The school-family contract of %(name)s for %(year)s is ready: read it and "
+"sign it online."
+msgstr ""
+"عقد %(name)s مع المؤسسة لسنة %(year)s جاهز: اقرأه ووقّعه عبر الإنترنت."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_observations.py:0
 msgid "The teachers left a note about %s."
 msgstr "ترك الأساتذة ملاحظة بخصوص %s."
@@ -670,6 +722,12 @@ msgstr "هذا الطفل ليس من أبنائك."
 #: code:addons/algharb_school_portal_ma/models/staff_api.py:0
 msgid "This contact is a staff member: parents' access is for families only."
 msgstr "جهة الاتصال هذه من الطاقم: فضاء أولياء الأمور مخصص للأسر فقط."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid "This contract is not one of your children's."
+msgstr "هذا العقد لا يخص أحد أبنائك."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -709,6 +767,12 @@ msgstr "هذا التلميذ ليس من أبنائك."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid "Tick the box to accept the contract."
+msgstr "ضع علامة في الخانة لقبول العقد."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "Too many messages in the last hour: please call the school."
 msgstr "رسائل كثيرة خلال الساعة الأخيرة: المرجو الاتصال بالمدرسة."
@@ -728,6 +792,14 @@ msgstr "في انتظار CMI"
 #: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 msgid "Write the message."
 msgstr "اكتب الرسالة."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
+msgid ""
+"You already have requests waiting for this child: the school answers within "
+"72 hours."
+msgstr "لديك طلبات قيد الانتظار لهذا الطفل: تجيب المؤسسة داخل 72 ساعة."
 
 #. module: algharb_school_portal_ma
 #. odoo-python

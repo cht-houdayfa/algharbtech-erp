@@ -92,6 +92,16 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           className={x.rolls_today < x.classes ? "text-warning-700" : "text-success-700"} href={`${base}/attendance`} />
         <Tile label={k.inbox} value={<>{x.unread} <span className="text-base font-normal text-ink-500">· {x.admissions}</span></>}
           sub={k.inboxSub.replace("{m}", String(x.unread)).replace("{a}", String(x.admissions))} href={`${base}/messages`} />
+        {d.contracts && (
+          <Tile label={`${k.contracts} · ${d.contracts.year}`}
+            value={<>{d.contracts.signed} <span className="text-base font-normal text-ink-500">/ {d.contracts.signed + d.contracts.sent + d.contracts.missing}</span></>}
+            className={d.contracts.sent + d.contracts.missing > 0 ? "text-warning-700" : "text-success-700"}
+            sub={k.contractsSub.replace("{s}", String(d.contracts.sent)).replace("{m}", String(d.contracts.missing))} href={`${base}/contracts`} />
+        )}
+        {d.documents && (
+          <Tile label={k.documents} value={d.documents.open} className={d.documents.overdue > 0 ? "text-danger-700" : ""}
+            sub={k.documentsSub.replace("{n}", String(d.documents.overdue))} href={`${base}/documents`} />
+        )}
       </div>
       {(d.upcoming?.length ?? 0) > 0 && <Card><UpcomingCalendar dict={dict} locale={locale} entries={d.upcoming!} /></Card>}
       <Card>

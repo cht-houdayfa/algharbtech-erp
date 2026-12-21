@@ -28,3 +28,6 @@ class ResCompany(models.Model):
     algharb_school_comp_enabled = fields.Boolean(
         string="Competency Assessment", default=True,
         help="The director publishes competency grids and teachers rate each pupil's mastery.")
+    algharb_school_insurance_note = fields.Char(
+        string="School Insurance", translate=True,
+        help="Shown on the school-family contract, e.g. insurer and what the registration fee includes.")

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- 18:00 UTC: families read it after work; each unsigned contract is recalled at most once a week. -->
+    <record id="cron_contract_remind" model="ir.cron">
+        <field name="name">School: remind families of contracts to sign</field>
+        <field name="model_id" ref="algharb_school_ma.model_algharb_school_contract"/>
+        <field name="state">code</field>
+        <field name="code">model._algharb_cron_remind()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 18:00:00')"/>
+    </record>
+</odoo>

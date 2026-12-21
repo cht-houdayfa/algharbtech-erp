@@ -207,17 +207,35 @@ class AlgharbSchoolApplication(models.Model):
                 "open": is_open, "year": None, "levels": [],
                 "note": company.algharb_school_admission_note or "", "currency": company.currency_id.name,
                 "transport": bool(company.algharb_school_transport_fee), "canteen": bool(company.algharb_school_canteen_fee),
-                "transport_fee": company.algharb_school_transport_fee, "canteen_fee": company.algharb_school_canteen_fee}
+                "transport_fee": company.algharb_school_transport_fee, "canteen_fee": company.algharb_school_canteen_fee,
+                "insurance": company.algharb_school_insurance_note or "", "fees": self._algharb_public_fees(company, year)}
         if not is_open:
             return info
         seats = year._seats_by_level()
         levels = self.env["algharb.school.level"].sudo().search([("company_id", "=", company.id)])
         info["year"] = {"id": year.id, "name": year.name, "date_start": _ds(year.date_start)}
         info["levels"] = [{
-            "id": lv.id, "name": lv.name, "cycle": lv.cycle, "tuition": lv.tuition, "registration": lv.registration,
+            "id": lv.id, "name": lv.name, "cycle": lv.cycle, **lv._algharb_fees(year),
             "full": bool(seats.get(lv.id) and seats[lv.id]["left"] is not None and seats[lv.id]["left"] <= 0),
         } for lv in levels]
         return info
+
+    @api.model
+    def _algharb_public_fees(self, company, year=None):
+        """The fees every family may read (standard school-family contract): the running year's grid, and the
+        next year's once announced."""
+        Year = self.env["algharb.school.year"].sudo().with_company(company)
+        today = fields.Date.context_today(self)
+        current = Year.search([("company_id", "=", company.id), ("date_start", "<=", today), ("date_end", ">=", today)],
+                              limit=1)
+        years = current
+        upcoming = Year.search([("company_id", "=", company.id), ("date_start", ">", today)], order="date_start", limit=1)
+        Fee = self.env["algharb.school.fee"].sudo()
+        if upcoming and (upcoming == year or Fee.search_count([("year_id", "=", upcoming.id), ("published_on", "!=", False)])):
+            years |= upcoming
+        levels = self.env["algharb.school.level"].sudo().search([("company_id", "=", company.id)])
+        return [{"year": y.name, "levels": [{"name": lv.name, **lv._algharb_fees(y)} for lv in levels]}
+                for y in years.sorted("date_start")]
 
     @api.model
     def _algharb_public_apply(self, vals, link_base="", lang="fr"):
@@ -319,7 +337,7 @@ class AlgharbStudent(models.Model):
             family = {"id": match.id, "name": match.name, "phone": match.phone or "", "email": match.email or "",
                       "children": [{"id": c.id, "name": c.name, "class_name": c.class_id.name or ""} for c in children]}
         return {"application": app._algharb_row(), "classes": classes, "family": family,
-                "registration": app.level_id.registration, "currency": app.company_id.currency_id.name,
+                "registration": app.level_id._algharb_fees(app.year_id)["registration"], "currency": app.company_id.currency_id.name,
                 "levels": [self._algharb_level_row(lv) for lv in self.env["algharb.school.level"].search(
                     [("company_id", "=", app.company_id.id)])]}
 
@@ -422,6 +440,7 @@ class AlgharbStudent(models.Model):
         invoice = self.env["account.move"]
         if bill:
             invoice = student._algharb_bill_registration(app.year_id, invoice_date)
+        student._algharb_contract_issue(app.year_id)
         app.write({"state": "accepted", "decided_on": today, "student_id": student.id, "family_id": guardian.id,
                    "invoice_id": invoice.id or False})
         app._algharb_email("accepted")

@@ -1643,3 +1643,152 @@ export async function saveHealth(_prev: SchoolFormState, form: FormData): Promis
   }
   redirect(`/${lang}/school/health/${student}?done=healthSaved`);
 }
+
+// ------------------------------------------------------------------ school-family contract, fees, documents
+
+/** Issues the year's contract to every pupil without one (or to one pupil). */
+export async function issueContracts(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  const student = id(form.get("student"));
+  if (!lang || !year) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  let issued = 0;
+  try {
+    issued = (await odoo<{ issued: number }>(key, M, "algharb_school_contract_issue", { year_id: year, student_ids: student ? [student] : false }, lang)).issued;
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/contracts?year=${year}&done=${issued ? "contractsIssued" : "contractsUpToDate"}&n=${issued}`);
+}
+
+/** The office records that the family signed the printed contract. */
+export async function signContractPaper(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const contract = id(form.get("contract"));
+  if (!lang || !contract) return { error: "generic" };
+  const values = { signer: text(form, "signer", 120), signed_on: text(form, "signed_on", 10) };
+  if (values.signer.length < 3) return { error: "signerName", values };
+  if (!values.signed_on || !isDate(values.signed_on)) return { error: "date", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_contract_paper", { contract_id: contract, signer_name: values.signer, signed_on: values.signed_on }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/contracts/${contract}?done=contractSigned`);
+}
+
+export async function cancelContract(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const contract = id(form.get("contract"));
+  if (!lang || !contract) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_contract_cancel", { contract_id: contract }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/contracts/${contract}?done=contractCancelled`);
+}
+
+/** The director saves the year's clauses in the interface language (or puts the default text back). */
+export async function saveContractClauses(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  if (!lang || !year) return { error: "generic" };
+  const reset = form.get("reset") === "1";
+  const values = { text: String(form.get("text") ?? "").slice(0, 30000), insurance: text(form, "insurance", 300) };
+  if (!reset && values.text.trim().length < 50) return { error: "clauses", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_contract_template_save", reset ? { year_id: year, reset: true }
+      : { year_id: year, text: values.text, insurance: values.insurance }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/contracts/clauses?year=${year}&done=${reset ? "clausesReset" : "clausesSaved"}`);
+}
+
+/** The director saves the fees of each level for a school year. */
+export async function saveFees(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  if (!lang || !year) return { error: "generic" };
+  const levels = form.getAll("level").map((x) => id(x)).filter((x): x is number => Boolean(x));
+  const values: Record<string, string> = {};
+  const lines = [];
+  for (const level of levels) {
+    const line: Record<string, number | string> = { level_id: level };
+    for (const f of ["tuition", "registration", "reregistration"]) {
+      const raw = text(form, `${f}_${level}`, 20);
+      values[`${f}_${level}`] = raw;
+      const amount = raw ? parseAmount(raw) : 0;
+      if (amount === null || amount < 0) return { error: "amount", values };
+      line[f] = amount;
+    }
+    line.reason = values[`reason_${level}`] = text(form, `reason_${level}`, 300);
+    lines.push(line);
+  }
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_fees_save", { year_id: year, lines }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/fees?year=${year}&done=feesSaved`);
+}
+
+/** Announces a year's fees to every family (and on the public admission page). */
+export async function publishFees(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const year = id(form.get("year"));
+  if (!lang || !year) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_fees_publish", { year_id: year, email: form.get("email") === "1", link_base: await requestBaseUrl() }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/fees?year=${year}&done=feesPublished`);
+}
+
+const DOC_KINDS = ["certificate", "leaving", "report_card", "other"];
+
+/** The office records a document asked at the desk or by phone (72 hours from now). */
+export async function saveDocRequest(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { student: text(form, "student", 9), kind: text(form, "kind", 20), note: text(form, "note", 200) };
+  if (!id(values.student)) return { error: "pupil", values };
+  if (!DOC_KINDS.includes(values.kind)) return { error: "generic", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_doc_save", { student_id: id(values.student), kind: values.kind, note: values.note }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/documents?done=docSaved`);
+}
+
+export async function setDocRequest(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const request = id(form.get("request"));
+  const state = text(form, "state", 10);
+  if (!lang || !request || !["done", "cancelled", "open"].includes(state)) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_doc_set", { request_id: request, state }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/documents?done=${state === "done" ? "docDone" : "docUpdated"}`);
+}

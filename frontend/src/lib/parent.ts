@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
+import type { Announcement, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -16,7 +16,7 @@ export type ParentChild = {
 export type ParentHome = {
   name: string; school: string; school_email: string; school_phone: string; children: ParentChild[];
   balance: number; overdue: number; next_due: string | null; currency: string; card: boolean;
-  homework_due?: number; unread?: number; news?: Announcement[];
+  homework_due?: number; unread?: number; news?: Announcement[]; contracts_todo?: { id: number; child: string; year: string }[];
 };
 export type ReportCard = {
   subjects: { name: string; coefficient: number; marks: (number | null)[]; average: number | null; rank: number | null }[];
@@ -95,3 +95,16 @@ export const getParentObservations = (locale: Locale, key: string, childId: numb
 
 export const getParentHealth = (locale: Locale, key: string, childId: number) =>
   odoo<HealthRecord>(key, M, "algharb_parent_health", { student_id: childId }, locale);
+
+export type ParentContract = { id: number; student_id: number; child: string; year: string; state: ContractState; issued_on: string | null;
+  signed_on: string | null; signer_name: string; sign_method: "portal" | "paper" | null };
+export type ParentContractDetail = ParentContract & { content: ContractContent; clauses: string; hash: string; lang: string };
+export type ParentDocs = {
+  requests: { id: number; student_id: number; child: string; kind: DocKind; kind_label: string; note: string; status: "open" | "done" | "cancelled";
+    requested_on: string; deadline: string; done_on: string | null }[];
+  children: { id: number; name: string }[]; kinds: DocKind[];
+};
+export const getParentContracts = (locale: Locale, key: string) => odoo<ParentContract[]>(key, M, "algharb_parent_contracts", {}, locale);
+export const getParentContract = (locale: Locale, key: string, id: number) =>
+  odoo<ParentContractDetail>(key, M, "algharb_parent_contract", { contract_id: id }, locale);
+export const getParentDocs = (locale: Locale, key: string) => odoo<ParentDocs>(key, M, "algharb_parent_docs", {}, locale);

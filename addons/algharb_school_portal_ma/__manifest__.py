@@ -1,6 +1,6 @@
 {
     "name": "Algharb - School parents' portal",
-    "version": "19.0.0.17.0",
+    "version": "19.0.0.18.0",
     "summary": "Parents follow their children (attendance, published marks, report cards) and pay school fees by card",
     "description": """
 The school invites each family's guardian by email; the guardian chooses a password and signs in to the
@@ -18,6 +18,7 @@ They also read their children's class diary and homework, the school's announcem
         "security/security.xml",
         "security/ir.model.access.csv",
         "data/observation_cron.xml",
+        "data/contract_cron.xml",
         "views/portal_views.xml",
     ],
     "installable": True,

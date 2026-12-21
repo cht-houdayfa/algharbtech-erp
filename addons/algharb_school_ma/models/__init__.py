@@ -39,3 +39,5 @@ from . import bus_schedule
 from . import bus_day
 from . import health
 from . import health_api
+from . import contract
+from . import contract_api

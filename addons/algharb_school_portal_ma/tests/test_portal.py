@@ -429,6 +429,39 @@ class TestParentsDiaryMessages(TransactionCase):
         with self.assertRaises(UserError):  # not one of the family's children
             P.algharb_parent_health(self.stranger["id"])
 
+    def test_contract_and_documents_by_the_family(self):
+        S, P = self.Student, self.P
+        child = S.browse(self.child["id"])
+        year = child.class_id.year_id
+        S.algharb_school_contract_issue(year.id, [child.id])
+        todo = P.algharb_parent_home()["contracts_todo"]
+        self.assertEqual([t["child"] for t in todo], [child.name])
+        contract = P.algharb_parent_contract(todo[0]["id"])
+        self.assertEqual(contract["state"], "sent")
+        self.assertTrue(contract["content"]["fees"])
+        with self.assertRaises(UserError):
+            P.algharb_parent_contract_sign(contract["id"], child.guardian_id.name)  # the box is not ticked
+        signed = P.algharb_parent_contract_sign(contract["id"], child.guardian_id.name, True)
+        self.assertEqual((signed["state"], signed["sign_method"]), ("signed", "portal"))
+        record = self.env["algharb.school.contract"].browse(contract["id"])
+        self.assertEqual(record.signer_user_id, P.env.user)
+        self.assertEqual(P.algharb_parent_home()["contracts_todo"], [])
+        html = self.env["ir.actions.report"]._render_qweb_html("algharb_school_ma.action_report_school_contract", record.ids)[0]
+        self.assertIn(record.content_hash, html.decode())
+        stranger = S.browse(self.stranger["id"])
+        S.algharb_school_contract_issue(stranger.class_id.year_id.id, [stranger.id])
+        other = self.env["algharb.school.contract"].search([("student_id", "=", stranger.id)])
+        with self.assertRaises(UserError):  # not one of the family's children
+            P.algharb_parent_contract(other.id)
+        docs = P.algharb_parent_doc_request(child.id, "certificate", "Pour la CNSS")
+        self.assertEqual(docs["requests"][0]["status"], "open")
+        P.algharb_parent_doc_request(child.id, "report_card")
+        P.algharb_parent_doc_request(child.id, "other")
+        with self.assertRaises(UserError):  # three open requests at most
+            P.algharb_parent_doc_request(child.id, "leaving")
+        S.algharb_school_doc_set(docs["requests"][0]["id"], "done")
+        self.assertEqual(S.algharb_school_docs()["open"], 2)
+
     def test_observations_for_the_family(self):
         import json
         from unittest.mock import patch

@@ -79,3 +79,10 @@ access_school_calendar_teacher,algharb.school.calendar teacher,model_algharb_sch
 access_school_ride_skip_user,algharb.school.ride.skip user,model_algharb_school_ride_skip,group_school_user,1,1,1,1
 access_school_ride_change_user,algharb.school.ride.change user,model_algharb_school_ride_change,group_school_user,1,1,1,1
 access_school_health_user,algharb.school.health user,model_algharb_school_health,group_school_user,1,1,1,1
+access_school_fee_user,algharb.school.fee user,model_algharb_school_fee,group_school_user,1,0,0,0
+access_school_fee_manager,algharb.school.fee manager,model_algharb_school_fee,group_school_manager,1,1,1,1
+access_school_contract_template_user,algharb.school.contract.template user,model_algharb_school_contract_template,group_school_user,1,0,0,0
+access_school_contract_template_manager,algharb.school.contract.template manager,model_algharb_school_contract_template,group_school_manager,1,1,1,1
+access_school_contract_user,algharb.school.contract user,model_algharb_school_contract,group_school_user,1,1,1,0
+access_school_contract_manager,algharb.school.contract manager,model_algharb_school_contract,group_school_manager,1,1,1,1
+access_school_doc_request_user,algharb.school.doc.request user,model_algharb_school_doc_request,group_school_user,1,1,1,1

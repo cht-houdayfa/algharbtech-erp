@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ school-family contract -->
+    <record id="action_report_school_contract" model="ir.actions.report">
+        <field name="name">School-Family Contract</field>
+        <field name="model">algharb.school.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_ma.report_school_contract</field>
+        <field name="report_file">algharb_school_ma.report_school_contract</field>
+        <field name="print_report_name">'Contract - %s - %s' % (object.student_id.name, object.year_id.name)</field>
+    </record>
+
+    <template id="report_school_contract_document">
+        <t t-call="web.external_layout">
+            <t t-set="c" t-value="o.content or {}"/>
+            <t t-set="rtl" t-value="(lang or '').startswith('ar')"/>
+            <div class="page" t-att-dir="'rtl' if rtl else 'ltr'" style="font-size: 0.95rem;">
+                <h2 class="text-center mt-2 mb-1">School-Family Contract</h2>
+                <p class="text-center text-muted mb-4">School year <span t-out="c.get('year')" dir="ltr"/></p>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>The school</strong>
+                        <div t-out="c.get('school')"/>
+                        <div class="small" t-out="c.get('school_address')"/>
+                        <div class="small" dir="ltr" t-out="' · '.join(x for x in [c.get('school_phone'), c.get('school_email')] if x)"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>The family</strong>
+                        <div t-out="c.get('guardian')"/>
+                        <div class="small" dir="ltr" t-out="' · '.join(x for x in [c.get('guardian_phone'), c.get('guardian_email')] if x)"/>
+                    </div>
+                </div>
+                <table class="table table-sm table-borderless mb-3" style="width: auto;">
+                    <tr><td class="px-3"><strong>Pupil</strong></td><td t-out="c.get('pupil')"/></tr>
+                    <tr t-if="c.get('massar')"><td class="px-3"><strong>Massar Code</strong></td><td><span dir="ltr" t-out="c.get('massar')"/></td></tr>
+                    <tr><td class="px-3"><strong>Class</strong></td><td><span dir="ltr" t-out="c.get('class') or '—'"/> · <span t-out="c.get('level')"/></td></tr>
+                </table>
+                <h5>Fees</h5>
+                <table class="table table-sm mb-2">
+                    <thead><tr><th>Fee</th><th class="text-end">Amount</th><th>Period</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="c.get('fees') or []" t-as="f">
+                            <td t-out="f['label']"/>
+                            <td class="text-end"><span dir="ltr"><t t-out="'{:,.2f}'.format(f['amount'])"/> <t t-out="c.get('currency')"/></span></td>
+                            <td t-out="f['period']"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="small mb-2" t-if="c.get('reductions')"><li t-foreach="c['reductions']" t-as="r" t-out="r"/></ul>
+                <p class="small mb-3" t-if="c.get('insurance')"><strong>School Insurance:</strong> <span t-out="c['insurance']"/></p>
+                <div class="mb-4" style="line-height: 1.6;" t-field="o.clauses"/>
+                <div class="row mt-4" style="page-break-inside: avoid;">
+                    <div class="col-6">
+                        <strong>For the school</strong>
+                        <div class="small text-muted">Stamp and Signature</div>
+                    </div>
+                    <div class="col-6">
+                        <strong>The guardian</strong>
+                        <t t-if="o.state == 'signed'">
+                            <div>Signed by <span t-field="o.signer_name"/></div>
+                            <div class="small"><t t-if="o.sign_method == 'portal'">Signed online on </t><t t-else="">Signed on paper on </t><span t-field="o.signed_on" dir="ltr"/></div>
+                            <div class="small" t-if="o.signer_ip">IP <span dir="ltr" t-field="o.signer_ip"/></div>
+                        </t>
+                        <div t-else="" class="small text-muted">Read and approved, signature</div>
+                    </div>
+                </div>
+                <p class="small text-muted mt-4" style="word-break: break-all;">Fingerprint (SHA-256): <span dir="ltr" t-field="o.content_hash"/></p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_school_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.lang or o.env.lang"/>
+                <t t-call="algharb_school_ma.report_school_contract_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

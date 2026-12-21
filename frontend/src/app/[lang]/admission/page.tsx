@@ -41,6 +41,36 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           </>
         )}
       </section>
+      {(info?.fees?.length ?? 0) > 0 && (
+        <section className="mt-4 rounded-card bg-white p-6 shadow-sm ring-1 ring-sand-200 sm:p-8">
+          <h2 className="text-lg font-semibold">{t.feesTitle}</h2>
+          <p className="mb-3 mt-1 text-xs text-ink-500">{t.feesHelp}</p>
+          {info!.fees!.map((y) => (
+            <div key={y.year} className="mt-3 overflow-x-auto">
+              <h3 className="mb-1 text-sm font-semibold"><bdi>{y.year}</bdi></h3>
+              <table className="w-full text-sm">
+                <thead><tr className="text-start text-xs text-ink-500">
+                  <th className="py-1 text-start font-medium">{dict.school.contracts.level}</th>
+                  <th className="py-1 text-end font-medium">{dict.school.contracts.feeCols.registration}</th>
+                  <th className="py-1 text-end font-medium">{dict.school.contracts.feeCols.reregistration}</th>
+                  <th className="py-1 text-end font-medium">{dict.school.contracts.feeCols.tuition}</th>
+                </tr></thead>
+                <tbody className="divide-y divide-sand-100">
+                  {y.levels.map((l) => (
+                    <tr key={l.name}>
+                      <td className="py-1.5">{l.name}</td>
+                      <td className="py-1.5 text-end tabular-nums"><bdi>{money(l.registration)}</bdi></td>
+                      <td className="py-1.5 text-end tabular-nums"><bdi>{money(l.reregistration)}</bdi></td>
+                      <td className="py-1.5 text-end tabular-nums"><bdi>{money(l.tuition)}</bdi></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+          {info!.insurance && <p dir="auto" className="mt-4 text-xs text-ink-500">{dict.school.contracts.insurance}: {info!.insurance}</p>}
+        </section>
+      )}
       <p className="mt-4 text-center text-sm text-ink-500">
         {t.already} <a href={`/${locale}/admission/status`} className="font-semibold text-brand-700 hover:underline">{t.follow}</a>
       </p>
