@@ -90,3 +90,18 @@ def eta_minutes(now_min, planned_min=None, delay_min=0.0, calibrated=False, dist
     else:
         value = by_time
     return None if value is None else max(0, int(round(value)))
+
+
+LATE_MINUTES = 10  # a pupil picked up or dropped off this much after their time is shown as late
+
+
+def gap_minutes(planned, actual_min):
+    """Minutes between a pupil's time (hours) and when it happened (minutes since midnight): above 0 late, below 0
+    early; None when either is unknown."""
+    if planned is None or actual_min is None:
+        return None
+    return int(round(actual_min - planned * 60))
+
+
+def is_late(gap):
+    return gap is not None and gap >= LATE_MINUTES

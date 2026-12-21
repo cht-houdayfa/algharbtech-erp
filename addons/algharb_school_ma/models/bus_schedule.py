@@ -4,11 +4,10 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..lib import bus_plan
-from ..lib.school import format_time
+from ..lib.school import format_time, parse_time
 from .school_api import _date, _ds
 
 DIRECTIONS = ("to_school", "home")
-MAX_SHIFT = 90       # minutes a pupil's own time may differ from their stop's
 SKIP_AHEAD_DAYS = 60  # how far ahead a family may say their child will not ride
 
 
@@ -123,25 +122,55 @@ class AlgharbStudent(models.Model):
         self._algharb_check()
         student = self._algharb_get("algharb.student", student_id)
         return {"week": student._algharb_bus_week(), "skips": student._algharb_ride_skips(),
-                "pickup_shift": student.bus_pickup_shift, "dropoff_shift": student.bus_dropoff_shift}
+                **student._algharb_own_times()}
+
+    def _algharb_own_times(self):
+        self.ensure_one()
+        return {"pickup_time": format_time(self.bus_pickup_time) if self.bus_pickup_time else "",
+                "dropoff_time": format_time(self.bus_dropoff_time) if self.bus_dropoff_time else ""}
+
+    def _algharb_set_own_time(self, direction, value):
+        """Sets the time the bus picks the pupil up (to school) or drops them off (home), checked against the trip:
+        within the route's main trip that way, from its departure to its arrival. Empty: the stop's time."""
+        self.ensure_one()
+        field = "bus_pickup_time" if direction == "to_school" else "bus_dropoff_time"
+        if value in (None, False, ""):
+            if self[field]:
+                self[field] = 0.0
+            return
+        hours = parse_time(value)
+        if hours is None or not 0 < hours < 24:
+            raise UserError(self.env._("%(name)s: write the time as 07:20.", name=self.name))
+        route = self.route_id if direction == "to_school" else self.return_route_id
+        if not route:
+            raise UserError(self.env._("%(name)s does not take this bus.", name=self.name))
+        main = route._main_trip(direction)
+        if main and main.end > main.start and not (main.start <= hours <= main.end):
+            raise UserError(self.env._(
+                "%(name)s: %(time)s is outside the trip (%(start)s - %(end)s).", name=self.name,
+                time=format_time(hours), start=format_time(main.start), end=format_time(main.end)))
+        if abs(self[field] - hours) > 1e-6:
+            self[field] = hours
 
     @api.model
-    def algharb_school_bus_shift(self, student_id, pickup_shift=0, dropoff_shift=0):
-        """The pupil's own adjustment of their stop's times, in minutes (e.g. +5: always picked up 5 minutes later)."""
+    def algharb_school_bus_times(self, route_id, rows):
+        """The office sets each pupil's own times on a route at once: rows = [{student_id, pickup, dropoff}] with
+        times as "07:20" ("" = the stop's time). Only the trips the pupil takes on this route are changed."""
         self._algharb_check()
-        student = self._algharb_get("algharb.student", student_id)
-        values = {}
-        for field, raw in (("bus_pickup_shift", pickup_shift), ("bus_dropoff_shift", dropoff_shift)):
-            try:
-                value = int(raw or 0)
-            except (TypeError, ValueError):
-                raise UserError(self.env._("The adjustment is a number of minutes, e.g. 5 or -10.")) from None
-            if abs(value) > MAX_SHIFT:
-                raise UserError(self.env._("The adjustment is %s minutes at most: otherwise choose another stop.",
-                                           MAX_SHIFT))
-            values[field] = value
-        student.write(values)
-        return self.algharb_school_bus_week(student.id)
+        route = self._algharb_get("algharb.school.route", route_id)
+        if not isinstance(rows, list):
+            raise UserError(self.env._("Nothing to save."))
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            student = self._algharb_get("algharb.student", row.get("student_id"))
+            if student.route_id != route and student.return_route_id != route:
+                raise UserError(self.env._("%(name)s does not take this bus.", name=student.name))
+            if student.route_id == route and "pickup" in row:
+                student._algharb_set_own_time("to_school", row["pickup"])
+            if student.return_route_id == route and "dropoff" in row:
+                student._algharb_set_own_time("home", row["dropoff"])
+        return self.algharb_school_route_detail(route.id)
 
     @api.model
     def algharb_school_ride_skip(self, student_id, date, direction="both", cancel=False):

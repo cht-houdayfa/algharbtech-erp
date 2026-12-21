@@ -66,11 +66,16 @@ export function BusLive({ initial, locale, t, directions }: { initial: ParentLiv
 function TripCard({ x, t, locale, directions }: { x: ParentLiveTrip; t: B; locale: Locale; directions: Record<Direction, string> }) {
   const pos = x.position;
   const near = x.state === "running" && (x.approach === "near" || x.approach === "at_stop");
-  const markText = x.mark && x.mark_at ? t.markAt[x.mark].replace("{time}", hhmm(x.mark_at, locale)) : null;
+  // Absent: when it was noted. Otherwise when the child got on and got off, each with its own time.
+  const markText = x.mark === "absent" && x.mark_at ? t.markAt.absent.replace("{time}", hhmm(x.mark_at, locale))
+    : [x.boarded_at ? t.markAt.boarded.replace("{time}", hhmm(x.boarded_at, locale)) : null,
+      x.dropped_at ? (x.direction === "to_school" ? t.arrivedAt : t.markAt.dropped).replace("{time}", hhmm(x.dropped_at, locale)) : null]
+      .filter(Boolean).join(" · ") || (x.mark && x.mark_at ? t.markAt[x.mark].replace("{time}", hhmm(x.mark_at, locale)) : null);
   return (
     <div className={`rounded-xl p-3 ring-1 ${near ? "bg-warning-100 ring-warning-700" : "ring-sand-200"}`}>
       <p className="font-semibold"><bdi>{x.child_name}</bdi> · {directions[x.direction]}</p>
-      <p className="text-sm text-ink-500"><bdi>{x.route}</bdi>{x.stop && <> · <bdi>{x.stop}</bdi></>}</p>
+      <p className="text-sm text-ink-500"><bdi>{x.route}</bdi>{x.stop && <> · <bdi>{x.stop}</bdi></>}
+        {x.time && <> · {x.direction === "to_school" ? t.pickupTime : t.dropoffTime} <span dir="ltr">{x.time}</span></>}</p>
       {x.changed && <p className="mt-2 rounded-lg bg-brand-50 px-2 py-1 text-sm text-brand-700">{t.changedToday}</p>}
       {x.skip && <p className="mt-2 rounded-lg bg-sand-100 px-2 py-1 text-sm font-semibold text-ink-700">{t.notRidingToday}</p>}
       <p className={`mt-2 text-sm font-semibold ${near ? "text-warning-700" : "text-ink-900"}`}>

@@ -67,27 +67,27 @@ class AlgharbSchoolRun(models.Model):
                     env._("%(bus)s is about to reach %(stop)s (%(names)s).", bus=bus, stop=stop.name, names=names),
                 ), "/parent/services", tag=f"bus-{self.id}", key=f"bus-near:{self.id}:{stop.id}:{guardian.id}")
 
-    @api.model
-    def _algharb_crew_mark(self, buses, run_id, student_id, mark):
-        """The family is told when the crew mark their child on the bus or dropped off (once each per trip)."""
-        res = super()._algharb_crew_mark(buses, run_id, student_id, mark)
-        if mark in ("boarded", "dropped"):
+    def _algharb_set_mark(self, student, mark, when):
+        """The family is told when the crew mark their child on the bus or dropped off (once each per trip), with
+        the time it happened (a mark kept on the phone with no network arrives later)."""
+        boarding = super()._algharb_set_mark(student, mark, when)
+        fresh = mark in ("boarded", "dropped") and boarding and (
+            boarding.boarded_at if mark == "boarded" else boarding.dropped_at) == when
+        if fresh:
             try:
                 with self.env.cr.savepoint():
-                    run = self.sudo().browse(int(run_id))
-                    run._algharb_notify_mark(run.trip_id._riders_on(run.date).filtered(
-                        lambda s: s.id == int(student_id)), mark)
+                    self._algharb_notify_mark(student, mark, when)
             except Exception:  # noqa: BLE001 - the crew's mark is kept whatever happens to the notification
-                _logger.exception("Bus boarding notification failed for run %s", run_id)
-        return res
+                _logger.exception("Bus boarding notification failed for run %s", self.id)
+        return boarding
 
-    def _algharb_notify_mark(self, child, mark):
+    def _algharb_notify_mark(self, child, mark, when=None):
         self.ensure_one()
         users = _guardian_users(child)
         if not child or not users:
             return
         stop = self._algharb_stop_for(child)
-        minutes = self._algharb_minutes(fields.Datetime.now())
+        minutes = self._algharb_minutes(when or fields.Datetime.now())
         at = format_time(minutes / 60.0)
         name, bus, place = child.name, self.bus_id.name or "", stop.name or ""
         morning = self.direction == "to_school"

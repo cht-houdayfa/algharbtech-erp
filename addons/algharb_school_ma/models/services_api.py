@@ -263,7 +263,9 @@ class AlgharbStudent(models.Model):
         row["bus"] = self._algharb_bus_row(route.bus_id) if route.bus_id else None
         row["pupils"] = [{**s._algharb_row(), "guardian_email": s.guardian_id.email or "",
                           "to_school": s in morning, "home": s in home,
-                          "pickup_shift": s.bus_pickup_shift, "dropoff_shift": s.bus_dropoff_shift,
+                          **s._algharb_own_times(),
+                          "pickup_stop_time": _stop_time(route, s.stop_id, "to_school") if s in morning else "",
+                          "dropoff_stop_time": _stop_time(route, s.return_stop_id, "home") if s in home else "",
                           "address": ", ".join(filter(None, [s.guardian_id.street, s.guardian_id.city]))} for s in riders]
         row["school"] = self.env.company.name
         row["skips"] = self.algharb_school_ride_skips(route.id)
@@ -422,3 +424,11 @@ class AlgharbStudent(models.Model):
         if meal_price is not None:
             company.algharb_school_meal_price = _num(self.env, meal_price or 0, self.env._("The meal price"))
         return {"fee": company.algharb_school_canteen_fee, "meal_price": company.algharb_school_meal_price}
+
+
+def _stop_time(route, stop, direction):
+    """A stop's time on the route's main trip that way, as "07:20" ("" when unknown): what a pupil without their own
+    time is given."""
+    main = route._main_trip(direction)
+    hours = main._stop_time(stop) if main and stop else None
+    return format_time(hours) if hours is not None else ""

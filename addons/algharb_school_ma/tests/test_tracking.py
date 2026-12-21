@@ -140,6 +140,52 @@ class TestBusTracking(TransactionCase):
         with self.assertRaises(UserError):
             app.algharb_crew_finish(run["id"])
 
+    def test_boarding_times(self):
+        """The times each pupil got on and got off are kept apart, also when the phone sends them late; the office
+        sees them against each pupil's own time."""
+        S, app = self.S, self.app()
+        self.env.company.partner_id.tz = "Africa/Lagos"  # UTC+1 all year (Casablanca's Ramadan hour is not known in 2095)
+        S.algharb_school_bus_times(self.route["id"], [{"student_id": self.a["id"], "pickup": "07:30", "dropoff": "17:05"}])
+        with freeze_time("2095-10-06 06:00:00"):  # 07:00 at school
+            run = app.algharb_crew_start(self.to_school)
+            info = app.algharb_crew_info()
+            amine = next(p for p in info["trips"][0]["pupils"] if p["id"] == self.a["id"])
+            self.assertEqual((amine["time"], amine["boarded_at"]), ("07:30", None))
+        with freeze_time("2095-10-06 06:45:00"):  # 07:45: Amine boards a quarter of an hour late
+            reply = app.algharb_crew_mark(run["id"], self.a["id"], "boarded")
+            self.assertEqual(reply["boarded_at"], "2095-10-06T06:45:00Z")
+            # Basma was ticked with no network at 07:20: the phone sends the time it was ticked.
+            app.algharb_crew_mark(run["id"], self.b["id"], "boarded", fields.Datetime.to_datetime("2095-10-06 06:20:00").replace(
+                tzinfo=__import__("datetime").timezone.utc).timestamp())
+            # A time from before the trip or from the future is not believed.
+            self.assertEqual(app.algharb_crew_mark(run["id"], self.b["id"], "boarded", 1)["boarded_at"],
+                             "2095-10-06T06:20:00Z")  # sent twice: the first time stays
+        with freeze_time("2095-10-06 06:55:00"):  # 07:55 at school: everyone on the bus gets off at once
+            dropped = app.algharb_crew_drop_all(run["id"])
+            self.assertEqual(sorted(dropped["dropped"]), sorted([self.a["id"], self.b["id"]]))
+            boarding = self.Run.browse(run["id"]).boarding_ids.filtered(lambda b: b.student_id.id == self.a["id"])
+            self.assertEqual((str(boarding.boarded_at), str(boarding.dropped_at), boarding.state),
+                             ("2095-10-06 06:45:00", "2095-10-06 06:55:00", "dropped"))
+            # A mistaken drop-off taken back: the boarding time stays.
+            app.algharb_crew_mark(run["id"], self.a["id"], "boarded")
+            self.assertEqual((str(boarding.boarded_at), boarding.dropped_at, boarding.state),
+                             ("2095-10-06 06:45:00", False, "boarded"))
+            app.algharb_crew_mark(run["id"], self.a["id"], "dropped")
+            times = S.algharb_school_transport_times("2095-10-06", self.route["id"])
+            morning = next(t for t in times["trips"] if t["direction"] == "to_school")
+            rows = {r["name"]: r for r in morning["pupils"]}
+            self.assertEqual((rows["Amine"]["time"], rows["Amine"]["own_time"], rows["Amine"]["boarded"],
+                              rows["Amine"]["dropped"], rows["Amine"]["gap"], rows["Amine"]["late"]),
+                             ("07:30", True, "07:45", "07:55", 15, True))
+            self.assertEqual((rows["Basma"]["time"], rows["Basma"]["boarded"], rows["Basma"]["gap"], rows["Basma"]["late"]),
+                             ("07:10", "07:20", 10, True))
+            self.assertEqual((morning["late"], morning["started"]), (2, "07:00"))
+            # Absent: no times.
+            app.algharb_crew_mark(run["id"], self.b["id"], "absent")
+            rows = {r["name"]: r for r in next(t for t in S.algharb_school_transport_times("2095-10-06")["trips"]
+                                               if t["direction"] == "to_school")["pupils"]}
+            self.assertEqual((rows["Basma"]["state"], rows["Basma"]["boarded"], rows["Basma"]["late"]), ("absent", "", False))
+
     def test_batches_and_stall(self):
         import datetime as dt
         Run, app = self.Run, self.app()

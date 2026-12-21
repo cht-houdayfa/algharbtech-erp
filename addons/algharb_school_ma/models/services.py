@@ -153,14 +153,18 @@ class AlgharbSchoolTrip(models.Model):
         return bus_plan.shifted(base, main.start, self.start, self.is_main or not main)
 
     def _pupil_time(self, student):
-        """The time the pupil is picked up (to school) or dropped off (home) on this trip, their own adjustment
-        included; None when unknown."""
+        """The time the pupil is picked up (to school) or dropped off (home) on this trip: their own time when the
+        school set one, else their stop's; None when unknown."""
         self.ensure_one()
         stop = student.stop_id if self.direction == "to_school" else student.return_stop_id
         if not stop or stop.route_id != self.route_id:
             return None
-        shift = student.bus_pickup_shift if self.direction == "to_school" else student.bus_dropoff_shift
-        return bus_plan.with_minutes(self._stop_time(stop), shift)
+        own = student.bus_pickup_time if self.direction == "to_school" else student.bus_dropoff_time
+        if not own:
+            return self._stop_time(stop)
+        # The pupil's own time is on the main trip; a special trip moves it as it moves the stops.
+        main = self.route_id._main_trip(self.direction)
+        return bus_plan.shifted(own, main.start, self.start, self.is_main or not main)
 
     def _riders_by_days(self):
         """The route's pupils this way who take this trip on at least one of its days (for the seats)."""
@@ -276,14 +280,33 @@ class AlgharbStudent(models.Model):
                                       tracking=True, help="The route that takes the pupil home; it can differ from "
                                                           "the morning one (another address, after-school care).")
     return_stop_id = fields.Many2one("algharb.school.stop", string="Afternoon Stop", ondelete="set null", tracking=True)
-    bus_pickup_shift = fields.Integer(string="Pick-up Adjustment (min)",
-                                      help="Minutes added to (or taken from) the stop's morning time for this pupil.")
-    bus_dropoff_shift = fields.Integer(string="Drop-off Adjustment (min)",
-                                       help="Minutes added to (or taken from) the stop's afternoon time for this pupil.")
+    bus_pickup_time = fields.Float(string="Own Pick-up Time",
+                                   help="The time the bus picks this pupil up in the morning, when it is not their "
+                                        "stop's time (empty: the stop's time).")
+    bus_dropoff_time = fields.Float(string="Own Drop-off Time",
+                                    help="The time the bus drops this pupil off in the afternoon, when it is not their "
+                                         "stop's time (empty: the stop's time).")
     canteen_plan = fields.Selection([("month", "Monthly Subscription"), ("meal", "Per Meal")], string="Canteen Plan",
                                     default="month", required=True, tracking=True)
     allergies = fields.Char(string="Allergies and Diet")
     meal_ids = fields.One2many("algharb.school.meal", "student_id", string="Meals")
+
+    def write(self, vals):
+        """A pupil moved to another stop loses the own time they had at the old one."""
+        resets = {}
+        for way, keys, time_field in (("to_school", ("route_id", "stop_id"), "bus_pickup_time"),
+                                      ("home", ("return_route_id", "return_stop_id"), "bus_dropoff_time")):
+            if time_field not in vals and any(k in vals for k in keys):
+                stop_key = keys[1]
+                new_stop = vals.get(stop_key) if stop_key in vals else None
+                moved = self.filtered(lambda s, k=stop_key, n=new_stop: (n is not None and s[k].id != (n or False))
+                                      or (keys[0] in vals and s[keys[0]].id != (vals[keys[0]] or False)))
+                if moved:
+                    resets[time_field] = moved
+        res = super().write(vals)
+        for time_field, moved in resets.items():
+            moved.filtered(time_field).write({time_field: 0.0})
+        return res
 
     @api.constrains("route_id", "stop_id", "return_route_id", "return_stop_id")
     def _check_stop(self):

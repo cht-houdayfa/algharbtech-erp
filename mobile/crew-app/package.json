@@ -1,6 +1,6 @@
 {
   "name": "algharb-crew-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Android app of the school bus driver and attendant (Capacitor): trips of the day, pupils, bus position in the background.",
   "scripts": {

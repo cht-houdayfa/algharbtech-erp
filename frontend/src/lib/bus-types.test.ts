@@ -3,7 +3,7 @@ import { crewParams, crewPoints, isCrewOp, MAX_POINTS } from "./bus-types";
 
 describe("crew calls", () => {
   it("knows its operations only", () => {
-    expect(["start", "ping", "mark", "stop_here", "finish"].every(isCrewOp)).toBe(true);
+    expect(["start", "ping", "mark", "drop_all", "stop_here", "finish"].every(isCrewOp)).toBe(true);
     expect(isCrewOp("toString")).toBe(false);
     expect(isCrewOp("unlink")).toBe(false);
   });
@@ -13,8 +13,11 @@ describe("crew calls", () => {
       .toEqual({ run_id: 7, lat: 33.5, lon: -7.6, accuracy: 12, speed: null });
     expect(crewParams("ping", { run_id: 7, lat: "abc", lon: -7.6 })).toBeNull();
     expect(crewParams("start", {})).toBeNull();
-    expect(crewParams("mark", { run_id: 1, student_id: 2, mark: "boarded" })).toEqual({ run_id: 1, student_id: 2, mark: "boarded" });
-    expect(crewParams("mark", { run_id: 1, student_id: 2, mark: null })).toEqual({ run_id: 1, student_id: 2, mark: null });
+    expect(crewParams("mark", { run_id: 1, student_id: 2, mark: "boarded" })).toEqual({ run_id: 1, student_id: 2, mark: "boarded", at: null });
+    expect(crewParams("mark", { run_id: 1, student_id: 2, mark: null, at: 4000000000 }))
+      .toEqual({ run_id: 1, student_id: 2, mark: null, at: 4000000000 });
+    expect(crewParams("mark", { run_id: 1, student_id: 2, mark: "boarded", at: "soon" })).toBeNull();
+    expect(crewParams("drop_all", { run_id: 1 })).toEqual({ run_id: 1, at: null });
     expect(crewParams("mark", { run_id: 1, student_id: 2, mark: "unlink" })).toBeNull();
   });
 

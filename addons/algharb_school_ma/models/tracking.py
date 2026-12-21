@@ -139,7 +139,7 @@ class AlgharbSchoolRun(models.Model):
             riders = trip._riders_on(today)
             if not run and (day_off or not riders):
                 continue
-            marks = {b.student_id.id: b.state for b in run.boarding_ids} if run else {}
+            marks = {b.student_id.id: b for b in run.boarding_ids} if run else {}
             skips = trip._skips_on(today)
             stops = [{"id": s.id, "name": s.name,
                       "time": format_time(t) if (t := trip._stop_time(s)) is not None else "",
@@ -167,7 +167,9 @@ class AlgharbSchoolRun(models.Model):
                 "guardian_phone": student.guardian_id.phone or "",
                 "time": format_time(time) if time is not None else "", "skip": skips.get(student.id) or None,
                 "changed": bool(change), "note": change.note or "" if change else "",
-                "mark": marks.get(student.id),
+                "mark": marks[student.id].state if student.id in marks else None,
+                "boarded_at": _iso(marks[student.id].boarded_at) if student.id in marks else None,
+                "dropped_at": _iso(marks[student.id].dropped_at) if student.id in marks else None,
                 # What the family agreed the crew should know, and who to call in an emergency.
                 "health": shared._alerts() if shared else [], "severe": shared._severe() if shared else False,
                 "emergency_phone": (shared.contact1_phone or "") if shared else ""}
@@ -257,25 +259,76 @@ class AlgharbSchoolRun(models.Model):
             run._algharb_add_points(kept)
         return {"ok": True, "state": run.state, "accepted": len(kept), "last_seq": int(top)}
 
+    def _algharb_mark_time(self, at=None):
+        """When a mark was taken: the time the phone says (it keeps marks made with no network and sends them later),
+        within the trip (from a little before it started) and never in the future; now when it says nothing."""
+        self.ensure_one()
+        now = fields.Datetime.now()
+        try:
+            when = datetime.fromtimestamp(float(at), timezone.utc).replace(tzinfo=None) if at else None
+        except (TypeError, ValueError, OverflowError, OSError):
+            when = None
+        earliest = (self.started_at or self.create_date or now) - timedelta(minutes=2)
+        if when is None or when > now + timedelta(minutes=1) or when < earliest:
+            return now
+        return min(when, now)
+
     @api.model
-    def _algharb_crew_mark(self, buses, run_id, student_id, mark):
-        """boarded / dropped / absent for a pupil of the trip; no mark clears it."""
+    def _algharb_crew_mark(self, buses, run_id, student_id, mark, at=None):
+        """boarded / dropped / absent for a pupil of the trip; no mark clears it. The times the pupil got on and got
+        off are kept apart: dropping a pupil off keeps the time they boarded, boarding again after a drop-off
+        (a mistaken tap) only takes the drop-off back."""
         run = self._algharb_crew_run(buses, run_id)
         student = run._algharb_riders().filtered(lambda s: s.id == int(student_id or 0))
         if not student:
             raise UserError(self.env._("This pupil is not on this trip."))
         if mark not in ("boarded", "dropped", "absent", None, False, ""):
             raise UserError(self.env._("Unknown mark."))
+        run._algharb_set_mark(student, mark or None, run._algharb_mark_time(at))
+        return {"student_id": student.id, "mark": mark or None, **run._algharb_mark_times(student)}
+
+    @api.model
+    def _algharb_crew_drop_all(self, buses, run_id, at=None):
+        """Every pupil still on the bus gets off (arrival at school): one tap for the whole bus."""
+        run = self._algharb_crew_run(buses, run_id)
+        when = run._algharb_mark_time(at)
+        on_board = run.boarding_ids.filtered(lambda b: b.state == "boarded").student_id & run._algharb_riders()
+        for student in on_board:
+            run._algharb_set_mark(student, "dropped", when)
+        return {"dropped": on_board.ids, "at": _iso(when)}
+
+    def _algharb_set_mark(self, student, mark, when):
+        self.ensure_one()
         Boarding = self.env["algharb.school.boarding"].sudo()
-        current = Boarding.search([("run_id", "=", run.id), ("student_id", "=", student.id)], limit=1)
+        current = Boarding.search([("run_id", "=", self.id), ("student_id", "=", student.id)], limit=1)
         if not mark:
             current.unlink()
-        elif current:
-            current.write({"state": mark, "at": fields.Datetime.now(), "user_id": self.env.uid})
-        else:
-            Boarding.create({"run_id": run.id, "student_id": student.id, "state": mark, "at": fields.Datetime.now(),
-                             "user_id": self.env.uid})
-        return {"student_id": student.id, "mark": mark or None}
+            return current
+        values = {"state": mark, "at": when, "user_id": self.env.uid}
+        if mark == "absent":
+            values.update(boarded_at=False, dropped_at=False, boarded_by_id=False, dropped_by_id=False)
+        elif mark == "boarded":
+            if current.state == "dropped" and current.boarded_at:
+                values.update(dropped_at=False, dropped_by_id=False, at=current.boarded_at)
+            elif current.state != "boarded" or not current.boarded_at:
+                values.update(boarded_at=when, boarded_by_id=self.env.uid, dropped_at=False, dropped_by_id=False)
+            else:
+                values["at"] = current.boarded_at  # sent twice: the first time stays
+        elif mark == "dropped":
+            if current.state == "dropped" and current.dropped_at:
+                values["at"] = current.dropped_at
+            else:
+                values.update(dropped_at=when, dropped_by_id=self.env.uid)
+        if current:
+            current.write(values)
+            return current
+        return Boarding.create({"run_id": self.id, "student_id": student.id, **values})
+
+    def _algharb_mark_times(self, student):
+        """The times (ISO, UTC) a pupil got on and off on this run."""
+        self.ensure_one()
+        b = self.boarding_ids.filtered(lambda x: x.student_id == student)[:1]
+        return {"boarded_at": _iso(b.boarded_at) if b else None, "dropped_at": _iso(b.dropped_at) if b else None}
 
     @api.model
     def _algharb_crew_stop_here(self, buses, run_id, stop_id, lat, lon, accuracy=None):
@@ -347,8 +400,12 @@ class AlgharbSchoolBoarding(models.Model):
     student_id = fields.Many2one("algharb.student", required=True, ondelete="cascade", index=True)
     state = fields.Selection([("boarded", "Boarded"), ("dropped", "Dropped Off"), ("absent", "Absent")],
                              required=True)
-    at = fields.Datetime(required=True)
+    at = fields.Datetime(required=True, help="When the pupil's status last changed.")
     user_id = fields.Many2one("res.users", string="Marked By", ondelete="set null")
+    boarded_at = fields.Datetime(string="Got On At")
+    dropped_at = fields.Datetime(string="Got Off At")
+    boarded_by_id = fields.Many2one("res.users", string="Boarding Marked By", ondelete="set null")
+    dropped_by_id = fields.Many2one("res.users", string="Drop-off Marked By", ondelete="set null")
 
     _run_student_uniq = models.Constraint("UNIQUE(run_id, student_id)", "One mark per pupil and trip.")
 
