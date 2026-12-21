@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.25.0",
+    "version": "19.0.0.27.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -64,6 +64,7 @@ signed on paper, with a SHA-256 fingerprint; pupils' document requests issued wi
         "views/services_views.xml",
         "data/observation_purge_cron.xml",
         "data/health_purge_cron.xml",
+        "data/announcement_cron.xml",
         "report/school_contract.xml",
     ],
     "installable": True,

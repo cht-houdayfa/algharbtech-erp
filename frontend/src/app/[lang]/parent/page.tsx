@@ -88,7 +88,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             <h2 className="font-semibold">{t.news}</h2>
             <Link href={`/${locale}/parent/messages`} className="text-xs font-semibold text-brand-700 hover:underline">{t.allNews}</Link>
           </div>
-          <AnnouncementList dict={dict} locale={locale} items={h.news} />
+          <AnnouncementList dict={dict} locale={locale} items={h.news} parent />
         </Card>
       )}
       <h2 className="mb-3 text-lg font-semibold">{t.children}</h2>

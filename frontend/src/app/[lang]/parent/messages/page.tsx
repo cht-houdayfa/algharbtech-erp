@@ -36,7 +36,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
     <div className="grid gap-6 lg:grid-cols-2">
       <Card className="h-fit">
         <h2 className="mb-1 font-semibold">{dict.school.messages.announcements}</h2>
-        <AnnouncementList dict={dict} locale={locale} items={m.announcements} />
+        <AnnouncementList dict={dict} locale={locale} items={m.announcements} parent />
       </Card>
       <div className="flex flex-col gap-4">
         <Card className="bg-sand-50">

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_announcement_emails" model="ir.cron">
+        <field name="name">School: email the announcements whose files never all arrived</field>
+        <field name="model_id" ref="model_algharb_student"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_algharb_announcement_emails()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+</odoo>

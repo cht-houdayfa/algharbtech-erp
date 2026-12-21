@@ -37,7 +37,7 @@ class AlgharbSchoolDiary(models.Model):
 
 
 class AlgharbSchoolAnnouncement(models.Model):
-    """A notice from the school to families: the whole school, one level of the year or one class."""
+    """A notice from the school to families: the whole school, some levels of the year or some classes."""
     _name = "algharb.school.announcement"
     _description = "School Announcement"
     _order = "create_date desc, id desc"
@@ -47,19 +47,33 @@ class AlgharbSchoolAnnouncement(models.Model):
     body = fields.Text(required=True)
     audience = fields.Selection(AUDIENCES, required=True, default="school")
     year_id = fields.Many2one("algharb.school.year", string="School Year", ondelete="cascade")
-    level_id = fields.Many2one("algharb.school.level", string="Level", ondelete="cascade")
-    class_id = fields.Many2one("algharb.school.class", string="Class", ondelete="cascade", index=True)
+    level_ids = fields.Many2many("algharb.school.level", "algharb_school_announcement_level_rel", "announcement_id",
+                                 "level_id", string="Levels")
+    class_ids = fields.Many2many("algharb.school.class", "algharb_school_announcement_class_rel", "announcement_id",
+                                 "class_id", string="Classes")
     author_id = fields.Many2one("res.users", string="Posted by", default=lambda self: self.env.user, ondelete="set null")
     teacher_id = fields.Many2one("algharb.school.teacher", string="Teacher", ondelete="set null")
     emailed = fields.Integer(string="Families Emailed", readonly=True)
+    # Asked to be emailed, but its files are still on their way: sent once they are (or by the scheduled job).
+    email_pending = fields.Boolean(readonly=True, index=True)
+    email_link_base = fields.Char(readonly=True)
 
-    @api.constrains("audience", "level_id", "class_id", "year_id")
+    @api.constrains("audience", "level_ids", "class_ids", "year_id")
     def _check_audience(self):
         for notice in self:
-            if notice.audience == "level" and not (notice.level_id and notice.year_id):
+            if notice.audience == "level" and not (notice.level_ids and notice.year_id):
                 raise ValidationError(self.env._("Choose the level."))
-            if notice.audience == "class" and not notice.class_id:
+            if notice.audience == "class" and not notice.class_ids:
                 raise ValidationError(self.env._("Choose the class."))
+
+    def _algharb_targets(self):
+        """Names of the levels or classes the notice is for ("" for the whole school)."""
+        self.ensure_one()
+        if self.audience == "class":
+            return ", ".join(self.class_ids.sorted("name").mapped("name"))
+        if self.audience == "level":
+            return ", ".join(self.level_ids.sorted(lambda lv: (lv.sequence, lv.id)).mapped("name"))
+        return ""
 
     def _algharb_pupils(self):
         """Enrolled pupils the notice is for."""
@@ -67,13 +81,22 @@ class AlgharbSchoolAnnouncement(models.Model):
         Student = self.env["algharb.student"].sudo()
         domain = [("company_id", "=", self.company_id.id), ("state", "=", "enrolled")]
         if self.audience == "class":
-            domain.append(("class_id", "=", self.class_id.id))
+            domain.append(("class_id", "in", self.class_ids.ids))
         elif self.audience == "level":
-            domain += [("class_id.level_id", "=", self.level_id.id), ("class_id.year_id", "=", self.year_id.id)]
+            domain += [("class_id.level_id", "in", self.level_ids.ids), ("class_id.year_id", "=", self.year_id.id)]
         else:
             year = self.year_id or self.env["algharb.school.year"].with_company(self.company_id)._current()
             domain.append(("class_id.year_id", "=", year.id))
         return Student.search(domain)
+
+    def _algharb_for_classes(self, classes):
+        """The notices (of self) that reach a family whose children are in `classes`."""
+        pairs = {(c.level_id, c.year_id) for c in classes}
+        years = classes.year_id
+        return self.filtered(lambda n: (
+            (n.audience == "school" and (not n.year_id or n.year_id in years))
+            or (n.audience == "class" and n.class_ids & classes)
+            or (n.audience == "level" and any((lv, n.year_id) in pairs for lv in n.level_ids))))
 
 
 class AlgharbSchoolMessage(models.Model):

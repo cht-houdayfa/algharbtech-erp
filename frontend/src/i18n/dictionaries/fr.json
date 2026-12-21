@@ -3780,7 +3780,7 @@
     },
     "messages": {
       "title": "Communication avec les familles",
-      "intro": "Annonces pour l'école, un niveau ou une classe, et échanges avec chaque famille. Visibles dans l'espace parents et envoyés par e-mail dans la langue de la famille.",
+      "intro": "Annonces pour toute l'école, des niveaux ou des classes (avec leurs fichiers), et échanges avec chaque famille. Visibles dans l'espace parents et envoyés par e-mail dans la langue de la famille.",
       "inbox": "Messages des familles",
       "unread": "{n} non lus",
       "searchFamily": "Rechercher une famille",
@@ -3795,7 +3795,9 @@
       "audiences": {
         "school": "Toute l'école",
         "level": "Niveau",
-        "class": "Classe"
+        "class": "Classe",
+        "levels": "Niveaux",
+        "classes": "Classes"
       },
       "subject": "Titre",
       "body": "Texte",
@@ -3814,7 +3816,13 @@
       "send": "Envoyer",
       "backToInbox": "← Tous les messages",
       "familyFile": "Fiche famille",
-      "office": "L'administration"
+      "office": "L'administration",
+      "chooseLevels": "Niveaux",
+      "chooseClasses": "Classes",
+      "severalHelp": "Cochez-en une ou plusieurs : chaque famille reçoit l'annonce une seule fois.",
+      "tooManyFiles": "{n} fichiers au plus par annonce",
+      "emailPending": "e-mail envoyé dès que ses fichiers sont arrivés",
+      "attachments": "Pièces jointes"
     },
     "dashboard": {
       "title": "Tableau de bord du directeur",

@@ -26,3 +26,8 @@ export function fileSize(bytes: number, locale: string) {
 export function diaryFileHref(id: number, student?: number) {
   return `/api/diary-file/${id}${student ? `?student=${student}` : ""}`;
 }
+
+/** Where a notice's file is opened: staff and teachers, or (parent) a family the notice reaches. */
+export function announcementFileHref(id: number, parent?: boolean) {
+  return `/api/announcement-file/${id}${parent ? "?parent=1" : ""}`;
+}

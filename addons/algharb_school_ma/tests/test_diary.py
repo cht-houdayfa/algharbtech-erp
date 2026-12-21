@@ -127,6 +127,87 @@ class TestDiaryAndMessages(TransactionCase):
             T.algharb_school_announcement_delete(school["announcement"]["id"])
         T.algharb_school_announcement_delete(posted["announcement"]["id"])
 
+    def test_announcement_to_several_classes_and_levels(self):
+        S, T = self.S, self.T
+        mails = self.env["mail.mail"].search_count([])
+        # One family with a child in each class: one email only.
+        S.algharb_school_student_create({"name": "Adam", "class_id": self.b["id"], "guardian_id": self.pa["guardian_id"],
+                                         "enrolment_date": self.pa["enrolment_date"]})
+        both = S.algharb_school_announcement_post({"title": "Sortie", "body": "Musée vendredi.", "audience": "class",
+                                                   "class_ids": [self.a["id"], self.b["id"]], "email": True})["announcement"]
+        self.assertEqual((both["target"], sorted(both["class_ids"]), both["emailed"]),
+                         ("5-A, 5-B", sorted([self.a["id"], self.b["id"]]), 2))
+        self.assertEqual(self.env["mail.mail"].search_count([]), mails + 2)
+        other = S.algharb_school_level_save({"name": "6AP-D", "cycle": "primary", "tuition": 2100})
+        levels = S.algharb_school_announcement_post({"title": "Réunion", "body": "Parents", "audience": "level",
+                                                     "level_ids": [self.level["id"], other["id"]]})["announcement"]
+        self.assertEqual(levels["target"], "5AP-D, 6AP-D")
+        notice = self.env["algharb.school.announcement"].browse(levels["id"])
+        self.assertEqual(set(notice._algharb_pupils().mapped("name")), {"Yassine", "Salma", "Adam"})
+        with self.assertRaises(UserError):  # no class chosen
+            S.algharb_school_announcement_post({"title": "X", "body": "Y", "audience": "class", "class_ids": []})
+        with self.assertRaises(AccessError):  # a teacher may not add a class he does not teach
+            T.algharb_school_announcement_post({"title": "X", "body": "Y", "audience": "class",
+                                                "class_ids": [self.a["id"], self.b["id"]]})
+
+    def test_announcement_files(self):
+        S, T = self.S, self.T
+        pdf = base64.b64encode(b"%PDF-1.4\n1 0 obj<<>>endobj\n%%EOF").decode()
+        mails = self.env["mail.mail"].search_count([])
+        # With files on their way, the email waits for them, then names them.
+        posted = T.algharb_school_announcement_post({"title": "Fournitures", "body": "Liste jointe.", "audience": "class",
+                                                     "class_ids": [self.a["id"]], "email": True, "files_to_come": True},
+                                                    link_base="https://ecole.example")["announcement"]
+        self.assertEqual((posted["emailed"], posted["email_pending"]), (0, True))
+        added = T.algharb_school_announcement_attach(posted["id"], "liste.pdf", pdf)["file"]
+        self.assertEqual(self.env["mail.mail"].search_count([]), mails)
+        sent = T.algharb_school_announcement_send(posted["id"])["announcement"]
+        self.assertEqual((sent["emailed"], sent["email_pending"], [f["name"] for f in sent["files"]]), (1, False, ["liste.pdf"]))
+        mail = self.env["mail.mail"].search([("email_to", "=", "alaoui@example.ma")], order="id desc", limit=1)
+        self.assertIn("liste.pdf", mail.body_html)
+        self.assertIn("https://ecole.example/ar/parent/messages", mail.body_html)
+        self.assertFalse(mail.attachment_ids)
+        T.algharb_school_announcement_send(posted["id"])  # sent once only
+        self.assertEqual(self.env["mail.mail"].search_count([]), mails + 1)
+        self.assertFalse(self.env["ir.attachment"].browse(added["id"]).public)
+        self.assertEqual(base64.b64decode(S.algharb_school_announcement_download(added["id"])["data"])[:4], b"%PDF")
+        with self.assertRaises(UserError):  # not a school file
+            T.algharb_school_announcement_attach(posted["id"], "page.pdf", base64.b64encode(b"<html><script>x</script></html>").decode())
+        for i in range(4):
+            T.algharb_school_announcement_attach(posted["id"], f"p{i}.pdf", pdf)
+        with self.assertRaises(UserError):  # five per announcement
+            T.algharb_school_announcement_attach(posted["id"], "p5.pdf", pdf)
+        # The office's notice to a class: another teacher neither changes nor opens its files.
+        office = S.algharb_school_announcement_post({"title": "Note", "body": "Interne", "audience": "class",
+                                                     "class_ids": [self.b["id"]]})["announcement"]
+        theirs = S.algharb_school_announcement_attach(office["id"], "note.pdf", pdf)["file"]
+        with self.assertRaises(AccessError):
+            T.algharb_school_announcement_attach(office["id"], "x.pdf", pdf)
+        with self.assertRaises(AccessError):
+            T.algharb_school_announcement_detach(theirs["id"])
+        with self.assertRaises(UserError):
+            T.algharb_school_announcement_download(theirs["id"])
+        T.algharb_school_announcement_detach(added["id"])
+        ids = [f["id"] for f in T.algharb_school_announcements()["announcements"][0]["files"]]
+        self.assertEqual(len(ids), 4)
+        T.algharb_school_announcement_delete(posted["id"])  # its files go with it
+        self.assertFalse(self.env["ir.attachment"].browse(ids).exists())
+
+    def test_held_announcement_email_sent_by_cron(self):
+        posted = self.T.algharb_school_announcement_post({"title": "Sortie", "body": "Jeudi", "audience": "class",
+                                                          "class_ids": [self.a["id"]], "email": True, "files_to_come": True},
+                                                         link_base="https://ecole.example")["announcement"]
+        notice = self.env["algharb.school.announcement"].browse(posted["id"])
+        self.S._cron_algharb_announcement_emails()
+        self.assertTrue(notice.email_pending)  # not yet: the files may still be on their way
+        self.env.cr.execute("UPDATE algharb_school_announcement SET create_date = now() - interval '1 hour' WHERE id = %s",
+                            [notice.id])
+        notice.invalidate_recordset()
+        self.S._cron_algharb_announcement_emails()
+        self.assertEqual((notice.email_pending, notice.emailed), (False, 1))
+        mail = self.env["mail.mail"].search([("email_to", "=", "alaoui@example.ma")], order="id desc", limit=1)
+        self.assertIn("https://ecole.example/ar/parent/messages", mail.body_html)
+
     def test_office_messages(self):
         S = self.S
         family = self.pa["guardian_id"]
