@@ -180,6 +180,22 @@ class TestParentsDiaryMessages(TransactionCase):
         S.algharb_school_announcement_post({"title": "CE2 réunion", "body": "Parents", "audience": "level",
                                             "level_id": self.env["algharb.school.class"].browse(self.mine["id"]).level_id.id})
         self.assertEqual({a["title"] for a in P.algharb_parent_messages()["announcements"]}, {"Kermesse", "CE2 réunion"})
+        # A notice to several classes reaches the families of each; its files are theirs to open, no one else's.
+        pdf = base64.b64encode(b"%PDF-1.4\n%%EOF").decode()
+        both = S.algharb_school_announcement_post({"title": "Sortie commune", "body": "Musée", "audience": "class",
+                                                   "class_ids": [self.other["id"], self.mine["id"]]})["announcement"]
+        mine = S.algharb_school_announcement_attach(both["id"], "programme.pdf", pdf)["file"]
+        alone = S.algharb_school_announcement_post({"title": "CE1 seul", "body": "Zoo", "audience": "class",
+                                                    "class_ids": [self.other["id"]]})["announcement"]
+        theirs = S.algharb_school_announcement_attach(alone["id"], "ce1.pdf", pdf)["file"]
+        notices = {a["title"]: a for a in P.algharb_parent_messages()["announcements"]}
+        self.assertEqual([f["name"] for f in notices["Sortie commune"]["files"]], ["programme.pdf"])
+        self.assertNotIn("CE1 seul", notices)
+        self.assertEqual(P.algharb_parent_announcement_download(mine["id"])["mimetype"], "application/pdf")
+        with self.assertRaises(UserError):
+            P.algharb_parent_announcement_download(theirs["id"])
+        S.algharb_school_announcement_delete(both["id"])
+        S.algharb_school_announcement_delete(alone["id"])
 
         S.algharb_school_message_send(self.guardian.id, "Merci de signer le cahier.")
         home = P.algharb_parent_home()

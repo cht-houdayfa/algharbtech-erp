@@ -787,23 +787,29 @@ export async function deleteDiary(_prev: SchoolFormState, form: FormData): Promi
 export async function postAnnouncement(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   if (!lang) return { error: "generic" };
+  // Several levels or classes: one checkbox each, all named "target".
+  const targets = [...new Set(form.getAll("target").map(id).filter((v): v is number => v !== null))].slice(0, 100);
   const values = { title: text(form, "title", 120), body: text(form, "body", 4000), audience: text(form, "audience", 6),
-    target: text(form, "target", 9), email: form.get("email") === "1" ? "1" : "" };
+    target: targets.join(","), email: form.get("email") === "1" ? "1" : "" };
   if (!values.title || !values.body) return { error: "announcementEmpty", values };
   const audience = ["school", "level", "class"].includes(values.audience) ? values.audience : "class";
-  const target = id(values.target);
-  if (audience !== "school" && !target) return { error: audience === "level" ? "level" : "classChoice", values };
+  if (audience !== "school" && targets.length === 0) return { error: audience === "level" ? "level" : "classChoice", values };
+  const withFiles = form.get("with_files") === "1";
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
+  let posted: { announcement: { id: number } };
   try {
-    await odoo(key, M, "algharb_school_announcement_post", {
-      vals: { title: values.title, body: values.body, audience, level_id: audience === "level" ? target : false,
-        class_id: audience === "class" ? target : false, email: values.email === "1" },
+    posted = await odoo(key, M, "algharb_school_announcement_post", {
+      vals: { title: values.title, body: values.body, audience, level_ids: audience === "level" ? targets : [],
+        class_ids: audience === "class" ? targets : [], email: values.email === "1", files_to_come: withFiles },
       link_base: await requestBaseUrl() }, lang);
   } catch (e) {
     return { error: message(e), values };
   }
-  redirect(backTo(form, lang, "/school/messages", "announcement"));
+  const next = backTo(form, lang, "/school/messages", "announcement");
+  // The browser sends the chosen files next (one request each), asks for the email, then goes on to `next`.
+  if (withFiles) return { entry: posted.announcement.id, next, values };
+  redirect(next);
 }
 
 export async function deleteAnnouncement(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {

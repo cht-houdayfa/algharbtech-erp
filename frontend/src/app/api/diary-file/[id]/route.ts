@@ -1,8 +1,5 @@
 import { asUser, langOf } from "../common";
-
-type FileData = { name: string; mimetype: string; data: string };
-// Opened in the browser (a phone shows them at once); anything else is downloaded.
-const INLINE = new Set(["application/pdf", "image/jpeg", "image/png", "image/webp"]);
+import { fileResponse, type FileData } from "../file-response";
 
 /** Opens a diary file: staff and the class's teachers, or with ?student= a parent of that pupil. */
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -18,17 +15,5 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     if (r.status === 401) return Response.redirect(new URL(`/${lang}/login`, request.url), 303);
     return new Response("Not found", { status: 404 });
   }
-  const { name, mimetype, data } = r.data;
-  const type = mimetype || "application/octet-stream";
-  const disposition = INLINE.has(type) ? "inline" : "attachment";
-  return new Response(Buffer.from(data, "base64"), {
-    headers: {
-      "Content-Type": type,
-      "Content-Disposition": `${disposition}; filename*=UTF-8''${encodeURIComponent(name)}`,
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-      // A PDF needs the browser's own viewer, which a sandbox would block; everything else runs nothing.
-      ...(type === "application/pdf" ? {} : { "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox" }),
-    },
-  });
+  return fileResponse(r.data);
 }

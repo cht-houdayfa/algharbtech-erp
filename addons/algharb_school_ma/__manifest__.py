@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.26.0",
+    "version": "19.0.0.28.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -69,6 +69,7 @@ back, or bounced (the payment is cancelled, the bank's fee billed, a replacement
         "views/services_views.xml",
         "data/observation_purge_cron.xml",
         "data/health_purge_cron.xml",
+        "data/announcement_cron.xml",
         "report/school_contract.xml",
         "data/cheque_sequence.xml",
         "report/school_cheque_deposit.xml",

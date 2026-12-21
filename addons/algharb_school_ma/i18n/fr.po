@@ -7147,3 +7147,50 @@ msgstr "par mois"
 #: code:addons/algharb_school_ma/models/contract.py:0
 msgid "per month, %s months"
 msgstr "par mois, %s mois"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/announcement_files.py:0
+msgid "At most %s files per announcement."
+msgstr "%s fichiers au plus par annonce."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_api.py:0
+msgid "Attached files, to open in the parents' area: %s"
+msgstr "Fichiers joints, à ouvrir dans l'espace parents : %s"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_api.py:0
+msgid "Choose classes of the same school year."
+msgstr "Choisissez des classes de la même année scolaire."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__email_link_base
+msgid "Email Link Base"
+msgstr "Lien de l'e-mail"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__email_pending
+msgid "Email Pending"
+msgstr "E-mail en attente"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/diary_api.py:0
+msgid "Only its author or the director can change this announcement."
+msgstr "Seul son auteur ou le directeur peut modifier cette annonce."
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_health_purge_ir_actions_server
+msgid "School: delete health records a year after the pupil left"
+msgstr ""
+"École : supprimer les dossiers de santé un an après le départ de l'élève"
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_announcement_emails_ir_actions_server
+msgid "School: email the announcements whose files never all arrived"
+msgstr ""
+"École : envoyer par e-mail les annonces dont les fichiers ne sont pas tous "
+"arrivés"

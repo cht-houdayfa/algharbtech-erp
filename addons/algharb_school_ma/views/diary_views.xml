@@ -56,8 +56,8 @@
                 <field name="create_date" string="Posted" widget="date"/>
                 <field name="title"/>
                 <field name="audience"/>
-                <field name="level_id" optional="show"/>
-                <field name="class_id" optional="show"/>
+                <field name="level_ids" widget="many2many_tags" optional="show"/>
+                <field name="class_ids" widget="many2many_tags" optional="show"/>
                 <field name="author_id"/>
                 <field name="emailed"/>
             </list>
@@ -73,8 +73,8 @@
                         <field name="title"/>
                         <field name="audience"/>
                         <field name="year_id"/>
-                        <field name="level_id" invisible="audience != 'level'"/>
-                        <field name="class_id" invisible="audience != 'class'"/>
+                        <field name="level_ids" widget="many2many_tags" invisible="audience != 'level'"/>
+                        <field name="class_ids" widget="many2many_tags" invisible="audience != 'class'"/>
                         <field name="author_id"/>
                         <field name="emailed"/>
                     </group>
