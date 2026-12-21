@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 03:45+0000\n"
-"PO-Revision-Date: 2026-12-21 03:45+0000\n"
+"POT-Creation-Date: 2026-12-21 08:18+0000\n"
+"PO-Revision-Date: 2026-12-21 08:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -220,6 +220,12 @@ msgstr ""
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_cheques.py:0
+msgid "Cheque returned unpaid"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_services.py:0
 msgid "Choose the day."
 msgstr ""
@@ -304,6 +310,7 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_calendar__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__display_name
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cheque__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_contract__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__display_name
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_doc_request__display_name
@@ -340,6 +347,11 @@ msgid "Family"
 msgstr ""
 
 #. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_cheque
+msgid "Family Cheque"
+msgstr ""
+
+#. module: algharb_school_portal_ma
 #: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_message
 msgid "Family Message"
 msgstr ""
@@ -364,6 +376,7 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_calendar__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__id
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cheque__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_contract__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_cover__id
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_doc_request__id
@@ -807,4 +820,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "You cover %(subject)s with %(cls)s on %(date)s at %(time)s."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_cheques.py:0
+msgid ""
+"Your cheque %(bank)s no. %(number)s was returned unpaid by the bank. Please "
+"contact the school to replace it."
 msgstr ""

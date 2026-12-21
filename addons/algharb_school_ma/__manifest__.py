@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.25.0",
+    "version": "19.0.0.26.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -43,6 +43,11 @@ School-family contract (standard contract of 2023, framework bill 59.21 art. 50)
 year (fixed once the year starts, increases with their reason announced before re-enrolment), the school's clauses in
 each language, one contract per pupil and year with that pupil's fees, signed online by the guardian or recorded as
 signed on paper, with a SHA-256 fingerprint; pupils' document requests issued within 72 hours.
+
+Payment plans: a family pays each month, each term or the whole year in advance (with the school's discount on the
+tuition), billed at the start of each period. Cheques received from families, post-dated or not, kept in a portfolio
+until the date written on them, deposited at the bank on a printable deposit slip (which records the payments), given
+back, or bounced (the payment is cancelled, the bank's fee billed, a replacement cheque followed).
 """,
     "category": "Education",
     "author": "algharbtech.ma",
@@ -65,6 +70,8 @@ signed on paper, with a SHA-256 fingerprint; pupils' document requests issued wi
         "data/observation_purge_cron.xml",
         "data/health_purge_cron.xml",
         "report/school_contract.xml",
+        "data/cheque_sequence.xml",
+        "report/school_cheque_deposit.xml",
     ],
     "installable": True,
 }

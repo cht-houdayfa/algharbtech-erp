@@ -12,6 +12,8 @@ import { getFamily } from "@/lib/school";
 import { paymentTone } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, RemindedNote, str, type Search } from "../../common";
+import { ChequeBadge } from "../../cheques/common";
+import { PlanForm } from "../../cheques/forms";
 import { PayForm } from "../pay-form";
 import { ParentAccess } from "../parent-access";
 import { RemindForm } from "../remind-form";
@@ -131,6 +133,46 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
           <Card className="h-fit">
             <h2 className="mb-3 font-semibold">{t.pay.title}</h2>
             <PayForm t={t} locale={locale} family={f.id} balance={f.balance} journals={f.journals} />
+          </Card>
+          {f.plan && f.plan_settings && (
+            <Card className="h-fit">
+              <h2 className="mb-1 font-semibold">{t.plans.familyTitle} · <bdi>{f.plan.year.name}</bdi></h2>
+              <p className="mb-3 text-xs text-ink-500">{t.plans.familyHelp}</p>
+              <PlanForm t={t} locale={locale} partner={f.id} year={f.plan.year.id} frequency={f.plan.frequency} note={f.plan.note}
+                settings={f.plan_settings} back={`/${locale}/school/families/${f.id}`} />
+              {f.plan.frequency !== "monthly" && (
+                <ul className="mt-4 divide-y divide-sand-100 text-sm">
+                  {f.plan.schedule.map((p) => {
+                    const inv = p.invoices[0];
+                    return (
+                      <li key={p.start} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                        <span><bdi>{formatDate(p.start, locale)}</bdi> – <bdi>{formatDate(p.end, locale)}</bdi>
+                          <span className="block text-xs text-ink-500">{t.plans.dueBy.replace("{date}", formatDate(p.due, locale))}</span></span>
+                        {inv ? <Badge tone={paymentTone(inv.payment_state)}>{t.paymentStates[inv.payment_state as keyof typeof t.paymentStates] ?? inv.payment_state}</Badge>
+                          : <Badge tone="neutral">{t.plans.notBilled}</Badge>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </Card>
+          )}
+          <Card className="h-fit">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h2 className="font-semibold">{t.cheques.title}</h2>
+              <Link href={`/${locale}/school/cheques/new?family=${f.id}`} className="text-sm font-semibold text-brand-700 hover:underline">{t.cheques.add}</Link>
+            </div>
+            {(f.cheques ?? []).length === 0 ? <p className="text-sm text-ink-500">{t.cheques.noneFamily}</p> : (
+              <ul className="divide-y divide-sand-100 text-sm">
+                {f.cheques!.map((c) => (
+                  <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span><Link href={`/${locale}/school/cheques/${c.id}`} className="font-medium hover:underline">{c.bank} <bdi dir="ltr">{c.number}</bdi></Link>
+                      <span className="block text-xs text-ink-500"><bdi>{formatDate(c.due_date, locale)}</bdi> · {money(c.amount)}</span></span>
+                    <ChequeBadge dict={dict} cheque={c} />
+                  </li>
+                ))}
+              </ul>
+            )}
           </Card>
           <Card className="h-fit">
             <h2 className="mb-1 font-semibold">{t.remind.title}</h2>

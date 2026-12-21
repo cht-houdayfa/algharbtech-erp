@@ -41,3 +41,5 @@ from . import health
 from . import health_api
 from . import contract
 from . import contract_api
+from . import instalment
+from . import instalment_api

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_school_cheque_deposit" model="ir.sequence">
+        <field name="name">Cheque deposit slips</field>
+        <field name="code">algharb.school.cheque.deposit</field>
+        <field name="prefix">REM/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

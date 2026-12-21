@@ -365,13 +365,15 @@ class AlgharbStudent(models.Model):
         else:
             error = None
         for guardian, lines in sorted(plan.items(), key=lambda kv: kv[0].name or ""):
-            lines = sorted(lines, key=lambda l: (l["student"].enrolment_date, l["student"].id, KIND_ORDER[l["kind"]]))
+            lines = sorted(lines, key=lambda l: (l["student"].enrolment_date, l["student"].id, l.get("month", month),
+                                                 KIND_ORDER[l["kind"]]))
             families.append({
                 "guardian_id": guardian.id, "guardian_name": guardian.name,
                 "total": round(sum(l["net"] for l in lines), 2),
                 "lines": [{"student": l["student"].name, "class_name": l["student"].class_id.name, "kind": l["kind"],
                            "kind_label": kinds[l["kind"]], "amount": l["amount"], "discount": l["discount"],
-                           "net": l["net"], "vat": l["vat"], "meals": l.get("quantity") or 0} for l in lines],
+                           "net": l["net"], "vat": l["vat"], "meals": l.get("quantity") or 0,
+                           "month": _ds(l.get("month", month))} for l in lines],
             })
         billed = Charge.search([("company_id", "=", self.env.company.id), ("month", "=", month),
                                 ("move_id", "!=", False), ("move_id.state", "!=", "cancel")]).move_id
@@ -449,6 +451,39 @@ class AlgharbStudent(models.Model):
         }
 
     @api.model
+    def _algharb_receive(self, guardian, amount, journal, pay_date, label, invoices=None):
+        """Records ``amount`` received from a family: its oldest open invoices are settled first (one payment per
+        invoice, each with its receipt); what is left stays as the family's credit, applied to the next invoices."""
+        company = self.env.company
+        currency = company.currency_id
+        if invoices is None:
+            invoices = self.env["account.move"].search([
+                ("company_id", "=", company.id), ("partner_id", "=", guardian.id), ("move_type", "=", "out_invoice"),
+                ("state", "=", "posted"), ("payment_state", "in", ("not_paid", "partial")), ("amount_residual", ">", 0),
+            ], order="invoice_date_due, invoice_date, id")
+        left, payments = currency.round(amount), self.env["account.payment"]
+        for invoice in invoices:
+            if currency.is_zero(left) or left < 0:
+                break
+            part = min(left, invoice.amount_residual)
+            wizard = self.env["account.payment.register"].with_context(
+                active_model="account.move", active_ids=invoice.ids).create({
+                    "amount": part, "payment_date": pay_date, "journal_id": journal.id,
+                    "communication": f"{label} {invoice.name}".strip(), "payment_difference_handling": "open",
+                })
+            payments |= wizard._create_payments()
+            left = currency.round(left - part)
+        if currency.compare_amounts(left, 0) > 0:
+            advance = self.env["account.payment"].create({
+                "payment_type": "inbound", "partner_type": "customer", "partner_id": guardian.id,
+                "amount": left, "date": pay_date, "journal_id": journal.id, "company_id": company.id,
+                "memo": label,
+            })
+            advance.action_post()
+            payments |= advance
+        return payments
+
+    @api.model
     def algharb_school_pay(self, partner_id, amount, method="cash", journal_id=None, date=None, reference=None):
         """Records what a family paid, settling its oldest open invoices first (one payment per invoice, each
         with its receipt). Returns the payments."""
@@ -482,20 +517,8 @@ class AlgharbStudent(models.Model):
             raise UserError(self.env._("The amount is more than what the family owes (%s).", currency.format(open_total)))
         labels = {"cash": self.env._("Cash"), "cheque": self.env._("Cheque"), "transfer": self.env._("Transfer")}
         reference = (reference or "").strip()
-        left, payments = amount, self.env["account.payment"]
-        for invoice in invoices:
-            if currency.is_zero(left):
-                break
-            part = min(left, invoice.amount_residual)
-            memo = " ".join(x for x in (labels[method], reference, invoice.name) if x)
-            wizard = self.env["account.payment.register"].with_context(
-                active_model="account.move", active_ids=invoice.ids).create({
-                    "amount": part, "payment_date": pay_date, "journal_id": journal.id, "communication": memo,
-                    "payment_difference_handling": "open",
-                })
-            result = wizard._create_payments()
-            payments |= result
-            left = currency.round(left - part)
+        payments = self._algharb_receive(guardian, amount, journal, pay_date,
+                                         " ".join(x for x in (labels[method], reference) if x), invoices)
         return {"payments": [{"id": p.id, "name": p.name, "amount": p.amount} for p in payments],
                 "balance": round(self._algharb_balances(guardian)[0].get(guardian.id, 0.0), 2)}
 
