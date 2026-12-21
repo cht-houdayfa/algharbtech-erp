@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
+import type { Announcement, ChequeState, FamilyPlan, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -41,6 +41,8 @@ export type ParentAccount = {
   name: string; school: string; currency: string; balance: number; overdue: number; card: boolean;
   invoices: ParentInvoice[];
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string }[];
+  plan?: FamilyPlan;
+  cheques?: { id: number; bank: string; number: string; amount: number; due_date: string; state: ChequeState; open_bounce: boolean; deposited_on: string | null }[];
 };
 export type CardForm = { url: string; fields: Record<string, string> };
 export type CardStatus = { invoice: string; state: "" | "pending" | "done" | "declined" | "failed"; residual: number; paid: boolean; error: string };

@@ -482,6 +482,31 @@ class TestParentsDiaryMessages(TransactionCase):
         S.algharb_school_doc_set(docs["requests"][0]["id"], "done")
         self.assertEqual(S.algharb_school_docs()["open"], 2)
 
+    def test_plan_and_cheques_for_the_family(self):
+        from datetime import date
+        from unittest.mock import patch
+        S, P = self.Student, self.P
+        child = S.browse(self.child["id"])
+        year = child.class_id.year_id
+        S.algharb_school_family_plan_save(child.guardian_id.id, year.id, "yearly")
+        month = str(max(year.date_start, date.today().replace(day=1)))
+        S.algharb_school_bill(month, month)
+        bank = self.env["account.journal"].search([("company_id", "=", self.env.company.id), ("type", "=", "bank")], limit=1)
+        res = S.algharb_school_cheque_save({"partner_id": child.guardian_id.id, "bank": "CIH Bank", "number": "777",
+                                            "amount": 100, "due_date": str(date.today())})
+        S.algharb_school_cheque_deposit(res["ids"], bank.id)
+        with patch.object(type(self.env["algharb.school.cheque"]), "_algharb_notify_bounce",
+                          autospec=True, side_effect=lambda rec: True) as notify:
+            S.algharb_school_cheque_action(res["ids"][0], "bounce", {"reason": "Sans provision"})
+            self.assertEqual(notify.call_count, 1)
+        account = P.algharb_parent_account()
+        self.assertEqual(account["plan"]["frequency"], "yearly")
+        self.assertEqual(len(account["plan"]["schedule"]), 1)
+        self.assertTrue(account["plan"]["schedule"][0]["invoices"])
+        self.assertEqual([(c["number"], c["state"], c["open_bounce"]) for c in account["cheques"]], [("777", "bounced", True)])
+        # The family is told by a push (no device here: nothing is sent, nothing fails).
+        self.env["algharb.school.cheque"].browse(res["ids"])._algharb_notify_bounce()
+
     def test_observations_for_the_family(self):
         import json
         from unittest.mock import patch

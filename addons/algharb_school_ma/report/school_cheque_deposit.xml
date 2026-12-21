@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ cheque deposit slip (bordereau de remise) -->
+    <record id="action_report_school_cheque_deposit" model="ir.actions.report">
+        <field name="name">Cheque Deposit Slip</field>
+        <field name="model">algharb.school.cheque.deposit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_ma.report_school_cheque_deposit</field>
+        <field name="report_file">algharb_school_ma.report_school_cheque_deposit</field>
+        <field name="print_report_name">'Deposit - %s' % object.name</field>
+    </record>
+
+    <template id="report_school_cheque_deposit_document">
+        <t t-call="web.external_layout">
+            <t t-set="rtl" t-value="(lang or '').startswith('ar')"/>
+            <div class="page" t-att-dir="'rtl' if rtl else 'ltr'">
+                <h2 class="text-center mt-2 mb-1">Cheque Deposit Slip</h2>
+                <p class="text-center mb-4"><span dir="ltr" t-field="o.name"/> · <span dir="ltr" t-field="o.date"/></p>
+                <table class="table table-sm table-borderless mb-3" style="width: auto;">
+                    <tr><td class="px-3"><strong>Account holder</strong></td><td t-out="o.company_id.name"/></tr>
+                    <tr><td class="px-3"><strong>Bank</strong></td><td t-out="o.journal_id.name"/></tr>
+                    <tr t-if="o.journal_id.bank_acc_number"><td class="px-3"><strong>Account</strong></td><td><span dir="ltr" t-out="o.journal_id.bank_acc_number"/></td></tr>
+                </table>
+                <table class="table table-sm">
+                    <thead><tr><th>#</th><th>Drawn on</th><th>Cheque number</th><th>Drawer</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="o.cheque_ids.sorted(lambda c: (c.bank.lower(), c.number))" t-as="c">
+                            <td t-out="c_index + 1"/>
+                            <td t-out="c.bank"/>
+                            <td><span dir="ltr" t-out="c.number"/></td>
+                            <td t-out="c.drawer or c.guardian_id.name"/>
+                            <td class="text-end"><span dir="ltr" t-field="c.amount"/></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><th colspan="4">Total (<t t-out="o.count"/> cheques)</th><th class="text-end"><span dir="ltr" t-field="o.total"/></th></tr>
+                    </tfoot>
+                </table>
+                <div class="row mt-5">
+                    <div class="col-6"><strong>Depositor</strong><div t-out="o.deposited_by.name"/></div>
+                    <div class="col-6"><strong>Bank stamp</strong></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_school_cheque_deposit">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="algharb_school_ma.report_school_cheque_deposit_document" t-lang="lang or o.env.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

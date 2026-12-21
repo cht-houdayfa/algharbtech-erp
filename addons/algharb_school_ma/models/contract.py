@@ -237,6 +237,12 @@ class AlgharbStudent(models.Model):
         if company.algharb_school_sibling_discount:
             reductions.append(env._("From the second child of the family: %s%% off the tuition",
                                     round(company.algharb_school_sibling_discount, 2)))
+        frequency = self.env["algharb.school.pay.plan"].sudo()._algharb_frequency(self.guardian_id, year)
+        if frequency != "monthly":
+            pct = company._algharb_plan_discount(frequency)
+            plan = env._("Fees paid each term in advance") if frequency == "quarterly" \
+                else env._("Fees paid for the whole year in advance")
+            reductions.append(env._("%(plan)s: %(pct)s%% off the tuition", plan=plan, pct=round(pct, 2)) if pct else plan)
         insurance = company.with_context(lang=lang).algharb_school_insurance_note or ""
         return {
             "school": company.name, "school_address": ", ".join(p for p in (company.street, company.city) if p),

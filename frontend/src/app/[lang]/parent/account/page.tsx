@@ -88,6 +88,42 @@ async function Account({ dict, locale, searchParams }: { dict: Dictionary; local
           </div>
         )}
       </Card>
+      {(a.plan?.frequency ?? "monthly") !== "monthly" && a.plan && (
+        <Card className="mb-6">
+          <h2 className="mb-1 font-semibold">{s.plans.frequencies[a.plan.frequency]} · <bdi>{a.plan.year.name}</bdi></h2>
+          <p className="mb-3 text-xs text-ink-500">{a.plan.discount ? t.planDiscount.replace("{n}", String(a.plan.discount)) : t.planHelp}</p>
+          <ul className="divide-y divide-sand-100 text-sm">
+            {a.plan.schedule.map((p) => {
+              const inv = p.invoices[0];
+              return (
+                <li key={p.start} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <span><bdi>{formatDate(p.start, locale)}</bdi> – <bdi>{formatDate(p.end, locale)}</bdi>
+                    <span className="block text-xs text-ink-500">{s.plans.dueBy.replace("{date}", formatDate(p.due, locale))}</span></span>
+                  {inv ? <span className="flex items-center gap-2"><span className="tabular-nums">{money(inv.total)}</span>
+                    <Badge tone={paymentTone(inv.payment_state)}>{s.paymentStates[inv.payment_state as keyof typeof s.paymentStates] ?? inv.payment_state}</Badge></span>
+                    : <Badge tone="neutral">{s.plans.notBilled}</Badge>}
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      )}
+      {(a.cheques?.length ?? 0) > 0 && (
+        <Card className="mb-6">
+          <h2 className="mb-3 font-semibold">{t.chequesTitle}</h2>
+          <ul className="divide-y divide-sand-100 text-sm">
+            {a.cheques!.map((c) => (
+              <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span>{c.bank} <bdi dir="ltr">{c.number}</bdi>
+                  <span className="block text-xs text-ink-500">{s.cheques.dated.replace("{date}", formatDate(c.due_date, locale))}</span></span>
+                <span className="flex items-center gap-2"><span className="tabular-nums">{money(c.amount)}</span>
+                  <Badge tone={c.open_bounce ? "danger" : c.state === "deposited" ? "success" : "neutral"}>{c.open_bounce ? t.chequeBounced : s.cheques.states[c.state]}</Badge></span>
+              </li>
+            ))}
+          </ul>
+          {a.cheques!.some((c) => c.open_bounce) && <p className="mt-3 rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{t.chequeBouncedHelp}</p>}
+        </Card>
+      )}
       <Card>
         <h2 className="mb-3 font-semibold">{s.families.payments}</h2>
         {a.payments.length === 0 ? <p className="text-sm text-ink-500">{s.families.noPayments}</p> : (

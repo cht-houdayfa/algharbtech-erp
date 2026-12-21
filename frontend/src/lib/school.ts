@@ -51,7 +51,7 @@ export type StudentDetail = Student & {
 };
 
 export type FeeKind = "registration" | "tuition" | "transport" | "canteen";
-export type BillingLine = { student: string; class_name: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number; vat: VatChoice; meals?: number };
+export type BillingLine = { student: string; class_name: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number; vat: VatChoice; meals?: number; month?: string };
 export type BilledInvoice = { id: number; name: string; partner_id: number; partner: string; total: number; residual: number; payment_state: string; date: string };
 export type Billing = {
   month: string; error: string | null; total: number; currency: string; invoices: BilledInvoice[];
@@ -64,7 +64,7 @@ export type Family = {
   invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number; residual: number; payment_state: string }[];
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string }[];
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
-  parent?: ParentAccess;
+  parent?: ParentAccess; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[];
 };
 
 const M = "algharb.student";
@@ -291,6 +291,7 @@ export type Dashboard = {
   absentees?: { id: number; name: string; class_name: string; absent: number; unjustified: number; late: number }[];
   contracts?: { signed: number; sent: number; missing: number; year: string };
   documents?: { open: number; overdue: number };
+  cheques?: ChequeCounts;
   day_off?: string | false; upcoming?: CalendarEntry[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
@@ -446,3 +447,46 @@ export const getSchoolFees = (locale: Locale, key: string, yearId?: number) =>
   odoo<SchoolFees>(key, M, "algharb_school_fees", { year_id: yearId || false }, locale);
 export const getSchoolDocs = (locale: Locale, key: string, status = "open") =>
   odoo<SchoolDocs>(key, M, "algharb_school_docs", { status }, locale);
+
+// ------------------------------------------------------------------ payment plans and cheques
+export type PlanFrequency = "monthly" | "quarterly" | "yearly";
+export type PlanInvoice = { id: number; name: string; total: number; residual: number; payment_state: string };
+export type PlanPeriod = { start: string; end: string; due: string; invoices: PlanInvoice[] };
+export type FamilyPlan = { year: Named; frequency: PlanFrequency; note: string; discount: number; schedule: PlanPeriod[] };
+export type PlanSettings = { quarter_discount: number; year_discount: number; bounce_fee: number };
+export type FamilyPlanDetail = FamilyPlan & { years: Named[]; settings: PlanSettings; currency: string };
+export type SchoolPlans = {
+  year: Named; years: Named[]; settings: PlanSettings; manager: boolean;
+  plans: { guardian_id: number; guardian: string; frequency: PlanFrequency; note: string }[];
+};
+export type ChequeState = "portfolio" | "deposited" | "bounced" | "returned" | "cancelled";
+export type ChequeFilter = "due" | "portfolio" | "deposited" | "bounced" | "all";
+export type Cheque = {
+  id: number; guardian_id: number; guardian: string; bank: string; number: string; drawer: string; amount: number;
+  due_date: string; received_on: string | null; note: string; state: ChequeState;
+  deposit: { id: number; name: string; date: string } | null; bounced_on: string | null; bounce_reason: string;
+  open_bounce: boolean; settled_on: string | null; settled_note: string;
+};
+export type ChequeCounts = {
+  portfolio: number; portfolio_amount: number; due: number; due_amount: number; week: number; week_amount: number;
+  bounced: number; bounced_amount: number;
+};
+export type SchoolCheques = { status: ChequeFilter; today: string; counts: ChequeCounts; cheques: Cheque[]; journals: Named[]; currency: string };
+export type ChequeDetail = Cheque & {
+  recorded_by: string; payments: { id: number; name: string; amount: number; state: string; invoices: string[] }[];
+  fee_invoice: { id: number; name: string; total: number; residual: number } | null;
+  replaces: Cheque | null; replaced_by: Cheque[]; bounce_fee: number; manager: boolean; currency: string;
+};
+export type DepositRow = { id: number; name: string; date: string; bank: string; count: number; total: number };
+export type DepositDetail = DepositRow & { account: string; deposited_by: string; cheques: Cheque[]; currency: string };
+
+export const getSchoolCheques = (locale: Locale, key: string, status: ChequeFilter, partnerId?: number | null, search?: string) =>
+  odoo<SchoolCheques>(key, M, "algharb_school_cheques", { status, partner_id: partnerId || false, search: search || false }, locale);
+export const getSchoolCheque = (locale: Locale, key: string, id: number) => odoo<ChequeDetail>(key, M, "algharb_school_cheque", { cheque_id: id }, locale);
+export const getSchoolDeposits = (locale: Locale, key: string) =>
+  odoo<{ deposits: DepositRow[]; currency: string }>(key, M, "algharb_school_deposits", {}, locale);
+export const getSchoolDeposit = (locale: Locale, key: string, id: number) => odoo<DepositDetail>(key, M, "algharb_school_deposit", { deposit_id: id }, locale);
+export const getFamilyPlan = (locale: Locale, key: string, partnerId: number, yearId?: number) =>
+  odoo<FamilyPlanDetail>(key, M, "algharb_school_family_plan", { partner_id: partnerId, year_id: yearId || false }, locale);
+export const getSchoolPlans = (locale: Locale, key: string, yearId?: number) =>
+  odoo<SchoolPlans>(key, M, "algharb_school_plans", { year_id: yearId || false }, locale);
