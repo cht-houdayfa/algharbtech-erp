@@ -204,7 +204,8 @@ export type Diary = {
   entries: DiaryEntry[]; homework: DiaryEntry[]; slots: { weekday: Weekday; subject_id: number; start: number }[];
 };
 export type Announcement = { id: number; title: string; body: string; audience: "school" | "level" | "class"; target: string;
-  date: string | null; author: string; emailed: number; mine: boolean };
+  class_ids?: number[]; level_ids?: number[]; date: string | null; author: string; emailed: number; email_pending?: boolean;
+  mine: boolean; files?: DiaryFile[] };
 export type Announcements = { announcements: Announcement[]; classes: Named[]; levels: Named[]; year: Year | null; whole_school: boolean };
 export type FamilyMessage = { id: number; author: "family" | "school"; author_name: string; body: string; date: string | null; student_name: string; read: boolean };
 export type Inbox = { threads: { partner_id: number; name: string; last: string; last_author: "family" | "school"; date: string; unread: number }[]; unread: number };

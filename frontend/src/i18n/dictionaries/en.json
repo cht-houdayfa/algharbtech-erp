@@ -3780,7 +3780,7 @@
     },
     "messages": {
       "title": "Communication with families",
-      "intro": "Notices for the school, a level or a class, and conversations with each family. Shown in the parents' area and emailed in the family's language.",
+      "intro": "Notices for the whole school, some levels or some classes (with their files), and conversations with each family. Shown in the parents' area and emailed in the family's language.",
       "inbox": "Families' messages",
       "unread": "{n} unread",
       "searchFamily": "Search a family",
@@ -3795,7 +3795,9 @@
       "audiences": {
         "school": "Whole school",
         "level": "Level",
-        "class": "Class"
+        "class": "Class",
+        "levels": "Levels",
+        "classes": "Classes"
       },
       "subject": "Title",
       "body": "Text",
@@ -3814,7 +3816,13 @@
       "send": "Send",
       "backToInbox": "← All messages",
       "familyFile": "Family file",
-      "office": "The office"
+      "office": "The office",
+      "chooseLevels": "Levels",
+      "chooseClasses": "Classes",
+      "severalHelp": "Tick one or several: each family gets the notice once.",
+      "tooManyFiles": "{n} files at most per notice",
+      "emailPending": "email sent once its files are in",
+      "attachments": "Attached files"
     },
     "dashboard": {
       "title": "Director's dashboard",

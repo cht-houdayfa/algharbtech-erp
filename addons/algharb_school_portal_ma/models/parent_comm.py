@@ -1,3 +1,4 @@
+import base64
 from datetime import timedelta
 
 from markupsafe import Markup
@@ -19,18 +20,30 @@ class AlgharbSchoolParent(models.AbstractModel):
     _inherit = "algharb.school.parent"
 
     @api.model
-    def _algharb_notices(self, children, company, limit=50):
+    def _algharb_notice_records(self, children, company, limit=50):
+        """The school's notices for a family: to the whole school (of its children's year), to one of its children's
+        classes, or to the level of one of them in its own year."""
         classes = children.filtered(lambda c: c.state == "enrolled").class_id
         domain = [("company_id", "=", company.id), "|", "|",
                   "&", ("audience", "=", "school"), "|", ("year_id", "in", classes.year_id.ids), ("year_id", "=", False),
-                  "&", ("audience", "=", "class"), ("class_id", "in", classes.ids),
-                  "&", ("audience", "=", "level"), ("level_id", "in", classes.level_id.ids)]
+                  "&", ("audience", "=", "class"), ("class_ids", "in", classes.ids),
+                  "&", ("audience", "=", "level"), ("level_ids", "in", classes.level_id.ids)]
         notices = self.env["algharb.school.announcement"].sudo().search(domain, limit=limit * 2)
-        # A level notice is for the level's classes of its own year.
-        notices = notices.filtered(lambda n: n.audience != "level" or (n.level_id, n.year_id) in
-                                   {(c.level_id, c.year_id) for c in classes})[:limit]
+        return notices._algharb_for_classes(classes)[:limit]
+
+    @api.model
+    def _algharb_notices(self, children, company, limit=50):
         Student = self.env["algharb.student"].sudo()
-        return [Student._algharb_announcement_row(n) for n in notices]
+        return [Student._algharb_announcement_row(n) for n in self._algharb_notice_records(children, company, limit)]
+
+    @api.model
+    def algharb_parent_announcement_download(self, file_id):
+        """A file of a notice that reaches the family."""
+        guardian, children, company = self._algharb_parent()
+        att, notice = self.env["algharb.student"].sudo().with_company(company)._algharb_announcement_file(file_id)
+        if not notice._algharb_for_classes(children.filtered(lambda c: c.state == "enrolled").class_id):
+            raise UserError(self.env._("This file no longer exists."))
+        return {"name": att.name, "mimetype": att.mimetype, "data": base64.b64encode(att.raw or b"").decode()}
 
     @api.model
     def algharb_parent_home(self):

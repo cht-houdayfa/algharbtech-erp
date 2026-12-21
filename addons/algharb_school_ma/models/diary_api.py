@@ -134,11 +134,11 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def _algharb_announcement_row(self, notice):
-        target = {"school": "", "level": notice.level_id.name or "", "class": notice.class_id.name or ""}[notice.audience]
         return {"id": notice.id, "title": notice.title, "body": notice.body, "audience": notice.audience,
-                "target": target, "date": fields.Datetime.to_string(notice.create_date) if notice.create_date else None,
+                "target": notice._algharb_targets(), "class_ids": notice.class_ids.ids, "level_ids": notice.level_ids.ids,
+                "date": fields.Datetime.to_string(notice.create_date) if notice.create_date else None,
                 "author": notice.teacher_id.name or notice.author_id.name or "", "emailed": notice.emailed,
-                "mine": notice.author_id == self.env.user}
+                "email_pending": notice.email_pending, "mine": notice.author_id == self.env.user}
 
     @api.model
     def algharb_school_announcements(self):
@@ -164,9 +164,28 @@ class AlgharbStudent(models.Model):
         }
 
     @api.model
+    def _algharb_ids(self, vals, many, one):
+        """Record ids sent as a list (`many`) or, from older callers, a single id (`one`)."""
+        raw = vals.get(many)
+        if raw is None or raw is False:
+            raw = [vals.get(one)] if vals.get(one) else []
+        if not isinstance(raw, (list, tuple)):
+            raw = [raw]
+        ids = []
+        for value in raw:
+            try:
+                value = int(value)
+            except (TypeError, ValueError):
+                continue
+            if value > 0 and value not in ids:
+                ids.append(value)
+        return ids[:100]
+
+    @api.model
     def algharb_school_announcement_post(self, vals, link_base=""):
-        """Posts a notice to families (in the parents' area) and, if asked, emails it to the families with an
-        email address. Teachers post to the classes they teach only."""
+        """Posts a notice to families (in the parents' area): the whole school, some levels or some classes, and, if
+        asked, emails it to the families with an email address, once each. Teachers post to the classes they teach
+        only. With `files_to_come`, the email waits for the notice's files (algharb_school_announcement_send)."""
         teacher = self._algharb_staff_or_teacher()
         title, body = _clean(vals.get("title"), 120), _clean(vals.get("body"), 4000)
         if not title or not body:
@@ -178,14 +197,62 @@ class AlgharbStudent(models.Model):
         if teacher and audience != "class":
             raise AccessError(self.env._("Teachers post to the classes they teach."))
         if audience == "class":
-            cls, _t = self._algharb_teaching(vals.get("class_id"))
-            data.update({"class_id": cls.id, "year_id": cls.year_id.id})
+            ids = self._algharb_ids(vals, "class_ids", "class_id")
+            if not ids:
+                raise UserError(self.env._("Choose the class."))
+            classes = self.env["algharb.school.class"].sudo()
+            for class_id in ids:
+                classes |= self._algharb_teaching(class_id)[0]
+            if len(classes.year_id) > 1:
+                raise UserError(self.env._("Choose classes of the same school year."))
+            data.update({"class_ids": [(6, 0, classes.ids)], "year_id": classes.year_id.id})
         elif audience == "level":
-            data["level_id"] = self._algharb_get("algharb.school.level", vals.get("level_id")).id
+            ids = self._algharb_ids(vals, "level_ids", "level_id")
+            if not ids:
+                raise UserError(self.env._("Choose the level."))
+            levels = self.env["algharb.school.level"]
+            for level_id in ids:
+                levels |= self._algharb_get("algharb.school.level", level_id)
+            data["level_ids"] = [(6, 0, levels.ids)]
         notice = self.env["algharb.school.announcement"].sudo().create(data)
         if vals.get("email"):
-            notice.emailed = self._algharb_announcement_email(notice, link_base)
+            if vals.get("files_to_come"):
+                notice.write({"email_pending": True, "email_link_base": link_base or False})
+            else:
+                notice.emailed = self._algharb_announcement_email(notice, link_base)
         return {"announcement": self._algharb_announcement_row(notice)}
+
+    @api.model
+    def algharb_school_announcement_send(self, announcement_id, link_base=""):
+        """Emails a notice held for its files (its author, once its files are sent)."""
+        notice = self._algharb_my_announcement(announcement_id)
+        if notice.email_pending:
+            notice.email_pending = False
+            notice.emailed = self._algharb_announcement_email(notice, link_base or notice.email_link_base or "")
+        return {"announcement": self._algharb_announcement_row(notice)}
+
+    @api.model
+    def _algharb_my_announcement(self, announcement_id, removing=False):
+        """A notice of this company that the user may change: its author, or the director."""
+        notice = self.env["algharb.school.announcement"].sudo().browse(int(announcement_id or 0)).exists()
+        if not notice or notice.company_id != self.env.company:
+            raise UserError(self.env._("This record no longer exists."))
+        self._algharb_staff_or_teacher()
+        if notice.author_id != self.env.user and not self.env.user.has_group(MANAGER):
+            if removing:
+                raise AccessError(self.env._("Only its author or the director can remove this announcement."))
+            raise AccessError(self.env._("Only its author or the director can change this announcement."))
+        return notice
+
+    @api.model
+    def _cron_algharb_announcement_emails(self):
+        """Emails the notices whose files never all arrived (the author left the page): after 15 minutes."""
+        limit = fields.Datetime.now() - timedelta(minutes=15)
+        Notice = self.env["algharb.school.announcement"].sudo()
+        for notice in Notice.search([("email_pending", "=", True), ("create_date", "<", limit)], limit=200):
+            student = self.with_company(notice.company_id).sudo()
+            notice.email_pending = False
+            notice.emailed = student._algharb_announcement_email(notice, notice.email_link_base or "")
 
     @api.model
     def _algharb_family_email(self, guardian, subject, lines, link_base="", path="", link_label=None, body_text=None):
@@ -214,24 +281,25 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def _algharb_announcement_email(self, notice, link_base=""):
+        """Emails a notice once to each family it reaches; its files are named, to be opened in the parents' area
+        (never attached: a family's mailbox is no place for a class's documents)."""
         sent = 0
+        files = self.env["ir.attachment"].sudo().search(
+            [("res_model", "=", "algharb.school.announcement"), ("res_id", "=", notice.id)], order="id").mapped("name")
         for guardian in notice._algharb_pupils().guardian_id:
+            def lines(env):
+                out = [env._("A new announcement from %(author)s:", author=notice.teacher_id.name or notice.company_id.name)]
+                if files:
+                    out.append(env._("Attached files, to open in the parents' area: %s", ", ".join(files)))
+                return out
             sent += bool(self._algharb_family_email(
                 guardian, lambda env: env._("%(school)s: %(title)s", school=notice.company_id.name, title=notice.title),
-                lambda env: [env._("A new announcement from %(author)s:", author=notice.teacher_id.name
-                                   or notice.company_id.name)],
-                link_base, "/messages", body_text=Markup("<strong>%s</strong>\n%s") % (notice.title, notice.body)))
+                lines, link_base, "/messages", body_text=Markup("<strong>%s</strong>\n%s") % (notice.title, notice.body)))
         return sent
 
     @api.model
     def algharb_school_announcement_delete(self, announcement_id):
-        notice = self.env["algharb.school.announcement"].sudo().browse(int(announcement_id or 0)).exists()
-        if not notice or notice.company_id != self.env.company:
-            raise UserError(self.env._("This record no longer exists."))
-        self._algharb_staff_or_teacher()
-        if notice.author_id != self.env.user and not self.env.user.has_group(MANAGER):
-            raise AccessError(self.env._("Only its author or the director can remove this announcement."))
-        notice.unlink()
+        self._algharb_my_announcement(announcement_id, removing=True).unlink()
         return True
 
     # ------------------------------------------------------------------ families' messages (office)

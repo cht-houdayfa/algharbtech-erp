@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { announcementFileHref, fileSize } from "@/lib/diary-files";
 import { formatDateTime } from "@/lib/format";
 import type { Announcement, FamilyMessage } from "@/lib/school";
 
 /** The school's notices, newest first; `action` adds a control (e.g. delete) to a notice. */
-export function AnnouncementList({ dict, locale, items, action }: {
-  dict: Dictionary; locale: Locale; items: Announcement[]; action?: (a: Announcement) => ReactNode;
+export function AnnouncementList({ dict, locale, items, action, parent }: {
+  dict: Dictionary; locale: Locale; items: Announcement[]; action?: (a: Announcement) => ReactNode; parent?: boolean;
 }) {
   const k = dict.school.messages;
   if (items.length === 0) return <p className="text-sm text-ink-500">{k.noAnnouncements}</p>;
@@ -23,9 +24,22 @@ export function AnnouncementList({ dict, locale, items, action }: {
           </div>
           <p className="mt-0.5 text-xs text-ink-500">
             {a.author && <>{a.author} · </>}{a.date && <bdi>{formatDateTime(a.date, locale)}</bdi>}
-            {a.emailed > 0 && <> · {k.emailed.replace("{n}", String(a.emailed))}</>}
+            {!parent && a.emailed > 0 && <> · {k.emailed.replace("{n}", String(a.emailed))}</>}
+            {!parent && a.email_pending && <> · {k.emailPending}</>}
           </p>
           <p dir="auto" className="mt-1.5 whitespace-pre-line text-start text-sm">{a.body}</p>
+          {a.files && a.files.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-2" aria-label={k.attachments}>
+              {a.files.map((f) => (
+                <li key={f.id}>
+                  <a href={announcementFileHref(f.id, parent)} target="_blank" rel="noopener"
+                    className="inline-flex max-w-full items-center gap-1 rounded-lg bg-sand-50 px-2.5 py-1 text-sm text-brand-700 ring-1 ring-sand-200 hover:underline">
+                    📎 <bdi className="truncate">{f.name}</bdi> <bdi dir="ltr" className="text-xs text-ink-500">({fileSize(f.size, locale)})</bdi>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           {action?.(a)}
         </li>
       ))}

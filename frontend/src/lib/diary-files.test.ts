@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diaryFileHref, diaryFileProblem } from "./diary-files";
+import { announcementFileHref, diaryFileHref, diaryFileProblem } from "./diary-files";
 
 describe("diary files", () => {
   it("accepts documents and photos up to 10 MB", () => {
@@ -13,5 +13,7 @@ describe("diary files", () => {
   it("links staff and parents to their own download", () => {
     expect(diaryFileHref(7)).toBe("/api/diary-file/7");
     expect(diaryFileHref(7, 12)).toBe("/api/diary-file/7?student=12");
+    expect(announcementFileHref(9)).toBe("/api/announcement-file/9");
+    expect(announcementFileHref(9, true)).toBe("/api/announcement-file/9?parent=1");
   });
 });
