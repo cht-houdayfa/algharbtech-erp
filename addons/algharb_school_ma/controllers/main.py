@@ -79,6 +79,18 @@ class AlgharbSchoolDocuments(http.Controller):
                     f"{contract.student_id.name} - {contract.year_id.name}.pdf", contract.lang or request.env.lang)
 
 
+    @http.route("/algharb/school/cheque-deposit/<int:deposit_id>/pdf", type="http", auth="bearer", methods=["GET"],
+                readonly=False)
+    def cheque_deposit_pdf(self, deposit_id, **kw):
+        _school_user()
+        deposit = request.env["algharb.school.cheque.deposit"].browse(deposit_id).exists()
+        if not deposit:
+            raise request.not_found()
+        deposit.check_access("read")
+        return _pdf("algharb_school_ma.action_report_school_cheque_deposit", deposit.ids,
+                    f"{deposit.name.replace('/', '-')}.pdf", _lang(request.env.lang))
+
+
 class AlgharbSchoolAdmission(http.Controller):
     """The school's public admission form (frontend pages /admission): no login, rate limited by the frontend."""
 

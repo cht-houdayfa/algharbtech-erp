@@ -86,3 +86,8 @@ access_school_contract_template_manager,algharb.school.contract.template manager
 access_school_contract_user,algharb.school.contract user,model_algharb_school_contract,group_school_user,1,1,1,0
 access_school_contract_manager,algharb.school.contract manager,model_algharb_school_contract,group_school_manager,1,1,1,1
 access_school_doc_request_user,algharb.school.doc.request user,model_algharb_school_doc_request,group_school_user,1,1,1,1
+access_school_pay_plan_user,algharb.school.pay.plan user,model_algharb_school_pay_plan,group_school_user,1,1,1,0
+access_school_pay_plan_manager,algharb.school.pay.plan manager,model_algharb_school_pay_plan,group_school_manager,1,1,1,1
+access_school_cheque_user,algharb.school.cheque user,model_algharb_school_cheque,group_school_user,1,1,1,0
+access_school_cheque_manager,algharb.school.cheque manager,model_algharb_school_cheque,group_school_manager,1,1,1,1
+access_school_cheque_deposit_user,algharb.school.cheque.deposit user,model_algharb_school_cheque_deposit,group_school_user,1,1,1,0

@@ -5,7 +5,8 @@ from datetime import date, timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from ..lib.school import combined_discount, month_start, net_amount, sibling_discounts
+from ..lib.instalments import months_to_bill
+from ..lib.school import combined_discount, month_start, net_amount, school_months, sibling_discounts
 
 KINDS = [("registration", "Registration"), ("tuition", "Tuition"), ("transport", "Transport"), ("canteen", "Canteen")]
 KIND_ORDER = {"registration": 0, "tuition": 1, "transport": 2, "canteen": 3}
@@ -63,11 +64,12 @@ class AlgharbSchoolCharge(models.Model):
         return month_start(month)
 
     @api.model
-    def _algharb_billed_keys(self, students, month, year):
+    def _algharb_billed_keys(self, students, months, year):
         """(student, month, kind) already billed on an invoice that is not cancelled; registration per year."""
+        months = months if isinstance(months, (list, tuple)) else [months]
         charges = self.search([
             ("student_id", "in", students.ids), ("move_id", "!=", False), ("move_id.state", "!=", "cancel"),
-            "|", ("month", "=", month), "&", ("kind", "=", "registration"), ("year_id", "=", year.id),
+            "|", ("month", "in", list(months)), "&", ("kind", "=", "registration"), ("year_id", "=", year.id),
         ])
         keys = set()
         for charge in charges:
@@ -89,10 +91,17 @@ class AlgharbSchoolCharge(models.Model):
             ("enrolment_date", "<=", month_end(month)),
             "|", ("state", "=", "enrolled"), ("leave_date", ">=", month),
         ])
-        billed = self._algharb_billed_keys(students, month, year)
         by_guardian = defaultdict(lambda: self.env["algharb.student"])
         for student in students:
             by_guardian[student.guardian_id] |= student
+        # Families paying each term or the whole year are billed the rest of the period at its first bill.
+        year_months = [m for m in school_months(year.date_start, year.date_end)]
+        Plan = self.env["algharb.school.pay.plan"]
+        plans = {p.guardian_id.id: p.frequency for p in Plan.search([
+            ("guardian_id", "in", [g.id for g in by_guardian]), ("year_id", "=", year.id)])}
+        all_months = sorted({m for g in by_guardian for m in months_to_bill(year_months, plans.get(g.id, "monthly"), month)}
+                            | {month})
+        billed = self._algharb_billed_keys(students, all_months, year)
         result = {}
         sibling_pct = company.algharb_school_sibling_discount
         previous = month_start(month - timedelta(days=1))
@@ -107,29 +116,42 @@ class AlgharbSchoolCharge(models.Model):
                 ("student_id", "in", list(meal_counts)), ("kind", "=", "canteen"), ("month", "=", previous),
                 ("move_id", "!=", False), ("move_id.state", "!=", "cancel")])}
         for guardian, children in by_guardian.items():
+            frequency = plans.get(guardian.id, "monthly")
+            months = months_to_bill(year_months, frequency, month)
+            plan_pct = company._algharb_plan_discount(frequency)
             siblings = sibling_discounts(
                 [(c.id, (c.enrolment_date, c.id)) for c in children if c.level_id.tuition], sibling_pct)
             lines = []
             for child in children.sorted(lambda c: (c.enrolment_date, c.id)):
                 level = child.level_id
-                fees = []
                 registration = child._algharb_registration_fee(year)
                 if registration and (child.id, "registration", "registration") not in billed:
-                    fees.append(("registration", registration, 0.0))
+                    lines.append({
+                        "student": child, "kind": "registration", "amount": registration, "discount": 0.0,
+                        "net": float(net_amount(registration, 0)), "vat": company[VAT_FIELD["registration"]],
+                        "month": month,
+                    })
                 tuition = level._algharb_fees(year)["tuition"]
+                fees = []
                 if tuition:
-                    fees.append(("tuition", tuition, float(combined_discount(siblings.get(child.id, 0), child.scholarship))))
+                    fees.append(("tuition", tuition,
+                                 float(combined_discount(siblings.get(child.id, 0), child.scholarship, plan_pct))))
                 if child.transport and child._algharb_transport_fee():
                     fees.append(("transport", child._algharb_transport_fee(), 0.0))
                 if child.canteen and child.canteen_plan == "month" and company.algharb_school_canteen_fee:
                     fees.append(("canteen", company.algharb_school_canteen_fee, 0.0))
-                for kind, amount, discount in fees:
-                    if kind != "registration" and (child.id, month, kind) in billed:
+                for when in months:
+                    if child.enrolment_date and child.enrolment_date > month_end(when):
                         continue
-                    lines.append({
-                        "student": child, "kind": kind, "amount": amount, "discount": discount,
-                        "net": float(net_amount(amount, discount)), "vat": company[VAT_FIELD[kind]],
-                    })
+                    if child.state != "enrolled" and (not child.leave_date or child.leave_date < when):
+                        continue
+                    for kind, amount, discount in fees:
+                        if (child.id, when, kind) in billed:
+                            continue
+                        lines.append({
+                            "student": child, "kind": kind, "amount": amount, "discount": discount,
+                            "net": float(net_amount(amount, discount)), "vat": company[VAT_FIELD[kind]], "month": when,
+                        })
                 # Pupils on the per-meal plan pay the meals they took the month before, once.
                 meals = meal_counts.get(child.id, 0)
                 if meals and (child.id, previous, "canteen") not in billed_meals:
@@ -176,7 +198,7 @@ class AlgharbSchoolCharge(models.Model):
             move = Move.create({
                 "move_type": "out_invoice", "partner_id": guardian.id, "company_id": company.id,
                 "invoice_date": inv_date, "invoice_date_due": due_date,
-                "invoice_origin": Move.env._("School fees %(month)s", month=f"{month.month:02d}/{month.year}"),
+                "invoice_origin": Move.env._("School fees %(month)s", month=self._algharb_period_label(lines, month)),
                 "narration": narration,
                 "invoice_line_ids": [(0, 0, {
                     "name": self._algharb_label(line["kind"], line["student"], line.get("month", month), lang,
@@ -193,5 +215,28 @@ class AlgharbSchoolCharge(models.Model):
                 "discount": line["discount"], "move_id": move.id, "move_line_id": aml.id,
             } for line, aml in zip(lines, invoice_lines)])
             move.action_post()
+            move._algharb_apply_credits()
             moves |= move
         return moves
+
+    @api.model
+    def _algharb_period_label(self, lines, month):
+        months = sorted({line.get("month", month) for line in lines if line["kind"] != "registration"} | {month})
+        first, last = months[0], months[-1]
+        if first == last:
+            return f"{first.month:02d}/{first.year}"
+        return f"{first.month:02d}/{first.year} – {last.month:02d}/{last.year}"
+
+
+class AccountMove(models.Model):
+    _inherit = "account.move"
+
+    def _algharb_apply_credits(self):
+        """Settles a new family invoice with what the family paid in advance (a cheque deposited before its
+        period was billed, a yearly payment), oldest credit first."""
+        for move in self.filtered(lambda m: m.state == "posted" and m.payment_state in ("not_paid", "partial")):
+            widget = move.invoice_outstanding_credits_debits_widget or {}
+            for credit in sorted(widget.get("content") or [], key=lambda c: (c.get("date") or "", c["id"])):
+                if move.currency_id.is_zero(move.amount_residual):
+                    break
+                move.js_assign_outstanding_line(credit["id"])

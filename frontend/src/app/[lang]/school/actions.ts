@@ -1798,3 +1798,113 @@ export async function setDocRequest(_prev: SchoolFormState, form: FormData): Pro
   }
   redirect(`/${lang}/school/documents?done=${state === "done" ? "docDone" : "docUpdated"}`);
 }
+
+// ------------------------------------------------------------------ payment plans and cheques
+const FREQUENCIES = ["monthly", "quarterly", "yearly"];
+const CHEQUE_ACTIONS: Record<string, string> = { give_back: "chequeGivenBack", cancel: "chequeCancelled", bounce: "chequeBounced", settle: "chequeSettled" };
+
+export async function savePlan(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const partner = id(form.get("partner"));
+  const year = id(form.get("year"));
+  if (!lang || !partner || !year) return { error: "generic" };
+  const values = { frequency: text(form, "frequency", 12), note: text(form, "note", 200) };
+  if (!FREQUENCIES.includes(values.frequency)) return { error: "generic", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_family_plan_save", { partner_id: partner, year_id: year, frequency: values.frequency, note: values.note }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, `/school/families/${partner}`, "planSaved"));
+}
+
+export async function savePlanSettings(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { quarter_discount: text(form, "quarter_discount", 6), year_discount: text(form, "year_discount", 6), bounce_fee: text(form, "bounce_fee", 12) };
+  const quarter = parsePercent(values.quarter_discount);
+  const yearly = parsePercent(values.year_discount);
+  const fee = parseAmount(values.bounce_fee);
+  if (quarter === null || yearly === null) return { error: "percent", values };
+  if (fee === null) return { error: "amount", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_plan_settings_save", { vals: { quarter_discount: quarter, year_discount: yearly, bounce_fee: fee } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/cheques/plans?done=planSettingsSaved`);
+}
+
+export async function saveCheque(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = {
+    partner: text(form, "partner", 9), bank: text(form, "bank", 60), number: text(form, "number", 30), drawer: text(form, "drawer", 80),
+    amount: text(form, "amount", 14), due_date: text(form, "due_date", 10), received_on: text(form, "received_on", 10),
+    count: text(form, "count", 2), every: text(form, "every", 1), note: text(form, "note", 200), replaces: text(form, "replaces", 9),
+  };
+  const partner = id(values.partner);
+  if (!partner) return { error: "family", values };
+  if (!values.bank) return { error: "chequeBank", values };
+  if (!values.number) return { error: "chequeNumber", values };
+  const amount = parseAmount(values.amount);
+  if (!amount) return { error: "amount", values };
+  if (!values.due_date || !isDate(values.due_date) || !isDate(values.received_on)) return { error: "date", values };
+  const count = Math.min(Math.max(Number(values.count) || 1, 1), 12);
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  let saved = 0;
+  try {
+    saved = (await odoo<{ count: number }>(key, M, "algharb_school_cheque_save", { vals: {
+      partner_id: partner, bank: values.bank, number: values.number, drawer: values.drawer, amount, due_date: values.due_date,
+      received_on: values.received_on || false, count, every: values.every === "3" ? 3 : 1, note: values.note, replaces_id: id(values.replaces) || false,
+    } }, lang)).count;
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  const replaces = id(values.replaces);
+  if (replaces) redirect(`/${lang}/school/cheques/${replaces}?done=chequeReplaced`);
+  redirect(`${backTo(form, lang, "/school/cheques?status=portfolio", "chequesSaved")}&n=${saved}`);
+}
+
+export async function depositCheques(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const cheques = form.getAll("cheque").map((v) => id(v)).filter((v): v is number => v !== null).slice(0, 200);
+  const values = { journal: text(form, "journal", 9), date: text(form, "date", 10) };
+  if (cheques.length === 0) return { error: "noCheques", values };
+  if (!id(values.journal)) return { error: "journal", values };
+  if (!values.date || !isDate(values.date)) return { error: "date", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  let deposit = 0;
+  try {
+    deposit = (await odoo<{ id: number }>(key, M, "algharb_school_cheque_deposit", { cheque_ids: cheques, journal_id: id(values.journal), date: values.date }, lang)).id;
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/cheques/deposits/${deposit}?done=chequesDeposited`);
+}
+
+export async function chequeAction(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cheque = id(form.get("cheque"));
+  const action = text(form, "action", 12);
+  if (!lang || !cheque || !CHEQUE_ACTIONS[action]) return { error: "generic" };
+  const values = { date: text(form, "date", 10), reason: text(form, "reason", 200), fee: text(form, "fee", 12), note: text(form, "note", 200) };
+  const fee = parseAmount(values.fee);
+  if (action === "bounce" && (!isDate(values.date) || fee === null)) return { error: fee === null ? "amount" : "date", values };
+  if (action === "settle" && !values.note) return { error: "settleNote", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_cheque_action", { cheque_id: cheque, action, vals: { date: values.date || false, reason: values.reason, fee: fee || 0, note: values.note } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/cheques/${cheque}?done=${CHEQUE_ACTIONS[action]}`);
+}
