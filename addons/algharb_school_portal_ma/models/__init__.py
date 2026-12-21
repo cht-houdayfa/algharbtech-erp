@@ -5,3 +5,4 @@ from . import notifications
 from . import parent_observations
 from . import parent_diary_files
 from . import parent_health
+from . import parent_contract

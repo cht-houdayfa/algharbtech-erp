@@ -288,6 +288,8 @@ export type Dashboard = {
   obs_alerts?: ({ kind: "homework"; student_id: number; name: string; class_name: string; subject: string; count: number }
     | { kind: "unobserved"; student_id: number; name: string; class_name: string; since: string | null })[];
   absentees?: { id: number; name: string; class_name: string; absent: number; unjustified: number; late: number }[];
+  contracts?: { signed: number; sent: number; missing: number; year: string };
+  documents?: { open: number; overdue: number };
   day_off?: string | false; upcoming?: CalendarEntry[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
@@ -389,3 +391,44 @@ export const getHealth = (locale: Locale, key: string, studentId: number) =>
   odoo<HealthRecord>(key, M, "algharb_school_health", { student_id: studentId }, locale);
 export const getHealthOverview = (locale: Locale, key: string, classId?: number) =>
   odoo<HealthOverview>(key, M, "algharb_school_health_overview", { class_id: classId || false }, locale);
+
+export type ContractState = "sent" | "signed" | "cancelled";
+export type ContractRow = { id: number; state: ContractState; issued_on: string | null; signed_on: string | null; signer_name: string;
+  sign_method: "portal" | "paper" | null; reminded_on?: string | null };
+export type ContractFee = { kind: string; label: string; amount: number; period: string };
+export type ContractContent = {
+  school: string; school_address: string; school_phone: string; school_email: string; year: string; pupil: string; massar: string;
+  class: string; level: string; guardian: string; guardian_phone: string; guardian_email: string; currency: string;
+  fees: ContractFee[]; reductions: string[]; insurance: string;
+};
+export type ContractDetail = ContractRow & {
+  student_id: number; year: string; year_id: number; content: ContractContent; clauses: string; hash: string; intact: boolean; lang: string;
+  signer_ip: string; recorded_by: string; issued_by: string; history: { id: number; year: string; state: ContractState; issued_on: string | null }[];
+};
+export type SchoolContracts = {
+  year: Named; years: Named[]; manager: boolean;
+  counts: { pupils: number; signed: number; sent: number; missing: number };
+  pupils: { student_id: number; name: string; class_name: string; guardian: string; guardian_portal: boolean; contract: ContractRow | null }[];
+};
+export type ContractTemplate = { year: Named; years: Named[]; text: string; lang: string; insurance: string; manager: boolean };
+export type FeeValues = { tuition: number; registration: number; reregistration: number };
+export type SchoolFees = {
+  year: Named & { started: boolean }; years: Named[]; previous: string | null; published_on: string | null; currency: string; manager: boolean;
+  levels: (FeeValues & { level_id: number; name: string; previous: FeeValues | null; own: boolean; reason: string })[];
+};
+export type DocKind = "certificate" | "leaving" | "report_card" | "other";
+export type DocRequest = {
+  id: number; student_id: number; pupil: string; class_name: string; kind: DocKind; kind_label: string; note: string;
+  status: "open" | "done" | "cancelled"; requested_on: string; deadline: string; overdue: boolean; by_family: boolean; done_on: string | null; done_by: string;
+};
+export type SchoolDocs = { requests: DocRequest[]; open: number; overdue: number; kinds: DocKind[] };
+export const getSchoolContracts = (locale: Locale, key: string, yearId?: number) =>
+  odoo<SchoolContracts>(key, M, "algharb_school_contracts", { year_id: yearId || false }, locale);
+export const getSchoolContract = (locale: Locale, key: string, id: number) =>
+  odoo<ContractDetail>(key, M, "algharb_school_contract", { contract_id: id }, locale);
+export const getContractTemplate = (locale: Locale, key: string, yearId?: number) =>
+  odoo<ContractTemplate>(key, M, "algharb_school_contract_template", { year_id: yearId || false }, locale);
+export const getSchoolFees = (locale: Locale, key: string, yearId?: number) =>
+  odoo<SchoolFees>(key, M, "algharb_school_fees", { year_id: yearId || false }, locale);
+export const getSchoolDocs = (locale: Locale, key: string, status = "open") =>
+  odoo<SchoolDocs>(key, M, "algharb_school_docs", { status }, locale);

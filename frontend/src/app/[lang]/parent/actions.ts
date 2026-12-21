@@ -148,3 +148,40 @@ export async function saveParentHealth(_prev: ParentFormState, form: FormData): 
   }
   redirect(`/${lang}/parent/child/${student}?done=healthSaved`);
 }
+
+const ODOO_ERR = (e: unknown) => (e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic");
+
+/** The guardian signs a contract online: full name and the "I have read and accept" box. */
+export async function signParentContract(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  const contract = String(form.get("contract") ?? "");
+  if (!isLocale(lang) || !/^\d{1,9}$/.test(contract)) return { error: "generic" };
+  const values = { name: String(form.get("name") ?? "").trim().slice(0, 120), agree: form.get("agree") === "1" ? "1" : "" };
+  if (values.name.length < 3) return { error: "signerName", values };
+  if (!values.agree) return { error: "agree", values };
+  const session = await getSession();
+  if (!session?.portal) return { error: "generic", values };
+  try {
+    await odoo(session.key, "algharb.school.parent", "algharb_parent_contract_sign", { contract_id: Number(contract), name: values.name, agree: true }, lang);
+  } catch (e) {
+    return { error: ODOO_ERR(e), values };
+  }
+  redirect(`/${lang}/parent/contract/${contract}?done=signed`);
+}
+
+/** The family asks for one of the child's documents (the school answers within 72 hours). */
+export async function requestParentDoc(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "generic" };
+  const values = { student: String(form.get("student") ?? "").slice(0, 9), kind: String(form.get("kind") ?? "").slice(0, 20),
+    note: String(form.get("note") ?? "").trim().slice(0, 200) };
+  if (!/^\d{1,9}$/.test(values.student) || !["certificate", "leaving", "report_card", "other"].includes(values.kind)) return { error: "generic", values };
+  const session = await getSession();
+  if (!session?.portal) return { error: "generic", values };
+  try {
+    await odoo(session.key, "algharb.school.parent", "algharb_parent_doc_request", { student_id: Number(values.student), kind: values.kind, note: values.note }, lang);
+  } catch (e) {
+    return { error: ODOO_ERR(e), values };
+  }
+  redirect(`/${lang}/parent/papers?done=requested`);
+}

@@ -11,7 +11,9 @@ export type AdmissionLevel = { id: number; name: string; cycle: string; tuition:
 export type AdmissionInfo = {
   school: string; company_id?: number; logo?: boolean; open: boolean; year: { id: number; name: string; date_start: string } | null; levels: AdmissionLevel[];
   note: string; currency: string; transport: boolean; canteen: boolean; transport_fee: number; canteen_fee: number;
+  insurance?: string; fees?: PublicFees[];
 };
+export type PublicFees = { year: string; levels: { name: string; tuition: number; registration: number; reregistration: number }[] };
 export type ApplyResult = { ok: true; ref: string; token: string; state: AdmissionState; emailed: boolean } | { ok: false; error: string; message?: string };
 export type AdmissionStatus = {
   ok: true; ref: string; school: string; state: AdmissionState; child_name: string; level_name: string; year_name: string;

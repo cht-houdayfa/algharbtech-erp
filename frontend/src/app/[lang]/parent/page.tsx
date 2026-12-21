@@ -58,8 +58,13 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           {h.balance > 0 && h.card ? t.payNow : t.seeAccount}
         </Link>
       </Card>
-      {((h.homework_due ?? 0) > 0 || (h.unread ?? 0) > 0 || h.children.some((c) => c.health_todo)) && (
+      {((h.homework_due ?? 0) > 0 || (h.unread ?? 0) > 0 || h.children.some((c) => c.health_todo) || (h.contracts_todo ?? []).length > 0) && (
         <div className="mb-6 flex flex-wrap gap-3">
+          {(h.contracts_todo ?? []).map((c) => (
+            <Link key={`contract-${c.id}`} href={`/${locale}/parent/contract/${c.id}`} className="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+              ✍ {t.papers.toSign.replace("{name}", c.child).replace("{year}", c.year)}
+            </Link>
+          ))}
           {h.children.filter((c) => c.health_todo).map((c) => (
             <Link key={`health-${c.id}`} href={`/${locale}/parent/child/${c.id}/health`} className="rounded-xl bg-warning-100 px-4 py-2.5 text-sm font-semibold text-warning-700 hover:bg-warning-100/70">
               ⚕ {t.health.todo.replace("{name}", c.name)}

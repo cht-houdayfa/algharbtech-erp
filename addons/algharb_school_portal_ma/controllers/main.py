@@ -77,6 +77,17 @@ class AlgharbSchoolParentDocuments(http.Controller):
                     _lang(guardian.lang))
 
 
+    @http.route("/algharb/school/parent/contract/<int:contract_id>/pdf", type="http", auth="bearer", methods=["GET"],
+                readonly=False)
+    def contract(self, contract_id, **kw):
+        _guardian, children, _company = _parent()
+        contract = request.env["algharb.school.contract"].sudo().browse(contract_id).exists()
+        if not contract or contract.student_id not in children or contract.state == "cancelled":
+            raise request.not_found()
+        return _pdf("algharb_school_ma.action_report_school_contract", contract,
+                    f"{contract.student_id.name} - {contract.year_id.name}.pdf", contract.lang or request.env.lang)
+
+
 class AlgharbSchoolCmi(http.Controller):
     @http.route("/algharb/school/cmi/callback", type="http", auth="public", methods=["POST"], csrf=False,
                 save_session=False)

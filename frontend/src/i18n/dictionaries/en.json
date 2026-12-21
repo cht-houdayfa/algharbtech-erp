@@ -3010,7 +3010,8 @@
       "absences": "Teacher absences",
       "life": "School life",
       "calendar": "Calendar",
-      "health": "Health"
+      "health": "Health",
+      "contracts": "Contracts"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3060,7 +3061,11 @@
       "reason": "Say why the request is refused: the family will read it.",
       "allergyWhat": "Write what the pupil is allergic to.",
       "phone": "A phone number is not valid.",
-      "contactPhone": "Give the emergency contact's phone."
+      "contactPhone": "Give the emergency contact's phone.",
+      "signerName": "Enter the full name of the signer.",
+      "clauses": "The clauses cannot be empty.",
+      "pupil": "Choose a pupil.",
+      "agree": "Tick the box to confirm you agree."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3150,7 +3155,18 @@
       "doorAccepted": "The bus will use this position.",
       "doorRefused": "Position refused.",
       "inviteCancelled": "Invitation link cancelled: the account stays, you can send a new link.",
-      "healthSaved": "Health record saved."
+      "healthSaved": "Health record saved.",
+      "contractsIssued": "Contracts issued",
+      "contractsUpToDate": "All contracts are up to date.",
+      "contractSigned": "Signature recorded.",
+      "contractCancelled": "Contract cancelled.",
+      "clausesSaved": "Clauses saved.",
+      "clausesReset": "Back to the model contract.",
+      "feesSaved": "Fees saved.",
+      "feesPublished": "Fees published to families.",
+      "docSaved": "Request added.",
+      "docDone": "Marked as handed over.",
+      "docUpdated": "Request updated."
     },
     "fees": {
       "registration": "Registration",
@@ -3273,7 +3289,8 @@
       "unjustified": "Unjustified",
       "late": "Late",
       "noAbsences": "No absence recorded.",
-      "unjustifiedOne": "Unjustified"
+      "unjustifiedOne": "Unjustified",
+      "contracts": "Contract and documents"
     },
     "billing": {
       "title": "Monthly billing",
@@ -3834,7 +3851,11 @@
       "obsAlertsHelp": "From the lesson observations of the last weeks. Never sent to families.",
       "alertHomework": "Homework not done {n} times in {subject}",
       "alertUnobserved": "Not observed yet",
-      "alertUnobservedSince": "Not observed since {date}"
+      "alertUnobservedSince": "Not observed since {date}",
+      "contracts": "Contracts signed",
+      "contractsSub": "{s} awaiting signature · {m} without contract",
+      "documents": "Document requests",
+      "documentsSub": "{n} past 72 hours"
     },
     "transport": {
       "title": "School transport",
@@ -4485,6 +4506,115 @@
       "agreedBy": "Agreed by {name}",
       "familyConfirm": "Saving confirms that the record is correct for this school year.",
       "saveFamily": "Save and confirm"
+    },
+    "contracts": {
+      "title": "School–family contracts",
+      "intro": "One contract per pupil and school year, based on the 2023 model contract: the fees of the year, the commitments of both sides, signed online by the family or on paper at the office.",
+      "nav": {
+        "contracts": "Contracts",
+        "clauses": "Clauses",
+        "fees": "Fees",
+        "documents": "Document requests"
+      },
+      "states": {
+        "none": "No contract",
+        "sent": "Awaiting signature",
+        "signed": "Signed",
+        "cancelled": "Cancelled"
+      },
+      "docTitle": "Schooling contract",
+      "schoolYear": "School year",
+      "school": "School",
+      "family": "Parent or guardian",
+      "pupil": "Pupil",
+      "fees": "Fees of the year",
+      "insurance": "School insurance",
+      "signedPaper": "Signed on paper by {name}",
+      "signedOnline": "Signed online by {name}",
+      "fingerprint": "Document fingerprint (SHA-256)",
+      "signedCount": "Signed",
+      "sentCount": "Awaiting signature",
+      "missingCount": "Without contract",
+      "issueHelp": "Creates the contract of every enrolled pupil who has none, with the fees of the year. A contract not yet signed is updated if the fees changed; signed contracts are never touched.",
+      "issue": "Issue the contracts",
+      "none": "No pupil for this year yet.",
+      "noPortal": "No portal access: sign on paper",
+      "methods": {
+        "paper": "On paper",
+        "portal": "Online"
+      },
+      "legal": "Based on the model contract of the Ministry of National Education (2023) and framework law 51-17. Clauses can be adapted by the school before the year starts.",
+      "cancel": "Cancel",
+      "cancelConfirm": "Cancel this contract? The family will no longer see it.",
+      "signerName": "Name of the signer",
+      "signedOn": "Signed on",
+      "recordPaper": "Record the paper signature",
+      "insuranceHelp": "Shown in every contract, e.g. insurer and what is covered.",
+      "clauses": "Clauses",
+      "clausesHelp": "One clause per paragraph; a line starting with \"## \" is a heading. {school} and {year} are replaced.",
+      "reset": "Back to the model contract",
+      "resetConfirm": "Replace the clauses in every language with the model contract?",
+      "level": "Level",
+      "feeCols": {
+        "tuition": "Monthly tuition",
+        "registration": "Registration",
+        "reregistration": "Re-enrolment"
+      },
+      "before": "Before",
+      "reason": "Reason for the increase",
+      "reasonHint": "Required when a fee goes up, shown to families.",
+      "publishConfirm": "Publish these fees to families?",
+      "publishEmail": "Also email the families",
+      "publish": "Publish",
+      "docKind": "Document",
+      "docKinds": {
+        "certificate": "School certificate",
+        "leaving": "Leaving certificate",
+        "report_card": "Copy of report cards",
+        "other": "Other"
+      },
+      "note": "Note",
+      "addRequest": "Add the request",
+      "markDone": "Handed over",
+      "cancelRequest": "Cancel",
+      "tampered": "Warning: this contract no longer matches its fingerprint.",
+      "pdf": "PDF",
+      "issuedOn": "Issued on",
+      "remindedOn": "Last reminder",
+      "recordedBy": "Recorded by",
+      "paperTitle": "Signed on paper",
+      "paperHelp": "Print the PDF, have it signed at the office, then record it here. Keep the signed copy in the pupil file.",
+      "reissueHelp": "Fees or class changed? Issue it again: an unsigned contract is replaced by an updated one.",
+      "reissue": "Issue again",
+      "history": "History",
+      "clausesTitle": "Contract clauses",
+      "clausesIntro": "The clauses of the year, the same for every family. Edit them in each language; contracts already signed keep the text that was signed.",
+      "editingLang": "You are editing the {lang} text. Switch the language of the site to edit another.",
+      "feesTitle": "Fees by level",
+      "feesIntro": "Fees are set before the year and do not rise during it. Every increase needs a reason and is published to families.",
+      "startedNote": "{year} has started: its fees can no longer go up.",
+      "comparedTo": "Compared to {year}",
+      "publishTitle": "Publish to families",
+      "publishedOn": "Published on {date}",
+      "publishHelp": "Shows these fees on the public admission page and posts an announcement to families.",
+      "docsTitle": "Document requests",
+      "docsIntro": "Certificates and school documents are handed over within 72 hours, even when fees are unpaid.",
+      "openCount": "Open",
+      "overdueCount": "Past 72 hours",
+      "docStates": {
+        "open": "Open",
+        "done": "Handed over",
+        "cancelled": "Cancelled"
+      },
+      "noRequests": "No request.",
+      "byFamily": "Asked by the family",
+      "byOffice": "Recorded by the office",
+      "overdue": "Late since {date}",
+      "deadline": "Due by {date}",
+      "doneOn": "Handed over on {date}",
+      "printCertificate": "Print the certificate",
+      "newRequest": "New request",
+      "newRequestHelp": "For a request made at the office or by phone."
     }
   },
   "parent": {
@@ -4494,7 +4624,8 @@
       "account": "Fees and payments",
       "homework": "Homework",
       "messages": "Messages",
-      "services": "Bus & canteen"
+      "services": "Bus & canteen",
+      "papers": "Papers"
     },
     "noAccess": "This area is for the families of the school's pupils. Ask the school to invite you.",
     "hello": "Hello, {name}",
@@ -4576,6 +4707,26 @@
       "edit": "Update",
       "check": "Check the record",
       "intro": "Only the school office sees this record. Tick the box at the end if teachers, the bus crew and the canteen may see the short alert."
+    },
+    "papers": {
+      "title": "Contracts and documents",
+      "intro": "Your children's schooling contracts, and certificates you can ask the school for. The school hands them over within 72 hours.",
+      "requested": "Your request was sent to the school.",
+      "contracts": "Contracts",
+      "noContract": "No contract yet.",
+      "askTitle": "Ask for a document",
+      "askHelp": "Certificates are never withheld because of unpaid fees.",
+      "myRequests": "My requests",
+      "answerBy": "Expected by {date}",
+      "signedThanks": "Thank you, the contract is signed. You can download it at any time.",
+      "signTitle": "Sign the contract",
+      "fullName": "Your full name",
+      "agree": "I have read the contract and I agree to it.",
+      "signHelp": "Your name, the date and time, and a fingerprint of the text are recorded as your signature.",
+      "sign": "Sign",
+      "request": "Send the request",
+      "noteHelp": "Optional: what is it for?",
+      "toSign": "The schooling contract of {name} for {year} is waiting for your signature."
     }
   },
   "teacher": {
@@ -4776,7 +4927,9 @@
       "refused": "We are sorry, the application was not accepted this year.",
       "cancelled": "This application was withdrawn."
     },
-    "another": "Apply for another child"
+    "another": "Apply for another child",
+    "feesTitle": "School fees",
+    "feesHelp": "Fees are fixed for the whole school year and announced before it starts."
   },
   "bus": {
     "title": "School bus",

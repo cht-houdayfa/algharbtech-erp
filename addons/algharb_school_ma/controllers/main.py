@@ -68,6 +68,17 @@ class AlgharbSchoolDocuments(http.Controller):
                     f"{student.name} - certificate.pdf", _lang(student.guardian_id.lang))
 
 
+    @http.route("/algharb/school/contract/<int:contract_id>/pdf", type="http", auth="bearer", methods=["GET"], readonly=False)
+    def contract_pdf(self, contract_id, **kw):
+        _school_user()
+        contract = request.env["algharb.school.contract"].browse(contract_id).exists()
+        if not contract:
+            raise request.not_found()
+        contract.check_access("read")
+        return _pdf("algharb_school_ma.action_report_school_contract", contract.ids,
+                    f"{contract.student_id.name} - {contract.year_id.name}.pdf", contract.lang or request.env.lang)
+
+
 class AlgharbSchoolAdmission(http.Controller):
     """The school's public admission form (frontend pages /admission): no login, rate limited by the frontend."""
 

@@ -345,6 +345,7 @@ class AlgharbStudent(models.Model):
         if not to_year or to_year.id != int(to_year_id or 0):
             raise UserError(self.env._("Choose a school year that starts after this one."))
         enrolments = {e.student_id.id: e for e in self.env["algharb.school.enrolment"].search([("year_id", "=", year.id)])}
+        reenrolled = self.browse()
         for line in lines or []:
             sid = int(line.get("student_id") or 0)
             e = enrolments.get(sid)
@@ -362,10 +363,14 @@ class AlgharbStudent(models.Model):
                 raise UserError(self.env._("%(pupil)s goes to %(level)s: choose a class of that level.",
                                            pupil=e.student_id.name, level=e.next_level_id.name or "—"))
             e.next_class_id = cls
+            reenrolled |= e.student_id
         full = [c.name for c, free in self._algharb_seats(to_year).items() if free < 0]
         if full:
             raise UserError(self.env._("These classes are over capacity: %s. Raise their capacity or choose another "
                                        "class.", ", ".join(full)))
+        # The family receives the next year's contract (fees of the new class) to sign.
+        for student in reenrolled:
+            student._algharb_contract_issue(to_year)
         if to_year.date_start <= fields.Date.context_today(self):
             self.env["algharb.school.enrolment"]._algharb_move_started(to_year)
         return self.algharb_school_reenrolment(year.id, to_year.id)

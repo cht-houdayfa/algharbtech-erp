@@ -116,8 +116,9 @@ class AlgharbSchoolCharge(models.Model):
                 registration = child._algharb_registration_fee(year)
                 if registration and (child.id, "registration", "registration") not in billed:
                     fees.append(("registration", registration, 0.0))
-                if level.tuition:
-                    fees.append(("tuition", level.tuition, float(combined_discount(siblings.get(child.id, 0), child.scholarship))))
+                tuition = level._algharb_fees(year)["tuition"]
+                if tuition:
+                    fees.append(("tuition", tuition, float(combined_discount(siblings.get(child.id, 0), child.scholarship))))
                 if child.transport and child._algharb_transport_fee():
                     fees.append(("transport", child._algharb_transport_fee(), 0.0))
                 if child.canteen and child.canteen_plan == "month" and company.algharb_school_canteen_fee:

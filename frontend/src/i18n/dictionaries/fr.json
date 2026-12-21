@@ -3010,7 +3010,8 @@
       "absences": "Absences des enseignants",
       "life": "Vie scolaire",
       "calendar": "Calendrier",
-      "health": "Santé"
+      "health": "Santé",
+      "contracts": "Contrats"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3060,7 +3061,11 @@
       "reason": "Indiquez pourquoi la demande est refusée : la famille le lira.",
       "allergyWhat": "Indiquez à quoi l'élève est allergique.",
       "phone": "Un numéro de téléphone n'est pas valide.",
-      "contactPhone": "Indiquez le téléphone du contact d'urgence."
+      "contactPhone": "Indiquez le téléphone du contact d'urgence.",
+      "signerName": "Saisissez le nom complet du signataire.",
+      "clauses": "Les clauses ne peuvent pas être vides.",
+      "pupil": "Choisissez un élève.",
+      "agree": "Cochez la case pour confirmer votre accord."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3150,7 +3155,18 @@
       "doorAccepted": "Le bus utilisera cette position.",
       "doorRefused": "Position refusée.",
       "inviteCancelled": "Lien d'invitation annulé : le compte reste, vous pouvez envoyer un nouveau lien.",
-      "healthSaved": "Fiche santé enregistrée."
+      "healthSaved": "Fiche santé enregistrée.",
+      "contractsIssued": "Contrats émis",
+      "contractsUpToDate": "Tous les contrats sont à jour.",
+      "contractSigned": "Signature enregistrée.",
+      "contractCancelled": "Contrat annulé.",
+      "clausesSaved": "Clauses enregistrées.",
+      "clausesReset": "Contrat-type rétabli.",
+      "feesSaved": "Frais enregistrés.",
+      "feesPublished": "Frais publiés aux familles.",
+      "docSaved": "Demande ajoutée.",
+      "docDone": "Marqué comme remis.",
+      "docUpdated": "Demande mise à jour."
     },
     "fees": {
       "registration": "Inscription",
@@ -3273,7 +3289,8 @@
       "unjustified": "Non justifiées",
       "late": "Retards",
       "noAbsences": "Aucune absence enregistrée.",
-      "unjustifiedOne": "Non justifiée"
+      "unjustifiedOne": "Non justifiée",
+      "contracts": "Contrat et documents"
     },
     "billing": {
       "title": "Facturation mensuelle",
@@ -3834,7 +3851,11 @@
       "obsAlertsHelp": "Tiré des observations en classe des dernières semaines. Jamais envoyé aux familles.",
       "alertHomework": "Devoirs non faits {n} fois en {subject}",
       "alertUnobserved": "Pas encore observé",
-      "alertUnobservedSince": "Pas observé depuis le {date}"
+      "alertUnobservedSince": "Pas observé depuis le {date}",
+      "contracts": "Contrats signés",
+      "contractsSub": "{s} en attente · {m} sans contrat",
+      "documents": "Demandes de documents",
+      "documentsSub": "{n} au-delà de 72 h"
     },
     "transport": {
       "title": "Transport scolaire",
@@ -4485,6 +4506,115 @@
       "agreedBy": "Accord donné par {name}",
       "familyConfirm": "Enregistrer confirme que la fiche est exacte pour cette année scolaire.",
       "saveFamily": "Enregistrer et confirmer"
+    },
+    "contracts": {
+      "title": "Contrats école–famille",
+      "intro": "Un contrat par élève et par année scolaire, fondé sur le contrat-type de 2023 : les frais de l'année, les engagements des deux parties, signé en ligne par la famille ou sur papier au secrétariat.",
+      "nav": {
+        "contracts": "Contrats",
+        "clauses": "Clauses",
+        "fees": "Frais",
+        "documents": "Demandes de documents"
+      },
+      "states": {
+        "none": "Pas de contrat",
+        "sent": "En attente de signature",
+        "signed": "Signé",
+        "cancelled": "Annulé"
+      },
+      "docTitle": "Contrat de scolarisation",
+      "schoolYear": "Année scolaire",
+      "school": "Établissement",
+      "family": "Parent ou tuteur",
+      "pupil": "Élève",
+      "fees": "Frais de l'année",
+      "insurance": "Assurance scolaire",
+      "signedPaper": "Signé sur papier par {name}",
+      "signedOnline": "Signé en ligne par {name}",
+      "fingerprint": "Empreinte du document (SHA-256)",
+      "signedCount": "Signés",
+      "sentCount": "En attente",
+      "missingCount": "Sans contrat",
+      "issueHelp": "Crée le contrat de chaque élève inscrit qui n'en a pas, avec les frais de l'année. Un contrat non signé est mis à jour si les frais ont changé ; les contrats signés ne sont jamais modifiés.",
+      "issue": "Émettre les contrats",
+      "none": "Aucun élève pour cette année.",
+      "noPortal": "Sans accès au portail : signature papier",
+      "methods": {
+        "paper": "Sur papier",
+        "portal": "En ligne"
+      },
+      "legal": "Fondé sur le contrat-type du ministère de l'Éducation nationale (2023) et la loi-cadre 51-17. Les clauses peuvent être adaptées par l'établissement avant la rentrée.",
+      "cancel": "Annuler",
+      "cancelConfirm": "Annuler ce contrat ? La famille ne le verra plus.",
+      "signerName": "Nom du signataire",
+      "signedOn": "Signé le",
+      "recordPaper": "Enregistrer la signature papier",
+      "insuranceHelp": "Affiché dans chaque contrat, par ex. l'assureur et les garanties.",
+      "clauses": "Clauses",
+      "clausesHelp": "Une clause par paragraphe ; une ligne commençant par « ## » est un titre. {school} et {year} sont remplacés.",
+      "reset": "Revenir au contrat-type",
+      "resetConfirm": "Remplacer les clauses dans toutes les langues par le contrat-type ?",
+      "level": "Niveau",
+      "feeCols": {
+        "tuition": "Mensualité",
+        "registration": "Inscription",
+        "reregistration": "Réinscription"
+      },
+      "before": "Avant",
+      "reason": "Motif de la hausse",
+      "reasonHint": "Obligatoire en cas de hausse, affiché aux familles.",
+      "publishConfirm": "Publier ces frais aux familles ?",
+      "publishEmail": "Envoyer aussi un e-mail aux familles",
+      "publish": "Publier",
+      "docKind": "Document",
+      "docKinds": {
+        "certificate": "Certificat de scolarité",
+        "leaving": "Certificat de départ",
+        "report_card": "Copie des bulletins",
+        "other": "Autre"
+      },
+      "note": "Note",
+      "addRequest": "Ajouter la demande",
+      "markDone": "Remis",
+      "cancelRequest": "Annuler",
+      "tampered": "Attention : ce contrat ne correspond plus à son empreinte.",
+      "pdf": "PDF",
+      "issuedOn": "Émis le",
+      "remindedOn": "Dernier rappel",
+      "recordedBy": "Enregistré par",
+      "paperTitle": "Signé sur papier",
+      "paperHelp": "Imprimez le PDF, faites-le signer au secrétariat puis enregistrez-le ici. Gardez l'exemplaire signé dans le dossier de l'élève.",
+      "reissueHelp": "Frais ou classe modifiés ? Émettez-le à nouveau : un contrat non signé est remplacé par un contrat à jour.",
+      "reissue": "Émettre à nouveau",
+      "history": "Historique",
+      "clausesTitle": "Clauses du contrat",
+      "clausesIntro": "Les clauses de l'année, identiques pour toutes les familles. Modifiez-les dans chaque langue ; les contrats déjà signés gardent le texte signé.",
+      "editingLang": "Vous modifiez le texte en {lang}. Changez la langue du site pour modifier une autre version.",
+      "feesTitle": "Frais par niveau",
+      "feesIntro": "Les frais sont fixés avant l'année et n'augmentent pas en cours d'année. Toute hausse doit être motivée et publiée aux familles.",
+      "startedNote": "{year} a commencé : ses frais ne peuvent plus augmenter.",
+      "comparedTo": "Par rapport à {year}",
+      "publishTitle": "Publier aux familles",
+      "publishedOn": "Publié le {date}",
+      "publishHelp": "Affiche ces frais sur la page publique d'inscription et publie une annonce aux familles.",
+      "docsTitle": "Demandes de documents",
+      "docsIntro": "Les certificats et documents scolaires sont remis sous 72 heures, même en cas de frais impayés.",
+      "openCount": "En cours",
+      "overdueCount": "Au-delà de 72 h",
+      "docStates": {
+        "open": "En cours",
+        "done": "Remis",
+        "cancelled": "Annulé"
+      },
+      "noRequests": "Aucune demande.",
+      "byFamily": "Demandé par la famille",
+      "byOffice": "Saisi par le secrétariat",
+      "overdue": "En retard depuis le {date}",
+      "deadline": "À remettre avant le {date}",
+      "doneOn": "Remis le {date}",
+      "printCertificate": "Imprimer le certificat",
+      "newRequest": "Nouvelle demande",
+      "newRequestHelp": "Pour une demande faite au secrétariat ou par téléphone."
     }
   },
   "parent": {
@@ -4494,7 +4624,8 @@
       "account": "Frais et paiements",
       "homework": "Devoirs",
       "messages": "Messages",
-      "services": "Bus & cantine"
+      "services": "Bus & cantine",
+      "papers": "Documents"
     },
     "noAccess": "Cet espace est réservé aux familles des élèves. Demandez une invitation à l'école.",
     "hello": "Bonjour, {name}",
@@ -4576,6 +4707,26 @@
       "edit": "Mettre à jour",
       "check": "Vérifier la fiche",
       "intro": "Seule l'administration de l'école voit cette fiche. Cochez la case à la fin si les enseignants, l'équipe du bus et la cantine peuvent voir l'alerte courte."
+    },
+    "papers": {
+      "title": "Contrats et documents",
+      "intro": "Les contrats de scolarisation de vos enfants et les certificats à demander à l'école. L'école les remet sous 72 heures.",
+      "requested": "Votre demande a été envoyée à l'école.",
+      "contracts": "Contrats",
+      "noContract": "Pas encore de contrat.",
+      "askTitle": "Demander un document",
+      "askHelp": "Les certificats ne sont jamais retenus pour des frais impayés.",
+      "myRequests": "Mes demandes",
+      "answerBy": "Attendu avant le {date}",
+      "signedThanks": "Merci, le contrat est signé. Vous pouvez le télécharger à tout moment.",
+      "signTitle": "Signer le contrat",
+      "fullName": "Votre nom complet",
+      "agree": "J'ai lu le contrat et je l'accepte.",
+      "signHelp": "Votre nom, la date et l'heure et une empreinte du texte sont enregistrés comme signature.",
+      "sign": "Signer",
+      "request": "Envoyer la demande",
+      "noteHelp": "Facultatif : pour quel usage ?",
+      "toSign": "Le contrat de scolarisation de {name} pour {year} attend votre signature."
     }
   },
   "teacher": {
@@ -4776,7 +4927,9 @@
       "refused": "Nous sommes désolés, la demande n'a pas été retenue cette année.",
       "cancelled": "Cette demande a été retirée."
     },
-    "another": "Inscrire un autre enfant"
+    "another": "Inscrire un autre enfant",
+    "feesTitle": "Frais de scolarité",
+    "feesHelp": "Les frais sont fixés pour toute l'année scolaire et annoncés avant la rentrée."
   },
   "bus": {
     "title": "Bus scolaire",
