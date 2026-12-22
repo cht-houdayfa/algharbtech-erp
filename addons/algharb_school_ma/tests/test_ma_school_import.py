@@ -145,7 +145,7 @@ class TestExcelTemplates(unittest.TestCase):
         self.assertEqual(book.sheetnames, ["Emploi du temps", "Aide", "lists"])
         sheet = book["Emploi du temps"]
         sources = {next(iter(v.sqref.ranges)).min_col: v.formula1 for v in sheet.data_validations.dataValidation}
-        self.assertEqual((sources[1], sources[2]), ("lists!$F$2:$F$3", "lists!$D$2:$D$7"))  # classes, days
+        self.assertEqual((sources[1], sources[2]), ("lists!$G$2:$G$3", "lists!$D$2:$D$7"))  # classes, days
         self.assertNotIn(6, sources)  # no teacher yet: no drop-down
         self.assertEqual(sheet.column_dimensions["C"].number_format, "@")  # times kept as typed
         with self.assertRaises(ValueError):

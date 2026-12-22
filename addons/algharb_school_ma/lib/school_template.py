@@ -12,26 +12,30 @@ from .school_import import REQUIRED
 CHOICES = {
     "ar": {"gender": ["أنثى", "ذكر"], "lang": ["العربية", "الفرنسية", "الانجليزية"], "yesno": ["نعم", "لا"],
            "day": ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-           "term": ["الأسدس الأول", "الأسدس الثاني"]},
+           "term": ["الأسدس الأول", "الأسدس الثاني"],
+           "relation": ["الأب", "الأم", "وصي أو مقدم", "كافل", "غير ذلك"]},
     "fr": {"gender": ["Fille", "Garçon"], "lang": ["Arabe", "Français", "Anglais"], "yesno": ["Oui", "Non"],
            "day": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
-           "term": ["1er semestre", "2e semestre"]},
+           "term": ["1er semestre", "2e semestre"],
+           "relation": ["Père", "Mère", "Tuteur légal", "Kafil", "Autre"]},
     "en": {"gender": ["Girl", "Boy"], "lang": ["Arabic", "French", "English"], "yesno": ["Yes", "No"],
            "day": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-           "term": ["First term", "Second term"]},
+           "term": ["First term", "Second term"],
+           "relation": ["Father", "Mother", "Legal guardian", "Kafil", "Other"]},
 }
 # The drop-down of each column: a fixed choice, or one of the school's lists (given by the caller).
 FIELD_LISTS = {
-    "students": {"gender": "gender", "class": "classes", "guardian_lang": "lang", "transport": "yesno", "canteen": "yesno"},
+    "students": {"gender": "gender", "class": "classes", "guardian_lang": "lang", "guardian_relation": "relation",
+                 "guardian2_relation": "relation", "transport": "yesno", "canteen": "yesno"},
     "teachers": {},
     "subjects": {"level": "levels", "name": "subjects"},
     "timetable": {"class": "classes", "day": "day", "subject": "subjects", "teacher": "teachers", "room": "rooms"},
     "competencies": {"level": "levels", "subject": "subjects", "term": "term"},
 }
 # Kept as typed: Excel would drop a phone's leading 0, turn 08:30 into a fraction of a day or swap day and month.
-TEXT_FIELDS = {"massar", "birth_date", "guardian_phone", "phone", "start", "end", "code"}
+TEXT_FIELDS = {"massar", "birth_date", "guardian_phone", "guardian_cin", "guardian2_phone", "phone", "start", "end", "code"}
 # Lists a user cannot go outside of without a mistake; the others only warn (a new room, a teacher's other name).
-STRICT = {"gender", "lang", "yesno", "day", "term"}
+STRICT = {"gender", "lang", "relation", "yesno", "day", "term"}
 ROWS = 1000
 SCHOOL_LISTS = ("classes", "levels", "subjects", "teachers", "rooms")
 

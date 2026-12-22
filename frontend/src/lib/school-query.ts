@@ -116,3 +116,9 @@ export const weekDays = (monday: string) => [0, 1, 2, 3, 4, 5].map((i) => addDay
 /** The two trips of a bus route: the morning trip to school and the afternoon trip home. */
 export type Direction = "to_school" | "home";
 export const DIRECTIONS: Direction[] = ["to_school", "home"];
+
+/** Those legally responsible for a pupil (law 59.21, art. 7), and in whose name a family is billed. */
+export const GUARDIAN_RELATIONS = ["father", "mother", "tutor", "kafil", "other"] as const;
+export type GuardianRelation = (typeof GUARDIAN_RELATIONS)[number];
+export const PAYERS = ["guardian", "second", "other"] as const;
+export type Payer = (typeof PAYERS)[number];

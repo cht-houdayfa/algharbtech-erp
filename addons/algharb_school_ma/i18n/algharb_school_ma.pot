@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:25+0000\n"
-"PO-Revision-Date: 2026-12-22 12:25+0000\n"
+"POT-Creation-Date: 2026-12-22 21:41+0000\n"
+"PO-Revision-Date: 2026-12-22 21:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -266,6 +266,24 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "%s must be a number."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "%s: the email address is not valid."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "%s: the identity card number is not valid."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "%s: the phone number is not valid."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -855,6 +873,14 @@ msgid "Add the subject's competencies before publishing them."
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_billed_address
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_billed_address
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_address
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_address
+msgid "Address of the Person Billed"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_application
 msgid "Admission Application"
 msgstr ""
@@ -1010,6 +1036,11 @@ msgstr ""
 #: model:ir.actions.act_window,name:algharb_school_ma.action_school_announcement
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_announcements
 msgid "Announcements"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_payer__other
+msgid "Another Person"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -1227,6 +1258,18 @@ msgstr ""
 #: model:ir.actions.act_window,name:algharb_school_ma.action_school_charge
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_charges
 msgid "Billed Fees"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer
+msgid "Billed To"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_billed_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_billed_name
+msgid "Billed To (Person)"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -2678,6 +2721,12 @@ msgid "Email Pending"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_email
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_email
+msgid "Email of the Person Billed"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_health__contact1_name
 msgid "Emergency Contact"
 msgstr ""
@@ -2805,9 +2854,21 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the guardian's name."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/cover_api.py:0
 #: code:addons/algharb_school_ma/models/teachers_api.py:0
 msgid "Enter the hours as 08:30."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the name of the person billed."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -2826,6 +2887,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "Enter the pupil's name."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the second guardian to bill them."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the second guardian's name."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -2999,6 +3072,8 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_exit__relation__father
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__father
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__father
 msgid "Father"
 msgstr ""
 
@@ -3282,6 +3357,12 @@ msgid "Guardian"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_cin
+msgid "Guardian's Identity Card (CIN)"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_markbook__state__submitted
 msgid "Handed In"
 msgstr ""
@@ -3501,6 +3582,24 @@ msgid "Icon"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_billed_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_billed_cin
+msgid "Identity Card of the Person Billed"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_cin
+msgid "Identity Card of the Person Billed (CIN)"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.school_billed_to
+msgid "Identity card (CIN):"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_application__message_needaction
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_student__message_needaction
 msgid "If checked, new messages require your attention."
@@ -3639,6 +3738,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_absence__justified
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher_absence__justified
 msgid "Justified"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__kafil
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__kafil
+msgid "Kafil"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -4202,6 +4307,8 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_exit__relation__mother
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__mother
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__mother
 msgid "Mother"
 msgstr ""
 
@@ -4711,6 +4818,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_exit__reason__other
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_incident__kind__other
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_teacher_absence__reason__other
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__other
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__other
 msgid "Other"
 msgstr ""
 
@@ -4833,6 +4942,12 @@ msgid "Period"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_name
+msgid "Person Billed"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_teacher_absence__reason__personal
 msgid "Personal Leave"
 msgstr ""
@@ -4843,6 +4958,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_health__contact1_phone
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__phone
 msgid "Phone"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_phone
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_phone
+msgid "Phone of the Person Billed"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -5139,6 +5260,11 @@ msgid "Received"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_payment__algharb_received_from
+msgid "Received From"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cheque__received_on
 msgid "Received On"
 msgstr ""
@@ -5211,6 +5337,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_exit__relation
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_health__contact1_relation
 msgid "Relation"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_relation
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_relation
+msgid "Relation to the Pupils"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -5585,6 +5717,12 @@ msgid "School fees %s"
 msgstr ""
 
 #. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "School fees billed to %(new)s (before: %(old)s)."
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_health__insurance
 msgid "School insurance or health cover, with its number."
 msgstr ""
@@ -5668,6 +5806,11 @@ msgid "School: delete daily observations one year after their school year"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_health_purge_ir_actions_server
+msgid "School: delete health records a year after the pupil left"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.actions.server,name:algharb_school_ma.ir_cron_announcement_emails_ir_actions_server
 msgid "School: email the announcements whose files never all arrived"
 msgstr ""
@@ -5709,6 +5852,36 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_health__contact2_name
 msgid "Second Emergency Contact"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_name
+msgid "Second Guardian"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_email
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_email
+msgid "Second Guardian's Email"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_cin
+msgid "Second Guardian's Identity Card (CIN)"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_phone
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_phone
+msgid "Second Guardian's Phone"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_relation
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_relation
+msgid "Second Guardian's Relation"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -6182,6 +6355,12 @@ msgid "Test"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__tutor
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__tutor
+msgid "Testamentary or Court-Appointed Guardian"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__algharb_tests
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__algharb_tests
 msgid "Tests per Term"
@@ -6190,6 +6369,16 @@ msgstr ""
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_council_document
 msgid "The Class's Results"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_payer__guardian
+msgid "The Guardian"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_payer__second
+msgid "The Second Guardian"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -6495,6 +6684,12 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "The guardian"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/diary.py:0
 msgid "The homework is due on or after the lesson."
 msgstr ""
@@ -6598,6 +6793,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
 msgid "The pass average"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "The person billed"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -6743,6 +6944,12 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_obs_category__name
 msgid "The school's own name; empty for a default kind (translated name)."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "The second guardian"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -7657,6 +7864,12 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_announcement__audience__school
 msgid "Whole School"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_partner__algharb_payer
+#: model:ir.model.fields,help:algharb_school_ma.field_res_users__algharb_payer
+msgid "Whose name is printed on the family's next invoices and receipts."
 msgstr ""
 
 #. module: algharb_school_ma

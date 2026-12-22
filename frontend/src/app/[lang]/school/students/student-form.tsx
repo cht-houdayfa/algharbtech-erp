@@ -5,6 +5,7 @@ import { Button, Card, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { createStudent, searchFamilies, updateStudent, type FamilyHit, type SchoolFormState } from "../actions";
+import { GUARDIAN_RELATIONS } from "@/lib/school-query";
 import { ErrorNote } from "../error-note";
 
 type ClassChoice = { id: number; name: string; level_name: string };
@@ -85,6 +86,13 @@ export function StudentForm({ t, locale, classes, initial, family }: {
           {newFamily ? (
             <div className="grid gap-4 md:grid-cols-2">
               <Field label={f.guardianName}><input name="guardian_name" maxLength={128} defaultValue={v.guardian_name ?? ""} className={inputClass} /></Field>
+              <Field label={t.guardians.relation}>
+                <select key={`r${v.guardian_relation ?? ""}`} name="guardian_relation" defaultValue={v.guardian_relation ?? ""} className={inputClass}>
+                  <option value="">—</option>
+                  {GUARDIAN_RELATIONS.map((r) => <option key={r} value={r}>{t.guardians.relations[r]}</option>)}
+                </select>
+              </Field>
+              <Field label={t.guardians.cin}><input name="guardian_cin" dir="ltr" maxLength={32} defaultValue={v.guardian_cin ?? ""} className={inputClass} /></Field>
               <Field label={f.phone}><input name="guardian_phone" type="tel" dir="ltr" maxLength={32} defaultValue={v.guardian_phone ?? ""} placeholder="06 61 00 00 00" className={inputClass} /></Field>
               <Field label={f.email}><input name="guardian_email" type="email" dir="ltr" maxLength={128} defaultValue={v.guardian_email ?? ""} className={inputClass} /></Field>
               <Field label={f.language} help={f.languageHelp}>
@@ -92,6 +100,7 @@ export function StudentForm({ t, locale, classes, initial, family }: {
                   <option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>
                 </select>
               </Field>
+              <p className="text-xs text-ink-500 md:col-span-2">{t.guardians.later}</p>
             </div>
           ) : guardian ? (
             <span className="flex items-center justify-between rounded-xl bg-sand-50 px-3 py-2.5 text-sm">

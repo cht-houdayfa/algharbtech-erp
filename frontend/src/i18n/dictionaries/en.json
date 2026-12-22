@@ -981,6 +981,11 @@
         "guardian_phone": "Guardian's phone",
         "guardian_email": "Guardian's email",
         "guardian_lang": "Family language",
+        "guardian_relation": "Guardian's relation",
+        "guardian_cin": "Guardian's ID card (CIN)",
+        "guardian2": "Second guardian",
+        "guardian2_relation": "Second guardian's relation",
+        "guardian2_phone": "Second guardian's phone",
         "transport": "School bus",
         "canteen": "Canteen",
         "scholarship": "Scholarship %"
@@ -1064,6 +1069,9 @@
         "class": "As named in the school year, e.g. CE1-A",
         "guardian": "Required. Children with the same guardian, phone or email form one family, billed together",
         "guardian_lang": "Arabic, French or English: the language of letters and emails",
+        "guardian_relation": "Father, Mother, Legal guardian, Kafil or Other",
+        "guardian_cin": "Letters and digits, as on the card",
+        "guardian2": "Optional",
         "transport": "Yes or No",
         "canteen": "Yes or No (monthly plan)",
         "scholarship": "Discount on tuition, 0 to 100"
@@ -1138,7 +1146,7 @@
       "qty_service": "A service has no stock",
       "vat": "VAT rate must be 20, 10 or 0",
       "stock_rights": "Only inventory users can set stock",
-      "cin": "CIN not valid (letters then digits)",
+      "cin": "Invalid ID card number",
       "cnss": "CNSS number must have 9 digits",
       "gender": "Gender not understood",
       "marital": "Marital status not understood",
@@ -1155,6 +1163,7 @@
       "lang": "Language not understood",
       "phone": "Phone not valid",
       "yesno": "Write Yes or No",
+      "relation": "Relation not recognised",
       "percent": "Percentage from 0 to 100",
       "hours": "Hours per week from 0 to 60",
       "level": "Level missing",
@@ -3077,7 +3086,10 @@
       "weight": "A weight is between 0 and 4.",
       "average20": "A threshold is an average between 0 and 20.",
       "busTime": "Write the time as 07:20.",
-      "splitEmpty": "Type the amount paid for at least one pupil or fee."
+      "splitEmpty": "Type the amount paid for at least one pupil or fee.",
+      "guardianName": "Enter the guardian's name.",
+      "secondGuardian": "Enter the second guardian to bill them.",
+      "payerName": "Enter the name of the person billed."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3195,7 +3207,8 @@
       "councilClosed": "Minutes closed.",
       "councilReopened": "Minutes reopened.",
       "assessmentSaved": "Assessment settings saved.",
-      "busTimes": "Pupils' times saved."
+      "busTimes": "Pupils' times saved.",
+      "guardiansSaved": "Guardians and billing saved."
     },
     "fees": {
       "registration": "Registration",
@@ -3413,6 +3426,34 @@
       "payments": "Payments",
       "noPayments": "No payment yet.",
       "statement": "Statement (PDF)"
+    },
+    "guardians": {
+      "title": "Guardians and billing",
+      "edit": "Edit",
+      "close": "Close",
+      "billed": "Billed in their name",
+      "first": "Guardian",
+      "second": "Second guardian",
+      "optional": "optional",
+      "fullName": "Full name",
+      "relation": "Relation",
+      "cin": "ID card number (CIN)",
+      "relations": {
+        "father": "Father",
+        "mother": "Mother",
+        "tutor": "Testamentary or court-appointed guardian",
+        "kafil": "Kafil",
+        "other": "Other"
+      },
+      "payerTitle": "Billed to",
+      "payerHelp": "This name is printed on the next invoices and receipts, and reminders go to them if they have an email. Invoices already issued do not change, and the family's account stays one.",
+      "payers": {
+        "guardian": "The guardian",
+        "second": "The second guardian",
+        "other": "Another person"
+      },
+      "address": "Address on the invoice (optional)",
+      "later": "A second guardian or another payer can be added from the family page once the pupil is enrolled."
     },
     "pay": {
       "title": "Record a payment",
