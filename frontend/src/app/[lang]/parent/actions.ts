@@ -4,7 +4,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { redirect } from "next/navigation";
 import { odoo, OdooError } from "@/lib/odoo";
 import type { ParentLive } from "@/lib/bus-types";
-import { getParentBusLive, startCard, type CardForm } from "@/lib/parent";
+import { getParentBusLive, startCard, startCardSplit, type CardForm } from "@/lib/parent";
 import { readHealthForm } from "@/lib/health-form";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
@@ -18,6 +18,23 @@ export async function payInvoice(invoiceId: number, lang: string): Promise<CardF
   const back = `${base}/${lang}/parent/pay/${invoiceId}/return`;
   try {
     return await startCard(lang, session.key, invoiceId, `${back}?r=ok`, `${back}?r=fail`, `${base}/api/school-cmi`);
+  } catch (e) {
+    return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic" };
+  }
+}
+
+/** A signed CMI order for the fees the family chose (a child, a service), across its invoices. */
+export async function payChosen(items: { student_id: number; kind: string }[], lang: string): Promise<CardForm | { error: string }> {
+  if (!isLocale(lang) || !Array.isArray(items) || !items.length || items.length > 40) return { error: "generic" };
+  const clean = items.filter((i) => Number.isInteger(i.student_id) && i.student_id >= 0
+    && ["registration", "tuition", "transport", "canteen", "other"].includes(i.kind)).map((i) => ({ student_id: i.student_id, kind: i.kind }));
+  if (clean.length !== items.length) return { error: "generic" };
+  const session = await getSession();
+  if (!session?.portal) return { error: "session" };
+  const base = await requestBaseUrl();
+  const back = `${base}/${lang}/parent/pay/{invoice}/return`;
+  try {
+    return await startCardSplit(lang, session.key, clean, `${back}?r=ok`, `${back}?r=fail`, `${base}/api/school-cmi`);
   } catch (e) {
     return { error: e instanceof OdooError && e.status !== 0 && e.status < 500 ? e.message : "generic" };
   }

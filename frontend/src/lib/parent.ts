@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, ChequeState, FamilyPlan, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term, Distinction, GradeCell, RiskReason } from "./school";
+import type { Announcement, ChequeState, FamilyPlan, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term, Distinction, GradeCell, RiskReason, Owed, PaymentSplit } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -41,8 +41,9 @@ export type ParentInvoice = {
 export type ParentAccount = {
   name: string; school: string; currency: string; balance: number; overdue: number; card: boolean;
   invoices: ParentInvoice[];
-  payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string }[];
+  payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string; split?: PaymentSplit[] }[];
   plan?: FamilyPlan;
+  owed?: Owed[];
   cheques?: { id: number; bank: string; number: string; amount: number; due_date: string; state: ChequeState; open_bounce: boolean; deposited_on: string | null }[];
 };
 export type CardForm = { url: string; fields: Record<string, string> };
@@ -54,6 +55,8 @@ export const getChild = (locale: Locale, key: string, id: number, term?: string)
 export const getParentAccount = (locale: Locale, key: string) => odoo<ParentAccount>(key, M, "algharb_parent_account", {}, locale);
 export const getCardStatus = (locale: Locale, key: string, invoiceId: number) =>
   odoo<CardStatus>(key, M, "algharb_parent_card_status", { invoice_id: invoiceId }, locale);
+export const startCardSplit = (locale: Locale, key: string, items: { student_id: number; kind: string }[], okUrl: string, failUrl: string, callbackUrl: string) =>
+  odoo<CardForm>(key, M, "algharb_parent_card_start_split", { items, lang: locale, ok_url: okUrl, fail_url: failUrl, callback_url: callbackUrl }, locale);
 export const startCard = (locale: Locale, key: string, invoiceId: number, okUrl: string, failUrl: string, callbackUrl: string) =>
   odoo<CardForm>(key, M, "algharb_parent_card_start", { invoice_id: invoiceId, lang: locale, ok_url: okUrl, fail_url: failUrl, callback_url: callbackUrl }, locale);
 

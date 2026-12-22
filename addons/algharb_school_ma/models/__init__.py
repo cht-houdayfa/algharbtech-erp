@@ -46,3 +46,5 @@ from . import instalment
 from . import instalment_api
 from . import assessment
 from . import assessment_api
+from . import allocation
+from . import income

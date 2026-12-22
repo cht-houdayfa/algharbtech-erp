@@ -100,3 +100,5 @@ access_school_council_user,algharb.school.council user,model_algharb_school_coun
 access_school_council_manager,algharb.school.council manager,model_algharb_school_council,group_school_manager,1,1,1,1
 access_school_risk_user,algharb.school.risk user,model_algharb_school_risk,group_school_user,1,1,1,0
 access_school_risk_manager,algharb.school.risk manager,model_algharb_school_risk,group_school_manager,1,1,1,1
+access_school_allocation_user,algharb.school.allocation user,model_algharb_school_allocation,group_school_user,1,1,1,0
+access_school_allocation_manager,algharb.school.allocation manager,model_algharb_school_allocation,group_school_manager,1,1,1,1

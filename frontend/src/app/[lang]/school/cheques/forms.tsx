@@ -5,9 +5,10 @@ import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMoney } from "@/lib/format";
-import type { Cheque, Named, PlanFrequency, PlanSettings } from "@/lib/school";
+import type { Cheque, Named, Owed, PlanFrequency, PlanSettings } from "@/lib/school";
 import { chequeAction, depositCheques, saveCheque, savePlan, savePlanSettings, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
+import { SplitFields } from "../families/split-fields";
 import { BANKS } from "./common";
 
 type T = Dictionary["school"];
@@ -66,14 +67,17 @@ export function DepositForm({ t, locale, cheques, journals, today, currency }: {
 }
 
 /** One cheque, or a book of post-dated cheques (numbers that follow, one each month or each term). */
-export function ChequeForm({ t, locale, families, family, today, back, replaces, amount }: {
-  t: T; locale: Locale; families: Named[]; family: number | null; today: string; back: string; replaces?: number; amount?: number;
+export function ChequeForm({ t, locale, families, family, today, back, replaces, amount, owed = [] }: {
+  t: T; locale: Locale; families: Named[]; family: number | null; today: string; back: string; replaces?: number; amount?: number; owed?: Owed[];
 }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveCheque, {});
   const k = t.cheques;
   const v = { partner: String(family ?? ""), bank: "", number: "", drawer: "", amount: amount ? String(amount) : "", due_date: today,
-    received_on: today, count: "1", every: "1", note: "", ...state.values };
+    received_on: today, count: "1", every: "1", note: "", split: "", ...state.values } as Record<string, string>;
   const [count, setCount] = useState(Number(v.count) || 1);
+  const [split, setSplit] = useState(v.split === "1");
+  const [total, setTotal] = useState(0);
+  const canSplit = !replaces && owed.length > 0 && count === 1;
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="lang" value={locale} />
@@ -93,7 +97,11 @@ export function ChequeForm({ t, locale, families, family, today, back, replaces,
           <datalist id="ma-banks">{BANKS.map((b) => <option key={b} value={b} />)}</datalist>
         </Field>
         <Field label={count > 1 ? k.firstNumber : k.number}><input name="number" required maxLength={30} dir="ltr" defaultValue={v.number} className={inputClass} /></Field>
-        <Field label={k.amount} help={count > 1 ? k.amountEach : undefined}><input name="amount" required inputMode="decimal" dir="ltr" defaultValue={v.amount} className={inputClass} /></Field>
+        {split && canSplit ? (
+          <Field label={k.amount}><input name="amount" readOnly dir="ltr" value={total.toFixed(2)} className={`${inputClass} bg-sand-50`} /></Field>
+        ) : (
+          <Field label={k.amount} help={count > 1 ? k.amountEach : undefined}><input name="amount" required inputMode="decimal" dir="ltr" defaultValue={v.amount} className={inputClass} /></Field>
+        )}
         <Field label={count > 1 ? k.firstDate : k.dueDate} help={k.dueDateHelp}><input name="due_date" type="date" required dir="ltr" defaultValue={v.due_date} className={inputClass} /></Field>
         <Field label={k.drawer} help={k.drawerHelp}><input name="drawer" maxLength={80} defaultValue={v.drawer} className={inputClass} /></Field>
         <Field label={k.receivedOn}><input name="received_on" type="date" max={today} dir="ltr" defaultValue={v.received_on} className={inputClass} /></Field>
@@ -113,9 +121,18 @@ export function ChequeForm({ t, locale, families, family, today, back, replaces,
           )}
         </div>
       )}
+      {canSplit && (
+        <div className="flex flex-col gap-2">
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="split" value="1" checked={split} onChange={(e) => setSplit(e.target.checked)} className="size-4 accent-brand-600" />
+            {k.splitToggle}
+          </label>
+          {split && <SplitFields t={t} locale={locale} owed={owed} values={v} onTotal={setTotal} />}
+        </div>
+      )}
       <Field label={k.note}><input name="note" maxLength={200} defaultValue={v.note} className={inputClass} /></Field>
       <ErrorNote t={t} error={state.error} />
-      <Button className="w-fit" disabled={pending}>{pending ? t.form.working : replaces ? k.recordReplacement : count > 1 ? k.recordMany.replace("{n}", String(count)) : k.record}</Button>
+      <Button className="w-fit" disabled={pending || (split && canSplit && total <= 0)}>{pending ? t.form.working : replaces ? k.recordReplacement : count > 1 ? k.recordMany.replace("{n}", String(count)) : k.record}</Button>
     </form>
   );
 }

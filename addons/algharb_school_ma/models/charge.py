@@ -205,6 +205,7 @@ class AlgharbSchoolCharge(models.Model):
                                                 line.get("quantity")),
                     "quantity": line.get("quantity", 1), "price_unit": line.get("price", line["amount"]),
                     "discount": line["discount"],
+                    **company._algharb_income_vals(line["kind"]),
                     "tax_ids": [(6, 0, [taxes[line["vat"]]])] if line["vat"] != "0" else [(5, 0, 0)],
                 }) for line in lines],
             })

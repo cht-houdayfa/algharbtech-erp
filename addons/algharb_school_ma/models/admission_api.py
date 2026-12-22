@@ -470,7 +470,7 @@ class AlgharbStudent(models.Model):
             "invoice_line_ids": [(0, 0, {
                 "name": menv._("Registration – %(pupil)s (%(class)s) – %(year)s", pupil=self.name,
                                **{"class": self.class_id.name}, year=year.name),
-                "quantity": 1, "price_unit": fee,
+                "quantity": 1, "price_unit": fee, **company._algharb_income_vals("registration"),
                 "tax_ids": [(6, 0, [taxes[vat]])] if vat != "0" else [(5, 0, 0)],
             })],
         })

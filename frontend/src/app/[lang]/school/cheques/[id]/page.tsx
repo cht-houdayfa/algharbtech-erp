@@ -49,6 +49,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
     ...(c.received_on ? [[k.receivedOn, <bdi key="r">{formatDate(c.received_on, locale)}</bdi>] as [string, React.ReactNode]] : []),
     ...(c.recorded_by ? [[k.recordedBy, c.recorded_by] as [string, React.ReactNode]] : []),
     ...(c.note ? [[k.note, c.note] as [string, React.ReactNode]] : []),
+    ...((c.split ?? []).length ? [[k.splitFor, <span key="s" className="flex flex-col">{c.split!.map((x, i) => <span key={i}>{x.student ? `${x.student} · ` : ""}{x.label} {money(x.amount)}</span>)}</span>] as [string, React.ReactNode]] : []),
   ];
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">

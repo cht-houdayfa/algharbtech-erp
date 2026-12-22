@@ -245,6 +245,7 @@ msgstr "الأداءات بالبطاقة"
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
 msgid ""
 "Card payment is not available: the school has not set up its CMI account."
 msgstr "الأداء بالبطاقة غير متاح: لم تُعدّ المدرسة حسابها لدى CMI."
@@ -272,6 +273,12 @@ msgstr "اختر الوثيقة."
 #: code:addons/algharb_school_portal_ma/models/parent_services.py:0
 msgid "Choose the route."
 msgstr "اختر المسار."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
+msgid "Choose what to pay: nothing is left to pay on it."
+msgstr "اختر ما تريد أداءه: لا شيء متبقٍّ عليه."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -452,6 +459,7 @@ msgstr "عنوان الدعوة غير صالح."
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
 msgid "Invalid return address."
 msgstr "عنوان الرجوع غير صالح."
 
@@ -680,6 +688,11 @@ msgid "Second Term"
 msgstr "الدورة الثانية"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__split
+msgid "Split by Pupil and Fee"
+msgstr "التقسيم حسب التلميذ والخدمة"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__state
 msgid "State"
 msgstr "الحالة"
@@ -706,6 +719,13 @@ msgstr "الحافلة تقترب"
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "The bus is nearly home"
 msgstr "الحافلة قريبة من المنزل"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,help:algharb_school_portal_ma.field_algharb_school_card_payment__split
+msgid ""
+"The invoice lines the family chose to pay, with the amount of each (in "
+"cents)."
+msgstr "أسطر الفاتورة التي اختارت الأسرة أداءها، مع مبلغ كل سطر (بالسنتيم)."
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.constraint,message:algharb_school_portal_ma.constraint_algharb_school_card_payment_name_unique

@@ -3076,7 +3076,8 @@
       "markReason": "Indiquez pourquoi ces notes validées changent.",
       "weight": "Un poids est compris entre 0 et 4.",
       "average20": "Un seuil est une moyenne entre 0 et 20.",
-      "busTime": "Écrivez l'heure ainsi : 07:20."
+      "busTime": "Écrivez l'heure ainsi : 07:20.",
+      "splitEmpty": "Saisissez le montant payé pour au moins un élève ou un frais."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3429,7 +3430,20 @@
       "working": "Enregistrement…",
       "record": "Enregistrer le paiement",
       "help": "Les factures les plus anciennes sont réglées en premier. Un reçu par facture réglée.",
-      "receipt": "Reçu"
+      "receipt": "Reçu",
+      "splitToggle": "Répartir par élève et par frais",
+      "splitHelp": "Saisissez ce que la famille paie maintenant pour chaque élève et chaque frais ; laissez les autres vides.",
+      "splitTotal": "Total reçu :",
+      "splitReceipt": "Le reçu indique ce qui est payé pour chaque élève et chaque frais.",
+      "otherFees": "Autres frais",
+      "owedAmount": "dû {amount}",
+      "all": "Tout",
+      "owedTitle": "Reste dû par élève et par frais",
+      "owedHelp": "Ce qui reste dû sur les frais de chaque élève, toutes factures ouvertes confondues.",
+      "pupil": "Élève",
+      "fee": "Frais",
+      "due": "Dû",
+      "overdue": "En retard"
     },
     "attendance": {
       "title": "Appel du jour",
@@ -4007,7 +4021,17 @@
       "cheques": "Chèques à remettre",
       "chequesSub": "{amount} cette semaine · {b} impayé(s)",
       "marks": "Notes validées",
-      "marksSub": "{s} remises en attente · {r} élèves à suivre"
+      "marksSub": "{s} remises en attente · {r} élèves à suivre",
+      "byKindTitle": "Encaissé ce mois par type de frais",
+      "byKindHelp": "Paiements reçus depuis le 1er, répartis sur les frais qu'ils ont réglés.",
+      "yearByKindTitle": "L'année scolaire par type de frais",
+      "yearByKindHelp": "Factures validées de l'année, TTC, avoirs déduits.",
+      "yearBilled": "Facturé",
+      "yearCollected": "Encaissé",
+      "yearDue": "Reste dû",
+      "yearTotal": "Total",
+      "yearOverdue": "En retard",
+      "yearLate": "Familles en retard ({n})"
     },
     "transport": {
       "title": "Transport scolaire",
@@ -4888,7 +4912,9 @@
       "noDeposits": "Aucune remise pour l'instant.",
       "chequeCount": "{n} chèque(s)",
       "slip": "Bordereau",
-      "print": "Imprimer le bordereau"
+      "print": "Imprimer le bordereau",
+      "splitToggle": "Ce chèque ne paie que certains élèves ou frais",
+      "splitFor": "Paie"
     },
     "plans": {
       "title": "Échéanciers de paiement",
@@ -5044,6 +5070,13 @@
       "riskLow": "La moyenne de votre enfant au {term} est de {avg} / {scale}, sous le niveau attendu.",
       "riskDrop": "La moyenne de votre enfant est passée de {prev} à {avg} / {scale} depuis le semestre précédent.",
       "riskHelp": "Contactez l'établissement pour convenir d'un accompagnement."
+    },
+    "owed": {
+      "title": "Reste à payer par enfant et par service",
+      "help": "Payez au secrétariat de l'établissement, en précisant l'enfant ou le service si vous le souhaitez.",
+      "helpCard": "Cochez ce que vous voulez payer maintenant (un enfant, le transport…), puis payez par carte.",
+      "chosen": "Sélection :",
+      "payChosen": "Payer la sélection par carte"
     }
   },
   "teacher": {

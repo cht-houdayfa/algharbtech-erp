@@ -200,6 +200,13 @@
                             <field name="algharb_school_vat_transport"/>
                             <field name="algharb_school_vat_canteen"/>
                         </group>
+                        <group string="Revenue Accounts">
+                            <field name="algharb_school_income_tuition_id"/>
+                            <field name="algharb_school_income_registration_id"/>
+                            <field name="algharb_school_income_transport_id"/>
+                            <field name="algharb_school_income_canteen_id"/>
+                            <field name="algharb_school_income_other_id"/>
+                        </group>
                     </group>
                 </page>
             </xpath>

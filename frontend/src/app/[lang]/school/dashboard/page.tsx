@@ -120,6 +120,65 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <FeesChart locale={locale} currency={d.currency} months={months}
           labels={{ billed: k.billed, collected: k.collected, rate: k.collection, empty: k.noFees }} />
       </Card>
+      {d.collected_by_kind && d.collected_by_kind.kinds.length > 0 && (() => {
+        const kinds = d.collected_by_kind.kinds;
+        const top = Math.max(...kinds.map((x) => x.amount));
+        return (
+          <Card>
+            <h2 className="font-semibold">{k.byKindTitle}</h2>
+            <p className="mb-3 mt-1 text-xs text-ink-500">{k.byKindHelp}</p>
+            <ul className="flex flex-col gap-2 text-sm">
+              {kinds.map((x) => (
+                <li key={x.kind} className="grid grid-cols-[7rem_1fr_auto] items-center gap-3">
+                  <span>{x.kind === "other" ? t.pay.otherFees : t.fees[x.kind]}</span>
+                  <span className="h-2.5 rounded-full bg-brand-600" style={{ width: `${Math.max(2, (x.amount / top) * 100)}%` }} />
+                  <span className="tabular-nums"><bdi>{formatMoney(x.amount, d.currency, locale)}</bdi></span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        );
+      })()}
+      {(d.by_kind_year ?? []).length > 0 && (() => {
+        const rows = d.by_kind_year!;
+        const sum = (f: "billed" | "collected" | "due" | "overdue") => rows.reduce((total, r) => total + r[f], 0);
+        const all = [...rows.map((r) => ({ ...r, label: r.kind === "other" ? t.pay.otherFees : t.fees[r.kind] })),
+          { kind: "total", label: k.yearTotal, billed: sum("billed"), collected: sum("collected"), due: sum("due"), overdue: sum("overdue"), late: [] }];
+        return (
+          <Card>
+            <h2 className="font-semibold">{k.yearByKindTitle}</h2>
+            <p className="mb-2 mt-1 text-xs text-ink-500">{k.yearByKindHelp}</p>
+            <ul className="divide-y divide-sand-100 text-sm">
+              {all.map((r) => (
+                <li key={r.kind} className={`py-2.5 sm:grid sm:grid-cols-[10rem_1fr] sm:items-center ${r.kind === "total" ? "font-semibold" : ""}`}>
+                  <p className="font-medium">{r.label}</p>
+                  <dl className="mt-1 grid grid-cols-2 gap-2 sm:mt-0 sm:grid-cols-4">
+                    {([["billed", k.yearBilled], ["collected", k.yearCollected], ["due", k.yearDue], ["overdue", k.yearOverdue]] as const).map(([field, label]) => (
+                      <div key={field} className="min-w-0">
+                        <dt className="text-xs font-normal text-ink-500">{label}</dt>
+                        <dd className={`text-xs tabular-nums sm:text-sm ${field === "overdue" && r.overdue > 0 ? "text-danger-700" : ""}`}><bdi>{formatMoney(r[field], d.currency, locale)}</bdi></dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {r.late.length > 0 && (
+                    <details className="mt-2 sm:col-start-2">
+                      <summary className="cursor-pointer text-xs font-semibold text-brand-700">{k.yearLate.replace("{n}", String(r.late.length))}</summary>
+                      <ul className="mt-1.5 flex max-h-72 flex-col gap-1 overflow-y-auto rounded-lg bg-sand-50 px-2.5 py-2 text-xs">
+                        {r.late.map((x) => (
+                          <li key={x.family_id} className="flex justify-between gap-3">
+                            <Link href={`/${locale}/school/families/${x.family_id}`} className="text-brand-700 hover:underline">{x.family}</Link>
+                            <span className="whitespace-nowrap tabular-nums"><bdi>{formatMoney(x.amount, d.currency, locale)}</bdi></span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        );
+      })()}
       <Card className="overflow-x-auto p-0">
         <h2 className="px-5 pt-5 font-semibold">{k.classesTitle}</h2>
         <p className="px-5 pb-3 text-xs text-ink-500">

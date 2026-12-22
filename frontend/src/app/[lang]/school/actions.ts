@@ -239,12 +239,30 @@ export async function billMonth(_prev: SchoolFormState, form: FormData): Promise
   redirect(`/${lang}/school/billing?month=${month.slice(0, 7)}&done=billed&count=${result.count}`);
 }
 
+/** The amounts typed per pupil and fee (fields s_<pupil>_<fee>), echoed into values; "amount" when one is not a number. */
+function readSplit(form: FormData, values: Record<string, string>): { student_id: number; kind: string; amount: number }[] | "amount" {
+  const split: { student_id: number; kind: string; amount: number }[] = [];
+  for (const [name, raw] of form.entries()) {
+    const m = /^s_(\d{1,9})_(registration|tuition|transport|canteen|other)$/.exec(name);
+    if (!m || typeof raw !== "string") continue;
+    values[name] = raw.slice(0, 14);
+    if (!raw.trim()) continue;
+    const part = parseAmount(raw);
+    if (!part) return "amount";
+    split.push({ student_id: Number(m[1]), kind: m[2], amount: part });
+  }
+  return split;
+}
+
 export async function recordPayment(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   const family = id(form.get("family"));
   if (!lang || !family) return { error: "generic" };
-  const values = { amount: text(form, "amount", 14), method: text(form, "method", 8), journal: text(form, "journal", 9), date: text(form, "date", 10), reference: text(form, "reference", 64) };
-  const amount = parseAmount(values.amount);
+  const values: Record<string, string> = { amount: text(form, "amount", 14), method: text(form, "method", 8), journal: text(form, "journal", 9), date: text(form, "date", 10), reference: text(form, "reference", 64), split: form.get("split") === "1" ? "1" : "" };
+  const split = values.split ? readSplit(form, values) : [];
+  if (split === "amount") return { error: "amount", values };
+  if (values.split && !split.length) return { error: "splitEmpty", values };
+  const amount = split.length ? split.reduce((sum, x) => sum + x.amount, 0) : parseAmount(values.amount);
   if (!amount) return { error: "amount", values };
   if (!["cash", "cheque", "transfer"].includes(values.method)) return { error: "generic", values };
   if (!isDate(values.date)) return { error: "date", values };
@@ -253,7 +271,8 @@ export async function recordPayment(_prev: SchoolFormState, form: FormData): Pro
   let result: { payments: { id: number }[] };
   try {
     result = await odoo<{ payments: { id: number }[] }>(key, M, "algharb_school_pay", {
-      partner_id: family, amount, method: values.method, journal_id: id(values.journal) ?? false, date: values.date || false, reference: values.reference,
+      partner_id: family, amount: values.split ? false : amount, method: values.method, journal_id: id(values.journal) ?? false, date: values.date || false, reference: values.reference,
+      ...(values.split ? { split } : {}),
     }, lang);
   } catch (e) {
     return { error: message(e), values };
@@ -1974,7 +1993,12 @@ export async function saveCheque(_prev: SchoolFormState, form: FormData): Promis
     partner: text(form, "partner", 9), bank: text(form, "bank", 60), number: text(form, "number", 30), drawer: text(form, "drawer", 80),
     amount: text(form, "amount", 14), due_date: text(form, "due_date", 10), received_on: text(form, "received_on", 10),
     count: text(form, "count", 2), every: text(form, "every", 1), note: text(form, "note", 200), replaces: text(form, "replaces", 9),
-  };
+    split: form.get("split") === "1" ? "1" : "",
+  } as Record<string, string>;
+  const split = values.split ? readSplit(form, values) : [];
+  if (split === "amount") return { error: "amount", values };
+  if (values.split && !split.length) return { error: "splitEmpty", values };
+  if (split.length) values.amount = split.reduce((sum, x) => sum + x.amount, 0).toFixed(2);
   const partner = id(values.partner);
   if (!partner) return { error: "family", values };
   if (!values.bank) return { error: "chequeBank", values };
@@ -1989,7 +2013,8 @@ export async function saveCheque(_prev: SchoolFormState, form: FormData): Promis
   try {
     saved = (await odoo<{ count: number }>(key, M, "algharb_school_cheque_save", { vals: {
       partner_id: partner, bank: values.bank, number: values.number, drawer: values.drawer, amount, due_date: values.due_date,
-      received_on: values.received_on || false, count, every: values.every === "3" ? 3 : 1, note: values.note, replaces_id: id(values.replaces) || false,
+      received_on: values.received_on || false, count: split.length ? 1 : count, every: values.every === "3" ? 3 : 1, note: values.note, replaces_id: id(values.replaces) || false,
+      ...(split.length ? { split } : {}),
     } }, lang)).count;
   } catch (e) {
     return { error: message(e), values };

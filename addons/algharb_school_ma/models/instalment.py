@@ -125,9 +125,14 @@ class AlgharbSchoolCheque(models.Model):
             lang = cheque.guardian_id.lang or self.env.lang
             label = self.with_context(lang=lang).env._("Cheque %(bank)s no. %(number)s", bank=cheque.bank,
                                                        number=cheque.number)
-            payments = Student._algharb_receive(cheque.guardian_id, cheque.amount, journal, date, label)
+            payments = cheque._algharb_collect(journal, date, label)
             cheque.write({"state": "deposited", "deposit_id": deposit.id, "payment_ids": [(6, 0, payments.ids)]})
         return deposit
+
+    def _algharb_collect(self, journal, date, label):
+        """The family's payment recorded when the cheque is deposited (oldest invoices first)."""
+        self.ensure_one()
+        return self.env["algharb.student"]._algharb_receive(self.guardian_id, self.amount, journal, date, label)
 
     def _algharb_bounce(self, date, reason="", fee=0.0):
         """The bank returned the cheque unpaid: its payments are cancelled (the invoices are due again) and the
@@ -149,7 +154,8 @@ class AlgharbSchoolCheque(models.Model):
                 "invoice_line_ids": [(0, 0, {
                     "name": Move.env._("Bank fee for the bounced cheque %(bank)s no. %(number)s",
                                        bank=self.bank, number=self.number),
-                    "quantity": 1, "price_unit": fee, "tax_ids": [(5, 0, 0)]})],
+                    "quantity": 1, "price_unit": fee, "tax_ids": [(5, 0, 0)],
+                    **self.company_id._algharb_income_vals("other")})],
             })
             move.action_post()
             vals["fee_move_id"] = move.id
