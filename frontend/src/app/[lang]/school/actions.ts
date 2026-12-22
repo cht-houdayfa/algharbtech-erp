@@ -1058,23 +1058,37 @@ function parseSpecials(raw: string): SpecialVals[] | undefined {
   return out;
 }
 
-/** A pupil's own bus times: minutes added to (or taken from) their stop's morning and afternoon times. */
-export async function saveBusShift(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+/** The pupils' own bus times on a route, all at once: the time the bus picks each one up in the morning and drops
+ * them off in the afternoon ("" = their stop's time). */
+export async function saveBusTimes(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
-  const student = id(form.get("student"));
-  if (!lang || !student) return { error: "generic" };
-  const values = { pickup: text(form, "pickup", 4) || "0", dropoff: text(form, "dropoff", 4) || "0" };
-  const minutes = (v: string) => (/^-?\d{1,3}$/.test(v) && Math.abs(Number(v)) <= 90 ? Number(v) : null);
-  const pickup = minutes(values.pickup), dropoff = minutes(values.dropoff);
-  if (pickup === null || dropoff === null) return { error: "shift", values };
+  const route = id(form.get("route"));
+  if (!lang || !route) return { error: "generic" };
+  const values: Record<string, string> = {};
+  const rows: { student_id: number; pickup?: string; dropoff?: string }[] = [];
+  const time = (v: string) => /^([01]?\d|2[0-3])[:hH.]([0-5]\d)$/.test(v);
+  for (const raw of form.getAll("pupil").slice(0, 300)) {
+    const student = id(raw);
+    if (!student) continue;
+    const row: (typeof rows)[number] = { student_id: student };
+    for (const way of ["pickup", "dropoff"] as const) {
+      const name = `${way}_${student}`;
+      if (!form.has(name)) continue;
+      const v = text(form, name, 5);
+      values[name] = v;
+      if (v && !time(v)) return { error: "busTime", values };
+      row[way] = v;
+    }
+    rows.push(row);
+  }
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
-    await odoo(key, M, "algharb_school_bus_shift", { student_id: student, pickup_shift: pickup, dropoff_shift: dropoff }, lang);
+    await odoo(key, M, "algharb_school_bus_times", { route_id: route, rows }, lang);
   } catch (e) {
     return { error: message(e), values };
   }
-  redirect(backTo(form, lang, "/school/transport", "busShift"));
+  redirect(backTo(form, lang, "/school/transport", "busTimes"));
 }
 
 /** The school notes that a pupil will not ride on a day (one way or both), or cancels it. */

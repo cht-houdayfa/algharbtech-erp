@@ -32,6 +32,16 @@ class TestBusPlan(unittest.TestCase):
         self.assertEqual(bp.with_minutes(7.5, 15), 7.75)
         self.assertIsNone(bp.with_minutes(None, 5))
 
+    def test_gap(self):
+        self.assertEqual(bp.gap_minutes(7.5, 7 * 60 + 45), 15)
+        self.assertEqual(bp.gap_minutes(17.0, 16 * 60 + 55), -5)
+        self.assertIsNone(bp.gap_minutes(None, 400))
+        self.assertIsNone(bp.gap_minutes(7.5, None))
+        self.assertTrue(bp.is_late(10))
+        self.assertFalse(bp.is_late(9))
+        self.assertFalse(bp.is_late(-20))
+        self.assertFalse(bp.is_late(None))
+
     def test_skip_deadline(self):
         end = bp.skip_deadline(date(2026, 12, 21), 7.0, 30, "UTC")
         self.assertEqual(end, datetime(2026, 12, 21, 6, 30))

@@ -49,6 +49,9 @@ async function Sheet({ dict, locale, params, searchParams }: { dict: Dictionary;
   const bus = tripRow && tripRow.own_bus ? null : r.bus;
   const stopOf = (p: (typeof r.pupils)[number], w: Direction) => (w === "to_school" ? p.stop_id : p.return_stop_id) ?? null;
   const today = new Date().toISOString().slice(0, 10);
+  // The pupil's time: their own when the school set one (in bold), else their stop's.
+  const ownTime = (p: (typeof r.pupils)[number], w: Direction) => (w === "to_school" ? p.pickup_time : p.dropoff_time);
+  const timeOf = (p: (typeof r.pupils)[number], w: Direction) => ownTime(p, w) || (w === "to_school" ? p.pickup_stop_time : p.dropoff_stop_time);
   // Each pupil once, at the stop of the first trip they take among those listed.
   const pupils = r.pupils.filter((p) => ways.some((w) => p[w]));
   const rows = [...r.stops.map((s) => ({ id: s.id as number | null, name: s.name, pickup: s.pickup, dropoff: s.dropoff })),
@@ -86,7 +89,7 @@ async function Sheet({ dict, locale, params, searchParams }: { dict: Dictionary;
               <th className="py-1.5 text-start font-medium">{t.students.class}</th>
               <th className="py-1.5 text-start font-medium">{k.parent}</th>
               <th className="py-1.5 text-start font-medium">{k.phone}</th>
-              {ways.map((w) => <th key={w} className="w-12 py-1.5 text-center font-medium">{w === "to_school" ? k.morning : k.evening}</th>)}
+              {ways.map((w) => <th key={w} className="w-20 py-1.5 text-center font-medium">{w === "to_school" ? k.morning : k.evening}</th>)}
             </tr>
           </thead>
           {rows.map((s, i) => (
@@ -107,7 +110,10 @@ async function Sheet({ dict, locale, params, searchParams }: { dict: Dictionary;
                   <td className="py-1.5 pe-2"><span dir="ltr">{p.guardian_phone}</span></td>
                   {ways.map((w) => (
                     <td key={w} className="py-1.5 text-center">
-                      {p[w] ? (stopOf(p, w) === s.id || ways.length === 1 ? <span className="inline-block size-4 border border-ink-500" />
+                      {p[w] ? (stopOf(p, w) === s.id || ways.length === 1 ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          {timeOf(p, w) && <span dir="ltr" className={`text-xs ${ownTime(p, w) ? "font-bold" : ""}`}>{timeOf(p, w)}</span>}
+                          <span className="inline-block size-4 border border-ink-500" /></span>)
                         : <span className="text-xs"><bdi>{r.stops.find((x) => x.id === stopOf(p, w))?.name ?? k.noStop}</bdi></span>)
                         : <span className="text-ink-300">—</span>}
                     </td>

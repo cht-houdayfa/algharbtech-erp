@@ -56,7 +56,8 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         <span className="font-semibold"><bdi>{formatDate(d.date, locale)}</bdi>{d.date === d.today && <> · {k.todayWord}</>}</span>
         <Link href={`${base}?date=${shift(d.date, 1)}`} className="text-brand-700 hover:underline">{k.dayAfter}</Link>
         {d.date !== d.today && <Link href={base} className="text-brand-700 hover:underline">{k.todayWord}</Link>}
-        <Link href={`/${locale}/school/transport/live`} className="ms-auto rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-700">📍 {dict.bus.liveTitle}</Link>
+        <Link href={`/${locale}/school/transport/times?date=${d.date}`} className="ms-auto rounded-xl bg-white px-4 py-2 font-semibold text-brand-700 ring-1 ring-sand-200 hover:bg-sand-100">⏱ {k.timesReport}</Link>
+        <Link href={`/${locale}/school/transport/live`} className=" rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-700">📍 {dict.bus.liveTitle}</Link>
       </div>
       {d.day_off && <Card className="bg-warning-100 ring-warning-100"><p className="text-sm font-semibold text-warning-700">{k.dayClosed.replace("{name}", d.day_off)}</p></Card>}
 

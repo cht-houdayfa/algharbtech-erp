@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { BusMap } from "@/components/bus-map";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { MAX_POINTS, type BusRun, type CrewInfo, type CrewMark, type CrewTrip } from "@/lib/bus-types";
+import { MAX_POINTS, type BusRun, type CrewInfo, type CrewMark, type CrewPupil, type CrewTrip } from "@/lib/bus-types";
 import type { Direction } from "@/lib/school-query";
 
 type T = Dictionary["bus"];
@@ -27,6 +27,8 @@ async function call<T = unknown>(body: Record<string, unknown>): Promise<{ ok: b
 
 const clock = (ms: number, locale: Locale) =>
   new Intl.DateTimeFormat(`${locale === "ar" ? "ar-MA" : locale}-u-nu-latn`, { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(ms);
+const hhmm = (iso: string, locale: Locale) =>
+  new Intl.DateTimeFormat(`${locale === "ar" ? "ar-MA" : locale}-u-nu-latn`, { hour: "2-digit", minute: "2-digit" }).format(Date.parse(iso));
 
 /**
  * The crew's phone during the day: pick a trip, start it, and the page sends the bus's position every 15 seconds
@@ -173,14 +175,33 @@ export function CrewApp({ info, locale, t, directions }: {
 
   async function mark(trip: CrewTrip, pupil: number, value: CrewMark) {
     if (!trip.run) return;
-    const current = trip.pupils.find((p) => p.id === pupil)?.mark ?? null;
-    const next = current === value ? null : value;
-    updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (p.id === pupil ? { ...p, mark: next } : p)) }));
-    const reply = await api({ op: "mark", lang: locale, run_id: trip.run.id, student_id: pupil, mark: next });
-    if (!reply.ok) {
-      updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (p.id === pupil ? { ...p, mark: current } : p)) }));
+    const before = trip.pupils.find((p) => p.id === pupil);
+    if (!before) return;
+    const next = nextMark(before, value);
+    const at = Date.now() / 1000;
+    updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (p.id === pupil ? markLocally(p, next, at) : p)) }));
+    const reply = await api<{ boarded_at: string | null; dropped_at: string | null }>({ op: "mark", lang: locale, run_id: trip.run.id, student_id: pupil, mark: next, at });
+    if (!reply.ok || !reply.result) {
+      updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (p.id === pupil ? before : p)) }));
       setProblem(reply.message ?? t.offline);
+      return;
     }
+    const { boarded_at, dropped_at } = reply.result;
+    updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (p.id === pupil ? { ...p, boarded_at, dropped_at } : p)) }));
+  }
+
+  async function dropAll(trip: CrewTrip) {
+    if (!trip.run) return;
+    const at = Date.now() / 1000;
+    setBusy(true);
+    const reply = await api<{ dropped: number[]; at: string }>({ op: "drop_all", lang: locale, run_id: trip.run.id, at });
+    setBusy(false);
+    if (!reply.ok || !reply.result) {
+      setProblem(reply.message ?? t.offline);
+      return;
+    }
+    const { dropped, at: when } = reply.result;
+    updateTrip(trip.id, (x) => ({ ...x, pupils: x.pupils.map((p) => (dropped.includes(p.id) ? { ...p, mark: "dropped", dropped_at: when } : p)) }));
   }
 
   async function stopHere(trip: CrewTrip, stopId: number) {
@@ -205,7 +226,7 @@ export function CrewApp({ info, locale, t, directions }: {
       {problem && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{problem}</p>}
       {running?.run ? (
         <RunView trip={running} t={t} locale={locale} directions={directions} gps={gps} fix={fix} sentAt={sentAt} awake={awake} busy={busy}
-          onMark={(p, v) => void mark(running, p, v)} onStopHere={(s) => void stopHere(running, s)} onFinish={() => void finish(running)} />
+          onMark={(p, v) => void mark(running, p, v)} onDropAll={() => void dropAll(running)} onStopHere={(s) => void stopHere(running, s)} onFinish={() => void finish(running)} />
       ) : (
         <p className="rounded-xl bg-white px-4 py-3 text-sm text-ink-700 ring-1 ring-sand-200">{t.pick}</p>
       )}
@@ -235,12 +256,15 @@ export function CrewApp({ info, locale, t, directions }: {
   );
 }
 
-function RunView({ trip, t, locale, directions, gps, fix, sentAt, awake, busy, onMark, onStopHere, onFinish }: {
+function RunView({ trip, t, locale, directions, gps, fix, sentAt, awake, busy, onMark, onDropAll, onStopHere, onFinish }: {
   trip: CrewTrip; t: T; locale: Locale; directions: Record<Direction, string>; gps: Gps; fix: Fix | null; sentAt: number | null;
-  awake: boolean | null; busy: boolean; onMark: (pupil: number, mark: CrewMark) => void; onStopHere: (stop: number) => void; onFinish: () => void;
+  awake: boolean | null; busy: boolean; onMark: (pupil: number, mark: CrewMark) => void; onDropAll: () => void; onStopHere: (stop: number) => void; onFinish: () => void;
 }) {
-  const marks: CrewMark[] = trip.direction === "to_school" ? ["boarded", "absent"] : ["boarded", "dropped", "absent"];
-  const onBoard = trip.pupils.filter((p) => p.mark === "boarded" || p.mark === "dropped").length;
+  const marks: CrewMark[] = ["boarded", "dropped", "absent"];
+  const morning = trip.direction === "to_school";
+  const label = (m: CrewMark) => (m === "dropped" && morning ? t.atSchool : t.marks[m]);
+  const onBoard = trip.pupils.filter((p) => p.mark === "boarded").length;
+  const droppedN = trip.pupils.filter((p) => p.mark === "dropped").length;
   const groups = [...trip.stops.map((s) => ({ ...s, key: String(s.id) })), { id: 0, name: t.noStop, time: "", lat: null, lon: null, key: "none" }]
     .map((s) => ({ ...s, pupils: trip.pupils.filter((p) => (p.stop_id ?? 0) === s.id) }))
     .filter((s) => s.id !== 0 || s.pupils.length > 0);
@@ -258,8 +282,13 @@ function RunView({ trip, t, locale, directions, gps, fix, sentAt, awake, busy, o
           <dt className="text-ink-500">{t.screen}</dt>
           <dd className={awake ? "text-brand-700" : "text-warning-700"}>{awake ? t.screenOn : t.screenOff}</dd>
           <dt className="text-ink-500">{t.onBoard}</dt>
-          <dd className="font-semibold"><span dir="ltr">{onBoard} / {trip.pupils.length}</span></dd>
+          <dd className="font-semibold"><span dir="ltr">{onBoard} / {trip.pupils.length}</span>
+            {droppedN > 0 && <span className="ms-2 font-normal text-ink-500">· {t.droppedN.replace("{n}", String(droppedN))}</span>}</dd>
         </dl>
+        {morning && onBoard > 0 && (
+          <button type="button" disabled={busy} onClick={() => { if (window.confirm(t.dropAllConfirm.replace("{n}", String(onBoard)))) onDropAll(); }}
+            className="mt-3 w-full rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white disabled:opacity-50">🏫 {t.dropAll.replace("{n}", String(onBoard))}</button>
+        )}
         {fix && (
           <div className="mt-3">
             <BusMap label={t.map} height={200}
@@ -288,6 +317,10 @@ function RunView({ trip, t, locale, directions, gps, fix, sentAt, awake, busy, o
                     <div className="flex items-center justify-between gap-2">
                       <span><bdi className={`font-medium ${p.skip ? "line-through" : ""}`}>{p.name}</bdi> <span className="text-xs text-ink-500">· <bdi>{p.class_name}</bdi></span>
                         {p.time && p.time !== s.time && <span className="ms-1 text-xs text-ink-500">· {t.ownTime.replace("{time}", "")}<span dir="ltr">{p.time}</span></span>}
+                        {(p.boarded_at || p.dropped_at) && <span className="mt-1 block text-xs text-brand-700">
+                          {p.boarded_at && <>{t.gotOnAt} <span dir="ltr">{hhmm(p.boarded_at, locale)}</span></>}
+                          {p.boarded_at && p.dropped_at && " · "}
+                          {p.dropped_at && <>{t.gotOffAt} <span dir="ltr">{hhmm(p.dropped_at, locale)}</span></>}</span>}
                         {p.skip && <span className="mt-1 block w-fit rounded bg-warning-100 px-1.5 text-xs font-semibold text-warning-700">{t.notRidingBy[p.skip]}</span>}
                         {p.changed && <span className="mt-1 block w-fit rounded bg-brand-50 px-1.5 text-xs font-semibold text-brand-700">{t.changedToday}{p.note && <> · <bdi>{p.note}</bdi></>}</span>}
                         {p.health && p.health.length > 0 && <span className={`mt-1 block w-fit rounded px-1.5 text-xs font-semibold ${p.severe ? "bg-danger-100 text-danger-700" : "bg-warning-100 text-warning-700"}`}><span aria-hidden>⚕ </span>{p.health.join(" · ")}</span>}
@@ -300,7 +333,7 @@ function RunView({ trip, t, locale, directions, gps, fix, sentAt, awake, busy, o
                           className={`rounded-xl px-2 py-3 text-sm font-semibold ring-1 ${p.mark === m
                             ? m === "absent" ? "bg-danger-100 text-danger-700 ring-danger-700" : "bg-brand-600 text-white ring-brand-600"
                             : "bg-white text-ink-700 ring-sand-200"}`}>
-                          {t.marks[m]}
+                          {label(m)}
                         </button>
                       ))}
                     </div>
@@ -314,4 +347,18 @@ function RunView({ trip, t, locale, directions, gps, fix, sentAt, awake, busy, o
       <button type="button" disabled={busy} onClick={onFinish} className="rounded-xl bg-ink-900 px-4 py-4 font-semibold text-white disabled:opacity-50">{t.finish}</button>
     </section>
   );
+}
+
+/** The mark a tap gives: the same button again takes it back (a drop-off taken back leaves the pupil on the bus). */
+export function nextMark(p: CrewPupil, value: CrewMark): CrewMark | null {
+  if (p.mark !== value) return value;
+  return value === "dropped" && p.boarded_at ? "boarded" : null;
+}
+
+/** The pupil as the crew see it right after a tap, before the school's server answers (at: seconds since 1970). */
+export function markLocally(p: CrewPupil, mark: CrewMark | null, at: number): CrewPupil {
+  const iso = new Date(at * 1000).toISOString();
+  if (!mark || mark === "absent") return { ...p, mark, boarded_at: null, dropped_at: null };
+  if (mark === "boarded") return { ...p, mark, boarded_at: p.mark === "dropped" || p.mark === "boarded" ? p.boarded_at ?? iso : iso, dropped_at: null };
+  return { ...p, mark, dropped_at: p.mark === "dropped" ? p.dropped_at ?? iso : iso };
 }

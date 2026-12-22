@@ -285,10 +285,14 @@ class TestParentsDiaryMessages(TransactionCase):
         Run._algharb_crew_ping(bus_rec, run["id"], 33.5951, -7.6280, 10)
         Run._algharb_crew_mark(bus_rec, run["id"], self.child["id"], "boarded")
         morning = P.algharb_parent_bus_live()["trips"][0]
-        self.assertEqual((morning["approach"], morning["mark"]), ("at_stop", "boarded"))
+        self.assertEqual((morning["approach"], morning["mark"], bool(morning["boarded_at"]), morning["dropped_at"]),
+                         ("at_stop", "boarded", True, None))
+        # At school, everyone gets off at once: the family sees both times.
+        self.assertEqual(Run._algharb_crew_drop_all(bus_rec, run["id"])["dropped"], [self.child["id"]])
         Run._algharb_crew_finish(bus_rec, run["id"])
         morning = P.algharb_parent_bus_live()["trips"][0]
-        self.assertEqual((morning["state"], morning["position"], morning["mark"]), ("done", None, "boarded"))
+        self.assertEqual((morning["state"], morning["position"], morning["mark"]), ("done", None, "dropped"))
+        self.assertTrue(morning["boarded_at"] and morning["dropped_at"] >= morning["boarded_at"])
 
     def test_bus_week_and_not_riding(self):
         from datetime import timedelta
