@@ -146,3 +146,26 @@ class TestPaymentSplit(TransactionCase):
         self.assertTrue(billed["reminder_text"].startswith("Dear Nora Payer,"))
         self.assertEqual(fallback["reminder_phone"], "0611111111")
         self.assertTrue(fallback["reminder_text"].startswith("Dear Famille Split,"))
+
+    def test_promise_to_pay(self):
+        S = self.S
+        guardian = self.env["res.partner"].browse(self.g)
+        with self.assertRaises(UserError):  # nothing overdue yet
+            S.algharb_school_promise_save(self.g, {"date": "2099-01-01"})
+        with patch.object(fields.Date, "context_today", return_value=date(2093, 9, 20)):
+            with self.assertRaises(UserError):
+                S.algharb_school_promise_save(self.g, {"date": "2093-09-19"})
+            with self.assertRaises(UserError):
+                S.algharb_school_promise_save(self.g, {"date": "2093-09-25", "amount": "abc"})
+            S.algharb_school_promise_save(self.g, {"date": "2093-09-21"})
+            S.algharb_school_promise_save(self.g, {"date": "2093-09-25", "amount": "1 000", "note": "Friday"})
+            rows = S.algharb_school_family(self.g)["promises"]
+        self.assertEqual([(r["amount"], r["status"]) for r in rows], [(1000, "pending"), (3400, "replaced")])
+        with patch.object(fields.Date, "context_today", return_value=date(2093, 9, 26)):
+            self.assertEqual(S.algharb_school_family(self.g)["promises"][0]["status"], "broken")
+            S.algharb_school_pay(self.g, 1000, "cash")
+            kept = S.algharb_school_family(self.g)["promises"][0]
+            self.assertEqual((kept["status"], kept["received"]), ("kept", 1000))
+        S.algharb_school_promise_cancel(kept["id"])
+        self.assertEqual(S.algharb_school_family(self.g)["promises"][0]["status"], "cancelled")
+
