@@ -253,6 +253,7 @@ msgstr "Paiements par carte"
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
 msgid ""
 "Card payment is not available: the school has not set up its CMI account."
 msgstr ""
@@ -282,6 +283,12 @@ msgstr "Choisissez le document."
 #: code:addons/algharb_school_portal_ma/models/parent_services.py:0
 msgid "Choose the route."
 msgstr "Choisissez le circuit."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
+msgid "Choose what to pay: nothing is left to pay on it."
+msgstr "Choisissez quoi payer : il ne reste rien à payer dessus."
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -462,6 +469,7 @@ msgstr "Adresse d'invitation invalide."
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
 msgid "Invalid return address."
 msgstr "Adresse de retour invalide."
 
@@ -693,6 +701,11 @@ msgid "Second Term"
 msgstr "2e semestre"
 
 #. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__split
+msgid "Split by Pupil and Fee"
+msgstr "Répartition par élève et par frais"
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__state
 msgid "State"
 msgstr "État"
@@ -719,6 +732,15 @@ msgstr "Le bus approche"
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "The bus is nearly home"
 msgstr "Le bus arrive bientôt à la maison"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,help:algharb_school_portal_ma.field_algharb_school_card_payment__split
+msgid ""
+"The invoice lines the family chose to pay, with the amount of each (in "
+"cents)."
+msgstr ""
+"Les lignes de facture que la famille a choisi de payer, avec le montant de "
+"chacune (en centimes)."
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.constraint,message:algharb_school_portal_ma.constraint_algharb_school_card_payment_name_unique

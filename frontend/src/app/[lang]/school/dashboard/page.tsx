@@ -120,6 +120,25 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <FeesChart locale={locale} currency={d.currency} months={months}
           labels={{ billed: k.billed, collected: k.collected, rate: k.collection, empty: k.noFees }} />
       </Card>
+      {d.collected_by_kind && d.collected_by_kind.kinds.length > 0 && (() => {
+        const kinds = d.collected_by_kind.kinds;
+        const top = Math.max(...kinds.map((x) => x.amount));
+        return (
+          <Card>
+            <h2 className="font-semibold">{k.byKindTitle}</h2>
+            <p className="mb-3 mt-1 text-xs text-ink-500">{k.byKindHelp}</p>
+            <ul className="flex flex-col gap-2 text-sm">
+              {kinds.map((x) => (
+                <li key={x.kind} className="grid grid-cols-[7rem_1fr_auto] items-center gap-3">
+                  <span>{x.kind === "other" ? t.pay.otherFees : t.fees[x.kind]}</span>
+                  <span className="h-2.5 rounded-full bg-brand-600" style={{ width: `${Math.max(2, (x.amount / top) * 100)}%` }} />
+                  <span className="tabular-nums"><bdi>{formatMoney(x.amount, d.currency, locale)}</bdi></span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        );
+      })()}
       <Card className="overflow-x-auto p-0">
         <h2 className="px-5 pt-5 font-semibold">{k.classesTitle}</h2>
         <p className="px-5 pb-3 text-xs text-ink-500">

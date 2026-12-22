@@ -10,6 +10,7 @@ import { getCardStatus, getParentAccount, type CardStatus } from "@/lib/parent";
 import { paymentTone } from "@/lib/school-query";
 import { Refresh } from "../../pay/[id]/refresh";
 import { CardButton } from "../card-button";
+import { OwedCard } from "./split-card";
 import { load, parentSession } from "../common";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
@@ -54,6 +55,13 @@ async function Account({ dict, locale, searchParams }: { dict: Dictionary; local
         <Card><p className="text-xs text-ink-500">{t.balance}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${a.balance > 0 ? "" : "text-success-700"}`}>{money(a.balance)}</p></Card>
         <Card><p className="text-xs text-ink-500">{t.overdue}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${a.overdue > 0 ? "text-danger-700" : ""}`}>{money(a.overdue)}</p></Card>
       </div>
+      {(a.owed ?? []).length > 0 && (
+        <Card className="mb-6">
+          <h2 className="font-semibold">{t.owed.title}</h2>
+          <p className="mb-2 mt-1 text-xs text-ink-500">{a.card ? t.owed.helpCard : t.owed.help}</p>
+          <OwedCard t={t} s={s} locale={locale} owed={a.owed!} currency={a.currency} card={a.card} />
+        </Card>
+      )}
       <Card className="mb-6">
         <h2 className="mb-3 font-semibold">{s.families.invoices}</h2>
         {a.invoices.length === 0 ? <p className="text-sm text-ink-500">{s.billing.noInvoices}</p> : (
@@ -132,7 +140,8 @@ async function Account({ dict, locale, searchParams }: { dict: Dictionary; local
               {a.payments.map((p) => (
                 <tr key={p.id} className="border-b border-sand-100 last:border-0">
                   <td className="py-2"><bdi>{formatDate(p.date, locale)}</bdi></td>
-                  <td className="py-2">{p.journal}<span className="block text-xs text-ink-500">{p.memo}</span></td>
+                  <td className="py-2">{p.journal}<span className="block text-xs text-ink-500">{p.memo}</span>
+                    {(p.split ?? []).length > 0 && <span className="block text-xs text-ink-500">{p.split!.map((x) => `${x.student ? `${x.student} · ` : ""}${x.label} ${formatMoney(x.amount, a.currency, locale)}`).join(" — ")}</span>}</td>
                   <td className="py-2 text-end font-semibold tabular-nums">{money(p.amount)}</td>
                   <td className="py-2 ps-4 text-end"><a href={`/${locale}/parent/receipt/${p.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{s.pay.receipt}</a></td>
                 </tr>

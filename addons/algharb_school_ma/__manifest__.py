@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.31.0",
+    "version": "19.0.0.32.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -55,6 +55,10 @@ term, marks handed in by the teacher and validated by the director, every later 
 class council of each term with printable minutes (results, distribution, pupils to watch, honour roll down to
 reprimand) feeding the year end; analysis by class, subject and teacher, and an early warning on a low average or a
 fall between the terms.
+
+Payments split by pupil and fee: the family's invoice stays one in accounting, but the office records what a payment
+settles for each pupil and fee (a cheque too); otherwise payments settle registration, then tuition, then the other
+services. Receipts, the family statement and the dashboard show amounts by pupil and fee.
 """,
     "category": "Education",
     "author": "algharbtech.ma",

@@ -1,3 +1,4 @@
+import json
 import logging
 import time
 
@@ -32,6 +33,8 @@ class AlgharbSchoolCardPayment(models.Model):
     cmi_error = fields.Char("Message", readonly=True)
     card_pan = fields.Char("Card", readonly=True)
     payment_id = fields.Many2one("account.payment", readonly=True)
+    split = fields.Text("Split by Pupil and Fee", readonly=True,
+                        help="The invoice lines the family chose to pay, with the amount of each (in cents).")
 
     _name_unique = models.Constraint("UNIQUE(name)", "The order reference must be unique.")
 
@@ -60,12 +63,14 @@ class AlgharbSchoolCardPayment(models.Model):
 
     # ------------------------------------------------------------------ start
     @api.model
-    def _start(self, move, lang, ok_url, fail_url, callback_url):
-        """A new order at CMI for what is left to pay on the invoice; returns the signed form to post."""
+    def _start(self, move, lang, ok_url, fail_url, callback_url, split=None):
+        """A new order at CMI for what is left to pay on the invoice (or, with split {line id: cents}, for the
+        lines the family chose); returns the signed form to post."""
         config = self._cmi_config(move.company_id)
-        amount = move.amount_residual
+        amount = sum(split.values()) / 100.0 if split else move.amount_residual
         oid = f"SCH{move.id}-{int(time.time() * 1000):x}"
-        self.sudo().create({"name": oid, "move_id": move.id, "amount": amount})
+        self.sudo().create({"name": oid, "move_id": move.id, "amount": amount,
+                            "split": json.dumps({str(k): v for k, v in split.items()}) if split else False})
         partner = move.partner_id
         form = ma_cmi.request_fields(
             client_id=config["client_id"], store_key=config["store_key"], oid=oid, amount=amount,
@@ -106,8 +111,7 @@ class AlgharbSchoolCardPayment(models.Model):
         if ma_cmi.outcome(params) != "approved":
             tx.write({**info, "state": "declined"})
             return ma_cmi.ACKNOWLEDGE
-        move = tx.move_id.sudo()
-        if move.payment_state in ("paid", "in_payment") or move.currency_id.compare_amounts(move.amount_residual, tx.amount) < 0:
+        if not tx._still_owed():
             # Paid meanwhile (e.g. at the school's desk): not captured, the card hold is released.
             tx.write({**info, "state": "failed", "cmi_error": "Invoice already paid; card not charged"})
             return ma_cmi.ACKNOWLEDGE
@@ -115,8 +119,29 @@ class AlgharbSchoolCardPayment(models.Model):
         tx.write({**info, "state": "done", "payment_id": payment.id})
         return ma_cmi.CAPTURE
 
+    def _split_lines(self):
+        try:
+            return {int(k): int(v) for k, v in json.loads(self.split or "{}").items()}
+        except ValueError:
+            return {}
+
+    def _still_owed(self):
+        """The family still owes what the card paid (not settled meanwhile, e.g. at the school's desk)."""
+        self.ensure_one()
+        move = self.move_id.sudo()
+        split = self._split_lines()
+        if not split:
+            return move.payment_state not in ("paid", "in_payment") \
+                and move.currency_id.compare_amounts(move.amount_residual, self.amount) >= 0
+        Student = self.env["algharb.student"].sudo().with_company(move.company_id)
+        owed = {row["line"].id: round(row["residual"] * 100) for row in Student._algharb_open_lines(move.partner_id)}
+        return all(owed.get(line_id, 0) >= amount for line_id, amount in split.items())
+
     def _record_payment(self):
         self.ensure_one()
+        split = self._split_lines()
+        if split:
+            return self._record_split_payment(split)
         move = self.move_id.sudo()
         wizard = self.env["account.payment.register"].sudo().with_company(move.company_id).with_context(
             active_model="account.move", active_ids=move.ids,
@@ -127,3 +152,30 @@ class AlgharbSchoolCardPayment(models.Model):
             "communication": f"{self.env._('Card')} CMI {self.name} {move.name}",
         })
         return wizard._create_payments()[:1]
+
+    def _record_split_payment(self, split):
+        """One payment per invoice for the lines the family chose, each line settled as chosen."""
+        move = self.move_id.sudo()
+        Student = self.env["algharb.student"].sudo().with_company(move.company_id)
+        lines = {row["line"].id: row for row in Student._algharb_open_lines(move.partner_id)}
+        per_move = {}
+        for line_id, amount in split.items():
+            per_move.setdefault(lines[line_id]["move"], {})[line_id] = amount
+        payments = self.env["account.payment"]
+        Allocation = self.env["algharb.school.allocation"].sudo()
+        for invoice in sorted(per_move, key=lambda m: (m.invoice_date_due or m.invoice_date, m.id)):
+            amounts = per_move[invoice]
+            wizard = self.env["account.payment.register"].sudo().with_company(invoice.company_id).with_context(
+                active_model="account.move", active_ids=invoice.ids,
+            ).create({
+                "journal_id": self._journal().id,
+                "amount": sum(amounts.values()) / 100.0,
+                "payment_date": fields.Date.context_today(self),
+                "communication": f"{self.env._('Card')} CMI {self.name} {invoice.name}",
+                "payment_difference_handling": "open",
+            })
+            payment = wizard._create_payments()[:1]
+            Allocation.create([{"payment_id": payment.id, "move_id": invoice.id, "move_line_id": line_id,
+                                "amount": amount / 100.0} for line_id, amount in amounts.items()])
+            payments |= payment
+        return payments[:1]

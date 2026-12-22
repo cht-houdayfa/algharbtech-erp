@@ -1,0 +1,73 @@
+from datetime import date
+
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestPaymentSplit(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.user.group_ids = [(4, cls.env.ref("algharb_school_ma.group_school_manager").id)]
+        S = cls.S = cls.env["algharb.student"]
+        cls.env.company.write({"algharb_school_transport_fee": 400, "algharb_school_sibling_discount": 0})
+        cls.year = S.algharb_school_year_save({"name": "2093-2094", "date_start": "2093-09-01", "date_end": "2094-06-30"})
+        level = S.algharb_school_level_save({"name": "CE2-S", "cycle": "primary", "tuition": 1500, "registration": 0})
+        cls.cls = S.algharb_school_class_save({"name": "CE2-S1", "year_id": cls.year["id"], "level_id": level["id"]})
+        cls.adam = S.algharb_school_student_create({
+            "name": "Adam S", "class_id": cls.cls["id"], "enrolment_date": "2093-09-01", "transport": True,
+            "guardian": {"name": "Famille Split", "phone": "0661000991", "lang": "fr_FR"}})
+        cls.g = cls.adam["guardian_id"]
+        cls.lina = S.algharb_school_student_create({
+            "name": "Lina S", "class_id": cls.cls["id"], "enrolment_date": "2093-09-01", "guardian_id": cls.g})
+        cls.bank = cls.env["account.journal"].search([("company_id", "=", cls.env.company.id), ("type", "=", "bank")], limit=1)
+        S.algharb_school_bill("2093-09-01", "2093-09-01")
+        S.algharb_school_bill("2093-10-01", "2093-10-01")
+
+    def _owed(self):
+        return {(r["student"], r["kind"]): r["residual"] for r in self.S.algharb_school_family(self.g)["owed"]}
+
+    def test_split_payment_by_pupil_and_fee(self):
+        S = self.S
+        self.assertEqual(self._owed(), {("Adam S", "tuition"): 3000, ("Adam S", "transport"): 800,
+                                        ("Lina S", "tuition"): 3000})
+        with self.assertRaises(UserError):  # more than owed
+            S.algharb_school_pay(self.g, None, "cash", split=[{"student_id": self.lina["id"], "kind": "tuition", "amount": 3500}])
+        with self.assertRaises(UserError):  # the total differs from the split
+            S.algharb_school_pay(self.g, 100, "cash", split=[{"student_id": self.adam["id"], "kind": "transport", "amount": 400}])
+        # Adam's transport for both months, and half of Lina's September.
+        res = S.algharb_school_pay(self.g, 1550, "cash", split=[
+            {"student_id": self.adam["id"], "kind": "transport", "amount": 800},
+            {"student_id": self.lina["id"], "kind": "tuition", "amount": 750}])
+        self.assertEqual(len(res["payments"]), 2)  # one per invoice (September, October)
+        self.assertEqual(self._owed(), {("Adam S", "tuition"): 3000, ("Lina S", "tuition"): 2250})
+        first = self.env["account.payment"].browse(res["payments"][0]["id"])
+        rows = {(r["student"], r["kind"]): r["amount"] for r in first._algharb_split_rows()}
+        self.assertEqual(rows, {("Adam S", "transport"): 400, ("Lina S", "tuition"): 750})
+        self.assertEqual(first._algharb_school_receipt()["split"][0]["student"], "Adam S")
+        # A plain payment then settles the oldest invoice in the usual order (tuition first).
+        S.algharb_school_pay(self.g, 1600, "cash")
+        self.assertEqual(self._owed(), {("Adam S", "tuition"): 1500, ("Lina S", "tuition"): 2150})
+        # The statement and the collected-by-fee figures follow.
+        partner = self.env["res.partner"].browse(self.g)
+        self.assertEqual(len(partner._algharb_school_owed()), 2)
+        today = date.today()
+        collected = S._algharb_collected_by_kind(today.replace(day=1), today)
+        self.assertGreaterEqual(collected.get("transport", 0), 800)
+        family = S.algharb_school_family(self.g)
+        self.assertTrue(any(p.get("split") for p in family["payments"]))
+
+    def test_cheque_for_a_fee(self):
+        S = self.S
+        with self.assertRaises(UserError):  # the split must equal the cheque
+            S.algharb_school_cheque_save({"partner_id": self.g, "bank": "CIH", "number": "771", "amount": 500,
+                                          "due_date": str(date.today()),
+                                          "split": [{"student_id": self.adam["id"], "kind": "transport", "amount": 400}]})
+        res = S.algharb_school_cheque_save({"partner_id": self.g, "bank": "CIH", "number": "772", "amount": 800,
+                                            "due_date": str(date.today()),
+                                            "split": [{"student_id": self.adam["id"], "kind": "transport", "amount": 800}]})
+        self.assertEqual(S.algharb_school_cheque(res["ids"][0])["split"][0]["kind"], "transport")
+        S.algharb_school_cheque_deposit(res["ids"], self.bank.id, str(date.today()))
+        self.assertNotIn(("Adam S", "transport"), self._owed())
+        self.assertEqual(self._owed()[("Adam S", "tuition")], 3000)

@@ -59,10 +59,20 @@ export type Billing = {
 };
 
 export type FamilyRow = { id: number; name: string; phone: string; balance: number; overdue: number; children: { id: number; name: string; class_name: string; state: string }[] };
+/** The fee of an invoice line ("other": a line no school fee created, e.g. a bank's fee). */
+export type LineKind = FeeKind | "other";
+/** What a family still owes for one pupil and one fee (student_id 0: not a pupil's fee). */
+export type Owed = {
+  student_id: number; student: string; kind: LineKind; label: string; residual: number;
+  lines: { invoice: string; label: string; due: string | null; residual: number }[];
+};
+/** What one payment settled, by pupil and fee. */
+export type PaymentSplit = { student: string; kind: LineKind; label: string; amount: number };
 export type Family = {
   id: number; name: string; phone: string; email: string; lang: string; children: Student[]; balance: number; overdue: number;
   invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number; residual: number; payment_state: string }[];
-  payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string }[];
+  payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string; split?: PaymentSplit[] }[];
+  owed?: Owed[];
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
   parent?: ParentAccess; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[];
 };
@@ -338,6 +348,7 @@ export type Dashboard = {
   documents?: { open: number; overdue: number };
   cheques?: ChequeCounts;
   marks?: { term: Term; books: number; validated: number; submitted: number; risks: number };
+  collected_by_kind?: { month: string; kinds: { kind: LineKind; amount: number }[] };
   day_off?: string | false; upcoming?: CalendarEntry[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);
@@ -511,7 +522,7 @@ export type Cheque = {
   id: number; guardian_id: number; guardian: string; bank: string; number: string; drawer: string; amount: number;
   due_date: string; received_on: string | null; note: string; state: ChequeState;
   deposit: { id: number; name: string; date: string } | null; bounced_on: string | null; bounce_reason: string;
-  open_bounce: boolean; settled_on: string | null; settled_note: string;
+  open_bounce: boolean; settled_on: string | null; settled_note: string; split?: PaymentSplit[];
 };
 export type ChequeCounts = {
   portfolio: number; portfolio_amount: number; due: number; due_amount: number; week: number; week_amount: number;

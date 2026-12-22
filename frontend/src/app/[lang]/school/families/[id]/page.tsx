@@ -14,6 +14,7 @@ import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, RemindedNote, str, type Search } from "../../common";
 import { ChequeBadge } from "../../cheques/common";
 import { PlanForm } from "../../cheques/forms";
+import { OwedTable } from "../owed";
 import { PayForm } from "../pay-form";
 import { ParentAccess } from "../parent-access";
 import { RemindForm } from "../remind-form";
@@ -83,6 +84,13 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
               ))}
             </ul>
           </Card>
+          {(f.owed ?? []).length > 0 && (
+            <Card>
+              <h2 className="font-semibold">{t.pay.owedTitle}</h2>
+              <p className="mb-3 mt-1 text-xs text-ink-500">{t.pay.owedHelp}</p>
+              <OwedTable t={t} owed={f.owed!} money={money} />
+            </Card>
+          )}
           <Card>
             <h2 className="mb-3 font-semibold">{t.families.invoices}</h2>
             {f.invoices.length === 0 ? <p className="text-sm text-ink-500">{t.billing.noInvoices}</p> : (
@@ -119,7 +127,8 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                   {f.payments.map((p) => (
                     <tr key={p.id} className="border-b border-sand-100 last:border-0">
                       <td className="py-2"><bdi>{formatDate(p.date, locale)}</bdi></td>
-                      <td className="py-2">{p.journal}<span className="block text-xs text-ink-500">{p.memo}</span></td>
+                      <td className="py-2">{p.journal}<span className="block text-xs text-ink-500">{p.memo}</span>
+                        {(p.split ?? []).length > 0 && <span className="block text-xs text-ink-500">{p.split!.map((x) => `${x.student ? `${x.student} · ` : ""}${x.label} ${formatMoney(x.amount, f.currency, locale)}`).join(" — ")}</span>}</td>
                       <td className="py-2 text-end font-semibold tabular-nums">{money(p.amount)}</td>
                       <td className="py-2 ps-4 text-end"><a href={`/${locale}/school/receipt/${p.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.pay.receipt}</a></td>
                     </tr>
@@ -132,7 +141,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
         <div className="flex flex-col gap-6">
           <Card className="h-fit">
             <h2 className="mb-3 font-semibold">{t.pay.title}</h2>
-            <PayForm t={t} locale={locale} family={f.id} balance={f.balance} journals={f.journals} />
+            <PayForm t={t} locale={locale} family={f.id} balance={f.balance} journals={f.journals} owed={f.owed ?? []} />
           </Card>
           {f.plan && f.plan_settings && (
             <Card className="h-fit">

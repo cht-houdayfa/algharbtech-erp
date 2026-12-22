@@ -146,6 +146,32 @@ class TestParentsPortal(TransactionCase):
             P.algharb_parent_card_start(invoice.id, "fr", "https://e.ma/ok", "https://e.ma/ko", "https://e.ma/cb")
 
 
+    def test_card_payment_by_child_and_fee(self):
+        self._invite()
+        user = self.env["res.users"].search([("login", "=", "sara.parent@example.ma")])
+        self.Student.algharb_school_cmi_save({"client_id": "600000001", "store_key": "SchoolKey|1", "live": False})
+        P = self.env["algharb.school.parent"].with_user(user)
+        owed = P.algharb_parent_account()["owed"]
+        self.assertEqual([(r["student"], r["kind"], r["residual"]) for r in owed], [("Sara", "tuition", 1200.0)])
+        with self.assertRaises(UserError):
+            P.algharb_parent_card_start_split([{"student_id": self.a["id"], "kind": "canteen"}], "fr",
+                                              "https://e.ma/ok", "https://e.ma/ko", "https://e.ma/cb")
+        form = P.algharb_parent_card_start_split([{"student_id": self.a["id"], "kind": "tuition"}], "fr",
+                                                 "https://e.ma/ok", "https://e.ma/ko", "https://e.ma/cb")
+        self.assertEqual(form["fields"]["amount"], "1200.00")
+        Tx = self.env["algharb.school.card.payment"]
+        tx = Tx.search([("move_id", "=", form["invoice_id"])], limit=1)
+        params = {"oid": tx.name, "amount": "1200.00", "currency": "504", "ProcReturnCode": "00", "Response": "Approved",
+                  "TransId": "T2"}
+        params["HASH"] = ma_cmi.sign(params, "SchoolKey|1")
+        self.assertEqual(Tx._handle_callback(params), ma_cmi.CAPTURE)
+        self.assertEqual(tx.state, "done")
+        self.assertEqual(self.env["algharb.school.allocation"].search([("payment_id", "=", tx.payment_id.id)]).amount, 1200)
+        account = P.algharb_parent_account()
+        self.assertEqual(account["owed"], [])
+        self.assertEqual(account["payments"][0]["split"][0]["student"], "Sara")
+
+
 @tagged("post_install", "-at_install")
 class TestParentsDiaryMessages(TransactionCase):
     @classmethod

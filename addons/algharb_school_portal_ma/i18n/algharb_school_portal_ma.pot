@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 07:22+0000\n"
-"PO-Revision-Date: 2026-12-22 07:22+0000\n"
+"POT-Creation-Date: 2026-12-22 07:42+0000\n"
+"PO-Revision-Date: 2026-12-22 07:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -244,6 +244,7 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
 msgid ""
 "Card payment is not available: the school has not set up its CMI account."
 msgstr ""
@@ -270,6 +271,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_services.py:0
 msgid "Choose the route."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
+msgid "Choose what to pay: nothing is left to pay on it."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -451,6 +458,7 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_api.py:0
+#: code:addons/algharb_school_portal_ma/models/parent_split.py:0
 msgid "Invalid return address."
 msgstr ""
 
@@ -679,6 +687,11 @@ msgid "Second Term"
 msgstr ""
 
 #. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__split
+msgid "Split by Pupil and Fee"
+msgstr ""
+
+#. module: algharb_school_portal_ma
 #: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_card_payment__state
 msgid "State"
 msgstr ""
@@ -704,6 +717,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "The bus is nearly home"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,help:algharb_school_portal_ma.field_algharb_school_card_payment__split
+msgid ""
+"The invoice lines the family chose to pay, with the amount of each (in "
+"cents)."
 msgstr ""
 
 #. module: algharb_school_portal_ma

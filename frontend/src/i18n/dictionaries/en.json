@@ -3076,7 +3076,8 @@
       "markReason": "Say why these validated marks change.",
       "weight": "A weight is between 0 and 4.",
       "average20": "A threshold is an average between 0 and 20.",
-      "busTime": "Write the time as 07:20."
+      "busTime": "Write the time as 07:20.",
+      "splitEmpty": "Type the amount paid for at least one pupil or fee."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3429,7 +3430,19 @@
       "working": "Recording…",
       "record": "Record the payment",
       "help": "The oldest invoices are settled first. One receipt per invoice settled.",
-      "receipt": "Receipt"
+      "receipt": "Receipt",
+      "splitToggle": "Split by pupil and fee",
+      "splitHelp": "Type what the family pays now for each pupil and fee; leave the others empty.",
+      "splitTotal": "Total received:",
+      "splitReceipt": "The receipt shows what is paid for each pupil and fee.",
+      "otherFees": "Other fees",
+      "owedAmount": "due {amount}",
+      "all": "All",
+      "owedTitle": "Still due by pupil and fee",
+      "owedHelp": "What each pupil's fees still owe, across the open invoices.",
+      "pupil": "Pupil",
+      "fee": "Fee",
+      "due": "Due"
     },
     "attendance": {
       "title": "Daily roll call",
@@ -4007,7 +4020,9 @@
       "cheques": "Cheques to deposit",
       "chequesSub": "{amount} this week · {b} bounced",
       "marks": "Validated marks",
-      "marksSub": "{s} handed in, waiting · {r} pupils to watch"
+      "marksSub": "{s} handed in, waiting · {r} pupils to watch",
+      "byKindTitle": "Collected this month by fee",
+      "byKindHelp": "Payments received since the 1st, split over the fees they settled."
     },
     "transport": {
       "title": "School transport",
@@ -4888,7 +4903,9 @@
       "noDeposits": "No deposit yet.",
       "chequeCount": "{n} cheque(s)",
       "slip": "Deposit slip",
-      "print": "Print the slip"
+      "print": "Print the slip",
+      "splitToggle": "This cheque pays some pupils or fees only",
+      "splitFor": "Pays for"
     },
     "plans": {
       "title": "Payment plans",
@@ -5044,6 +5061,13 @@
       "riskLow": "Your child's average in {term} is {avg} / {scale}, under the expected level.",
       "riskDrop": "Your child's average fell from {prev} to {avg} / {scale} since the last term.",
       "riskHelp": "Contact the school to agree on support."
+    },
+    "owed": {
+      "title": "What is left to pay, by child and service",
+      "help": "Pay at the school's office, naming the child or service if you wish.",
+      "helpCard": "Tick what you want to pay now (a child, transport…), then pay by card.",
+      "chosen": "Chosen:",
+      "payChosen": "Pay the selection by card"
     }
   },
   "teacher": {

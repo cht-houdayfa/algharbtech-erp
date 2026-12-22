@@ -7,7 +7,7 @@ import { Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { odooConfigured } from "@/lib/odoo";
-import { getSchoolCheque, listFamilies } from "@/lib/school";
+import { getFamily, getSchoolCheque, listFamilies } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { guarded, NeedOdoo, str, type Search } from "../../common";
 import { ChequeForm } from "../forms";
@@ -39,6 +39,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   if ("denied" in res) return res.denied;
   const { families, replaces } = res.data;
   const family = replaces?.guardian_id ?? (Number(str(sp.family)) || null);
+  const owed = family && !replaces ? ((await getFamily(locale, key, family).catch(() => null))?.owed ?? []) : [];
   const name = families.find((f) => f.id === family)?.name ?? replaces?.guardian;
   const back = family && !replaces ? `/${locale}/school/families/${family}` : `/${locale}/school/cheques?status=portfolio`;
   const today = new Date().toISOString().slice(0, 10);
@@ -50,7 +51,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
       {name && !replaces && <p className="text-sm text-ink-500">{k.family}: <strong>{name}</strong></p>}
       <Card>
         <ChequeForm t={t} locale={locale} families={families.map((f) => ({ id: f.id, name: f.name }))} family={family} today={today}
-          back={back} replaces={replaces?.id} amount={replaces ? replaces.amount + (replaces.fee_invoice?.total ?? 0) : undefined} />
+          back={back} replaces={replaces?.id} amount={replaces ? replaces.amount + (replaces.fee_invoice?.total ?? 0) : undefined} owed={owed} />
       </Card>
     </div>
   );
