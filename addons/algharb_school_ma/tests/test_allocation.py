@@ -71,3 +71,28 @@ class TestPaymentSplit(TransactionCase):
         S.algharb_school_cheque_deposit(res["ids"], self.bank.id, str(date.today()))
         self.assertNotIn(("Adam S", "transport"), self._owed())
         self.assertEqual(self._owed()[("Adam S", "tuition")], 3000)
+
+    def test_revenue_account_and_year_per_fee(self):
+        S = self.S
+        # The Moroccan chart opens one services account per fee at the next billing.
+        self.env.company.chart_template = "ma"
+        S.algharb_school_bill("2093-11-01", "2093-11-01")
+        charges = self.env["algharb.school.charge"].search([("guardian_id", "=", self.g)])
+        november = charges.filtered(lambda c: c.month == date(2093, 11, 1))
+        self.assertEqual({c.kind: c.move_line_id.account_id.code for c in november},
+                         {"tuition": "712431", "transport": "712433"})
+        self.assertEqual(self.env.company.algharb_school_income_transport_id.code, "712433")
+        november.move_id.button_draft()
+        november.move_id.button_cancel()
+        year = self.env["algharb.school.year"].browse(self.year["id"])
+        def figures():
+            return {r["kind"]: (r["billed"], r["collected"], r["due"]) for r in S._algharb_year_by_kind(year)}
+        self.assertEqual(figures(), {"tuition": (6000, 0, 6000), "transport": (800, 0, 800)})
+        S.algharb_school_pay(self.g, 400, "cash", split=[{"student_id": self.adam["id"], "kind": "transport", "amount": 400}])
+        self.assertEqual(figures(), {"tuition": (6000, 0, 6000), "transport": (800, 400, 400)})
+        # A credit note lowers what was billed; it is not money collected.
+        move = charges.move_id.filtered(lambda m: m.invoice_date == date(2093, 10, 1))
+        move._reverse_moves([{"invoice_date": move.invoice_date}], cancel=True)
+        after = figures()
+        self.assertEqual(after["tuition"], (3000, 0, 3000))
+        self.assertEqual(after["transport"][1], 400)

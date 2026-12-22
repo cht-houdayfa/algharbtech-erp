@@ -139,6 +139,33 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           </Card>
         );
       })()}
+      {(d.by_kind_year ?? []).length > 0 && (() => {
+        const rows = d.by_kind_year!;
+        const sum = (f: "billed" | "collected" | "due") => rows.reduce((total, r) => total + r[f], 0);
+        const all = [...rows.map((r) => ({ ...r, label: r.kind === "other" ? t.pay.otherFees : t.fees[r.kind] })),
+          { kind: "total", label: k.yearTotal, billed: sum("billed"), collected: sum("collected"), due: sum("due") }];
+        return (
+          <Card>
+            <h2 className="font-semibold">{k.yearByKindTitle}</h2>
+            <p className="mb-2 mt-1 text-xs text-ink-500">{k.yearByKindHelp}</p>
+            <ul className="divide-y divide-sand-100 text-sm">
+              {all.map((r) => (
+                <li key={r.kind} className={`py-2.5 sm:grid sm:grid-cols-[10rem_1fr] sm:items-center ${r.kind === "total" ? "font-semibold" : ""}`}>
+                  <p className="font-medium">{r.label}</p>
+                  <dl className="mt-1 grid grid-cols-3 gap-2 sm:mt-0">
+                    {([["billed", k.yearBilled], ["collected", k.yearCollected], ["due", k.yearDue]] as const).map(([field, label]) => (
+                      <div key={field} className="min-w-0">
+                        <dt className="text-xs font-normal text-ink-500">{label}</dt>
+                        <dd className="text-xs tabular-nums sm:text-sm"><bdi>{formatMoney(r[field], d.currency, locale)}</bdi></dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        );
+      })()}
       <Card className="overflow-x-auto p-0">
         <h2 className="px-5 pt-5 font-semibold">{k.classesTitle}</h2>
         <p className="px-5 pb-3 text-xs text-ink-500">

@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.32.0",
+    "version": "19.0.0.33.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -59,6 +59,9 @@ fall between the terms.
 Payments split by pupil and fee: the family's invoice stays one in accounting, but the office records what a payment
 settles for each pupil and fee (a cheque too); otherwise payments settle registration, then tuition, then the other
 services. Receipts, the family statement and the dashboard show amounts by pupil and fee.
+
+Each fee posts to its own services revenue account (7124), so transport, canteen, tuition and registration show
+separately in the books; the dashboard gives billed, collected and due per fee for the school year.
 """,
     "category": "Education",
     "author": "algharbtech.ma",

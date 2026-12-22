@@ -349,6 +349,7 @@ export type Dashboard = {
   cheques?: ChequeCounts;
   marks?: { term: Term; books: number; validated: number; submitted: number; risks: number };
   collected_by_kind?: { month: string; kinds: { kind: LineKind; amount: number }[] };
+  by_kind_year?: { kind: LineKind; billed: number; collected: number; due: number }[];
   day_off?: string | false; upcoming?: CalendarEntry[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);

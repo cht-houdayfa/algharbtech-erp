@@ -4022,7 +4022,13 @@
       "marks": "Validated marks",
       "marksSub": "{s} handed in, waiting · {r} pupils to watch",
       "byKindTitle": "Collected this month by fee",
-      "byKindHelp": "Payments received since the 1st, split over the fees they settled."
+      "byKindHelp": "Payments received since the 1st, split over the fees they settled.",
+      "yearByKindTitle": "This school year by fee",
+      "yearByKindHelp": "Posted invoices of the year, taxes included, less credit notes.",
+      "yearBilled": "Billed",
+      "yearCollected": "Collected",
+      "yearDue": "Still due",
+      "yearTotal": "Total"
     },
     "transport": {
       "title": "School transport",

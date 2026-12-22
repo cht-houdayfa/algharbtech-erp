@@ -321,6 +321,37 @@ class AlgharbStudent(models.Model):
         return {kind: round(amount, 2) for kind, amount in out.items() if amount}
 
     @api.model
+    def _algharb_year_by_kind(self, year):
+        """Per fee over a school year: billed (less credit notes), collected and still due, taxes included."""
+        charges = self.env["algharb.school.charge"].sudo().search([
+            ("company_id", "=", self.env.company.id), ("year_id", "=", year.id), ("move_id.state", "=", "posted"),
+            ("move_id.move_type", "=", "out_invoice")])
+        kind_of = {c.move_line_id.id: c.kind for c in charges}
+        billed, due = defaultdict(float), defaultdict(float)
+        for move in charges.move_id:
+            credits = move.line_ids.filtered(
+                lambda l: l.account_id.account_type == "asset_receivable").matched_credit_ids
+            refunds = credits.filtered(lambda p: p.credit_move_id.move_id.move_type == "out_refund")
+            # Only part-settled or credited invoices need their lines settled one by one.
+            if refunds or (credits and not move.currency_id.is_zero(move.amount_residual)):
+                split = move._algharb_split()
+                rows = [(row["key"], row["total"], row["residual"]) for row in split["lines"]]
+                refunded = defaultdict(float)
+                for partial, _payment, amounts in split["partials"]:
+                    if partial in refunds:
+                        for key, amount in amounts.items():
+                            refunded[key] += amount
+            else:
+                rows = [(l.id, l.price_total, 0.0 if credits else l.price_total) for l in move.invoice_line_ids]
+                refunded = {}
+            for key, total, residual in rows:
+                if key in kind_of:
+                    billed[kind_of[key]] += total - refunded.get(key, 0.0)
+                    due[kind_of[key]] += residual
+        return [{"kind": kind, "billed": round(billed[kind], 2), "collected": round(billed[kind] - due[kind], 2),
+                 "due": round(due[kind], 2)} for kind in sorted(billed, key=lambda k: KIND_ORDER.get(k, 9))]
+
+    @api.model
     def algharb_school_dashboard(self):
         result = super().algharb_school_dashboard()
         if result.get("year"):
@@ -330,6 +361,8 @@ class AlgharbStudent(models.Model):
                 "kinds": [{"kind": kind, "amount": amount} for kind, amount in sorted(
                     self._algharb_collected_by_kind(today.replace(day=1), today).items(),
                     key=lambda x: KIND_ORDER.get(x[0], 9))]}
+            year = self.env["algharb.school.year"]._current()
+            result["by_kind_year"] = self._algharb_year_by_kind(year)
         return result
 
 

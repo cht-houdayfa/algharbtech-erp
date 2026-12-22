@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 07:41+0000\n"
-"PO-Revision-Date: 2026-12-22 07:41+0000\n"
+"POT-Creation-Date: 2026-12-22 12:25+0000\n"
+"PO-Revision-Date: 2026-12-22 12:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1379,6 +1379,11 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__canteen_plan
 msgid "Canteen Plan"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_canteen_id
+msgid "Canteen Revenue Account"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -4725,6 +4730,11 @@ msgid "Other Document"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_other_id
+msgid "Other School Revenue Account"
+msgstr ""
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/allocation.py:0
 msgid "Other fees"
@@ -5181,6 +5191,11 @@ msgid "Registration Invoice"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_registration_id
+msgid "Registration Revenue Account"
+msgstr ""
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/contract.py:0
 msgid "Registration fee"
@@ -5289,6 +5304,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__enrolment_ids
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_enrolments
 msgid "Results of the Year"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_company_form_school
+msgid "Revenue Accounts"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -5571,6 +5591,30 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Canteen"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Registration"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Transport"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Tuition"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/contract.py:0
 msgid "School transport"
 msgstr ""
@@ -5725,6 +5769,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_stop__sequence
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__sequence
 msgid "Sequence"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "Services Provided"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -7290,6 +7340,11 @@ msgid "Transport"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_transport_id
+msgid "Transport Revenue Account"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_health__medication
 msgid "Treatment Taken at School"
 msgstr ""
@@ -7323,6 +7378,11 @@ msgstr ""
 #: code:addons/algharb_school_ma/models/contract.py:0
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__tuition
 msgid "Tuition"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_tuition_id
+msgid "Tuition Revenue Account"
 msgstr ""
 
 #. module: algharb_school_ma

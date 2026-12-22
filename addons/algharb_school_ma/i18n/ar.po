@@ -1394,6 +1394,11 @@ msgid "Canteen Plan"
 msgstr "صيغة المطعم"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_canteen_id
+msgid "Canteen Revenue Account"
+msgstr "حساب مداخيل المطعم"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_class__capacity
 msgid "Capacity"
 msgstr "الطاقة الاستيعابية"
@@ -4747,6 +4752,11 @@ msgid "Other Document"
 msgstr "وثيقة أخرى"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_other_id
+msgid "Other School Revenue Account"
+msgstr "حساب المداخيل الأخرى للمدرسة"
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/allocation.py:0
 msgid "Other fees"
@@ -5210,6 +5220,11 @@ msgid "Registration Invoice"
 msgstr "فاتورة التسجيل"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_registration_id
+msgid "Registration Revenue Account"
+msgstr "حساب مداخيل التسجيل"
+
+#. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/contract.py:0
 msgid "Registration fee"
@@ -5319,6 +5334,11 @@ msgstr "استراح في المصحة"
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_enrolments
 msgid "Results of the Year"
 msgstr "نتائج السنة"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_company_form_school
+msgid "Revenue Accounts"
+msgstr "حسابات المداخيل"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_crew__role
@@ -5600,6 +5620,30 @@ msgstr "التأمين المدرسي أو التغطية الصحية مع رق
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Canteen"
+msgstr "خدمات مدرسية - المطعم"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Registration"
+msgstr "خدمات مدرسية - التسجيل"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Transport"
+msgstr "خدمات مدرسية - النقل"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Tuition"
+msgstr "خدمات مدرسية - واجب التمدرس"
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/contract.py:0
 msgid "School transport"
 msgstr "النقل المدرسي"
@@ -5757,6 +5801,12 @@ msgstr "أُرسل إلى المنزل"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_subject__sequence
 msgid "Sequence"
 msgstr "الترتيب"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "Services Provided"
+msgstr "خدمات مقدمة"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_calendar__official_key
@@ -7351,6 +7401,11 @@ msgid "Transport"
 msgstr "النقل"
 
 #. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_transport_id
+msgid "Transport Revenue Account"
+msgstr "حساب مداخيل النقل"
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_health__medication
 msgid "Treatment Taken at School"
 msgstr "علاج يؤخذ في المؤسسة"
@@ -7385,6 +7440,11 @@ msgstr "الثلاثاء"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__tuition
 msgid "Tuition"
 msgstr "واجب التمدرس"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_tuition_id
+msgid "Tuition Revenue Account"
+msgstr "حساب مداخيل التمدرس"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_application__state__review

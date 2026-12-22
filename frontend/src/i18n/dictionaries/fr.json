@@ -4022,7 +4022,13 @@
       "marks": "Notes validées",
       "marksSub": "{s} remises en attente · {r} élèves à suivre",
       "byKindTitle": "Encaissé ce mois par type de frais",
-      "byKindHelp": "Paiements reçus depuis le 1er, répartis sur les frais qu'ils ont réglés."
+      "byKindHelp": "Paiements reçus depuis le 1er, répartis sur les frais qu'ils ont réglés.",
+      "yearByKindTitle": "L'année scolaire par type de frais",
+      "yearByKindHelp": "Factures validées de l'année, TTC, avoirs déduits.",
+      "yearBilled": "Facturé",
+      "yearCollected": "Encaissé",
+      "yearDue": "Reste dû",
+      "yearTotal": "Total"
     },
     "transport": {
       "title": "Transport scolaire",

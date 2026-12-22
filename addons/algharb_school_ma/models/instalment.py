@@ -154,7 +154,8 @@ class AlgharbSchoolCheque(models.Model):
                 "invoice_line_ids": [(0, 0, {
                     "name": Move.env._("Bank fee for the bounced cheque %(bank)s no. %(number)s",
                                        bank=self.bank, number=self.number),
-                    "quantity": 1, "price_unit": fee, "tax_ids": [(5, 0, 0)]})],
+                    "quantity": 1, "price_unit": fee, "tax_ids": [(5, 0, 0)],
+                    **self.company_id._algharb_income_vals("other")})],
             })
             move.action_post()
             vals["fee_move_id"] = move.id
