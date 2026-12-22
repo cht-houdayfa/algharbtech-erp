@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.30.0",
+    "version": "19.0.0.31.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -48,6 +48,13 @@ Payment plans: a family pays each month, each term or the whole year in advance 
 tuition), billed at the start of each period. Cheques received from families, post-dated or not, kept in a portfolio
 until the date written on them, deposited at the bank on a printable deposit slip (which records the payments), given
 back, or bounced (the payment is cancelled, the bank's fee billed, a replacement cheque followed).
+
+Marks monitoring: each level's assessment scheme (1 to 4 tests a term, integrated activities and oral with a weight,
+marks out of 10 in primary and out of 20 otherwise, as Massar); absent, exempted and make-up marks; a deadline per
+term, marks handed in by the teacher and validated by the director, every later change logged with its reason; the
+class council of each term with printable minutes (results, distribution, pupils to watch, honour roll down to
+reprimand) feeding the year end; analysis by class, subject and teacher, and an early warning on a low average or a
+fall between the terms.
 """,
     "category": "Education",
     "author": "algharbtech.ma",
@@ -73,6 +80,7 @@ back, or bounced (the payment is cancelled, the bank's fee billed, a replacement
         "report/school_contract.xml",
         "data/cheque_sequence.xml",
         "report/school_cheque_deposit.xml",
+        "report/school_council.xml",
     ],
     "installable": True,
 }

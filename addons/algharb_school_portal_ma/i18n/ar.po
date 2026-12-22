@@ -22,6 +22,34 @@ msgstr "ستصل %(bus)s إلى %(stop)s بعد نحو %(minutes)s دقيقة (%
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid ""
+"%(child)s's average fell from %(prev)s to %(avg)s / %(scale)s since the "
+"first term."
+msgstr ""
+"تراجع معدل %(child)s من %(prev)s إلى %(avg)s / %(scale)s منذ الدورة الأولى."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid ""
+"%(child)s's average this term is %(avg)s / %(scale)s, under %(floor)s. The "
+"school suggests talking with the teachers."
+msgstr ""
+"معدل %(child)s في هذه الدورة هو %(avg)s / %(scale)s، أقل من %(floor)s. تقترح"
+" المؤسسة التواصل مع الأساتذة."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid ""
+"%(count)s pupil(s) of %(class)s need attention after the latest validated "
+"marks."
+msgstr ""
+"%(count)s تلميذ(ة) من %(class)s يحتاجون إلى متابعة بعد آخر نقط مصادق عليها."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
 msgid "%(doc)s of %(name)s is ready at the school office."
 msgstr "%(doc)s الخاصة بـ%(name)s جاهزة بإدارة المؤسسة."
@@ -145,6 +173,12 @@ msgstr "نزل %s من الحافلة"
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "%s wrote to the school."
 msgstr "%s راسل المدرسة."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid "%s's marks"
+msgstr "نقط %s"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -331,6 +365,12 @@ msgstr "الاسم المعروض"
 #: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
 msgid "Document ready: %s"
 msgstr "وثيقة جاهزة: %s"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid "Early warning"
+msgstr "إنذار مبكر"
 
 #. module: algharb_school_portal_ma
 #. odoo-python
@@ -750,6 +790,7 @@ msgstr "هذا البريد الإلكتروني مستعمل في حساب آخ
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 #: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
 msgid "This file no longer exists."
 msgstr "هذا الملف لم يعد موجوداً."
@@ -794,6 +835,12 @@ msgstr "رسائل كثيرة خلال الساعة الأخيرة: المرجو
 #: model_terms:ir.ui.view,arch_db:algharb_school_portal_ma.view_school_card_payment_list
 msgid "Total"
 msgstr "المجموع"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid "Validate the marks of these subjects first: %s"
+msgstr "صادق أولًا على نقط هذه المواد: %s"
 
 #. module: algharb_school_portal_ma
 #: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_card_payment__state__pending

@@ -91,3 +91,12 @@ access_school_pay_plan_manager,algharb.school.pay.plan manager,model_algharb_sch
 access_school_cheque_user,algharb.school.cheque user,model_algharb_school_cheque,group_school_user,1,1,1,0
 access_school_cheque_manager,algharb.school.cheque manager,model_algharb_school_cheque,group_school_manager,1,1,1,1
 access_school_cheque_deposit_user,algharb.school.cheque.deposit user,model_algharb_school_cheque_deposit,group_school_user,1,1,1,0
+access_school_markbook_user,algharb.school.markbook user,model_algharb_school_markbook,group_school_user,1,1,1,0
+access_school_markbook_manager,algharb.school.markbook manager,model_algharb_school_markbook,group_school_manager,1,1,1,1
+access_school_markbook_teacher,algharb.school.markbook teacher,model_algharb_school_markbook,group_school_teacher,1,0,0,0
+access_school_grade_log_user,algharb.school.grade.log user,model_algharb_school_grade_log,group_school_user,1,0,0,0
+access_school_grade_log_teacher,algharb.school.grade.log teacher,model_algharb_school_grade_log,group_school_teacher,1,0,0,0
+access_school_council_user,algharb.school.council user,model_algharb_school_council,group_school_user,1,1,1,0
+access_school_council_manager,algharb.school.council manager,model_algharb_school_council,group_school_manager,1,1,1,1
+access_school_risk_user,algharb.school.risk user,model_algharb_school_risk,group_school_user,1,1,1,0
+access_school_risk_manager,algharb.school.risk manager,model_algharb_school_risk,group_school_manager,1,1,1,1

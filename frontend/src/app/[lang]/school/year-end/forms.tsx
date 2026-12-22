@@ -4,14 +4,19 @@ import { useActionState } from "react";
 import { Badge, Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { Decision, ReenrolLine, YearEnd } from "@/lib/school";
-import { DECISION_TONE } from "@/lib/school-query";
+import type { Decision, Distinction, ReenrolLine, YearEnd } from "@/lib/school";
+import { DECISION_TONE, DISTINCTION_TONE } from "@/lib/school-query";
 import { billReenrolment, reenrolPupils, reopenYear, startYear, yearDecisions, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
 const DECISIONS: Decision[] = ["promoted", "repeat", "graduated", "left"];
-const avg = (n: number | null) => (n === null ? "—" : n.toFixed(2));
+const avg = (n: number | null, scale = 20) => (n === null ? "—" : ((n * scale) / 20).toFixed(2));
+
+/** The class council decision of one term, under that term's average. */
+function DistinctionMark({ t, d }: { t: T; d?: Distinction | null }) {
+  return d ? <span className="mt-1 block"><Badge tone={DISTINCTION_TONE[d]}>{t.grades.distinctions[d]}</Badge></span> : null;
+}
 
 /** The class council: each pupil's yearly average and the decision, proposed from the pass average. */
 export function DecisionsForm({ t, locale, data }: { t: T; locale: Locale; data: YearEnd }) {
@@ -34,7 +39,7 @@ export function DecisionsForm({ t, locale, data }: { t: T; locale: Locale; data:
                   <th className="py-2 text-start font-medium">{t.students.name}</th>
                   <th className="px-2 py-2 text-end font-medium">{t.grades.terms["1"]}</th>
                   <th className="px-2 py-2 text-end font-medium">{t.grades.terms["2"]}</th>
-                  <th className="px-2 py-2 text-end font-medium">{t.yearEnd.yearly}</th>
+                  <th className="px-2 py-2 text-end font-medium">{t.yearEnd.yearly} <span className="opacity-75">/ {cls.scale ?? 20}</span></th>
                   <th className="px-2 py-2 text-start font-medium">{t.yearEnd.proposed}</th>
                   <th className="py-2 text-start font-medium">{t.yearEnd.decision}</th>
                 </tr>
@@ -44,9 +49,9 @@ export function DecisionsForm({ t, locale, data }: { t: T; locale: Locale; data:
                   <tr key={p.id} className="border-b border-sand-100 last:border-0">
                     <td className="py-2 font-semibold tabular-nums">{p.rank ?? "—"}</td>
                     <td className="py-2 font-medium"><input type="hidden" name="pupil" value={p.id} />{p.name}</td>
-                    <td className="px-2 py-2 text-end tabular-nums">{avg(p.average_1)}</td>
-                    <td className="px-2 py-2 text-end tabular-nums">{avg(p.average_2)}</td>
-                    <td className="px-2 py-2 text-end font-bold tabular-nums">{avg(p.average)}</td>
+                    <td className="px-2 py-2 text-end tabular-nums">{avg(p.average_1, cls.scale)}<DistinctionMark t={t} d={p.distinction_1} /></td>
+                    <td className="px-2 py-2 text-end tabular-nums">{avg(p.average_2, cls.scale)}<DistinctionMark t={t} d={p.distinction_2} /></td>
+                    <td className="px-2 py-2 text-end font-bold tabular-nums">{avg(p.average, cls.scale)}</td>
                     <td className="px-2 py-2">{p.proposed ? <Badge tone={DECISION_TONE[p.proposed]}>{t.yearEnd.decisions[p.proposed]}</Badge> : <span className="text-xs text-warning-700">{t.yearEnd.noMarks}</span>}</td>
                     <td className="py-2">
                       {manager ? (

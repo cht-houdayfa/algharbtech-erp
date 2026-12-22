@@ -7,7 +7,8 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getChild, getParentHealth, getParentObservations, type ParentObservations } from "@/lib/parent";
+import { DISTINCTION_TONE } from "@/lib/school-query";
+import { getChild, getParentHealth, getParentMarks, getParentObservations, type ParentMarks, type ParentObservations } from "@/lib/parent";
 import { HealthAlerts } from "../../../school/health/form";
 import { ExitLine, IncidentLine, VisitLine } from "../../../school/life/lists";
 import { load, parentSession, termTone } from "../../common";
@@ -36,13 +37,16 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
   const id = Number((await params).id);
   const sp = await searchParams;
   const { key } = await parentSession(locale);
-  const [res, obs, health] = await Promise.all([
+  const [res, obs, health, marks] = await Promise.all([
     load(locale, t.noAccess, () => getChild(locale, key, id, typeof sp.term === "string" ? sp.term : undefined)),
     getParentObservations(locale, key, id).catch(() => null),
     getParentHealth(locale, key, id).catch(() => null),
+    getParentMarks(locale, key, id, typeof sp.mterm === "string" ? sp.mterm : undefined).catch(() => null),
   ]);
   if ("denied" in res) return res.denied;
   const c = res.data;
+  const tests = c.card?.tests ?? 4;
+  const scale = c.card?.scale ?? 20;
   const base = `/${locale}/parent/child/${c.id}`;
   return (
     <>
@@ -67,9 +71,10 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
           {!c.card || !c.term ? <p className="text-sm text-ink-500">{t.noResults}</p> : (
             <>
               <div className="mb-4 flex flex-wrap items-center gap-x-8 gap-y-3">
-                <div><p className="text-xs text-ink-500">{g.general}</p><p className={`text-2xl font-bold tabular-nums ${termTone(c.card.average)}`}><bdi>{num(c.card.average)} / 20</bdi></p></div>
+                <div><p className="text-xs text-ink-500">{g.general}</p><p className={`text-2xl font-bold tabular-nums ${termTone(c.card.average, c.card.scale ?? 20)}`}><bdi>{num(c.card.average)} / {c.card.scale ?? 20}</bdi></p></div>
                 <div><p className="text-xs text-ink-500">{g.rank}</p><p className="text-lg font-semibold tabular-nums"><bdi>{c.card.rank ?? "—"} / {c.card.size}</bdi></p></div>
                 {c.card.mention && <Badge tone="success">{g.mentions[c.card.mention]}</Badge>}
+                {c.card.distinction && <Badge tone={DISTINCTION_TONE[c.card.distinction]}>{g.distinctions[c.card.distinction]}</Badge>}
                 <a href={`/${locale}/parent/report-card/${c.id}/${c.term}`} className="ms-auto rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{g.reportCard} (PDF)</a>
               </div>
               <div className="overflow-x-auto">
@@ -77,7 +82,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                   <thead className="text-xs text-ink-500">
                     <tr className="border-b border-sand-200">
                       <th className="py-2 text-start font-medium">{g.subject}</th>
-                      {[1, 2, 3, 4].map((n) => <th key={n} className="px-1 py-2 text-center font-medium">{g.test.replace("{n}", String(n))}</th>)}
+                      {Array.from({ length: tests }, (_, i) => i + 1).map((n) => <th key={n} className="px-1 py-2 text-center font-medium">{g.test.replace("{n}", String(n))}</th>)}
                       <th className="py-2 text-end font-medium">{g.average}</th>
                       <th className="py-2 text-end font-medium">{g.rank}</th>
                     </tr>
@@ -86,8 +91,8 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                     {c.card.subjects.map((s) => (
                       <tr key={s.name} className="border-b border-sand-100 last:border-0">
                         <td className="py-2">{s.name} <span className="text-xs text-ink-500">×{s.coefficient}</span></td>
-                        {s.marks.map((m, i) => <td key={i} className="px-1 py-2 text-center tabular-nums">{m === null ? "—" : m.toFixed(2)}</td>)}
-                        <td className={`py-2 text-end font-semibold tabular-nums ${termTone(s.average)}`}>{num(s.average)}</td>
+                        {Array.from({ length: tests }, (_, i) => s.marks[i] ?? null).map((m, i) => <td key={i} className="px-1 py-2 text-center tabular-nums">{m === null ? "—" : m.toFixed(2)}</td>)}
+                        <td className={`py-2 text-end font-semibold tabular-nums ${termTone(s.average, scale)}`}>{num(s.average)}</td>
                         <td className="py-2 text-end tabular-nums text-ink-500">{s.rank ?? "—"}</td>
                       </tr>
                     ))}
@@ -149,6 +154,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
           {c.unjustified > 0 && <p className="mt-3 text-xs text-ink-500">{t.justifyHelp}</p>}
         </Card>
       </div>
+      {marks && <Marks dict={dict} base={base} marks={marks} />}
       {health && (
         <Card className="mt-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -181,6 +187,91 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
         </Card>
       )}
     </>
+  );
+}
+
+/** The marks of each test once the director validated them, the progress between the terms, and the school's
+ * early warnings. */
+function Marks({ dict, base, marks }: { dict: Dictionary; base: string; marks: ParentMarks }) {
+  const t = dict.parent.marks;
+  const g = dict.school.grades;
+  const k = marks.scale;
+  const shown = marks.subjects.filter((s) => s.validated);
+  const top = Math.max(k, ...marks.progress.flatMap((p) => [p.t1 ?? 0, p.t2 ?? 0]));
+  return (
+    <Card className="mt-6">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-semibold">{t.title}</h2>
+          <p className="mt-1 text-xs text-ink-500">{t.intro}</p>
+        </div>
+        <nav className="flex gap-1 rounded-xl bg-sand-100 p-1 text-sm">
+          {(["1", "2"] as const).map((tm) => (
+            <Link key={tm} href={`${base}?mterm=${tm}`} aria-current={marks.term === tm ? "page" : undefined}
+              className={`rounded-lg px-3 py-1.5 ${marks.term === tm ? "bg-white font-semibold shadow-sm" : "text-ink-500 hover:text-ink-900"}`}>{g.terms[tm]}</Link>
+          ))}
+        </nav>
+      </div>
+      {marks.risks.length > 0 && (
+        <div className="mb-4 rounded-xl bg-warning-100 px-4 py-3 text-sm text-warning-700">
+          {marks.risks.map((r, i) => (
+            <p key={i}>{r.reason === "low" ? t.riskLow.replace("{term}", g.terms[r.term]).replace("{avg}", num(r.average)).replace("{scale}", String(k))
+              : t.riskDrop.replace("{prev}", num(r.previous)).replace("{avg}", num(r.average)).replace("{scale}", String(k))}</p>
+          ))}
+          <p className="mt-1 text-xs">{t.riskHelp}</p>
+        </div>
+      )}
+      {shown.length === 0 ? <p className="text-sm text-ink-500">{t.none}</p> : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-xs text-ink-500">
+              <tr className="border-b border-sand-200">
+                <th className="py-2 text-start font-medium">{g.subject}</th>
+                {Array.from({ length: marks.tests }, (_, i) => <th key={i} className="px-1 py-2 text-center font-medium">{g.test.replace("{n}", String(i + 1))}</th>)}
+                {marks.activity && <th className="px-1 py-2 text-center font-medium">{g.activity}</th>}
+                {marks.oral && <th className="px-1 py-2 text-center font-medium">{g.oral}</th>}
+                <th className="py-2 text-end font-medium">{g.average} <span className="opacity-75">/ {k}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((s) => (
+                <tr key={s.id} className="border-b border-sand-100 last:border-0">
+                  <td className="py-2">{s.name}</td>
+                  {Array.from({ length: marks.tests }, (_, i) => s.cells[i] ?? null).map((cell, i) => (
+                    <td key={i} className="px-1 py-2 text-center tabular-nums" dir="ltr">{cell ? (cell.status === "given" ? num(cell.mark) : cell.status === "exempt" ? t.exempt : cell.makeup !== null ? `${num(cell.makeup)}*` : t.absent) : "—"}</td>
+                  ))}
+                  {marks.activity && <td className="px-1 py-2 text-center tabular-nums">{num(s.activity)}</td>}
+                  {marks.oral && <td className="px-1 py-2 text-center tabular-nums">{num(s.oral)}</td>}
+                  <td className={`py-2 text-end font-semibold tabular-nums ${termTone(s.average, k)}`}>{num(s.average)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-2 text-xs text-ink-500">{t.legend}</p>
+        </div>
+      )}
+      {marks.subjects.some((s) => !s.validated) && shown.length > 0 && <p className="mt-2 text-xs text-ink-500">{t.waiting}</p>}
+      {marks.progress.length > 0 && (
+        <div className="mt-5">
+          <h3 className="mb-2 text-sm font-semibold">{t.progress}</h3>
+          <ul className="flex flex-col gap-2 text-sm">
+            {marks.progress.map((p) => (
+              <li key={p.name} className="grid grid-cols-[8rem_1fr] items-center gap-3">
+                <span className="truncate">{p.name}</span>
+                <span className="flex flex-col gap-1">
+                  {([["t1", p.t1, "bg-sand-400"], ["t2", p.t2, "bg-brand-600"]] as const).map(([key, v, color]) => (
+                    <span key={key} className="flex items-center gap-2">
+                      <span className={`h-2.5 rounded-full ${color}`} style={{ width: `${v === null ? 0 : Math.max(2, (v / top) * 75)}%` }} />
+                      <span className="text-xs tabular-nums text-ink-500">{v === null ? "" : `${g.terms[key === "t1" ? "1" : "2"]} · ${v.toFixed(2)}`}</span>
+                    </span>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Card>
   );
 }
 

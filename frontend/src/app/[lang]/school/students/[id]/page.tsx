@@ -121,7 +121,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
               <ul className="divide-y divide-sand-100">
                 {s.terms.map((r) => (
                   <li key={r.term} className="flex items-center justify-between gap-2 py-2 text-sm">
-                    <span>{t.grades.terms[r.term]}{r.average !== null && <span className="ms-2 font-semibold tabular-nums"><bdi>{r.average.toFixed(2)} / 20</bdi></span>}</span>
+                    <span>{t.grades.terms[r.term]}{r.average !== null && <span className="ms-2 font-semibold tabular-nums"><bdi>{r.average.toFixed(2)} / {r.scale ?? 20}</bdi></span>}</span>
                     <a href={`/${locale}/school/report-card/${s.id}/${r.term}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.grades.reportCard}</a>
                   </li>
                 ))}

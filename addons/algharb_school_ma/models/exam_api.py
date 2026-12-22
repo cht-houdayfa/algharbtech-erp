@@ -184,14 +184,18 @@ class AlgharbStudent(models.Model):
         subject = self.env["algharb.school.subject"].sudo().browse(int(subject_id or 0)).exists()
         if not subject or subject.level_id != cls.level_id:
             raise UserError(self.env._("Choose a subject of this class's level."))
-        if str(term) not in ("1", "2") or int(test or 0) not in (1, 2, 3, 4):
+        kind = str(test) if str(test) in ("activity", "oral") else "test"
+        if str(term) not in ("1", "2") or (kind == "test" and str(test) not in ("1", "2", "3", "4")):
             raise UserError(self.env._("Choose the term and the mark."))
-        scale = float(scale) if scale in (10, 20, "10", "20") else (10.0 if cls.level_id.cycle == "primary" else 20.0)
+        test = 1 if kind != "test" else int(test)
+        scale = float(scale) if scale in (10, 20, "10", "20") else float(cls.level_id._algharb_scale())
         pupils = self.sudo().search([("class_id", "=", cls.id), ("state", "=", "enrolled")])
         grades = self.env["algharb.school.grade"].sudo().search([
             ("student_id", "in", pupils.ids), ("subject_id", "=", subject.id), ("year_id", "=", cls.year_id.id),
-            ("term", "=", str(term)), ("test", "=", int(test))])
-        by_pupil = {g.student_id.id: g.mark for g in grades}
+            ("term", "=", str(term)), ("kind", "=", kind), ("test", "=", test)])
+        absent_zero = cls.company_id.algharb_school_absent_zero
+        by_pupil = {g.student_id.id: (float(m) if (m := g._algharb_effective(absent_zero)) is not None else None)
+                    for g in grades}
         marks = {p.massar_code.upper(): by_pupil.get(p.id) for p in pupils if p.massar_code}
         try:
             data, report = fill(self._algharb_massar_file(data_b64), sheet, int(column or 0), marks, scale)

@@ -7,6 +7,7 @@ import { odoo, odooConfigured } from "@/lib/odoo";
 import { DIRECTIONS, monthStart, normalizeMassar, parseAmount, parsePercent, parseTime, validMassar, type Direction } from "@/lib/school-query";
 import type { CrewMember, LiveMap } from "@/lib/bus-types";
 import type { InviteLink } from "@/lib/school";
+import { parseCell, type GradeCell } from "@/lib/marks";
 import { getSession } from "@/lib/session";
 import { requestBaseUrl } from "@/lib/tenant";
 
@@ -266,51 +267,164 @@ export async function saveGrades(_prev: SchoolFormState, form: FormData): Promis
   const subject = id(form.get("subject"));
   const term = text(form, "term", 1);
   if (!lang || !cls || !subject || !["1", "2"].includes(term)) return { error: "generic" };
-  const tests = Number(form.get("tests")) || 4;
-  const marks: Record<string, (number | null)[]> = {};
+  const tests = Math.min(Math.max(Number(form.get("tests")) || 4, 1), 4);
+  const scale = Number(form.get("scale")) === 10 ? 10 : 20;
+  const extra = ["activity", "oral"].filter((k) => form.get(`has_${k}`) === "1");
+  const marks: Record<string, { tests: (GradeCell | null)[]; activity?: GradeCell | null; oral?: GradeCell | null }> = {};
   const values: Record<string, string> = {};
   for (const p of form.getAll("pupil")) {
     const pid = id(p);
     if (!pid) continue;
-    marks[pid] = [];
-    for (let i = 1; i <= tests; i++) {
-      const raw = text(form, `m_${pid}_${i}`, 6);
-      values[`m_${pid}_${i}`] = raw;
-      if (!raw) { marks[pid].push(null); continue; }
-      const n = parseAmount(raw);
-      if (n === null || n > 20) return { error: "mark", values };
-      marks[pid].push(n);
+    const row: { tests: (GradeCell | null)[]; activity?: GradeCell | null; oral?: GradeCell | null } = { tests: [] };
+    const names = [...Array.from({ length: tests }, (_, i) => `m_${pid}_${i + 1}`), ...extra.map((k) => `${k}_${pid}`)];
+    for (const name of names) {
+      const raw = text(form, name, 12);
+      values[name] = raw;
+      const cell = parseCell(raw, scale);
+      if (cell === "invalid") return { error: scale === 10 ? "mark10" : "mark", values };
+      if (name.startsWith("m_")) row.tests.push(cell);
+      else row[name.startsWith("activity") ? "activity" : "oral"] = cell;
     }
+    marks[pid] = row;
   }
+  const reason = text(form, "reason", 200);
+  values.reason = reason;
+  if (form.get("needs_reason") === "1" && !reason) return { error: "markReason", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
-    await odoo(key, M, "algharb_school_grades_save", { class_id: cls, term, subject_id: subject, marks }, lang);
+    await odoo(key, M, "algharb_school_grades_save", { class_id: cls, term, subject_id: subject, marks, reason }, lang);
   } catch (e) {
     return { error: message(e), values };
   }
-  redirect(form.get("area") === "teacher" ? `/${lang}/teacher/marks/${cls}?term=${term}&subject=${subject}&done=marks`
-    : `/${lang}/school/grades?class=${cls}&term=${term}&subject=${subject}&done=marks`);
+  redirect(marksUrl(lang, form.get("area") === "teacher", cls, term, subject, "marks"));
 }
 
-export async function saveRemarks(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+function marksUrl(lang: string, teacher: boolean, cls: number, term: string, subject: number, done: string) {
+  return teacher ? `/${lang}/teacher/marks/${cls}?term=${term}&subject=${subject}&done=${done}`
+    : `/${lang}/school/grades?class=${cls}&term=${term}&subject=${subject}&done=${done}`;
+}
+
+export async function markbookAction(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  const subject = id(form.get("subject"));
+  const term = text(form, "term", 1);
+  const action = text(form, "action", 10);
+  if (!lang || !cls || !subject || !["1", "2"].includes(term) || !["submit", "validate", "reopen"].includes(action)) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_markbook_action", { class_id: cls, term, subject_id: subject, action }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(marksUrl(lang, form.get("area") === "teacher", cls, term, subject, `marks_${action}`));
+}
+
+const DISTINCTIONS = ["honour", "congrats", "encourage", "warning", "reprimand"];
+
+export async function saveCouncil(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   const cls = id(form.get("class"));
   const term = text(form, "term", 1);
   if (!lang || !cls || !["1", "2"].includes(term)) return { error: "generic" };
-  const remarks: Record<string, string> = {};
+  const values: Record<string, string> = { date: text(form, "date", 10), attendees: text(form, "attendees", 2000), notes: text(form, "notes", 4000) };
+  if (!isDate(values.date)) return { error: "date", values };
+  const pupils: Record<string, { remark: string; distinction: string | false }> = {};
   for (const p of form.getAll("pupil")) {
     const pid = id(p);
-    if (pid) remarks[pid] = text(form, `remark_${pid}`, 500);
+    if (!pid) continue;
+    const distinction = text(form, `distinction_${pid}`, 12);
+    values[`remark_${pid}`] = text(form, `remark_${pid}`, 500);
+    values[`distinction_${pid}`] = distinction;
+    pupils[pid] = { remark: values[`remark_${pid}`], distinction: DISTINCTIONS.includes(distinction) ? distinction : false };
   }
+  const suggest = form.get("suggest") === "1";
   const key = await keyFor(lang);
-  if (!key) return { error: "demo", values: remarks };
+  if (!key) return { error: "demo", values };
   try {
-    await odoo(key, M, "algharb_school_remarks_save", { class_id: cls, term, remarks }, lang);
+    await odoo(key, M, "algharb_school_council_save", {
+      class_id: cls, term, vals: { date: values.date || false, attendees: values.attendees, notes: values.notes }, pupils, suggest }, lang);
   } catch (e) {
-    return { error: message(e), values: remarks };
+    return { error: message(e), values };
   }
-  redirect(`/${lang}/school/grades?class=${cls}&term=${term}&view=results&done=remarks`);
+  redirect(`/${lang}/school/grades/council?class=${cls}&term=${term}&done=${suggest ? "councilSuggested" : "councilSaved"}`);
+}
+
+export async function closeCouncil(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const cls = id(form.get("class"));
+  const term = text(form, "term", 1);
+  if (!lang || !cls || !["1", "2"].includes(term)) return { error: "generic" };
+  const close = form.get("close") === "1";
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_council_close", { class_id: cls, term, close }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/grades/council?class=${cls}&term=${term}&done=${close ? "councilClosed" : "councilReopened"}`);
+}
+
+const weight = (v: string) => {
+  const n = parseAmount(v);
+  return n === null || n > 4 ? null : n;
+};
+const average20 = (v: string) => {
+  const n = parseAmount(v);
+  return n === null || n > 20 ? null : n;
+};
+
+export async function saveAssessment(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const section = text(form, "section", 8);
+  const values: Record<string, string> = {};
+  for (const [k, v] of form.entries()) if (typeof v === "string") values[k] = v.slice(0, 32);
+  const vals: Record<string, unknown> = {};
+  if (section === "level") {
+    const level = id(form.get("level"));
+    if (!level) return { error: "generic" };
+    const tests = Number(text(form, "tests", 1));
+    const scale = text(form, "scale", 4);
+    const aw = weight(text(form, "activity_weight", 6));
+    const ow = weight(text(form, "oral_weight", 6));
+    if (![1, 2, 3, 4].includes(tests) || !["auto", "10", "20"].includes(scale)) return { error: "generic", values };
+    if (aw === null || ow === null) return { error: "weight", values };
+    vals.levels = { [level]: { tests, scale, activity_weight: aw, oral_weight: ow } };
+    const subjects: Record<string, number> = {};
+    for (const s of form.getAll("subject")) {
+      const sid = id(s);
+      const n = Number(text(form, `tests_${sid}`, 1) || 0);
+      if (sid && [0, 1, 2, 3, 4].includes(n)) subjects[sid] = n;
+    }
+    vals.subjects = subjects;
+  } else if (section === "year") {
+    const year = id(form.get("year"));
+    const d1 = text(form, "deadline_1", 10);
+    const d2 = text(form, "deadline_2", 10);
+    if (!year) return { error: "generic" };
+    if (!isDate(d1) || !isDate(d2)) return { error: "date", values };
+    vals.years = { [year]: { deadline_1: d1 || false, deadline_2: d2 || false } };
+  } else if (section === "rules") {
+    const rules: Record<string, number | boolean> = { absent_zero: form.get("absent_zero") === "1", risk_family: form.get("risk_family") === "1" };
+    for (const k of ["honour", "congrats", "encourage", "warning", "risk_floor", "risk_drop"]) {
+      const n = average20(text(form, k, 6));
+      if (n === null) return { error: "average20", values };
+      rules[k] = n;
+    }
+    vals.rules = rules;
+  } else return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_assessment_save", { vals }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/grades/settings?done=assessmentSaved`);
 }
 
 export async function saveSubject(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
@@ -399,7 +513,7 @@ export async function publishResults(_prev: SchoolFormState, form: FormData): Pr
   } catch (e) {
     return { error: message(e) };
   }
-  redirect(`/${lang}/school/grades?class=${cls}&term=${term}&view=results&done=${publish ? "published" : "unpublished"}`);
+  redirect(`/${lang}/school/grades/council?class=${cls}&term=${term}&done=${publish ? "published" : "unpublished"}`);
 }
 
 export async function saveCmi(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {

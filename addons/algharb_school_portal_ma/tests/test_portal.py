@@ -16,7 +16,7 @@ class TestParentsPortal(TransactionCase):
         S = cls.Student = cls.env["algharb.student"]
         S.algharb_school_year_save({"name": "2024-2025", "date_start": "2024-09-01", "date_end": "2025-06-30"})
         year = cls.env["algharb.school.year"].search([("name", "=", "2024-2025")])
-        level = S.algharb_school_level_save({"name": "CM2", "cycle": "primary", "tuition": 1200})
+        level = S.algharb_school_level_save({"name": "CM2", "cycle": "primary", "mark_scale": "20", "tuition": 1200})
         cls.cls = S.algharb_school_class_save({"name": "CM2-C", "year_id": year.id, "level_id": level["id"]})
         cls.math = S.algharb_school_subject_save({"name": "Maths", "level_id": level["id"], "coefficient": 3})
         cls.a = S.algharb_school_student_create({"name": "Sara", "class_id": cls.cls["id"], "enrolment_date": "2024-09-01",
@@ -72,6 +72,16 @@ class TestParentsPortal(TransactionCase):
         child = P.algharb_parent_child(self.a["id"])
         self.assertIsNone(child["term"])
         self.assertIsNone(child["card"])
+        # The director validates each subject's marks before publishing; the family sees validated marks.
+        with self.assertRaises(UserError):
+            self.Student.algharb_school_publish(self.cls["id"], "1")
+        marks = P.algharb_parent_marks(self.a["id"], "1")
+        self.assertFalse(marks["subjects"][0]["validated"])
+        self.Student.algharb_school_markbook_action(self.cls["id"], "1", self.math["id"], "validate")
+        marks = P.algharb_parent_marks(self.a["id"], "1")
+        self.assertEqual([c["mark"] for c in marks["subjects"][0]["cells"][:2]], [16.0, 14.0])
+        self.assertEqual(marks["subjects"][0]["average"], 15.0)
+        self.assertEqual(marks["progress"], [{"name": "Maths", "t1": 15.0, "t2": None}])
         results = self.Student.algharb_school_publish(self.cls["id"], "1")
         self.assertTrue(results["published"])
         child = P.algharb_parent_child(self.a["id"], "1")
@@ -150,8 +160,8 @@ class TestParentsDiaryMessages(TransactionCase):
         day = min(today, date(start.year + 1, 6, 20))
         cls.day = str(day - timedelta(days=day.weekday() == 6))  # Sunday belongs to no school week
         year = S.algharb_school_year_save({"name": "P-year", "date_start": str(start), "date_end": str(date(start.year + 1, 6, 30))})
-        level = S.algharb_school_level_save({"name": "CE2-P", "cycle": "primary", "tuition": 1200})
-        other_level = S.algharb_school_level_save({"name": "CE1-P", "cycle": "primary", "tuition": 1100})
+        level = S.algharb_school_level_save({"name": "CE2-P", "cycle": "primary", "mark_scale": "20", "tuition": 1200})
+        other_level = S.algharb_school_level_save({"name": "CE1-P", "cycle": "primary", "mark_scale": "20", "tuition": 1100})
         cls.mine = S.algharb_school_class_save({"name": "CE2-P", "year_id": year["id"], "level_id": level["id"]})
         cls.other = S.algharb_school_class_save({"name": "CE1-P", "year_id": year["id"], "level_id": other_level["id"]})
         cls.math = S.algharb_school_subject_save({"name": "Maths", "level_id": level["id"], "coefficient": 3})

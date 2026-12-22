@@ -30,15 +30,15 @@
                         <td><strong>Pupils in Class</strong></td><td><span t-out="card['size']"/></td>
                     </tr>
                 </table>
+                <t t-set="k" t-value="card['scale'] / 20.0"/>
                 <table class="table table-sm table-bordered mt-2">
                     <thead>
                         <tr>
                             <th>Subject</th>
                             <th class="text-center">Coef.</th>
-                            <th class="text-center">Test 1</th>
-                            <th class="text-center">Test 2</th>
-                            <th class="text-center">Test 3</th>
-                            <th class="text-center">Test 4</th>
+                            <th t-foreach="range(1, card['tests'] + 1)" t-as="n" class="text-center">Test <span t-out="n"/></th>
+                            <th t-if="card['activity']" class="text-center">Activities</th>
+                            <th t-if="card['oral']" class="text-center">Oral</th>
                             <th class="text-center">Average</th>
                             <th class="text-center">Rank</th>
                         </tr>
@@ -47,16 +47,26 @@
                         <tr t-foreach="card['subjects']" t-as="row">
                             <td><span t-out="row['subject'].name"/></td>
                             <td class="text-center"><span t-out="'%g' % row['subject'].coefficient"/></td>
-                            <td t-foreach="row['marks']" t-as="m" class="text-center"><span t-out="'%.2f' % m if m is not None else '—'"/></td>
-                            <td class="text-center fw-bold"><span t-out="'%.2f' % row['average'] if row['average'] is not None else '—'"/></td>
+                            <td t-foreach="range(card['tests'])" t-as="i" class="text-center">
+                                <t t-set="cell" t-value="row['cells'][i] if i &lt; len(row['cells']) else None"/>
+                                <t t-if="not cell">—</t>
+                                <t t-elif="cell['status'] == 'exempt'">Exempted</t>
+                                <t t-elif="cell['status'] == 'absent' and cell['makeup'] is None">Abs.</t>
+                                <t t-elif="cell['status'] == 'absent'"><span t-out="'%.2f' % (float(cell['makeup']) * k)"/>*</t>
+                                <t t-else=""><span t-out="'%.2f' % (float(cell['mark']) * k)"/></t>
+                            </td>
+                            <td t-if="card['activity']" class="text-center"><span t-out="'%.2f' % (float(row['activity']) * k) if row['activity'] is not None else '—'"/></td>
+                            <td t-if="card['oral']" class="text-center"><span t-out="'%.2f' % (float(row['oral']) * k) if row['oral'] is not None else '—'"/></td>
+                            <td class="text-center fw-bold"><span t-out="'%.2f' % (float(row['average']) * k) if row['average'] is not None else '—'"/></td>
                             <td class="text-center"><span t-out="row['rank'] or '—'"/></td>
                         </tr>
                     </tbody>
                 </table>
+                <p class="small text-muted mb-0">* Make-up test</p>
                 <div class="row mt-3">
                     <div class="col-6">
                         <table class="table table-sm">
-                            <tr class="fw-bold"><td>General Average</td><td class="text-end"><span t-out="'%.2f / 20' % card['average'] if card['average'] is not None else '—'"/></td></tr>
+                            <tr class="fw-bold"><td>General Average</td><td class="text-end"><span t-out="('%.2f / %s' % (float(card['average']) * k, card['scale'])) if card['average'] is not None else '—'" dir="ltr"/></td></tr>
                             <tr><td>Rank</td><td class="text-end"><span t-out="('%s / %s' % (card['rank'], card['size'])) if card['rank'] else '—'"/></td></tr>
                             <tr><td>Mention</td><td class="text-end">
                                 <t t-if="card['mention'] == 'excellent'">Excellent</t>
@@ -66,12 +76,19 @@
                                 <t t-elif="card['mention'] == 'insufficient'">Insufficient</t>
                                 <t t-else="">—</t>
                             </td></tr>
+                            <tr t-if="card['distinction']"><td>Council Decision</td><td class="text-end fw-bold">
+                                <t t-if="card['distinction'] == 'honour'">Honour Roll</t>
+                                <t t-elif="card['distinction'] == 'congrats'">Congratulations</t>
+                                <t t-elif="card['distinction'] == 'encourage'">Encouragement</t>
+                                <t t-elif="card['distinction'] == 'warning'">Warning</t>
+                                <t t-elif="card['distinction'] == 'reprimand'">Reprimand</t>
+                            </td></tr>
                         </table>
                     </div>
                     <div class="col-6">
                         <table class="table table-sm">
-                            <tr><td>Class Average</td><td class="text-end"><span t-out="'%.2f' % card['class_average'] if card['class_average'] is not None else '—'"/></td></tr>
-                            <tr><td>Best / Lowest Average</td><td class="text-end"><span t-out="('%.2f / %.2f' % (card['best'], card['lowest'])) if card['best'] is not None else '—'" dir="ltr"/></td></tr>
+                            <tr><td>Class Average</td><td class="text-end"><span t-out="'%.2f' % (float(card['class_average']) * k) if card['class_average'] is not None else '—'"/></td></tr>
+                            <tr><td>Best / Lowest Average</td><td class="text-end"><span t-out="('%.2f / %.2f' % (float(card['best']) * k, float(card['lowest']) * k)) if card['best'] is not None else '—'" dir="ltr"/></td></tr>
                             <tr><td>Absences (unjustified) · Lateness</td><td class="text-end"><span t-out="'%s (%s) · %s' % (card['absent'], card['unjustified'], card['late'])" dir="ltr"/></td></tr>
                         </table>
                     </div>

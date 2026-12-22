@@ -46,7 +46,7 @@ export type StudentDetail = Student & {
   guardian: { id: number; name: string; phone: string; email: string };
   siblings: { id: number; name: string; class_name: string }[]; charges: Charge[];
   absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string }[];
-  absent: number; unjustified: number; late: number; terms: { term: Term; average: number | null }[];
+  absent: number; unjustified: number; late: number; terms: { term: Term; average: number | null; scale?: number; distinction?: Distinction | null }[];
   history: { year_name: string; class_name: string; level_name: string; average: number | null; rank: number | null; size: number; decision: Decision; decision_label: string; next_class_name: string }[];
 };
 
@@ -87,33 +87,78 @@ export type Roll = {
   recent: { date: string; absent: number; late: number }[];
 };
 export type Subject = { id: number; name: string; level_id: number; coefficient: number; sequence: number; active: boolean };
-export type Gradebook = {
-  class: SchoolClass; term: Term; tests: number; subjects: Subject[]; subject_id: number | null;
-  pupils: { id: number; name: string; marks: (number | null)[]; average: number | null }[];
+export type GradeCell = import("./marks").GradeCell;
+export type MarkbookState = "open" | "submitted" | "validated";
+export type Markbook = {
+  state: MarkbookState; deadline: string | null; late: boolean; submitted_by: string; submitted_on: string | null;
+  validated_by: string; validated_on: string | null; can_edit: boolean; needs_reason: boolean; can_submit: boolean;
+  can_validate: boolean; can_reopen: boolean;
+  log: { pupil: string; kind: "test" | "activity" | "oral"; test: number; before: string; after: string; reason: string; user: string; on: string | null }[];
 };
-export type Mention = "excellent" | "very_good" | "good" | "fair" | "insufficient";
-export type Results = {
-  class: SchoolClass; term: Term; subjects: { id: number; name: string; coefficient: number }[];
-  pupils: { id: number; name: string; average: number | null; rank: number | null; mention: Mention | null; remark: string; subjects: Record<string, number | null> }[];
-  stats: { count?: number; best?: number | null; lowest?: number | null; class_average?: number | null };
+export type GradebookPupil = {
+  id: number; name: string; cells: (GradeCell | null)[]; activity: GradeCell | null; oral: GradeCell | null;
+  marks: (number | null)[]; average: number | null;
+};
+export type Gradebook = {
+  class: SchoolClass; term: Term; tests: number; scale: number; activity: boolean; oral: boolean; absent_zero: boolean;
+  subjects: Subject[]; subject_id: number | null; pupils: GradebookPupil[]; missing: number; makeup_pending: number;
+  markbook: Markbook | null;
+};
+export type Distinction = "honour" | "congrats" | "encourage" | "warning" | "reprimand";
+export type RiskReason = "low" | "drop";
+export type CouncilPupil = {
+  id: number; name: string; average: number | null; rank: number | null; mention: Mention | null; previous: number | null;
+  delta: number | null; suggested: Distinction | null; distinction: Distinction | null; remark: string; absent: number;
+  unjustified: number; late: number; incidents: number; risk: RiskReason[]; subjects: Record<string, number | null>;
+};
+export type Council = {
+  class: SchoolClass; term: Term; scale: number;
+  council: { date: string | null; attendees: string; notes: string; state: "draft" | "closed"; closed_by: string; closed_on: string | null };
+  can_close: boolean; markbooks: { id: number; name: string; state: MarkbookState; has_marks: boolean }[];
+  pupils: CouncilPupil[];
+  subjects: { id: number; name: string; coefficient: number; average: number | null; success: number | null; best: number | null; lowest: number | null }[];
+  stats: { count?: number; class_average?: number | null; best?: number | null; lowest?: number | null; success?: number | null;
+    pass_mark?: number | null; distribution?: number[]; distinctions?: Record<Distinction, number> };
   published?: boolean; can_publish?: boolean;
 };
+export type MarksAnalysis = {
+  year: string; term: Term; pass_average: number; levels: { id: number; name: string }[]; level_id: number | null;
+  classes: { id: number; name: string; level_id: number; level_name: string; scale: number; pupils: number; count: number;
+    average: number | null; success: number | null; best: number | null; lowest: number | null; distribution: number[];
+    previous: number | null; validated: number; subjects: number }[];
+  subjects: { level_id: number; level_name: string; subject: string; scale: number; classes: { class: string; average: number | null; success: number | null }[] }[];
+  teachers: { teacher: string; subject: string; class: string; scale: number; average: number | null; success: number | null; count: number }[];
+  risks: { id: number; name: string; class: string; scale: number; average: number | null; previous: number | null; reasons: RiskReason[] }[];
+};
+export type AssessmentSettings = {
+  levels: { id: number; name: string; cycle: string; tests: number; scale: "auto" | "10" | "20"; effective_scale: number;
+    activity_weight: number; oral_weight: number; subjects: { id: number; name: string; tests: number }[] }[];
+  years: { id: number; name: string; deadline_1: string | null; deadline_2: string | null }[];
+  rules: { absent_zero: boolean; honour: number; congrats: number; encourage: number; warning: number; risk_floor: number;
+    risk_drop: number; risk_family: boolean; pass_average: number };
+  manager: boolean;
+};
+export type Mention = "excellent" | "very_good" | "good" | "fair" | "insufficient";
 
 export const getRoll = (locale: Locale, key: string, classId: number, date: string) => odoo<Roll>(key, M, "algharb_school_roll", { class_id: classId, date }, locale);
 export const getGradebook = (locale: Locale, key: string, classId: number, term: Term, subjectId: number | null) =>
   odoo<Gradebook>(key, M, "algharb_school_gradebook", { class_id: classId, term, subject_id: subjectId ?? false }, locale);
-export const getResults = (locale: Locale, key: string, classId: number, term: Term) => odoo<Results>(key, M, "algharb_school_results", { class_id: classId, term }, locale);
+export const getCouncil = (locale: Locale, key: string, classId: number, term: Term) => odoo<Council>(key, M, "algharb_school_council", { class_id: classId, term }, locale);
+export const getMarksAnalysis = (locale: Locale, key: string, term: Term, levelId: number | null) =>
+  odoo<MarksAnalysis>(key, M, "algharb_school_marks_analysis", { term, level_id: levelId ?? false }, locale);
+export const getAssessmentSettings = (locale: Locale, key: string) => odoo<AssessmentSettings>(key, M, "algharb_school_assessment_settings", {}, locale);
 
 // End of the school year and re-enrolment (algharb_school_ma 19.0.0.3.0).
 export type Decision = "promoted" | "repeat" | "graduated" | "left";
 export type YearEndPupil = {
   id: number; name: string; average_1: number | null; average_2: number | null; average: number | null; rank: number | null;
   proposed: Decision | null; decision: Decision | null; saved: boolean; next_class_name: string; moved: boolean;
+  distinction_1?: Distinction | null; distinction_2?: Distinction | null;
 };
 export type YearEnd = {
   years: Year[]; manager: boolean; pass_average: number; currency: string;
   year: (Year & { closed_on: string | null }) | null;
-  classes: (SchoolClass & { next_level_name: string; pupils: YearEndPupil[] })[];
+  classes: (SchoolClass & { next_level_name: string; scale?: number; pupils: YearEndPupil[] })[];
   counts: Partial<Record<Decision | "undecided", number>>;
 };
 export type ReenrolLine = {
@@ -292,6 +337,7 @@ export type Dashboard = {
   contracts?: { signed: number; sent: number; missing: number; year: string };
   documents?: { open: number; overdue: number };
   cheques?: ChequeCounts;
+  marks?: { term: Term; books: number; validated: number; submitted: number; risks: number };
   day_off?: string | false; upcoming?: CalendarEntry[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);

@@ -26,4 +26,4 @@ export async function load<T>(locale: Locale, notice: string, fetch: () => Promi
   }
 }
 
-export const termTone = (avg: number | null) => (avg === null ? "text-ink-500" : avg >= 10 ? "text-success-700" : "text-danger-700");
+export const termTone = (avg: number | null, scale = 20) => (avg === null ? "text-ink-500" : avg * 2 >= scale ? "text-success-700" : "text-danger-700");

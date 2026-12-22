@@ -113,7 +113,7 @@ async function Home({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                   <span>{dict.school.grades.terms[r.term]}</span>
                   {r.published ? (
                     <span className="flex items-center gap-2">
-                      <span className={`font-semibold tabular-nums ${termTone(r.average)}`}><bdi>{r.average !== null ? `${r.average.toFixed(2)} / 20` : "—"}</bdi></span>
+                      <span className={`font-semibold tabular-nums ${termTone(r.average, r.scale ?? 20)}`}><bdi>{r.average !== null ? `${r.average.toFixed(2)} / ${r.scale ?? 20}` : "—"}</bdi></span>
                       {r.mention && <Badge tone="success">{dict.school.grades.mentions[r.mention]}</Badge>}
                     </span>
                   ) : <span className="text-xs text-ink-500">{t.notPublished}</span>}

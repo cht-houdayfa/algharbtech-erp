@@ -44,3 +44,5 @@ from . import contract
 from . import contract_api
 from . import instalment
 from . import instalment_api
+from . import assessment
+from . import assessment_api

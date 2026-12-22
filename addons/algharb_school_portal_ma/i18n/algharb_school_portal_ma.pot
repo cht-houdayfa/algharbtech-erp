@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 08:18+0000\n"
-"PO-Revision-Date: 2026-12-21 08:18+0000\n"
+"POT-Creation-Date: 2026-12-22 07:22+0000\n"
+"PO-Revision-Date: 2026-12-22 07:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -25,6 +25,30 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "%(bus)s will reach %(stop)s in about %(minutes)s min (%(names)s)."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid ""
+"%(child)s's average fell from %(prev)s to %(avg)s / %(scale)s since the "
+"first term."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid ""
+"%(child)s's average this term is %(avg)s / %(scale)s, under %(floor)s. The "
+"school suggests talking with the teachers."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid ""
+"%(count)s pupil(s) of %(class)s need attention after the latest validated "
+"marks."
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -147,6 +171,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/notifications.py:0
 msgid "%s wrote to the school."
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid "%s's marks"
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -333,6 +363,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_portal_ma/models/parent_contract.py:0
 msgid "Document ready: %s"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid "Early warning"
 msgstr ""
 
 #. module: algharb_school_portal_ma
@@ -752,6 +788,7 @@ msgstr ""
 
 #. module: algharb_school_portal_ma
 #. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_comm.py:0
 #: code:addons/algharb_school_portal_ma/models/parent_diary_files.py:0
 msgid "This file no longer exists."
 msgstr ""
@@ -795,6 +832,12 @@ msgstr ""
 #. module: algharb_school_portal_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_portal_ma.view_school_card_payment_list
 msgid "Total"
+msgstr ""
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/parent_marks.py:0
+msgid "Validate the marks of these subjects first: %s"
 msgstr ""
 
 #. module: algharb_school_portal_ma
