@@ -3442,7 +3442,8 @@
       "owedHelp": "What each pupil's fees still owe, across the open invoices.",
       "pupil": "Pupil",
       "fee": "Fee",
-      "due": "Due"
+      "due": "Due",
+      "overdue": "Overdue"
     },
     "attendance": {
       "title": "Daily roll call",
@@ -4028,7 +4029,9 @@
       "yearBilled": "Billed",
       "yearCollected": "Collected",
       "yearDue": "Still due",
-      "yearTotal": "Total"
+      "yearTotal": "Total",
+      "yearOverdue": "Overdue",
+      "yearLate": "Late families ({n})"
     },
     "transport": {
       "title": "School transport",

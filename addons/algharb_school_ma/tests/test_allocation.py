@@ -1,5 +1,7 @@
 from datetime import date
+from unittest.mock import patch
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -87,6 +89,9 @@ class TestPaymentSplit(TransactionCase):
         year = self.env["algharb.school.year"].browse(self.year["id"])
         def figures():
             return {r["kind"]: (r["billed"], r["collected"], r["due"]) for r in S._algharb_year_by_kind(year)}
+        # Invoices dated 2093 are not yet due.
+        self.assertEqual([(r["overdue"], r["late"]) for r in S._algharb_year_by_kind(year)], [(0, []), (0, [])])
+        self.assertEqual([r["overdue"] for r in S._algharb_owed(self.env["res.partner"].browse(self.g))], [0, 0, 0])
         self.assertEqual(figures(), {"tuition": (6000, 0, 6000), "transport": (800, 0, 800)})
         S.algharb_school_pay(self.g, 400, "cash", split=[{"student_id": self.adam["id"], "kind": "transport", "amount": 400}])
         self.assertEqual(figures(), {"tuition": (6000, 0, 6000), "transport": (800, 400, 400)})
@@ -96,3 +101,15 @@ class TestPaymentSplit(TransactionCase):
         after = figures()
         self.assertEqual(after["tuition"], (3000, 0, 3000))
         self.assertEqual(after["transport"][1], 400)
+
+    def test_overdue_per_fee_and_family(self):
+        S = self.S
+        year = self.env["algharb.school.year"].browse(self.year["id"])
+        guardian = self.env["res.partner"].browse(self.g)
+        with patch.object(fields.Date, "context_today", return_value=date(2093, 9, 20)):
+            rows = {r["kind"]: r for r in S._algharb_year_by_kind(year)}
+            owed = {(r["student"], r["kind"]): r["overdue"] for r in S._algharb_owed(guardian)}
+        # Only September is past its due date (the 10th); October is still to come.
+        self.assertEqual((rows["transport"]["due"], rows["transport"]["overdue"]), (800, 400))
+        self.assertEqual(rows["tuition"]["late"], [{"family_id": self.g, "family": "Famille Split", "amount": 3000}])
+        self.assertEqual(owed, {("Adam S", "tuition"): 1500, ("Adam S", "transport"): 400, ("Lina S", "tuition"): 1500})

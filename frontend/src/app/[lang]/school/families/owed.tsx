@@ -13,6 +13,7 @@ export function OwedTable({ t, owed, money }: { t: Dictionary["school"]; owed: O
             <th className="py-2 text-start font-medium">{t.pay.pupil}</th>
             <th className="py-2 text-start font-medium">{t.pay.fee}</th>
             <th className="py-2 text-end font-medium">{t.pay.due}</th>
+            <th className="hidden py-2 ps-3 text-end font-medium sm:table-cell">{t.pay.overdue}</th>
           </tr>
         </thead>
         <tbody>
@@ -23,7 +24,9 @@ export function OwedTable({ t, owed, money }: { t: Dictionary["school"]; owed: O
                 <td className="py-2 pe-3 align-top font-medium">{i === 0 ? (pupil || t.pay.otherFees) : ""}</td>
                 <td className="py-2">{o.label}
                   <span className="block text-xs text-ink-500">{o.lines.map((l) => l.invoice).filter((x, j, a) => a.indexOf(x) === j).join(", ")}</span></td>
-                <td className="whitespace-nowrap py-2 ps-3 text-end font-semibold tabular-nums">{money(o.residual)}</td>
+                <td className="whitespace-nowrap py-2 ps-3 text-end font-semibold tabular-nums">{money(o.residual)}
+                  {o.overdue > 0 && <span className="block text-xs font-normal text-danger-700 sm:hidden">{t.pay.overdue} {money(o.overdue)}</span>}</td>
+                <td className={`hidden whitespace-nowrap py-2 ps-3 text-end tabular-nums sm:table-cell ${o.overdue > 0 ? "font-semibold text-danger-700" : "text-ink-500"}`}>{money(o.overdue)}</td>
               </tr>
             ));
           })}

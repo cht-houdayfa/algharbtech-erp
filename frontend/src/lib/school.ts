@@ -63,7 +63,7 @@ export type FamilyRow = { id: number; name: string; phone: string; balance: numb
 export type LineKind = FeeKind | "other";
 /** What a family still owes for one pupil and one fee (student_id 0: not a pupil's fee). */
 export type Owed = {
-  student_id: number; student: string; kind: LineKind; label: string; residual: number;
+  student_id: number; student: string; kind: LineKind; label: string; residual: number; overdue: number;
   lines: { invoice: string; label: string; due: string | null; residual: number }[];
 };
 /** What one payment settled, by pupil and fee. */
@@ -349,7 +349,10 @@ export type Dashboard = {
   cheques?: ChequeCounts;
   marks?: { term: Term; books: number; validated: number; submitted: number; risks: number };
   collected_by_kind?: { month: string; kinds: { kind: LineKind; amount: number }[] };
-  by_kind_year?: { kind: LineKind; billed: number; collected: number; due: number }[];
+  by_kind_year?: {
+    kind: LineKind; billed: number; collected: number; due: number; overdue: number;
+    late: { family_id: number; family: string; amount: number }[];
+  }[];
   day_off?: string | false; upcoming?: CalendarEntry[];
 };
 export const getDashboard = (locale: Locale, key: string) => odoo<Dashboard>(key, M, "algharb_school_dashboard", {}, locale);

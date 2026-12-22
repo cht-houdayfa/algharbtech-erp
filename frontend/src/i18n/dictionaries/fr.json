@@ -3442,7 +3442,8 @@
       "owedHelp": "Ce qui reste dû sur les frais de chaque élève, toutes factures ouvertes confondues.",
       "pupil": "Élève",
       "fee": "Frais",
-      "due": "Dû"
+      "due": "Dû",
+      "overdue": "En retard"
     },
     "attendance": {
       "title": "Appel du jour",
@@ -4028,7 +4029,9 @@
       "yearBilled": "Facturé",
       "yearCollected": "Encaissé",
       "yearDue": "Reste dû",
-      "yearTotal": "Total"
+      "yearTotal": "Total",
+      "yearOverdue": "En retard",
+      "yearLate": "Familles en retard ({n})"
     },
     "transport": {
       "title": "Transport scolaire",

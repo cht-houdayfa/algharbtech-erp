@@ -26,6 +26,11 @@ class AlgharbSchoolAllocation(models.Model):
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    def _algharb_is_late(self, today):
+        """True once the invoice's due date is past."""
+        self.ensure_one()
+        return (self.invoice_date_due or self.invoice_date) < today
+
     def _algharb_split(self):
         """The invoice's lines (pupil, fee, total, left to pay) and what each payment settled on them.
         Returns {"lines": [...], "partials": [(partial, payment, {line id: amount})]}."""
@@ -161,18 +166,22 @@ class AlgharbStudent(models.Model):
     @api.model
     def _algharb_owed(self, guardian):
         labels = self._algharb_kind_labels()
+        today = fields.Date.context_today(self)
         groups = {}
         for row in self._algharb_open_lines(guardian):
             key = (row["student"].id or 0, row["kind"])
             group = groups.setdefault(key, {
                 "student_id": row["student"].id or 0, "student": row["student"].name or "", "kind": row["kind"],
-                "label": labels.get(row["kind"], row["kind"]), "residual": 0.0, "lines": []})
+                "label": labels.get(row["kind"], row["kind"]), "residual": 0.0, "overdue": 0.0, "lines": []})
             group["residual"] += row["residual"]
+            if row["move"]._algharb_is_late(today):
+                group["overdue"] += row["residual"]
             group["lines"].append({"invoice": row["move"].name, "label": row["line"].name or "",
                                    "due": fields.Date.to_string(row["move"].invoice_date_due), "residual": row["residual"]})
         rows = sorted(groups.values(), key=lambda g: (g["student"] == "", g["student"], KIND_ORDER.get(g["kind"], 9)))
         for row in rows:
             row["residual"] = round(row["residual"], 2)
+            row["overdue"] = round(row["overdue"], 2)
         return rows
 
     @api.model
@@ -322,12 +331,15 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def _algharb_year_by_kind(self, year):
-        """Per fee over a school year: billed (less credit notes), collected and still due, taxes included."""
+        """Per fee over a school year: billed (less credit notes), collected, still due and, of that, overdue
+        (past the invoice's due date), taxes included; with the families behind each overdue amount."""
         charges = self.env["algharb.school.charge"].sudo().search([
             ("company_id", "=", self.env.company.id), ("year_id", "=", year.id), ("move_id.state", "=", "posted"),
             ("move_id.move_type", "=", "out_invoice")])
         kind_of = {c.move_line_id.id: c.kind for c in charges}
         billed, due = defaultdict(float), defaultdict(float)
+        late = defaultdict(lambda: defaultdict(float))  # fee -> family -> overdue
+        today = fields.Date.context_today(self)
         for move in charges.move_id:
             credits = move.line_ids.filtered(
                 lambda l: l.account_id.account_type == "asset_receivable").matched_credit_ids
@@ -348,8 +360,13 @@ class AlgharbStudent(models.Model):
                 if key in kind_of:
                     billed[kind_of[key]] += total - refunded.get(key, 0.0)
                     due[kind_of[key]] += residual
+                    if residual and move._algharb_is_late(today):
+                        late[kind_of[key]][move.partner_id] += residual
         return [{"kind": kind, "billed": round(billed[kind], 2), "collected": round(billed[kind] - due[kind], 2),
-                 "due": round(due[kind], 2)} for kind in sorted(billed, key=lambda k: KIND_ORDER.get(k, 9))]
+                 "due": round(due[kind], 2), "overdue": round(sum(late[kind].values()), 2),
+                 "late": [{"family_id": family.id, "family": family.name, "amount": round(amount, 2)}
+                          for family, amount in sorted(late[kind].items(), key=lambda x: (-x[1], x[0].name or ""))
+                          if round(amount, 2) > 0]} for kind in sorted(billed, key=lambda k: KIND_ORDER.get(k, 9))]
 
     @api.model
     def algharb_school_dashboard(self):

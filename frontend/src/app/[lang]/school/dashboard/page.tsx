@@ -141,9 +141,9 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
       })()}
       {(d.by_kind_year ?? []).length > 0 && (() => {
         const rows = d.by_kind_year!;
-        const sum = (f: "billed" | "collected" | "due") => rows.reduce((total, r) => total + r[f], 0);
+        const sum = (f: "billed" | "collected" | "due" | "overdue") => rows.reduce((total, r) => total + r[f], 0);
         const all = [...rows.map((r) => ({ ...r, label: r.kind === "other" ? t.pay.otherFees : t.fees[r.kind] })),
-          { kind: "total", label: k.yearTotal, billed: sum("billed"), collected: sum("collected"), due: sum("due") }];
+          { kind: "total", label: k.yearTotal, billed: sum("billed"), collected: sum("collected"), due: sum("due"), overdue: sum("overdue"), late: [] }];
         return (
           <Card>
             <h2 className="font-semibold">{k.yearByKindTitle}</h2>
@@ -152,14 +152,27 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               {all.map((r) => (
                 <li key={r.kind} className={`py-2.5 sm:grid sm:grid-cols-[10rem_1fr] sm:items-center ${r.kind === "total" ? "font-semibold" : ""}`}>
                   <p className="font-medium">{r.label}</p>
-                  <dl className="mt-1 grid grid-cols-3 gap-2 sm:mt-0">
-                    {([["billed", k.yearBilled], ["collected", k.yearCollected], ["due", k.yearDue]] as const).map(([field, label]) => (
+                  <dl className="mt-1 grid grid-cols-2 gap-2 sm:mt-0 sm:grid-cols-4">
+                    {([["billed", k.yearBilled], ["collected", k.yearCollected], ["due", k.yearDue], ["overdue", k.yearOverdue]] as const).map(([field, label]) => (
                       <div key={field} className="min-w-0">
                         <dt className="text-xs font-normal text-ink-500">{label}</dt>
-                        <dd className="text-xs tabular-nums sm:text-sm"><bdi>{formatMoney(r[field], d.currency, locale)}</bdi></dd>
+                        <dd className={`text-xs tabular-nums sm:text-sm ${field === "overdue" && r.overdue > 0 ? "text-danger-700" : ""}`}><bdi>{formatMoney(r[field], d.currency, locale)}</bdi></dd>
                       </div>
                     ))}
                   </dl>
+                  {r.late.length > 0 && (
+                    <details className="mt-2 sm:col-start-2">
+                      <summary className="cursor-pointer text-xs font-semibold text-brand-700">{k.yearLate.replace("{n}", String(r.late.length))}</summary>
+                      <ul className="mt-1.5 flex max-h-72 flex-col gap-1 overflow-y-auto rounded-lg bg-sand-50 px-2.5 py-2 text-xs">
+                        {r.late.map((x) => (
+                          <li key={x.family_id} className="flex justify-between gap-3">
+                            <Link href={`/${locale}/school/families/${x.family_id}`} className="text-brand-700 hover:underline">{x.family}</Link>
+                            <span className="whitespace-nowrap tabular-nums"><bdi>{formatMoney(x.amount, d.currency, locale)}</bdi></span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </li>
               ))}
             </ul>
