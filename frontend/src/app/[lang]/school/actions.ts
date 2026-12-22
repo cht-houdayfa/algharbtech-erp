@@ -54,6 +54,7 @@ function studentValues(form: FormData) {
     transport: form.get("transport") === "1" ? "1" : "", canteen: form.get("canteen") === "1" ? "1" : "",
     guardian_id: text(form, "guardian_id", 9), guardian_name: text(form, "guardian_name"), guardian_phone: text(form, "guardian_phone", 32),
     guardian_email: text(form, "guardian_email", 128), guardian_lang: text(form, "guardian_lang", 2),
+    guardian_relation: text(form, "guardian_relation", 12), guardian_cin: text(form, "guardian_cin", 32),
   };
 }
 
@@ -69,7 +70,7 @@ function studentPayload(v: ReturnType<typeof studentValues>) {
     note: v.note, transport: Boolean(v.transport), canteen: Boolean(v.canteen),
   };
   if (id(v.guardian_id)) vals.guardian_id = id(v.guardian_id);
-  else if (v.guardian_name) vals.guardian = { name: v.guardian_name, phone: v.guardian_phone, email: v.guardian_email, lang: v.guardian_lang };
+  else if (v.guardian_name) vals.guardian = { name: v.guardian_name, phone: v.guardian_phone, email: v.guardian_email, lang: v.guardian_lang, relation: v.guardian_relation, cin: v.guardian_cin };
   return { vals };
 }
 
@@ -1944,6 +1945,36 @@ export async function setDocRequest(_prev: SchoolFormState, form: FormData): Pro
     return { error: message(e) };
   }
   redirect(`/${lang}/school/documents?done=${state === "done" ? "docDone" : "docUpdated"}`);
+}
+
+// ------------------------------------------------------------------ guardians and the person billed
+export async function saveGuardians(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const family = id(form.get("family"));
+  if (!lang || !family) return { error: "generic" };
+  const person = (prefix: string) => ({
+    name: text(form, `${prefix}name`), phone: text(form, `${prefix}phone`, 32), email: text(form, `${prefix}email`), cin: text(form, `${prefix}cin`, 32),
+  });
+  const first = { ...person(""), relation: text(form, "relation", 12) };
+  const second = { ...person("second_"), relation: text(form, "second_relation", 12) };
+  const other = person("other_");
+  const payer = text(form, "payer", 12);
+  const address = text(form, "payer_address", 200);
+  const prefixed = (prefix: string, p: Record<string, string>) => Object.fromEntries(Object.entries(p).map(([k, v]) => [prefix + k, v]));
+  const values: Record<string, string> = {
+    ...first, language: text(form, "language", 2), ...prefixed("second_", second), ...prefixed("other_", other), payer_address: address,
+  };
+  if (!first.name) return { error: "guardianName", values };
+  if (payer === "second" && !second.name) return { error: "secondGuardian", values };
+  if (payer === "other" && !other.name) return { error: "payerName", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_guardians_save", { partner_id: family, vals: { ...first, lang: values.language, second, payer, other, payer_address: address } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/families/${family}?done=guardiansSaved`);
 }
 
 // ------------------------------------------------------------------ payment plans and cheques

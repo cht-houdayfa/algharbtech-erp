@@ -400,7 +400,8 @@ class AlgharbStudent(models.Model):
         students = self.search([("company_id", "=", self.env.company.id)])
         guardians = students.guardian_id
         if search:
-            guardians = guardians.filtered_domain(["|", "|", ("name", "ilike", search), ("phone", "ilike", search),
+            guardians = guardians.filtered_domain(["|", "|", "|", ("name", "ilike", search),
+                                                   ("algharb_guardian2_name", "ilike", search), ("phone", "ilike", search),
                                                    ("algharb_student_ids.name", "ilike", search)])
         balances, overdue = self._algharb_balances(guardians)
         rows = []

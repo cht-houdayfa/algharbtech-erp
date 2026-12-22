@@ -26,8 +26,10 @@
                     </div>
                     <div class="col-6">
                         <strong>The family</strong>
-                        <div t-out="c.get('guardian')"/>
+                        <div><span t-out="c.get('guardian')"/><t t-if="c.get('guardian_relation')"> (<span t-out="c['guardian_relation']"/>)</t></div>
+                        <div class="small" t-if="c.get('guardian_cin')">Identity card (CIN): <span dir="ltr" t-out="c['guardian_cin']"/></div>
                         <div class="small" dir="ltr" t-out="' · '.join(x for x in [c.get('guardian_phone'), c.get('guardian_email')] if x)"/>
+                        <div t-if="c.get('guardian2')"><span t-out="c['guardian2']"/><t t-if="c.get('guardian2_relation')"> (<span t-out="c['guardian2_relation']"/>)</t></div>
                     </div>
                 </div>
                 <table class="table table-sm table-borderless mb-3" style="width: auto;">

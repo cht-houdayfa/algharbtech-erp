@@ -244,8 +244,15 @@ class AlgharbStudent(models.Model):
                 else env._("Fees paid for the whole year in advance")
             reductions.append(env._("%(plan)s: %(pct)s%% off the tuition", plan=plan, pct=round(pct, 2)) if pct else plan)
         insurance = company.with_context(lang=lang).algharb_school_insurance_note or ""
+        family = self.guardian_id.sudo()
+        relations = dict(family._fields["algharb_relation"]._description_selection(env))
+        # Only what is known: a contract issued before these were kept is not issued again for nothing.
+        guardians = {k: v for k, v in (
+            ("guardian_relation", relations.get(family.algharb_relation)), ("guardian_cin", family.algharb_cin),
+            ("guardian2", family.algharb_guardian2_name),
+            ("guardian2_relation", relations.get(family.algharb_guardian2_relation))) if v}
         return {
-            "school": company.name, "school_address": ", ".join(p for p in (company.street, company.city) if p),
+            **guardians, "school": company.name, "school_address": ", ".join(p for p in (company.street, company.city) if p),
             "school_phone": company.phone or "", "school_email": company.email or "",
             "year": year.name, "year_start": str(year.date_start), "year_end": str(year.date_end),
             "pupil": self.name, "massar": self.massar_code or "", "birth_date": str(self.birth_date or ""),

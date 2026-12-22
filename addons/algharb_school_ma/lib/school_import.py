@@ -10,6 +10,7 @@ import io
 import re
 import unicodedata
 
+from .guardians import RELATION_WORDS, normalize_cin
 from .school import normalize_massar, normalize_phone, parse_time, valid_massar
 
 MAX_ROWS = 5000
@@ -40,6 +41,11 @@ STUDENT_FIELDS = {
     "guardian_email": ["guardian s email", "guardian email", "parent email", "email", "e mail du parent", "e mail",
                        "courriel", "بريد ولي الامر", "البريد الالكتروني"],
     "guardian_lang": ["family language", "language", "langue de la famille", "langue", "لغة الاسرة", "اللغة"],
+    "guardian_relation": ["guardian s relation", "relation", "lien de parente", "lien", "qualite", "صفة ولي الامر", "صفة الولي", "الصفة"],
+    "guardian_cin": ["guardian s id card cin", "guardian cin", "cin", "cin du parent", "cnie", "رقم بطاقة ولي الامر", "بطاقة ولي الامر", "رقم البطاقة الوطنية"],
+    "guardian2": ["second guardian", "second parent", "deuxieme parent", "2e parent", "ولي الامر الثاني", "الولي الثاني"],
+    "guardian2_relation": ["second guardian s relation", "lien du deuxieme parent", "lien du 2e parent", "صفة الولي الثاني", "صفة ولي الامر الثاني"],
+    "guardian2_phone": ["second guardian s phone", "telephone du deuxieme parent", "telephone du 2e parent", "هاتف الولي الثاني", "هاتف ولي الامر الثاني"],
     "transport": ["school bus", "bus", "transport", "transport scolaire", "النقل", "النقل المدرسي", "الحافلة"],
     "canteen": ["canteen", "cantine", "restauration", "المطعم", "المطعم المدرسي"],
     "scholarship": ["scholarship", "scholarship %", "bourse", "bourse %", "reduction", "المنحة", "المنحة %", "التخفيض"],
@@ -103,6 +109,7 @@ def _lookup(words):
 
 
 DAYS, GENDERS, LANGS = _lookup(DAY_WORDS), _lookup(GENDER_WORDS), _lookup(LANG_WORDS)
+GUARDIAN_RELATIONS = _lookup(RELATION_WORDS)
 
 
 # ------------------------------------------------------------------ reading files
@@ -240,7 +247,7 @@ def parse_students(rows):
     parsed = _rows(rows, "students")
     for row in parsed["rows"]:
         v = row["values"]
-        for field in ("name", "name_latin", "class", "guardian"):
+        for field in ("name", "name_latin", "class", "guardian", "guardian2"):
             v[field] = _text(row, field)
         if not v["name"]:
             row["errors"].append("name")
@@ -254,6 +261,10 @@ def parse_students(rows):
         _set(row, "gender", lambda t: GENDERS.get(norm(t)), "gender")
         _set(row, "guardian_lang", lambda t: LANGS.get(norm(t)), "lang")
         _set(row, "guardian_phone", normalize_phone, "phone")
+        _set(row, "guardian2_phone", normalize_phone, "phone")
+        for field in ("guardian_relation", "guardian2_relation"):
+            _set(row, field, lambda t: GUARDIAN_RELATIONS.get(norm(t)), "relation")
+        _set(row, "guardian_cin", normalize_cin, "cin")
         email = _text(row, "guardian_email").lower()
         if email and not EMAIL.match(email):
             row["errors"].append("email")

@@ -1,5 +1,5 @@
 import "server-only";
-import type { Direction } from "./school-query";
+import type { Direction, GuardianRelation, Payer } from "./school-query";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
 
@@ -43,7 +43,7 @@ export type Charge = {
   invoice: string; invoice_id: number | null; invoice_state: string; payment_state: string;
 };
 export type StudentDetail = Student & {
-  guardian: { id: number; name: string; phone: string; email: string };
+  guardian: { id: number; name: string; phone: string; email: string } & Partial<Guardians>;
   siblings: { id: number; name: string; class_name: string }[]; charges: Charge[];
   absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string }[];
   absent: number; unjustified: number; late: number; terms: { term: Term; average: number | null; scale?: number; distinction?: Distinction | null }[];
@@ -68,13 +68,18 @@ export type Owed = {
 };
 /** What one payment settled, by pupil and fee. */
 export type PaymentSplit = { student: string; kind: LineKind; label: string; amount: number };
+export type Guardians = {
+  relation: GuardianRelation | ""; cin: string; payer: Payer; payer_address: string; billed_name: string;
+  second: { name: string; relation: GuardianRelation | ""; phone: string; email: string; cin: string };
+  other: { name: string; phone: string; email: string; cin: string };
+};
 export type Family = {
   id: number; name: string; phone: string; email: string; lang: string; children: Student[]; balance: number; overdue: number;
   invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number; residual: number; payment_state: string }[];
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string; split?: PaymentSplit[] }[];
   owed?: Owed[];
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
-  parent?: ParentAccess; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[];
+  parent?: ParentAccess; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[]; guardians?: Guardians;
 };
 
 const M = "algharb.student";
@@ -475,6 +480,7 @@ export type ContractFee = { kind: string; label: string; amount: number; period:
 export type ContractContent = {
   school: string; school_address: string; school_phone: string; school_email: string; year: string; pupil: string; massar: string;
   class: string; level: string; guardian: string; guardian_phone: string; guardian_email: string; currency: string;
+  guardian_relation?: string; guardian_cin?: string; guardian2?: string; guardian2_relation?: string;
   fees: ContractFee[]; reductions: string[]; insurance: string;
 };
 export type ContractDetail = ContractRow & {

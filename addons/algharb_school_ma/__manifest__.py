@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.34.0",
+    "version": "19.0.0.36.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -62,6 +62,10 @@ services. Receipts, the family statement and the dashboard show amounts by pupil
 
 Each fee posts to its own services revenue account (7124), so transport, canteen, tuition and registration show
 separately in the books; the dashboard gives billed, collected and due per fee for the school year.
+
+Guardians: each family's guardian with their relation to the pupils and identity card number, an optional second
+guardian, and the person billed when someone else pays: their name is printed on the family's next invoices and receipts,
+while its account stays one.
 """,
     "category": "Education",
     "author": "algharbtech.ma",
@@ -88,6 +92,7 @@ separately in the books; the dashboard gives billed, collected and due per fee f
         "data/cheque_sequence.xml",
         "report/school_cheque_deposit.xml",
         "report/school_council.xml",
+        "report/school_invoice.xml",
     ],
     "installable": True,
 }

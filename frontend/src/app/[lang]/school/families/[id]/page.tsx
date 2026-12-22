@@ -14,6 +14,7 @@ import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, RemindedNote, str, type Search } from "../../common";
 import { ChequeBadge } from "../../cheques/common";
 import { PlanForm } from "../../cheques/forms";
+import { GuardiansCard } from "../guardians-card";
 import { OwedTable } from "../owed";
 import { PaymentList } from "../payment-list";
 import { PayForm } from "../pay-form";
@@ -68,6 +69,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             <Card><p className="text-xs text-ink-500">{t.families.overdue}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${f.overdue > 0 ? "text-danger-700" : ""}`}>{money(f.overdue)}</p></Card>
             <Card><p className="text-xs text-ink-500">{t.families.children}</p><p className="mt-1 text-2xl font-bold tabular-nums">{f.children.filter((c) => c.state === "enrolled").length}</p></Card>
           </div>
+          {f.guardians && <GuardiansCard key={JSON.stringify([f.name, f.phone, f.email, f.lang, f.guardians])} t={t} locale={locale} family={f.id} person={{ name: f.name, phone: f.phone, email: f.email, lang: f.lang }} guardians={f.guardians} />}
           <Card>
             <h2 className="mb-3 font-semibold">{t.families.children}</h2>
             <ul className="divide-y divide-sand-100">

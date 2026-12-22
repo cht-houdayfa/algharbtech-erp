@@ -156,7 +156,7 @@
                 <h3 class="text-center">Receipt No. <span t-out="o.name" dir="ltr"/></h3>
                 <table class="table table-sm table-borderless mt-3">
                     <tr>
-                        <td><strong>Received from</strong></td><td><span t-out="o.partner_id.name"/></td>
+                        <td><strong>Received from</strong></td><td><span t-out="o.algharb_received_from or o.partner_id.name"/></td>
                         <td><strong>Date</strong></td><td><span t-field="o.date"/></td>
                     </tr>
                     <tr>
