@@ -65,8 +65,10 @@ function ContractBody({ dict, locale, c, clauses, hash, signed }: ContractViewPr
       <div className="grid gap-4 sm:grid-cols-2">
         <div><p className="text-xs text-ink-500">{k.school}</p><p className="font-semibold">{c.school}</p>
           {c.school_address && <p className="text-ink-500">{c.school_address}</p>}</div>
-        <div><p className="text-xs text-ink-500">{k.family}</p><p className="font-semibold">{c.guardian}</p>
-          {c.guardian_phone && <p className="text-ink-500"><bdi dir="ltr">{c.guardian_phone}</bdi></p>}</div>
+        <div><p className="text-xs text-ink-500">{k.family}</p><p className="font-semibold">{c.guardian}{c.guardian_relation && <span className="font-normal text-ink-500"> ({c.guardian_relation})</span>}</p>
+          {c.guardian_cin && <p className="text-ink-500">CIN <bdi dir="ltr">{c.guardian_cin}</bdi></p>}
+          {c.guardian_phone && <p className="text-ink-500"><bdi dir="ltr">{c.guardian_phone}</bdi></p>}
+          {c.guardian2 && <p className="font-semibold">{c.guardian2}{c.guardian2_relation && <span className="font-normal text-ink-500"> ({c.guardian2_relation})</span>}</p>}</div>
       </div>
       <p><span className="text-ink-500">{k.pupil}:</span> <span className="font-semibold">{c.pupil}</span>
         {c.class && <> · <bdi>{c.class}</bdi></>}{c.level && <> · {c.level}</>}{c.massar && <> · <span dir="ltr">{c.massar}</span></>}</p>

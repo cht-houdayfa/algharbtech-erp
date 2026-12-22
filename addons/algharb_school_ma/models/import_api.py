@@ -12,6 +12,10 @@ _logger = logging.getLogger(__name__)
 MAX_BYTES = 5 * 1024 * 1024
 # error codes the frontend translates; anything else is shown as Odoo's own message
 FILE_ERRORS = {"file_unreadable", "file_type", "too_many_rows", "empty", "file_too_large", "kind"}
+# a family's other columns: its own, and those of its second guardian (kept together)
+GUARDIAN_COLUMNS = (("algharb_relation", "guardian_relation"), ("algharb_cin", "guardian_cin"))
+GUARDIAN2_COLUMNS = (("algharb_guardian2_name", "guardian2"), ("algharb_guardian2_relation", "guardian2_relation"),
+                     ("algharb_guardian2_phone", "guardian2_phone"))
 SEARCH_LANGS = ("ar_001", "fr_FR", "en_US")
 
 
@@ -193,6 +197,14 @@ class AlgharbStudent(models.Model):
 
     # ------------------------------------------------------------------ writing
     @api.model
+    def _algharb_import_guardians(self, family, v):
+        """What the row adds to the family's guardians: only what the school did not have yet."""
+        updates = {k: v[f] for k, f in GUARDIAN_COLUMNS if v.get(f) and not family[k]}
+        if v.get("guardian2") and not family.algharb_guardian2_name:
+            updates.update({k: v[f] for k, f in GUARDIAN2_COLUMNS if v.get(f)})
+        return updates
+
+    @api.model
     def _algharb_import_student(self, v, existing, year):
         cls = self._algharb_import_class(v.get("class"), year)
         current = existing._algharb_row() if existing else {}
@@ -214,6 +226,7 @@ class AlgharbStudent(models.Model):
             # fill in what the school did not have yet
             updates = {k: v[f] for k, f in (("phone", "guardian_phone"), ("email", "guardian_email"))
                        if v.get(f) and not family[k]}
+            updates.update(self._algharb_import_guardians(family, v))
             if updates:
                 family.write(updates)
         else:
@@ -224,6 +237,8 @@ class AlgharbStudent(models.Model):
         else:
             row = self.algharb_school_student_create(vals)
         student = self.browse(row["id"])
+        if not family:
+            student.guardian_id.write(self._algharb_import_guardians(student.guardian_id, v))
         if not student.transport and (student.route_id or student.return_route_id):
             student.write({"route_id": False, "stop_id": False, "return_route_id": False, "return_stop_id": False})
         return student

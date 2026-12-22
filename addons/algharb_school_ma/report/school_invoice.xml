@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The person billed, when it is not the guardian who holds the family's account, in place of the contact. -->
+    <template id="school_billed_to">
+        <address class="mb-0">
+            <div t-out="o.algharb_billed_name"/>
+            <div t-if="o.algharb_billed_address" t-out="o.algharb_billed_address"/>
+            <div t-if="o.sudo().algharb_billed_cin">Identity card (CIN): <span dir="ltr" t-out="o.sudo().algharb_billed_cin"/></div>
+        </address>
+    </template>
+
+    <template id="report_invoice_document_school" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='address_not_same_as_shipping']//address[@t-field='o.partner_id']" position="attributes">
+            <attribute name="t-if">not o.algharb_billed_name</attribute>
+        </xpath>
+        <xpath expr="//div[@name='address_not_same_as_shipping']//address[@t-field='o.partner_id']" position="after">
+            <t t-else="" t-call="algharb_school_ma.school_billed_to"/>
+        </xpath>
+        <xpath expr="//div[@name='address_same_as_shipping']//address[@t-field='o.partner_id']" position="attributes">
+            <attribute name="t-if">not o.algharb_billed_name</attribute>
+        </xpath>
+        <xpath expr="//div[@name='address_same_as_shipping']//address[@t-field='o.partner_id']" position="after">
+            <t t-else="" t-call="algharb_school_ma.school_billed_to"/>
+        </xpath>
+        <xpath expr="//div[@name='no_shipping']//address[@t-field='o.partner_id']" position="attributes">
+            <attribute name="t-if">not o.algharb_billed_name</attribute>
+        </xpath>
+        <xpath expr="//div[@name='no_shipping']//address[@t-field='o.partner_id']" position="after">
+            <t t-else="" t-call="algharb_school_ma.school_billed_to"/>
+        </xpath>
+    </template>
+</odoo>

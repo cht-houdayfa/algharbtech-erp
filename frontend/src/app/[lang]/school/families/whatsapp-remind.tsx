@@ -6,7 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { logWhatsappReminder } from "../actions";
 
-/** Opens WhatsApp on the guardian's number with the reminder written; the office sends it from there. */
+/** Opens WhatsApp on the number of the person billed, or else the guardian's, with the reminder written; the office sends it from there. */
 export function WhatsappRemind({ t, locale, family, phone, text }: {
   t: Dictionary["school"]["remind"]; locale: Locale; family: number; phone: string; text: string;
 }) {

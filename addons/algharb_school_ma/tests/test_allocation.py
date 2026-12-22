@@ -135,3 +135,14 @@ class TestPaymentSplit(TransactionCase):
         mail = self.env["mail.mail"].search([("res_id", "=", self.g), ("model", "=", "res.partner")], limit=1)
         self.assertIn("Lina S", mail.body_html)
 
+        # Billed to a second guardian: WhatsApp goes to them when they have a phone, else to the guardian.
+        guardian.write({"phone": "0611111111", "algharb_payer": "second", "algharb_guardian2_name": "Nora Payer",
+                        "algharb_guardian2_phone": "0622222222"})
+        with patch.object(fields.Date, "context_today", return_value=date(2093, 9, 20)):
+            billed = S.algharb_school_family(self.g)
+            guardian.algharb_guardian2_phone = False
+            fallback = S.algharb_school_family(self.g)
+        self.assertEqual(billed["reminder_phone"], "0622222222")
+        self.assertTrue(billed["reminder_text"].startswith("Dear Nora Payer,"))
+        self.assertEqual(fallback["reminder_phone"], "0611111111")
+        self.assertTrue(fallback["reminder_text"].startswith("Dear Famille Split,"))

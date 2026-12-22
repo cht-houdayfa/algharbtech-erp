@@ -14,6 +14,7 @@ import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, RemindedNote, str, type Search } from "../../common";
 import { ChequeBadge } from "../../cheques/common";
 import { PlanForm } from "../../cheques/forms";
+import { GuardiansCard } from "../guardians-card";
 import { OwedTable } from "../owed";
 import { PaymentList } from "../payment-list";
 import { PayForm } from "../pay-form";
@@ -69,6 +70,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             <Card><p className="text-xs text-ink-500">{t.families.overdue}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${f.overdue > 0 ? "text-danger-700" : ""}`}>{money(f.overdue)}</p></Card>
             <Card><p className="text-xs text-ink-500">{t.families.children}</p><p className="mt-1 text-2xl font-bold tabular-nums">{f.children.filter((c) => c.state === "enrolled").length}</p></Card>
           </div>
+          {f.guardians && <GuardiansCard key={JSON.stringify([f.name, f.phone, f.email, f.lang, f.guardians])} t={t} locale={locale} family={f.id} person={{ name: f.name, phone: f.phone, email: f.email, lang: f.lang }} guardians={f.guardians} />}
           <Card>
             <h2 className="mb-3 font-semibold">{t.families.children}</h2>
             <ul className="divide-y divide-sand-100">
@@ -182,7 +184,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             <p className="mb-3 text-xs text-ink-500">{t.remind.help}</p>
             {f.reminded_on && <p className="mb-3 text-xs text-ink-500">{t.remind.last} <bdi>{formatDate(f.reminded_on, locale)}</bdi></p>}
             {f.overdue > 0 ? <RemindForm t={t} locale={locale} family={f.id} recent={f.reminded_on !== null} /> : <p className="text-sm text-ink-500">{t.remind.nothing}</p>}
-            {f.reminder_text && <WhatsappRemind t={t.remind} locale={locale} family={f.id} phone={f.phone} text={f.reminder_text} />}
+            {f.reminder_text && <WhatsappRemind t={t.remind} locale={locale} family={f.id} phone={f.reminder_phone ?? f.phone} text={f.reminder_text} />}
             {(f.reminders ?? []).length > 0 && (
               <div className="mt-3 border-t border-sand-100 pt-3">
                 <h3 className="text-xs font-semibold text-ink-500">{t.remind.history}</h3>

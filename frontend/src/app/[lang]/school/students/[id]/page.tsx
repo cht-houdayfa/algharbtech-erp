@@ -92,8 +92,14 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
           <Card>
             <h2 className="mb-3 font-semibold">{t.detail.family}</h2>
             <Link href={`/${locale}/school/families/${s.guardian.id}`} className="font-medium text-brand-700 hover:underline">{s.guardian.name}</Link>
+            {s.guardian.relation && <span className="ms-2 text-sm text-ink-500">{t.guardians.relations[s.guardian.relation]}</span>}
             {s.guardian.phone && <p className="text-sm text-ink-500" dir="ltr">{s.guardian.phone}</p>}
             {s.guardian.email && <p className="text-sm text-ink-500" dir="ltr">{s.guardian.email}</p>}
+            {s.guardian.second?.name && (
+              <p className="mt-2 text-sm"><span className="font-medium">{s.guardian.second.name}</span>
+                {s.guardian.second.relation && <span className="ms-2 text-ink-500">{t.guardians.relations[s.guardian.second.relation]}</span>}
+                {s.guardian.second.phone && <bdi dir="ltr" className="block text-ink-500">{s.guardian.second.phone}</bdi>}</p>
+            )}
             {s.siblings.length > 0 && (
               <div className="mt-3 border-t border-sand-100 pt-3">
                 <p className="mb-1 text-xs text-ink-500">{t.detail.siblings}</p>

@@ -36,6 +36,14 @@ class ResPartner(models.Model):
                              "due": fields.Date.to_date(min(l["due"] for l in late))})
         return rows
 
+    def _algharb_whatsapp_contact(self):
+        """Who a WhatsApp reminder is written to: the person billed when they have a phone, else the guardian."""
+        self.ensure_one()
+        billed = self._algharb_billed_to()
+        if billed.get("phone"):
+            return {"name": billed["name"], "phone": billed["phone"]}
+        return {"name": self.name, "phone": self.phone or ""}
+
     def _algharb_school_reminder_text(self):
         """The short reminder to pass on by WhatsApp, in the family's language; "" when nothing is overdue."""
         self.ensure_one()
@@ -47,7 +55,7 @@ class ResPartner(models.Model):
         company = self.env.company
         money = company.currency_id.with_context(lang=lang).format
         rows = self._algharb_school_late_rows(lang)
-        lines = [env._("Dear %s,", self.name),
+        lines = [env._("Dear %s,", self._algharb_whatsapp_contact()["name"]),
                  env._("%s: these school fees are past their due date:", company.name)]
         lines += ["- %s: %s" % (" · ".join(x for x in (r["student"], r["label"]) if x), money(r["amount"]))
                   for r in rows]
@@ -69,6 +77,7 @@ class AlgharbStudent(models.Model):
         result = super().algharb_school_family(partner_id)
         guardian = self._algharb_family(partner_id)
         result["reminder_text"] = guardian._algharb_school_reminder_text()
+        result["reminder_phone"] = guardian._algharb_whatsapp_contact()["phone"]
         result["reminders"] = [
             {"date": fields.Datetime.to_string(r.create_date), "by": r.create_uid.name, "channel": r.channel,
              "amount": r.amount}

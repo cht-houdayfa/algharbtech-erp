@@ -981,6 +981,11 @@
         "guardian_phone": "Téléphone du parent",
         "guardian_email": "E-mail du parent",
         "guardian_lang": "Langue de la famille",
+        "guardian_relation": "Lien de parenté",
+        "guardian_cin": "CIN du parent",
+        "guardian2": "2e parent",
+        "guardian2_relation": "Lien du 2e parent",
+        "guardian2_phone": "Téléphone du 2e parent",
         "transport": "Transport",
         "canteen": "Cantine",
         "scholarship": "Bourse %"
@@ -1064,6 +1069,9 @@
         "class": "Comme dans l'année scolaire, ex. CE1-A",
         "guardian": "Obligatoire. Les enfants avec le même parent, téléphone ou e-mail forment une famille facturée ensemble",
         "guardian_lang": "Arabe, français ou anglais : langue des courriers",
+        "guardian_relation": "Père, Mère, Tuteur légal, Kafil ou Autre",
+        "guardian_cin": "Lettres et chiffres, comme sur la carte",
+        "guardian2": "Facultatif",
         "transport": "Oui ou Non",
         "canteen": "Oui ou Non (forfait mensuel)",
         "scholarship": "Réduction sur la scolarité, de 0 à 100"
@@ -1138,7 +1146,7 @@
       "qty_service": "Un service n'a pas de stock",
       "vat": "Le taux de TVA doit être 20, 10 ou 0",
       "stock_rights": "Seuls les utilisateurs de l'inventaire peuvent fixer le stock",
-      "cin": "CIN non valide (lettres puis chiffres)",
+      "cin": "Numéro de CIN non valide",
       "cnss": "Le N° CNSS doit avoir 9 chiffres",
       "gender": "Sexe non compris",
       "marital": "Situation familiale non comprise",
@@ -1155,6 +1163,7 @@
       "lang": "Langue non comprise",
       "phone": "Téléphone non valide",
       "yesno": "Écrivez Oui ou Non",
+      "relation": "Lien de parenté non reconnu",
       "percent": "Pourcentage de 0 à 100",
       "hours": "Heures par semaine de 0 à 60",
       "level": "Niveau manquant",
@@ -3077,7 +3086,10 @@
       "weight": "Un poids est compris entre 0 et 4.",
       "average20": "Un seuil est une moyenne entre 0 et 20.",
       "busTime": "Écrivez l'heure ainsi : 07:20.",
-      "splitEmpty": "Saisissez le montant payé pour au moins un élève ou un frais."
+      "splitEmpty": "Saisissez le montant payé pour au moins un élève ou un frais.",
+      "guardianName": "Saisissez le nom du parent ou tuteur.",
+      "secondGuardian": "Saisissez le deuxième parent pour facturer à son nom.",
+      "payerName": "Saisissez le nom de la personne facturée."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3195,7 +3207,8 @@
       "councilClosed": "Procès-verbal clôturé.",
       "councilReopened": "Procès-verbal rouvert.",
       "assessmentSaved": "Paramètres d'évaluation enregistrés.",
-      "busTimes": "Heures des élèves enregistrées."
+      "busTimes": "Heures des élèves enregistrées.",
+      "guardiansSaved": "Parents et facturation enregistrés."
     },
     "fees": {
       "registration": "Inscription",
@@ -3413,6 +3426,34 @@
       "payments": "Paiements",
       "noPayments": "Aucun paiement.",
       "statement": "Relevé (PDF)"
+    },
+    "guardians": {
+      "title": "Parents et facturation",
+      "edit": "Modifier",
+      "close": "Fermer",
+      "billed": "Facturé à son nom",
+      "first": "Parent ou tuteur",
+      "second": "Deuxième parent",
+      "optional": "facultatif",
+      "fullName": "Nom complet",
+      "relation": "Lien de parenté",
+      "cin": "N° de CIN",
+      "relations": {
+        "father": "Père",
+        "mother": "Mère",
+        "tutor": "Tuteur testamentaire ou datif",
+        "kafil": "Kafil",
+        "other": "Autre"
+      },
+      "payerTitle": "Facturé à",
+      "payerHelp": "Ce nom figure sur les prochaines factures et reçus, et les relances lui sont envoyées s'il a un e-mail. Les factures déjà émises ne changent pas et le compte de la famille reste unique.",
+      "payers": {
+        "guardian": "Le parent ou tuteur",
+        "second": "Le deuxième parent",
+        "other": "Une autre personne"
+      },
+      "address": "Adresse sur la facture (facultatif)",
+      "later": "Un deuxième parent ou un autre payeur s'ajoute depuis la page de la famille après l'inscription."
     },
     "pay": {
       "title": "Enregistrer un paiement",
@@ -3639,7 +3680,7 @@
       "recent": "({n} déjà relancée(s) cette semaine)",
       "noEmail": "Pas d'adresse e-mail pour :",
       "whatsapp": "Rappeler par WhatsApp",
-      "whatsappHelp": "Le message s'ouvre prêt sur le numéro du tuteur ; c'est vous qui l'envoyez. L'historique le note à l'ouverture.",
+      "whatsappHelp": "Le message s'ouvre tout prêt sur le numéro de la personne facturée (à défaut, celui du tuteur) et vous l'envoyez. Il est noté dans l'historique à l'ouverture.",
       "whatsappNoNumber": "Pas de numéro mobile pour cette famille : WhatsApp demandera le destinataire.",
       "notLogged": "Le rappel n'a pas pu être noté dans l'historique.",
       "preview": "Voir le message",

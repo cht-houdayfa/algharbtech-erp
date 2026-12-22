@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from odoo import fields, models
 from odoo.exceptions import UserError
+from odoo.tools import formataddr
 
 REMIND_EVERY_DAYS = 7
 
@@ -60,7 +61,8 @@ class ResPartner(models.Model):
             if late <= 0:
                 skipped.append((partner, "nothing_overdue"))
                 continue
-            if not partner.email:
+            contact = partner._algharb_reminder_contact()
+            if not contact["email"]:
                 skipped.append((partner, "no_email"))
                 continue
             if not force and partner.algharb_school_reminded_on and partner.algharb_school_reminded_on > today - timedelta(days=REMIND_EVERY_DAYS):
@@ -70,7 +72,7 @@ class ResPartner(models.Model):
             env = self.with_context(lang=lang).env
             children = env["algharb.student"].search([("guardian_id", "=", partner.id), ("state", "=", "enrolled")])
             body = env["ir.qweb"]._render("algharb_school_ma.mail_fee_reminder", {
-                "partner": partner.with_context(lang=lang), "company": company, "children": children,
+                "partner": partner.with_context(lang=lang), "contact": contact, "company": company, "children": children,
                 "rows": partner._algharb_school_late_rows(lang),
                 "late": late, "due": due, "currency": company.currency_id,
                 "rtl": lang.startswith("ar"), "lang": lang,
@@ -83,7 +85,7 @@ class ResPartner(models.Model):
             # Queued: Odoo's outgoing mail cron sends it.
             env["mail.mail"].sudo().create({
                 "subject": env._("%(school)s: school fees to settle", school=company.name),
-                "body_html": body, "email_from": company.email_formatted, "email_to": partner.email_formatted,
+                "body_html": body, "email_from": company.email_formatted, "email_to": formataddr((contact["name"], contact["email"])),
                 "attachment_ids": [(4, attachment.id)], "model": "res.partner", "res_id": partner.id,
                 "auto_delete": False,
             })

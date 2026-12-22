@@ -3,7 +3,7 @@
     <!-- Body of the school fee reminder, rendered in the family's language. -->
     <template id="mail_fee_reminder">
         <div t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else ''" style="font-family: Arial, sans-serif; font-size: 14px;">
-            <p>Dear <t t-out="partner.name"/>,</p>
+            <p>Dear <t t-out="contact['name']"/>,</p>
             <p>
                 Unless we are mistaken, the school fees below for
                 <t t-out="', '.join(children.mapped('name'))"/>

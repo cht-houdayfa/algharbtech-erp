@@ -3067,6 +3067,8 @@ msgstr "Porte de la famille"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_exit__relation__father
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__father
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__father
 msgid "Father"
 msgstr "Père"
 
@@ -4292,6 +4294,8 @@ msgstr "Arrêt de l'aller"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_exit__relation__mother
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__mother
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__mother
 msgid "Mother"
 msgstr "Mère"
 
@@ -4807,6 +4811,8 @@ msgstr "Poids de l'oral"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_exit__reason__other
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_incident__kind__other
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_teacher_absence__reason__other
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__other
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__other
 msgid "Other"
 msgstr "Autre"
 
@@ -8091,3 +8097,211 @@ msgstr "par mois"
 #: code:addons/algharb_school_ma/models/contract.py:0
 msgid "per month, %s months"
 msgstr "par mois, %s mois"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "%s: the email address is not valid."
+msgstr "%s : l’adresse e-mail n’est pas valide."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "%s: the identity card number is not valid."
+msgstr "%s : le numéro de la carte d’identité n’est pas valide."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "%s: the phone number is not valid."
+msgstr "%s : le numéro de téléphone n’est pas valide."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_billed_address
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_billed_address
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_address
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_address
+msgid "Address of the Person Billed"
+msgstr "Adresse de la personne facturée"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_payer__other
+msgid "Another Person"
+msgstr "Une autre personne"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer
+msgid "Billed To"
+msgstr "Facturé à"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_billed_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_billed_name
+msgid "Billed To (Person)"
+msgstr "Facturé à (personne)"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_email
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_email
+msgid "Email of the Person Billed"
+msgstr "E-mail de la personne facturée"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the guardian's name."
+msgstr "Saisissez le nom du parent ou tuteur."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the name of the person billed."
+msgstr "Saisissez le nom de la personne facturée."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the second guardian to bill them."
+msgstr "Saisissez le deuxième parent pour facturer à son nom."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "Enter the second guardian's name."
+msgstr "Saisissez le nom du deuxième parent."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_cin
+msgid "Guardian's Identity Card (CIN)"
+msgstr "CIN du parent ou tuteur"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_billed_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_billed_cin
+msgid "Identity Card of the Person Billed"
+msgstr "CIN de la personne facturée"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_cin
+msgid "Identity Card of the Person Billed (CIN)"
+msgstr "CIN de la personne facturée"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.school_billed_to
+msgid "Identity card (CIN):"
+msgstr "CIN :"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__kafil
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__kafil
+msgid "Kafil"
+msgstr "Kafil"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_name
+msgid "Person Billed"
+msgstr "Personne facturée"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_payer_phone
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_payer_phone
+msgid "Phone of the Person Billed"
+msgstr "Téléphone de la personne facturée"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_payment__algharb_received_from
+msgid "Received From"
+msgstr "Reçu de"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_relation
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_relation
+msgid "Relation to the Pupils"
+msgstr "Lien avec les élèves"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "School fees billed to %(new)s (before: %(old)s)."
+msgstr "Frais de scolarité facturés à %(new)s (avant : %(old)s)."
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_health_purge_ir_actions_server
+msgid "School: delete health records a year after the pupil left"
+msgstr ""
+"École : supprimer les dossiers de santé un an après le départ de l’élève"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_name
+msgid "Second Guardian"
+msgstr "Deuxième parent"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_email
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_email
+msgid "Second Guardian's Email"
+msgstr "E-mail du deuxième parent"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_cin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_cin
+msgid "Second Guardian's Identity Card (CIN)"
+msgstr "CIN du deuxième parent"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_phone
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_phone
+msgid "Second Guardian's Phone"
+msgstr "Téléphone du deuxième parent"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_relation
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_relation
+msgid "Second Guardian's Relation"
+msgstr "Lien du deuxième parent"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__tutor
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__tutor
+msgid "Testamentary or Court-Appointed Guardian"
+msgstr "Tuteur testamentaire ou datif"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_payer__guardian
+msgid "The Guardian"
+msgstr "Le parent ou tuteur"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_payer__second
+msgid "The Second Guardian"
+msgstr "Le deuxième parent"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "The guardian"
+msgstr "Le parent ou tuteur"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "The person billed"
+msgstr "La personne facturée"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/guardians.py:0
+msgid "The second guardian"
+msgstr "Le deuxième parent"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_partner__algharb_payer
+#: model:ir.model.fields,help:algharb_school_ma.field_res_users__algharb_payer
+msgid "Whose name is printed on the family's next invoices and receipts."
+msgstr "Le nom imprimé sur les prochaines factures et reçus de la famille."

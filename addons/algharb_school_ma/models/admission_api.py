@@ -66,6 +66,10 @@ class AlgharbSchoolApplication(models.Model):
         for g in guardians:
             if email and (g.email or "").strip().lower() == email:
                 return g
+        for g in guardians:  # the other parent may be the one applying
+            if (phone and normalize_phone(g.algharb_guardian2_phone) == phone) \
+                    or (email and (g.algharb_guardian2_email or "").lower() == email):
+                return g
         return self.env["res.partner"]
 
     @api.model
