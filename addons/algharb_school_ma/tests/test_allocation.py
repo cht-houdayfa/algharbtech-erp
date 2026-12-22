@@ -113,3 +113,25 @@ class TestPaymentSplit(TransactionCase):
         self.assertEqual((rows["transport"]["due"], rows["transport"]["overdue"]), (800, 400))
         self.assertEqual(rows["tuition"]["late"], [{"family_id": self.g, "family": "Famille Split", "amount": 3000}])
         self.assertEqual(owed, {("Adam S", "tuition"): 1500, ("Adam S", "transport"): 400, ("Lina S", "tuition"): 1500})
+
+    def test_reminder_by_pupil_and_fee(self):
+        S = self.S
+        guardian = self.env["res.partner"].browse(self.g)
+        guardian.write({"lang": "en_US", "email": "split@example.com"})
+        self.env.company.email = "school@example.com"
+        with self.assertRaises(UserError):  # the 2093 invoices are not yet due
+            S.algharb_school_reminder_whatsapp(self.g)
+        self.assertEqual(S.algharb_school_family(self.g)["reminder_text"], "")
+        with patch.object(fields.Date, "context_today", return_value=date(2093, 9, 20)):
+            rows = guardian._algharb_school_late_rows("en_US")
+            text = S.algharb_school_family(self.g)["reminder_text"]
+            S.algharb_school_reminder_whatsapp(self.g)
+            S.algharb_school_remind([self.g])
+        self.assertEqual([(r["student"], r["label"], r["amount"]) for r in rows],
+                         [("Adam S", "Tuition", 1500), ("Adam S", "Transport", 400), ("Lina S", "Tuition", 1500)])
+        self.assertIn("Adam S · Transport", text)
+        history = S.algharb_school_family(self.g)["reminders"]
+        self.assertEqual(sorted((r["channel"], r["amount"]) for r in history), [("email", 3400), ("whatsapp", 3400)])
+        mail = self.env["mail.mail"].search([("res_id", "=", self.g), ("model", "=", "res.partner")], limit=1)
+        self.assertIn("Lina S", mail.body_html)
+

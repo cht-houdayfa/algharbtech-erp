@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:25+0000\n"
-"PO-Revision-Date: 2026-12-22 12:25+0000\n"
+"POT-Creation-Date: 2026-12-22 21:14+0000\n"
+"PO-Revision-Date: 2026-12-22 21:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -266,6 +266,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_ma/models/school_api.py:0
 msgid "%s must be a number."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/reminder.py:0
+msgid "%s: these school fees are past their due date:"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -955,6 +961,12 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_ride_skip_skip_uniq
 msgid "Already noted for this day and trip."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/reminder.py:0
+msgid "Already received on account: %s"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -2036,6 +2048,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__company_id
@@ -2195,6 +2208,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__create_uid
@@ -2254,6 +2268,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__create_date
@@ -2281,6 +2296,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_contract__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_fee__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__currency_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__currency_id
 msgid "Currency"
@@ -2345,6 +2361,12 @@ msgstr ""
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
 msgid "Dear"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/reminder.py:0
+msgid "Dear %s,"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -2541,6 +2563,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__display_name
@@ -2664,6 +2687,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__guardian_email
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_crew__email
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher__email
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_reminder__channel__email
 msgid "Email"
 msgstr ""
 
@@ -3004,6 +3028,7 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__kind
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
@@ -3277,6 +3302,7 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__guardian_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__guardian_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__guardian_id
 msgid "Guardian"
 msgstr ""
@@ -3458,6 +3484,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__id
@@ -3576,7 +3603,6 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_allocation__move_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__move_id
-#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
 msgid "Invoice"
 msgstr ""
@@ -3585,6 +3611,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_allocation__move_line_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__move_line_id
 msgid "Invoice Line"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Invoices"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -3740,6 +3771,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__write_uid
@@ -3799,6 +3831,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remark__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__write_date
@@ -3869,11 +3902,6 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_exit__out_at
 msgid "Left at"
-msgstr ""
-
-#. module: algharb_school_ma
-#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
-msgid "Left to pay"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -4109,6 +4137,11 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_menu
 msgid "Menus"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__message
+msgid "Message"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -4751,6 +4784,16 @@ msgid "Out of 20"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
+msgid "Overdue"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__amount
+msgid "Overdue Amount"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__bus_dropoff_time
 msgid "Own Drop-off Time"
 msgstr ""
@@ -4869,6 +4912,14 @@ msgid ""
 msgstr ""
 
 #. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/reminder.py:0
+msgid ""
+"Please settle them at the school's office, by cheque or by transfer. If you "
+"have already paid, please disregard this message."
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__position_at
 msgid "Position At"
 msgstr ""
@@ -4973,6 +5024,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__student_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_skip__student_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_risk__student_id
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.mail_fee_reminder
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_council_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
@@ -5501,6 +5553,11 @@ msgid "School Fee Receipt"
 msgstr ""
 
 #. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_reminder
+msgid "School Fee Reminder"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model,name:algharb_school_ma.model_algharb_school_fee
 msgid "School Fees of a Year"
 msgstr ""
@@ -5754,6 +5811,11 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__request_id
 msgid "Sending"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__channel
+msgid "Sent By"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -7014,6 +7076,12 @@ msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
+#: code:addons/algharb_school_ma/models/reminder.py:0
+msgid "This family has nothing overdue."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
 #: code:addons/algharb_school_ma/models/diary_api.py:0
 msgid "This family is not one of the school's."
 msgstr ""
@@ -7322,6 +7390,12 @@ msgid "Total ("
 msgstr ""
 
 #. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/reminder.py:0
+msgid "Total overdue: %s"
+msgstr ""
+
+#. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_teacher_absence__reason__training
 msgid "Training"
 msgstr ""
@@ -7615,6 +7689,11 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_exam__topics
 msgid "What to Revise"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_reminder__channel__whatsapp
+msgid "WhatsApp"
 msgstr ""
 
 #. module: algharb_school_ma

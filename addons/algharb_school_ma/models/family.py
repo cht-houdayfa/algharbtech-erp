@@ -71,7 +71,7 @@ class ResPartner(models.Model):
             children = env["algharb.student"].search([("guardian_id", "=", partner.id), ("state", "=", "enrolled")])
             body = env["ir.qweb"]._render("algharb_school_ma.mail_fee_reminder", {
                 "partner": partner.with_context(lang=lang), "company": company, "children": children,
-                "invoices": moves.filtered(lambda m: m.move_type == "out_invoice").sorted("invoice_date_due"),
+                "rows": partner._algharb_school_late_rows(lang),
                 "late": late, "due": due, "currency": company.currency_id,
                 "rtl": lang.startswith("ar"), "lang": lang,
             })
@@ -90,5 +90,6 @@ class ResPartner(models.Model):
             partner.message_post(body=env._("School fee reminder emailed (%s overdue).", company.currency_id.format(late)),
                                  attachment_ids=attachment.ids)
             partner.sudo().algharb_school_reminded_on = today
+            self.env["algharb.school.reminder"].create({"guardian_id": partner.id, "channel": "email", "amount": late})
             sent |= partner
         return {"sent": sent, "skipped": skipped}
