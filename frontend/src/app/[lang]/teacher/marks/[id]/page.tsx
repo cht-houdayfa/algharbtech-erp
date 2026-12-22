@@ -11,7 +11,7 @@ import { getCompEvidence, getGradebook, type Term } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../../../school/common";
 import { EvidenceCard } from "../../../school/grades/evidence";
-import { MarksForm } from "../../../school/grades/forms";
+import { MarkbookBar, MarkLog, MarksForm } from "../../../school/grades/forms";
 
 type Params = Promise<{ id: string }>;
 
@@ -67,7 +67,11 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
         {!current ? <p className="text-sm text-ink-500">{dict.teacher.noSubject}</p> : g.pupils.length === 0 ? <p className="text-sm text-ink-500">{t.students.none}</p> : (
           <>
             <h2 className="mb-2 font-semibold">{current.name} · {t.grades.terms[term]}</h2>
-            <MarksForm key={`${classId}-${term}-${current.id}`} t={t} locale={locale} classId={classId} term={term} subjectId={current.id} tests={g.tests} pupils={g.pupils} area="teacher" />
+            <div className="flex flex-col gap-4">
+              <MarkbookBar t={t} locale={locale} book={g} area="teacher" />
+              <MarksForm key={`${classId}-${term}-${current.id}-${g.markbook?.state}`} t={t} locale={locale} book={g} area="teacher" />
+              <MarkLog t={t} locale={locale} book={g} />
+            </div>
             {evidence && <EvidenceCard t={dict.teacher.evidence} evidence={evidence} pupils={g.pupils} />}
           </>
         )}

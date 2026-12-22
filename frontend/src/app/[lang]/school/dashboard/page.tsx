@@ -104,6 +104,11 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             sub={k.chequesSub.replace("{amount}", formatMoney(d.cheques.due_amount + d.cheques.week_amount, d.currency, locale)).replace("{b}", String(d.cheques.bounced))}
             href={`${base}/cheques`} />
         )}
+        {d.marks && d.marks.books > 0 && (
+          <Tile label={`${k.marks} · ${t.grades.terms[d.marks.term]}`} value={<>{d.marks.validated} <span className="text-base font-normal text-ink-500">/ {d.marks.books}</span></>}
+            className={d.marks.validated < d.marks.books ? "text-warning-700" : "text-success-700"}
+            sub={k.marksSub.replace("{s}", String(d.marks.submitted)).replace("{r}", String(d.marks.risks))} href={`${base}/grades/analysis?term=${d.marks.term}`} />
+        )}
         {d.documents && (
           <Tile label={k.documents} value={d.documents.open} className={d.documents.overdue > 0 ? "text-danger-700" : ""}
             sub={k.documentsSub.replace("{n}", String(d.documents.overdue))} href={`${base}/documents`} />

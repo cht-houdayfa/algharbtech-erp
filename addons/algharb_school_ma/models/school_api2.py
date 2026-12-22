@@ -4,8 +4,8 @@ from datetime import datetime, timezone
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from ..lib.school import mention, subject_average, valid_mark
-from .grades import TESTS
+from ..lib.assessment import to_scale
+from ..lib.school import mention
 from .school_api import _date, _ds, _num
 
 
@@ -149,64 +149,6 @@ class AlgharbStudent(models.Model):
         return term
 
     @api.model
-    def algharb_school_gradebook(self, class_id, term="1", subject_id=None):
-        """Marks of a class in a subject for a term (four tests), with each pupil's average.
-        A teacher sees only the subjects they teach in the class."""
-        cls, teacher = self._algharb_teaching(class_id)
-        term = self._algharb_term(term)
-        subjects = self.env["algharb.school.subject"].search([("level_id", "=", cls.level_id.id)])
-        if teacher:
-            subjects = subjects.filtered(lambda s: s in cls.sudo().assignment_ids.filtered(
-                lambda a: a.teacher_id == teacher).subject_id)
-        subject = subjects.filtered(lambda s: s.id == int(subject_id or 0)) or subjects[:1]
-        pupils = cls.student_ids.filtered(lambda s: s.state == "enrolled").sorted("name")
-        grades = self.env["algharb.school.grade"].search([
-            ("student_id", "in", pupils.ids), ("subject_id", "=", subject.id), ("year_id", "=", cls.year_id.id),
-            ("term", "=", term)]) if subject else self.env["algharb.school.grade"]
-        marks = {(g.student_id.id, g.test): g.mark for g in grades}
-        rows = []
-        for p in pupils:
-            tests = [marks.get((p.id, i)) for i in range(1, TESTS + 1)]
-            rows.append({"id": p.id, "name": p.name, "marks": tests, "average": _f(subject_average(tests))})
-        return {"class": self._algharb_class_row(cls), "term": term, "tests": TESTS,
-                "subjects": [self._algharb_subject_row(s) for s in subjects],
-                "subject_id": subject.id or None, "pupils": rows}
-
-    @api.model
-    def algharb_school_grades_save(self, class_id, term, subject_id, marks):
-        """marks: {student_id: [mark or None] * 4}. An empty mark removes it."""
-        cls, _teacher = self._algharb_teaching(class_id, subject_id or -1)
-        term = self._algharb_term(term)
-        subject = self.env["algharb.school.subject"].browse(int(subject_id or 0)).exists()
-        if not subject or subject.level_id != cls.level_id:
-            raise UserError(self.env._("Choose a subject of this class's level."))
-        pupils = set(cls.student_ids.ids)
-        Grade = self.env["algharb.school.grade"]
-        existing = {(g.student_id.id, g.test): g for g in Grade.search([
-            ("student_id", "in", list(pupils)), ("subject_id", "=", subject.id), ("year_id", "=", cls.year_id.id),
-            ("term", "=", term)])}
-        to_create = []
-        for sid, tests in (marks or {}).items():
-            sid = int(sid)
-            if sid not in pupils:
-                raise UserError(self.env._("A pupil is not in this class."))
-            for i, value in enumerate((tests or [])[:TESTS], start=1):
-                grade = existing.get((sid, i))
-                if value in (None, "", False):
-                    if grade:
-                        grade.unlink()
-                    continue
-                if not valid_mark(value):
-                    raise UserError(self.env._("A mark is between 0 and 20."))
-                if grade:
-                    grade.mark = float(value)
-                else:
-                    to_create.append({"student_id": sid, "subject_id": subject.id, "year_id": cls.year_id.id,
-                                      "term": term, "test": i, "mark": float(value)})
-        Grade.create(to_create)
-        return self.algharb_school_gradebook(cls.id, term, subject.id)
-
-    @api.model
     def algharb_school_results(self, class_id, term="1"):
         """Class council: each pupil's general average, rank, mention and remark for a term."""
         self._algharb_check()
@@ -258,8 +200,9 @@ class AlgharbStudent(models.Model):
             "absent": len(absences.filtered(lambda a: a.kind == "absent")),
             "unjustified": len(absences.filtered(lambda a: a.kind == "absent" and not a.justified)),
             "late": len(absences.filtered(lambda a: a.kind == "late")),
-            "terms": [{"term": t, "average": _f(student._algharb_report_card(t)["average"])} for t in ("1", "2")]
-            if student.class_id else [],
+            "terms": [{"term": t, "average": _f(to_scale(card["average"], card["scale"])), "scale": card["scale"],
+                       "distinction": card["distinction"]}
+                      for t in ("1", "2") for card in [student._algharb_report_card(t)]] if student.class_id else [],
         })
         return result
 

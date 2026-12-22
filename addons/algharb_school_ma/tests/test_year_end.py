@@ -13,8 +13,8 @@ class TestYearEnd(TransactionCase):
         y1 = S.algharb_school_year_save({"name": "2081-2082", "date_start": "2081-09-01", "date_end": "2082-06-30"})
         y2 = S.algharb_school_year_save({"name": "2082-2083", "date_start": "2082-09-01", "date_end": "2083-06-30"})
         cls.y1, cls.y2 = y1["id"], y2["id"]
-        cm2 = S.algharb_school_level_save({"name": "CM2", "cycle": "primary", "tuition": 1800, "registration": 2000, "sequence": 60})
-        cm1 = S.algharb_school_level_save({"name": "CM1", "cycle": "primary", "tuition": 1600, "registration": 2000, "sequence": 50,
+        cm2 = S.algharb_school_level_save({"name": "CM2", "cycle": "primary", "mark_scale": "20", "tuition": 1800, "registration": 2000, "sequence": 60})
+        cm1 = S.algharb_school_level_save({"name": "CM1", "cycle": "primary", "mark_scale": "20", "tuition": 1600, "registration": 2000, "sequence": 50,
                                            "next_level_id": cm2["id"], "reregistration": 1200})
         cls.cm1, cls.cm2 = cm1, cm2
         cls.c1 = S.algharb_school_class_save({"name": "CM1-A", "year_id": cls.y1, "level_id": cm1["id"], "capacity": 30})

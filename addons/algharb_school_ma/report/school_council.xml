@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ class council minutes -->
+    <record id="action_report_school_council" model="ir.actions.report">
+        <field name="name">Class Council Minutes</field>
+        <field name="model">algharb.school.class</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_ma.report_school_council</field>
+        <field name="report_file">algharb_school_ma.report_school_council</field>
+        <field name="print_report_name">'Council - %s' % object.name</field>
+    </record>
+
+    <template id="report_school_council_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="c" t-value="o.env['algharb.student'].with_context(lang=lang).algharb_school_council(o.id, term)"/>
+            <t t-set="f" t-value="lambda v: ('%.2f' % v) if v is not None else '—'"/>
+            <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'">
+                <h3 class="text-center">
+                    <t t-if="term == '1'">Class Council Minutes, First Term</t>
+                    <t t-else="">Class Council Minutes, Second Term</t>
+                </h3>
+                <table class="table table-sm table-borderless mt-3">
+                    <tr>
+                        <td><strong>Class</strong></td><td><span t-out="o.name" dir="ltr"/> · <span t-out="o.level_id.name"/></td>
+                        <td><strong>School Year</strong></td><td><span t-out="o.year_id.name" dir="ltr"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Date</strong></td><td><span t-out="c['council']['date'] or '—'" dir="ltr"/></td>
+                        <td><strong>Marks Out of</strong></td><td><span t-out="c['scale']"/></td>
+                    </tr>
+                </table>
+                <div t-if="c['council']['attendees']" class="mb-2">
+                    <strong>Members Present</strong>
+                    <p class="mb-0" style="white-space: pre-line;" t-out="c['council']['attendees']"/>
+                </div>
+
+                <h5 class="mt-3">The Class's Results</h5>
+                <table class="table table-sm table-bordered">
+                    <tr>
+                        <td>Pupils with an Average</td><td class="text-center"><span t-out="c['stats'].get('count', 0)"/></td>
+                        <td>Class Average</td><td class="text-center"><span t-out="f(c['stats'].get('class_average'))"/></td>
+                        <td>Success Rate</td><td class="text-center"><span t-out="(('%.0f' % c['stats']['success']) + ' %') if c['stats'].get('success') is not None else '—'" dir="ltr"/></td>
+                    </tr>
+                    <tr>
+                        <td>Best Average</td><td class="text-center"><span t-out="f(c['stats'].get('best'))"/></td>
+                        <td>Lowest Average</td><td class="text-center"><span t-out="f(c['stats'].get('lowest'))"/></td>
+                        <td>Pass Mark</td><td class="text-center"><span t-out="f(c['stats'].get('pass_mark'))"/></td>
+                    </tr>
+                </table>
+                <t t-if="c['stats'].get('distribution')">
+                    <table class="table table-sm table-bordered text-center">
+                        <thead><tr><th>Averages (out of 20)</th><th dir="ltr">&lt; 8</th><th dir="ltr">8 – 10</th><th dir="ltr">10 – 12</th><th dir="ltr">12 – 14</th><th dir="ltr">14 – 16</th><th dir="ltr">≥ 16</th></tr></thead>
+                        <tbody><tr><td>Pupils</td><td t-foreach="c['stats']['distribution']" t-as="n"><span t-out="n"/></td></tr></tbody>
+                    </table>
+                </t>
+
+                <h5 class="mt-3">Subjects</h5>
+                <table class="table table-sm table-bordered">
+                    <thead><tr><th>Subject</th><th class="text-center">Coef.</th><th class="text-center">Average</th><th class="text-center">Success Rate</th><th class="text-center">Best / Lowest</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="c['subjects']" t-as="s">
+                            <td><span t-out="s['name']"/></td>
+                            <td class="text-center"><span t-out="'%g' % s['coefficient']"/></td>
+                            <td class="text-center"><span t-out="f(s['average'])"/></td>
+                            <td class="text-center"><span t-out="(('%.0f' % s['success']) + ' %') if s['success'] is not None else '—'" dir="ltr"/></td>
+                            <td class="text-center"><span t-out="'%s / %s' % (f(s['best']), f(s['lowest']))" dir="ltr"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h5 class="mt-3">Pupils</h5>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr><th class="text-center">Rank</th><th>Pupil</th><th class="text-center">Average</th><th class="text-center">Change</th><th>Decision</th><th class="text-center">Absences (unjustified)</th><th class="text-center">Incidents</th><th>Remark</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="sorted(c['pupils'], key=lambda p: (p['rank'] or 999, p['name']))" t-as="p">
+                            <td class="text-center"><span t-out="p['rank'] or '—'"/></td>
+                            <td><span t-out="p['name']"/></td>
+                            <td class="text-center fw-bold"><span t-out="f(p['average'])"/></td>
+                            <td class="text-center"><span t-out="('%+.2f' % p['delta']) if p['delta'] is not None else ''" dir="ltr"/></td>
+                            <td>
+                                <t t-if="p['distinction'] == 'honour'">Honour Roll</t>
+                                <t t-elif="p['distinction'] == 'congrats'">Congratulations</t>
+                                <t t-elif="p['distinction'] == 'encourage'">Encouragement</t>
+                                <t t-elif="p['distinction'] == 'warning'">Warning</t>
+                                <t t-elif="p['distinction'] == 'reprimand'">Reprimand</t>
+                            </td>
+                            <td class="text-center"><span t-out="'%s (%s)' % (p['absent'], p['unjustified'])" dir="ltr"/></td>
+                            <td class="text-center"><span t-out="p['incidents'] or ''"/></td>
+                            <td><span t-out="p['remark']"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="c['council']['notes']" class="mt-3 p-2 border">
+                    <strong>General Remarks</strong>
+                    <p class="mb-0" style="white-space: pre-line;" t-out="c['council']['notes']"/>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-6 text-center"><strong>The Director</strong></div>
+                    <div class="col-6 text-center"><strong>The Main Teacher</strong></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_school_council">
+        <t t-call="web.html_container">
+            <t t-set="data_lang" t-value="lang"/>
+            <t t-set="term" t-value="term if term in ('1', '2') else '1'"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="data_lang or o.env.lang"/>
+                <t t-call="algharb_school_ma.report_school_council_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

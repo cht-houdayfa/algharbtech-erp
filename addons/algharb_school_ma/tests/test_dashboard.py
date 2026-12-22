@@ -14,7 +14,7 @@ class TestDirectorDashboard(TransactionCase):
         start = cls.start = date(today.year - (today.month < 9), 9, 1)
         cls.year = S.algharb_school_year_save({"name": "K-year", "date_start": str(start),
                                                "date_end": str(date(start.year + 1, 6, 30))})
-        level = S.algharb_school_level_save({"name": "4AP-K", "cycle": "primary", "tuition": 1000})
+        level = S.algharb_school_level_save({"name": "4AP-K", "cycle": "primary", "mark_scale": "20", "tuition": 1000})
         cls.cls = S.algharb_school_class_save({"name": "4-K", "year_id": cls.year["id"], "level_id": level["id"], "capacity": 4})
         cls.maths = S.algharb_school_subject_save({"name": "Maths", "level_id": level["id"], "coefficient": 1})
         cls.a = S.algharb_school_student_create({"name": "Amine", "class_id": cls.cls["id"], "enrolment_date": str(start),

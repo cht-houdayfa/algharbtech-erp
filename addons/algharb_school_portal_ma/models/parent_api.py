@@ -1,6 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.algharb_school_ma.lib.assessment import to_scale
 from odoo.addons.algharb_school_ma.lib.school import mention
 
 
@@ -50,8 +51,9 @@ class AlgharbSchoolParent(models.AbstractModel):
                 rows.append({"term": term, "published": False})
                 continue
             card = child._algharb_report_card(term)
-            rows.append({"term": term, "published": True, "average": _f(card["average"]), "rank": card["rank"],
-                         "size": card["size"], "mention": card["mention"]})
+            rows.append({"term": term, "published": True, "average": _f(to_scale(card["average"], card["scale"])),
+                         "scale": card["scale"], "rank": card["rank"], "size": card["size"], "mention": card["mention"],
+                         "distinction": card["distinction"]})
         return rows
 
     @api.model
@@ -115,13 +117,16 @@ class AlgharbSchoolParent(models.AbstractModel):
         }
         if term:
             card = child._algharb_report_card(term)
+            k = card["scale"]
             result["card"] = {
+                "scale": k, "tests": card["tests"], "distinction": card["distinction"],
                 "subjects": [{"name": s["subject"].name, "coefficient": s["subject"].coefficient,
-                              "marks": [_f(m) for m in s["marks"]], "average": _f(s["average"]), "rank": s["rank"]}
+                              "marks": [_f(to_scale(m, k)) for m in s["marks"]], "average": _f(to_scale(s["average"], k)),
+                              "rank": s["rank"]}
                              for s in card["subjects"]],
-                "average": _f(card["average"]), "rank": card["rank"], "size": card["size"],
-                "mention": mention(card["average"]), "class_average": _f(card["class_average"]),
-                "best": _f(card["best"]), "lowest": _f(card["lowest"]), "remark": card["remark"],
+                "average": _f(to_scale(card["average"], k)), "rank": card["rank"], "size": card["size"],
+                "mention": mention(card["average"]), "class_average": _f(to_scale(card["class_average"], k)),
+                "best": _f(to_scale(card["best"], k)), "lowest": _f(to_scale(card["lowest"], k)), "remark": card["remark"],
                 "competencies": card.get("competencies", []),
             }
         return result

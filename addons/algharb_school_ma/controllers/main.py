@@ -48,6 +48,16 @@ class AlgharbSchoolDocuments(http.Controller):
         return _pdf("algharb_school_ma.action_report_card", student.ids, f"{student.name} - T{term}.pdf",
                     _lang(student.guardian_id.lang), {"term": term})
 
+    @http.route("/algharb/school/council/<int:class_id>/<string:term>/pdf", type="http", auth="bearer", methods=["GET"], readonly=False)
+    def council_pdf(self, class_id, term, **kw):
+        _school_user()
+        cls = request.env["algharb.school.class"].browse(class_id).exists()
+        if not cls or term not in ("1", "2") or cls.company_id not in request.env.companies:
+            raise request.not_found()
+        cls.check_access("read")
+        return _pdf("algharb_school_ma.action_report_school_council", cls.ids, f"{cls.name} - T{term}.pdf",
+                    _lang(request.env.lang), {"term": term})
+
     @http.route("/algharb/school/statement/<int:partner_id>/pdf", type="http", auth="bearer", methods=["GET"], readonly=False)
     def statement_pdf(self, partner_id, **kw):
         _school_user()

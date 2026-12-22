@@ -54,6 +54,8 @@ export function paymentTone(state: string): "success" | "warning" | "danger" | "
 
 /** Badge tone of each end-of-year decision. */
 export const DECISION_TONE = { promoted: "success", repeat: "warning", graduated: "brand", left: "neutral" } as const;
+/** The tone of each class council decision (lists of honour down to reprimand). */
+export const DISTINCTION_TONE = { honour: "success", congrats: "success", encourage: "brand", warning: "warning", reprimand: "danger" } as const;
 
 /** Timetable hours typed as 08:30, 8h30 or 8.30 -> "08:30"; null when invalid. */
 export function parseTime(value: unknown): string | null {

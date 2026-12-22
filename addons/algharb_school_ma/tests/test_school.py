@@ -15,7 +15,7 @@ class TestSchool(TransactionCase):
         cls.Student.algharb_school_year_save({"name": "2091-2092", "date_start": "2091-09-01", "date_end": "2092-06-30"})
         setup = cls.Student.algharb_school_setup()
         cls.year_id = setup["year_id"] or cls.env["algharb.school.year"].search([("name", "=", "2091-2092")]).id
-        cls.ce1 = cls.Student.algharb_school_level_save({"name": "CE1", "cycle": "primary", "tuition": 1500, "registration": 2000})
+        cls.ce1 = cls.Student.algharb_school_level_save({"name": "CE1", "cycle": "primary", "mark_scale": "20", "tuition": 1500, "registration": 2000})
         cls.ms = cls.Student.algharb_school_level_save({"name": "MS", "cycle": "preschool", "tuition": 1000, "sequence": 5})
         cls.cls_a = cls.Student.algharb_school_class_save({"name": "CE1-A", "year_id": cls.year_id, "level_id": cls.ce1["id"], "capacity": 25})
         cls.cls_m = cls.Student.algharb_school_class_save({"name": "MS-1", "year_id": cls.year_id, "level_id": cls.ms["id"]})
@@ -99,7 +99,7 @@ class TestSchool(TransactionCase):
             "name": "Secrétaire", "login": "secretaire@example.ma",
             "group_ids": [(4, self.env.ref("algharb_school_ma.group_school_user").id)]})
         with self.assertRaises(UserError):
-            self.Student.with_user(user).algharb_school_level_save({"name": "X", "cycle": "primary", "tuition": 1})
+            self.Student.with_user(user).algharb_school_level_save({"name": "X", "cycle": "primary", "mark_scale": "20", "tuition": 1})
         self.assertTrue(self.Student.with_user(user).algharb_school_setup()["levels"])
         # The secretary enrols a pupil of a new family, bills the month and records the payment.
         Sec = self.Student.with_user(user)
@@ -128,7 +128,7 @@ class TestSchoolLife(TransactionCase):
         S = cls.Student = cls.env["algharb.student"]
         S.algharb_school_year_save({"name": "2024-2025", "date_start": "2024-09-01", "date_end": "2025-06-30"})
         cls.year = cls.env["algharb.school.year"].search([("name", "=", "2024-2025")])
-        level = S.algharb_school_level_save({"name": "CM1", "cycle": "primary", "tuition": 1000})
+        level = S.algharb_school_level_save({"name": "CM1", "cycle": "primary", "mark_scale": "20", "tuition": 1000})
         cls.cls = S.algharb_school_class_save({"name": "CM1-B", "year_id": cls.year.id, "level_id": level["id"]})
         cls.math = S.algharb_school_subject_save({"name": "Maths", "level_id": level["id"], "coefficient": 4})
         cls.arabic = S.algharb_school_subject_save({"name": "Arabe", "level_id": level["id"], "coefficient": 2})

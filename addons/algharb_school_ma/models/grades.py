@@ -1,10 +1,13 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
-from ..lib.school import mention, ranks, subject_average, weighted_average
+from ..lib.assessment import effective, subject_mark
+from ..lib.school import mention, ranks, weighted_average
 
 TERMS = [("1", "First Term"), ("2", "Second Term")]
 TESTS = 4
+GRADE_KINDS = [("test", "Test"), ("activity", "Integrated Activities"), ("oral", "Oral")]
+GRADE_STATUSES = [("given", "Mark"), ("absent", "Absent"), ("exempt", "Exempted")]
 
 
 class AlgharbSchoolSubject(models.Model):
@@ -28,28 +31,47 @@ class AlgharbSchoolSubject(models.Model):
 
 
 class AlgharbSchoolGrade(models.Model):
-    """A mark out of 20 of a pupil in a subject: one per test (1 to 4) of a term."""
+    """A mark out of 20 of a pupil in a subject for a term: one per test (1 to 4), plus the integrated activities
+    and the oral where the level counts them. A pupil absent from a test can sit a make-up test; an exempted pupil's
+    test does not count."""
     _name = "algharb.school.grade"
     _description = "Mark"
-    _order = "year_id, term, subject_id, test"
+    _order = "year_id, term, subject_id, kind, test"
 
     student_id = fields.Many2one("algharb.student", string="Pupil", required=True, ondelete="cascade", index=True)
     subject_id = fields.Many2one("algharb.school.subject", string="Subject", required=True, ondelete="cascade", index=True)
     year_id = fields.Many2one("algharb.school.year", string="School Year", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="student_id.company_id", store=True, index=True)
     term = fields.Selection(TERMS, string="Term", required=True)
+    kind = fields.Selection(GRADE_KINDS, string="Kind", required=True, default="test")
     test = fields.Integer(string="Test", required=True, default=1)
-    mark = fields.Float(string="Mark /20", required=True, digits=(4, 2))
+    status = fields.Selection(GRADE_STATUSES, string="Status", required=True, default="given")
+    mark = fields.Float(string="Mark /20", digits=(4, 2))
+    has_makeup = fields.Boolean(string="Make-up Test Sat")
+    makeup = fields.Float(string="Make-up Mark /20", digits=(4, 2))
 
-    _mark_uniq = models.Constraint("UNIQUE(student_id, subject_id, year_id, term, test)", "One mark per test.")
+    _mark_uniq = models.Constraint("UNIQUE(student_id, subject_id, year_id, term, kind, test)", "One mark per test.")
 
-    @api.constrains("mark", "test")
+    @api.constrains("mark", "test", "kind", "makeup", "status")
     def _check_mark(self):
         for grade in self:
-            if not 0 <= grade.mark <= 20:
+            if not 0 <= grade.mark <= 20 or not 0 <= grade.makeup <= 20:
                 raise ValidationError(self.env._("A mark is between 0 and 20."))
-            if not 1 <= grade.test <= TESTS:
+            if grade.kind == "test" and not 1 <= grade.test <= TESTS:
                 raise ValidationError(self.env._("A term has at most %s tests.", TESTS))
+            if grade.kind != "test" and grade.test != 1:
+                raise ValidationError(self.env._("A term has one activities mark and one oral mark."))
+
+    def _algharb_effective(self, absent_zero=True):
+        self.ensure_one()
+        return effective(self.status, self.mark if self.status == "given" else None,
+                         self.makeup if self.has_makeup else None, absent_zero)
+
+    def _algharb_cell(self):
+        """The mark as the frontend shows it (out of 20; the API converts it to the level's scale)."""
+        self.ensure_one()
+        return {"status": self.status, "mark": self.mark if self.status == "given" else None,
+                "makeup": self.makeup if self.status == "absent" and self.has_makeup else None}
 
 
 class AlgharbSchoolRemark(models.Model):
@@ -72,25 +94,42 @@ class AlgharbStudent(models.Model):
     absence_ids = fields.One2many("algharb.school.absence", "student_id", string="Absences")
     grade_ids = fields.One2many("algharb.school.grade", "student_id", string="Marks")
 
-    def _algharb_class_results(self, term):
-        """Per pupil of the class of self (its school year): subject averages, general average, rank."""
+    def _algharb_class_results(self, term, validated_only=False):
+        """Per pupil of the class of self (its school year): subject averages, general average, rank.
+        validated_only: count only the subjects whose marks the director validated (early warning)."""
         self.ensure_one()
         cls = self.class_id
         pupils = cls.student_ids.filtered(lambda s: s.state == "enrolled") | self
         subjects = self.env["algharb.school.subject"].search([("level_id", "=", cls.level_id.id)])
+        if validated_only:
+            done = self.env["algharb.school.markbook"].sudo().search([
+                ("class_id", "=", cls.id), ("term", "=", term), ("state", "=", "validated")]).subject_id
+            subjects = subjects & done
         grades = self.env["algharb.school.grade"].search([
             ("student_id", "in", pupils.ids), ("year_id", "=", cls.year_id.id), ("term", "=", term),
             ("subject_id", "in", subjects.ids)])
-        marks = {}
+        level = cls.level_id
+        absent_zero = cls.company_id.algharb_school_absent_zero
+        found = {}
         for g in grades:
-            marks.setdefault((g.student_id.id, g.subject_id.id), {})[g.test] = g.mark
+            found.setdefault((g.student_id.id, g.subject_id.id), {})[(g.kind, g.test)] = g
         results = {}
         for pupil in pupils:
             per_subject = {}
             for subject in subjects:
-                tests = marks.get((pupil.id, subject.id), {})
-                per_subject[subject.id] = {"marks": [tests.get(i) for i in range(1, 5)],
-                                           "average": subject_average(tests.values())}
+                rows = found.get((pupil.id, subject.id), {})
+                count = subject._algharb_tests()
+                cells = [rows.get(("test", i)) for i in range(1, count + 1)]
+                marks = [c._algharb_effective(absent_zero) if c else None for c in cells]
+                act, oral = rows.get(("activity", 1)), rows.get(("oral", 1))
+                act_mark = act._algharb_effective(absent_zero) if act else None
+                oral_mark = oral._algharb_effective(absent_zero) if oral else None
+                per_subject[subject.id] = {
+                    "marks": marks, "cells": [c._algharb_cell() if c else None for c in cells],
+                    "activity": act_mark, "oral": oral_mark,
+                    "activity_cell": act._algharb_cell() if act else None, "oral_cell": oral._algharb_cell() if oral else None,
+                    "average": subject_mark(marks, act_mark, oral_mark, level.algharb_activity_weight,
+                                            level.algharb_oral_weight)}
             general = weighted_average([(v["average"], s.coefficient) for s in subjects
                                         for v in [per_subject[s.id]]])
             results[pupil.id] = {"subjects": per_subject, "average": general}
@@ -117,9 +156,15 @@ class AlgharbStudent(models.Model):
         absences = self.absence_ids.filtered(lambda a: start <= a.date <= end)
         return {
             "term": term, "year": year, "start": start, "end": end,
-            "subjects": [{"subject": s, "marks": mine["subjects"][s.id]["marks"],
+            "subjects": [{"subject": s, "marks": mine["subjects"][s.id]["marks"], "cells": mine["subjects"][s.id]["cells"],
+                          "activity": mine["subjects"][s.id]["activity"], "oral": mine["subjects"][s.id]["oral"],
                           "average": mine["subjects"][s.id]["average"], "rank": subject_ranks[s.id][self.id]}
                          for s in subjects],
+            "scale": self.class_id.level_id._algharb_scale(),
+            "tests": max([len(mine["subjects"][s.id]["marks"]) for s in subjects] or [0]),
+            "activity": bool(self.class_id.level_id.algharb_activity_weight),
+            "oral": bool(self.class_id.level_id.algharb_oral_weight),
+            "distinction": remark.distinction or None,
             "average": mine["average"], "rank": rank[self.id], "size": stats["count"],
             "mention": mention(mine["average"]), "best": stats["best"], "lowest": stats["lowest"],
             "class_average": stats["class_average"], "remark": remark.remark or "",

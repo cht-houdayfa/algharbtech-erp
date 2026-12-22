@@ -381,4 +381,24 @@
         <field name="model_id" ref="model_algharb_school_cheque_deposit"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_markbook_company" model="ir.rule">
+        <field name="name">Term marks of a subject: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_markbook"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_grade_log_company" model="ir.rule">
+        <field name="name">Mark changes: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_grade_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_council_company" model="ir.rule">
+        <field name="name">Class councils: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_council"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_school_risk_company" model="ir.rule">
+        <field name="name">Early warnings: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_risk"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

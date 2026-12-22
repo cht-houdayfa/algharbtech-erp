@@ -15,7 +15,7 @@ class TestTeachers(TransactionCase):
         start = date(today.year - (today.month < 9), 9, 1)
         cls.year = S.algharb_school_year_save({"name": "T-year", "date_start": str(start),
                                                "date_end": str(date(start.year + 1, 6, 30))})
-        level = S.algharb_school_level_save({"name": "6AP-T", "cycle": "primary", "tuition": 2000})
+        level = S.algharb_school_level_save({"name": "6AP-T", "cycle": "primary", "mark_scale": "20", "tuition": 2000})
         cls.a = S.algharb_school_class_save({"name": "6-A", "year_id": cls.year["id"], "level_id": level["id"]})
         cls.b = S.algharb_school_class_save({"name": "6-B", "year_id": cls.year["id"], "level_id": level["id"]})
         cls.maths = S.algharb_school_subject_save({"name": "Maths", "level_id": level["id"], "coefficient": 3})
@@ -121,7 +121,7 @@ class TestTeachers(TransactionCase):
 
     def test_teacher_cannot_reach_another_class(self):
         S = self.S
-        other_level = S.algharb_school_level_save({"name": "CE1-T", "cycle": "primary", "tuition": 1500})
+        other_level = S.algharb_school_level_save({"name": "CE1-T", "cycle": "primary", "mark_scale": "20", "tuition": 1500})
         c = S.algharb_school_class_save({"name": "CE1-X", "year_id": self.year["id"], "level_id": other_level["id"]})
         S.algharb_school_student_create({"name": "Omar", "class_id": c["id"], "enrolment_date": self.year["date_start"],
                                          "guardian": {"name": "Famille Omari"}})

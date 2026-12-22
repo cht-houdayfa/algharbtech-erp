@@ -2,13 +2,13 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, ChequeState, FamilyPlan, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term } from "./school";
+import type { Announcement, ChequeState, FamilyPlan, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term, Distinction, GradeCell, RiskReason } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
 const M = "algharb.school.parent";
 
-export type TermResult = { term: Term; published: false } | { term: Term; published: true; average: number | null; rank: number | null; size: number; mention: Mention | null };
+export type TermResult = { term: Term; published: false } | { term: Term; published: true; average: number | null; scale?: number; rank: number | null; size: number; mention: Mention | null; distinction?: Distinction | null };
 export type ParentChild = {
   id: number; name: string; class_name: string; level_name: string; year_name: string; state: "enrolled" | "left";
   terms: TermResult[]; absent: number; unjustified: number; late: number; health_todo?: boolean;
@@ -19,6 +19,7 @@ export type ParentHome = {
   homework_due?: number; unread?: number; news?: Announcement[]; contracts_todo?: { id: number; child: string; year: string }[];
 };
 export type ReportCard = {
+  scale?: number; tests?: number; distinction?: Distinction | null;
   subjects: { name: string; coefficient: number; marks: (number | null)[]; average: number | null; rank: number | null }[];
   average: number | null; rank: number | null; size: number; mention: Mention | null;
   class_average: number | null; best: number | null; lowest: number | null; remark: string;
@@ -110,3 +111,12 @@ export const getParentContracts = (locale: Locale, key: string) => odoo<ParentCo
 export const getParentContract = (locale: Locale, key: string, id: number) =>
   odoo<ParentContractDetail>(key, M, "algharb_parent_contract", { contract_id: id }, locale);
 export const getParentDocs = (locale: Locale, key: string) => odoo<ParentDocs>(key, M, "algharb_parent_docs", {}, locale);
+
+export type ParentMarks = {
+  term: Term; scale: number; tests: number; activity: boolean; oral: boolean;
+  subjects: { id: number; name: string; coefficient: number; validated: boolean; cells: (GradeCell | null)[]; activity: number | null; oral: number | null; average: number | null }[];
+  progress: { name: string; t1: number | null; t2: number | null }[];
+  risks: { term: Term; reason: RiskReason; average: number | null; previous: number | null }[];
+};
+export const getParentMarks = (locale: Locale, key: string, id: number, term?: string) =>
+  odoo<ParentMarks>(key, M, "algharb_parent_marks", { student_id: id, term: term || false }, locale);
