@@ -127,7 +127,7 @@ export function ChequeForm({ t, locale, families, family, today, back, replaces,
             <input type="checkbox" name="split" value="1" checked={split} onChange={(e) => setSplit(e.target.checked)} className="size-4 accent-brand-600" />
             {k.splitToggle}
           </label>
-          {split && <SplitFields t={t} owed={owed} values={v} onTotal={setTotal} />}
+          {split && <SplitFields t={t} locale={locale} owed={owed} values={v} onTotal={setTotal} />}
         </div>
       )}
       <Field label={k.note}><input name="note" maxLength={200} defaultValue={v.note} className={inputClass} /></Field>

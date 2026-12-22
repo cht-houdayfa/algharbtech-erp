@@ -10,6 +10,7 @@ import { getCardStatus, getParentAccount, type CardStatus } from "@/lib/parent";
 import { paymentTone } from "@/lib/school-query";
 import { Refresh } from "../../pay/[id]/refresh";
 import { CardButton } from "../card-button";
+import { PaymentList } from "../../school/families/payment-list";
 import { OwedCard } from "./split-card";
 import { load, parentSession } from "../common";
 
@@ -65,32 +66,39 @@ async function Account({ dict, locale, searchParams }: { dict: Dictionary; local
       <Card className="mb-6">
         <h2 className="mb-3 font-semibold">{s.families.invoices}</h2>
         {a.invoices.length === 0 ? <p className="text-sm text-ink-500">{s.billing.noInvoices}</p> : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-xs text-ink-500">
                 <tr className="border-b border-sand-200">
                   <th className="py-2 text-start font-medium">{s.billing.invoice}</th>
-                  <th className="py-2 text-start font-medium">{t.due}</th>
-                  <th className="py-2 text-end font-medium">{s.billing.amount}</th>
-                  <th className="py-2 text-end font-medium">{s.billing.residual}</th>
-                  <th className="py-2 ps-4 text-end font-medium"><span className="sr-only">{s.billing.status}</span></th>
+                  <th className="hidden py-2 ps-3 text-start font-medium sm:table-cell">{t.due}</th>
+                  <th className="py-2 ps-3 text-end font-medium">{s.billing.amount}</th>
+                  <th className="py-2 ps-3 text-end font-medium">{s.billing.residual}</th>
+                  <th className="hidden py-2 ps-4 text-end font-medium sm:table-cell"><span className="sr-only">{s.billing.status}</span></th>
                 </tr>
               </thead>
               <tbody>
-                {a.invoices.map((i) => (
-                  <tr key={i.id} className="border-b border-sand-100 last:border-0">
-                    <td className="py-2.5"><bdi className="font-medium">{i.name}</bdi>{i.origin && <span className="block text-xs text-ink-500">{i.origin}</span>}</td>
-                    <td className={`py-2.5 ${i.late ? "text-danger-700" : ""}`}>{i.due ? <bdi>{formatDate(i.due, locale)}</bdi> : "—"}</td>
-                    <td className="py-2.5 text-end tabular-nums">{money(i.refund ? -i.total : i.total)}</td>
-                    <td className="py-2.5 text-end font-semibold tabular-nums">{money(i.residual)}</td>
-                    <td className="py-2.5 ps-4 text-end">
+                {a.invoices.map((i) => {
+                  const action = (
+                    <>
                       {!i.refund && i.residual > 0 && a.card
                         ? <CardButton t={t} invoiceId={i.id} lang={locale} label={t.payCard} />
                         : <Badge tone={paymentTone(i.payment_state)}>{s.paymentStates[i.payment_state as keyof typeof s.paymentStates] ?? i.payment_state}</Badge>}
                       {i.pending_card && <span className="mt-1 block text-xs text-warning-700">{t.cardPending}</span>}
-                    </td>
+                    </>
+                  );
+                  return (
+                  <tr key={i.id} className="border-b border-sand-100 last:border-0">
+                    <td className="py-2.5"><bdi className="font-medium">{i.name}</bdi>{i.origin && <span className="block text-xs text-ink-500">{i.origin}</span>}
+                      <span className="mt-1 flex flex-wrap items-center gap-2 sm:hidden">
+                        {i.due && <bdi className={`text-xs ${i.late ? "text-danger-700" : "text-ink-500"}`}>{formatDate(i.due, locale)}</bdi>}{action}</span></td>
+                    <td className={`hidden whitespace-nowrap py-2.5 ps-3 sm:table-cell ${i.late ? "text-danger-700" : ""}`}>{i.due ? <bdi>{formatDate(i.due, locale)}</bdi> : "—"}</td>
+                    <td className="whitespace-nowrap py-2.5 ps-3 text-end tabular-nums">{money(i.refund ? -i.total : i.total)}</td>
+                    <td className="whitespace-nowrap py-2.5 ps-3 text-end font-semibold tabular-nums">{money(i.residual)}</td>
+                    <td className="hidden py-2.5 ps-4 text-end sm:table-cell">{action}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -135,19 +143,7 @@ async function Account({ dict, locale, searchParams }: { dict: Dictionary; local
       <Card>
         <h2 className="mb-3 font-semibold">{s.families.payments}</h2>
         {a.payments.length === 0 ? <p className="text-sm text-ink-500">{s.families.noPayments}</p> : (
-          <table className="w-full text-sm">
-            <tbody>
-              {a.payments.map((p) => (
-                <tr key={p.id} className="border-b border-sand-100 last:border-0">
-                  <td className="py-2"><bdi>{formatDate(p.date, locale)}</bdi></td>
-                  <td className="py-2">{p.journal}<span className="block text-xs text-ink-500">{p.memo}</span>
-                    {(p.split ?? []).length > 0 && <span className="block text-xs text-ink-500">{p.split!.map((x) => `${x.student ? `${x.student} · ` : ""}${x.label} ${formatMoney(x.amount, a.currency, locale)}`).join(" — ")}</span>}</td>
-                  <td className="py-2 text-end font-semibold tabular-nums">{money(p.amount)}</td>
-                  <td className="py-2 ps-4 text-end"><a href={`/${locale}/parent/receipt/${p.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{s.pay.receipt}</a></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <PaymentList rows={a.payments} currency={a.currency} locale={locale} receiptBase={`/${locale}/parent/receipt`} receiptLabel={s.pay.receipt} />
         )}
       </Card>
     </>

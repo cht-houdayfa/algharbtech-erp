@@ -30,7 +30,7 @@ export function PayForm({ t, locale, family, balance, journals, owed = [] }: { t
         </label>
       )}
       {split ? (
-        <SplitFields t={t} owed={owed} values={v} onTotal={setTotal} />
+        <SplitFields t={t} locale={locale} owed={owed} values={v} onTotal={setTotal} />
       ) : (
         <Field label={t.pay.amount}><input name="amount" inputMode="decimal" dir="ltr" required defaultValue={v.amount ?? (balance > 0 ? balance.toFixed(2) : "")} className={inputClass} /></Field>
       )}

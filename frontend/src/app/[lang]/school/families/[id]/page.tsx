@@ -15,6 +15,7 @@ import { DoneNote, guarded, NeedOdoo, RemindedNote, str, type Search } from "../
 import { ChequeBadge } from "../../cheques/common";
 import { PlanForm } from "../../cheques/forms";
 import { OwedTable } from "../owed";
+import { PaymentList } from "../payment-list";
 import { PayForm } from "../pay-form";
 import { ParentAccess } from "../parent-access";
 import { RemindForm } from "../remind-form";
@@ -61,7 +62,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
       )} />
       <RemindedNote t={t} sp={sp} />
       <div className="grid gap-6 xl:grid-cols-3">
-        <div className="flex flex-col gap-6 xl:col-span-2">
+        <div className="flex min-w-0 flex-col gap-6 xl:col-span-2">
           <div className="grid gap-4 sm:grid-cols-3">
             <Card><p className="text-xs text-ink-500">{t.families.balance}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${f.balance > 0 ? "" : "text-success-700"}`}>{money(f.balance)}</p></Card>
             <Card><p className="text-xs text-ink-500">{t.families.overdue}</p><p className={`mt-1 text-2xl font-bold tabular-nums ${f.overdue > 0 ? "text-danger-700" : ""}`}>{money(f.overdue)}</p></Card>
@@ -94,47 +95,38 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
           <Card>
             <h2 className="mb-3 font-semibold">{t.families.invoices}</h2>
             {f.invoices.length === 0 ? <p className="text-sm text-ink-500">{t.billing.noInvoices}</p> : (
+              <div className="relative overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="text-xs text-ink-500">
                   <tr className="border-b border-sand-200">
                     <th className="py-2 text-start font-medium">{t.billing.invoice}</th>
-                    <th className="py-2 text-start font-medium">{t.families.date}</th>
-                    <th className="py-2 text-end font-medium">{t.billing.amount}</th>
-                    <th className="py-2 text-end font-medium">{t.billing.residual}</th>
-                    <th className="py-2 ps-4 text-start font-medium">{t.billing.status}</th>
+                    <th className="hidden py-2 ps-3 text-start font-medium sm:table-cell">{t.families.date}</th>
+                    <th className="py-2 ps-3 text-end font-medium">{t.billing.amount}</th>
+                    <th className="py-2 ps-3 text-end font-medium">{t.billing.residual}</th>
+                    <th className="hidden py-2 ps-3 text-start font-medium sm:table-cell">{t.billing.status}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {f.invoices.map((i) => (
                     <tr key={i.id} className="border-b border-sand-100 last:border-0">
                       <td className="py-2"><Link href={`/${locale}/invoices/${i.id}`} className="text-brand-700 hover:underline"><bdi>{i.name}</bdi></Link>
-                        {i.origin && <span className="block text-xs text-ink-500">{i.origin}</span>}</td>
-                      <td className="py-2"><bdi>{formatDate(i.date, locale)}</bdi></td>
-                      <td className="py-2 text-end tabular-nums">{money(i.refund ? -i.total : i.total)}</td>
-                      <td className="py-2 text-end tabular-nums">{money(i.residual)}</td>
-                      <td className="py-2 ps-4"><Badge tone={paymentTone(i.payment_state)}>{t.paymentStates[i.payment_state as keyof typeof t.paymentStates] ?? i.payment_state}</Badge></td>
+                        {i.origin && <span className="block text-xs text-ink-500">{i.origin}</span>}
+                        <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-500 sm:hidden"><bdi>{formatDate(i.date, locale)}</bdi><Badge tone={paymentTone(i.payment_state)}>{t.paymentStates[i.payment_state as keyof typeof t.paymentStates] ?? i.payment_state}</Badge></span></td>
+                      <td className="hidden whitespace-nowrap py-2 ps-3 sm:table-cell"><bdi>{formatDate(i.date, locale)}</bdi></td>
+                      <td className="whitespace-nowrap py-2 ps-3 text-end tabular-nums">{money(i.refund ? -i.total : i.total)}</td>
+                      <td className="whitespace-nowrap py-2 ps-3 text-end tabular-nums">{money(i.residual)}</td>
+                      <td className="hidden py-2 ps-3 sm:table-cell"><Badge tone={paymentTone(i.payment_state)}>{t.paymentStates[i.payment_state as keyof typeof t.paymentStates] ?? i.payment_state}</Badge></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </Card>
           <Card>
             <h2 className="mb-3 font-semibold">{t.families.payments}</h2>
             {f.payments.length === 0 ? <p className="text-sm text-ink-500">{t.families.noPayments}</p> : (
-              <table className="w-full text-sm">
-                <tbody>
-                  {f.payments.map((p) => (
-                    <tr key={p.id} className="border-b border-sand-100 last:border-0">
-                      <td className="py-2"><bdi>{formatDate(p.date, locale)}</bdi></td>
-                      <td className="py-2">{p.journal}<span className="block text-xs text-ink-500">{p.memo}</span>
-                        {(p.split ?? []).length > 0 && <span className="block text-xs text-ink-500">{p.split!.map((x) => `${x.student ? `${x.student} · ` : ""}${x.label} ${formatMoney(x.amount, f.currency, locale)}`).join(" — ")}</span>}</td>
-                      <td className="py-2 text-end font-semibold tabular-nums">{money(p.amount)}</td>
-                      <td className="py-2 ps-4 text-end"><a href={`/${locale}/school/receipt/${p.id}`} className="text-xs font-semibold text-brand-700 hover:underline">{t.pay.receipt}</a></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <PaymentList rows={f.payments} currency={f.currency} locale={locale} receiptBase={`/${locale}/school/receipt`} receiptLabel={t.pay.receipt} />
             )}
           </Card>
         </div>
