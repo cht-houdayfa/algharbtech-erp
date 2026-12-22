@@ -3668,7 +3668,7 @@
     },
     "remind": {
       "title": "Relance des frais",
-      "help": "Un e-mail avec le relevé en pièce jointe, dans la langue de la famille. Au plus un par semaine.",
+      "help": "Par e-mail avec le relevé joint (au plus un par semaine), ou par WhatsApp depuis votre téléphone, dans la langue de la famille.",
       "one": "Envoyer une relance",
       "all": "Relancer toutes les familles en retard",
       "force": "Renvoyer même si une relance est partie cette semaine",
@@ -3678,7 +3678,17 @@
       "sent": "{n} relances en file d'envoi.",
       "skipped": "{n} ignorée(s).",
       "recent": "({n} déjà relancée(s) cette semaine)",
-      "noEmail": "Pas d'adresse e-mail pour :"
+      "noEmail": "Pas d'adresse e-mail pour :",
+      "whatsapp": "Rappeler par WhatsApp",
+      "whatsappHelp": "Le message s'ouvre tout prêt sur le numéro de la personne facturée (à défaut, celui du tuteur) et vous l'envoyez. Il est noté dans l'historique à l'ouverture.",
+      "whatsappNoNumber": "Pas de numéro mobile pour cette famille : WhatsApp demandera le destinataire.",
+      "notLogged": "Le rappel n'a pas pu être noté dans l'historique.",
+      "preview": "Voir le message",
+      "history": "Historique des rappels",
+      "channels": {
+        "email": "E-mail",
+        "whatsapp": "WhatsApp"
+      }
     },
     "parentAccess": {
       "title": "Espace parents",
@@ -4072,7 +4082,8 @@
       "yearDue": "Reste dû",
       "yearTotal": "Total",
       "yearOverdue": "En retard",
-      "yearLate": "Familles en retard ({n})"
+      "yearLate": "Familles en retard ({n})",
+      "remind": "Rappeler"
     },
     "transport": {
       "title": "Transport scolaire",

@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { readHealthForm } from "@/lib/health-form";
 import { isLocale } from "@/i18n/config";
@@ -467,6 +468,23 @@ export async function saveSubject(_prev: SchoolFormState, form: FormData): Promi
     return { error: message(e), values };
   }
   redirect(`/${lang}/school/grades${back.startsWith("?") ? back : ""}${back.startsWith("?") ? "&" : "?"}done=subject`);
+}
+
+/** Keeps a trace of a reminder opened in WhatsApp; false when it could not be recorded. */
+export async function logWhatsappReminder(lang: string, family: number): Promise<boolean> {
+  const form = new FormData();
+  form.set("lang", lang);
+  const locale = langOf(form);
+  const partner = id(family);
+  const key = locale && (await keyFor(locale));
+  if (!locale || !partner || !key) return false;
+  try {
+    await odoo(key, M, "algharb_school_reminder_whatsapp", { partner_id: partner }, locale);
+  } catch {
+    return false;
+  }
+  revalidatePath(`/${locale}/school/families/${partner}`);
+  return true;
 }
 
 export async function remindFamilies(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {

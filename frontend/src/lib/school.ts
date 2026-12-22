@@ -79,6 +79,8 @@ export type Family = {
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string; split?: PaymentSplit[] }[];
   owed?: Owed[];
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
+  reminder_text?: string; reminder_phone?: string;
+  reminders?: { date: string; by: string; channel: "email" | "whatsapp"; amount: number }[];
   parent?: ParentAccess; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[]; guardians?: Guardians;
 };
 

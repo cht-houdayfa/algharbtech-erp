@@ -6,7 +6,7 @@ import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { formatDate, formatMoney } from "@/lib/format";
+import { formatDate, formatMoney, formatDateTime } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
 import { getFamily } from "@/lib/school";
 import { paymentTone } from "@/lib/school-query";
@@ -20,6 +20,7 @@ import { PaymentList } from "../payment-list";
 import { PayForm } from "../pay-form";
 import { ParentAccess } from "../parent-access";
 import { RemindForm } from "../remind-form";
+import { WhatsappRemind } from "../whatsapp-remind";
 
 type Params = Promise<{ id: string }>;
 
@@ -177,12 +178,28 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
               </ul>
             )}
           </Card>
+          <div id="remind" className="scroll-mt-4">
           <Card className="h-fit">
             <h2 className="mb-1 font-semibold">{t.remind.title}</h2>
             <p className="mb-3 text-xs text-ink-500">{t.remind.help}</p>
             {f.reminded_on && <p className="mb-3 text-xs text-ink-500">{t.remind.last} <bdi>{formatDate(f.reminded_on, locale)}</bdi></p>}
             {f.overdue > 0 ? <RemindForm t={t} locale={locale} family={f.id} recent={f.reminded_on !== null} /> : <p className="text-sm text-ink-500">{t.remind.nothing}</p>}
+            {f.reminder_text && <WhatsappRemind t={t.remind} locale={locale} family={f.id} phone={f.reminder_phone ?? f.phone} text={f.reminder_text} />}
+            {(f.reminders ?? []).length > 0 && (
+              <div className="mt-3 border-t border-sand-100 pt-3">
+                <h3 className="text-xs font-semibold text-ink-500">{t.remind.history}</h3>
+                <ul className="mt-1 divide-y divide-sand-100 text-xs">
+                  {f.reminders!.map((r, i) => (
+                    <li key={i} className="flex justify-between gap-3 py-1.5">
+                      <span><bdi>{formatDateTime(r.date, locale)}</bdi> · {t.remind.channels[r.channel]}<span className="block text-ink-500">{r.by}</span></span>
+                      <span className="whitespace-nowrap tabular-nums">{money(r.amount)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </Card>
+          </div>
           {f.parent && (
             <Card className="h-fit">
               <h2 className="mb-1 font-semibold">{t.parentAccess.title}</h2>

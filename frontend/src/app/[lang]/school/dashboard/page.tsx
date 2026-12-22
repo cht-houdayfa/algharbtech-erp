@@ -167,7 +167,10 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                         {r.late.map((x) => (
                           <li key={x.family_id} className="flex justify-between gap-3">
                             <Link href={`/${locale}/school/families/${x.family_id}`} className="text-brand-700 hover:underline">{x.family}</Link>
-                            <span className="whitespace-nowrap tabular-nums"><bdi>{formatMoney(x.amount, d.currency, locale)}</bdi></span>
+                            <span className="flex items-center gap-2 whitespace-nowrap">
+                              <span className="tabular-nums"><bdi>{formatMoney(x.amount, d.currency, locale)}</bdi></span>
+                              <Link href={`/${locale}/school/families/${x.family_id}#remind`} className="rounded-lg px-2 py-0.5 font-semibold text-brand-700 ring-1 ring-brand-100 hover:bg-brand-50">{k.remind}</Link>
+                            </span>
                           </li>
                         ))}
                       </ul>

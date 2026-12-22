@@ -3668,7 +3668,7 @@
     },
     "remind": {
       "title": "Fee reminder",
-      "help": "An email with the statement attached, in the family's language. At most one a week.",
+      "help": "By email with the statement attached (at most one a week), or by WhatsApp from your phone, in the family's language.",
       "one": "Send a reminder",
       "all": "Remind every family with overdue fees",
       "force": "Send again even though one went out this week",
@@ -3678,7 +3678,17 @@
       "sent": "{n} reminders queued for sending.",
       "skipped": "{n} skipped.",
       "recent": "({n} already reminded this week)",
-      "noEmail": "No email address for:"
+      "noEmail": "No email address for:",
+      "whatsapp": "Remind by WhatsApp",
+      "whatsappHelp": "The message opens ready on the number of the person billed (else the guardian's) and you send it. Opening it is recorded in the history.",
+      "whatsappNoNumber": "No mobile number for this family: WhatsApp will ask whom to send to.",
+      "notLogged": "The reminder could not be noted in the history.",
+      "preview": "See the message",
+      "history": "Reminder history",
+      "channels": {
+        "email": "Email",
+        "whatsapp": "WhatsApp"
+      }
     },
     "parentAccess": {
       "title": "Parents' area",
@@ -4072,7 +4082,8 @@
       "yearDue": "Still due",
       "yearTotal": "Total",
       "yearOverdue": "Overdue",
-      "yearLate": "Late families ({n})"
+      "yearLate": "Late families ({n})",
+      "remind": "Remind"
     },
     "transport": {
       "title": "School transport",

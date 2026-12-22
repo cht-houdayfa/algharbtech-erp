@@ -11,14 +11,18 @@
             </p>
             <table style="border-collapse: collapse; width: 100%;">
                 <tr>
-                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Invoice</th>
+                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Pupil</th>
+                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Fee</th>
+                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Invoices</th>
                     <th style="border-bottom: 1px solid #ccc; padding: 4px;">Due date</th>
-                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Left to pay</th>
+                    <th style="border-bottom: 1px solid #ccc; padding: 4px;">Overdue</th>
                 </tr>
-                <tr t-foreach="invoices" t-as="inv">
-                    <td style="padding: 4px;" dir="ltr"><t t-out="inv.name"/></td>
-                    <td style="padding: 4px;"><t t-out="inv.invoice_date_due" t-options="{'widget': 'date'}"/></td>
-                    <td style="padding: 4px;" dir="ltr"><t t-out="currency.format(inv.amount_residual)"/></td>
+                <tr t-foreach="rows" t-as="row">
+                    <td style="padding: 4px;"><t t-out="row['student']"/></td>
+                    <td style="padding: 4px;"><t t-out="row['label']"/></td>
+                    <td style="padding: 4px;" dir="ltr"><t t-out="row['invoices']"/></td>
+                    <td style="padding: 4px;"><t t-out="row['due']" t-options="{'widget': 'date'}"/></td>
+                    <td style="padding: 4px;" dir="ltr"><t t-out="currency.format(row['amount'])"/></td>
                 </tr>
             </table>
             <p>Amount overdue: <strong dir="ltr" t-out="currency.format(late)"/></p>
