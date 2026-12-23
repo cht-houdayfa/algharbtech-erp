@@ -213,6 +213,13 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
               <h2 className="mb-1 font-semibold">{t.parentAccess.title}</h2>
               <p className="mb-3 text-xs text-ink-500">{t.parentAccess.help}</p>
               <ParentAccess t={t} s={dict.share} locale={locale} family={f.id} email={f.email} phone={f.phone} name={f.name} access={f.parent} />
+              <div className="mt-4 border-t border-sand-100 pt-3">
+                <h3 className="mb-2 text-sm font-semibold">{t.parentAccess.second}{f.parent2 && <> · <span className="font-normal">{f.parent2.name}</span></>}</h3>
+                {f.parent2 && <p className="mb-2 text-xs text-ink-500">{t.parentAccess.secondHelp}</p>}
+                {f.parent2
+                  ? <ParentAccess key={f.parent2.email} t={t} s={dict.share} locale={locale} family={f.id} email={f.parent2.email} phone={f.parent2.phone} name={f.parent2.name} access={f.parent2} second />
+                  : <p className="text-xs text-ink-500">{t.parentAccess.noSecond}</p>}
+              </div>
             </Card>
           )}
         </div>

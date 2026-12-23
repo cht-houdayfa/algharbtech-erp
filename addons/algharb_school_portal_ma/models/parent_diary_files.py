@@ -36,10 +36,10 @@ class AlgharbStudent(models.Model):
                 pupils = self.sudo().search([("class_id", "=", entry.class_id.id), ("state", "=", "enrolled")])
                 subject, day = entry.subject_id.name, entry.due_date
                 for guardian, kids in pupils.grouped("guardian_id").items():
-                    if not guardian.user_ids:
+                    if not guardian._algharb_family_users():
                         continue
                     names = ", ".join(kids.mapped("name"))
-                    self.env["algharb.push"]._send(guardian.user_ids, lambda env, subject=subject, day=day, names=names: (
+                    self.env["algharb.push"]._send(guardian._algharb_family_users(), lambda env, subject=subject, day=day, names=names: (
                         env._("Homework with a file: %s", subject),
                         env._("%(names)s: %(subject)s homework due %(date)s, with a file to open.",
                               names=names, subject=subject, date=format_date(env, day)),

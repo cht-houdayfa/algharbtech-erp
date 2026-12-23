@@ -3704,7 +3704,11 @@
       "inviteAgain": "Send the invitation again",
       "sent": "Invitation emailed. You can also share this link (valid 6 days):",
       "link": "Invitation link",
-      "revoke": "Close the access"
+      "revoke": "Close the access",
+      "second": "Second guardian",
+      "noSecond": "Add the second guardian in the \"Guardians and billing\" card to invite them with their own account.",
+      "emailSecond": "Second guardian's email",
+      "secondHelp": "If they are removed or their email changes, their account is closed."
     },
     "cmi": {
       "title": "Card payments (CMI)",

@@ -14,7 +14,7 @@ def _dts(value):
 
 
 def _guardian_users(student):
-    return student.guardian_id.user_ids if student.guardian_id else student.env["res.users"]
+    return student.guardian_id._algharb_family_users() if student.guardian_id else student.env["res.users"]
 
 
 class AlgharbSchoolParent(models.AbstractModel):

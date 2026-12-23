@@ -918,3 +918,9 @@ msgid ""
 msgstr ""
 "Votre chèque %(bank)s n° %(number)s est revenu impayé. Merci de contacter "
 "l'école pour le remplacer."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "Add the second guardian to the family first."
+msgstr "Ajoutez d'abord le deuxième responsable à la famille."

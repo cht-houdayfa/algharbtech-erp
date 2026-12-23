@@ -539,7 +539,7 @@ export async function inviteParent(_prev: InviteState, form: FormData): Promise<
   if (!key) return { error: "demo", values };
   try {
     const result = await odoo<{ url: string; parent: { invite?: InviteLink } }>(key, M, "algharb_school_parent_invite",
-      { partner_id: family, email: values.email, lang, link_base: await requestBaseUrl() }, lang);
+      { partner_id: family, email: values.email, lang, link_base: await requestBaseUrl(), second: form.get("second") === "1" }, lang);
     return { url: result.url, invite: result.parent.invite ?? null, values };
   } catch (e) {
     return { error: message(e), values };
@@ -553,7 +553,7 @@ export async function revokeParent(_prev: SchoolFormState, form: FormData): Prom
   const key = await keyFor(lang);
   if (!key) return { error: "demo" };
   try {
-    await odoo(key, M, "algharb_school_parent_revoke", { partner_id: family }, lang);
+    await odoo(key, M, "algharb_school_parent_revoke", { partner_id: family, second: form.get("second") === "1" }, lang);
   } catch (e) {
     return { error: message(e) };
   }
@@ -1808,13 +1808,14 @@ export async function cancelInvite(_prev: SchoolFormState, form: FormData): Prom
   const methods: Record<string, [string, string, string]> = {
     teacher: ["algharb_school_teacher_invite_cancel", "teacher_id", "/school/teachers/"],
     parent: ["algharb_school_parent_invite_cancel", "partner_id", "/school/families/"],
+    parent2: ["algharb_school_parent_invite_cancel", "partner_id", "/school/families/"],
   };
   if (!lang || !target || !Object.hasOwn(methods, kind)) return { error: "generic" };
   const key = await keyFor(lang);
   if (!key) return { error: "demo" };
   const [method, param, page] = methods[kind];
   try {
-    await odoo(key, M, method, { [param]: target }, lang);
+    await odoo(key, M, method, { [param]: target, ...(kind === "parent2" && { second: true }) }, lang);
   } catch (e) {
     return { error: message(e) };
   }

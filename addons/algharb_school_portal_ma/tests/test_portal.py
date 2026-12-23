@@ -33,6 +33,48 @@ class TestParentsPortal(TransactionCase):
         return self.Student.algharb_school_parent_invite(self.guardian.id, "sara.parent@example.ma", "fr",
                                                          "https://ecole.algharb.ma")
 
+    def test_second_guardian_account(self):
+        base = "https://ecole.algharb.ma"
+        self.assertIsNone(self.Student.algharb_school_family(self.guardian.id)["parent2"])
+        with self.assertRaises(UserError):  # no second guardian yet
+            self.Student.algharb_school_parent_invite(self.guardian.id, "mum@example.ma", "fr", base, second=True)
+        family = {"name": "Famille Sara", "second": {"name": "Mum Sara", "relation": "mother", "email": "mum@example.ma"}}
+        self.Student.algharb_school_guardians_save(self.guardian.id, family)
+        self._invite()
+        with self.assertRaises(UserError):  # the first guardian's address
+            self.Student.algharb_school_parent_invite(self.guardian.id, "sara.parent@example.ma", "fr", base, second=True)
+        self.assertEqual(self.Student.algharb_school_family(self.guardian.id)["parent2"]["state"], "none")
+        result = self.Student.algharb_school_parent_invite(self.guardian.id, "mum@example.ma", "fr", base, second=True)
+        self.assertEqual(result["parent"]["state"], "invited")
+        user = self.env["res.users"].search([("login", "=", "mum@example.ma")])
+        self.assertTrue(user._is_portal())
+        self.assertNotEqual(user.partner_id, self.guardian)
+        self.assertEqual(len(self.guardian._algharb_family_users()), 2)
+        # The same family: the same children and the same conversation with the office.
+        Parent = self.env["algharb.school.parent"].with_user(user)
+        home = Parent.algharb_parent_home()
+        self.assertEqual((home["name"], [c["name"] for c in home["children"]]), ("Mum Sara", ["Sara"]))
+        Parent.algharb_parent_message_send("Bonjour")
+        self.assertEqual(self.env["algharb.school.message"].search([("body", "=", "Bonjour")]).guardian_id, self.guardian)
+        # A corrected name keeps the account; closing it leaves the first guardian's one.
+        family["second"]["name"] = "Mum S."
+        self.Student.algharb_school_guardians_save(self.guardian.id, family)
+        self.assertEqual((user.partner_id.name, user.active), ("Mum S.", True))
+        self.assertEqual(self.Student.algharb_school_parent_revoke(self.guardian.id, second=True)["parent"]["state"], "revoked")
+        self.assertFalse(user.active)
+        self.assertEqual(self.Student.algharb_school_family(self.guardian.id)["parent"]["state"], "invited")
+        self.Student.algharb_school_parent_invite(self.guardian.id, "mum@example.ma", "fr", base, second=True)
+        self.assertTrue(user.active)
+        # Removed from the family: the account is closed and no longer reaches it; the address can be used again.
+        self.Student.algharb_school_guardians_save(self.guardian.id, {"name": "Famille Sara", "second": {}})
+        self.assertFalse(user.active)
+        self.assertFalse(user.partner_id.algharb_family_id)
+        with self.assertRaises(AccessError):
+            self.env["algharb.school.parent"].with_user(user).algharb_parent_home()
+        self.Student.algharb_school_guardians_save(self.guardian.id, family)
+        again = self.Student.algharb_school_parent_invite(self.guardian.id, "mum@example.ma", "fr", base, second=True)
+        self.assertEqual(again["parent"]["state"], "invited")
+
     def test_invite_and_revoke(self):
         self.assertEqual(self.Student.algharb_school_family(self.guardian.id)["parent"]["state"], "none")
         result = self._invite()

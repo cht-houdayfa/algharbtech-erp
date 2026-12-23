@@ -29,6 +29,16 @@ class ResPartner(models.Model):
     algharb_payer_cin = fields.Char(string="Identity Card of the Person Billed (CIN)", groups=STAFF)
     algharb_payer_address = fields.Char(string="Address of the Person Billed", groups=STAFF)
 
+    # The second guardian's own contact, once invited to the parents' area: it acts for the family's contact.
+    algharb_family_id = fields.Many2one("res.partner", string="Acts for the Family", index=True, copy=False,
+                                        groups="base.group_system")
+    algharb_member_ids = fields.One2many("res.partner", "algharb_family_id", string="Second Guardian's Contact",
+                                         groups="base.group_system")
+
+    def _algharb_family_users(self):
+        """The accounts of these families: the guardian's and the second guardian's."""
+        return self.user_ids | self.sudo().algharb_member_ids.user_ids
+
     def _algharb_billed_to(self):
         """The person billed when it is not the guardian: {"name", "cin", "address", "phone", "email"}, else {}."""
         self.ensure_one()

@@ -33,7 +33,7 @@ class AlgharbSchoolCheque(models.Model):
         res = super()._algharb_notify_bounce()
         Push = self.env["algharb.push"]
         for c in self:
-            users = c.guardian_id.user_ids
+            users = c.guardian_id._algharb_family_users()
             if users:
                 number, bank = c.number, c.bank
                 Push._send(users, lambda env, number=number, bank=bank: (

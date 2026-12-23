@@ -64,7 +64,7 @@ class AlgharbStudent(models.Model):
         for p in self._algharb_contract_pupils(year).sorted(lambda s: (s.class_id.level_id.sequence, s.class_id.name or "", s.name)):
             c = contracts.get(p.id)
             rows.append({"student_id": p.id, "name": p.name, "class_name": p.class_id.name or "",
-                         "guardian": p.guardian_id.name, "guardian_portal": bool(p.guardian_id.user_ids),
+                         "guardian": p.guardian_id.name, "guardian_portal": bool(p.guardian_id._algharb_family_users()),
                          "contract": self._algharb_contract_row(c) if c else None})
         count = lambda state: sum(1 for r in rows if (r["contract"] or {}).get("state") == state)  # noqa: E731
         return {"year": {"id": year.id, "name": year.name}, "years": self._algharb_years_list(), "pupils": rows,

@@ -57,7 +57,7 @@ class AlgharbSchoolRun(models.Model):
         for stop, (children, eta) in by_stop.items():
             for guardian, kids in children.grouped("guardian_id").items():
                 names = ", ".join(kids.mapped("name"))
-                users = guardian.user_ids
+                users = guardian._algharb_family_users()
                 if not users:
                     continue
                 Push._send(users, lambda env, names=names, stop=stop, eta=eta: (
@@ -152,7 +152,7 @@ class AlgharbSchoolMessage(models.Model):
         for msg in messages:
             school = msg.company_id.name or ""
             if msg.author == "school":
-                users = msg.guardian_id.user_ids
+                users = msg.guardian_id._algharb_family_users()
                 # The message itself stays in the app: a phone's lock screen is not private.
                 Push._send(users, lambda env, school=school: (
                     school, env._("The school sent you a message.")), "/parent/messages", tag="school-messages")
@@ -181,10 +181,10 @@ class AlgharbSchoolExam(models.Model):
             pupils = self.env["algharb.student"].sudo().search([("class_id", "=", exam.class_id.id), ("state", "=", "enrolled")])
             subject, day = exam.subject_id.name, exam.date
             for guardian, kids in pupils.grouped("guardian_id").items():
-                if not guardian.user_ids:
+                if not guardian._algharb_family_users():
                     continue
                 names = ", ".join(kids.mapped("name"))
-                Push._send(guardian.user_ids, lambda env, subject=subject, day=day, names=names: (
+                Push._send(guardian._algharb_family_users(), lambda env, subject=subject, day=day, names=names: (
                     env._("Test planned: %s", subject),
                     env._("%(names)s: %(subject)s test on %(date)s.", names=names, subject=subject, date=format_date(env, day)),
                 ), "/parent/homework", tag=f"exam-{exam.id}", key=f"exam:{exam.id}:{guardian.id}")
@@ -219,10 +219,10 @@ class AlgharbSchoolCover(models.Model):
                 pupils = self.env["algharb.student"].sudo().search(
                     [("class_id", "=", cover.class_id.id), ("state", "=", "enrolled")])
                 for guardian, kids in pupils.grouped("guardian_id").items():
-                    if not guardian.user_ids:
+                    if not guardian._algharb_family_users():
                         continue
                     names = ", ".join(kids.mapped("name"))
-                    Push._send(guardian.user_ids, lambda env, subject=subject, day=day, start=start, names=names: (
+                    Push._send(guardian._algharb_family_users(), lambda env, subject=subject, day=day, start=start, names=names: (
                         env._("Lesson cancelled: %s", subject),
                         env._("%(names)s: no %(subject)s lesson on %(date)s at %(time)s, the teacher is away.",
                               names=names, subject=subject, date=format_date(env, day), time=start),
@@ -238,7 +238,7 @@ class AlgharbSchoolCover(models.Model):
 
 
 def _guardian_users(student):
-    return student.guardian_id.user_ids if student.guardian_id else student.env["res.users"]
+    return student.guardian_id._algharb_family_users() if student.guardian_id else student.env["res.users"]
 
 
 class AlgharbSchoolIncident(models.Model):
@@ -315,7 +315,7 @@ class AlgharbSchoolCalendar(models.Model):
             if entry.level_ids:
                 domain.append(("class_id.level_id", "in", entry.level_ids.ids))
             pupils = self.env["algharb.student"].sudo().search(domain)
-            users = pupils.guardian_id.user_ids
+            users = pupils.guardian_id._algharb_family_users()
             if not users:
                 continue
             first, last = entry.date_from, entry.date_to
