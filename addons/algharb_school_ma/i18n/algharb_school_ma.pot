@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:07+0000\n"
-"PO-Revision-Date: 2026-12-22 23:07+0000\n"
+"POT-Creation-Date: 2026-12-23 07:00+0000\n"
+"PO-Revision-Date: 2026-12-23 07:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -870,6 +870,12 @@ msgstr ""
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 msgid "Activities"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_family_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_family_id
+msgid "Acts for the Family"
 msgstr ""
 
 #. module: algharb_school_ma
@@ -5943,6 +5949,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_guardian2_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_guardian2_name
 msgid "Second Guardian"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_member_ids
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_member_ids
+msgid "Second Guardian's Contact"
 msgstr ""
 
 #. module: algharb_school_ma

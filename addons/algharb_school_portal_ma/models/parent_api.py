@@ -24,7 +24,8 @@ class AlgharbSchoolParent(models.AbstractModel):
         user = self.env.user
         if not user._is_portal():
             raise AccessError(self.env._("The parents' area is for families."))
-        guardian = user.partner_id
+        # The second guardian's account acts for the family's contact.
+        guardian = user.partner_id.sudo().algharb_family_id or user.partner_id
         Student = self.env["algharb.student"].sudo().with_company(user.company_id)
         children = Student.search([("guardian_id", "=", guardian.id), ("company_id", "=", user.company_id.id)],
                                   order="state, name")
@@ -91,7 +92,7 @@ class AlgharbSchoolParent(models.AbstractModel):
             })
         next_due = self._algharb_open_invoices(guardian, company)[:1]
         return {
-            "name": guardian.name, "school": company.name, "school_email": company.email or "",
+            "name": self.env.user.partner_id.name, "school": company.name, "school_email": company.email or "",
             "school_phone": company.phone or "", "children": rows,
             "balance": round(balances.get(guardian.id, 0.0), 2), "overdue": round(overdue.get(guardian.id, 0.0), 2),
             "next_due": _ds(next_due.invoice_date_due) if next_due else None,

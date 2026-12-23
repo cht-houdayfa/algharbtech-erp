@@ -46,7 +46,7 @@ class AlgharbStudent(models.Model):
                 continue
             scale = cls.level_id._algharb_scale()
             for pupil in mine.student_id:
-                users = pupil.guardian_id.user_ids.filtered("share")
+                users = pupil.guardian_id._algharb_family_users().filtered("share")
                 if not users:
                     continue
                 reasons = mine.filtered(lambda r, pupil=pupil: r.student_id == pupil)

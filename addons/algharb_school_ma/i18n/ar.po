@@ -8245,3 +8245,15 @@ msgstr "تاريخ الأداء الموعود"
 #: code:addons/algharb_school_ma/models/promise.py:0
 msgid "This promise no longer exists."
 msgstr "هذا الوعد لم يعد موجودا."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_family_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_family_id
+msgid "Acts for the Family"
+msgstr "يتصرف باسم الأسرة"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__algharb_member_ids
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_member_ids
+msgid "Second Guardian's Contact"
+msgstr "جهة اتصال الولي الثاني"

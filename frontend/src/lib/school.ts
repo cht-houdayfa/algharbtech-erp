@@ -85,7 +85,7 @@ export type Family = {
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
   reminder_text?: string; reminder_phone?: string; promises?: Promised[];
   reminders?: { date: string; by: string; channel: "email" | "whatsapp"; amount: number }[];
-  parent?: ParentAccess; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[]; guardians?: Guardians;
+  parent?: ParentAccess; parent2?: (ParentAccess & { name: string; email: string; phone: string }) | null; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[]; guardians?: Guardians;
 };
 
 const M = "algharb.student";

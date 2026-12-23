@@ -3704,7 +3704,11 @@
       "inviteAgain": "Renvoyer l'invitation",
       "sent": "Invitation envoyée par e-mail. Vous pouvez aussi partager ce lien (valable 6 jours) :",
       "link": "Lien d'invitation",
-      "revoke": "Fermer l'accès"
+      "revoke": "Fermer l'accès",
+      "second": "Deuxième responsable",
+      "noSecond": "Ajoutez le deuxième responsable dans la carte « Parents et facturation » pour l'inviter avec son propre compte.",
+      "emailSecond": "E-mail du deuxième responsable",
+      "secondHelp": "S'il est retiré ou si son e-mail change, son compte est fermé."
     },
     "cmi": {
       "title": "Paiement par carte (CMI)",

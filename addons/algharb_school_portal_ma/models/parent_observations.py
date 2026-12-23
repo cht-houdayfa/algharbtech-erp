@@ -75,7 +75,7 @@ class AlgharbSchoolObservation(models.Model):
         alerts = shown.filtered(lambda o: not o.family_notified and o.category_id.polarity != "positive"
                                 and o.date >= today - timedelta(days=7))
         for child, items in alerts.grouped("student_id").items():
-            users = child.guardian_id.user_ids
+            users = child.guardian_id._algharb_family_users()
             name = child.name
             Push._send(users, lambda env, name=name: (
                 env._("A note from the school"), env._("The teachers left a note about %s.", name)),
@@ -90,7 +90,7 @@ class AlgharbSchoolObservation(models.Model):
             for o in items:
                 per_child.setdefault(o.student_id.name, Counter())[o.category_id] += 1
             summary = per_child
-            Push._send(guardian.user_ids, lambda env, summary=summary: (
+            Push._send(guardian._algharb_family_users(), lambda env, summary=summary: (
                 env._("The week at school"),
                 " · ".join(f"{child}: " + " ".join(f"{cat.icon}{n}" for cat, n in counts.most_common())
                            for child, counts in summary.items())),

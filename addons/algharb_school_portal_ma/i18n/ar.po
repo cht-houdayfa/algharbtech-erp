@@ -896,3 +896,9 @@ msgid ""
 msgstr ""
 "رجع شيكك %(bank)s رقم %(number)s من البنك بدون أداء. المرجو التواصل مع "
 "المؤسسة لتعويضه."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/staff_api.py:0
+msgid "Add the second guardian to the family first."
+msgstr "أضف الولي الثاني إلى الأسرة أولا."

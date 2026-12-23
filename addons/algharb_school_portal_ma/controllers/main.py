@@ -40,7 +40,8 @@ class AlgharbParentInvite(AlgharbInvite):
             return None
         if not partner or not partner.user_ids.filtered(lambda u: u.active and u.share and u._is_portal()):
             return None
-        if not request.env["algharb.student"].sudo().search_count([("guardian_id", "=", partner.id)]):
+        if not request.env["algharb.student"].sudo().search_count(
+                [("guardian_id", "in", [partner.id, partner.algharb_family_id.id or partner.id])]):
             return None
         return partner
 

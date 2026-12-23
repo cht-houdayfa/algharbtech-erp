@@ -63,29 +63,60 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_family(self, partner_id):
         result = super().algharb_school_family(partner_id)
-        result["parent"] = self._algharb_parent_row(self._algharb_family(partner_id))
+        guardian = self._algharb_family(partner_id)
+        result["parent"] = self._algharb_parent_row(guardian)
+        result["parent2"] = self._algharb_second_row(guardian)
         return result
 
     @api.model
-    def algharb_school_parent_invite(self, partner_id, email=None, lang="fr", link_base=""):
+    def _algharb_second_contact(self, guardian):
+        """The contact holding the second guardian's account, if they were invited."""
+        return guardian.sudo().algharb_member_ids[:1]
+
+    @api.model
+    def _algharb_second_row(self, guardian):
+        """The second guardian's access, or None when the family has no second guardian."""
+        g = guardian.sudo()
+        if not g.algharb_guardian2_name:
+            return None
+        member = self._algharb_second_contact(guardian)
+        row = self._algharb_parent_row(member) if member else {"state": "none", "login": "", "last_login": None}
+        return {**row, "name": g.algharb_guardian2_name, "email": g.algharb_guardian2_email or "",
+                "phone": g.algharb_guardian2_phone or ""}
+
+    @api.model
+    def algharb_school_parent_invite(self, partner_id, email=None, lang="fr", link_base="", second=False):
         """Gives the family's guardian access to the parents' area: a portal user on the guardian's own contact,
-        and a link (also emailed) to choose a password. Again for a guardian already invited."""
+        and a link (also emailed) to choose a password. Again for a guardian already invited. With `second`, the second
+        guardian gets an account of their own, on their own contact, that sees the same family."""
         self._algharb_check()
         guardian = self._algharb_family(partner_id)
         if not re.match(r"^https?://[^\s/]+$", link_base or ""):
             raise UserError(self.env._("Invalid invitation address."))
-        email = (email or guardian.email or "").strip().lower()
+        family = guardian.sudo()
+        if second and not family.algharb_guardian2_name:
+            raise UserError(self.env._("Add the second guardian to the family first."))
+        holder = self._algharb_second_contact(guardian) if second else guardian
+        email = (email or (family.algharb_guardian2_email if second else family.email) or "").strip().lower()
         if not EMAIL.match(email):
             raise UserError(self.env._("Enter the guardian's email address."))
         lang = lang if lang in LANGS else "fr"
         Users = self.env["res.users"].sudo().with_context(active_test=False)
-        user = self._algharb_parent_user(guardian)
+        user = self._algharb_parent_user(holder) if holder else Users.browse()
         if user and not user.share:
             raise UserError(self.env._("This contact is a staff member: parents' access is for families only."))
         other = Users.search([("login", "=ilike", email), ("id", "!=", user.id)], limit=1)
         if other:
             raise UserError(self.env._("This email address is already used by another account."))
-        if guardian.email != email:
+        if second:
+            family.algharb_guardian2_email = email
+            if not holder:
+                holder = self.env["res.partner"].sudo().create({
+                    "name": family.algharb_guardian2_name, "email": email, "phone": family.algharb_guardian2_phone,
+                    "lang": family.lang, "algharb_family_id": guardian.id})
+            elif holder.email != email:
+                holder.email = email
+        elif guardian.email != email:
             guardian.sudo().email = email
         company = self.env.company
         if user:
@@ -95,13 +126,13 @@ class AlgharbStudent(models.Model):
             if not self.env["res.lang"]._lang_get(odoo_lang):
                 odoo_lang = self.env.lang
             user = Users.with_context(no_reset_password=True).create({
-                "partner_id": guardian.id, "login": email, "lang": odoo_lang,
+                "partner_id": holder.id, "login": email, "lang": odoo_lang,
                 "company_id": company.id, "company_ids": [(6, 0, [company.id])],
                 "group_ids": [(6, 0, [self.env.ref("base.group_portal").id])],
             })
         url = f"{link_base}/{lang}/invite?{urlencode({'token': user.partner_id._algharb_invite_token()})}"
         self._algharb_parent_invite_email(user, url)
-        return {"url": url, "emailed": True, "parent": self._algharb_parent_row(guardian)}
+        return {"url": url, "emailed": True, "parent": self._algharb_parent_row(holder)}
 
     @api.model
     def _algharb_parent_invite_email(self, user, url):
@@ -126,25 +157,54 @@ class AlgharbStudent(models.Model):
         })
 
     @api.model
-    def algharb_school_parent_invite_cancel(self, partner_id):
-        """The guardian's invitation link stops working; the access stays open for a new link."""
-        self._algharb_check()
+    def _algharb_parent_holder(self, partner_id, second):
+        """The contact whose account is meant (empty for a second guardian never invited), and its account."""
         guardian = self._algharb_family(partner_id)
-        user = self._algharb_parent_user(guardian)
-        if user and user.share:
-            user.partner_id._algharb_invite_cancel()
-        return {"parent": self._algharb_parent_row(guardian)}
+        holder = self._algharb_second_contact(guardian) if second else guardian
+        return holder, self._algharb_parent_user(holder) if holder else self.env["res.users"]
 
     @api.model
-    def algharb_school_parent_revoke(self, partner_id):
-        """Closes the guardian's access to the parents' area at once (keys included)."""
+    def algharb_school_parent_invite_cancel(self, partner_id, second=False):
+        """The guardian's invitation link stops working; the access stays open for a new link."""
         self._algharb_check()
-        guardian = self._algharb_family(partner_id)
-        user = self._algharb_parent_user(guardian)
+        holder, user = self._algharb_parent_holder(partner_id, second)
         if user and user.share:
-            self.env["res.users.apikeys"].sudo().search([("user_id", "=", user.id)])._remove()
-            user.sudo().active = False
-        return {"parent": self._algharb_parent_row(guardian)}
+            user.partner_id._algharb_invite_cancel()
+        return {"parent": self._algharb_parent_row(holder)}
+
+    @api.model
+    def algharb_school_parent_revoke(self, partner_id, second=False):
+        """Closes one guardian's access to the parents' area at once (keys included)."""
+        self._algharb_check()
+        holder, user = self._algharb_parent_holder(partner_id, second)
+        if user and user.share:
+            self._algharb_close_account(user)
+        return {"parent": self._algharb_parent_row(holder)}
+
+    @api.model
+    def _algharb_close_account(self, user):
+        self.env["res.users.apikeys"].sudo().search([("user_id", "=", user.id)])._remove()
+        user.sudo().active = False
+
+    @api.model
+    def algharb_school_guardians_save(self, partner_id, vals):
+        """A second guardian removed, or whose email changed, may be someone else: their account is closed and
+        leaves the family, and its email address is freed for a new invitation."""
+        result = super().algharb_school_guardians_save(partner_id, vals)
+        family = self._algharb_family(partner_id).sudo()
+        member = self._algharb_second_contact(family)
+        if not member:
+            return result
+        if family.algharb_guardian2_name and (member.email or "").lower() == (family.algharb_guardian2_email or ""):
+            member.write({"name": family.algharb_guardian2_name, "phone": family.algharb_guardian2_phone})
+            return result
+        user = self._algharb_parent_user(member)
+        if user and user.share:
+            member._algharb_invite_cancel()
+            self._algharb_close_account(user)
+            user.login = f"{user.login}#closed{user.id}"
+        member.algharb_family_id = False
+        return result
 
     # ------------------------------------------------------------------ card payment settings
     @api.model
