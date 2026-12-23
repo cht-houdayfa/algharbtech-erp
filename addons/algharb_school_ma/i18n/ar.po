@@ -4953,7 +4953,7 @@ msgid ""
 "attached."
 msgstr ""
 "المرجو تسويتها لدى إدارة المؤسسة نقداً أو بشيك أو بتحويل. إذا كنتم قد أديتم "
-"المبلغ فالمرجو عدم اعتبار هذه الرسالة. تجدون كشف حسابكم مرفقاً."
+"المبلغ فالمرجو تجاهل هذه الرسالة. تجدون كشف حسابكم مرفقاً."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -4963,7 +4963,7 @@ msgid ""
 "have already paid, please disregard this message."
 msgstr ""
 "المرجو أداؤها بإدارة المؤسسة أو بشيك أو بتحويل بنكي. وإن كنتم قد أديتم "
-"فالمرجو عدم اعتبار هذه الرسالة."
+"فالمرجو تجاهل هذه الرسالة."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__position_at
