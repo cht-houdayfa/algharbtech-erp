@@ -19,6 +19,7 @@ import { OwedTable } from "../owed";
 import { PaymentList } from "../payment-list";
 import { PayForm } from "../pay-form";
 import { ParentAccess } from "../parent-access";
+import { Promises } from "../promises";
 import { RemindForm } from "../remind-form";
 import { WhatsappRemind } from "../whatsapp-remind";
 
@@ -200,6 +201,13 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
             )}
           </Card>
           </div>
+          {(f.overdue > 0 || (f.promises ?? []).length > 0) && (
+            <Card className="h-fit">
+              <h2 className="mb-1 font-semibold">{t.promise.title}</h2>
+              <p className="mb-3 text-xs text-ink-500">{t.promise.help}</p>
+              <Promises t={t} locale={locale} family={f.id} overdue={f.overdue} currency={f.currency} rows={f.promises ?? []} />
+            </Card>
+          )}
           {f.parent && (
             <Card className="h-fit">
               <h2 className="mb-1 font-semibold">{t.parentAccess.title}</h2>

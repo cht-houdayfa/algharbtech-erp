@@ -4083,7 +4083,11 @@
       "yearTotal": "Total",
       "yearOverdue": "Overdue",
       "yearLate": "Late families ({n})",
-      "remind": "Remind"
+      "remind": "Remind",
+      "promises": "Promises to pay",
+      "promisesHelp": "Not kept, or due today. Later ones: {n}.",
+      "promiseBroken": "Was due {date}",
+      "promiseToday": "Due today"
     },
     "transport": {
       "title": "School transport",
@@ -4992,6 +4996,24 @@
       "familyHelp": "A new plan applies from the next bill.",
       "dueBy": "Due by {date}",
       "notBilled": "Not billed yet"
+    },
+    "promise": {
+      "title": "Promises to pay",
+      "help": "What the family said it would pay, and when. A promise is kept once the sum comes in (a payment or a cheque received).",
+      "date": "Promised date",
+      "amount": "Promised amount",
+      "amountHelp": "Leave empty for the whole overdue sum.",
+      "note": "Note",
+      "save": "Record the promise",
+      "cancel": "Cancel the promise",
+      "received": "Received:",
+      "status": {
+        "pending": "Awaited",
+        "kept": "Kept",
+        "broken": "Not kept",
+        "replaced": "Replaced",
+        "cancelled": "Cancelled"
+      }
     }
   },
   "parent": {

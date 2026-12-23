@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.37.0",
+    "version": "19.0.0.38.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -64,7 +64,8 @@ Each fee posts to its own services revenue account (7124), so transport, canteen
 separately in the books; the dashboard gives billed, collected and due per fee for the school year.
 
 Overdue reminders list what is late for each pupil and fee, by email or as a WhatsApp message the office sends from
-its phone; each family keeps the history.
+its phone; each family keeps the history. The office records what a late family promises to pay and by when; the
+dashboard lists the promises due today and those not kept.
 
 Guardians: each family's guardian with their relation to the pupils and identity card number, an optional second
 guardian, and the person billed when someone else pays: their name is printed on the family's next invoices and receipts,

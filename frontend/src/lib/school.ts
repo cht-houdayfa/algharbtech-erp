@@ -73,13 +73,17 @@ export type Guardians = {
   second: { name: string; relation: GuardianRelation | ""; phone: string; email: string; cin: string };
   other: { name: string; phone: string; email: string; cin: string };
 };
+export type Promised = {
+  id: number; date: string; amount: number; received: number; note: string; by: string;
+  status: "pending" | "kept" | "broken" | "replaced" | "cancelled";
+};
 export type Family = {
   id: number; name: string; phone: string; email: string; lang: string; children: Student[]; balance: number; overdue: number;
   invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number; residual: number; payment_state: string }[];
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string; split?: PaymentSplit[] }[];
   owed?: Owed[];
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;
-  reminder_text?: string; reminder_phone?: string;
+  reminder_text?: string; reminder_phone?: string; promises?: Promised[];
   reminders?: { date: string; by: string; channel: "email" | "whatsapp"; amount: number }[];
   parent?: ParentAccess; plan?: FamilyPlan; plan_settings?: PlanSettings; cheques?: Cheque[]; guardians?: Guardians;
 };
@@ -337,6 +341,7 @@ export type DashboardClass = {
   average: number | null; pass_rate: number | null; below: number; marked: number; diary_covered: number; diary_planned: number;
 };
 export type Dashboard = {
+  promises?: { broken: (Promised & { family_id: number; family: string })[]; today: (Promised & { family_id: number; family: string })[]; upcoming: number };
   year: Year | null; currency: string; today?: string; pass_average?: number; term?: Term; window?: { start: string; end: string };
   kpis?: {
     students: number; capacity: number; families: number; billed: number; collected: number; collection_rate: number | null;

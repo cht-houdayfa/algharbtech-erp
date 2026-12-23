@@ -190,6 +190,25 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <ClassTable dict={dict} locale={locale} rows={d.classes ?? []} currency={d.currency} pass={d.pass_average ?? 10} />
       </Card>
       <div className="grid gap-6 lg:grid-cols-3">
+        {d.promises && (
+          <Card>
+            <h2 className="mb-1 font-semibold">{k.promises}</h2>
+            <p className="mb-2 text-xs text-ink-500">{k.promisesHelp.replace("{n}", String(d.promises.upcoming))}</p>
+            {d.promises.broken.length + d.promises.today.length === 0 ? <p className="text-sm text-ink-500">{k.none}</p> : (
+              <ul className="divide-y divide-sand-100 text-sm">
+                {[...d.promises.broken, ...d.promises.today].map((p) => (
+                  <li key={p.id} className="flex items-center justify-between gap-3 py-2">
+                    <span><Link href={`${base}/families/${p.family_id}#remind`} className="font-semibold text-brand-700 hover:underline">{p.family}</Link>
+                      <span className={`block text-xs ${p.status === "broken" ? "text-danger-700" : "text-warning-700"}`}>
+                        {p.status === "broken" ? k.promiseBroken.replace("{date}", formatDate(p.date, locale)) : k.promiseToday}
+                      </span></span>
+                    <span className="font-semibold tabular-nums">{money(p.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        )}
         <Card>
           <h2 className="mb-3 font-semibold">{k.lateFamilies}</h2>
           {(d.late_families ?? []).length === 0 ? <p className="text-sm text-ink-500">{k.none}</p> : (

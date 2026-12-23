@@ -4083,7 +4083,11 @@
       "yearTotal": "Total",
       "yearOverdue": "En retard",
       "yearLate": "Familles en retard ({n})",
-      "remind": "Rappeler"
+      "remind": "Rappeler",
+      "promises": "Promesses de paiement",
+      "promisesHelp": "Non tenues ou dues aujourd'hui. À venir : {n}.",
+      "promiseBroken": "Échue le {date}",
+      "promiseToday": "Due aujourd'hui"
     },
     "transport": {
       "title": "Transport scolaire",
@@ -4992,6 +4996,24 @@
       "familyHelp": "Un nouvel échéancier s'applique à la prochaine facturation.",
       "dueBy": "À payer avant le {date}",
       "notBilled": "Pas encore facturé"
+    },
+    "promise": {
+      "title": "Promesses de paiement",
+      "help": "Ce que la famille s'est engagée à payer, et quand. La promesse est tenue quand la somme arrive (paiement ou chèque reçu).",
+      "date": "Date promise",
+      "amount": "Montant promis",
+      "amountHelp": "Laissez vide pour tout le montant en retard.",
+      "note": "Note",
+      "save": "Enregistrer la promesse",
+      "cancel": "Annuler la promesse",
+      "received": "Reçu :",
+      "status": {
+        "pending": "Attendue",
+        "kept": "Tenue",
+        "broken": "Non tenue",
+        "replaced": "Remplacée",
+        "cancelled": "Annulée"
+      }
     }
   },
   "parent": {

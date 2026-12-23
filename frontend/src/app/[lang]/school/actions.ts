@@ -487,6 +487,28 @@ export async function logWhatsappReminder(lang: string, family: number): Promise
   return true;
 }
 
+/** Records what a late family promises to pay, or cancels a promise. */
+export async function promiseAction(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const family = id(form.get("family"));
+  if (!lang || !family) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  const cancel = id(form.get("cancel"));
+  const date = text(form, "date", 10);
+  if (!cancel && !isDate(date)) return { error: "generic" };
+  try {
+    if (cancel) await odoo(key, M, "algharb_school_promise_cancel", { promise_id: cancel }, lang);
+    else await odoo(key, M, "algharb_school_promise_save", {
+      partner_id: family, vals: { date, amount: text(form, "amount", 16), note: text(form, "note", 200) },
+    }, lang);
+  } catch (e) {
+    return { error: message(e), values: { date, amount: text(form, "amount", 16), note: text(form, "note", 200) } };
+  }
+  revalidatePath(`/${lang}/school/families/${family}`);
+  return {};
+}
+
 export async function remindFamilies(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   if (!lang) return { error: "generic" };

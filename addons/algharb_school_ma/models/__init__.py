@@ -50,3 +50,4 @@ from . import allocation
 from . import income
 from . import guardians
 from . import reminder
+from . import promise
