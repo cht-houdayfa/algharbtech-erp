@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getTransport, type Trip } from "@/lib/school";
+import { getStaff, getTransport, type Trip } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../common";
 import { AssignForm, BusForm, RouteForm } from "./forms";
@@ -38,6 +38,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const res = await guarded(locale, t.noAccess, () => getTransport(locale, key));
   if ("denied" in res) return res.denied;
   const d = res.data;
+  const staff = await getStaff(locale, key);
   const base = `/${locale}/school/transport`;
   const routes = d.routes.filter((r) => r.active);
   return (
@@ -136,14 +137,14 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                         </ol>
                       </div>
                     )}
-                    <div className="mt-3"><BusForm t={t} locale={locale} bus={b} /></div>
+                    <div className="mt-3"><BusForm t={t} locale={locale} bus={b} staff={staff} /></div>
                   </details>
                 </li>
               ))}
             </ul>
           )}
           <h3 className="mb-3 font-semibold">{k.addBus}</h3>
-          <BusForm t={t} locale={locale} />
+          <BusForm t={t} locale={locale} staff={staff} />
         </Card>
       </div>
     </div>

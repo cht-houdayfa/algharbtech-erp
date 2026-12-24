@@ -9,7 +9,7 @@ describe("edition", () => {
   });
   it("shows only the school screens in the schools edition", () => {
     expect(isSchoolEdition("school")).toBe(true);
-    expect(editionNav("school")).toEqual(["school", "invoices", "collection", "settings"]);
+    expect(editionNav("school")).toEqual(["school", "invoices", "collection", "payroll", "settings"]);
     expect(editionQuick("school").map(([k]) => k)).not.toContain("dashboard");
   });
 });

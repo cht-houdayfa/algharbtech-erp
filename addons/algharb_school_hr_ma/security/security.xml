@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The school's director runs the staff's files and pay; the secretary does not see salaries. -->
+    <record id="algharb_school_ma.group_school_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('hr.group_hr_manager'))]"/>
+    </record>
+</odoo>

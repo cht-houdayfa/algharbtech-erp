@@ -1023,14 +1023,19 @@ export async function saveBus(_prev: SchoolFormState, form: FormData): Promise<S
   const lang = langOf(form);
   if (!lang) return { error: "generic" };
   const values = { id: text(form, "id", 9), name: text(form, "name", 60), plate: text(form, "plate", 20), seats: text(form, "seats", 4),
-    driver: text(form, "driver", 80), driver_phone: text(form, "driver_phone", 30), attendant: text(form, "attendant", 80) };
+    driver: text(form, "driver", 80), driver_phone: text(form, "driver_phone", 30), attendant: text(form, "attendant", 80),
+    driver_id: text(form, "driver_id", 9), attendant_id: text(form, "attendant_id", 9) };
   if (!values.name) return { error: "name", values };
+  // With the staff module the driver and attendant are picked from the employees; their names follow the file.
+  const picked = form.has("driver_id");
+  const staff = picked ? { driver_id: id(form.get("driver_id")) ?? false, attendant_id: id(form.get("attendant_id")) ?? false } : {};
+  const typed = { name: values.name, plate: values.plate, ...(picked ? {} : { driver: values.driver, driver_phone: values.driver_phone, attendant: values.attendant }) };
   const seats = Number(values.seats || "30");
   if (!Number.isInteger(seats) || seats < 1 || seats > 120) return { error: "seats", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
-    await odoo(key, M, "algharb_school_bus_save", { vals: { ...values, id: id(values.id) ?? false, seats } }, lang);
+    await odoo(key, M, "algharb_school_bus_save", { vals: { ...typed, ...staff, id: id(values.id) ?? false, seats } }, lang);
   } catch (e) {
     return { error: message(e), values };
   }

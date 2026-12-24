@@ -8,8 +8,11 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMAD } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getEmployeeProfile } from "@/lib/payroll";
+import { getContractTypes, getEmployeeFile, getEmployeeProfile } from "@/lib/payroll";
+import { getEmployeeLinks } from "@/lib/school";
 import { requireSession } from "@/lib/session";
+import { CrewRow } from "../../../school/transport/live/crew-panel";
+import { EmployeeForm } from "../../employee-form";
 import { guarded } from "../../guard";
 import { ExtraDoneBanner, ProfileForm, RecurringForm, SmallAction } from "../../more-forms";
 
@@ -38,6 +41,9 @@ async function ProfileView({ dict, locale, params }: { dict: Dictionary; locale:
   const back = <Link href={`/${locale}/payroll/employees`} className="mb-4 inline-block text-sm text-brand-700 hover:underline">{x.employees.back}</Link>;
   if (!e) return <>{back}<Card><p className="py-6 text-center text-sm text-ink-500">{x.employees.notFound}</p></Card></>;
   const money = (n: number) => <bdi>{formatMAD(n, locale)}</bdi>;
+  const [file, contracts, links] = key
+    ? await Promise.all([getEmployeeFile(locale, key, e.id), getContractTypes(locale, key), getEmployeeLinks(locale, key, e.id)])
+    : [null, [], null];
   return (
     <>
       {back}
@@ -50,8 +56,34 @@ async function ProfileView({ dict, locale, params }: { dict: Dictionary; locale:
               {[e.job, `${p.inputs.base_salary} : ${formatMAD(e.wage, locale)}`,
                 e.seniority_date ? x.employees.since.replace("{date}", formatDate(e.seniority_date, locale)) : ""].filter(Boolean).join(" · ")}
             </p>
+            {file && (file.license_state === "soon" || file.license_state === "expired") && (
+              <p className="mt-2"><Badge tone={file.license_state === "soon" ? "warning" : "danger"}>{x.file.license[file.license_state]}</Badge></p>
+            )}
             {e.source === "demo" && <p className="mt-2"><Badge tone="warning">{dict.dashboard.demoData}</Badge></p>}
           </Card>
+          {file && (
+            <Card>
+              <h2 className="mb-3 text-lg font-semibold">{x.file.title}</h2>
+              <EmployeeForm key={JSON.stringify(file)} p={p} f={x.file} locale={locale} contracts={contracts} employee={file} />
+            </Card>
+          )}
+          {links && (links.buses.length > 0 || links.crew || links.teacher_id) && (
+            <Card>
+              <h2 className="mb-2 text-lg font-semibold">{x.file.school}</h2>
+              {links.buses.map((b) => (
+                <p key={b.id} className="text-sm">{dict.bus.roles[b.role]} · <bdi>{b.name}</bdi></p>
+              ))}
+              {links.teacher_id && (
+                <Link href={`/${locale}/school/teachers/${links.teacher_id}`} className="text-sm text-brand-700 hover:underline">{x.file.teacher}</Link>
+              )}
+              {links.crew && (
+                <ul className="flex flex-col">
+                  <CrewRow m={links.crew} t={dict.school} b={dict.bus} s={dict.share} locale={locale}
+                    buses={[{ id: links.crew.bus_id, name: links.crew.bus_name }]} />
+                </ul>
+              )}
+            </Card>
+          )}
           <Card>
             <h2 className="mb-1 text-lg font-semibold">{x.profile.recurringTitle}</h2>
             <p className="mb-4 text-sm text-ink-500">{x.profile.recurringHelp}</p>

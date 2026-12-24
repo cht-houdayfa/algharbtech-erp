@@ -177,3 +177,31 @@ export async function removeRecurring(_p: PayrollState, form: FormData): Promise
   return run(form, [], (key, lang) => odoo(key, SLIP, "algharb_employee_element_remove", { employee_id: id, recurring_id: rec }, lang),
     () => `/payroll/employees/${id}?done=recurringRemoved`);
 }
+
+const FILE_FIELDS = ["name", "job", "phone", "email", "cin", "cnss", "hire_date", "contract_type_id", "wage", "rib", "marital",
+  "children", "license_number", "license_expiry", "active"];
+
+/** Creates or changes an employee's file (HR managers). */
+export async function saveEmployee(_p: PayrollState, form: FormData): Promise<PayrollState> {
+  const id = positiveId(form.get("employee"));
+  const vals: Record<string, string | number | boolean> = {};
+  const invalid: string[] = [];
+  for (const k of ["name", "job", "phone", "email", "cin", "cnss", "rib", "marital", "license_number"]) vals[k] = text(form, k);
+  for (const k of ["hire_date", "license_expiry"]) {
+    const value = text(form, k, 10);
+    if (value && !isDate(value)) invalid.push(k);
+    vals[k] = value;
+  }
+  const wage = parseAmount(text(form, "wage") || "0");
+  if (wage === null) invalid.push("wage"); else vals.wage = wage;
+  const children = Number(text(form, "children", 3) || "0");
+  if (!Number.isInteger(children) || children < 0 || children > 20) invalid.push("children"); else vals.children = children;
+  vals.contract_type_id = positiveId(form.get("contract_type_id")) ?? 0;
+  if (!vals.name) invalid.push("name");
+  if (id) { vals.id = id; vals.active = form.get("left") !== "1"; }
+  return run(form, FILE_FIELDS, (key, lang) => odoo(key, SLIP, "algharb_employee_file_save", { vals }, lang),
+    (row) => {
+      const saved = row as { id: number; active: boolean };
+      return saved.active ? `/payroll/employees/${saved.id}?done=employeeSaved` : "/payroll/employees?done=employeeSaved";
+    }, invalid);
+}

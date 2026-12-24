@@ -6,7 +6,7 @@ export type NavKey =
 
 const FULL: readonly NavKey[] = ["dashboard", "crm", "sales", "pos", "invoices", "collection", "purchases", "approvals",
   "inventory", "manufacturing", "projects", "school", "import", "accounting", "payroll", "subscription", "settings"];
-const SCHOOL: readonly NavKey[] = ["school", "invoices", "collection", "settings"];
+const SCHOOL: readonly NavKey[] = ["school", "invoices", "collection", "payroll", "settings"];
 
 export function isSchoolEdition(edition = process.env.APP_EDITION): boolean {
   return edition === "school";

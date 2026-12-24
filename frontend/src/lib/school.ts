@@ -1,3 +1,4 @@
+import type { CrewMember } from "./bus-types";
 import "server-only";
 import type { Direction, GuardianRelation, Payer } from "./school-query";
 import type { Locale } from "@/i18n/config";
@@ -378,7 +379,12 @@ export type SpecialTrip = Trip & { times: string[] };
 export type RideSkip = { id: number; date: string; direction: Direction; source: "family" | "school" };
 export type BusDay = { weekday: number } & Record<Direction, { trip_id: number; route: string; stop: string; time: string; start: string; special: boolean } | null>;
 export type Bus = { id: number; name: string; plate: string; seats: number; driver: string; driver_phone: string; attendant: string;
-  active: boolean; routes: string[]; trips: Trip[] };
+  active: boolean; routes: string[]; trips: Trip[];
+  /** With the school staff module: the employees behind the names, and the driver's license. */
+  driver_id?: number | false; attendant_id?: number | false; license_state?: "" | "valid" | "soon" | "expired" };
+/** A member of the school's staff as the secretary sees them: no pay, no identity papers. */
+export type StaffName = { id: number; name: string; job: string; phone: string };
+export type EmployeeLinks = { buses: { id: number; name: string; role: "driver" | "attendant" }[]; crew: CrewMember | null; teacher_id: number | false };
 export type RouteStop = { id: number; name: string; pickup: string; dropoff: string; riders: number; riders_home: number; home?: boolean };
 export type BusRoute = { id: number; name: string; bus_id: number | null; bus_name: string; seats: number; fee: number; riders: number;
   active: boolean; driver: string; driver_phone: string; stops: RouteStop[]; trips: Trip[]; specials: SpecialTrip[] };
@@ -564,3 +570,9 @@ export const getFamilyPlan = (locale: Locale, key: string, partnerId: number, ye
   odoo<FamilyPlanDetail>(key, M, "algharb_school_family_plan", { partner_id: partnerId, year_id: yearId || false }, locale);
 export const getSchoolPlans = (locale: Locale, key: string, yearId?: number) =>
   odoo<SchoolPlans>(key, M, "algharb_school_plans", { year_id: yearId || false }, locale);
+
+/** Null when the school staff module is not installed: the screens then keep names typed by hand. */
+export const getStaff = (locale: Locale, key: string) =>
+  odoo<StaffName[]>(key, M, "algharb_school_staff", {}, locale).catch(() => null);
+export const getEmployeeLinks = (locale: Locale, key: string, id: number) =>
+  odoo<EmployeeLinks>(key, M, "algharb_school_employee_links", { employee_id: id }, locale).catch(() => null);

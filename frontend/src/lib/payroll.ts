@@ -55,7 +55,16 @@ export type ScheduleRow = { month: string; amount: number; state: "draft" | "don
 export type AdvanceDetail = Advance & { source: "odoo" | "demo"; schedule: ScheduleRow[] };
 export type PayrollEmployee = {
   id: number; name: string; job: string; wage: number; cimr_rate: number; recurring: number; advances: number;
+  phone?: string; license_state?: LicenseState;
 };
+export type LicenseState = "" | "valid" | "soon" | "expired";
+/** The employee's file: identity, job, contract, pay, bank account and driving license (HR managers only). */
+export type EmployeeFile = {
+  id: number; name: string; job: string; phone: string; email: string; cin: string; cnss: string; hire_date: string;
+  contract_type_id: number | false; wage: number; rib: string; marital: "single" | "married" | "cohabitant" | "widower" | "divorced";
+  children: number; license_number: string; license_expiry: string; license_state: LicenseState; active: boolean;
+};
+export type ContractType = { id: number; name: string };
 export type EmployeeProfile = {
   source: "odoo" | "demo"; id: number; name: string; job: string; wage: number; seniority_date: string | false;
   cimr_rate: number; cimr_employer_rate: number; mutual_employee: number; mutual_employer: number;
@@ -134,6 +143,12 @@ export async function getEmployeeProfile(locale: Locale, key: string | null, id:
   const data = await odoo<Omit<EmployeeProfile, "source">>(key, MODEL, "algharb_employee_profile", { employee_id: id }, locale);
   return { source: "odoo", ...data };
 }
+
+export const getEmployeeFile = (locale: Locale, key: string, id: number) =>
+  odoo<EmployeeFile>(key, MODEL, "algharb_employee_file", { employee_id: id }, locale);
+
+export const getContractTypes = async (locale: Locale, key: string) =>
+  (await odoo<{ contract_types: ContractType[] }>(key, MODEL, "algharb_employee_options", {}, locale)).contract_types;
 
 // ------------------------------------------------------------------ demo data
 const DEMO_ELEMENTS: PayrollElement[] = [
