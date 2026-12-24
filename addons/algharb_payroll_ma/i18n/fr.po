@@ -2059,3 +2059,73 @@ msgstr "h)"
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
 msgid "line(s) need attention: see the Warning column."
 msgstr "ligne(s) à vérifier : voir la colonne Avertissement."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "A Moroccan bank account (RIB) has 24 digits."
+msgstr "Un RIB marocain comporte 24 chiffres."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__algharb_rib
+msgid "Bank Account (RIB)"
+msgstr "Compte bancaire (RIB)"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Check the number of children."
+msgstr "Vérifiez le nombre d'enfants."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__algharb_license_expiry
+msgid "Driving License Expiry"
+msgstr "Expiration du permis de conduire"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__algharb_license_number
+msgid "Driving License Number"
+msgstr "Numéro du permis de conduire"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Enter a valid date."
+msgstr "Saisissez une date valide."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Enter the employee's name."
+msgstr "Saisissez le nom de l'employé."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Only HR managers can see and change employees' files."
+msgstr ""
+"Seuls les responsables RH peuvent consulter et modifier les dossiers des "
+"employés."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_hr_employee__algharb_rib
+msgid "The 24 digits of the account the salary is paid to."
+msgstr "Les 24 chiffres du compte sur lequel le salaire est versé."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "The email address is not valid."
+msgstr "L'adresse e-mail n'est pas valide."
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "The number of children"
+msgstr "Le nombre d'enfants"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "The salary"
+msgstr "Le salaire"

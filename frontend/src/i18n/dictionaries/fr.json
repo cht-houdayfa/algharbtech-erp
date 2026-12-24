@@ -2985,7 +2985,47 @@
       "advanceDeleted": "Avance supprimée.",
       "profileSaved": "Dossier mis à jour. Les nouveaux bulletins reprendront ces valeurs.",
       "recurringAdded": "Élément mensuel ajouté.",
-      "recurringRemoved": "Élément mensuel retiré."
+      "recurringRemoved": "Élément mensuel retiré.",
+      "employeeSaved": "Dossier de l'employé enregistré."
+    },
+    "file": {
+      "add": "Ajouter un employé",
+      "title": "Dossier de l'employé",
+      "save": "Enregistrer le dossier",
+      "identity": "Identité et contact",
+      "work": "Travail et salaire",
+      "driving": "Permis de conduire (chauffeurs)",
+      "left": "A quitté l'établissement (archiver le dossier)",
+      "school": "Dans l'école",
+      "teacher": "Fiche enseignant",
+      "directory": "Noms et téléphones du personnel. Les salaires et les dossiers sont réservés au directeur.",
+      "license": {
+        "soon": "Permis bientôt expiré",
+        "expired": "Permis expiré"
+      },
+      "marital": {
+        "single": "Célibataire",
+        "married": "Marié(e)",
+        "cohabitant": "En concubinage",
+        "widower": "Veuf / veuve",
+        "divorced": "Divorcé(e)"
+      },
+      "fields": {
+        "name": "Nom complet",
+        "job": "Fonction",
+        "phone": "Téléphone",
+        "email": "E-mail",
+        "cin": "CIN",
+        "cnss": "N° CNSS",
+        "hire_date": "Date d'embauche",
+        "contract_type_id": "Type de contrat",
+        "wage": "Salaire brut mensuel (DH)",
+        "rib": "RIB",
+        "marital": "Situation familiale",
+        "children": "Enfants à charge",
+        "license_number": "N° du permis",
+        "license_expiry": "Expiration du permis"
+      }
     }
   },
   "school": {
@@ -4281,7 +4321,10 @@
       "onBoard": "Encore dans le bus",
       "minutesLate": "{n} min de retard",
       "minutesEarly": "{n} min d'avance",
-      "onTime": "À l'heure"
+      "onTime": "À l'heure",
+      "nobody": "— Personne —",
+      "staffHelp": "Le chauffeur et l'accompagnateur sont choisis parmi les employés ; le téléphone vient de leur dossier.",
+      "newEmployee": "Ajouter un employé"
     },
     "canteen": {
       "title": "Cantine",

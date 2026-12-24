@@ -132,6 +132,7 @@ class AlgharbPayslip(models.Model):
 
     @api.model
     def algharb_payroll_employees(self):
+        self._algharb_check_hr()
         employees = self.env["hr.employee"].search([("company_id", "=", self.env.company.id)], order="name")
         running = self.env["algharb.salary.advance"].search([
             ("employee_id", "in", employees.ids), ("state", "=", "running"),
@@ -141,6 +142,7 @@ class AlgharbPayslip(models.Model):
             emp = employee.sudo()
             rows.append({
                 "id": employee.id, "name": employee.name, "job": employee.job_title or "",
+                "phone": emp.mobile_phone or emp.work_phone or "", "license_state": emp._algharb_license_state(),
                 "wage": emp.version_id.wage, "cimr_rate": emp.ma_cimr_rate,
                 "recurring": sum(emp.algharb_element_ids.mapped("amount")),
                 "advances": sum(running.filtered(lambda a: a.employee_id == employee).mapped("remaining")),
@@ -149,6 +151,7 @@ class AlgharbPayslip(models.Model):
 
     @api.model
     def algharb_employee_profile(self, employee_id):
+        self._algharb_check_hr()
         employee = self._algharb_employee(employee_id)
         emp = employee.sudo()
         Advance = self.env["algharb.salary.advance"]
@@ -167,6 +170,7 @@ class AlgharbPayslip(models.Model):
 
     @api.model
     def algharb_employee_profile_save(self, employee_id, vals):
+        self._algharb_check_hr()
         employee = self._algharb_employee(employee_id)
         data = {}
         for key, field in (("cimr_rate", "ma_cimr_rate"), ("cimr_employer_rate", "ma_cimr_employer_rate")):
@@ -183,6 +187,7 @@ class AlgharbPayslip(models.Model):
 
     @api.model
     def algharb_employee_element_add(self, employee_id, element_id, amount):
+        self._algharb_check_hr()
         employee = self._algharb_employee(employee_id)
         element = self.env["algharb.payroll.element"].browse(int(element_id or 0)).exists()
         if not element or element.company_id != employee.company_id:
@@ -195,6 +200,7 @@ class AlgharbPayslip(models.Model):
 
     @api.model
     def algharb_employee_element_remove(self, employee_id, recurring_id):
+        self._algharb_check_hr()
         employee = self._algharb_employee(employee_id)
         rec = self.env["algharb.employee.element"].browse(int(recurring_id)).exists()
         if rec.employee_id == employee:

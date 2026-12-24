@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { Bus, BusRoute, RouteStop, Trip } from "@/lib/school";
+import type { Bus, BusRoute, RouteStop, StaffName, Trip } from "@/lib/school";
 import { DIRECTIONS, weekdayName, type Direction } from "@/lib/school-query";
 import { archiveRoute, assignTransport, saveBus, saveBusTimes, saveRoute, schoolRideSkip, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
@@ -13,11 +14,20 @@ type T = Dictionary["school"];
 type Pupil = { id: number; name: string; class_name: string };
 
 /** Adds or edits a bus: name, plate, seats, driver and attendant. */
-export function BusForm({ t, locale, bus }: { t: T; locale: Locale; bus?: Bus }) {
+export function BusForm({ t, locale, bus, staff }: { t: T; locale: Locale; bus?: Bus; staff: StaffName[] | null }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveBus, {});
   const k = t.transport;
   const v = { name: bus?.name ?? "", plate: bus?.plate ?? "", seats: String(bus?.seats ?? 30), driver: bus?.driver ?? "",
-    driver_phone: bus?.driver_phone ?? "", attendant: bus?.attendant ?? "", ...state.values };
+    driver_phone: bus?.driver_phone ?? "", attendant: bus?.attendant ?? "", driver_id: String(bus?.driver_id || ""),
+    attendant_id: String(bus?.attendant_id || ""), ...state.values };
+  const pick = (name: "driver_id" | "attendant_id", label: string) => (
+    <Field label={label}>
+      <select key={v[name]} name={name} defaultValue={v[name]} className={inputClass}>
+        <option value="">{k.nobody}</option>
+        {staff?.map((e) => <option key={e.id} value={e.id}>{[e.name, e.job, e.phone].filter(Boolean).join(" · ")}</option>)}
+      </select>
+    </Field>
+  );
   return (
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="lang" value={locale} />
@@ -26,10 +36,19 @@ export function BusForm({ t, locale, bus }: { t: T; locale: Locale; bus?: Bus })
         <Field label={k.busName}><input name="name" required maxLength={60} defaultValue={v.name} className={inputClass} /></Field>
         <Field label={k.plate}><input name="plate" dir="ltr" maxLength={20} defaultValue={v.plate} className={inputClass} /></Field>
         <Field label={k.seats}><input name="seats" type="number" min={1} max={120} dir="ltr" defaultValue={v.seats} className={inputClass} /></Field>
-        <Field label={k.driver}><input name="driver" maxLength={80} defaultValue={v.driver} className={inputClass} /></Field>
-        <Field label={k.driverPhone}><input name="driver_phone" type="tel" dir="ltr" maxLength={30} defaultValue={v.driver_phone} className={inputClass} /></Field>
-        <Field label={k.attendant}><input name="attendant" maxLength={80} defaultValue={v.attendant} className={inputClass} /></Field>
+        {staff ? <>{pick("driver_id", k.driver)}{pick("attendant_id", k.attendant)}</> : (
+          <>
+          <Field label={k.driver}><input name="driver" maxLength={80} defaultValue={v.driver} className={inputClass} /></Field>
+          <Field label={k.driverPhone}><input name="driver_phone" type="tel" dir="ltr" maxLength={30} defaultValue={v.driver_phone} className={inputClass} /></Field>
+          <Field label={k.attendant}><input name="attendant" maxLength={80} defaultValue={v.attendant} className={inputClass} /></Field>
+          </>
+        )}
       </div>
+      {staff && (
+        <p className="text-sm text-ink-500">
+          {k.staffHelp} <Link href={`/${locale}/payroll/employees/new`} className="text-brand-700 hover:underline">{k.newEmployee}</Link>
+        </p>
+      )}
       <ErrorNote t={t} error={state.error} />
       <Button className="w-fit" disabled={pending}>{pending ? t.form.working : bus ? t.setup.save : k.addBus}</Button>
     </form>

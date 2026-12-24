@@ -2985,7 +2985,47 @@
       "advanceDeleted": "Advance deleted.",
       "profileSaved": "File updated. New payslips will use these values.",
       "recurringAdded": "Monthly element added.",
-      "recurringRemoved": "Monthly element removed."
+      "recurringRemoved": "Monthly element removed.",
+      "employeeSaved": "Employee file saved."
+    },
+    "file": {
+      "add": "Add an employee",
+      "title": "Employee file",
+      "save": "Save the file",
+      "identity": "Identity and contact",
+      "work": "Work and pay",
+      "driving": "Driving license (drivers)",
+      "left": "Has left the school (archive the file)",
+      "school": "At school",
+      "teacher": "Teacher record",
+      "directory": "Staff names and phones. Salaries and files are for the director only.",
+      "license": {
+        "soon": "License expiring soon",
+        "expired": "License expired"
+      },
+      "marital": {
+        "single": "Single",
+        "married": "Married",
+        "cohabitant": "Cohabiting",
+        "widower": "Widowed",
+        "divorced": "Divorced"
+      },
+      "fields": {
+        "name": "Full name",
+        "job": "Job",
+        "phone": "Phone",
+        "email": "Email",
+        "cin": "National ID (CIN)",
+        "cnss": "CNSS number",
+        "hire_date": "Hire date",
+        "contract_type_id": "Contract type",
+        "wage": "Monthly gross salary (MAD)",
+        "rib": "Bank account (RIB)",
+        "marital": "Marital status",
+        "children": "Dependent children",
+        "license_number": "License number",
+        "license_expiry": "License expiry"
+      }
     }
   },
   "school": {
@@ -4281,7 +4321,10 @@
       "onBoard": "Still on the bus",
       "minutesLate": "{n} min late",
       "minutesEarly": "{n} min early",
-      "onTime": "On time"
+      "onTime": "On time",
+      "nobody": "— Nobody —",
+      "staffHelp": "The driver and attendant are picked from the employees; the phone comes from their file.",
+      "newEmployee": "Add an employee"
     },
     "canteen": {
       "title": "Canteen",

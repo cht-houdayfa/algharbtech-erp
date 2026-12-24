@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:31+0000\n"
-"PO-Revision-Date: 2026-12-10 12:31+0000\n"
+"POT-Creation-Date: 2026-12-24 20:36+0000\n"
+"PO-Revision-Date: 2026-12-24 20:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -77,6 +77,12 @@ msgstr ""
 #. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "<strong>Period</strong>"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "A Moroccan bank account (RIB) has 24 digits."
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -278,6 +284,11 @@ msgid "August"
 msgstr ""
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__algharb_rib
+msgid "Bank Account (RIB)"
+msgstr ""
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_ir_declaration_line__base_salary
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__base_salary
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
@@ -417,6 +428,12 @@ msgstr ""
 #. module: algharb_payroll_ma
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration_line__capped
 msgid "Capped Salary"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Check the number of children."
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -687,6 +704,16 @@ msgid ""
 msgstr ""
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__algharb_license_expiry
+msgid "Driving License Expiry"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_hr_employee__algharb_license_number
+msgid "Driving License Number"
+msgstr ""
+
+#. module: algharb_payroll_ma
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_ir_declaration_form
 msgid ""
 "Edit names, identity numbers and addresses here if needed, then generate the"
@@ -762,11 +789,23 @@ msgid ""
 msgstr ""
 
 #. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Enter a valid date."
+msgstr ""
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_payslip__identification_id
 msgid ""
 "Enter the employee's National Identification Number issued by the government"
 " (e.g., Aadhaar, SIN, NIN). This is used for official records and statutory "
 "compliance."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Enter the employee's name."
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -1371,6 +1410,12 @@ msgstr ""
 
 #. module: algharb_payroll_ma
 #. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "Only HR managers can see and change employees' files."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_declarations_api.py:0
 msgid "Only new employees can be corrected here."
 msgstr ""
@@ -1496,14 +1541,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__frais_pro
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
 msgid "Professional Expenses"
-msgstr ""
-
-#. module: algharb_payroll_ma
-#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_cnss_declaration__rating_ids
-#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_ir_declaration__rating_ids
-#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__rating_ids
-#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_salary_advance__rating_ids
-msgid "Ratings"
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -1743,6 +1780,11 @@ msgid "Taxed over the IR Cap"
 msgstr ""
 
 #. module: algharb_payroll_ma
+#: model:ir.model.fields,help:algharb_payroll_ma.field_hr_employee__algharb_rib
+msgid "The 24 digits of the account the salary is paid to."
+msgstr ""
+
+#. module: algharb_payroll_ma
 #: model:ir.model.fields,help:algharb_payroll_ma.field_algharb_cnss_declaration__preetabli_file
 msgid "The AFFEBDS file downloaded from Damancom for this month."
 msgstr ""
@@ -1786,6 +1828,12 @@ msgstr ""
 
 #. module: algharb_payroll_ma
 #. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "The email address is not valid."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_elements_api.py:0
 msgid "The instalment"
 msgstr ""
@@ -1794,6 +1842,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_salary_advance.py:0
 msgid "The instalment cannot exceed the amount."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "The number of children"
 msgstr ""
 
 #. module: algharb_payroll_ma
@@ -1818,6 +1872,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_salary_advance.py:0
 msgid "The repayment exceeds what is left to repay."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
+msgid "The salary"
 msgstr ""
 
 #. module: algharb_payroll_ma

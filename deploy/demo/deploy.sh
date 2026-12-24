@@ -42,10 +42,10 @@ sed -e "s|__ODOO_MASTER_PASSWORD__|${ODOO_MASTER_PASSWORD}|" \
 chmod 644 runtime/odoo.conf
 umask 022
 
-MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_vat_ma,algharb_bank_ma,algharb_financial_ma,algharb_corporate_tax_ma,algharb_payment_delays_ma,algharb_collection_ma,algharb_currency_ma,algharb_customs_ma,algharb_assets_ma,algharb_sale_stock_ma,algharb_purchase_ma,algharb_approval_ma,algharb_crm_ma,algharb_payroll_account_ma,algharb_payroll_holidays_ma,algharb_import_ma,algharb_settings_ma,algharb_pos_ma,algharb_mrp_ma,algharb_project_ma,algharb_school_ma,algharb_school_portal_ma"
+MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_vat_ma,algharb_bank_ma,algharb_financial_ma,algharb_corporate_tax_ma,algharb_payment_delays_ma,algharb_collection_ma,algharb_currency_ma,algharb_customs_ma,algharb_assets_ma,algharb_sale_stock_ma,algharb_purchase_ma,algharb_approval_ma,algharb_crm_ma,algharb_payroll_account_ma,algharb_payroll_holidays_ma,algharb_import_ma,algharb_settings_ma,algharb_pos_ma,algharb_mrp_ma,algharb_project_ma,algharb_school_ma,algharb_school_portal_ma,algharb_school_hr_ma"
 if [[ "${DEMO_EDITION}" == "school" ]]; then
   # Schools only: the school modules and what they need (invoices, collection, settings, login).
-  MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_collection_ma,algharb_settings_ma,algharb_school_ma,algharb_school_portal_ma"
+  MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_collection_ma,algharb_settings_ma,algharb_school_ma,algharb_school_portal_ma,algharb_school_hr_ma"
 fi
 
 docker compose build
@@ -79,7 +79,7 @@ check_password() {
 if db_exists; then
   echo "Updating modules in ${DB}..."
   docker compose stop odoo || true
-  odoo -d "${DB}" -u "${MODULES}" --stop-after-init
+  odoo -d "${DB}" -i "${MODULES}" -u "${MODULES}" --stop-after-init
 else
   check_password
   echo "Creating ${DB}..."
