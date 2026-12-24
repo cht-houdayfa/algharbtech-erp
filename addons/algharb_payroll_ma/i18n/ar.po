@@ -1827,6 +1827,17 @@ msgstr "تعذّر إنشاء ملف الإقرار: %(error)s"
 
 #. module: algharb_payroll_ma
 #. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_ir_declaration.py:0
+msgid ""
+"The file for %(year)s is not available yet: the tax administration has not "
+"published the code of the 45%% professional expenses rate. The amounts of "
+"the declaration are ready."
+msgstr ""
+"ملف سنة %(year)s غير متاح بعد: لم تنشر إدارة الضرائب رمز نسبة المصاريف "
+"المهنية 45%%. مبالغ الإقرار جاهزة."
+
+#. module: algharb_payroll_ma
+#. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_elements_api.py:0
 msgid "The instalment"
 msgstr "القسط"

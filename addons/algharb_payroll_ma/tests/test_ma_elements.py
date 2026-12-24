@@ -31,8 +31,8 @@ class TestDeductions(unittest.TestCase):
         self.assertEqual(installment_due(1000, -5), D("0.00"))
 
     def test_social_base_and_deductible(self):
-        plain = compute_payslip(10000)
-        p = compute_payslip(10000, social_base=10330, deductible=600)
+        plain = compute_payslip(10000, year=2026)
+        p = compute_payslip(10000, social_base=10330, deductible=600, year=2026)
         self.assertEqual(p.amo_employee, D("233.46"))  # 2.26 % of 10 330
         self.assertEqual(p.cnss_employee, plain.cnss_employee)  # capped at 6 000 either way
         self.assertEqual(p.frais_pro, plain.frais_pro)  # on the IR gross only

@@ -1828,6 +1828,15 @@ msgstr ""
 
 #. module: algharb_payroll_ma
 #. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_ir_declaration.py:0
+msgid ""
+"The file for %(year)s is not available yet: the tax administration has not "
+"published the code of the 45%% professional expenses rate. The amounts of "
+"the declaration are ready."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
 #: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
 msgid "The email address is not valid."
 msgstr ""

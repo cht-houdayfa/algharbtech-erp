@@ -1,7 +1,8 @@
-"""Moteur de calcul de la paie marocaine (2026), sans dépendance à Odoo.
+"""Moteur de calcul de la paie marocaine, sans dépendance à Odoo.
 
-Taux issus de sources professionnelles 2026 (LF 2026). A faire valider par
-un expert-comptable avant mise en production.
+Taux 2026 issus de sources professionnelles (LF 2026) ; IR 2027 et suivants
+selon le texte de la loi de finances 2027. A faire valider par un
+expert-comptable avant mise en production.
 """
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
@@ -17,22 +18,54 @@ EMPLOYER_AMO_RATE = D("0.0411")
 EMPLOYER_FAMILY_RATE = D("0.0640")
 EMPLOYER_TFP_RATE = D("0.0160")  # taxe de formation professionnelle
 
-# Barème IR mensuel : (plafond RNI, taux, somme à déduire)
-IR_MONTHLY_BRACKETS = [
-    (D("3333.33"), D("0"), D("0")),
-    (D("5000"), D("0.10"), D("333.33")),
-    (D("6666.67"), D("0.20"), D("833.33")),
-    (D("8333.33"), D("0.30"), D("1500")),
-    (D("15000"), D("0.34"), D("1833.33")),
-    (None, D("0.37"), D("2283.33")),
-]
-
-FAMILY_DEDUCTION_PER_PERSON = D("50")  # 600 MAD/an
 FAMILY_MAX_PERSONS = 6
 
-FRAIS_PRO_THRESHOLD_ANNUAL = D("78000")
-FRAIS_PRO_LOW = (D("0.35"), D("2500"))  # brut annuel <= 78 000
-FRAIS_PRO_HIGH = (D("0.25"), D("2916.67"))  # brut annuel > 78 000
+
+@dataclass(frozen=True)
+class IrRules:
+    """Règles de l'IR sur salaires d'une année, en montants annuels comme dans la loi."""
+
+    scale: tuple  # barème (CGI art. 73-I) : (plafond de la tranche, taux), None : le surplus
+    expenses: tuple  # frais professionnels (art. 59) : (plafond du brut annuel, taux, déduction maximale)
+    family: Decimal  # charges de famille (art. 74), par personne
+
+
+def _scale(*brackets) -> tuple:
+    return tuple((None if ceiling is None else D(ceiling), D(rate)) for ceiling, rate in brackets)
+
+
+_EXPENSES_2027 = ((None, D("0.45"), D("35000")),)
+_FAMILY_2027 = D("700")
+
+# Première année d'application -> règles. 2027 à 2030 : barèmes transitoires (CGI art. 247-XXXXVII), puis
+# barème permanent de l'art. 73-I, loi de finances 60-26 pour 2027 (BO 7568 bis du 11/12/2026).
+IR_RULES = {
+    2026: IrRules(
+        _scale((40000, "0"), (60000, "0.10"), (80000, "0.20"), (100000, "0.30"), (180000, "0.34"), (None, "0.37")),
+        ((D("78000"), D("0.35"), D("30000")), (None, D("0.25"), D("35000"))), D("600"),
+    ),
+    2027: IrRules(
+        _scale((60000, "0"), (80000, "0.10"), (100000, "0.20"), (180000, "0.34"), (None, "0.37")),
+        _EXPENSES_2027, _FAMILY_2027,
+    ),
+    2028: IrRules(
+        _scale((60000, "0"), (100000, "0.10"), (200000, "0.25"), (None, "0.37")), _EXPENSES_2027, _FAMILY_2027,
+    ),
+    2029: IrRules(
+        _scale((60000, "0"), (130000, "0.10"), (200000, "0.20"), (None, "0.35")), _EXPENSES_2027, _FAMILY_2027,
+    ),
+    2030: IrRules(
+        _scale((60000, "0"), (150000, "0.10"), (200000, "0.20"), (None, "0.30")), _EXPENSES_2027, _FAMILY_2027,
+    ),
+    2031: IrRules(
+        _scale((60000, "0"), (150000, "0.10"), (500000, "0.20"), (None, "0.30")), _EXPENSES_2027, _FAMILY_2027,
+    ),
+}
+
+
+def ir_rules(year: int) -> IrRules:
+    """Rules in force for the pay of a year; the oldest known ones before 2026."""
+    return IR_RULES[max((start for start in IR_RULES if start <= year), default=min(IR_RULES))]
 
 
 def _r(x: Decimal) -> Decimal:
@@ -55,39 +88,45 @@ class Payslip:
     employer_tfp: Decimal = D("0")
 
 
-def frais_professionnels(gross_taxable: Decimal) -> Decimal:
-    rate, cap = FRAIS_PRO_HIGH if gross_taxable * 12 > FRAIS_PRO_THRESHOLD_ANNUAL else FRAIS_PRO_LOW
-    return min(gross_taxable * rate, cap)
+def frais_professionnels(gross_taxable: Decimal, year: int) -> Decimal:
+    for ceiling, rate, cap in ir_rules(year).expenses:
+        if ceiling is None or gross_taxable * 12 <= ceiling:
+            return min(gross_taxable * rate, _r(cap / 12))
 
 
-def ir_monthly(net_taxable: Decimal, dependents: int = 0) -> Decimal:
-    for ceiling, rate, deduction in IR_MONTHLY_BRACKETS:
-        if ceiling is None or net_taxable <= ceiling:
-            ir = net_taxable * rate - deduction
+def ir_monthly(net_taxable: Decimal, year: int, dependents: int = 0) -> Decimal:
+    """Tax of a month with the usual quick method: income x rate - amount to deduct."""
+    rules = ir_rules(year)
+    deduction, previous = D("0"), D("0")  # annual amount to deduct, rate of the bracket below
+    floor = D("0")
+    for ceiling, rate in rules.scale:
+        deduction += floor * (rate - previous)
+        if ceiling is None or net_taxable <= _r(ceiling / 12):
             break
-    if ir <= 0:
-        return D("0")
-    family = FAMILY_DEDUCTION_PER_PERSON * min(max(dependents, 0), FAMILY_MAX_PERSONS)
+        floor, previous = ceiling, rate
+    ir = net_taxable * rate - _r(deduction / 12)
+    family = _r(rules.family * min(max(dependents, 0), FAMILY_MAX_PERSONS) / 12)
     return max(ir - family, D("0"))
 
 
-def compute_payslip(gross, dependents: int = 0, social_base=None, deductible=0) -> Payslip:
+def compute_payslip(gross, dependents: int = 0, social_base=None, deductible=0, *, year: int) -> Payslip:
     """Deductions and employer charges of a month.
 
     gross: taxable gross for the IR (SBI). social_base: pay subject to CNSS, AMO,
     family allowances and TFP when it differs from gross, e.g. meal vouchers are
     exempt from IR up to 40 MAD a day but from CNSS only up to 30. deductible:
     employee contributions taken off the net taxable income, such as retirement
-    (CIMR) and complementary health insurance (CGI art. 59-II).
+    (CIMR) and complementary health insurance (CGI art. 59-II). year: the year of
+    the pay, which sets the income tax rules.
     """
     gross = D(str(gross))
     social = gross if social_base is None else D(str(social_base))
     capped = min(social, CNSS_CEILING)
     cnss = _r(capped * EMPLOYEE_CNSS_RATE)
     amo = _r(social * EMPLOYEE_AMO_RATE)
-    fp = _r(frais_professionnels(gross))
+    fp = _r(frais_professionnels(gross, year))
     rni = max(gross - fp - cnss - amo - D(str(deductible or 0)), D("0"))
-    ir = _r(ir_monthly(rni, dependents))
+    ir = _r(ir_monthly(rni, year, dependents))
     er_cnss = _r(capped * EMPLOYER_CNSS_RATE)
     er_amo = _r(social * EMPLOYER_AMO_RATE)
     er_family = _r(social * EMPLOYER_FAMILY_RATE)

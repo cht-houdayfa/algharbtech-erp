@@ -99,3 +99,37 @@ class TestPayslip(TransactionCase):
         })
         with self.assertRaises(AccessError):
             self.Payslip.with_user(user).search([])
+
+    def _slip(self, year, month=1):
+        return self.Payslip.create({"employee_id": self.amine.id, "date_from": date(year, month, 1),
+                                    "date_to": date(year, month, 28), "base_salary": 12000, "seniority_rate": 0,
+                                    "dependents": 2})
+
+    def test_income_tax_follows_the_year_of_the_period(self):
+        self.assertAlmostEqual(self._slip(2026, 12).ir, 971.40)
+        slip = self._slip(2027)
+        self.assertAlmostEqual(slip.ir, 454.73)
+        slip.write({"date_from": date(2026, 10, 1), "date_to": date(2026, 10, 31)})
+        self.assertAlmostEqual(slip.ir, 971.40)
+
+    def _store_old_tax(self, slips):
+        """Payslips as an earlier version of the module left them, with the 2026 tax."""
+        slips.flush_recordset()
+        self.env.cr.execute("UPDATE algharb_payslip SET ir = 971.40 WHERE id IN %s", [tuple(slips.ids)])
+        slips.invalidate_recordset()
+
+    def test_upgrade_recomputes_the_drafts_of_2027_only(self):
+        december, january, february = self._slip(2026, 12), self._slip(2027, 1), self._slip(2027, 2)
+        february.action_validate()
+        self._store_old_tax(december | january | february)
+        self.Payslip._algharb_recompute_drafts(date(2027, 1, 1))
+        self.assertAlmostEqual(january.ir, 454.73)
+        self.assertAlmostEqual(february.ir, 971.40)  # validated: left as it was paid
+        self.assertAlmostEqual(december.ir, 971.40)
+
+    def test_reset_to_draft_applies_the_rules_of_the_year(self):
+        slip = self._slip(2027)
+        slip.action_validate()
+        self._store_old_tax(slip)
+        slip.action_draft()
+        self.assertAlmostEqual(slip.ir, 454.73)
