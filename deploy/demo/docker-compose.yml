@@ -47,6 +47,40 @@ services:
       SESSION_SECRET: ${SESSION_SECRET:?}
       TRUST_PROXY: "1"
 
+  # Backups of every database and its files: nightly, before each update (deploy.sh) and tested weekly.
+  # runtime/backup.env (on the server only) turns on the encrypted copy to an outside storage.
+  backup: &backup
+    build: ./backup
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: odoo
+      PGPASSWORD: ${POSTGRES_PASSWORD:?}
+      TZ: Africa/Casablanca
+    env_file: ./runtime/backup.env
+    volumes:
+      - backup-data:/backups
+      - odoo-data:/var/lib/odoo:ro
+    healthcheck:
+      test: ["CMD", "backup.sh", "check"]
+      interval: 30m
+      timeout: 30s
+      start_period: 15m
+      retries: 2
+
+  # Only started by restore.sh: the same tools, allowed to write the attached files.
+  restore:
+    <<: *backup
+    profiles: ["restore"]
+    restart: "no"
+    volumes:
+      - backup-data:/backups
+      - odoo-data:/var/lib/odoo
+
   caddy:
     image: caddy:2
     restart: unless-stopped
@@ -68,5 +102,6 @@ services:
 volumes:
   db-data:
   odoo-data:
+  backup-data:
   caddy-data:
   caddy-config:

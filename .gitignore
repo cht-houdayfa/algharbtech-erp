@@ -5,3 +5,4 @@ config/odoo.conf
 node_modules/
 .next/
 filestore/
+deploy/demo/runtime/
