@@ -17,6 +17,8 @@ MARITAL_CODES = {"single": "C", "married": "M", "divorced": "D", "widower": "V",
 # Professional expenses rate (CGI art. 59): 35 % up to 78 000 MAD of annual taxable gross, 25 % above.
 RATE_CODES = {"35": "TPP.35.2009", "25": "TPP.25.2009"}
 FRAIS_PRO_THRESHOLD = Decimal("78000")
+# From 2027 the rate is 45 % for everyone. The DGI has not published its code yet: no file until it does.
+FIRST_YEAR_WITHOUT_CODE = 2027
 
 
 class SimplIrError(ValueError):
@@ -27,7 +29,10 @@ def _amount(value) -> str:
     return str(Decimal(str(value or 0)).quantize(CENT, rounding=ROUND_HALF_UP))
 
 
-def rate_code(annual_taxable_gross) -> str:
+def rate_code(annual_taxable_gross, year: int) -> str:
+    """Code of the professional expenses rate, empty when it is not known for the year."""
+    if year >= FIRST_YEAR_WITHOUT_CODE:
+        return ""
     return RATE_CODES["25" if Decimal(str(annual_taxable_gross or 0)) > FRAIS_PRO_THRESHOLD else "35"]
 
 
@@ -84,6 +89,8 @@ class Declaration:
 
 
 def check(decl: Declaration):
+    if decl.year >= FIRST_YEAR_WITHOUT_CODE:
+        raise SimplIrError(f"no professional expenses rate code published for {decl.year}")
     d = decl.declarant
     missing = [label for label, value in (("tax ID (IF)", d.tax_id), ("commune code", d.commune_code),
                                           ("address", d.address)) if not value]
@@ -191,7 +198,7 @@ def xml(decl: Declaration) -> bytes:
             w.leaf("datePermis", " ")
             w.leaf("dateAutorisation", " ")
             w.code("refSituationFamiliale", MARITAL_CODES[e.marital])
-            w.code("refTaux", rate_code(e.taxable_gross))
+            w.code("refTaux", rate_code(e.taxable_gross, decl.year))
             w.close("PersonnelPermanent")
         w.close("listPersonnelPermanent")
     w.close("TraitementEtSalaire")

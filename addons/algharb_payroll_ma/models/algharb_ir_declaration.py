@@ -7,7 +7,9 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..lib.ma_payroll import FAMILY_MAX_PERSONS
-from ..lib.simpl_ir import Declarant, Declaration, Employee, SimplIrError, filename, rate_code, xml
+from ..lib.simpl_ir import (
+    FIRST_YEAR_WITHOUT_CODE, Declarant, Declaration, Employee, SimplIrError, filename, rate_code, xml,
+)
 
 MARITAL = [("single", "Single"), ("married", "Married"), ("divorced", "Divorced"), ("widower", "Widowed")]
 
@@ -144,6 +146,11 @@ class AlgharbIrDeclaration(models.Model):
 
     def action_generate(self):
         self.ensure_one()
+        if self.year >= FIRST_YEAR_WITHOUT_CODE:
+            raise UserError(self.env._(
+                "The file for %(year)s is not available yet: the tax administration has not published the code of the "
+                "45%% professional expenses rate. The amounts of the declaration are ready.", year=self.year,
+            ))
         if self.state == "draft":
             self.action_compute()
         try:
@@ -191,10 +198,10 @@ class AlgharbIrDeclarationLine(models.Model):
     rate_code = fields.Char(string="Expenses Rate", compute="_compute_rate_code")
     warning = fields.Char(compute="_compute_rate_code")
 
-    @api.depends("taxable_gross", "cin", "cnss_number", "address")
+    @api.depends("taxable_gross", "cin", "cnss_number", "address", "declaration_id.year")
     def _compute_rate_code(self):
         for line in self:
-            line.rate_code = rate_code(line.taxable_gross)
+            line.rate_code = rate_code(line.taxable_gross, line.declaration_id.year)
             missing = []
             if not (line.cin or line.cnss_number):
                 missing.append(self.env._("CIN or CNSS number"))

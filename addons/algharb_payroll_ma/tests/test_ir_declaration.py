@@ -68,3 +68,15 @@ class TestIrDeclaration(TransactionCase):
         decl = self.env["algharb.ir.declaration"].create({"year": 2020})
         with self.assertRaises(UserError):
             decl.action_compute()
+
+    def test_2027_is_computed_but_its_file_waits_for_the_rate_code(self):
+        Payslip = self.env["algharb.payslip"]
+        Payslip.browse(Payslip.generate_for_month(2027, 1)).action_validate()
+        decl = self.env["algharb.ir.declaration"].create({"year": 2027})
+        decl.action_compute()
+        self.assertEqual(len(decl.line_ids), 2)
+        self.assertFalse(any(decl.line_ids.mapped("rate_code")))
+        with self.assertRaisesRegex(UserError, "2027"):
+            decl.action_generate()
+        self.assertEqual(decl.state, "computed")
+        self.assertFalse(decl.declaration_file)

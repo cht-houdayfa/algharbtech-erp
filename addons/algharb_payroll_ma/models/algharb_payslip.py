@@ -183,13 +183,14 @@ class AlgharbPayslip(models.Model):
             slip.pay_total = slip.gross + slip.exempt_total
 
     @api.depends("gross", "cnss_base", "pay_total", "dependents", "cimr_rate", "cimr_employer_rate",
-                 "mutual_employee", "mutual_employer", "repayment_ids.amount")
+                 "mutual_employee", "mutual_employer", "repayment_ids.amount", "date_from")
     def _compute_amounts(self):
         for slip in self:
             cimr = contribution(slip.gross, slip.cimr_rate)
             result = compute_payslip(
                 slip.gross or 0, slip.dependents or 0, social_base=slip.cnss_base or 0,
                 deductible=cimr + contribution(slip.mutual_employee, 1),
+                year=(slip.date_from or fields.Date.context_today(slip)).year,
             )
             for fname in _RESULT_FIELDS:
                 slip[fname] = float(getattr(result, fname))
@@ -311,6 +312,12 @@ class AlgharbPayslip(models.Model):
 
     def action_draft(self):
         self.write({"state": "draft"})
+        self._compute_amounts()  # with the tax rules of the year, if they changed since
+
+    @api.model
+    def _algharb_recompute_drafts(self, date_from):
+        """Applies new tax rules to the draft payslips from a date. Validated ones stay as they were paid."""
+        self.search([("state", "=", "draft"), ("date_from", ">=", date_from)])._compute_amounts()
 
     @api.model
     def generate_for_month(self, year, month):

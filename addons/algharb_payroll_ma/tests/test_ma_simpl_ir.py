@@ -25,11 +25,11 @@ def employee(**kw):
     return Employee(**values)
 
 
-def declaration(people=None, **kw):
+def declaration(people=None, year=2026, **kw):
     declarant = Declarant(tax_id="40123456", company_name="Atlas Distribution SARL", commune_code="141.01.01",
                           address="45 Bd Mohammed V, Casablanca", representative_last_name="ALAMI",
                           representative_first_name="Omar", representative_cin="BE998877", cnss_number="2468107", **kw)
-    return Declaration(declarant, 2026, date(2026, 1, 1), date(2026, 12, 31),
+    return Declaration(declarant, year, date(year, 1, 1), date(year, 12, 31),
                        people if people is not None else [employee(), employee(last_name="TAZI", first_name="KARIM",
                        marital="single", reductions=0, number="7", gross=D("60000"), exempt=D("0"),
                        base_salary=D("60000"), taxable_gross=D("60000"), frais_pro=D("21000"), social=D("4581.60"),
@@ -64,8 +64,13 @@ class TestSimplIr(unittest.TestCase):
         self.assertEqual(second.findtext("refSituationFamiliale/code"), "C")
 
     def test_rate_code(self):
-        self.assertEqual(rate_code(D("78000")), "TPP.35.2009")
-        self.assertEqual(rate_code(D("78000.01")), "TPP.25.2009")
+        self.assertEqual(rate_code(D("78000"), 2026), "TPP.35.2009")
+        self.assertEqual(rate_code(D("78000.01"), 2026), "TPP.25.2009")
+
+    def test_no_file_before_the_2027_rate_code_is_published(self):
+        self.assertEqual(rate_code(D("78000"), 2027), "")
+        with self.assertRaises(SimplIrError):
+            xml(declaration(year=2027))
 
     def test_escaping_and_empty(self):
         data = xml(declaration([employee(address="Rés. <A> & B")]))
