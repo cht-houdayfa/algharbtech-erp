@@ -208,44 +208,26 @@ class AlgharbSchoolApplication(models.Model):
 
     @api.model
     def _algharb_public_info(self):
+        """What any visitor may read. No price in it: families get the fees from the school."""
         company = self.sudo()._algharb_public_company()
         year = company.algharb_school_admission_year_id
         today = fields.Date.context_today(self)
         is_open = bool(year and year.state == "open" and year.date_end >= today)
         info = {"school": company.name, "company_id": company.id, "logo": bool(company.logo),
                 "open": is_open, "year": None, "levels": [],
-                "note": company.algharb_school_admission_note or "", "currency": company.currency_id.name,
+                "note": company.algharb_school_admission_note or "",
                 "transport": bool(company.algharb_school_transport_fee), "canteen": bool(company.algharb_school_canteen_fee),
-                "transport_fee": company.algharb_school_transport_fee, "canteen_fee": company.algharb_school_canteen_fee,
-                "insurance": company.algharb_school_insurance_note or "", "privacy": company._algharb_privacy_notice(),
-                "fees": self._algharb_public_fees(company, year)}
+                "privacy": company._algharb_privacy_notice()}
         if not is_open:
             return info
         seats = year._seats_by_level()
         levels = self.env["algharb.school.level"].sudo().search([("company_id", "=", company.id)])
         info["year"] = {"id": year.id, "name": year.name, "date_start": _ds(year.date_start)}
         info["levels"] = [{
-            "id": lv.id, "name": lv.name, "cycle": lv.cycle, **lv._algharb_fees(year),
+            "id": lv.id, "name": lv.name, "cycle": lv.cycle,
             "full": bool(seats.get(lv.id) and seats[lv.id]["left"] is not None and seats[lv.id]["left"] <= 0),
         } for lv in levels]
         return info
-
-    @api.model
-    def _algharb_public_fees(self, company, year=None):
-        """The fees every family may read (standard school-family contract): the running year's grid, and the
-        next year's once announced."""
-        Year = self.env["algharb.school.year"].sudo().with_company(company)
-        today = fields.Date.context_today(self)
-        current = Year.search([("company_id", "=", company.id), ("date_start", "<=", today), ("date_end", ">=", today)],
-                              limit=1)
-        years = current
-        upcoming = Year.search([("company_id", "=", company.id), ("date_start", ">", today)], order="date_start", limit=1)
-        Fee = self.env["algharb.school.fee"].sudo()
-        if upcoming and (upcoming == year or Fee.search_count([("year_id", "=", upcoming.id), ("published_on", "!=", False)])):
-            years |= upcoming
-        levels = self.env["algharb.school.level"].sudo().search([("company_id", "=", company.id)])
-        return [{"year": y.name, "levels": [{"name": lv.name, **lv._algharb_fees(y)} for lv in levels]}
-                for y in years.sorted("date_start")]
 
     @api.model
     def _algharb_public_apply(self, vals, link_base="", lang="fr"):
