@@ -42,8 +42,6 @@ class TestSchoolContracts(TransactionCase):
         S.algharb_school_fees_publish(self.next_year["id"])
         notices = self.env["algharb.school.announcement"].search([("company_id", "=", self.env.company.id)])
         self.assertTrue(any("K-next" in n.title for n in notices))
-        public = self.env["algharb.school.application"]._algharb_public_fees(self.env.company)
-        self.assertEqual([y["year"] for y in public], ["K-year", "K-next"])
 
     def test_clauses_kept_in_each_language(self):
         for code in ("en_US", "fr_FR", "ar_001"):

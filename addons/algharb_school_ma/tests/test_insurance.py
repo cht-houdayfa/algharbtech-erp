@@ -135,10 +135,6 @@ class TestSchoolInsurance(TransactionCase):
         S.algharb_school_fees_publish(self.y2)
         notice = self.env["algharb.school.announcement"].search([("title", "like", "2082-2083")], limit=1)
         self.assertIn("180.00", notice.body)
-        S.algharb_school_fees_publish(self.y1)  # the next year to come
-        public = self.env["algharb.school.application"]._algharb_public_fees(self.env.company)
-        levels = {y["year"]: {l["name"]: l for l in y["levels"]} for y in public}
-        self.assertEqual(levels["2081-2082"]["CE1-I"]["insurance"], 150)
 
     def test_no_rise_during_the_year(self):
         start = date.today().replace(day=1)

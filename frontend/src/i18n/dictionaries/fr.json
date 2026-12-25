@@ -4962,7 +4962,7 @@
       "comparedTo": "Par rapport à {year}",
       "publishTitle": "Publier aux familles",
       "publishedOn": "Publié le {date}",
-      "publishHelp": "Affiche ces frais sur la page publique d'inscription et publie une annonce aux familles.",
+      "publishHelp": "Publie une annonce de ces frais dans l'espace des familles.",
       "docsTitle": "Demandes de documents",
       "docsIntro": "Les certificats et documents scolaires sont remis sous 72 heures, même en cas de frais impayés.",
       "openCount": "En cours",
@@ -5476,7 +5476,6 @@
     "closed": "Les inscriptions en ligne sont fermées pour le moment. Veuillez contacter le secrétariat de l'école.",
     "already": "Vous avez déjà envoyé une demande ?",
     "follow": "Suivre la demande",
-    "levelFees": "Inscription {registration} · scolarité {tuition} par mois",
     "sectionChild": "L'enfant",
     "sectionFamily": "La famille",
     "level": "Niveau demandé",
@@ -5495,7 +5494,6 @@
     "massarHelp": "S'il en a un : une lettre et neuf chiffres.",
     "transport": "Transport scolaire",
     "canteen": "Cantine",
-    "perMonth": "{amount} par mois",
     "needs": "Santé ou besoins particuliers",
     "needsHelp": "Allergie, traitement, accompagnement… Facultatif, lu seulement par l'administration.",
     "guardianName": "Nom du parent ou tuteur",
@@ -5551,10 +5549,7 @@
       "cancelled": "Cette demande a été retirée."
     },
     "another": "Inscrire un autre enfant",
-    "feesTitle": "Frais de scolarité",
-    "feesHelp": "Les frais sont fixés pour toute l'année scolaire et annoncés avant la rentrée.",
-    "privacyTitle": "Vos données personnelles",
-    "levelFeesInsured": "Inscription {registration} · assurance {insurance} par an · scolarité {tuition} par mois"
+    "privacyTitle": "Vos données personnelles"
   },
   "bus": {
     "title": "Bus scolaire",

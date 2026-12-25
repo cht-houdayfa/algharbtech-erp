@@ -4962,7 +4962,7 @@
       "comparedTo": "Compared to {year}",
       "publishTitle": "Publish to families",
       "publishedOn": "Published on {date}",
-      "publishHelp": "Shows these fees on the public admission page and posts an announcement to families.",
+      "publishHelp": "Posts an announcement of these fees in the parents' area.",
       "docsTitle": "Document requests",
       "docsIntro": "Certificates and school documents are handed over within 72 hours, even when fees are unpaid.",
       "openCount": "Open",
@@ -5476,7 +5476,6 @@
     "closed": "Online applications are closed for now. Please contact the school's office.",
     "already": "Already applied?",
     "follow": "Follow your application",
-    "levelFees": "Registration {registration} · tuition {tuition} a month",
     "sectionChild": "The child",
     "sectionFamily": "The family",
     "level": "Level applied for",
@@ -5495,7 +5494,6 @@
     "massarHelp": "If any: a letter and nine digits.",
     "transport": "School transport",
     "canteen": "Canteen",
-    "perMonth": "{amount} a month",
     "needs": "Health or special needs",
     "needsHelp": "Allergy, treatment, support… Optional, read by the office only.",
     "guardianName": "Parent's or guardian's name",
@@ -5551,10 +5549,7 @@
       "cancelled": "This application was withdrawn."
     },
     "another": "Apply for another child",
-    "feesTitle": "School fees",
-    "feesHelp": "Fees are fixed for the whole school year and announced before it starts.",
-    "privacyTitle": "Your personal data",
-    "levelFeesInsured": "Registration {registration} · insurance {insurance} a year · tuition {tuition} a month"
+    "privacyTitle": "Your personal data"
   },
   "bus": {
     "title": "School bus",

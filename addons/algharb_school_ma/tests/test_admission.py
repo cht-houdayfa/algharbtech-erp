@@ -37,7 +37,8 @@ class TestAdmission(TransactionCase):
         self.assertEqual(info["note"], "Bring the birth certificate.")
         levels = {lv["name"]: lv for lv in info["levels"]}
         self.assertFalse(levels["CP"]["full"])
-        self.assertEqual(levels["CP"]["registration"], 2000)
+        self.assertEqual(set(levels["CP"]), {"id", "name", "cycle", "full"})  # no price reaches the public page
+        self.assertFalse({"fees", "transport_fee", "canteen_fee", "insurance"} & set(info))
 
         mails = self.env["mail.mail"].search_count([])
         done = self.public._algharb_public_apply(self._form(), "https://ecole.example", "ar")
