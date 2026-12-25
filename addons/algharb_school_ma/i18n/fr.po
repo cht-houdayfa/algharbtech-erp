@@ -1013,6 +1013,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cheque_deposit_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
 msgid "Amount"
 msgstr "Montant"
 
@@ -1200,6 +1201,7 @@ msgstr "Retour en classe"
 
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
 msgid "Balance"
 msgstr "Solde"
 
@@ -1445,6 +1447,7 @@ msgstr "Note de soins (administration seulement)"
 #. odoo-python
 #: code:addons/algharb_school_ma/models/allocation.py:0
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_payment__algharb_school_method__cash
 msgid "Cash"
 msgstr "Espèces"
 
@@ -1544,6 +1547,7 @@ msgstr "Numéro du chèque"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cheque_deposit__cheque_ids
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cheque_deposit__count
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__cheque_count
 msgid "Cheques"
 msgstr "Chèques"
 
@@ -1629,6 +1633,7 @@ msgstr "Choisissez un mois valide."
 #. odoo-python
 #: code:addons/algharb_school_ma/models/allocation.py:0
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: code:addons/algharb_school_ma/models/cash.py:0
 msgid "Choose cash, cheque or transfer."
 msgstr "Choisissez espèces, chèque ou virement."
 
@@ -2004,6 +2009,7 @@ msgstr "Clôturez l'année scolaire avant de réinscrire ses élèves."
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_council__state__closed
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_year__state__closed
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_cash_closing__state__closed
 msgid "Closed"
 msgstr "Clôturée"
 
@@ -2102,6 +2108,7 @@ msgstr "Sociétés"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__company_id
 msgid "Company"
 msgstr "Société"
 
@@ -2263,6 +2270,7 @@ msgstr "Créez d'abord une année scolaire."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
@@ -2324,6 +2332,7 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_date
 msgid "Created on"
 msgstr "Créé le"
 
@@ -2339,6 +2348,7 @@ msgstr "Créé le"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_reminder__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_route__currency_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__currency_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__currency_id
 msgid "Currency"
 msgstr "Devise"
 
@@ -2390,6 +2400,7 @@ msgstr "Date à confirmer"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__weekday
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_slot_search
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__date
 msgid "Day"
 msgstr "Jour"
 
@@ -2628,6 +2639,7 @@ msgstr "Classé sans suite"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -3565,6 +3577,7 @@ msgstr "Combien de devoirs pèse la note d'oral ; 0 = non utilisée."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__id
 msgid "ID"
 msgstr "ID"
 
@@ -3853,6 +3866,7 @@ msgstr "Dernier arrêt passé"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
@@ -3914,6 +3928,7 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_trip__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
@@ -4825,6 +4840,7 @@ msgstr "Poids de l'oral"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_teacher_absence__reason__other
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_guardian2_relation__other
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__res_partner__algharb_relation__other
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_category__other
 msgid "Other"
 msgstr "Autre"
 
@@ -5297,6 +5313,7 @@ msgstr "Enregistré par"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__user_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_teacher_absence__author_id
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
 msgid "Recorded by"
 msgstr "Saisie par"
 
@@ -6134,6 +6151,7 @@ msgstr "Relevé - %s.pdf"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_run__state
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__state
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_application_search
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__state
 msgid "Status"
 msgstr "Statut"
 
@@ -6372,6 +6390,7 @@ msgstr "Résultats de la classe"
 #. odoo-python
 #: code:addons/algharb_school_ma/models/instalment_api.py:0
 #: code:addons/algharb_school_ma/models/school_api.py:0
+#: code:addons/algharb_school_ma/models/cash.py:0
 msgid "The amount"
 msgstr "Le montant"
 
@@ -7554,6 +7573,7 @@ msgstr "Trop d'évaluations à la fois."
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cheque_deposit__total
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_charge_list
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
 msgid "Total"
 msgstr "Total"
 
@@ -7583,6 +7603,7 @@ msgstr "Virement"
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_charge__kind__transport
 #: model:ir.ui.menu,name:algharb_school_ma.menu_school_transport
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_category__transport
 msgid "Transport"
 msgstr "Transport"
 
@@ -8587,3 +8608,417 @@ msgstr "Montant corrigé"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__released
 msgid "To Bill Again"
 msgstr "À refacturer"
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,print_report_name:algharb_school_ma.action_report_school_cash_closing
+msgid "'Cash - %s' % object.date"
+msgstr "'Caisse - %s' % object.date"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "<strong>Closed by</strong>"
+msgstr "<strong>Clôturé par</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "<strong>Explanation of the difference:</strong>"
+msgstr "<strong>Explication de l'écart :</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "<strong>Opening balance</strong>"
+msgstr "<strong>Solde d'ouverture</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "<strong>The director</strong>"
+msgstr "<strong>La direction</strong>"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid ""
+"A movement was recorded while you were counting: check the balance again."
+msgstr "Un mouvement a été enregistré pendant le comptage : vérifiez à nouveau le solde."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_kind__topup
+msgid "Cash Added from the Bank"
+msgstr "Espèces venant de la banque"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_journal__algharb_cash_closed_to
+msgid "Cash Closed Up To"
+msgstr "Caisse clôturée jusqu'au"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_cash_category
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_cash_category
+msgid "Cash Expense"
+msgstr "Dépense en espèces"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__cash_in
+msgid "Cash In"
+msgstr "Entrées"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_bank_statement_line__algharb_cash_kind
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_move__algharb_cash_kind
+msgid "Cash Movement"
+msgstr "Mouvement d'espèces"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__cash_out
+msgid "Cash Out"
+msgstr "Sorties"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__journal_id
+msgid "Cash Register"
+msgstr "Caisse"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_journal__algharb_cash_start
+msgid "Cash Register Started On"
+msgstr "Caisse démarrée le"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Cash in"
+msgstr "Entrées"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Cash out"
+msgstr "Sorties"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Check the numbers of notes and coins."
+msgstr "Vérifiez les nombres de billets et de pièces."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__cheque_total
+msgid "Cheques Received"
+msgstr "Chèques reçus"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Cheques received ("
+msgstr "Chèques reçus ("
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Choose the bank again."
+msgstr "Choisissez à nouveau la banque."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Choose the kind of expense."
+msgstr "Choisissez la nature de la dépense."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Choose the kind of movement."
+msgstr "Choisissez le type de mouvement."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_category__cleaning
+msgid "Cleaning and upkeep"
+msgstr "Nettoyage et entretien"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Close %s first."
+msgstr "Clôturez d'abord le %s."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__closed_at
+msgid "Closed At"
+msgstr "Clôturé le"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__closed_by
+msgid "Closed By"
+msgstr "Clôturé par"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__counted
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Counted"
+msgstr "Compté"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Create a bank journal first."
+msgstr "Créez d'abord un journal de banque."
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,name:algharb_school_ma.action_report_school_cash_closing
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_cash_closing
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Daily Cash Closing"
+msgstr "Procès-verbal de clôture de caisse"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_kind__deposit
+msgid "Deposit at the Bank"
+msgstr "Remise en banque"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Deposit at the bank:"
+msgstr "Remise en banque :"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__difference
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Difference"
+msgstr "Écart"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__move_id
+msgid "Difference Entry"
+msgstr "Écriture d'écart"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_kind__difference
+msgid "Difference Found when Counting"
+msgstr "Écart constaté au comptage"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Enter a positive amount."
+msgstr "Saisissez un montant positif."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Enter the amount counted in the drawer, today or on a past day."
+msgstr "Saisissez le montant compté dans la caisse, aujourd'hui ou un jour passé."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__expected
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Expected"
+msgstr "Attendu"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Expense:"
+msgstr "Dépense :"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Explain the difference of %s."
+msgstr "Expliquez l'écart de %s."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__reason
+msgid "Explanation of the Difference"
+msgstr "Explication de l'écart"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_kind__opening
+msgid "First Amount in the Drawer"
+msgstr "Premier montant en caisse"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "First amount in the drawer"
+msgstr "Premier montant en caisse"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "From the bank:"
+msgstr "De la banque :"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_category__reception
+msgid "Hospitality"
+msgstr "Réception"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Movement"
+msgstr "Mouvement"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Note or coin"
+msgstr "Billet ou pièce"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__counts
+msgid "Notes and Coins"
+msgstr "Billets et pièces"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Number"
+msgstr "Nombre"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_category__office
+msgid "Office supplies"
+msgstr "Fournitures de bureau"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Only the last closed day can be reopened."
+msgstr "Seul le dernier jour clôturé peut être rouvert."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__opening
+msgid "Opening Balance"
+msgstr "Solde d'ouverture"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_category__phone
+msgid "Post and telephone"
+msgstr "Poste et téléphone"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__reopen_reason
+msgid "Reason for Reopening"
+msgstr "Motif de la réouverture"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_account_payment__algharb_school_method
+msgid "Received By"
+msgstr "Mode de paiement"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_cash_closing__state__reopened
+msgid "Reopened"
+msgstr "Rouverte"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__reopened_at
+msgid "Reopened At"
+msgstr "Rouverte le"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__reopened_by
+msgid "Reopened By"
+msgstr "Rouverte par"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_cash_journal_id
+msgid "School Cash Register"
+msgstr "Caisse de l'école"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Set up the chart of accounts first."
+msgstr "Configurez d'abord le plan comptable."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_kind__expense
+msgid "Small Expense"
+msgstr "Petite dépense"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__account_move__algharb_cash_category__repairs
+msgid "Small repairs"
+msgstr "Petites réparations"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid ""
+"The cash register is closed up to %s. Use a later date, or ask the director "
+"to reopen the day."
+msgstr "La caisse est clôturée jusqu'au %s. Utilisez une date ultérieure, ou demandez à la direction de rouvrir la journée."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "The day"
+msgstr "Le jour"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "The day is still to come."
+msgstr "Ce jour n'est pas encore arrivé."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid ""
+"The register has already been closed once: its balance follows from the "
+"closings."
+msgstr "La caisse a déjà été clôturée : son solde découle des clôtures."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "There is not that much cash in the register (%s)."
+msgstr "Il n'y a pas autant d'espèces en caisse (%s)."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_cash_closing_one_per_day
+msgid "This day is already closed."
+msgstr "Ce jour est déjà clôturé."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "This movement cannot be cancelled here."
+msgstr "Ce mouvement ne peut pas être annulé ici."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__transfer_count
+msgid "Transfers"
+msgstr "Virements"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__transfer_total
+msgid "Transfers Received"
+msgstr "Virements reçus"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+msgid "Transfers received ("
+msgstr "Virements reçus ("
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_cash_journal_id
+msgid ""
+"Where every cash payment of a family is recorded, counted and closed each "
+"day."
+msgstr "Où chaque paiement en espèces des familles est enregistré, compté et clôturé chaque jour."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Write what the movement is for."
+msgstr "Indiquez l'objet du mouvement."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/cash.py:0
+msgid "Write why the day is reopened."
+msgstr "Indiquez pourquoi la journée est rouverte."

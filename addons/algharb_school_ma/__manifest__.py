@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Private schools",
-    "version": "19.0.0.44.0",
+    "version": "19.0.0.45.0",
     "summary": "Moroccan private schools: pupils, classes, school fees billed monthly to families, collection",
     "description": """
 School years, levels (preschool to high school) with their monthly tuition and yearly registration
@@ -70,6 +70,10 @@ dashboard lists the promises due today and those not kept.
 Guardians: each family's guardian with their relation to the pupils and identity card number, an optional second
 guardian, and the person billed when someone else pays: their name is printed on the family's next invoices and receipts,
 while its account stays one.
+
+Daily cash closing: every cash payment goes to the school's register with small expenses and bank deposits; each day the
+notes and coins are counted, a difference is explained and booked, and the day is locked (only the director reopens it),
+with a printable report.
 """,
     "category": "Education",
     "author": "algharbtech.ma",
@@ -98,6 +102,7 @@ while its account stays one.
         "report/school_cheque_deposit.xml",
         "report/school_council.xml",
         "report/school_invoice.xml",
+        "report/school_cash.xml",
     ],
     "installable": True,
 }

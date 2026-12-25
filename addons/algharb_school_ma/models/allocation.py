@@ -254,18 +254,8 @@ class AlgharbStudent(models.Model):
         wanted = self._algharb_split_wanted(guardian, split)
         total = sum(wanted.values()) / 100.0
         # The checks of a plain payment (method, journal, date), on the split's total.
-        if method not in ("cash", "cheque", "transfer"):
-            raise UserError(self.env._("Choose cash, cheque or transfer."))
         company = self.env.company
-        if journal_id:
-            journal = self.env["account.journal"].browse(int(journal_id)).exists()
-            if not journal or journal.company_id != company or journal.type not in ("cash", "bank"):
-                raise UserError(self.env._("Choose the cash or bank journal again."))
-        else:
-            journals = self.env["account.journal"].search([("company_id", "=", company.id), ("type", "in", ("cash", "bank"))])
-            journal = journals.filtered(lambda j: j.type == ("cash" if method == "cash" else "bank"))[:1] or journals[:1]
-            if not journal:
-                raise UserError(self.env._("Create a cash or bank journal first."))
+        journal = self._algharb_pay_journal(method, journal_id)
         if amount not in (None, "", False) and cents(_float(self.env, amount)) not in (0, cents(total)):
             raise UserError(self.env._("The amount received differs from the split (%s).",
                                        company.currency_id.format(total)))
@@ -274,6 +264,7 @@ class AlgharbStudent(models.Model):
         reference = (reference or "").strip()
         payments = self._algharb_receive_split(guardian, wanted, journal, pay_date,
                                                " ".join(x for x in (labels[method], reference) if x))
+        payments.sudo().algharb_school_method = method
         return {"payments": [{"id": p.id, "name": p.name, "amount": p.amount} for p in payments],
                 "balance": round(self._algharb_balances(guardian)[0].get(guardian.id, 0.0), 2)}
 

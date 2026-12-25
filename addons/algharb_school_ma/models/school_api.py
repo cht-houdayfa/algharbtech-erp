@@ -501,18 +501,8 @@ class AlgharbStudent(models.Model):
         amount = _num(self.env, amount, self.env._("The amount"))
         if amount <= 0:
             raise UserError(self.env._("Enter the amount received."))
-        if method not in ("cash", "cheque", "transfer"):
-            raise UserError(self.env._("Choose cash, cheque or transfer."))
+        journal = self._algharb_pay_journal(method, journal_id)
         company = self.env.company
-        if journal_id:
-            journal = self.env["account.journal"].browse(int(journal_id)).exists()
-            if not journal or journal.company_id != company or journal.type not in ("cash", "bank"):
-                raise UserError(self.env._("Choose the cash or bank journal again."))
-        else:
-            journals = self.env["account.journal"].search([("company_id", "=", company.id), ("type", "in", ("cash", "bank"))])
-            journal = journals.filtered(lambda j: j.type == ("cash" if method == "cash" else "bank"))[:1] or journals[:1]
-            if not journal:
-                raise UserError(self.env._("Create a cash or bank journal first."))
         pay_date = _date(self.env, date, self.env._("The date")) or fields.Date.context_today(self)
         invoices = self.env["account.move"].search([
             ("company_id", "=", company.id), ("partner_id", "=", guardian.id), ("move_type", "=", "out_invoice"),
@@ -528,6 +518,7 @@ class AlgharbStudent(models.Model):
         reference = (reference or "").strip()
         payments = self._algharb_receive(guardian, amount, journal, pay_date,
                                          " ".join(x for x in (labels[method], reference) if x), invoices)
+        payments.sudo().algharb_school_method = method
         return {"payments": [{"id": p.id, "name": p.name, "amount": p.amount} for p in payments],
                 "balance": round(self._algharb_balances(guardian)[0].get(guardian.id, 0.0), 2)}
 
