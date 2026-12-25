@@ -6,7 +6,7 @@ from odoo.exceptions import UserError
 from .health import ALLERGY_LEVELS, BLOOD_GROUPS, CONDITIONS
 from .school_api import _ds
 
-TEXTS = {"allergies": 300, "conditions_note": 200, "medication": 1000, "emergency_plan": 1000, "doctor_name": 120,
+TEXTS = {"allergies": 300, "conditions_note": 200, "special_needs": 1000, "medication": 1000, "emergency_plan": 1000, "doctor_name": 120,
          "insurance": 120, "vaccines_note": 200, "contact1_name": 120, "contact1_relation": 60, "contact2_name": 120,
          "contact2_relation": 60}
 PHONES = ("doctor_phone", "contact1_phone", "contact2_phone")
@@ -130,7 +130,7 @@ class AlgharbStudent(models.Model):
             year = p.class_id.year_id
             rows.append({"id": p.id, "name": p.name, "class_id": p.class_id.id or None, "class_name": p.class_id.name or "",
                          "exists": bool(r), "alerts": r._alerts() if r else [], "severe": r._severe() if r else False,
-                         "share_alerts": r.share_alerts if r else False,
+                         "share_alerts": r.share_alerts if r else False, "special_needs": bool(r and r.special_needs),
                          "confirmed": bool(r and r.confirmed_on and year and r.confirmed_on >= year.date_start),
                          "contact": (r.contact1_phone if r else "") or p.guardian_id.phone or ""})
         Year = self.env["algharb.school.year"]._current()

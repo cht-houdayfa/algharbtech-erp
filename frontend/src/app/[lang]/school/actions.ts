@@ -866,11 +866,13 @@ export async function deleteLesson(_prev: SchoolFormState, form: FormData): Prom
 export async function saveAdmissionSettings(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   if (!lang) return { error: "generic" };
-  const values = { year_id: text(form, "year_id", 9), note: text(form, "note", 2000) };
+  const values = { year_id: text(form, "year_id", 9), note: text(form, "note", 2000),
+    cndp_number: text(form, "cndp_number", 60), hosting: text(form, "hosting", 2) };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
-    await odoo(key, M, "algharb_school_admission_settings_save", { vals: { year_id: id(values.year_id) ?? false, note: values.note } }, lang);
+    await odoo(key, M, "algharb_school_admission_settings_save", { vals: { year_id: id(values.year_id) ?? false, note: values.note,
+      cndp_number: values.cndp_number, hosting: values.hosting } }, lang);
   } catch (e) {
     return { error: message(e), values };
   }

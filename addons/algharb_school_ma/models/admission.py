@@ -1,7 +1,10 @@
 import secrets
+from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+
+from ..lib.privacy import KEEP_UNDECIDED
 
 STATES = [
     ("new", "Received"), ("review", "Under Review"), ("waitlist", "Waiting List"),
@@ -43,6 +46,9 @@ class AlgharbSchoolApplication(models.Model):
                                      default="fr", required=True)
     city = fields.Char(string="City")
     message = fields.Text(string="Message from the Family")
+    consent_on = fields.Datetime(string="Agreed on", readonly=True, copy=False,
+                                 help="When the family agreed, on the online form, that the school processes these details.")
+    consent_notice = fields.Text(string="Notice Agreed to", readonly=True, copy=False)
     source = fields.Selection([("web", "Online Form"), ("office", "Office")], default="office", required=True)
 
     family_id = fields.Many2one("res.partner", string="Known Family", ondelete="set null",
@@ -67,6 +73,15 @@ class AlgharbSchoolApplication(models.Model):
         for app in self:
             if app.year_id.company_id != app.company_id or app.level_id.company_id != app.company_id:
                 raise ValidationError(self.env._("The year and the level belong to another school."))
+
+    @api.model
+    def _algharb_cron_purge(self):
+        """The health details of applications refused or withdrawn a month ago are deleted (law 09-08)."""
+        limit = fields.Date.context_today(self) - timedelta(days=KEEP_UNDECIDED)
+        old = self.sudo().search([("needs", "!=", False), ("state", "in", ("refused", "cancelled")),
+                                  ("decided_on", "<", limit)], limit=5000)
+        old.write({"needs": False})
+        return len(old)
 
     def _waitlist_position(self):
         """Rank of each application on its level's waiting list (first come, first served)."""
@@ -111,3 +126,30 @@ class ResCompany(models.Model):
         help="The school year families can apply for on the public admission form. Empty: the form is closed.")
     algharb_school_admission_note = fields.Text(
         string="Admission Form Note", help="Shown to families above the form, e.g. documents to bring.")
+    algharb_school_cndp_number = fields.Char(
+        string="CNDP Authorisation", help="Number of the CNDP's authorisation, printed on the notice to families.")
+    algharb_school_hosting_id = fields.Many2one(
+        "res.country", string="Data Hosted In", ondelete="set null",
+        help="The country of the server, told to families on the admission form when it is not Morocco.")
+
+    def _algharb_privacy_notice(self):
+        """What families are told before they send an application (law 09-08), in the language of the context: [line]."""
+        self.ensure_one()
+        _ = self.env._
+        country = self.algharb_school_hosting_id
+        contact = " · ".join(p for p in (self.phone, self.email) if p)
+        lines = [
+            _("%(school)s uses these details to study the application and, if the child is accepted, to follow their "
+              "schooling (law 09-08).", school=self.name),
+            _("They are read by the school's office. The health details go to the child's health record: teachers and "
+              "the bus crew only see a short alert, and only if you agree to it."),
+            _("If the application is refused or withdrawn, its health details are deleted after %(days)s days. The "
+              "health record is deleted one year after the child leaves the school.", days=KEEP_UNDECIDED),
+        ]
+        if country and country.code != "MA":
+            lines.append(_("The data is hosted outside Morocco (%(country)s).", country=country.name))
+        lines.append(_("You can ask to read or correct your details, or object to their use: %(contact)s.", contact=contact)
+                     if contact else _("You can ask to read or correct your details, or object to their use, at the school's office."))
+        if self.algharb_school_cndp_number:
+            lines.append(_("CNDP authorisation no. %(number)s.", number=self.algharb_school_cndp_number))
+        return lines

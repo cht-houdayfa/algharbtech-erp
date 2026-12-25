@@ -1,7 +1,10 @@
+from datetime import timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..lib.guardians import PAYERS, RELATIONS, normalize_cin
+from ..lib.privacy import KEEP_AFTER_LEAVING
 from ..lib.school import normalize_phone
 from ..lib.school_import import EMAIL
 from .school_api import LANGS
@@ -38,6 +41,27 @@ class ResPartner(models.Model):
     def _algharb_family_users(self):
         """The accounts of these families: the guardian's and the second guardian's."""
         return self.user_ids | self.sudo().algharb_member_ids.user_ids
+
+    @api.model
+    def _algharb_cron_purge_cin(self):
+        """Identity card numbers are deleted a year after a family's last child left the school, once it owes nothing
+        (law 09-08); so are those of the people who picked up a pupil who left. Issued invoices and signed contracts
+        keep the number printed on them."""
+        limit = fields.Date.context_today(self) - timedelta(days=KEEP_AFTER_LEAVING)
+        cins = ("algharb_cin", "algharb_guardian2_cin", "algharb_payer_cin")
+        families = self.sudo().with_context(active_test=False).search([
+            "|", "|", *((f, "!=", False) for f in cins), ("algharb_student_ids", "!=", False)])
+        families = families.filtered(lambda p: all(
+            s.state == "left" and s.leave_date and s.leave_date < limit for s in p.algharb_student_ids))
+        owing = self.env["account.move.line"].sudo().search([
+            ("partner_id", "in", families.ids), ("account_id.account_type", "=", "asset_receivable"),
+            ("parent_state", "=", "posted"), ("reconciled", "=", False), ("amount_residual", ">", 0)]).partner_id
+        gone = families - owing
+        gone.write(dict.fromkeys(cins, False))
+        self.env["algharb.school.exit"].sudo().search([
+            ("id_number", "!=", False), ("student_id.state", "=", "left"), ("student_id.leave_date", "<", limit),
+        ]).write({"id_number": False})
+        return len(gone)
 
     def _algharb_billed_to(self):
         """The person billed when it is not the guardian: {"name", "cin", "address", "phone", "email"}, else {}."""

@@ -50,6 +50,9 @@ export function HealthForm({ dict, locale, record, action: save, family = false 
           {check("asthma", k.asthma)}{check("diabetes", k.diabetes)}{check("epilepsy", k.epilepsy)}{check("heart", k.heart)}
         </div>
         {text("conditions_note", k.conditionsNote, { max: 200 })}
+        <Field label={k.specialNeeds} help={k.specialNeedsHelp}>
+          <textarea name="special_needs" rows={2} maxLength={1000} defaultValue={v.special_needs} dir="auto" className={inputClass} />
+        </Field>
         <Field label={k.medication} help={k.medicationHelp}>
           <textarea name="medication" rows={2} maxLength={1000} defaultValue={v.medication} dir="auto" className={inputClass} />
         </Field>

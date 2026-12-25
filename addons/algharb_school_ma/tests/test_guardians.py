@@ -1,5 +1,7 @@
 import base64
+from datetime import date, timedelta
 
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
@@ -116,3 +118,31 @@ class TestSchoolGuardians(TransactionCase):
         self.assertEqual((g["second"]["name"], g["second"]["relation"], g["second"]["phone"]), ("Mona Garde", "mother", "06 61 00 09 92"))
         new = self.S.search([("name", "=", "Adam H")]).guardian_id._algharb_guardians()
         self.assertEqual((new["relation"], new["cin"], new["second"]["name"]), ("kafil", "AB112233", ""))
+
+    def test_identity_numbers_deleted_a_year_after_the_family_left(self):
+        S = self.env["algharb.student"]
+        Partner = self.env["res.partner"]
+        cins = ("algharb_cin", "algharb_guardian2_cin", "algharb_payer_cin")
+
+        def family(name, *left, **vals):
+            partner = Partner.create({"name": name, "algharb_cin": "AB123456", "algharb_guardian2_cin": "CD123456",
+                                      "algharb_payer_cin": "EF123456", **vals})
+            for days in left:
+                pupil = S.create({"name": f"{name} {days}", "guardian_id": partner.id})
+                if days:
+                    pupil.action_leave(date.today() - timedelta(days=days))
+            return partner
+
+        gone, recent, staying = family("Gone", 400, 800), family("Recent", 400, 100), family("Staying", 400, 0)
+        owing, stranger = family("Owing", 400), family("No pupil")
+        exits = self.env["algharb.school.exit"].create([
+            {"student_id": f.algharb_student_ids.sorted("state")[:1].id, "picked_by": "Oncle", "id_number": "GH123456",
+             "reason": "family", "out_at": fields.Datetime.now()} for f in (gone, staying)])
+        self.env["account.move"].create({
+            "move_type": "out_invoice", "partner_id": owing.id, "invoice_date": date.today(),
+            "invoice_line_ids": [(0, 0, {"name": "Frais", "quantity": 1, "price_unit": 100, "tax_ids": []})]}).action_post()
+        Partner._algharb_cron_purge_cin()
+        self.assertFalse(any(gone[f] for f in cins))
+        for kept in (recent, staying, owing, stranger):
+            self.assertTrue(all(kept[f] for f in cins), kept.name)
+        self.assertEqual([bool(e.id_number) for e in exits], [False, True])

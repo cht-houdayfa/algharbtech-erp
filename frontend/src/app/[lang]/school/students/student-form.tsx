@@ -68,7 +68,7 @@ export function StudentForm({ t, locale, classes, initial, family }: {
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="transport" value="1" defaultChecked={checked("transport")} className="size-4 accent-brand-600" />{f.transport}</label>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="canteen" value="1" defaultChecked={checked("canteen")} className="size-4 accent-brand-600" />{f.canteen}</label>
             </div>
-            <div className="md:col-span-2"><Field label={f.note}><textarea name="note" rows={2} maxLength={500} defaultValue={val("note", initial?.note ?? "")} className={inputClass} /></Field></div>
+            <div className="md:col-span-2"><Field label={f.note} help={f.noteHelp}><textarea name="note" rows={2} maxLength={500} defaultValue={val("note", initial?.note ?? "")} className={inputClass} /></Field></div>
           </div>
         </Card>
         <Card>

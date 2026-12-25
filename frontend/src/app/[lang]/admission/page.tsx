@@ -36,6 +36,7 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                 levels: info.levels.map((l) => ({ id: l.id, name: l.name, full: l.full,
                   fees: t.levelFees.replace("{registration}", money(l.registration)).replace("{tuition}", money(l.tuition)) })),
                 transport: info.transport ? money(info.transport_fee) : null, canteen: info.canteen ? money(info.canteen_fee) : null,
+                privacy: info.privacy ?? [],
               }} />
             </div>
           </>

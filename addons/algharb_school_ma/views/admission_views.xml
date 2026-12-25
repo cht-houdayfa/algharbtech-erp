@@ -64,6 +64,8 @@
                     <group>
                         <field name="needs"/>
                         <field name="message"/>
+                        <field name="consent_on" invisible="not consent_on"/>
+                        <field name="consent_notice" invisible="not consent_on"/>
                         <field name="internal_note"/>
                         <field name="refusal_reason"/>
                     </group>

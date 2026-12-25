@@ -100,7 +100,8 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
             </div>
           )}
           {d.settings.can_edit
-            ? <AdmissionSettingsForm t={t} locale={locale} years={d.settings.years} yearId={d.settings.year_id} note={d.settings.note} />
+            ? <AdmissionSettingsForm t={t} locale={locale} years={d.settings.years} yearId={d.settings.year_id} note={d.settings.note}
+                cndp={d.settings.cndp_number} hosting={d.settings.hosting} countries={d.settings.countries} />
             : <p className="text-sm text-ink-500">{k.directorOnly}</p>}
         </Card>
       </div>

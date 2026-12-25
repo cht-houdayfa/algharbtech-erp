@@ -59,3 +59,20 @@ class TestHealthRecords(TransactionCase):
         Health = self.env["algharb.school.health"]
         self.assertEqual(Health._algharb_cron_purge(), 1)
         self.assertFalse(Health.search([("student_id", "=", omar.id)]))
+
+    def test_canteen_allergies_are_for_the_office(self):
+        lina = self.S.browse(self.lina["id"])
+        self.S.algharb_school_canteen_assign(lina.id, "month", "Arachides")
+        self.assertEqual(lina.allergies, "Arachides")
+        mine = self.T.browse(lina.id)
+        self.assertEqual(mine.name, "Lina H")  # the teacher's own class
+        with self.assertRaises(AccessError):
+            mine.read(["allergies"])
+        with self.assertRaises(AccessError):
+            self.T.search([("allergies", "ilike", "arachide")])
+
+    def test_special_needs(self):
+        row = self.S.algharb_school_health_save(self.lina["id"], {"special_needs": "Suivi orthophonique", "share_alerts": True})
+        self.assertEqual((row["special_needs"], row["alerts"]), ("Suivi orthophonique", []))
+        overview = self.S.algharb_school_health_overview(self.c1["id"])["pupils"]
+        self.assertEqual({p["name"]: p["special_needs"] for p in overview}, {"Lina H": True, "Omar H": False})
