@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ fee statement of an outside teacher -->
+    <record id="action_report_teacher_fees" model="ir.actions.report">
+        <field name="name">Teaching Fee Statement</field>
+        <field name="model">algharb.school.hours</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_school_hr_ma.report_teacher_fees</field>
+        <field name="report_file">algharb_school_hr_ma.report_teacher_fees</field>
+        <field name="print_report_name">'Teaching fees - %s' % object.teacher_id.name</field>
+    </record>
+
+    <template id="report_teacher_fees_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang or o.env.lang)"/>
+            <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+            <t t-set="cin" t-value="o.teacher_id.sudo().employee_id.identification_id"/>
+            <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'">
+                <h2 class="text-center mt-4 mb-4">Teaching Fee Statement</h2>
+                <table class="table table-sm table-borderless mb-3" style="width: auto;">
+                    <tr><td class="px-3"><strong>Teacher</strong></td><td><span t-out="o.teacher_id.name"/></td></tr>
+                    <tr t-if="cin"><td class="px-3"><strong>National ID Card (CIN)</strong></td><td><span dir="ltr" t-out="cin"/></td></tr>
+                    <tr><td class="px-3"><strong>Month</strong></td><td><span dir="ltr" t-out="o.month.strftime('%m/%Y')"/></td></tr>
+                </table>
+                <table class="table table-sm">
+                    <thead><tr><th>Date</th><th>Class</th><th>Subject</th><th class="text-end">Hours</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids.filtered('counted').sorted(lambda l: (l.date, l.start, l.id))" t-as="line">
+                            <td><span t-field="line.date"/></td>
+                            <td><span t-out="line.class_name"/></td>
+                            <td><span t-out="line.subject_name or line.note"/></td>
+                            <td class="text-end"><span dir="ltr" t-out="'%g' % line.hours"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row mt-3"><div class="col-7 offset-5">
+                <table class="table table-sm">
+                    <tr><td><strong>Hours</strong></td><td class="text-end"><span dir="ltr" t-out="'%g' % o.hours"/></td></tr>
+                    <tr><td><strong>Rate per Hour</strong></td><td class="text-end"><span t-out="o.rate" t-options="money"/></td></tr>
+                    <tr><td><strong>Gross Fees</strong></td><td class="text-end"><span t-out="o.amount" t-options="money"/></td></tr>
+                    <tr><td><strong>Tax Withheld</strong> (<span dir="ltr"><t t-out="'%g' % o.ir_rate"/>%</span>)</td><td class="text-end"><span t-out="o.ir_amount" t-options="money"/></td></tr>
+                    <tr><td><strong>Net to Pay</strong></td><td class="text-end"><strong><span t-out="o.net" t-options="money"/></strong></td></tr>
+                </table>
+                </div></div>
+                <div class="row mt-5">
+                    <div class="col-6 text-center"><strong>The Teacher</strong><div class="small text-muted">Signature</div></div>
+                    <div class="col-6 text-center"><strong>The Director</strong><div class="small text-muted">Stamp and Signature</div></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_teacher_fees">
+        <t t-call="web.html_container">
+            <t t-set="data_lang" t-value="lang"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="data_lang or o.env.lang"/>
+                <t t-call="algharb_school_hr_ma.report_teacher_fees_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

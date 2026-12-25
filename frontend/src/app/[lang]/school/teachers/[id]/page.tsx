@@ -12,8 +12,10 @@ import { odooConfigured } from "@/lib/odoo";
 import { getTeacher } from "@/lib/school";
 import { formatHours } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
+import { getTeacherPay } from "@/lib/teacher-pay";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../../common";
 import { AssignmentForm, RemoveAssignment, TeacherAccess, TeacherForm } from "../forms";
+import { PayForm } from "../pay-forms";
 
 type Params = Promise<{ id: string }>;
 
@@ -45,6 +47,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
   if ("denied" in res) return res.denied;
   const d = res.data;
   const x = d.teacher;
+  const pay = d.manager ? await getTeacherPay(locale, key, id) : null;
   const self = `/${locale}/school/teachers/${id}${yearId ? `?year=${yearId}` : ""}`;
   const done = str(sp.done);
   return (
@@ -123,6 +126,14 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
             <Card>
               <h2 className="mb-3 font-semibold">{k.edit}</h2>
               <TeacherForm t={t} locale={locale} teacher={x} />
+            </Card>
+          )}
+          {pay && (
+            <Card>
+              <h2 className="mb-1 font-semibold">{t.teacherPay.card}</h2>
+              <p className="mb-3 text-xs text-ink-500">{t.teacherPay.cardHelp}</p>
+              <PayForm t={t} locale={locale} teacher={id} pay={pay} />
+              {pay.mode !== "monthly" && <Link href={`/${locale}/school/teachers/hours/${id}`} className="mt-3 inline-block text-sm font-semibold text-brand-700 hover:underline">{t.teacherPay.open}</Link>}
             </Card>
           )}
         </div>

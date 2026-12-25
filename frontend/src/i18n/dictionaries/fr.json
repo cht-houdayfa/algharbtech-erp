@@ -3264,7 +3264,11 @@
       "cashReopened": "Journée rouverte.",
       "cashCancelled": "Mouvement annulé.",
       "cashStarted": "Montant enregistré.",
-      "leavingIssued": "Certificat de départ délivré."
+      "leavingIssued": "Certificat de départ délivré.",
+      "paySaved": "Enregistré.",
+      "payRate": "Taux de retenue enregistré.",
+      "payApproved": "Heures validées.",
+      "payReopened": "Relevé rouvert."
     },
     "fees": {
       "registration": "Inscription",
@@ -5205,6 +5209,55 @@
       "help": "Délivré une fois la date de départ enregistrée, même en cas d'impayé.",
       "issue": "Délivrer le certificat",
       "print": "Imprimer :"
+    },
+    "teacherPay": {
+      "title": "Heures et honoraires des enseignants",
+      "intro": "Les heures des enseignants payés à l’heure, à partir de l’emploi du temps : sans les jours fermés ni leurs absences, avec leurs remplacements. Vérifiez-les, puis validez.",
+      "card": "Rémunération",
+      "cardHelp": "Visible uniquement par le directeur.",
+      "mode": "Mode de rémunération",
+      "modes": {
+        "monthly": "Salaire mensuel",
+        "hourly": "Salarié payé à l’heure",
+        "fees": "Vacataire externe (honoraires)"
+      },
+      "rate": "Taux horaire",
+      "open": "Heures du mois",
+      "back": "Retour aux heures du mois",
+      "none": "Aucun enseignant n’est payé à l’heure. Réglez-le sur la fiche de l’enseignant.",
+      "hours": "Heures",
+      "amount": "Montant",
+      "withheld": "Retenue",
+      "net": "Net à payer",
+      "onPayslip": "Sur le bulletin",
+      "state": "État",
+      "states": {
+        "draft": "À vérifier",
+        "approved": "Validé"
+      },
+      "withholding": "Retenue à la source sur les honoraires des vacataires (%)",
+      "withholdingHelp": "Demandez le taux en vigueur à votre comptable. Il s’applique aux relevés validés désormais.",
+      "noRate": "Saisissez d’abord le taux de retenue",
+      "until": "Compté jusqu’au",
+      "approve": "Valider ces heures",
+      "reopen": "Rouvrir",
+      "print": "Imprimer le relevé d’honoraires",
+      "openPayslip": "Ouvrir le bulletin de paie",
+      "lessons": "Séances du mois",
+      "noLesson": "Aucune séance dans l’emploi du temps ce mois-ci.",
+      "kinds": {
+        "lesson": "Séance",
+        "missed": "Absent",
+        "cover": "Remplacement",
+        "extra": "Ajoutée à la main"
+      },
+      "leaveOut": "Ne pas payer",
+      "include": "Payer",
+      "remove": "Supprimer",
+      "extra": "Ajouter des heures hors emploi du temps",
+      "date": "Date",
+      "note": "Motif",
+      "add": "Ajouter"
     }
   },
   "parent": {
