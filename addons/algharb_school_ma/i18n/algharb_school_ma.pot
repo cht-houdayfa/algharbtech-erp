@@ -8294,3 +8294,96 @@ msgid ""
 "You can ask to read or correct your details, or object to their use: "
 "%(contact)s."
 msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/contract_api.py:0
+msgid ", insurance %(fee)s %(cur)s per year"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_level__insurance
+msgid ""
+"Billed once a year apart from the registration; not billed while it is zero."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_income_insurance_id
+msgid "Insurance Account"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_insurer
+msgid "Insurance Company"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_insurance_cover
+msgid "Insurance Cover"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_insurance_premium
+msgid "Insurance Premium per Pupil"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/contract.py:0
+msgid "School insurance"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/year_end_api.py:0
+msgid "School insurance – %(pupil)s (%(class)s) – %(year)s"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/income.py:0
+msgid "School services - Insurance"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/school_api.py:0
+msgid "The insurance fee"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/contract_api.py:0
+msgid "The insurance premium"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission_api.py:0
+msgid ""
+"The registration and insurance fees, %(amount)s in total, are due (invoice "
+"%(invoice)s): you can pay them at the school's office."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_vat_insurance
+msgid "VAT on Insurance"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_insurance_premium
+msgid ""
+"What the school pays the insurer for each pupil and year, as written in the "
+"insurance contract."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_insurance_steps
+msgid "What to Do after an Accident"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_fee__insurance
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__insurance
+msgid "Yearly Insurance Fee"
+msgstr ""

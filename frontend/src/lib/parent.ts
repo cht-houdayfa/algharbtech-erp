@@ -2,7 +2,7 @@ import type { ParentLive } from "./bus-types";
 import "server-only";
 import type { Locale } from "@/i18n/config";
 import { odoo } from "./odoo";
-import type { Announcement, ChequeState, FamilyPlan, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term, Distinction, GradeCell, RiskReason, Owed, PaymentSplit } from "./school";
+import type { Announcement, ChequeState, FamilyPlan, ContractContent, ContractState, DocKind, BusDay, RideChange, RideSkip, RouteChoice, CalendarEntry, HealthRecord, InsuranceInfo, CompetencyBlock, CoverState, DiaryEntry, Exam, FamilyMessage, Incident, InfirmaryVisit, PupilExit, Mention, Term, Distinction, GradeCell, RiskReason, Owed, PaymentSplit } from "./school";
 
 // The parents' area (algharb_school_portal_ma): the guardian's portal user sees only their own children.
 
@@ -113,6 +113,8 @@ export type ParentDocs = {
 export const getParentContracts = (locale: Locale, key: string) => odoo<ParentContract[]>(key, M, "algharb_parent_contracts", {}, locale);
 export const getParentContract = (locale: Locale, key: string, id: number) =>
   odoo<ParentContractDetail>(key, M, "algharb_parent_contract", { contract_id: id }, locale);
+export type ParentInsurance = InsuranceInfo & { known: boolean; currency: string; children: { id: number; child: string; year: string; fee: number }[] };
+export const getParentInsurance = (locale: Locale, key: string) => odoo<ParentInsurance>(key, M, "algharb_parent_insurance", {}, locale);
 export const getParentDocs = (locale: Locale, key: string) => odoo<ParentDocs>(key, M, "algharb_parent_docs", {}, locale);
 
 export type ParentMarks = {

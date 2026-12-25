@@ -3248,10 +3248,12 @@
       "councilReopened": "Procès-verbal rouvert.",
       "assessmentSaved": "Paramètres d'évaluation enregistrés.",
       "busTimes": "Heures des élèves enregistrées.",
-      "guardiansSaved": "Parents et facturation enregistrés."
+      "guardiansSaved": "Parents et facturation enregistrés.",
+      "insuranceSaved": "Informations d'assurance enregistrées."
     },
     "fees": {
       "registration": "Inscription",
+      "insurance": "Assurance scolaire",
       "tuition": "Scolarité",
       "transport": "Transport",
       "canteen": "Cantine"
@@ -3447,7 +3449,10 @@
       "nextLevelHelp": "Niveau où passe l'élève admis.",
       "lastLevel": "Dernier niveau",
       "passAverage": "Moyenne de passage (/20)",
-      "passAverageHelp": "Moyenne annuelle nécessaire pour passer au niveau suivant."
+      "passAverageHelp": "Moyenne annuelle nécessaire pour passer au niveau suivant.",
+      "insurance": "Assurance annuelle",
+      "insuranceHelp": "Facturée une fois par an sur une ligne à part, sans remise. Vide : non facturée.",
+      "vatInsurance": "TVA assurance"
     },
     "families": {
       "title": "Familles",
@@ -3821,7 +3826,8 @@
         "reenrolled": "Réinscriptions enregistrées.",
         "reenrolBilled": "{n} factures de réinscription validées.",
         "started": "{n} élèves placés dans leur nouvelle classe."
-      }
+      },
+      "withInsurance": "dont assurance {amount}"
     },
     "teachers": {
       "title": "Enseignants",
@@ -3955,7 +3961,7 @@
       "siblings": "Frères et sœurs :",
       "openFamily": "Ouvrir la famille",
       "acceptTitle": "Admettre l'enfant",
-      "acceptHelp": "L'élève est inscrit dans la classe choisie, l'inscription est facturée à sa famille et la famille est prévenue par e-mail.",
+      "acceptHelp": "L'élève est inscrit dans la classe choisie, ses frais annuels sont facturés à sa famille et la famille est prévenue par e-mail.",
       "decision": "Décision",
       "decidedOn": "Décidé le",
       "pupil": "Élève",
@@ -3992,7 +3998,8 @@
       "hosting": "Pays d'hébergement des données",
       "hostingHelp": "Le pays du serveur. Les familles en sont informées s'il est hors du Maroc.",
       "agreed": "Accord de la famille",
-      "agreedNone": "Saisie au secrétariat, sans accord en ligne"
+      "agreedNone": "Saisie au secrétariat, sans accord en ligne",
+      "billInsured": "Facturer l'inscription et l'assurance maintenant ({amount})"
     },
     "diary": {
       "title": "Cahier de textes",
@@ -4867,7 +4874,8 @@
       "feeCols": {
         "tuition": "Mensualité",
         "registration": "Inscription",
-        "reregistration": "Réinscription"
+        "reregistration": "Réinscription",
+        "insurance": "Assurance annuelle"
       },
       "before": "Avant",
       "reason": "Motif de la hausse",
@@ -4923,7 +4931,16 @@
       "doneOn": "Remis le {date}",
       "printCertificate": "Imprimer le certificat",
       "newRequest": "Nouvelle demande",
-      "newRequestHelp": "Pour une demande faite au secrétariat ou par téléphone."
+      "newRequestHelp": "Pour une demande faite au secrétariat ou par téléphone.",
+      "insuranceTitle": "Le contrat d'assurance vu par les familles",
+      "insuranceIntro": "La loi 59.21 demande à l'école d'informer les familles de l'assureur, des garanties, de la prime et des démarches après un accident. Ces informations s'affichent dans l'espace parents ; les textes sont saisis dans la langue de l'interface.",
+      "insurer": "Compagnie d'assurance",
+      "premium": "Prime par élève",
+      "premiumHelp": "Montant annuel inscrit au contrat d'assurance.",
+      "cover": "Garanties",
+      "coverHelp": "Ce que couvre le contrat et ses plafonds, une garantie par ligne.",
+      "accidentSteps": "Que faire après un accident",
+      "accidentStepsHelp": "Démarches de déclaration, délais et pièces à fournir."
     },
     "cheques": {
       "title": "Chèques",
@@ -5182,7 +5199,9 @@
       "sign": "Signer",
       "request": "Envoyer la demande",
       "noteHelp": "Facultatif : pour quel usage ?",
-      "toSign": "Le contrat de scolarisation de {name} pour {year} attend votre signature."
+      "toSign": "Le contrat de scolarisation de {name} pour {year} attend votre signature.",
+      "insuranceFee": "Frais d'assurance de {name} ({year})",
+      "insuranceNote": "Vous pouvez demander à l'école une copie du contrat d'assurance et souscrire une assurance complémentaire si vous le souhaitez."
     },
     "chequesTitle": "Vos chèques",
     "chequeBounced": "Revenu impayé",
@@ -5411,7 +5430,8 @@
     "another": "Inscrire un autre enfant",
     "feesTitle": "Frais de scolarité",
     "feesHelp": "Les frais sont fixés pour toute l'année scolaire et annoncés avant la rentrée.",
-    "privacyTitle": "Vos données personnelles"
+    "privacyTitle": "Vos données personnelles",
+    "levelFeesInsured": "Inscription {registration} · assurance {insurance} par an · scolarité {tuition} par mois"
   },
   "bus": {
     "title": "Bus scolaire",

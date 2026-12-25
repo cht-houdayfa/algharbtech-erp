@@ -27,7 +27,7 @@ export function YearForm({ t, locale }: { t: T; locale: Locale }) {
   );
 }
 
-type LevelInit = { id: number; name: string; cycle: string; tuition: number; registration: number; reregistration: number; next_level_id: number | null; sequence: number; active: boolean };
+type LevelInit = { id: number; name: string; cycle: string; tuition: number; registration: number; insurance?: number; reregistration: number; next_level_id: number | null; sequence: number; active: boolean };
 
 export function LevelForm({ t, locale, level, levels }: { t: T; locale: Locale; level?: LevelInit; levels: { id: number; name: string }[] }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveLevel, {});
@@ -45,6 +45,7 @@ export function LevelForm({ t, locale, level, levels }: { t: T; locale: Locale; 
       <Field label={t.setup.tuition}><input name="tuition" inputMode="decimal" dir="ltr" required defaultValue={v.tuition ?? (level ? String(level.tuition) : "")} className={inputClass} /></Field>
       <Field label={t.setup.registration}><input name="registration" inputMode="decimal" dir="ltr" defaultValue={v.registration ?? (level ? String(level.registration) : "")} className={inputClass} /></Field>
       <Field label={t.setup.reregistration} help={t.setup.reregistrationHelp}><input name="reregistration" inputMode="decimal" dir="ltr" defaultValue={v.reregistration ?? (level?.reregistration ? String(level.reregistration) : "")} className={inputClass} /></Field>
+      <Field label={t.setup.insurance} help={t.setup.insuranceHelp}><input name="insurance" inputMode="decimal" dir="ltr" defaultValue={v.insurance ?? (level?.insurance ? String(level.insurance) : "")} className={inputClass} /></Field>
       <Field label={t.setup.nextLevel} help={t.setup.nextLevelHelp}>
         <select name="next_level_id" defaultValue={v.next_level_id ?? String(level?.next_level_id ?? "")} className={inputClass}>
           <option value="">{t.setup.lastLevel}</option>
@@ -110,12 +111,12 @@ export function ClassForm({ t, locale, yearId, levels, cls, teachers = [], rooms
   );
 }
 
-type Settings = { transport_fee: number; canteen_fee: number; sibling_discount: number; pass_average: number; vat_tuition: string; vat_transport: string; vat_canteen: string };
+type Settings = { transport_fee: number; canteen_fee: number; sibling_discount: number; pass_average: number; vat_tuition: string; vat_transport: string; vat_canteen: string; vat_insurance: string };
 
 export function SettingsForm({ t, locale, settings }: { t: T; locale: Locale; settings: Settings }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveSettings, {});
   const v = state.values ?? {};
-  const vat = (name: "vat_tuition" | "vat_transport" | "vat_canteen", label: string, help?: string) => (
+  const vat = (name: "vat_tuition" | "vat_transport" | "vat_canteen" | "vat_insurance", label: string, help?: string) => (
     <Field label={label} help={help}>
       <select name={name} defaultValue={v[name] ?? settings[name]} className={inputClass}>
         {VATS.map((r) => <option key={r} value={r}>{r === "0" ? t.setup.exempt : `${r} %`}</option>)}
@@ -133,6 +134,7 @@ export function SettingsForm({ t, locale, settings }: { t: T; locale: Locale; se
         {vat("vat_tuition", t.setup.vatTuition, t.setup.vatTuitionHelp)}
         {vat("vat_transport", t.setup.vatTransport, t.setup.vatCheck)}
         {vat("vat_canteen", t.setup.vatCanteen, t.setup.vatCheck)}
+        {vat("vat_insurance", t.setup.vatInsurance, t.setup.vatCheck)}
       </div>
       <ErrorNote t={t} error={state.error} />
       <Button className="w-fit" disabled={pending}>{t.setup.save}</Button>

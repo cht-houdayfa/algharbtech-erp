@@ -113,3 +113,10 @@ class AlgharbStudent(models.Model):
         fees = level._algharb_fees(year)
         returning = self.enrolment_ids.filtered(lambda e: e.year_id.date_start < year.date_start)
         return fees["reregistration"] if returning and fees["reregistration"] else fees["registration"]
+
+    def _algharb_yearly_fees(self, year, level=None):
+        """[(kind, amount)] the pupil owes once for `year`: registration (or re-enrolment) and insurance."""
+        self.ensure_one()
+        insurance = (level or self.level_id)._algharb_fees(year)["insurance"]
+        fees = [("registration", self._algharb_registration_fee(year, level)), ("insurance", insurance)]
+        return [(kind, amount) for kind, amount in fees if amount]

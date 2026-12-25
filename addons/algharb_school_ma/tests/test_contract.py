@@ -45,6 +45,19 @@ class TestSchoolContracts(TransactionCase):
         public = self.env["algharb.school.application"]._algharb_public_fees(self.env.company)
         self.assertEqual([y["year"] for y in public], ["K-year", "K-next"])
 
+    def test_clauses_kept_in_each_language(self):
+        for code in ("en_US", "fr_FR", "ar_001"):
+            self.env["res.lang"]._activate_lang(code)
+        S, year = self.S, self.year["id"]
+        text = lambda lang: S.with_context(lang=lang).algharb_school_contract_template(year)["text"]  # noqa: E731
+        self.assertIn("موضوع العقد", text("ar_001"))
+        self.assertIn("Objet", text("fr_FR"))
+        self.assertIn("Purpose", text("en_US"))
+        S.with_context(lang="fr_FR").algharb_school_contract_template_save(year, "## Article ajouté\n\n" + text("fr_FR"))
+        self.assertIn("Article ajouté", text("fr_FR"))
+        self.assertIn("موضوع العقد", text("ar_001"))
+        self.assertNotIn("Article ajouté", text("ar_001") + text("en_US"))
+
     def test_contract_issue_and_signature(self):
         S = self.S
         data = S.algharb_school_contracts(self.year["id"])

@@ -2,10 +2,10 @@
 
 An invoice keeps one balance in accounting; these helpers spread what was paid on it over its lines (one line
 per pupil and fee). A payment the office split by hand settles the lines it named first; anything else is
-spread in a fixed order: registration, then tuition, then the other services, oldest line first.
+spread in a fixed order: registration, insurance, then tuition, then the other services, oldest line first.
 """
 
-KIND_ORDER = {"registration": 0, "tuition": 1, "transport": 2, "canteen": 3}
+KIND_ORDER = {"registration": 0, "insurance": 1, "tuition": 2, "transport": 3, "canteen": 4}
 
 
 def cents(value):

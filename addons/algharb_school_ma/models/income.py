@@ -6,6 +6,7 @@ INCOME_CODES = {
     "registration": "712432",
     "transport": "712433",
     "canteen": "712434",
+    "insurance": "712435",
     "other": "712430",
 }
 
@@ -21,6 +22,11 @@ class ResCompany(models.Model):
         "account.account", string="Transport Revenue Account", domain=[("account_type", "=", "income")])
     algharb_school_income_canteen_id = fields.Many2one(
         "account.account", string="Canteen Revenue Account", domain=[("account_type", "=", "income")])
+    # The accountant may prefer a third-party account (premiums collected for the insurer) to a revenue one.
+    algharb_school_income_insurance_id = fields.Many2one(
+        "account.account", string="Insurance Account",
+        domain=[("account_type", "in", ("income", "income_other", "liability_current"))],
+        help="To be confirmed by your chartered accountant.")
     algharb_school_income_other_id = fields.Many2one(
         "account.account", string="Other School Revenue Account", domain=[("account_type", "=", "income")])
 
@@ -31,6 +37,7 @@ class ResCompany(models.Model):
             "registration": env._("School services - Registration"),
             "transport": env._("School services - Transport"),
             "canteen": env._("School services - Canteen"),
+            "insurance": env._("School services - Insurance"),
             "other": env._("Services Provided"),
         }
 

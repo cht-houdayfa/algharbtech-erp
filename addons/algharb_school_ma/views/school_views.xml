@@ -29,6 +29,7 @@
                 <field name="tuition"/>
                 <field name="registration"/>
                 <field name="reregistration"/>
+                <field name="insurance"/>
                 <field name="next_level_id"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="active" widget="boolean_toggle"/>
@@ -199,10 +200,18 @@
                             <field name="algharb_school_vat_tuition"/>
                             <field name="algharb_school_vat_transport"/>
                             <field name="algharb_school_vat_canteen"/>
+                            <field name="algharb_school_vat_insurance"/>
+                        </group>
+                        <group string="School Insurance">
+                            <field name="algharb_school_insurer"/>
+                            <field name="algharb_school_insurance_premium"/>
+                            <field name="algharb_school_insurance_cover"/>
+                            <field name="algharb_school_insurance_steps"/>
                         </group>
                         <group string="Revenue Accounts">
                             <field name="algharb_school_income_tuition_id"/>
                             <field name="algharb_school_income_registration_id"/>
+                            <field name="algharb_school_income_insurance_id"/>
                             <field name="algharb_school_income_transport_id"/>
                             <field name="algharb_school_income_canteen_id"/>
                             <field name="algharb_school_income_other_id"/>

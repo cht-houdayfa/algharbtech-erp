@@ -3248,10 +3248,12 @@
       "councilReopened": "Minutes reopened.",
       "assessmentSaved": "Assessment settings saved.",
       "busTimes": "Pupils' times saved.",
-      "guardiansSaved": "Guardians and billing saved."
+      "guardiansSaved": "Guardians and billing saved.",
+      "insuranceSaved": "Insurance information saved."
     },
     "fees": {
       "registration": "Registration",
+      "insurance": "School insurance",
       "tuition": "Tuition",
       "transport": "Transport",
       "canteen": "Canteen"
@@ -3447,7 +3449,10 @@
       "nextLevelHelp": "Where a promoted pupil moves up to.",
       "lastLevel": "Last level",
       "passAverage": "Pass average (/20)",
-      "passAverageHelp": "Yearly average needed to move up a level."
+      "passAverageHelp": "Yearly average needed to move up a level.",
+      "insurance": "Yearly insurance",
+      "insuranceHelp": "Billed once a year on its own line, without discount. Empty: not billed.",
+      "vatInsurance": "VAT on insurance"
     },
     "families": {
       "title": "Families",
@@ -3821,7 +3826,8 @@
         "reenrolled": "Re-enrolments saved.",
         "reenrolBilled": "{n} re-enrolment invoices posted.",
         "started": "{n} pupils seated in their new class."
-      }
+      },
+      "withInsurance": "insurance included: {amount}"
     },
     "teachers": {
       "title": "Teachers",
@@ -3955,7 +3961,7 @@
       "siblings": "Siblings:",
       "openFamily": "Open the family",
       "acceptTitle": "Accept the child",
-      "acceptHelp": "The pupil is enrolled in the chosen class, the registration is billed to the family and the family is told by email.",
+      "acceptHelp": "The pupil is enrolled in the chosen class, the yearly fees are billed to the family and the family is told by email.",
       "decision": "Decision",
       "decidedOn": "Decided on",
       "pupil": "Pupil",
@@ -3992,7 +3998,8 @@
       "hosting": "Country where the data is hosted",
       "hostingHelp": "The server's country. Families are told when it is outside Morocco.",
       "agreed": "Family's agreement",
-      "agreedNone": "Typed in by the office, no online agreement"
+      "agreedNone": "Typed in by the office, no online agreement",
+      "billInsured": "Bill the registration and insurance now ({amount})"
     },
     "diary": {
       "title": "Class diary",
@@ -4867,7 +4874,8 @@
       "feeCols": {
         "tuition": "Monthly tuition",
         "registration": "Registration",
-        "reregistration": "Re-enrolment"
+        "reregistration": "Re-enrolment",
+        "insurance": "Yearly insurance"
       },
       "before": "Before",
       "reason": "Reason for the increase",
@@ -4923,7 +4931,16 @@
       "doneOn": "Handed over on {date}",
       "printCertificate": "Print the certificate",
       "newRequest": "New request",
-      "newRequestHelp": "For a request made at the office or by phone."
+      "newRequestHelp": "For a request made at the office or by phone.",
+      "insuranceTitle": "The insurance contract as families see it",
+      "insuranceIntro": "Law 59.21 asks the school to tell families the insurer, the cover, the premium and what to do after an accident. This is shown in the parents' area; the texts are written in the interface language.",
+      "insurer": "Insurance company",
+      "premium": "Premium per pupil",
+      "premiumHelp": "Yearly amount written in the insurance contract.",
+      "cover": "Cover",
+      "coverHelp": "What the contract covers and its limits, one per line.",
+      "accidentSteps": "What to do after an accident",
+      "accidentStepsHelp": "How to report the accident, by when and with which documents."
     },
     "cheques": {
       "title": "Cheques",
@@ -5182,7 +5199,9 @@
       "sign": "Sign",
       "request": "Send the request",
       "noteHelp": "Optional: what is it for?",
-      "toSign": "The schooling contract of {name} for {year} is waiting for your signature."
+      "toSign": "The schooling contract of {name} for {year} is waiting for your signature.",
+      "insuranceFee": "Insurance fee of {name} ({year})",
+      "insuranceNote": "You can ask the school for a copy of the insurance contract, and take out additional insurance if you wish."
     },
     "chequesTitle": "Your cheques",
     "chequeBounced": "Returned unpaid",
@@ -5411,7 +5430,8 @@
     "another": "Apply for another child",
     "feesTitle": "School fees",
     "feesHelp": "Fees are fixed for the whole school year and announced before it starts.",
-    "privacyTitle": "Your personal data"
+    "privacyTitle": "Your personal data",
+    "levelFeesInsured": "Registration {registration} · insurance {insurance} a year · tuition {tuition} a month"
   },
   "bus": {
     "title": "School bus",

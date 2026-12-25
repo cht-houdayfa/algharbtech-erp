@@ -22,6 +22,9 @@ class ResCompany(models.Model):
     algharb_school_vat_canteen = fields.Selection(
         VAT_CHOICES, string="VAT on Canteen", default="0", help="To be confirmed by your chartered accountant.",
     )
+    algharb_school_vat_insurance = fields.Selection(
+        VAT_CHOICES, string="VAT on Insurance", default="0", help="To be confirmed by your chartered accountant.",
+    )
     algharb_school_obs_enabled = fields.Boolean(
         string="Observations During Lessons", default=True,
         help="Teachers note quick observations during lessons; families get a weekly summary.")
@@ -31,3 +34,16 @@ class ResCompany(models.Model):
     algharb_school_insurance_note = fields.Char(
         string="School Insurance", translate=True,
         help="Shown on the school-family contract, e.g. insurer and what the registration fee includes.")
+    # What families must be told of the insurance contract (law 59.21, article 39), shown in the parents' area.
+    algharb_school_insurer = fields.Char(string="Insurance Company")
+    algharb_school_insurance_premium = fields.Monetary(
+        string="Insurance Premium per Pupil", currency_field="currency_id",
+        help="What the school pays the insurer for each pupil and year, as written in the insurance contract.")
+    algharb_school_insurance_cover = fields.Text(string="Insurance Cover", translate=True)
+    algharb_school_insurance_steps = fields.Text(string="What to Do after an Accident", translate=True)
+
+    def _algharb_insurance_info(self):
+        """What families are told of the school insurance, in the language of the environment."""
+        self.ensure_one()
+        return {"insurer": self.algharb_school_insurer or "", "premium": self.algharb_school_insurance_premium,
+                "cover": self.algharb_school_insurance_cover or "", "steps": self.algharb_school_insurance_steps or ""}

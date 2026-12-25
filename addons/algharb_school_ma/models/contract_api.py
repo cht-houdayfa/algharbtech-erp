@@ -136,6 +136,7 @@ class AlgharbStudent(models.Model):
         return {"year": {"id": year.id, "name": year.name}, "years": self._algharb_years_list(),
                 "text": html_to_text(template.with_context(lang=self.env.lang).clauses),
                 "lang": (self.env.lang or "")[:2], "insurance": company.algharb_school_insurance_note or "",
+                "insurance_info": company._algharb_insurance_info(), "currency": company.currency_id.name,
                 "manager": self.env.user.has_group("algharb_school_ma.group_school_manager")}
 
     @api.model
@@ -156,6 +157,19 @@ class AlgharbStudent(models.Model):
             self.env.company.sudo().with_context(lang=self.env.lang).algharb_school_insurance_note = \
                 str(insurance or "").strip()[:300] or False
         return self.algharb_school_contract_template(year.id)
+
+    @api.model
+    def algharb_school_insurance_save(self, vals):
+        """What the parents' area says of the insurance contract: insurer, premium, cover and the steps after an
+        accident (the two texts in the user's language)."""
+        self._algharb_check(manager=True)
+        text = lambda key, size: str(vals.get(key) or "").strip()[:size] or False  # noqa: E731
+        company = self.env.company.sudo().with_context(lang=self.env.lang)
+        company.write({
+            "algharb_school_insurer": text("insurer", 120),
+            "algharb_school_insurance_premium": _num(self.env, vals.get("premium") or 0, self.env._("The insurance premium")),
+            "algharb_school_insurance_cover": text("cover", 3000), "algharb_school_insurance_steps": text("steps", 3000)})
+        return company._algharb_insurance_info()
 
     # ------------------------------------------------------------------ fees
     @api.model
@@ -183,8 +197,8 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def algharb_school_fees_save(self, year_id, lines):
-        """lines: [{level_id, tuition, registration, reregistration, reason}]. A rise needs its reason, and is
-        refused once the year has started."""
+        """lines: [{level_id, tuition, registration, reregistration, insurance, reason}]; a fee left out keeps its
+        amount. A rise needs its reason, and is refused once the year has started."""
         self._algharb_check(manager=True)
         year = self._algharb_contract_year(year_id)
         previous = self.env["algharb.school.year"].search([("company_id", "=", year.company_id.id),
@@ -192,7 +206,8 @@ class AlgharbStudent(models.Model):
         Fee = self.env["algharb.school.fee"].sudo()
         for line in lines or []:
             level = self._algharb_get("algharb.school.level", line.get("level_id"))
-            vals = {f: _num(self.env, line.get(f) or 0, level.name) for f in FEE_FIELDS}
+            current = level._algharb_fees(year)
+            vals = {f: _num(self.env, line.get(f) or 0, level.name) if f in line else current[f] for f in FEE_FIELDS}
             reason = str(line.get("reason") or "").strip()[:300]
             before = level._algharb_fees(previous) if previous else None
             if before and any(vals[f] > before[f] for f in FEE_FIELDS) and not reason:
@@ -202,7 +217,6 @@ class AlgharbStudent(models.Model):
             if grid:
                 grid.write({**vals, "reason": reason or False})
             else:
-                current = level._algharb_fees(year)
                 if year.date_start <= fields.Date.context_today(self) and any(vals[f] > current[f] for f in FEE_FIELDS):
                     raise UserError(self.env._(
                         "The fees of %(year)s cannot rise: the school year has started (standard school-family "
@@ -230,6 +244,8 @@ class AlgharbStudent(models.Model):
                               level=row["name"], tuition=f"{row['tuition']:,.2f}", reg=f"{row['registration']:,.2f}", cur=cur)
             if row["reregistration"]:
                 line += self.env._(", re-enrolment %(fee)s %(cur)s", fee=f"{row['reregistration']:,.2f}", cur=cur)
+            if row["insurance"]:
+                line += self.env._(", insurance %(fee)s %(cur)s per year", fee=f"{row['insurance']:,.2f}", cur=cur)
             if row["reason"]:
                 line += f" ({row['reason']})"
             lines.append(line)

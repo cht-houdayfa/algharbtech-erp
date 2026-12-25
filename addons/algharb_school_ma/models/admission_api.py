@@ -7,7 +7,7 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from ..lib.school import age_on, month_start, normalize_massar, normalize_phone
+from ..lib.school import age_on, normalize_massar, normalize_phone
 from .admission import OPEN_STATES
 from .school_api import LANGS, _date, _ds
 
@@ -173,9 +173,14 @@ class AlgharbSchoolApplication(models.Model):
                            "%(year)s.", child=child, year=app.year_id.name,
                            **{"class": app.student_id.class_id.name or level})]
             if app.invoice_id:
-                lines.append(env._("The registration fee of %(amount)s is due (invoice %(invoice)s): you can pay it "
-                                   "at the school's office.", amount=app.invoice_id.currency_id.format(
-                                       app.invoice_id.amount_total), invoice=app.invoice_id.name))
+                amount = app.invoice_id.currency_id.format(app.invoice_id.amount_total)
+                if len(app.invoice_id.invoice_line_ids) > 1:
+                    lines.append(env._("The registration and insurance fees, %(amount)s in total, are due (invoice "
+                                       "%(invoice)s): you can pay them at the school's office.", amount=amount,
+                                       invoice=app.invoice_id.name))
+                else:
+                    lines.append(env._("The registration fee of %(amount)s is due (invoice %(invoice)s): you can pay it "
+                                       "at the school's office.", amount=amount, invoice=app.invoice_id.name))
         else:
             subject = env._("%(school)s: application %(ref)s", school=company.name, ref=app.name)
             lines = [env._("We are sorry: we cannot accept the application of %(child)s for %(level)s this year.",
@@ -346,8 +351,9 @@ class AlgharbStudent(models.Model):
             children = self.search([("guardian_id", "=", match.id), ("company_id", "=", app.company_id.id)])
             family = {"id": match.id, "name": match.name, "phone": match.phone or "", "email": match.email or "",
                       "children": [{"id": c.id, "name": c.name, "class_name": c.class_id.name or ""} for c in children]}
+        fees = app.level_id._algharb_fees(app.year_id)
         return {"application": app._algharb_row(), "classes": classes, "family": family,
-                "registration": app.level_id._algharb_fees(app.year_id)["registration"], "currency": app.company_id.currency_id.name,
+                "registration": fees["registration"], "insurance": fees["insurance"], "currency": app.company_id.currency_id.name,
                 "levels": [self._algharb_level_row(lv) for lv in self.env["algharb.school.level"].search(
                     [("company_id", "=", app.company_id.id)])]}
 
@@ -413,7 +419,7 @@ class AlgharbStudent(models.Model):
     @api.model
     def algharb_school_admission_accept(self, application_id, class_id, family="auto", bill=True, invoice_date=None):
         """Enrols the child in a class of the application's year and level: the pupil joins the family found by
-        phone or email (or a new family is created, family="new"), and the registration fee is billed at once."""
+        phone or email (or a new family is created, family="new"), and the yearly fees are billed at once."""
         self._algharb_check()
         app = self._algharb_get("algharb.school.application", application_id)
         if app.state not in OPEN_STATES:
@@ -461,41 +467,14 @@ class AlgharbStudent(models.Model):
         return {"application": app._algharb_row(), "student_id": student.id}
 
     def _algharb_bill_registration(self, year, invoice_date=None):
-        """Bills the new pupil's registration fee of the year now (posted invoice to the family); the monthly
-        billing then leaves it out."""
+        """Bills the new pupil's registration and insurance fees of the year now (posted invoice to the family); the
+        monthly billing then leaves them out."""
         self.ensure_one()
-        fee = self._algharb_registration_fee(year)
-        if not fee:
+        items = [(self, self.class_id, kind, amount) for kind, amount in self._algharb_yearly_fees(year)]
+        if not items:
             return self.env["account.move"]
-        company = self.env.company
-        vat = company.algharb_school_vat_tuition
-        taxes = company.algharb_ma_sale_taxes()
-        if vat != "0" and not taxes.get(vat):
-            raise UserError(self.env._("No active sale VAT at %s%%.", vat))
         inv_date = _date(self.env, invoice_date, self.env._("The invoice date")) or fields.Date.context_today(self)
-        guardian = self.guardian_id
-        Move = self.env["account.move"].with_context(lang=guardian.lang or self.env.lang)
-        menv = Move.env
-        move = Move.create({
-            "move_type": "out_invoice", "partner_id": guardian.id, "company_id": company.id,
-            "invoice_date": inv_date, "invoice_date_due": inv_date,
-            "invoice_origin": menv._("Registration %(year)s", year=year.name),
-            "narration": menv._("Fees exempt from VAT (article 91 of the General Tax Code).") if vat == "0" else False,
-            "invoice_line_ids": [(0, 0, {
-                "name": menv._("Registration – %(pupil)s (%(class)s) – %(year)s", pupil=self.name,
-                               **{"class": self.class_id.name}, year=year.name),
-                "quantity": 1, "price_unit": fee, **company._algharb_income_vals("registration"),
-                "tax_ids": [(6, 0, [taxes[vat]])] if vat != "0" else [(5, 0, 0)],
-            })],
-        })
-        aml = move.invoice_line_ids.filtered(lambda l: l.display_type == "product")[:1]
-        self.env["algharb.school.charge"].create({
-            "student_id": self.id, "guardian_id": guardian.id, "company_id": company.id, "year_id": year.id,
-            "month": month_start(year.date_start), "kind": "registration", "amount": fee, "discount": 0.0,
-            "move_id": move.id, "move_line_id": aml.id,
-        })
-        move.action_post()
-        return move
+        return self._algharb_bill_yearly(self.guardian_id, year, items, inv_date)
 
     @api.model
     def algharb_school_admission_settings_save(self, vals):

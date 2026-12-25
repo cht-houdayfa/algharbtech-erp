@@ -21,7 +21,7 @@ Une facture est émise chaque mois au nom du responsable de l'élève, payable a
 Les frais ne peuvent pas augmenter pendant l'année scolaire. Toute augmentation est décidée en fin d'année, justifiée par une amélioration pédagogique ou des équipements, et communiquée aux familles avant la réinscription.
 
 ## 5. Assurance scolaire
-L'élève est assuré pour l'année. Une copie du contrat d'assurance et de ses garanties est remise à la famille sur demande.
+L'élève est assuré pour l'année. L'école communique à la famille l'assureur, les garanties, le montant de la prime et les démarches à suivre après un accident, et lui remet une copie du contrat d'assurance sur demande. La famille peut souscrire une assurance complémentaire.
 
 ## 6. Documents de l'élève
 L'école délivre les documents de l'élève (certificat de scolarité, certificat de départ, bulletins) dans un délai de 72 heures après la demande, même en cas de retard de paiement : ils ne peuvent pas être retenus pour une raison financière.
@@ -56,7 +56,7 @@ Tout désaccord est d'abord réglé par le dialogue avec la direction. À défau
 لا يمكن الزيادة في الرسوم خلال السنة الدراسية. وكل زيادة تُقرَّر في نهاية السنة، مبررة بتحسين تربوي أو في التجهيزات، وتُبلَّغ للأسر قبل إعادة التسجيل.
 
 ## 5. التأمين المدرسي
-التلميذ(ة) مؤمَّن(ة) طيلة السنة. وتُسلَّم للأسرة عند الطلب نسخة من عقد التأمين وضماناته.
+التلميذ(ة) مؤمَّن(ة) طيلة السنة. وتُخبر المؤسسة الأسرة بشركة التأمين والضمانات ومبلغ القسط والخطوات الواجب اتباعها بعد وقوع حادث، وتسلّمها عند الطلب نسخة من عقد التأمين. ويمكن للأسرة اكتتاب تأمين تكميلي.
 
 ## 6. وثائق التلميذ
 تسلّم المؤسسة وثائق التلميذ(ة) (شهادة التمدرس، شهادة المغادرة، بيانات النتائج) داخل أجل 72 ساعة من الطلب، ولو في حالة التأخر في الأداء: ولا يجوز حجزها لسبب مالي.
@@ -91,7 +91,7 @@ An invoice is issued every month to the pupil's guardian, payable by the 10th of
 Fees cannot rise during the school year. Any increase is decided at the end of the year, justified by educational or equipment improvements, and announced to families before re-enrolment.
 
 ## 5. School insurance
-The pupil is insured for the year. A copy of the insurance contract and its cover is given to the family on request.
+The pupil is insured for the year. The school tells the family the insurer, the cover, the premium and the steps to follow after an accident, and gives a copy of the insurance contract on request. The family may take out additional insurance.
 
 ## 6. The pupil's documents
 The school issues the pupil's documents (school certificate, leaving certificate, report cards) within 72 hours of the request, even when payments are late: they cannot be withheld for a financial reason.
@@ -150,3 +150,18 @@ def html_to_text(value):
 
 def fill(text, school, year):
     return (text or "").replace("{school}", school or "").replace("{year}", year or "")
+
+
+def text_lang(text):
+    """The language the clauses are written in: ar, fr or en."""
+    words = re.sub(r"<[^>]+>", " ", text or "").lower()
+    if len(re.findall("[\u0600-\u06ff]", words)) > len(re.findall("[a-z]", words)):
+        return "ar"
+    count = lambda some: len(re.findall(rf"\b(?:{some})\b", words))  # noqa: E731
+    return "en" if count("the|of|and|is") > count("le|la|les|de|et|est") else "fr"
+
+
+def wrong_language(values):
+    """The languages (codes) of {code: clauses} that hold a copy of another language's text."""
+    return sorted(code for code, text in values.items() if text and text_lang(text) != lang_key(code)
+                  and any(other == text and text_lang(other) == lang_key(c) for c, other in values.items() if c != code))

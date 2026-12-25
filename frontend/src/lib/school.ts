@@ -7,13 +7,13 @@ import { odoo } from "./odoo";
 // Private schools, served by the algharb_school_ma addon. No demo data: it needs Odoo.
 
 export type Year = { id: number; name: string; date_start: string; date_end: string; state?: "open" | "closed" };
-export type Level = { id: number; name: string; cycle: "preschool" | "primary" | "middle" | "high"; sequence: number; tuition: number; registration: number; active: boolean;
+export type Level = { id: number; name: string; cycle: "preschool" | "primary" | "middle" | "high"; sequence: number; tuition: number; registration: number; insurance: number; active: boolean;
   next_level_id: number | null; next_level_name: string; reregistration: number };
 export type SchoolClass = { id: number; name: string; year_id: number; year_name: string; level_id: number; level_name: string; capacity: number; teacher: string; students: number;
   main_teacher_id?: number | null; room_id?: number | null; room_name?: string };
 export type VatChoice = "0" | "10" | "20";
 export type SchoolSettings = {
-  transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: VatChoice; vat_transport: VatChoice; vat_canteen: VatChoice; pass_average: number;
+  transport_fee: number; canteen_fee: number; sibling_discount: number; vat_tuition: VatChoice; vat_transport: VatChoice; vat_canteen: VatChoice; vat_insurance: VatChoice; pass_average: number;
   // With the parents' portal (algharb_school_portal_ma): the school's CMI merchant account (the store key is never sent).
   cmi_client_id?: string; cmi_key_set?: boolean; cmi_live?: boolean;
 };
@@ -51,7 +51,7 @@ export type StudentDetail = Student & {
   history: { year_name: string; class_name: string; level_name: string; average: number | null; rank: number | null; size: number; decision: Decision; decision_label: string; next_class_name: string }[];
 };
 
-export type FeeKind = "registration" | "tuition" | "transport" | "canteen";
+export type FeeKind = "registration" | "insurance" | "tuition" | "transport" | "canteen";
 export type BillingLine = { student: string; class_name: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number; vat: VatChoice; meals?: number; month?: string };
 export type BilledInvoice = { id: number; name: string; partner_id: number; partner: string; total: number; residual: number; payment_state: string; date: string };
 export type Billing = {
@@ -186,7 +186,7 @@ export type YearEnd = {
 export type ReenrolLine = {
   id: number; name: string; class_name: string; decision: Decision; decision_label: string; average: number | null;
   level_id: number | null; level_name: string; class_id: number | null; proposed_class_id: number | null; moved: boolean;
-  student_state: "enrolled" | "left"; classes: { id: number; name: string; free: number | null }[]; fee: number; billed: boolean;
+  student_state: "enrolled" | "left"; classes: { id: number; name: string; free: number | null }[]; fee: number; insurance: number; billed: boolean;
 };
 export type Reenrolment = {
   year: Year; closed: boolean; next_years: Year[]; to_year: Year | null; manager: boolean; currency: string;
@@ -505,8 +505,11 @@ export type SchoolContracts = {
   counts: { pupils: number; signed: number; sent: number; missing: number };
   pupils: { student_id: number; name: string; class_name: string; guardian: string; guardian_portal: boolean; contract: ContractRow | null }[];
 };
-export type ContractTemplate = { year: Named; years: Named[]; text: string; lang: string; insurance: string; manager: boolean };
-export type FeeValues = { tuition: number; registration: number; reregistration: number };
+export type ContractTemplate = { year: Named; years: Named[]; text: string; lang: string; insurance: string; manager: boolean;
+  insurance_info: InsuranceInfo; currency: string };
+/** What families are told of the school's insurance contract. */
+export type InsuranceInfo = { insurer: string; premium: number; cover: string; steps: string };
+export type FeeValues = { tuition: number; registration: number; reregistration: number; insurance: number };
 export type SchoolFees = {
   year: Named & { started: boolean }; years: Named[]; previous: string | null; published_on: string | null; currency: string; manager: boolean;
   levels: (FeeValues & { level_id: number; name: string; previous: FeeValues | null; own: boolean; reason: string })[];

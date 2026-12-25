@@ -4,7 +4,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..lib.instalments import FREQUENCIES, cheque_series
-from .charge import month_end
+from .charge import YEARLY_KINDS, month_end
 from .school_api import _date, _ds, _num
 
 CHEQUE_FILTERS = ("portfolio", "due", "deposited", "bounced", "all")
@@ -42,7 +42,7 @@ class AlgharbStudent(models.Model):
         rows = []
         for months in Plan._algharb_periods(year, frequency):
             first, last = months[0], months[-1]
-            moves = charges.filtered(lambda c, f=first, l=last: f <= c.month <= l and c.kind != "registration").move_id
+            moves = charges.filtered(lambda c, f=first, l=last: f <= c.month <= l and c.kind not in YEARLY_KINDS).move_id
             due = max(first.replace(day=10), year.date_start)
             rows.append({
                 "start": _ds(first), "end": _ds(month_end(last)), "due": _ds(due),

@@ -4,10 +4,11 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import html_sanitize
 
 from ..lib.contract_text import DEFAULT_CLAUSES, fill, lang_key, text_to_html
 
-FEE_FIELDS = ("tuition", "registration", "reregistration")
+FEE_FIELDS = ("tuition", "registration", "reregistration", "insurance")
 CONTRACT_STATES = [("sent", "To Sign"), ("signed", "Signed"), ("cancelled", "Cancelled")]
 SIGN_METHODS = [("portal", "Online"), ("paper", "On Paper")]
 DOC_KINDS = [("certificate", "School Certificate"), ("leaving", "Leaving Certificate"),
@@ -31,12 +32,13 @@ class AlgharbSchoolFee(models.Model):
     tuition = fields.Monetary(string="Monthly Tuition", required=True)
     registration = fields.Monetary(string="Yearly Registration Fee")
     reregistration = fields.Monetary(string="Re-enrolment Fee")
+    insurance = fields.Monetary(string="Yearly Insurance Fee")
     reason = fields.Char(string="Reason for the Change")
     published_on = fields.Date(string="Announced On", readonly=True)
 
     _year_level_uniq = models.Constraint("UNIQUE(year_id, level_id)", "A level has one fee grid per school year.")
 
-    @api.constrains("tuition", "registration", "reregistration")
+    @api.constrains("tuition", "registration", "reregistration", "insurance")
     def _check_fees(self):
         if any(fee[f] < 0 for fee in self for f in FEE_FIELDS):
             raise ValidationError(self.env._("Fees cannot be negative."))
@@ -59,7 +61,7 @@ class AlgharbSchoolLevel(models.Model):
     _inherit = "algharb.school.level"
 
     def _algharb_fees(self, year):
-        """{tuition, registration, reregistration} of the level for `year`: its grid, else the level's fees."""
+        """{tuition, registration, reregistration, insurance} of the level for `year`: its grid, else the level's fees."""
         self.ensure_one()
         grid = self.env["algharb.school.fee"].search([("year_id", "=", year.id), ("level_id", "=", self.id)], limit=1) \
             if year else False
@@ -89,7 +91,9 @@ class AlgharbSchoolContractTemplate(models.Model):
 
     year_id = fields.Many2one("algharb.school.year", string="School Year", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="year_id.company_id", store=True, index=True)
-    clauses = fields.Html(string="Clauses", translate=True, sanitize=True)
+    # Text, not Html: Odoo translates an Html field term by term, so saving one language replaced the others. The
+    # value is built from escaped plain text, and sanitised again on each contract.
+    clauses = fields.Text(string="Clauses", translate=True)
 
     _year_uniq = models.Constraint("UNIQUE(year_id)", "A school year has one contract template.")
 
@@ -219,6 +223,9 @@ class AlgharbStudent(models.Model):
         if registration:
             lines.append({"kind": "registration", "label": env._("Re-enrolment fee") if returning else env._("Registration fee"),
                           "amount": registration, "period": env._("once a year")})
+        if fees["insurance"]:
+            lines.append({"kind": "insurance", "label": env._("School insurance"), "amount": fees["insurance"],
+                          "period": env._("once a year")})
         if fees["tuition"]:
             lines.append({"kind": "tuition", "label": env._("Tuition"), "amount": fees["tuition"],
                           "period": env._("per month, %s months", months)})
@@ -270,7 +277,8 @@ class AlgharbStudent(models.Model):
         lang = self.guardian_id.lang or self.env.lang or "fr_FR"
         content = self._algharb_contract_content(year, lang)
         template = self.env["algharb.school.contract.template"].sudo()._algharb_for(year)
-        clauses = fill(str(template.with_context(lang=lang).clauses or ""), content["school"], year.name)
+        # As the contract's Html field keeps it, so that an unchanged contract has the same fingerprint.
+        clauses = str(html_sanitize(fill(template.with_context(lang=lang).clauses or "", content["school"], year.name)))
         current = Contract.search([("student_id", "=", self.id), ("year_id", "=", year.id), ("state", "!=", "cancelled")],
                                   limit=1)
         new_hash = Contract._algharb_hash(content, clauses)
