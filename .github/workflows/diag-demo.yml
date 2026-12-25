@@ -1,0 +1,26 @@
+# Temporary, read-only: looks at the demo's containers and logs. Not meant for main.
+name: Diagnose demo (read-only)
+on:
+  push:
+    branches: [claude/project-thread-t9bum9]
+    paths: [".github/diag/**", ".github/workflows/diag-demo.yml"]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
+      USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts
+          ssh -o BatchMode=yes "$USER_NAME@$HOST" 'bash -s' < .github/diag/collect.sh 2>&1 | tee diag.txt
