@@ -76,7 +76,8 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                       <td className="py-2">{t.fees[c.kind]}</td>
                       <td className="py-2 text-end tabular-nums">{money(c.amount)}</td>
                       <td className="py-2 text-end tabular-nums">{c.discount ? <bdi>{c.discount} %</bdi> : "—"}</td>
-                      <td className="py-2 text-end font-semibold tabular-nums">{money(c.net)}</td>
+                      <td className="py-2 text-end font-semibold tabular-nums">{money(c.net)}
+                        {(c.credited ?? 0) > 0 && <span className="block text-xs font-normal text-ink-500">{dict.credit.credited} {money(-c.credited!)}</span>}</td>
                       <td className="whitespace-nowrap py-2 ps-4">
                         {c.invoice_id && <Link href={`/${locale}/invoices/${c.invoice_id}`} className="text-brand-700 hover:underline"><bdi>{c.invoice}</bdi></Link>}
                         {c.invoice_state === "posted" && <span className="ms-2"><Badge tone={paymentTone(c.payment_state)}>{t.paymentStates[c.payment_state as keyof typeof t.paymentStates] ?? c.payment_state}</Badge></span>}

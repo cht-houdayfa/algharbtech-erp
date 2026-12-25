@@ -178,6 +178,8 @@ class AlgharbSchoolParent(models.AbstractModel):
             "invoices": [{
                 "id": m.id, "name": m.name, "date": _ds(m.invoice_date), "due": _ds(m.invoice_date_due),
                 "origin": m.invoice_origin or "", "refund": m.move_type == "out_refund", "total": m.amount_total,
+                "original": (m.reversed_entry_id.name or "") if m.move_type == "out_refund" else "",
+                "reason": m.algharb_credit_reason or "",
                 "residual": m.amount_residual, "payment_state": m.payment_state,
                 "late": m.move_type == "out_invoice" and m.amount_residual > 0 and bool(m.invoice_date_due)
                 and m.invoice_date_due < today,

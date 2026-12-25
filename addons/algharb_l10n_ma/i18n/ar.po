@@ -246,3 +246,138 @@ msgstr "المعرف الموحد (ICE) لشركتك"
 #: code:addons/algharb_l10n_ma/models/account_move.py:0
 msgid "the tax identifier (IF) of your company"
 msgstr "المعرف الضريبي (IF) لشركتك"
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "%(line)s: at most %(left)s can still be corrected."
+msgstr "%(line)s: لا يمكن تصحيح أكثر من %(left)s."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "%s: enter the amount to correct."
+msgstr "%s: أدخل المبلغ المراد تصحيحه."
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_bank_statement_line__algharb_credit_rest
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move__algharb_credit_rest
+msgid "Amount Already Paid"
+msgstr "المبلغ المؤدى من قبل"
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "At most %s can still be corrected on this invoice."
+msgstr "لا يمكن تصحيح أكثر من %s في هذه الفاتورة."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Choose at least one line to correct."
+msgstr "اختر سطراً واحداً على الأقل لتصحيحه."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Choose the lines to correct again."
+msgstr "أعد اختيار الأسطر المراد تصحيحها."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Corrected by %(note)s: %(reason)s"
+msgstr "صُحّحت بالإشعار الدائن %(note)s: %(reason)s"
+
+#. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "Corrects invoice"
+msgstr "يصحّح الفاتورة"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__algharb_credit_rest__keep
+msgid "Deducted from the next invoices"
+msgstr "يُخصم من الفواتير التالية"
+
+#. module: algharb_l10n_ma
+#: model:ir.model,name:algharb_l10n_ma.model_account_move_line
+msgid "Journal Item"
+msgstr "بند اليومية"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move_line__algharb_credited_line_id
+msgid "Line Corrected"
+msgstr "السطر المصحَّح"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_account_move_line__algharb_credited_line_id
+msgid "On a credit note: the invoice line it corrects."
+msgstr "في الإشعار الدائن: سطر الفاتورة الذي يصحّحه."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Only a validated customer invoice can be corrected."
+msgstr "لا يمكن تصحيح إلا فاتورة زبون مؤكدة."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Only people who bill customers can correct an invoice."
+msgstr "لا يصحّح الفاتورة إلا من له صلاحية الفوترة."
+
+#. module: algharb_l10n_ma
+#: model:ir.model,name:algharb_l10n_ma.model_product_product
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_bank_statement_line__algharb_credit_reason
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move__algharb_credit_reason
+msgid "Reason of the Correction"
+msgstr "سبب التصحيح"
+
+#. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "Reason:"
+msgstr "السبب:"
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "The credit note is dated between the invoice (%s) and today."
+msgstr "يجب أن يكون تاريخ الإشعار الدائن بين تاريخ الفاتورة (%s) واليوم."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "The date of the credit note is not valid."
+msgstr "تاريخ الإشعار الدائن غير صحيح."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "This invoice comes from the point of sale: record a return there."
+msgstr "هذه الفاتورة من نقطة البيع: سجّل المرتجع هناك."
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "This invoice is already corrected in full."
+msgstr "صُحّحت هذه الفاتورة بالكامل من قبل."
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__algharb_credit_rest__refund
+msgid "To give back"
+msgstr "للإرجاع"
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Write the reason of the correction: it is printed on the credit note."
+msgstr "اكتب سبب التصحيح: يُطبع على الإشعار الدائن."
+
+#. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "of"
+msgstr "بتاريخ"

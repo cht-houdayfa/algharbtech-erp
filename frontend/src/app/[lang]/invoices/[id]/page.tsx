@@ -14,6 +14,7 @@ export default async function InvoicePage({ params }: { params: Params }) {
         <CreatedBanner template={dict.dashboard.created} />
         <CreatedBanner template={dict.invoices.validated} param="validated" />
         <CreatedBanner template={dict.invoices.paid} param="paid" />
+        <CreatedBanner template={dict.credit.done} param="credited" />
       </Suspense>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
         <InvoiceView dict={dict} locale={locale} params={params} />

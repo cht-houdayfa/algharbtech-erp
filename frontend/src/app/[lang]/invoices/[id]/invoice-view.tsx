@@ -1,16 +1,18 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { InvoiceBadge } from "@/components/invoice-badge";
 import { Badge, Card } from "@/components/ui";
-import type { Locale } from "@/i18n/config";
+import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { moveLabels } from "@/i18n/move-labels";
 import { formatDate, formatMAD, formatMoney, formatRate } from "@/lib/format";
 import type { MoveKind } from "@/lib/invoice-query";
 import { invoiceCurrencies } from "@/lib/currency";
-import { getInvoice, paymentJournals } from "@/lib/invoices";
+import { getCreditInfo, getInvoice, paymentJournals, type CreditInfo } from "@/lib/invoices";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
+import { CreditForm } from "./credit-form";
 import { PaymentForm, ValidateButton } from "./invoice-actions";
 
 export type Params = Promise<{ id: string }>;
@@ -25,10 +27,12 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
   const session = odooConfigured() ? await requireSession(locale) : null;
   const key = session?.key ?? null;
   let inv;
+  let credit: CreditInfo | null = null;
   let journals: Awaited<ReturnType<typeof paymentJournals>> = [];
   try {
     inv = Number.isInteger(id) && id > 0 ? await getInvoice(locale, key, id, kind) : null;
     journals = inv?.state === "posted" && inv.residual > 0 ? await paymentJournals(key) : [];
+    if (key && kind === "sale" && inv?.state === "posted") credit = await getCreditInfo(locale, key, id);
   } catch (e) {
     if (e instanceof OdooError && e.status === 401) redirect(`/${locale}/login`);
     if (e instanceof OdooError && e.status === 403) inv = null;
@@ -42,6 +46,7 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
   const todayRate = foreign && journals.length > 0
     ? (await invoiceCurrencies(locale, key)).find((c) => c.code === inv.currency)?.rate ?? null
     : null;
+  const c = dict.credit;
   const today = new Date().toISOString().slice(0, 10);
   const facts: [string, React.ReactNode][] = [
     [t.customer, inv.customer],
@@ -49,6 +54,10 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
     [t.date, inv.date ? formatDate(inv.date, locale) : "—"],
     [t.due, inv.due ? formatDate(inv.due, locale) : "—"],
     ...(inv.ref ? [[t.ref, <bdi key="ref">{inv.ref}</bdi>] as [string, React.ReactNode]] : []),
+    ...(credit?.original ? [
+      [c.corrects, <Link key="original" href={`/${locale}/invoices/${credit.original.id}`} className="text-brand-700 hover:underline"><bdi>{credit.original.name}</bdi></Link>] as [string, React.ReactNode],
+      ...(credit.reason ? [[c.reason, credit.reason], [c.by, <bdi key="by">{credit.by}</bdi>]] as [string, React.ReactNode][] : []),
+    ] : []),
   ];
 
   return (
@@ -64,11 +73,16 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
                 {inv.source === "demo" && <Badge tone="warning">{dict.dashboard.demoData}</Badge>}
               </p>
             </div>
-            <div className="flex flex-wrap items-start gap-2">
+            <div className="flex flex-col items-end gap-2">
               {inv.state === "draft" && <ValidateButton t={t} locale={locale} id={inv.id} kind={kind} />}
               {kind === "sale" && inv.state === "posted" && inv.source === "odoo" && (
                 <a href={`/${locale}/invoices/${inv.id}/pdf`}
                   className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.downloadPdf}</a>
+              )}
+              {credit && inv.refund && (
+                <span className="flex gap-3 text-xs">
+                  {locales.map((l) => <a key={l} href={`/${locale}/invoices/${inv.id}/pdf?doc=${l}`} className="text-brand-700 hover:underline">{localeMeta[l].label}</a>)}
+                </span>
               )}
             </div>
           </div>
@@ -132,6 +146,35 @@ export async function InvoiceView({ dict, locale, params, kind = "sale" }: {
           <Card>
             <h2 className="mb-4 font-semibold">{t.recordPayment}</h2>
             <PaymentForm t={t} locale={locale} id={inv.id} kind={kind} residual={inv.residual} currency={inv.currency} rate={todayRate} today={today} journals={journals} />
+          </Card>
+        )}
+        {inv.refund && kind === "sale" && credit && inv.residual > 0 && (
+          <Card>
+            <h2 className="mb-1 font-semibold">{c.giveBack}</h2>
+            <p className="mb-4 text-xs text-ink-500">{credit.rest === "keep" ? c.giveBackKept : c.giveBackHelp}</p>
+            <PaymentForm t={{ ...t, record: c.recordRefund, journal: c.paidFrom }} locale={locale} id={inv.id} kind={kind} residual={inv.residual}
+              currency={inv.currency} rate={todayRate} today={today} journals={journals} />
+          </Card>
+        )}
+        {credit && (credit.can_credit || credit.credits.length > 0) && (
+          <Card>
+            <h2 className="mb-1 font-semibold">{c.title}</h2>
+            <p className="mb-4 text-xs text-ink-500">{credit.can_credit ? c.help : c.all}</p>
+            {credit.credits.length > 0 && (
+              <ul className="mb-4 flex flex-col gap-3 text-sm">
+                {credit.credits.map((n) => (
+                  <li key={n.id} className="flex items-start justify-between gap-3 border-b border-sand-100 pb-3 last:border-0">
+                    <div className="min-w-0">
+                      <Link href={`/${locale}/invoices/${n.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{n.name}</bdi></Link>
+                      {n.reason && <p>{n.reason}</p>}
+                      <p className="text-xs text-ink-500"><bdi>{formatDate(n.date, locale)}</bdi>{n.by && <> · <bdi>{n.by}</bdi></>}</p>
+                    </div>
+                    <span className="whitespace-nowrap tabular-nums">{money(-n.total)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {credit.can_credit && <CreditForm t={c} locale={locale} id={inv.id} info={credit} currency={inv.currency} date={inv.date} today={today} />}
           </Card>
         )}
         <Card>

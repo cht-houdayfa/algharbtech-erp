@@ -8387,3 +8387,36 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__insurance
 msgid "Yearly Insurance Fee"
 msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__credited
+msgid "Corrected by credit notes, before taxes like the net amount."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__released
+msgid ""
+"Corrected in full by a credit note: the fee is billed again with the next "
+"bills."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/family.py:0
+msgid "Credit note on %s"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__credited
+msgid "Credited"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_health_purge_ir_actions_server
+msgid "School: delete health records a year after the pupil left"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__released
+msgid "To Bill Again"
+msgstr ""

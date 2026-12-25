@@ -40,6 +40,10 @@ class AlgharbSchoolCharge(models.Model):
     net = fields.Monetary(string="Net Amount", compute="_compute_net", store=True)
     move_id = fields.Many2one("account.move", string="Invoice", ondelete="set null", index=True)
     move_line_id = fields.Many2one("account.move.line", string="Invoice Line", ondelete="set null")
+    released = fields.Boolean(string="To Bill Again", copy=False,
+                              help="Corrected in full by a credit note: the fee is billed again with the next bills.")
+    credited = fields.Monetary(string="Credited", compute="_compute_credited",
+                               help="Corrected by credit notes, before taxes like the net amount.")
     active_charge = fields.Boolean(compute="_compute_active_charge", string="Billed",
                                    help="False once its invoice is cancelled: the fee can be billed again.")
 
@@ -47,6 +51,15 @@ class AlgharbSchoolCharge(models.Model):
     def _compute_net(self):
         for charge in self:
             charge.net = float(net_amount(charge.amount, charge.discount))
+
+    @api.depends("move_line_id")
+    def _compute_credited(self):
+        lines = self.env["account.move.line"].sudo()._read_group(
+            [("algharb_credited_line_id", "in", self.move_line_id.ids), ("parent_state", "=", "posted")],
+            ["algharb_credited_line_id"], ["price_subtotal:sum"])
+        amounts = {line.id: amount for line, amount in lines}
+        for charge in self:
+            charge.credited = amounts.get(charge.move_line_id.id, 0.0)
 
     @api.depends("move_id.state")
     def _compute_active_charge(self):
@@ -71,6 +84,7 @@ class AlgharbSchoolCharge(models.Model):
         months = months if isinstance(months, (list, tuple)) else [months]
         charges = self.search([
             ("student_id", "in", students.ids), ("move_id", "!=", False), ("move_id.state", "!=", "cancel"),
+            ("released", "=", False),
             "|", ("month", "in", list(months)), "&", ("kind", "in", YEARLY_KINDS), ("year_id", "=", year.id),
         ])
         keys = set()
@@ -82,7 +96,7 @@ class AlgharbSchoolCharge(models.Model):
     def _algharb_yearly_billed(self, year):
         """{(pupil id, kind)}: the yearly fees of `year` already billed on an invoice that is not cancelled."""
         charges = self.search([("year_id", "=", year.id), ("kind", "in", YEARLY_KINDS), ("move_id", "!=", False),
-                               ("move_id.state", "!=", "cancel")])
+                               ("move_id.state", "!=", "cancel"), ("released", "=", False)])
         return {(c.student_id.id, c.kind) for c in charges}
 
     @api.model
@@ -123,7 +137,7 @@ class AlgharbSchoolCharge(models.Model):
             meal_counts = {student.id: count for student, count in groups}
             billed_meals = {(c.student_id.id, c.month, c.kind) for c in self.search([
                 ("student_id", "in", list(meal_counts)), ("kind", "=", "canteen"), ("month", "=", previous),
-                ("move_id", "!=", False), ("move_id.state", "!=", "cancel")])}
+                ("move_id", "!=", False), ("move_id.state", "!=", "cancel"), ("released", "=", False)])}
         for guardian, children in by_guardian.items():
             frequency = plans.get(guardian.id, "monthly")
             months = months_to_bill(year_months, frequency, month)
@@ -240,12 +254,34 @@ class AlgharbSchoolCharge(models.Model):
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    def _algharb_credit_line_row(self, line, total, left):
+        row = super()._algharb_credit_line_row(line, total, left)
+        charge = self.env["algharb.school.charge"].sudo().search([("move_line_id", "=", line.id)], limit=1)
+        if charge:
+            row.update({"student": charge.student_id.name, "kind": charge.kind})
+        return row
+
+    def algharb_credit_info(self):
+        info = super().algharb_credit_info()
+        info["school"] = any(row.get("kind") for row in info["lines"])
+        return info
+
+    def _algharb_credited(self, note, wanted, rows, rebill=False, **kw):
+        """rebill: the fees corrected in full are billed again with the next bills; else they are given up."""
+        super()._algharb_credited(note, wanted, rows, **kw)
+        if rebill:
+            full = [line.id for line, amount in wanted.items()
+                    if self.currency_id.compare_amounts(amount, rows[line][1]) == 0]
+            self.env["algharb.school.charge"].sudo().search([("move_line_id", "in", full)]).released = True
+
     def _algharb_apply_credits(self):
         """Settles a new family invoice with what the family paid in advance (a cheque deposited before its
         period was billed, a yearly payment), oldest credit first."""
         for move in self.filtered(lambda m: m.state == "posted" and m.payment_state in ("not_paid", "partial")):
             widget = move.invoice_outstanding_credits_debits_widget or {}
             for credit in sorted(widget.get("content") or [], key=lambda c: (c.get("date") or "", c["id"])):
+                if self.env["account.move.line"].browse(credit["id"]).move_id.algharb_credit_rest == "refund":
+                    continue  # to give back to the family
                 if move.currency_id.is_zero(move.amount_residual):
                     break
                 move.js_assign_outstanding_line(credit["id"])

@@ -145,7 +145,7 @@ class AlgharbStudent(models.Model):
             "transport": len(current.filtered("transport")), "canteen": len(current.filtered("canteen")),
             "receivable": sum(v for v in balances.values() if v > 0),
             "overdue": sum(overdue.values()),
-            "month": _ds(month), "month_billed": sum(charges.mapped("net")),
+            "month": _ds(month), "month_billed": sum(c.net - c.credited for c in charges),
             "month_invoices": len(charges.move_id), "families_to_bill": to_bill,
             "currency": company.currency_id.name,
             "manager": self.env.user.has_group("algharb_school_ma.group_school_manager"),
@@ -276,7 +276,7 @@ class AlgharbStudent(models.Model):
             "siblings": [{"id": s.id, "name": s.name, "class_name": s.class_id.name or ""}
                          for s in student.guardian_id.algharb_student_ids - student],
             "charges": [{"id": c.id, "month": _ds(c.month), "kind": c.kind, "kind_label": kinds[c.kind],
-                         "amount": c.amount, "discount": c.discount, "net": c.net,
+                         "amount": c.amount, "discount": c.discount, "net": c.net, "credited": c.credited,
                          "invoice": c.move_id.name or "", "invoice_id": c.move_id.id or None,
                          "invoice_state": c.move_id.state or "", "payment_state": c.move_id.payment_state or ""}
                         for c in charges],
@@ -449,6 +449,8 @@ class AlgharbStudent(models.Model):
             "balance": round(balances.get(guardian.id, 0.0), 2), "overdue": round(overdue.get(guardian.id, 0.0), 2),
             "invoices": [{"id": m.id, "name": m.name, "date": _ds(m.invoice_date), "due": _ds(m.invoice_date_due),
                           "origin": m.invoice_origin or "", "refund": m.move_type == "out_refund",
+                          "original": (m.reversed_entry_id.name or "") if m.move_type == "out_refund" else "",
+                          "reason": m.algharb_credit_reason or "",
                           "total": m.amount_total, "residual": m.amount_residual, "payment_state": m.payment_state}
                          for m in invoices],
             "payments": [{"id": p.id, "name": p.name, "date": _ds(p.date), "amount": p.amount,

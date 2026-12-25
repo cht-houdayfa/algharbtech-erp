@@ -8559,3 +8559,31 @@ msgstr "Que faire après un accident"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__insurance
 msgid "Yearly Insurance Fee"
 msgstr "Frais d'assurance annuels"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__credited
+msgid "Corrected by credit notes, before taxes like the net amount."
+msgstr "Corrigé par des avoirs, hors taxes comme le montant net."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__released
+msgid ""
+"Corrected in full by a credit note: the fee is billed again with the next "
+"bills."
+msgstr "Entièrement corrigé par un avoir : le frais est refacturé avec les prochaines factures."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/family.py:0
+msgid "Credit note on %s"
+msgstr "Avoir sur %s"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__credited
+msgid "Credited"
+msgstr "Montant corrigé"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__released
+msgid "To Bill Again"
+msgstr "À refacturer"

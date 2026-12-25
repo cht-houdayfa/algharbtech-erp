@@ -31,6 +31,14 @@ class AccountMove(models.Model):
         self.ensure_one()
         return (self.invoice_date_due or self.invoice_date) < today
 
+    def _algharb_credited_lines(self):
+        """What these credit notes take off each invoice line: {line id: cents, taxes included}."""
+        out = defaultdict(int)
+        for line in self.invoice_line_ids:
+            if line.algharb_credited_line_id:
+                out[line.algharb_credited_line_id.id] += cents(line.price_total)
+        return dict(out)
+
     def _algharb_split(self):
         """The invoice's lines (pupil, fee, total, left to pay) and what each payment settled on them.
         Returns {"lines": [...], "partials": [(partial, payment, {line id: amount})]}."""
@@ -60,6 +68,9 @@ class AccountMove(models.Model):
             if payment and payment.id not in seen:
                 seen.add(payment.id)
                 mine = explicit.get(payment.id, {})
+            note = partial.credit_move_id.move_id
+            if note.move_type == "out_refund" and note.reversed_entry_id == self:
+                mine = note._algharb_credited_lines()  # a correction goes to the fee it corrects
             plan.append({"id": partial.id, "amount": cents(partial.amount), "explicit": mine})
         settled, left = allocate(rows, plan)
         for row in rows:
@@ -316,7 +327,8 @@ class AlgharbStudent(models.Model):
         partials = Partial.search([
             ("company_id", "=", self.env.company.id), ("credit_move_id.date", ">=", date_from),
             ("credit_move_id.date", "<=", date_to),
-            ("debit_move_id.move_id.move_type", "=", "out_invoice")])
+            ("debit_move_id.move_id.move_type", "=", "out_invoice"),
+            ("credit_move_id.move_id.move_type", "!=", "out_refund")])  # a credit note is not money received
         moves = self.env["algharb.school.charge"].sudo().search(
             [("move_id", "in", partials.debit_move_id.move_id.ids)]).move_id
         out = defaultdict(float)
@@ -343,7 +355,10 @@ class AlgharbStudent(models.Model):
         for move in charges.move_id:
             credits = move.line_ids.filtered(
                 lambda l: l.account_id.account_type == "asset_receivable").matched_credit_ids
-            refunds = credits.filtered(lambda p: p.credit_move_id.move_id.move_type == "out_refund")
+            notes = move._algharb_credit_notes()
+            # Credit notes made in Odoo do not name the lines: their fees come from what they settled.
+            refunds = credits.filtered(lambda p: p.credit_move_id.move_id in notes
+                                       and not p.credit_move_id.move_id._algharb_credited_lines())
             # Only part-settled or credited invoices need their lines settled one by one.
             if refunds or (credits and not move.currency_id.is_zero(move.amount_residual)):
                 split = move._algharb_split()
@@ -355,7 +370,9 @@ class AlgharbStudent(models.Model):
                             refunded[key] += amount
             else:
                 rows = [(l.id, l.price_total, 0.0 if credits else l.price_total) for l in move.invoice_line_ids]
-                refunded = {}
+                refunded = defaultdict(float)
+            for key, amount in notes._algharb_credited_lines().items():
+                refunded[key] += amount / 100.0
             for key, total, residual in rows:
                 if key in kind_of:
                     billed[kind_of[key]] += total - refunded.get(key, 0.0)

@@ -38,6 +38,8 @@ export type ChildDetail = Omit<ParentChild, "terms"> & {
 export type ParentInvoice = {
   id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number;
   residual: number; payment_state: string; late: boolean; pending_card: boolean;
+  /** On a credit note: the invoice it corrects, and why. */
+  original?: string; reason?: string;
 };
 export type ParentAccount = {
   name: string; school: string; currency: string; balance: number; overdue: number; card: boolean;

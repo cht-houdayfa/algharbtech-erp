@@ -90,6 +90,8 @@ async function Account({ dict, locale, searchParams }: { dict: Dictionary; local
                   return (
                   <tr key={i.id} className="border-b border-sand-100 last:border-0">
                     <td className="py-2.5"><bdi className="font-medium">{i.name}</bdi>{i.origin && <span className="block text-xs text-ink-500">{i.origin}</span>}
+                      {i.refund && i.original && <span className="block text-xs text-ink-500">{dict.credit.corrects} <bdi>{i.original}</bdi>{i.reason && <> · {i.reason}</>}</span>}
+                      {i.refund && <a href={`/${locale}/parent/credit-note/${i.id}?doc=${locale}`} className="block text-xs text-brand-700 hover:underline">{dict.credit.download}</a>}
                       <span className="mt-1 flex flex-wrap items-center gap-2 sm:hidden">
                         {i.due && <bdi className={`text-xs ${i.late ? "text-danger-700" : "text-ink-500"}`}>{formatDate(i.due, locale)}</bdi>}{action}</span></td>
                     <td className={`hidden whitespace-nowrap py-2.5 ps-3 sm:table-cell ${i.late ? "text-danger-700" : ""}`}>{i.due ? <bdi>{formatDate(i.due, locale)}</bdi> : "—"}</td>

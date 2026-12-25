@@ -1,6 +1,6 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
-import { invoiceStatus, type InvoiceStatus } from "./data";
+import { invoiceStatus, type InvoiceStatus } from "./invoice-query";
 import { PAGE_SIZE } from "./invoice-query";
 import { odoo, odooConfigured } from "./odoo";
 import {
@@ -89,7 +89,7 @@ export async function getPurchaseOrder(locale: Locale, key: string | null, id: n
       : Promise.resolve([]),
     order.invoice_ids.length
       ? odoo<Move[]>(key, "account.move", "read", {
-        ids: order.invoice_ids, fields: ["name", "ref", "amount_total", "state", "payment_state", "invoice_date_due"],
+        ids: order.invoice_ids, fields: ["name", "ref", "amount_total", "state", "payment_state", "invoice_date_due", "move_type"],
       })
       : Promise.resolve([]),
     order.state === "purchase"

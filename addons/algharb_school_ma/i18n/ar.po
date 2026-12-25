@@ -8459,3 +8459,31 @@ msgstr "ما يجب فعله بعد حادث"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__insurance
 msgid "Yearly Insurance Fee"
 msgstr "واجب التأمين السنوي"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__credited
+msgid "Corrected by credit notes, before taxes like the net amount."
+msgstr "ما صُحّح بإشعارات دائنة، دون احتساب الضريبة مثل المبلغ الصافي."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_charge__released
+msgid ""
+"Corrected in full by a credit note: the fee is billed again with the next "
+"bills."
+msgstr "صُحّح بالكامل بإشعار دائن: يُعاد فوترة الرسم مع الفواتير التالية."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/family.py:0
+msgid "Credit note on %s"
+msgstr "إشعار دائن عن %s"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__credited
+msgid "Credited"
+msgstr "المبلغ المصحَّح"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_charge__released
+msgid "To Bill Again"
+msgstr "تُعاد فوترته"

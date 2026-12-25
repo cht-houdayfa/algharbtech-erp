@@ -245,3 +245,138 @@ msgstr ""
 #: code:addons/algharb_l10n_ma/models/account_move.py:0
 msgid "the tax identifier (IF) of your company"
 msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "%(line)s: at most %(left)s can still be corrected."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "%s: enter the amount to correct."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_bank_statement_line__algharb_credit_rest
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move__algharb_credit_rest
+msgid "Amount Already Paid"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "At most %s can still be corrected on this invoice."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Choose at least one line to correct."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Choose the lines to correct again."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Corrected by %(note)s: %(reason)s"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "Corrects invoice"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__algharb_credit_rest__keep
+msgid "Deducted from the next invoices"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model,name:algharb_l10n_ma.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move_line__algharb_credited_line_id
+msgid "Line Corrected"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,help:algharb_l10n_ma.field_account_move_line__algharb_credited_line_id
+msgid "On a credit note: the invoice line it corrects."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Only a validated customer invoice can be corrected."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Only people who bill customers can correct an invoice."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model,name:algharb_l10n_ma.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_bank_statement_line__algharb_credit_reason
+#: model:ir.model.fields,field_description:algharb_l10n_ma.field_account_move__algharb_credit_reason
+msgid "Reason of the Correction"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "Reason:"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "The credit note is dated between the invoice (%s) and today."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "The date of the credit note is not valid."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "This invoice comes from the point of sale: record a return there."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "This invoice is already corrected in full."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model:ir.model.fields.selection,name:algharb_l10n_ma.selection__account_move__algharb_credit_rest__refund
+msgid "To give back"
+msgstr ""
+
+#. module: algharb_l10n_ma
+#. odoo-python
+#: code:addons/algharb_l10n_ma/models/credit_note.py:0
+msgid "Write the reason of the correction: it is printed on the credit note."
+msgstr ""
+
+#. module: algharb_l10n_ma
+#: model_terms:ir.ui.view,arch_db:algharb_l10n_ma.report_invoice_document_ma
+msgid "of"
+msgstr ""
