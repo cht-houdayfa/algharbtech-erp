@@ -3263,7 +3263,8 @@
       "cashClosed": "Day closed.",
       "cashReopened": "Day reopened.",
       "cashCancelled": "Movement cancelled.",
-      "cashStarted": "Amount saved."
+      "cashStarted": "Amount saved.",
+      "leavingIssued": "Leaving certificate issued."
     },
     "fees": {
       "registration": "Registration",
@@ -5198,6 +5199,12 @@
       "startHelp": "What is in the drawer as you start using this page. It can be corrected until the first closing.",
       "startAmount": "Amount at the start of the day shown",
       "start": "Save the amount"
+    },
+    "leaving": {
+      "title": "Leaving certificate",
+      "help": "Issued once the leaving date is recorded, even when fees are unpaid.",
+      "issue": "Issue the certificate",
+      "print": "Print:"
     }
   },
   "parent": {

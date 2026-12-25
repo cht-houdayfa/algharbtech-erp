@@ -3263,7 +3263,8 @@
       "cashClosed": "Journée clôturée.",
       "cashReopened": "Journée rouverte.",
       "cashCancelled": "Mouvement annulé.",
-      "cashStarted": "Montant enregistré."
+      "cashStarted": "Montant enregistré.",
+      "leavingIssued": "Certificat de départ délivré."
     },
     "fees": {
       "registration": "Inscription",
@@ -5198,6 +5199,12 @@
       "startHelp": "Ce qu'il y a dans la caisse au moment de commencer à utiliser cette page. Modifiable jusqu'à la première clôture.",
       "startAmount": "Montant au début du jour affiché",
       "start": "Enregistrer le montant"
+    },
+    "leaving": {
+      "title": "Certificat de départ",
+      "help": "Délivré une fois la date de départ enregistrée, même en cas d'impayé.",
+      "issue": "Délivrer le certificat",
+      "print": "Imprimer :"
     }
   },
   "parent": {

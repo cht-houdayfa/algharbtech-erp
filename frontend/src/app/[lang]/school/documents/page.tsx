@@ -71,7 +71,8 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                     {r.status === "done" && r.done_on && <span className="text-xs text-success-700">{k.doneOn.replace("{date}", formatDateTime(r.done_on, locale))}{r.done_by && <> · {r.done_by}</>}</span>}
                   </div>
                   <div className="flex flex-wrap items-start gap-2">
-                    {(r.kind === "certificate" || r.kind === "leaving") && <a href={`/${locale}/school/certificate/${r.student_id}`} className="rounded-xl px-3 py-2 text-sm font-semibold text-brand-700 ring-1 ring-sand-200 hover:bg-sand-100">{k.printCertificate}</a>}
+                    {r.kind === "leaving" && <Link href={`/${locale}/school/students/${r.student_id}#leaving`} className="rounded-xl px-3 py-2 text-sm font-semibold text-brand-700 ring-1 ring-sand-200 hover:bg-sand-100">{t.leaving.title}</Link>}
+                    {r.kind === "certificate" && <a href={`/${locale}/school/certificate/${r.student_id}`} className="rounded-xl px-3 py-2 text-sm font-semibold text-brand-700 ring-1 ring-sand-200 hover:bg-sand-100">{k.printCertificate}</a>}
                     {r.status === "open" && <><DocStateButton t={t} locale={locale} request={r.id} state="done" label={k.markDone} />
                       <DocStateButton t={t} locale={locale} request={r.id} state="cancelled" label={k.cancelRequest} /></>}
                   </div>

@@ -48,8 +48,11 @@ export type StudentDetail = Student & {
   siblings: { id: number; name: string; class_name: string }[]; charges: Charge[];
   absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string }[];
   absent: number; unjustified: number; late: number; terms: { term: Term; average: number | null; scale?: number; distinction?: Distinction | null }[];
+  leavings: LeavingCertificate[];
   history: { year_name: string; class_name: string; level_name: string; average: number | null; rank: number | null; size: number; decision: Decision; decision_label: string; next_class_name: string }[];
 };
+
+export type LeavingCertificate = { id: number; number: string; leave_date: string; issued_on: string; issued_by: string };
 
 export type FeeKind = "registration" | "insurance" | "tuition" | "transport" | "canteen";
 export type BillingLine = { student: string; class_name: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number; vat: VatChoice; meals?: number; month?: string };

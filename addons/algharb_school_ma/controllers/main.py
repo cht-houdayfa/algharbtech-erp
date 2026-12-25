@@ -113,6 +113,19 @@ class AlgharbSchoolDocuments(http.Controller):
                     _lang(request.env.lang))
 
 
+    @http.route("/algharb/school/leaving/<int:certificate_id>/pdf", type="http", auth="bearer", methods=["GET"],
+                readonly=False)
+    def leaving_pdf(self, certificate_id, **kw):
+        _school_user()
+        certificate = request.env["algharb.school.leaving"].browse(certificate_id).exists()
+        if not certificate:
+            raise request.not_found()
+        certificate.check_access("read")
+        return _pdf("algharb_school_ma.action_report_school_leaving", certificate.ids,
+                    f"{certificate.pupil_name} - {certificate.name}.pdf",
+                    _lang(certificate.student_id.guardian_id.lang))
+
+
 class AlgharbSchoolAdmission(http.Controller):
     """The school's public admission form (frontend pages /admission): no login, rate limited by the frontend."""
 
