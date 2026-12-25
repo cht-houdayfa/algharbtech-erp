@@ -129,6 +129,10 @@ if ! seeded; then
   seeded || { echo "The demo data did not finish loading (see the [demo] lines above)." >&2; exit 1; }
 fi
 
+# Several PDFs at once must not freeze the site (see report_url.sql). Odoo is stopped here: it reads this at start.
+docker compose stop odoo || true
+docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U odoo -d "${DB}" < report_url.sql
+
 docker compose up -d --remove-orphans
 
 # Behind the edge proxy: give it a site block for the demo once (asked by the server's owner).

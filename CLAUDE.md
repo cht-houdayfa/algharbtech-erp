@@ -31,5 +31,6 @@
 - School fees helpers (Massar code, sibling discount): `python3 -m unittest discover -s addons/algharb_school_ma/tests -t . -p "test_ma_*.py"`
 - Odoo modules: install in Odoo 19 with `--test-enable --test-tags=/<module>`.
 - Backups (retention rule): `bash deploy/demo/backup/test_retention.sh`
+- Several PDFs at once (needs Docker, about 2 minutes): `bash deploy/demo/test_parallel_pdf.sh`
 - Crew app (Android): in `mobile/crew-app`, `npm run check:i18n`, `npm run typecheck`, `npm test`; the APK is built by GitHub Actions (see docs/crew-app.md).
 - Frontend: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`, `npm run check:i18n` in `frontend/`.
