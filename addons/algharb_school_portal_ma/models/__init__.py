@@ -9,3 +9,4 @@ from . import parent_contract
 from . import parent_cheques
 from . import parent_marks
 from . import parent_split
+from . import absence_alert

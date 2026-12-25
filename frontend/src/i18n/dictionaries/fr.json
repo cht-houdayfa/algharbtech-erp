@@ -3129,7 +3129,8 @@
       "splitEmpty": "Saisissez le montant payé pour au moins un élève ou un frais.",
       "guardianName": "Saisissez le nom du parent ou tuteur.",
       "secondGuardian": "Saisissez le deuxième parent pour facturer à son nom.",
-      "payerName": "Saisissez le nom de la personne facturée."
+      "payerName": "Saisissez le nom de la personne facturée.",
+      "absenceReason": "Écrivez le motif de l'absence."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3249,7 +3250,10 @@
       "assessmentSaved": "Paramètres d'évaluation enregistrés.",
       "busTimes": "Heures des élèves enregistrées.",
       "guardiansSaved": "Parents et facturation enregistrés.",
-      "insuranceSaved": "Informations d'assurance enregistrées."
+      "insuranceSaved": "Informations d'assurance enregistrées.",
+      "reasonAccepted": "Motif accepté : l'absence est justifiée et la famille est prévenue.",
+      "reasonRefused": "Motif refusé : la famille est prévenue.",
+      "familyCalled": "Appel enregistré."
     },
     "fees": {
       "registration": "Inscription",
@@ -3559,6 +3563,41 @@
         "sent": "Appel envoyé : {name}.",
         "conflict": "Non appliqué : un appel plus récent a été enregistré entre-temps pour {name}. Vérifiez-le et corrigez si besoin.",
         "refused": "L'appel {name} a été refusé :"
+      },
+      "alerts": {
+        "title": "Alertes aux familles",
+        "intro": "Dix minutes après l'appel, chaque famille est prévenue d'une absence ou d'un retard sur son téléphone, ou par email si les notifications ne sont pas activées. Si l'appel est corrigé ensuite, elle en est aussi informée.",
+        "summary": "{reasons} motif(s) à traiter · {calls} famille(s) à appeler aujourd'hui",
+        "reasons": "Motifs donnés par les familles",
+        "reasonsHelp": "Accepter justifie l'absence. En cas de refus, la famille lit votre réponse.",
+        "noReasons": "Aucun motif en attente.",
+        "accept": "Accepter",
+        "refuse": "Refuser",
+        "answer": "Réponse à la famille en cas de refus",
+        "toCall": "Familles à appeler",
+        "toCallHelp": "Aucune alerte ne leur est parvenue : notifications non activées, et pas d'email ou email non distribué.",
+        "noneToCall": "Aucune famille à appeler pour ce jour.",
+        "callToCorrect": "Vous aviez appelé pour une absence notée par erreur : dites-leur que l'élève était présent.",
+        "noPhone": "Pas de numéro : complétez la fiche de l'élève",
+        "called": "Famille appelée",
+        "calledBy": "Appelée par {name}",
+        "dayAlerts": "Alertes du {date}",
+        "noAlerts": "Aucune alerte pour ce jour.",
+        "states": {
+          "none": "Pas d'alerte",
+          "pending": "Envoi imminent",
+          "push": "Téléphone",
+          "email": "Email",
+          "unreached": "Non jointe"
+        },
+        "decided": "Décisions récentes",
+        "decisions": {
+          "asked": "À traiter",
+          "accepted": "Accepté",
+          "refused": "Refusé"
+        },
+        "answered": "Réponse : {answer}",
+        "change": "Changer la décision"
       }
     },
     "grades": {
@@ -5115,7 +5154,7 @@
     "teacher": "Enseignant(e) :",
     "results": "Résultats",
     "noResults": "L'école n'a pas encore publié les résultats d'un semestre.",
-    "justifyHelp": "Pour justifier une absence, transmettez le justificatif à l'école.",
+    "justifyHelp": "Pour justifier une absence, écrivez son motif ici ; l'école peut demander un certificat.",
     "accountTitle": "Frais et paiements",
     "accountIntro": "Vos factures, paiements et reçus. Réglez à l'école en espèces, par chèque ou virement.",
     "accountIntroCard": "Vos factures, paiements et reçus. Payez en ligne par carte (page sécurisée CMI) ou à l'école.",
@@ -5227,6 +5266,19 @@
       "helpCard": "Cochez ce que vous voulez payer maintenant (un enfant, le transport…), puis payez par carte.",
       "chosen": "Sélection :",
       "payChosen": "Payer la sélection par carte"
+    },
+    "absence": {
+      "write": "Écrire le motif",
+      "placeholder": "ex. voyage familial, maladie",
+      "help": "Aucun détail médical n'est nécessaire. L'école peut demander un certificat.",
+      "send": "Envoyer à l'école",
+      "sent": "Motif envoyé. L'école répondra ici.",
+      "states": {
+        "asked": "En attente de l'école",
+        "accepted": "Accepté",
+        "refused": "Refusé"
+      },
+      "answer": "Réponse de l'école :"
     }
   },
   "teacher": {

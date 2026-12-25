@@ -924,3 +924,277 @@ msgstr ""
 #: code:addons/algharb_school_portal_ma/models/staff_api.py:0
 msgid "Add the second guardian to the family first."
 msgstr "Ajoutez d'abord le deuxième responsable à la famille."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid ""
+"%(name)s was marked absent on %(date)s. The absence is noted as justified."
+msgstr "%(name)s a été noté(e) absent(e) le %(date)s. L'absence est notée comme justifiée."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid ""
+"%(name)s was marked absent on %(date)s. You can write the reason in the "
+"parents' area."
+msgstr "%(name)s a été noté(e) absent(e) le %(date)s. Vous pouvez écrire le motif dans l'espace parents."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "%(name)s was marked late on %(date)s."
+msgstr "%(name)s a été noté(e) en retard le %(date)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "%(name)s was not absent on %(date)s. We apologise for the mistake."
+msgstr "%(name)s n'était pas absent(e) le %(date)s. Nous vous prions d'excuser cette erreur."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "%(name)s was not late on %(date)s. We apologise for the mistake."
+msgstr "%(name)s n'était pas en retard le %(date)s. Nous vous prions d'excuser cette erreur."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "%(name)s's family explains the absence of %(date)s."
+msgstr "La famille de %(name)s explique l'absence du %(date)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "%(name)s: the absence of %(date)s is now justified."
+msgstr "%(name)s : l'absence du %(date)s est maintenant justifiée."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid ""
+"%(name)s: the reason for the absence of %(date)s was not accepted. Open the "
+"app for the answer."
+msgstr "%(name)s : le motif de l'absence du %(date)s n'a pas été accepté. Ouvrez l'application pour lire la réponse."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "%s arrived late"
+msgstr "Retard de %s"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "%s is absent"
+msgstr "Absence de %s"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model,name:algharb_school_portal_ma.model_algharb_school_absence_alert
+msgid "Absence Alert to a Family"
+msgstr "Alerte d'absence à une famille"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__kind__absent
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__told_kind__absent
+msgid "Absent"
+msgstr "Absent"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__reason_state__accepted
+msgid "Accepted"
+msgstr "Accepté"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__state
+msgid "Alert"
+msgstr "Alerte"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__called_at
+msgid "Called At"
+msgstr "Appelée le"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__called_by_id
+msgid "Called by"
+msgstr "Appelée par"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "Correction: %(name)s is at school, and arrived late on %(date)s."
+msgstr "Correction : %(name)s est à l'école, arrivé(e) en retard le %(date)s."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "Correction: %s was present"
+msgstr "Correction : %s était présent(e)"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__decided_by_id
+msgid "Decided by"
+msgstr "Décidé par"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__reason_state
+msgid "Decision"
+msgstr "Décision"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__mail_ids
+msgid "Emails"
+msgstr "Emails"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__mail_count
+msgid "Emails Written"
+msgstr "Emails écrits"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__told_kind
+msgid "Family Told"
+msgstr "Famille informée de"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__family_reason
+msgid "Family's Reason"
+msgstr "Motif de la famille"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__kind
+msgid "Kind"
+msgstr "Type"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__kind__late
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__told_kind__late
+msgid "Late"
+msgstr "En retard"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__state__unreached
+msgid "Not reached"
+msgstr "Non jointe"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__state__none
+msgid "Nothing to send"
+msgstr "Rien à envoyer"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.constraint,message:algharb_school_portal_ma.constraint_algharb_school_absence_alert_student_date_uniq
+msgid "One alert per pupil and day."
+msgstr "Une seule alerte par élève et par jour."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__kind__present
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__told_kind__present
+msgid "Present"
+msgstr "Présent"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__reason_at
+msgid "Reason Given At"
+msgstr "Motif donné le"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "Reason accepted"
+msgstr "Motif accepté"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "Reason for an absence"
+msgstr "Motif d'une absence"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "Reason refused"
+msgstr "Motif refusé"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__reason_state__refused
+msgid "Refused"
+msgstr "Refusé"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__roll_id
+msgid "Roll"
+msgstr "Appel"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__answer
+msgid "School's Answer"
+msgstr "Réponse de l'école"
+
+#. module: algharb_school_portal_ma
+#: model:ir.actions.server,name:algharb_school_portal_ma.cron_absence_alert_ir_actions_server
+msgid "School: tell families about absences and lateness"
+msgstr "École : prévenir les familles des absences et retards"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__state__email
+msgid "Sent by email"
+msgstr "Envoyée par email"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__state__push
+msgid "Sent to the phone"
+msgstr "Envoyée sur le téléphone"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "The date"
+msgstr "La date"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid ""
+"This absence cannot be explained online any more: please contact the school."
+msgstr "Cette absence ne peut plus être expliquée en ligne : veuillez contacter l'école."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "This absence was corrected: there is nothing left to decide."
+msgstr "Cette absence a été corrigée : il n'y a plus rien à décider."
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__due_at
+msgid "To Send At"
+msgstr "À envoyer le"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__reason_state__asked
+msgid "To decide"
+msgstr "À traiter"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields.selection,name:algharb_school_portal_ma.selection__algharb_school_absence_alert__state__pending
+msgid "To send"
+msgstr "À envoyer"
+
+#. module: algharb_school_portal_ma
+#: model:ir.model.fields,field_description:algharb_school_portal_ma.field_algharb_school_absence_alert__told_at
+msgid "Told At"
+msgstr "Informée le"
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "Write the reason of the absence."
+msgstr "Écrivez le motif de l'absence."
+
+#. module: algharb_school_portal_ma
+#. odoo-python
+#: code:addons/algharb_school_portal_ma/models/absence_alert.py:0
+msgid "Write why the reason is refused: the family will read it."
+msgstr "Écrivez pourquoi le motif est refusé : la famille le lira."

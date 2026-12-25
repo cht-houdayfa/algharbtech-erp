@@ -3129,7 +3129,8 @@
       "splitEmpty": "Type the amount paid for at least one pupil or fee.",
       "guardianName": "Enter the guardian's name.",
       "secondGuardian": "Enter the second guardian to bill them.",
-      "payerName": "Enter the name of the person billed."
+      "payerName": "Enter the name of the person billed.",
+      "absenceReason": "Write the reason of the absence."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3249,7 +3250,10 @@
       "assessmentSaved": "Assessment settings saved.",
       "busTimes": "Pupils' times saved.",
       "guardiansSaved": "Guardians and billing saved.",
-      "insuranceSaved": "Insurance information saved."
+      "insuranceSaved": "Insurance information saved.",
+      "reasonAccepted": "Reason accepted: the absence is justified and the family is told.",
+      "reasonRefused": "Reason refused: the family is told.",
+      "familyCalled": "Call recorded."
     },
     "fees": {
       "registration": "Registration",
@@ -3559,6 +3563,41 @@
         "sent": "Roll sent: {name}.",
         "conflict": "Not applied: a more recent roll was saved meanwhile for {name}. Check it and correct it if needed.",
         "refused": "The roll {name} was refused:"
+      },
+      "alerts": {
+        "title": "Alerts to families",
+        "intro": "Ten minutes after the roll call, each family is told of an absence or lateness on their phone, or by email if notifications are off. If the roll is corrected later, they are told that too.",
+        "summary": "{reasons} reason(s) to decide · {calls} family(ies) to call today",
+        "reasons": "Reasons given by families",
+        "reasonsHelp": "Accepting justifies the absence. If you refuse, the family reads your answer.",
+        "noReasons": "No reason waiting for a decision.",
+        "accept": "Accept",
+        "refuse": "Refuse",
+        "answer": "Answer to the family if you refuse",
+        "toCall": "Families to call",
+        "toCallHelp": "No alert reached them: no notifications turned on, and no email or an email that was not delivered.",
+        "noneToCall": "No family to call for this day.",
+        "callToCorrect": "You had called about an absence recorded by mistake: tell them the pupil was present.",
+        "noPhone": "No phone number: complete the pupil's file",
+        "called": "I called them",
+        "calledBy": "Called by {name}",
+        "dayAlerts": "Alerts of {date}",
+        "noAlerts": "No alert for this day.",
+        "states": {
+          "none": "No alert",
+          "pending": "Sending soon",
+          "push": "Phone",
+          "email": "Email",
+          "unreached": "Not reached"
+        },
+        "decided": "Recent decisions",
+        "decisions": {
+          "asked": "To decide",
+          "accepted": "Accepted",
+          "refused": "Refused"
+        },
+        "answered": "Answer: {answer}",
+        "change": "Change the decision"
       }
     },
     "grades": {
@@ -5115,7 +5154,7 @@
     "teacher": "Teacher:",
     "results": "Results",
     "noResults": "The school has not published the results of a term yet.",
-    "justifyHelp": "To justify an absence, send the certificate to the school.",
+    "justifyHelp": "To justify an absence, write its reason here; the school may ask for a certificate.",
     "accountTitle": "Fees and payments",
     "accountIntro": "Your invoices, payments and receipts. Pay at the school by cash, cheque or transfer.",
     "accountIntroCard": "Your invoices, payments and receipts. Pay online by card (secure CMI page) or at the school.",
@@ -5227,6 +5266,19 @@
       "helpCard": "Tick what you want to pay now (a child, transport…), then pay by card.",
       "chosen": "Chosen:",
       "payChosen": "Pay the selection by card"
+    },
+    "absence": {
+      "write": "Write the reason",
+      "placeholder": "e.g. family trip, illness",
+      "help": "No medical details are needed. The school may ask for a certificate.",
+      "send": "Send to the school",
+      "sent": "Reason sent. The school will answer here.",
+      "states": {
+        "asked": "Waiting for the school",
+        "accepted": "Accepted",
+        "refused": "Refused"
+      },
+      "answer": "School's answer:"
     }
   },
   "teacher": {

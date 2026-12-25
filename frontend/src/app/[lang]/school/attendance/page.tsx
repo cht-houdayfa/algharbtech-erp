@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getRoll, getSetup } from "@/lib/school";
+import { getAbsenceDesk, getRoll, getSetup } from "@/lib/school";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../common";
 import { RollForm } from "./roll-form";
@@ -41,13 +41,22 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const classes = setupRes.data.classes;
   if (classes.length === 0) return <Card><p className="text-sm text-ink-500">{t.classes.none}</p></Card>;
   const classId = classes.find((c) => String(c.id) === str(sp.class))?.id ?? classes[0].id;
-  const res = await guarded(locale, t.noAccess, () => getRoll(locale, key, classId, date));
+  const [res, desk] = await Promise.all([
+    guarded(locale, t.noAccess, () => getRoll(locale, key, classId, date)),
+    getAbsenceDesk(locale, key).catch(() => null),
+  ]);
   if ("denied" in res) return res.denied;
   const roll = res.data;
   const base = `/${locale}/school/attendance`;
   return (
     <div className="flex flex-col gap-6">
       <DoneNote t={t} done={sp.done} />
+      {desk && (
+        <Link href={`${base}/alerts`} className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl px-4 py-3 text-sm ring-1 ${desk.reasons.length + desk.to_call.length > 0 ? "bg-warning-100 text-warning-700 ring-warning-100" : "bg-white text-ink-500 ring-sand-200"} hover:underline`}>
+          <span className="font-semibold">{t.attendance.alerts.title}</span>
+          <span>{t.attendance.alerts.summary.replace("{reasons}", String(desk.reasons.length)).replace("{calls}", String(desk.to_call.length))}</span>
+        </Link>
+      )}
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <form action={base} className="mb-5 flex flex-wrap items-end gap-3">
