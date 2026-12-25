@@ -1,22 +1,28 @@
 #!/usr/bin/env bash
-# Read-only diagnostics of the demo's own containers. Changes nothing on the server.
+# Evidence while frozen, then a restart of ONE container: the demo's own Odoo.
 set -u
-P=algharb-demo; O=$P-odoo-1; D=$P-db-1
-red() { sed -E 's/(access_token|token|session_id|password|passwd|signature|key)=[^& "]+/\1=***/gI; s#(/signup/|/reset/|/invite/)[^ "?]+#\1***#gI; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<email>/g'; }
+P=algharb-demo; O=$P-odoo-1; ODB=algharb-demo-db-1
+red() { sed -E 's/(access_token|token|session_id|password|passwd)=[^& "]+/\1=***/gI'; }
 h() { echo; echo "##### $*"; }
-h now; date -u; uptime; nproc; free -m; df -h / | tail -1
-h containers; docker ps -a --filter "name=algharb-" --format '{{.Names}}\t{{.Status}}'
-h state; for c in $O $D $P-frontend-1 $P-caddy-1; do docker inspect -f '{{.Name}} started={{.State.StartedAt}} restarts={{.RestartCount}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} memlimit={{.HostConfig.Memory}} cpus={{.HostConfig.NanoCpus}}' $c; done
-h stats; docker stats --no-stream --format '{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.PIDs}}' | grep algharb-
-h conf; docker exec $O grep -E '^(workers|max_cron|limit_|gevent|proxy_mode|db_maxconn)' /etc/odoo/odoo.conf
-h processes; docker top $O -eo pid,ppid,lstart,etimes,time,rss,stat,wchan:20,args | cut -c1-260 | red
-h sockets-odoo; docker exec $O cat /proc/net/tcp | awk 'NR==1 || $2 ~ /:1F85$|:1F88$/ || $3 ~ /:1F85$/' | head -60
-h oom; (journalctl -k --since "-6h" --no-pager 2>&1 | grep -iE 'oom|killed process' | tail -10) || true
-h base-url; docker exec $D psql -U odoo -d demo -tAc "select key,value from ir_config_parameter where key in ('web.base.url','report.url','web.base.url.freeze')"
-h pg-activity; docker exec $D psql -U odoo -d demo -c "select pid,state,wait_event_type,wait_event,now()-xact_start as xact,now()-state_change as since,left(regexp_replace(query,'''[^'']*''','?','g'),90) q from pg_stat_activity where datname='demo' order by xact_start"
-h log-key-events; docker logs --since 4h $O 2>&1 | grep -iE 'wkhtmltopdf|timeout|limit|killed|WorkerHTTP|MemoryError|CRITICAL|ERROR|Traceback|OperationalError|too many|alive|Generating' | red | cut -c1-300 | tail -120
-h log-requests-per-minute; docker logs --since 4h $O 2>&1 | grep werkzeug | awk '{print $1,substr($2,1,5)}' | sort | uniq -c | tail -130
-h log-slowest; docker logs --since 4h $O 2>&1 | grep werkzeug | awk '{t=$NF+$(NF-1); if (t>5) print}' | red | cut -c1-260 | tail -60
-h log-tail; docker logs --tail 60 $O 2>&1 | red | cut -c1-260
-h frontend-log; docker logs --since 4h $P-frontend-1 2>&1 | red | cut -c1-240 | tail -40
-h probe; for u in ar/login web/health web/login; do curl -s -m 25 -o /dev/null -w "$u %{http_code} %{time_total}s\n" "https://erp.algharbtech.ma/$u"; done
+h ips; date -u; for c in $O $P-caddy-1 $P-frontend-1; do docker inspect -f '{{.Name}} {{range $k,$v := .NetworkSettings.Networks}}{{$k}}={{$v.IPAddress}} {{end}}' $c; done
+h listen-queue; docker exec $O cat /proc/net/tcp | awk '$2 ~ /:1F85$/ && $4=="0A" {print $5}'
+h pdf-processes; docker top $O -eo pid,ppid,etimes,time,stat,wchan:20,args | grep wkhtmlto | red | cut -c1-900
+h callback-urls; docker exec $O sh -c 'grep -ohE "(src|href)=\"[^\"]+\"" /tmp/report.*.html 2>/dev/null | grep -v "data:" | sort | uniq -c | sort -rn | head -20' | red
+h odoo-source; docker exec $O python3 - <<'PY'
+import inspect,odoo,re,os
+f=os.path.join(os.path.dirname(odoo.__file__),'addons/base/models/ir_actions_report.py') if odoo.__file__ else None
+if not f or not os.path.exists(f):
+    import glob; f=glob.glob('/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_actions_report.py')[0]
+s=open(f).read().split('\n')
+for i,l in enumerate(s,1):
+    if re.search(r'report\.url|base_url|subprocess|communicate|cookie',l): print(i,l[:170])
+PY
+h while-frozen-8069-vs-8072
+A=$(docker exec $O sh -c 'grep -ohE "/web/assets/[^\"]+" /tmp/report.*.html 2>/dev/null | head -1'); echo "asset=$A"
+for port in 8069 8072; do for u in /web/health "$A"; do docker exec $O curl -s -m 8 -o /dev/null -w "$port $u %{http_code} %{size_download}B %{time_total}s\n" "http://localhost:$port$u"; done; done
+h restart; docker restart -t 10 $O; 
+for i in $(seq 1 20); do c=$(docker exec $O curl -s -m 3 -o /dev/null -w '%{http_code}' http://localhost:8069/web/health); echo "$i $c"; [ "$c" = 200 ] && break; sleep 2; done
+h after; docker exec $O cat /proc/net/tcp | awk '$2 ~ /:1F85$/ && $4=="0A" {print "listen queue",$5}'
+docker top $O -eo pid,args | grep -c wkhtmlto
+docker ps --format '{{.Names}}\t{{.Status}}'  | grep algharb
+for u in ar/login web/health web/login; do curl -s -m 25 -o /dev/null -w "$u %{http_code} %{time_total}s\n" "https://erp.algharbtech.ma/$u"; done
