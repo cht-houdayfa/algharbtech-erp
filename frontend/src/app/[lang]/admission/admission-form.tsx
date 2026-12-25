@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { submitAdmission, type AdmissionError, type AdmissionFormState } from "./actions";
 
 type T = Dictionary["admission"];
-type Info = { levels: { id: number; name: string; full: boolean; fees: string }[]; transport: string | null; canteen: string | null; privacy: string[] };
+type Info = { levels: { id: number; name: string; full: boolean }[]; transport: boolean; canteen: boolean; privacy: string[] };
 
 export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info: Info }) {
   const [state, action, pending] = useActionState<AdmissionFormState, FormData>(submitAdmission, {});
@@ -30,7 +30,7 @@ export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info:
 
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-3 text-sm font-semibold text-brand-700">{t.sectionChild}</legend>
-        <Field label={t.level} error={err("level")} help={chosen ? (chosen.full ? t.levelFull : chosen.fees) : undefined}>
+        <Field label={t.level} error={err("level")} help={chosen?.full ? t.levelFull : undefined}>
           <select key={v.level_id ?? ""} name="level_id" required defaultValue={v.level_id ?? ""} onChange={(e) => setLevel(e.target.value)} className={inputClass} aria-invalid={invalid("level")}>
             <option value="" disabled>{t.chooseLevel}</option>
             {info.levels.map((l) => <option key={l.id} value={l.id}>{l.full ? `${l.name} · ${t.waitlistShort}` : l.name}</option>)}
@@ -65,13 +65,13 @@ export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info:
             {info.transport && (
               <label className="flex items-center gap-2">
                 <input type="checkbox" name="transport" value="1" defaultChecked={v.transport === "1"} className="size-4 accent-brand-600" />
-                {t.transport} <span className="text-ink-500">({t.perMonth.replace("{amount}", info.transport)})</span>
+                {t.transport}
               </label>
             )}
             {info.canteen && (
               <label className="flex items-center gap-2">
                 <input type="checkbox" name="canteen" value="1" defaultChecked={v.canteen === "1"} className="size-4 accent-brand-600" />
-                {t.canteen} <span className="text-ink-500">({t.perMonth.replace("{amount}", info.canteen)})</span>
+                {t.canteen}
               </label>
             )}
           </div>

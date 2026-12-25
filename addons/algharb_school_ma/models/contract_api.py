@@ -226,8 +226,7 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def algharb_school_fees_publish(self, year_id, email=False, link_base=""):
-        """Announces the year's fees to every family (parents' area notice, and email if asked) and shows them on
-        the school's public admission page."""
+        """Announces the year's fees to every family (parents' area notice, and email if asked)."""
         self._algharb_check(manager=True)
         year = self._algharb_contract_year(year_id)
         data = self.algharb_school_fees(year.id)
