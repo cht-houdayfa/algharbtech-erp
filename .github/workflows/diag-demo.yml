@@ -1,0 +1,31 @@
+# Temporary, read-only measurements of the demo server. Not meant for main.
+# The result is encrypted before it is printed: this repository's logs are public.
+name: Measure demo (read-only)
+on:
+  push:
+    branches: [claude/project-thread-ioxelb]
+    paths: [".github/diag/**", ".github/workflows/diag-demo.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: demo-server
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
+      USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -o BatchMode=yes "$USER_NAME@$HOST" 'timeout 420 bash -s' < .github/diag/collect.sh > out.txt 2>&1 || true
+          gzip -c out.txt | openssl smime -encrypt -aes256 -binary -outform DER .github/diag/pub.pem | base64 -w 160 | sed 's/^/DATA:/'
