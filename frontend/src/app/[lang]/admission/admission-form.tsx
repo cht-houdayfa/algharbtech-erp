@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { submitAdmission, type AdmissionError, type AdmissionFormState } from "./actions";
 
 type T = Dictionary["admission"];
-type Info = { levels: { id: number; name: string; full: boolean }[]; transport: boolean; canteen: boolean; privacy: string[] };
+type Info = { levels: { id: number; name: string; full: boolean }[]; transport: boolean; canteen: boolean; privacy: string[]; details: string[] };
 
 export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info: Info }) {
   const [state, action, pending] = useActionState<AdmissionFormState, FormData>(submitAdmission, {});
@@ -28,22 +28,23 @@ export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info:
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
+      <p className="-mb-2 text-xs text-ink-500">{t.requiredFields}</p>
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-3 text-sm font-semibold text-brand-700">{t.sectionChild}</legend>
-        <Field label={t.level} error={err("level")} help={chosen?.full ? t.levelFull : undefined}>
+        <Field label={`${t.level} *`} error={err("level")} help={chosen?.full ? t.levelFull : undefined}>
           <select key={v.level_id ?? ""} name="level_id" required defaultValue={v.level_id ?? ""} onChange={(e) => setLevel(e.target.value)} className={inputClass} aria-invalid={invalid("level")}>
             <option value="" disabled>{t.chooseLevel}</option>
             {info.levels.map((l) => <option key={l.id} value={l.id}>{l.full ? `${l.name} · ${t.waitlistShort}` : l.name}</option>)}
           </select>
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t.childName} error={err("child")}>
+          <Field label={`${t.childName} *`} error={err("child")}>
             <input name="child_name" required maxLength={120} defaultValue={v.child_name} className={inputClass} aria-invalid={invalid("child")} />
           </Field>
           <Field label={t.childNameLatin} help={t.childNameLatinHelp}>
             <input name="child_name_latin" maxLength={120} dir="ltr" defaultValue={v.child_name_latin} className={inputClass} />
           </Field>
-          <Field label={t.birthDate} error={err("birth")}>
+          <Field label={`${t.birthDate} *`} error={err("birth")}>
             <input name="birth_date" type="date" required dir="ltr" defaultValue={v.birth_date} className={inputClass} aria-invalid={invalid("birth")} />
           </Field>
           <Field label={t.gender}>
@@ -84,10 +85,10 @@ export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info:
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-3 text-sm font-semibold text-brand-700">{t.sectionFamily}</legend>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t.guardianName} error={err("guardian")}>
+          <Field label={`${t.guardianName} *`} error={err("guardian")}>
             <input name="guardian_name" required maxLength={120} autoComplete="name" defaultValue={v.guardian_name} className={inputClass} aria-invalid={invalid("guardian")} />
           </Field>
-          <Field label={t.phone} error={err("phone")} help={t.phoneHelp}>
+          <Field label={`${t.phone} *`} error={err("phone")} help={t.phoneHelp}>
             <input name="guardian_phone" type="tel" required autoComplete="tel" dir="ltr" maxLength={32} defaultValue={v.guardian_phone} className={inputClass} aria-invalid={invalid("phone")} />
           </Field>
           <Field label={t.email} error={err("email")} help={t.emailHelp}>
@@ -112,7 +113,13 @@ export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info:
       {info.privacy.length > 0 && (
         <section className="rounded-xl bg-sand-100 px-4 py-3 text-xs text-ink-700">
           <h2 className="mb-1 font-semibold">{t.privacyTitle}</h2>
-          <ul className="list-disc space-y-1 ps-4">{info.privacy.map((line) => <li key={line} dir="auto">{line}</li>)}</ul>
+          <p>{info.privacy.join(" ")}</p>
+          {info.details.length > 0 && (
+            <details className="mt-1">
+              <summary className="cursor-pointer font-medium text-brand-700">{t.privacyMore}</summary>
+              <ul className="mt-1 list-disc space-y-1 ps-4">{info.details.map((line) => <li key={line}>{line}</li>)}</ul>
+            </details>
+          )}
         </section>
       )}
       <label className="flex items-start gap-2 text-sm text-ink-700">

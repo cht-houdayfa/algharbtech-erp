@@ -5505,7 +5505,9 @@
     "language": "Language for messages",
     "languageHelp": "The school's messages and invoices in this language.",
     "message": "Message to the school",
-    "consent": "I have read this notice and agree that the school processes these details, including the health details I gave (law 09-08).",
+    "consent": "I have read this notice and agree that the school processes these details, including the health details.",
+    "privacyMore": "More details",
+    "requiredFields": "Fields marked * are required, the others are optional.",
     "sending": "Sending…",
     "submit": "Send the application",
     "errors": {

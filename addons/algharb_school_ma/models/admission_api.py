@@ -213,11 +213,12 @@ class AlgharbSchoolApplication(models.Model):
         year = company.algharb_school_admission_year_id
         today = fields.Date.context_today(self)
         is_open = bool(year and year.state == "open" and year.date_end >= today)
+        notice, details = company._algharb_privacy_notice()
         info = {"school": company.name, "company_id": company.id, "logo": bool(company.logo),
                 "open": is_open, "year": None, "levels": [],
                 "note": company.algharb_school_admission_note or "",
                 "transport": bool(company.algharb_school_transport_fee), "canteen": bool(company.algharb_school_canteen_fee),
-                "privacy": company._algharb_privacy_notice()}
+                "privacy": notice, "privacy_details": details}
         if not is_open:
             return info
         seats = year._seats_by_level()
@@ -242,7 +243,7 @@ class AlgharbSchoolApplication(models.Model):
         year, level = company.algharb_school_admission_year_id, self.env["algharb.school.level"].sudo().browse(data["level_id"])
         family = self._algharb_find_family(company, data["guardian_phone"], data["guardian_email"])
         app = self.sudo().create({
-            **data, "consent_on": fields.Datetime.now(), "consent_notice": "\n".join(info["privacy"]), "source": "web", "family_id": family.id or False,
+            **data, "consent_on": fields.Datetime.now(), "consent_notice": "\n".join(info["privacy"] + info["privacy_details"]), "source": "web", "family_id": family.id or False,
             "state": "waitlist" if self._algharb_level_full(year, level) else "new",
         })
         lang = lang if lang in ("ar", "fr", "en") else "fr"

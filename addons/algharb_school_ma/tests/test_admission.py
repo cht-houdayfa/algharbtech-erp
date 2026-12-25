@@ -135,7 +135,8 @@ class TestAdmission(TransactionCase):
         self.S.algharb_school_admission_settings_save({"year_id": self.year, "cndp_number": "A-123/2027", "hosting": "FI"})
         settings = self.S.algharb_school_admission_settings_save({"year_id": self.year, "note": "x"})  # kept when not sent
         self.assertEqual((settings["cndp_number"], settings["hosting"]), ("A-123/2027", "FI"))
-        notice = "\n".join(self.public._algharb_public_info()["privacy"])
+        info = self.public._algharb_public_info()
+        notice = "\n".join(info["privacy"])
         for text in ("09-08", "Finland", "A-123/2027", "contact@ecole.example"):
             self.assertIn(text, notice)
         with self.assertRaises(UserError):
@@ -143,7 +144,7 @@ class TestAdmission(TransactionCase):
         done = self.public._algharb_public_apply(self._form(), "", "fr")
         app = self.env["algharb.school.application"].search([("name", "=", done["ref"])])
         self.assertTrue(app.consent_on)
-        self.assertEqual(app.consent_notice, notice)
+        self.assertEqual(app.consent_notice, "\n".join([notice, *info["privacy_details"]]))  # all that was shown is kept
         self.assertTrue(self.S.algharb_school_admission_detail(app.id)["application"]["consent_on"])
         office = self.S.algharb_school_admission_create(self._form(child_name="Sara Tazi", birth_date="2085-07-07"))
         self.assertIsNone(office["application"]["consent_on"])  # nobody ticked the box

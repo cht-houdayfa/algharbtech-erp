@@ -133,23 +133,26 @@ class ResCompany(models.Model):
         help="The country of the server, told to families on the admission form when it is not Morocco.")
 
     def _algharb_privacy_notice(self):
-        """What families are told before they send an application (law 09-08), in the language of the context: [line]."""
+        """What families are told before they send an application (law 09-08, article 5), in the language of the context:
+        (the notice on the form, the details behind it), two lists of sentences."""
         self.ensure_one()
         _ = self.env._
         country = self.algharb_school_hosting_id
-        contact = " · ".join(p for p in (self.phone, self.email) if p)
-        lines = [
-            _("%(school)s uses these details to study the application and, if the child is accepted, to follow their "
-              "schooling (law 09-08).", school=self.name),
-            _("They are read by the school's office. The health details go to the child's health record: teachers and "
-              "the bus crew only see a short alert, and only if you agree to it."),
+        # Each part keeps its own direction: an Arabic school name in a French notice, a phone number in an Arabic one.
+        contact = " · ".join(f"\u2068{p}\u2069" for p in (self.name, self.phone, self.email) if p)
+        notice = [_("These details are used to study the application and, if the child is accepted, to follow their "
+                    "schooling. The school's office reads them.")]
+        if country and country.code != "MA":
+            notice.append(_("The data is hosted outside Morocco (%(country)s).", country=country.name))
+        notice.append(_("To read, correct or object to them (law 09-08): %(contact)s.", contact=contact))
+        if self.algharb_school_cndp_number:
+            notice.append(_("CNDP authorisation no. %(number)s.", number=f"\u2068{self.algharb_school_cndp_number}\u2069"))
+        details = [
+            _("The health details go to the child's health record: teachers and the bus crew only see a short alert, "
+              "and only if you agree to it."),
             _("If the application is refused or withdrawn, its health details are deleted after %(days)s days. The "
               "health record is deleted one year after the child leaves the school.", days=KEEP_UNDECIDED),
+            _("The form is sent over the Internet, an open network: although the connection is encrypted, a third "
+              "party could unlawfully read what is sent."),
         ]
-        if country and country.code != "MA":
-            lines.append(_("The data is hosted outside Morocco (%(country)s).", country=country.name))
-        lines.append(_("You can ask to read or correct your details, or object to their use: %(contact)s.", contact=contact)
-                     if contact else _("You can ask to read or correct your details, or object to their use, at the school's office."))
-        if self.algharb_school_cndp_number:
-            lines.append(_("CNDP authorisation no. %(number)s.", number=self.algharb_school_cndp_number))
-        return lines
+        return notice, details

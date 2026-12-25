@@ -8282,10 +8282,8 @@ msgstr "جهة اتصال الولي الثاني"
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"%(school)s uses these details to study the application and, if the child is "
-"accepted, to follow their schooling (law 09-08)."
-msgstr "تستعمل %(school)s هذه المعطيات لدراسة طلب التسجيل، ولتتبع تمدرس الطفل إذا قُبل (القانون 09-08)."
+msgid "These details are used to study the application and, if the child is accepted, to follow their schooling. The school's office reads them."
+msgstr "تُستعمل هذه المعطيات لدراسة طلب التسجيل ولتتبع تمدرس الطفل إذا قُبل، وتطلع عليها إدارة المدرسة."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_health__special_needs
@@ -8359,11 +8357,8 @@ msgstr "المعطيات مستضافة خارج المغرب (%(country)s)."
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"They are read by the school's office. The health details go to the child's "
-"health record: teachers and the bus crew only see a short alert, and only if"
-" you agree to it."
-msgstr "تطلع عليها إدارة المدرسة. وتُحفظ المعلومات الصحية في الملف الصحي للطفل: لا يرى الأساتذة وطاقم الحافلة إلا تنبيها مختصرا، وفقط إذا وافقتم على ذلك."
+msgid "The health details go to the child's health record: teachers and the bus crew only see a short alert, and only if you agree to it."
+msgstr "تُحفظ المعلومات الصحية في الملف الصحي للطفل: لا يرى الأساتذة وطاقم الحافلة إلا تنبيها مختصرا، وفقط إذا وافقتم على ذلك."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_application__consent_on
@@ -8375,18 +8370,14 @@ msgstr "متى وافقت الأسرة، عبر الاستمارة الإلكت�
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"You can ask to read or correct your details, or object to their use, at the "
-"school's office."
-msgstr "يمكنكم طلب الاطلاع على معطياتكم أو تصحيحها أو الاعتراض على استعمالها لدى إدارة المدرسة."
+msgid "To read, correct or object to them (law 09-08): %(contact)s."
+msgstr "للاطلاع عليها أو تصحيحها أو الاعتراض عليها (القانون ⁦09-08⁩): %(contact)s."
 
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"You can ask to read or correct your details, or object to their use: "
-"%(contact)s."
-msgstr "يمكنكم طلب الاطلاع على معطياتكم أو تصحيحها أو الاعتراض على استعمالها: %(contact)s."
+msgid "The form is sent over the Internet, an open network: although the connection is encrypted, a third party could unlawfully read what is sent."
+msgstr "تُرسل الاستمارة عبر الإنترنت، وهي شبكة مفتوحة: رغم تشفير الاتصال، قد يطلع طرف ثالث غير مرخص له على ما يُرسل."
 
 #. module: algharb_school_ma
 #. odoo-python

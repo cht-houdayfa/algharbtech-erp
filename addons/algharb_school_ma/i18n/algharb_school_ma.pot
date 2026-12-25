@@ -8210,9 +8210,7 @@ msgstr ""
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"%(school)s uses these details to study the application and, if the child is "
-"accepted, to follow their schooling (law 09-08)."
+msgid "These details are used to study the application and, if the child is accepted, to follow their schooling. The school's office reads them."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -8287,10 +8285,7 @@ msgstr ""
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"They are read by the school's office. The health details go to the child's "
-"health record: teachers and the bus crew only see a short alert, and only if"
-" you agree to it."
+msgid "The health details go to the child's health record: teachers and the bus crew only see a short alert, and only if you agree to it."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -8303,17 +8298,13 @@ msgstr ""
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"You can ask to read or correct your details, or object to their use, at the "
-"school's office."
+msgid "To read, correct or object to them (law 09-08): %(contact)s."
 msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/admission.py:0
-msgid ""
-"You can ask to read or correct your details, or object to their use: "
-"%(contact)s."
+msgid "The form is sent over the Internet, an open network: although the connection is encrypted, a third party could unlawfully read what is sent."
 msgstr ""
 
 #. module: algharb_school_ma
