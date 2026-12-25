@@ -74,6 +74,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                   <Link href={`${base}/${p.id}`} className="font-medium hover:underline"><bdi>{p.name}</bdi></Link>
                   <span className="text-xs text-ink-500"><bdi>{p.class_name}</bdi>{p.contact && <> · <span dir="ltr">{p.contact}</span></>}</span>
                   <HealthAlerts alerts={p.alerts} severe={p.severe} />
+                  {p.special_needs && <span className="rounded-lg bg-warning-100 px-2 py-0.5 text-xs font-semibold text-warning-700">{k.specialNeedsShort}</span>}
                 </div>
                 <div className="flex flex-wrap gap-1 text-xs">
                   {!p.exists ? <span className="rounded-lg bg-sand-100 px-2 py-0.5 text-ink-500">{k.empty}</span>

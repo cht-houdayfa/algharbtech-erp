@@ -11,7 +11,7 @@ export type AdmissionLevel = { id: number; name: string; cycle: string; tuition:
 export type AdmissionInfo = {
   school: string; company_id?: number; logo?: boolean; open: boolean; year: { id: number; name: string; date_start: string } | null; levels: AdmissionLevel[];
   note: string; currency: string; transport: boolean; canteen: boolean; transport_fee: number; canteen_fee: number;
-  insurance?: string; fees?: PublicFees[];
+  insurance?: string; privacy?: string[]; fees?: PublicFees[];
 };
 export type PublicFees = { year: string; levels: { name: string; tuition: number; registration: number; reregistration: number }[] };
 export type ApplyResult = { ok: true; ref: string; token: string; state: AdmissionState; emailed: boolean } | { ok: false; error: string; message?: string };
@@ -53,10 +53,11 @@ export type Application = {
   guardian_name: string; guardian_phone: string; guardian_email: string; guardian_lang: Locale; city: string; message: string;
   family_id: number | null; family_name: string; internal_note: string; refusal_reason: string; decided_on: string | null;
   student_id: number | null; student_name: string; class_name: string; invoice_id: number | null; invoice_name: string;
-  invoice_total: number; position: number | null;
+  invoice_total: number; position: number | null; consent_on: string | null;
 };
 export type SeatRow = { level_id: number; level_name: string; classes: number; capacity: number | null; pupils: number; left: number | null; open: number; waitlist: number; accepted: number };
-export type AdmissionSettings = { year_id: number | null; year_name: string; note: string; years: Year[]; can_edit: boolean };
+export type AdmissionSettings = { year_id: number | null; year_name: string; note: string; years: Year[];
+  cndp_number: string; hosting: string; countries: { code: string; name: string }[]; can_edit: boolean };
 export type Admissions = {
   settings: AdmissionSettings; year: Year | null; counts: Record<AdmissionState, number>; seats: SeatRow[]; applications: Application[];
 };

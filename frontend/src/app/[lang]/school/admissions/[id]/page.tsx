@@ -84,6 +84,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
               <Row label={a1.email}>{a.guardian_email && <a href={`mailto:${a.guardian_email}`} dir="ltr" className="text-brand-700 hover:underline"><bdi>{a.guardian_email}</bdi></a>}</Row>
               <Row label={a1.city}>{a.city}</Row>
               <Row label={a1.language}>{langs[a.guardian_lang]}</Row>
+              <Row label={k.agreed}>{a.consent_on ? formatDate(a.consent_on, locale) : a.source === "office" ? k.agreedNone : ""}</Row>
               <Row label={a1.message}><span dir="auto" className="block whitespace-pre-line">{a.message}</span></Row>
             </dl>
             {family && open && (

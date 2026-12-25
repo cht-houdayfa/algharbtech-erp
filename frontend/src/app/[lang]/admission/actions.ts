@@ -43,7 +43,7 @@ export async function submitAdmission(_prev: AdmissionFormState, form: FormData)
 
   const result = await admissionPost<ApplyResult>("/algharb/school/admission/apply", {
     lang, link_base: await requestBaseUrl(),
-    vals: { ...values, level_id: Number(values.level_id), transport: values.transport === "1", canteen: values.canteen === "1" },
+    vals: { ...values, level_id: Number(values.level_id), transport: values.transport === "1", canteen: values.canteen === "1", consent: true },
   });
   if (!result) return { error: "unavailable", values };
   if (!result.ok) return { error: "server", message: result.message, values };

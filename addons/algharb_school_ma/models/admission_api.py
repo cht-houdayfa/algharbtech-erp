@@ -51,7 +51,7 @@ class AlgharbSchoolApplication(models.Model):
             "student_name": self.student_id.name or "", "class_name": self.student_id.class_id.name or "",
             "invoice_id": self.invoice_id.id or None, "invoice_name": self.invoice_id.name or "",
             "invoice_total": self.invoice_id.amount_total if self.invoice_id else 0.0,
-            "position": positions.get(self.id),
+            "position": positions.get(self.id), "consent_on": _ds(self.consent_on.date()) if self.consent_on else None,
         }
 
     @api.model
@@ -212,7 +212,8 @@ class AlgharbSchoolApplication(models.Model):
                 "note": company.algharb_school_admission_note or "", "currency": company.currency_id.name,
                 "transport": bool(company.algharb_school_transport_fee), "canteen": bool(company.algharb_school_canteen_fee),
                 "transport_fee": company.algharb_school_transport_fee, "canteen_fee": company.algharb_school_canteen_fee,
-                "insurance": company.algharb_school_insurance_note or "", "fees": self._algharb_public_fees(company, year)}
+                "insurance": company.algharb_school_insurance_note or "", "privacy": company._algharb_privacy_notice(),
+                "fees": self._algharb_public_fees(company, year)}
         if not is_open:
             return info
         seats = year._seats_by_level()
@@ -246,13 +247,15 @@ class AlgharbSchoolApplication(models.Model):
         info = self._algharb_public_info()
         if not info["open"]:
             raise UserError(self.env._("Online applications are closed."))
+        if not vals.get("consent"):
+            raise UserError(self.env._("Please accept the processing of the details to send the application."))
         company = self.sudo()._algharb_public_company()
         data = self._algharb_clean(company, vals)
         self._algharb_check_duplicate(data)
         year, level = company.algharb_school_admission_year_id, self.env["algharb.school.level"].sudo().browse(data["level_id"])
         family = self._algharb_find_family(company, data["guardian_phone"], data["guardian_email"])
         app = self.sudo().create({
-            **data, "source": "web", "family_id": family.id or False,
+            **data, "consent_on": fields.Datetime.now(), "consent_notice": "\n".join(info["privacy"]), "source": "web", "family_id": family.id or False,
             "state": "waitlist" if self._algharb_level_full(year, level) else "new",
         })
         lang = lang if lang in ("ar", "fr", "en") else "fr"
@@ -287,6 +290,9 @@ class AlgharbStudent(models.Model):
         years = self.env["algharb.school.year"].search([("company_id", "=", company.id), ("state", "=", "open")])
         return {"year_id": year.id or None, "year_name": year.name or "", "note": company.algharb_school_admission_note or "",
                 "years": [self._algharb_year_row(y) for y in years],
+                "cndp_number": company.algharb_school_cndp_number or "",
+                "hosting": company.algharb_school_hosting_id.code or "",
+                "countries": [{"code": c.code, "name": c.name} for c in self.env["res.country"].search([])],
                 "can_edit": self.env.user.has_group("algharb_school_ma.group_school_manager")}
 
     @api.model
@@ -438,9 +444,13 @@ class AlgharbStudent(models.Model):
         data = self._algharb_student_vals({
             "name": app.child_name, "name_latin": app.child_name_latin, "massar_code": app.massar_code,
             "birth_date": app.birth_date, "gender": app.gender, "transport": app.transport, "canteen": app.canteen,
-            "note": app.needs, "class_id": cls.id, "enrolment_date": max(today, app.year_id.date_start),
+            "class_id": cls.id, "enrolment_date": max(today, app.year_id.date_start),
         })
         student = self.create({**data, "guardian_id": guardian.id, "company_id": app.company_id.id})
+        if app.needs:  # health data: kept once, where only the office and the family read it
+            self.env["algharb.school.health"].sudo().create(
+                {"student_id": student.id, "special_needs": app.needs, "updated_by_id": self.env.uid})
+            app.needs = False
         invoice = self.env["account.move"]
         if bill:
             invoice = student._algharb_bill_registration(app.year_id, invoice_date)
@@ -495,6 +505,12 @@ class AlgharbStudent(models.Model):
         year = self._algharb_get("algharb.school.year", vals["year_id"]) if vals.get("year_id") else False
         if year and year.state != "open":
             raise UserError(self.env._("This school year is closed."))
-        company.sudo().write({"algharb_school_admission_year_id": year.id if year else False,
-                              "algharb_school_admission_note": (vals.get("note") or "").strip()[:2000] or False})
+        data = {"algharb_school_admission_year_id": year.id if year else False,
+                "algharb_school_admission_note": (vals.get("note") or "").strip()[:2000] or False}
+        if "cndp_number" in vals:
+            data["algharb_school_cndp_number"] = str(vals["cndp_number"] or "").strip()[:60] or False
+        if "hosting" in vals:
+            data["algharb_school_hosting_id"] = self.env["res.country"].search(
+                [("code", "=", str(vals["hosting"] or "").upper())], limit=1).id
+        company.sudo().write(data)
         return self._algharb_admission_settings()

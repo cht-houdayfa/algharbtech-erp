@@ -288,7 +288,7 @@ class AlgharbStudent(models.Model):
                                          "stop's time (empty: the stop's time).")
     canteen_plan = fields.Selection([("month", "Monthly Subscription"), ("meal", "Per Meal")], string="Canteen Plan",
                                     default="month", required=True, tracking=True)
-    allergies = fields.Char(string="Allergies and Diet")
+    allergies = fields.Char(string="Allergies and Diet", groups="algharb_school_ma.group_school_user")
     meal_ids = fields.One2many("algharb.school.meal", "student_id", string="Meals")
 
     def write(self, vals):

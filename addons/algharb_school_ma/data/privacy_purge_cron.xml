@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_admission_purge" model="ir.cron">
+        <field name="name">School: delete the health details of refused applications</field>
+        <field name="model_id" ref="model_algharb_school_application"/>
+        <field name="state">code</field>
+        <field name="code">model._algharb_cron_purge()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+    <record id="ir_cron_cin_purge" model="ir.cron">
+        <field name="name">School: delete identity card numbers a year after the family left</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">model._algharb_cron_purge_cin()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+</odoo>

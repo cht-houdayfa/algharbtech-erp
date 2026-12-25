@@ -3351,7 +3351,8 @@
       "editHelp": "Les modifications s'appliquent aux prochains mois facturés ; les factures déjà validées ne changent pas.",
       "working": "Enregistrement…",
       "save": "Enregistrer",
-      "create": "Inscrire"
+      "create": "Inscrire",
+      "noteHelp": "Les enseignants peuvent y avoir accès : pas d'information de santé ici, utilisez la fiche santé."
     },
     "detail": {
       "leaveDate": "Date de départ",
@@ -3985,7 +3986,13 @@
       "reasonHelp": "Facultatif, envoyé à la famille avec le refus.",
       "refuseConfirm": "Confirmer le refus",
       "emailHelp": "La famille est prévenue par e-mail en cas de liste d'attente, de refus ou d'admission.",
-      "reopen": "Rouvrir la demande"
+      "reopen": "Rouvrir la demande",
+      "cndp": "N° d'autorisation CNDP",
+      "cndpHelp": "Affiché aux familles sous le formulaire. L'école demande elle-même cette autorisation (données de santé et CIN).",
+      "hosting": "Pays d'hébergement des données",
+      "hostingHelp": "Le pays du serveur. Les familles en sont informées s'il est hors du Maroc.",
+      "agreed": "Accord de la famille",
+      "agreedNone": "Saisie au secrétariat, sans accord en ligne"
     },
     "diary": {
       "title": "Cahier de textes",
@@ -4804,7 +4811,10 @@
       "shareHelp": "Ils ne voient jamais le reste de la fiche. Sans cet accord, seule l'administration sait.",
       "agreedBy": "Accord donné par {name}",
       "familyConfirm": "Enregistrer confirme que la fiche est exacte pour cette année scolaire.",
-      "saveFamily": "Enregistrer et confirmer"
+      "saveFamily": "Enregistrer et confirmer",
+      "specialNeeds": "Santé ou besoins particuliers",
+      "specialNeedsHelp": "Repris de la demande d'inscription. Les enseignants ne le voient pas.",
+      "specialNeedsShort": "Besoins particuliers"
     },
     "contracts": {
       "title": "Contrats école–famille",
@@ -5345,7 +5355,7 @@
     "canteen": "Cantine",
     "perMonth": "{amount} par mois",
     "needs": "Santé ou besoins particuliers",
-    "needsHelp": "Allergie, traitement, accompagnement… Facultatif.",
+    "needsHelp": "Allergie, traitement, accompagnement… Facultatif, lu seulement par l'administration.",
     "guardianName": "Nom du parent ou tuteur",
     "phone": "Téléphone",
     "phoneHelp": "L'école vous appellera à ce numéro.",
@@ -5355,7 +5365,7 @@
     "language": "Langue des échanges",
     "languageHelp": "Messages et factures de l'école dans cette langue.",
     "message": "Message à l'école",
-    "consent": "J'accepte que l'école traite ces données uniquement pour étudier la demande d'inscription (loi 09-08).",
+    "consent": "J'ai lu cette information et j'accepte que l'école traite ces données, y compris les informations de santé que j'ai indiquées (loi 09-08).",
     "sending": "Envoi…",
     "submit": "Envoyer la demande",
     "errors": {
@@ -5400,7 +5410,8 @@
     },
     "another": "Inscrire un autre enfant",
     "feesTitle": "Frais de scolarité",
-    "feesHelp": "Les frais sont fixés pour toute l'année scolaire et annoncés avant la rentrée."
+    "feesHelp": "Les frais sont fixés pour toute l'année scolaire et annoncés avant la rentrée.",
+    "privacyTitle": "Vos données personnelles"
   },
   "bus": {
     "title": "Bus scolaire",

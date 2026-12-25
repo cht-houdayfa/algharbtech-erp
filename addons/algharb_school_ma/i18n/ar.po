@@ -8257,3 +8257,112 @@ msgstr "يتصرف باسم الأسرة"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__algharb_member_ids
 msgid "Second Guardian's Contact"
 msgstr "جهة اتصال الولي الثاني"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission.py:0
+msgid ""
+"%(school)s uses these details to study the application and, if the child is "
+"accepted, to follow their schooling (law 09-08)."
+msgstr "تستعمل %(school)s هذه المعطيات لدراسة طلب التسجيل، ولتتبع تمدرس الطفل إذا قُبل (القانون 09-08)."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_health__special_needs
+msgid "As the family wrote it when applying; the teachers never see it."
+msgstr "كما كتبته الأسرة في طلب التسجيل؛ لا يراه الأساتذة أبدا."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_cndp_number
+msgid "CNDP Authorisation"
+msgstr "ترخيص اللجنة الوطنية CNDP"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission.py:0
+msgid "CNDP authorisation no. %(number)s."
+msgstr "ترخيص اللجنة الوطنية CNDP رقم %(number)s."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_res_company__algharb_school_hosting_id
+msgid "Data Hosted In"
+msgstr "بلد استضافة المعطيات"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission.py:0
+msgid ""
+"If the application is refused or withdrawn, its health details are deleted "
+"after %(days)s days. The health record is deleted one year after the child "
+"leaves the school."
+msgstr "إذا رُفض الطلب أو سُحب، تُحذف معلوماته الصحية بعد %(days)s يوما. ويُحذف الملف الصحي بعد سنة من مغادرة الطفل للمدرسة."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__consent_notice
+msgid "Notice Agreed to"
+msgstr "الإشعار الذي تمت الموافقة عليه"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_cndp_number
+msgid "Number of the CNDP's authorisation, printed on the notice to families."
+msgstr "رقم ترخيص اللجنة الوطنية CNDP، يظهر في الإشعار الموجه للأسر."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission_api.py:0
+msgid "Please accept the processing of the details to send the application."
+msgstr "يرجى الموافقة على معالجة المعطيات لإرسال الطلب."
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_cin_purge_ir_actions_server
+msgid "School: delete identity card numbers a year after the family left"
+msgstr "المدرسة: حذف أرقام البطاقة الوطنية بعد سنة من مغادرة الأسرة"
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_admission_purge_ir_actions_server
+msgid "School: delete the health details of refused applications"
+msgstr "المدرسة: حذف المعلومات الصحية للطلبات المرفوضة"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_res_company__algharb_school_hosting_id
+msgid ""
+"The country of the server, told to families on the admission form when it is"
+" not Morocco."
+msgstr "بلد الخادم، تُخبَر به الأسر في استمارة التسجيل إذا كان خارج المغرب."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission.py:0
+msgid "The data is hosted outside Morocco (%(country)s)."
+msgstr "المعطيات مستضافة خارج المغرب (%(country)s)."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission.py:0
+msgid ""
+"They are read by the school's office. The health details go to the child's "
+"health record: teachers and the bus crew only see a short alert, and only if"
+" you agree to it."
+msgstr "تطلع عليها إدارة المدرسة. وتُحفظ المعلومات الصحية في الملف الصحي للطفل: لا يرى الأساتذة وطاقم الحافلة إلا تنبيها مختصرا، وفقط إذا وافقتم على ذلك."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_application__consent_on
+msgid ""
+"When the family agreed, on the online form, that the school processes these "
+"details."
+msgstr "متى وافقت الأسرة، عبر الاستمارة الإلكترونية، على معالجة المدرسة لهذه المعطيات."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission.py:0
+msgid ""
+"You can ask to read or correct your details, or object to their use, at the "
+"school's office."
+msgstr "يمكنكم طلب الاطلاع على معطياتكم أو تصحيحها أو الاعتراض على استعمالها لدى إدارة المدرسة."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/admission.py:0
+msgid ""
+"You can ask to read or correct your details, or object to their use: "
+"%(contact)s."
+msgstr "يمكنكم طلب الاطلاع على معطياتكم أو تصحيحها أو الاعتراض على استعمالها: %(contact)s."

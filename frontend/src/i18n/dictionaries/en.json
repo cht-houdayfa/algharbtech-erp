@@ -3351,7 +3351,8 @@
       "editHelp": "Changes apply to the next months billed; invoices already posted do not change.",
       "working": "Saving…",
       "save": "Save",
-      "create": "Enrol"
+      "create": "Enrol",
+      "noteHelp": "Teachers may have access to it: no health details here, use the health record."
     },
     "detail": {
       "leaveDate": "Leaving date",
@@ -3985,7 +3986,13 @@
       "reasonHelp": "Optional, sent to the family with the refusal.",
       "refuseConfirm": "Confirm the refusal",
       "emailHelp": "The family is told by email when waitlisted, refused or accepted.",
-      "reopen": "Reopen the application"
+      "reopen": "Reopen the application",
+      "cndp": "CNDP authorisation number",
+      "cndpHelp": "Shown to families below the form. The school itself applies for this authorisation (health data and identity cards).",
+      "hosting": "Country where the data is hosted",
+      "hostingHelp": "The server's country. Families are told when it is outside Morocco.",
+      "agreed": "Family's agreement",
+      "agreedNone": "Typed in by the office, no online agreement"
     },
     "diary": {
       "title": "Class diary",
@@ -4804,7 +4811,10 @@
       "shareHelp": "They never see the rest of the record. Without this agreement, only the office knows.",
       "agreedBy": "Agreed by {name}",
       "familyConfirm": "Saving confirms that the record is correct for this school year.",
-      "saveFamily": "Save and confirm"
+      "saveFamily": "Save and confirm",
+      "specialNeeds": "Health or special needs",
+      "specialNeedsHelp": "Taken from the admission application. Teachers do not see it.",
+      "specialNeedsShort": "Special needs"
     },
     "contracts": {
       "title": "School–family contracts",
@@ -5345,7 +5355,7 @@
     "canteen": "Canteen",
     "perMonth": "{amount} a month",
     "needs": "Health or special needs",
-    "needsHelp": "Allergy, treatment, support… Optional.",
+    "needsHelp": "Allergy, treatment, support… Optional, read by the office only.",
     "guardianName": "Parent's or guardian's name",
     "phone": "Phone",
     "phoneHelp": "The school will call you on this number.",
@@ -5355,7 +5365,7 @@
     "language": "Language for messages",
     "languageHelp": "The school's messages and invoices in this language.",
     "message": "Message to the school",
-    "consent": "I agree that the school processes these details only to study the application (law 09-08).",
+    "consent": "I have read this notice and agree that the school processes these details, including the health details I gave (law 09-08).",
     "sending": "Sending…",
     "submit": "Send the application",
     "errors": {
@@ -5400,7 +5410,8 @@
     },
     "another": "Apply for another child",
     "feesTitle": "School fees",
-    "feesHelp": "Fees are fixed for the whole school year and announced before it starts."
+    "feesHelp": "Fees are fixed for the whole school year and announced before it starts.",
+    "privacyTitle": "Your personal data"
   },
   "bus": {
     "title": "School bus",

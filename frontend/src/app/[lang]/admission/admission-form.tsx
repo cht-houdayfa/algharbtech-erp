@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { submitAdmission, type AdmissionError, type AdmissionFormState } from "./actions";
 
 type T = Dictionary["admission"];
-type Info = { levels: { id: number; name: string; full: boolean; fees: string }[]; transport: string | null; canteen: string | null };
+type Info = { levels: { id: number; name: string; full: boolean; fees: string }[]; transport: string | null; canteen: string | null; privacy: string[] };
 
 export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info: Info }) {
   const [state, action, pending] = useActionState<AdmissionFormState, FormData>(submitAdmission, {});
@@ -109,6 +109,12 @@ export function AdmissionForm({ t, locale, info }: { t: T; locale: Locale; info:
         </Field>
       </fieldset>
 
+      {info.privacy.length > 0 && (
+        <section className="rounded-xl bg-sand-100 px-4 py-3 text-xs text-ink-700">
+          <h2 className="mb-1 font-semibold">{t.privacyTitle}</h2>
+          <ul className="list-disc space-y-1 ps-4">{info.privacy.map((line) => <li key={line} dir="auto">{line}</li>)}</ul>
+        </section>
+      )}
       <label className="flex items-start gap-2 text-sm text-ink-700">
         <input type="checkbox" name="consent" value="1" required className="mt-0.5 size-4 shrink-0 accent-brand-600" />
         <span>{t.consent}</span>

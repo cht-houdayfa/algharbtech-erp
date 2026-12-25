@@ -10,8 +10,9 @@ import { ErrorNote } from "../error-note";
 type T = Dictionary["school"];
 
 /** The director opens the online form for a school year and writes the note shown to families. */
-export function AdmissionSettingsForm({ t, locale, years, yearId, note }: {
+export function AdmissionSettingsForm({ t, locale, years, yearId, note, cndp, hosting, countries }: {
   t: T; locale: Locale; years: { id: number; name: string }[]; yearId: number | null; note: string;
+  cndp: string; hosting: string; countries: { code: string; name: string }[];
 }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveAdmissionSettings, {});
   const v = state.values ?? {};
@@ -27,6 +28,15 @@ export function AdmissionSettingsForm({ t, locale, years, yearId, note }: {
       </Field>
       <Field label={k.note} help={k.noteHelp}>
         <textarea name="note" dir="auto" rows={3} maxLength={2000} defaultValue={v.note ?? note} className={inputClass} />
+      </Field>
+      <Field label={k.hosting} help={k.hostingHelp}>
+        <select key={`h${v.hosting ?? ""}`} name="hosting" defaultValue={v.hosting ?? hosting} className={inputClass}>
+          <option value="">—</option>
+          {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+        </select>
+      </Field>
+      <Field label={k.cndp} help={k.cndpHelp}>
+        <input name="cndp_number" dir="ltr" maxLength={60} defaultValue={v.cndp_number ?? cndp} className={inputClass} />
       </Field>
       <ErrorNote t={t} error={state.error} />
       <Button variant="secondary" className="w-fit" disabled={pending}>{pending ? t.form.working : t.setup.save}</Button>

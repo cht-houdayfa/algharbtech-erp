@@ -2,6 +2,8 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 
+from ..lib.privacy import KEEP_AFTER_LEAVING
+
 BLOOD_GROUPS = [(g, g) for g in ("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")]
 ALLERGY_LEVELS = [("none", "No Known Allergy"), ("mild", "Allergy"), ("severe", "Severe Allergy (risk of anaphylaxis)")]
 CONDITIONS = ["asthma", "diabetes", "epilepsy", "heart"]
@@ -27,6 +29,8 @@ class AlgharbSchoolHealth(models.Model):
     epilepsy = fields.Boolean(string="Epilepsy")
     heart = fields.Boolean(string="Heart Condition")
     conditions_note = fields.Char(string="Other Conditions")
+    special_needs = fields.Text(string="Health or Special Needs", help="As the family wrote it when applying; the "
+                                "teachers never see it.")
     medication = fields.Text(string="Treatment Taken at School", help="Medicine, dose and time.")
     emergency_plan = fields.Text(string="What to Do in an Emergency")
     doctor_name = fields.Char(string="Doctor")
@@ -76,7 +80,7 @@ class AlgharbSchoolHealth(models.Model):
     @api.model
     def _algharb_cron_purge(self):
         """Health records of pupils who left the school more than a year ago are deleted (law 09-08)."""
-        limit = fields.Date.context_today(self) - timedelta(days=365)
+        limit = fields.Date.context_today(self) - timedelta(days=KEEP_AFTER_LEAVING)
         old = self.sudo().search([("student_id.state", "=", "left"), ("student_id.leave_date", "<", limit)], limit=5000)
         old.unlink()
         return len(old)

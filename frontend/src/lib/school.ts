@@ -471,14 +471,14 @@ export type HealthRecord = {
   student_id: number; name: string; class_name: string; guardian_name: string; guardian_phone: string; exists: boolean;
   alerts: string[]; severe: boolean; confirmed_on: string | null; confirmed: boolean; consent_by: string; consent_on: string | null;
   updated_by?: string; updated_on: string | null; blood_group: BloodGroup | ""; allergy_level: AllergyLevel; share_alerts: boolean;
-  allergies: string; conditions_note: string; medication: string; emergency_plan: string; doctor_name: string; insurance: string;
+  allergies: string; conditions_note: string; special_needs: string; medication: string; emergency_plan: string; doctor_name: string; insurance: string;
   vaccines_note: string; contact1_name: string; contact1_relation: string; contact2_name: string; contact2_relation: string;
   doctor_phone: string; contact1_phone: string; contact2_phone: string;
   epipen: boolean; vaccines_ok: boolean; asthma: boolean; diabetes: boolean; epilepsy: boolean; heart: boolean;
 };
 export type HealthOverview = {
   pupils: { id: number; name: string; class_id: number | null; class_name: string; exists: boolean; alerts: string[]; severe: boolean;
-    share_alerts: boolean; confirmed: boolean; contact: string }[];
+    share_alerts: boolean; special_needs: boolean; confirmed: boolean; contact: string }[];
   classes: Named[]; counts: { pupils: number; records: number; confirmed: number; alerts: number; severe: number; shared: number };
 };
 export const getHealth = (locale: Locale, key: string, studentId: number) =>
