@@ -12,6 +12,7 @@ import { getChild, getParentHealth, getParentMarks, getParentObservations, type 
 import { HealthAlerts } from "../../../school/health/form";
 import { ExitLine, IncidentLine, VisitLine } from "../../../school/life/lists";
 import { load, parentSession, termTone } from "../../common";
+import { AbsenceReason } from "./absence-reason";
 
 type Params = Promise<{ id: string }>;
 type Search = Promise<Record<string, string | string[] | undefined>>;
@@ -53,6 +54,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
       <Link href={`/${locale}/parent`} className="text-sm text-brand-700 hover:underline"><span className="inline-block rtl:rotate-180">←</span> {t.tabs.home}</Link>
       <h1 className="mt-2 text-2xl font-bold">{c.name}</h1>
       {sp.done === "healthSaved" && <p role="status" className="mt-3 rounded-xl bg-success-100 px-4 py-2.5 text-sm text-success-700">{t.health.saved}</p>}
+      {sp.done === "reasonSent" && <p role="status" className="mt-3 rounded-xl bg-success-100 px-4 py-2.5 text-sm text-success-700">{t.absence.sent}</p>}
       <p className="mb-6 text-sm text-ink-500">
         {c.class_name ? <><bdi>{c.class_name}</bdi> · {c.level_name} · <bdi>{c.year_name}</bdi></> : t.noClass}
         {c.teacher && <> · {t.teacher} {c.teacher}</>}
@@ -147,6 +149,13 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                     <Badge tone={a.kind === "late" ? "warning" : "danger"}>{dict.school.attendance.statuses[a.kind]}</Badge>
                     {a.kind === "absent" && <Badge tone={a.justified ? "success" : "neutral"}>{a.justified ? dict.school.attendance.justified : dict.school.detail.unjustifiedOne}</Badge>}
                   </span>
+                  {a.reason_state && a.kind === "absent" && (
+                    <span className="w-full text-xs text-ink-500">
+                      <bdi>{a.family_reason}</bdi> · <span className={a.reason_state === "refused" ? "text-danger-700" : ""}>{t.absence.states[a.reason_state]}</span>
+                      {a.answer && <span className="block">{t.absence.answer} <bdi>{a.answer}</bdi></span>}
+                    </span>
+                  )}
+                  {a.can_explain && <AbsenceReason dict={dict} locale={locale} student={c.id} date={a.date} />}
                 </li>
               ))}
             </ul>

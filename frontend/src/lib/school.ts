@@ -163,6 +163,13 @@ export type AssessmentSettings = {
 export type Mention = "excellent" | "very_good" | "good" | "fair" | "insufficient";
 
 export const getRoll = (locale: Locale, key: string, classId: number, date: string) => odoo<Roll>(key, M, "algharb_school_roll", { class_id: classId, date }, locale);
+export type AbsenceAlert = { id: number; student_id: number; name: string; class_name: string; date: string; kind: "present" | "absent" | "late";
+  state: "none" | "pending" | "push" | "email" | "unreached"; told_at: string | null; guardian_name: string; phone: string; phone2: string;
+  called_by: string; justified: boolean; family_reason: string; reason_state: "asked" | "accepted" | "refused" | null; answer: string; decided_by: string };
+export type AbsenceDesk = { date: string; today: string; reasons: AbsenceAlert[]; decided: AbsenceAlert[]; to_call: AbsenceAlert[]; alerts: AbsenceAlert[] };
+/** What families were told of the day's absences, those to call, and the reasons waiting for a decision. */
+export const getAbsenceDesk = (locale: Locale, key: string, date?: string) =>
+  odoo<AbsenceDesk>(key, M, "algharb_school_absence_desk", { date: date || false }, locale);
 export const getGradebook = (locale: Locale, key: string, classId: number, term: Term, subjectId: number | null) =>
   odoo<Gradebook>(key, M, "algharb_school_gradebook", { class_id: classId, term, subject_id: subjectId ?? false }, locale);
 export const getCouncil = (locale: Locale, key: string, classId: number, term: Term) => odoo<Council>(key, M, "algharb_school_council", { class_id: classId, term }, locale);

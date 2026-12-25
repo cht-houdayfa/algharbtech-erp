@@ -27,7 +27,8 @@ export type ReportCard = {
 };
 export type ChildDetail = Omit<ParentChild, "terms"> & {
   teacher: string; terms: TermResult[]; term: Term | null; card: ReportCard | null;
-  absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string }[];
+  absences: { date: string; kind: "absent" | "late"; justified: boolean; reason: string; can_explain?: boolean;
+    reason_state?: "asked" | "accepted" | "refused" | null; family_reason?: string; answer?: string }[];
   life?: {
     incidents: Pick<Incident, "id" | "date" | "kind" | "description" | "measure" | "exclusion_from" | "exclusion_days" | "decision_note">[];
     exits: Pick<PupilExit, "id" | "out_at" | "back_at" | "reason" | "picked_by" | "relation">[];

@@ -202,3 +202,16 @@ export async function requestParentDoc(_prev: ParentFormState, form: FormData): 
   }
   redirect(`/${lang}/parent/papers?done=requested`);
 }
+
+/** The family writes why their child was absent (the school office decides). */
+export async function explainAbsence(_prev: ParentFormState, form: FormData): Promise<ParentFormState> {
+  const lang = String(form.get("lang") ?? "");
+  const student = String(form.get("student") ?? "");
+  const date = String(form.get("date") ?? "");
+  if (!isLocale(lang) || !/^\d{1,9}$/.test(student) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: "generic" };
+  const values = { reason: String(form.get("reason") ?? "").trim().slice(0, 200) };
+  if (!values.reason) return { error: "absenceReason", values };
+  const error = await parentCall(lang, "algharb_parent_absence_reason", { student_id: Number(student), date, reason: values.reason });
+  if (error) return { error, values };
+  redirect(`/${lang}/parent/child/${student}?done=reasonSent`);
+}

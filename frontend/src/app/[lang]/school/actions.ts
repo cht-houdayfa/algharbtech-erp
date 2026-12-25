@@ -2161,3 +2161,36 @@ export async function chequeAction(_prev: SchoolFormState, form: FormData): Prom
   }
   redirect(`/${lang}/school/cheques/${cheque}?done=${CHEQUE_ACTIONS[action]}`);
 }
+
+/** The office accepts the reason a family gave for an absence, or refuses it with an answer. */
+export async function decideAbsence(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const alert = id(form.get("alert"));
+  if (!lang || !alert) return { error: "generic" };
+  const accept = form.get("accept") === "1";
+  const values = { answer: text(form, "answer", 200) };
+  if (!accept && !values.answer) return { error: "reason", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_absence_decide", { alert_id: alert, accept, answer: values.answer }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(backTo(form, lang, "/school/attendance/alerts", accept ? "reasonAccepted" : "reasonRefused"));
+}
+
+/** The office called a family that no absence alert reached. */
+export async function markFamilyCalled(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const alert = id(form.get("alert"));
+  if (!lang || !alert) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_absence_called", { alert_id: alert }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(backTo(form, lang, "/school/attendance/alerts", "familyCalled"));
+}
