@@ -110,6 +110,20 @@ export async function updateStudent(_prev: SchoolFormState, form: FormData): Pro
   redirect(`/${lang}/school/students/${student}?done=saved`);
 }
 
+export async function issueLeaving(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  const student = id(form.get("student"));
+  if (!lang || !student) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_leaving_issue", { student_id: student }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/school/students/${student}?done=leavingIssued`);
+}
+
 export async function leaveStudent(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
   const student = id(form.get("student"));

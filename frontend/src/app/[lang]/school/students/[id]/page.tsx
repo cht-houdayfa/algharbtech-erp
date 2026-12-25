@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { SchoolTabs } from "@/components/school-tabs";
 import { Shell } from "@/components/shell";
 import { Badge, Card } from "@/components/ui";
-import type { Locale } from "@/i18n/config";
+import { localeMeta, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
@@ -12,7 +12,7 @@ import { getSetup, getStudent } from "@/lib/school";
 import { DECISION_TONE, paymentTone } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, type Search } from "../../common";
-import { LeaveForm } from "../leave-form";
+import { IssueLeavingButton, LeaveForm } from "../leave-form";
 import { StudentForm } from "../student-form";
 
 type Params = Promise<{ id: string }>;
@@ -172,6 +172,26 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
               </ul>
             )}
           </Card>
+          {(s.state === "left" || s.leavings.length > 0) && (
+            <Card>
+              <h2 id="leaving" className="mb-1 font-semibold">{t.leaving.title}</h2>
+              <p className="mb-3 text-xs text-ink-500">{t.leaving.help}</p>
+              {s.leavings.length > 0 && (
+                <ul className="mb-3 divide-y divide-sand-100 text-sm">
+                  {s.leavings.map((c) => (
+                    <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                      <span><bdi dir="ltr" className="font-mono">{c.number}</bdi><span className="block text-xs text-ink-500">{t.detail.leftOn} <bdi>{formatDate(c.leave_date, locale)}</bdi></span></span>
+                      <span className="flex items-center gap-2 text-xs font-semibold">
+                        <span className="text-ink-500">{t.leaving.print}</span>
+                        {(["ar", "fr", "en"] as const).map((l) => <a key={l} href={`/${locale}/school/leaving/${c.id}/pdf?doc=${l}`} className="text-brand-700 hover:underline">{localeMeta[l].label}</a>)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {s.state === "left" && !s.leavings.some((c) => c.leave_date === s.leave_date) && <IssueLeavingButton t={t} locale={locale} student={s.id} />}
+            </Card>
+          )}
           <Card><LeaveForm t={t} locale={locale} student={s.id} left={s.state === "left"} /></Card>
         </div>
       </div>

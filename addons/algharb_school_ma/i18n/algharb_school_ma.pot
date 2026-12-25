@@ -396,6 +396,7 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>Date of Birth</strong>"
 msgstr ""
 
@@ -429,6 +430,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>Massar Code</strong>"
 msgstr ""
 
@@ -451,6 +453,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>Pupil</strong>"
 msgstr ""
 
@@ -488,6 +491,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_council_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>The Director</strong>"
 msgstr ""
 
@@ -1934,6 +1938,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_announcement__audience__class
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_slot_search
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_search
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__class_name
 msgid "Class"
 msgstr ""
 
@@ -2129,6 +2134,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__company_id
 msgid "Company"
 msgstr ""
 
@@ -2291,6 +2297,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -2353,6 +2360,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__create_date
 msgid "Created on"
 msgstr ""
 
@@ -2404,6 +2412,7 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__birth_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__birth_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__birth_date
 msgid "Date of Birth"
 msgstr ""
 
@@ -2656,6 +2665,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -2837,6 +2847,7 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__enrolment_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__enrolment_date
 msgid "Enrolment Date"
 msgstr ""
 
@@ -3619,6 +3630,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__id
 msgid "ID"
 msgstr ""
 
@@ -3765,17 +3777,20 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_contract__issued_by_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_doc_request__done_by_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__issued_by
 msgid "Issued By"
 msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_doc_request__done_on
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__issued_on
 msgid "Issued On"
 msgstr ""
 
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
+#: code:addons/algharb_school_ma/models/leaving.py:0
 msgid "Issued in %(city)s, on %(date)s."
 msgstr ""
 
@@ -3929,6 +3944,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -3991,6 +4007,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -4028,11 +4045,15 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_doc_request__kind__leaving
+#: model:ir.actions.report,name:algharb_school_ma.action_report_school_leaving
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_leaving
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "Leaving Certificate"
 msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__leave_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__leave_date
 msgid "Leaving Date"
 msgstr ""
 
@@ -4089,6 +4110,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__level_id
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_announcement__audience__level
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_application_search
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__level_id
 msgid "Level"
 msgstr ""
 
@@ -4224,6 +4246,7 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__massar_code
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__massar_code
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__massar_code
 msgid "Massar Code"
 msgstr ""
 
@@ -4403,6 +4426,7 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__child_name_latin
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__name_latin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__name_latin
 msgid "Name in Latin Letters"
 msgstr ""
 
@@ -5204,6 +5228,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_council_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__student_id
 msgid "Pupil"
 msgstr ""
 
@@ -5795,6 +5820,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_mastery__year_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__year_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__year_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__year_name
 msgid "School Year"
 msgstr ""
 
@@ -6201,6 +6227,7 @@ msgstr ""
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "Stamp and Signature"
 msgstr ""
 
@@ -7268,6 +7295,7 @@ msgstr ""
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
+#: code:addons/algharb_school_ma/models/leaving.py:0
 msgid ""
 "This certificate is issued at the request of the person concerned, to serve "
 "as needed."
@@ -8694,6 +8722,7 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__name
 msgid "Number"
 msgstr ""
 
@@ -8845,4 +8874,49 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_school_ma/models/cash.py:0
 msgid "Write why the day is reopened."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,print_report_name:algharb_school_ma.action_report_school_leaving
+msgid "'Leaving certificate - %s' % object.pupil_name"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
+msgid "<strong>Enrolment Date</strong>"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
+msgid "<strong>Leaving Date</strong>"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
+msgid "<strong>Level</strong>"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__pupil_name
+msgid "Pupil's Name"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/leaving.py:0
+msgid "Record the date the pupil leaves before issuing the certificate."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/leaving.py:0
+msgid ""
+"The director of %(school)s certifies that the pupil %(pupil)s, Massar code "
+"%(massar)s, was enrolled in our school from %(start)s and has left it on "
+"%(end)s. Last class: %(class)s (%(level)s), school year %(year)s."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_leaving_student_departure_uniq
+msgid "This departure already has its certificate."
 msgstr ""

@@ -386,6 +386,7 @@ msgstr "<strong>القسم</strong>"
 
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>Date of Birth</strong>"
 msgstr "<strong>تاريخ الازدياد</strong>"
 
@@ -419,6 +420,7 @@ msgstr "<strong>النقط على</strong>"
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>Massar Code</strong>"
 msgstr "<strong>رمز مسار</strong>"
 
@@ -441,6 +443,7 @@ msgstr "<strong>توقيع ولي الأمر</strong>"
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>Pupil</strong>"
 msgstr "<strong>التلميذ</strong>"
 
@@ -478,6 +481,7 @@ msgstr "<strong>الخاتم والتوقيع</strong>"
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_card_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_council_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "<strong>The Director</strong>"
 msgstr "<strong>المدير</strong>"
 
@@ -1891,6 +1895,7 @@ msgstr "المدينة"
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_announcement__audience__class
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_slot_search
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_student_search
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__class_name
 msgid "Class"
 msgstr "القسم"
 
@@ -2086,6 +2091,7 @@ msgstr "الشركات"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -2248,6 +2254,7 @@ msgstr "أنشئ سنة دراسية أولاً."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -2310,6 +2317,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -2361,6 +2369,7 @@ msgstr "التاريخ"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__birth_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__birth_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__birth_date
 msgid "Date of Birth"
 msgstr "تاريخ الازدياد"
 
@@ -2613,6 +2622,7 @@ msgstr "حُفظ دون إجراء"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -2788,6 +2798,7 @@ msgstr "مسجل"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__enrolment_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__enrolment_date
 msgid "Enrolment Date"
 msgstr "تاريخ التسجيل"
 
@@ -3547,6 +3558,7 @@ msgstr "كم فرضًا تعادل نقطة الشفوي، و0 = غير مستع
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_partner__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -3675,17 +3687,20 @@ msgstr "سُلّمت"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_contract__issued_by_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_doc_request__done_by_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__issued_by
 msgid "Issued By"
 msgstr "أصدره"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_doc_request__done_on
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__issued_on
 msgid "Issued On"
 msgstr "تاريخ التسليم"
 
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
+#: code:addons/algharb_school_ma/models/leaving.py:0
 msgid "Issued in %(city)s, on %(date)s."
 msgstr "حرر بـ%(city)s، في %(date)s."
 
@@ -3833,6 +3848,7 @@ msgstr "آخر محطة مرّت بها"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -3895,6 +3911,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_year__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -3932,11 +3949,15 @@ msgstr "يغادر المؤسسة"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_doc_request__kind__leaving
+#: model:ir.actions.report,name:algharb_school_ma.action_report_school_leaving
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_leaving
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "Leaving Certificate"
 msgstr "شهادة المغادرة"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__leave_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__leave_date
 msgid "Leaving Date"
 msgstr "تاريخ المغادرة"
 
@@ -3993,6 +4014,7 @@ msgstr "الحصص"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__level_id
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_announcement__audience__level
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.view_school_application_search
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__level_id
 msgid "Level"
 msgstr "المستوى"
 
@@ -4130,6 +4152,7 @@ msgstr "النقط على 10 أو على 20."
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__massar_code
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__massar_code
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__massar_code
 msgid "Massar Code"
 msgstr "رمز مسار"
 
@@ -4309,6 +4332,7 @@ msgstr "الاسم"
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_application__child_name_latin
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__name_latin
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__name_latin
 msgid "Name in Latin Letters"
 msgstr "الاسم بالحروف اللاتينية"
 
@@ -5091,6 +5115,7 @@ msgstr "عطلة رسمية"
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_family_statement_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_council_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_receipt_document
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__student_id
 msgid "Pupil"
 msgstr "التلميذ"
 
@@ -5673,6 +5698,7 @@ msgstr "محطة النقل المدرسي"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_mastery__year_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_pay_plan__year_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_slot__year_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__year_name
 msgid "School Year"
 msgstr "السنة الدراسية"
 
@@ -6041,6 +6067,7 @@ msgstr "التقسيم حسب التلميذ والخدمة"
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_certificate_document
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_contract_document
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
 msgid "Stamp and Signature"
 msgstr "الختم والتوقيع"
 
@@ -7102,6 +7129,7 @@ msgstr "تم البت في هذا الطلب."
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
+#: code:addons/algharb_school_ma/models/leaving.py:0
 msgid ""
 "This certificate is issued at the request of the person concerned, to serve "
 "as needed."
@@ -8761,6 +8789,7 @@ msgstr "الأوراق والقطع النقدية"
 
 #. module: algharb_school_ma
 #: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_cash_closing_document
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__name
 msgid "Number"
 msgstr "العدد"
 
@@ -8913,3 +8942,48 @@ msgstr "اكتب سبب العملية."
 #: code:addons/algharb_school_ma/models/cash.py:0
 msgid "Write why the day is reopened."
 msgstr "اكتب سبب إعادة فتح اليوم."
+
+#. module: algharb_school_ma
+#: model:ir.actions.report,print_report_name:algharb_school_ma.action_report_school_leaving
+msgid "'Leaving certificate - %s' % object.pupil_name"
+msgstr "'شهادة المغادرة - %s' % object.pupil_name"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
+msgid "<strong>Enrolment Date</strong>"
+msgstr "<strong>تاريخ التسجيل</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
+msgid "<strong>Leaving Date</strong>"
+msgstr "<strong>تاريخ المغادرة</strong>"
+
+#. module: algharb_school_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_ma.report_school_leaving_document
+msgid "<strong>Level</strong>"
+msgstr "<strong>المستوى</strong>"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__pupil_name
+msgid "Pupil's Name"
+msgstr "اسم التلميذ"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/leaving.py:0
+msgid "Record the date the pupil leaves before issuing the certificate."
+msgstr "سجّل تاريخ مغادرة التلميذ قبل إصدار الشهادة."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/leaving.py:0
+msgid ""
+"The director of %(school)s certifies that the pupil %(pupil)s, Massar code "
+"%(massar)s, was enrolled in our school from %(start)s and has left it on "
+"%(end)s. Last class: %(class)s (%(level)s), school year %(year)s."
+msgstr "يشهد مدير مؤسسة %(school)s أن التلميذ(ة) %(pupil)s، رمز مسار %(massar)s، كان مسجلاً بمؤسستنا ابتداءً من %(start)s وغادرها بتاريخ %(end)s. آخر قسم: %(class)s، المستوى: %(level)s، الموسم الدراسي %(year)s."
+
+#. module: algharb_school_ma
+#: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_leaving_student_departure_uniq
+msgid "This departure already has its certificate."
+msgstr "لهذه المغادرة شهادة من قبل."

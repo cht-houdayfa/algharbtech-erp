@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { leaveStudent, type SchoolFormState } from "../actions";
+import { issueLeaving, leaveStudent, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 /** Records that a pupil left the school (billed up to that month), or enrols them again. */
@@ -21,6 +21,19 @@ export function LeaveForm({ t, locale, student, left }: { t: Dictionary["school"
       )}
       <ErrorNote t={t} error={state.error} />
       <Button variant="secondary" disabled={pending}>{left ? t.detail.reenrol : t.detail.leave}</Button>
+    </form>
+  );
+}
+
+/** Issues the certificate of the departure recorded; asked again, the number stays. */
+export function IssueLeavingButton({ t, locale, student }: { t: Dictionary["school"]; locale: Locale; student: number }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(issueLeaving, {});
+  return (
+    <form action={action} className="flex flex-col gap-2">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="student" value={student} />
+      <ErrorNote t={t} error={state.error} />
+      <Button disabled={pending}>{pending ? t.form.working : t.leaving.issue}</Button>
     </form>
   );
 }

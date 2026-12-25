@@ -107,3 +107,4 @@ access_school_reminder_manager,algharb.school.reminder manager,model_algharb_sch
 access_school_promise_user,algharb.school.promise user,model_algharb_school_promise,group_school_user,1,1,1,0
 access_school_promise_manager,algharb.school.promise manager,model_algharb_school_promise,group_school_manager,1,1,1,1
 access_school_cash_closing_user,algharb.school.cash.closing user,model_algharb_school_cash_closing,group_school_user,1,0,0,0
+access_school_leaving_user,algharb.school.leaving user,model_algharb_school_leaving,group_school_user,1,0,0,0
