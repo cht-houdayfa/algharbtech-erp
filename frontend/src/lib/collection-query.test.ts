@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { parseLevel, parseLevelDays, parsePromise } from "./collection-query";
+import { parseBucket, parseLevel, parseLevelDays, parsePromise } from "./collection-query";
 
 describe("collection forms", () => {
   it("reads a reminder level", () => {
     expect(parseLevel("2")).toBe(2);
     expect(parseLevel("4")).toBeNull();
     expect(parseLevel("")).toBeNull();
+  });
+  it("reads the ageing bracket opened", () => {
+    expect(parseBucket("d1_30")).toBe("d1_30");
+    expect(parseBucket("d90_plus")).toBe("d90_plus");
+    expect(parseBucket("d120")).toBeNull();
+    expect(parseBucket(["current"])).toBeNull();
+    expect(parseBucket(undefined)).toBeNull();
   });
   it("reads a promised date", () => {
     expect(parsePromise("", "2026-12-09")).toBe("");

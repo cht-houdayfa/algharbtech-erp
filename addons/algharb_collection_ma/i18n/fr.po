@@ -630,6 +630,12 @@ msgstr "Ce client n'a aucune facture échue."
 #. module: algharb_collection_ma
 #. odoo-python
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Unknown ageing bracket."
+msgstr "Tranche d'ancienneté inconnue."
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Unknown reminder level."
 msgstr "Niveau de relance inconnu."
 

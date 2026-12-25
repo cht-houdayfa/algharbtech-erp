@@ -1,12 +1,12 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
+import { BUCKETS, type Bucket } from "./collection-query";
 import { odoo, odooConfigured } from "./odoo";
 
 // Customer receivables collection, served by the algharb_collection_ma addon (methods on res.partner).
 
 const MODEL = "res.partner";
-export const BUCKETS = ["current", "d1_30", "d31_60", "d61_90", "d90_plus"] as const;
-export type Bucket = (typeof BUCKETS)[number];
+export { BUCKETS, type Bucket };
 export type Level = 1 | 2 | 3;
 type Money = { total: number; overdue: number; oldest_days: number; buckets: Record<Bucket, number> };
 
@@ -28,6 +28,9 @@ export type OpenInvoice = {
   days_overdue: number; level: number; last_reminder: string | false; promise_date: string | false; promise_note: string;
   next_level: Level | null;
 };
+export type BucketInvoices = {
+  bucket: Bucket; count: number; total: number; invoices: (OpenInvoice & { customer_id: number; customer: string })[];
+};
 export type CustomerDetail = Money & Credits & Flags & {
   source: "odoo" | "demo"; id: number; name: string; email: string; phone: string; ice: string; lang: string;
   invoices: OpenInvoice[]; credit_lines: CreditLine[]; suggested_level: Level | null; level_days: [number, number, number]; can_send: boolean;
@@ -40,6 +43,12 @@ export type CustomerDetail = Money & Credits & Flags & {
 export async function getCollectionOverview(locale: Locale, key: string | null): Promise<CollectionOverview> {
   if (!odooConfigured() || !key) return DEMO_OVERVIEW;
   return { source: "odoo", ...(await odoo<Omit<CollectionOverview, "source">>(key, MODEL, "algharb_collection_overview", {}, locale)) };
+}
+
+/** The open invoices behind one ageing bracket. */
+export async function getCollectionBucket(locale: Locale, key: string | null, bucket: Bucket): Promise<BucketInvoices> {
+  if (!odooConfigured() || !key) return demoBucket(bucket);
+  return odoo<BucketInvoices>(key, MODEL, "algharb_collection_bucket", { name: bucket }, locale);
 }
 
 export async function getCollectionCustomer(locale: Locale, key: string | null, id: number): Promise<CustomerDetail | null> {
@@ -80,3 +89,17 @@ const DEMO_DETAIL: CustomerDetail = {
   reminders: [{ id: 1, date: "2026-11-20 09:12:00", level: 1, amount: 36000, email: "compta@hotel-atlas.ma", user: "Salma Idrissi",
     invoices: ["FAC/2026/10/0012", "FAC/2026/11/0031"], state: "sent", auto: false, credits: 0, pdf: 2 }],
 };
+
+const DEMO_INVOICES: BucketInvoices["invoices"] = [
+  { ...DEMO_DETAIL.invoices[0], id: 15, name: "FAC/2026/08/0007", invoice_date: "2026-08-06", due_date: "2026-09-05", amount_total: 15000,
+    residual: 15000, days_overdue: 95, level: 0, last_reminder: false, promise_date: "2026-12-18", next_level: null, customer_id: 3, customer: "Riad Dar Souss" },
+  ...DEMO_DETAIL.invoices.map((i) => ({ ...i, customer_id: DEMO_DETAIL.id, customer: DEMO_DETAIL.name })),
+  { ...DEMO_DETAIL.invoices[1], id: 14, name: "FAC/2026/10/0028", ref: "", invoice_date: "2026-10-28", due_date: "2026-11-27", amount_total: 7800,
+    residual: 7800, days_overdue: 12, level: 0, last_reminder: false, next_level: 1, customer_id: 2, customer: "Pharmacie Ibn Sina" },
+];
+const demoBucketOf = (days: number): Bucket =>
+  days <= 0 ? "current" : days <= 30 ? "d1_30" : days <= 60 ? "d31_60" : days <= 90 ? "d61_90" : "d90_plus";
+function demoBucket(bucket: Bucket): BucketInvoices {
+  const invoices = DEMO_INVOICES.filter((i) => demoBucketOf(i.days_overdue) === bucket);
+  return { bucket, count: invoices.length, total: invoices.reduce((n, i) => n + i.residual, 0), invoices };
+}

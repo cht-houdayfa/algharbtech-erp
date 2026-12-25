@@ -622,6 +622,12 @@ msgstr "لا توجد فاتورة متأخرة لهذا العميل."
 #. module: algharb_collection_ma
 #. odoo-python
 #: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
+msgid "Unknown ageing bracket."
+msgstr "فئة تأخير غير معروفة."
+
+#. module: algharb_collection_ma
+#. odoo-python
+#: code:addons/algharb_collection_ma/models/algharb_collection_api.py:0
 msgid "Unknown reminder level."
 msgstr "مستوى تذكير غير معروف."
 
