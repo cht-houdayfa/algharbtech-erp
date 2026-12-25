@@ -12,7 +12,7 @@ DEFAULT_CLAUSES = {
 Le présent contrat lie {school} et la famille de l'élève pour l'année scolaire {year}. Il est renouvelé chaque année, avec ses frais, lors de la réinscription.
 
 ## 2. Frais
-Les frais sont ceux du tableau ci-dessus. Ils sont affichés à l'école et publiés en ligne. Aucun autre frais ne peut être exigé de la famille. Les frais de transport et de cantine ne sont dus que si l'élève utilise ces services.
+Les frais sont ceux du tableau ci-dessus. Ils sont affichés en permanence à l'école et remis par écrit à la famille avec ce contrat, à l'inscription et à chaque réinscription. Aucun autre frais ne peut être exigé de la famille. Les frais de transport et de cantine ne sont dus que si l'élève utilise ces services.
 
 ## 3. Paiement
 Une facture est émise chaque mois au nom du responsable de l'élève, payable au plus tard le 10 du mois. Chaque paiement donne lieu à un reçu.
@@ -47,7 +47,7 @@ Tout désaccord est d'abord réglé par le dialogue avec la direction. À défau
 يربط هذا العقد بين {school} وأسرة التلميذ(ة) برسم السنة الدراسية {year}. ويُجدَّد كل سنة، مع رسومه، عند إعادة التسجيل.
 
 ## 2. الرسوم
-الرسوم هي المبينة في الجدول أعلاه، وهي معلنة بالمؤسسة ومنشورة عبر الإنترنت. لا يمكن مطالبة الأسرة بأي رسوم أخرى. ولا تُستحق رسوم النقل والمطعم إلا إذا استعمل التلميذ(ة) هذه الخدمات.
+الرسوم هي المبينة في الجدول أعلاه، وهي معلقة بصفة دائمة داخل المؤسسة، وتُسلَّم للأسرة مكتوبةً مع هذا العقد عند التسجيل وعند كل إعادة تسجيل. لا يمكن مطالبة الأسرة بأي رسوم أخرى. ولا تُستحق رسوم النقل والمطعم إلا إذا استعمل التلميذ(ة) هذه الخدمات.
 
 ## 3. الأداء
 تصدر كل شهر فاتورة باسم ولي أمر التلميذ(ة)، تؤدى في أجل أقصاه اليوم العاشر من الشهر. ويُسلَّم وصل عن كل أداء.
@@ -82,7 +82,7 @@ Tout désaccord est d'abord réglé par le dialogue avec la direction. À défau
 This contract binds {school} and the pupil's family for the school year {year}. It is renewed every year, with its fees, at re-enrolment.
 
 ## 2. Fees
-The fees are those of the table above. They are displayed at the school and published online. No other fee may be required from the family. Transport and canteen fees are due only if the pupil uses these services.
+The fees are those of the table above. They are permanently displayed at the school and given to the family in writing with this contract, at enrolment and at each re-enrolment. No other fee may be required from the family. Transport and canteen fees are due only if the pupil uses these services.
 
 ## 3. Payment
 An invoice is issued every month to the pupil's guardian, payable by the 10th of the month at the latest. Every payment gets a receipt.
@@ -114,6 +114,25 @@ The data of the pupil and family are processed by the school for schooling, unde
 ## 12. Disputes
 Any disagreement is first settled by talking with the school's management. Failing that, either party may refer it to the mediation committee of the provincial education directorate.""",
 }
+
+# The fees sentence of clause 2 until 19.0.0.46.0, and its replacement: prices are no longer shown on the public
+# page. Law 59.21, article 49, asks for the list to be posted inside the school; online is optional.
+FEES_ONLINE = [
+    ("Ils sont affichés à l'école et publiés en ligne.",
+     "Ils sont affichés en permanence à l'école et remis par écrit à la famille avec ce contrat, à l'inscription et à chaque réinscription."),
+    ("الرسوم هي المبينة في الجدول أعلاه، وهي معلنة بالمؤسسة ومنشورة عبر الإنترنت.",
+     "الرسوم هي المبينة في الجدول أعلاه، وهي معلقة بصفة دائمة داخل المؤسسة، وتُسلَّم للأسرة مكتوبةً مع هذا العقد عند التسجيل وعند كل إعادة تسجيل."),
+    ("They are displayed at the school and published online.",
+     "They are permanently displayed at the school and given to the family in writing with this contract, at enrolment and at each re-enrolment."),
+]
+
+
+def without_fees_online(clauses):
+    """Clauses kept as HTML, with only the old "published online" sentence replaced: the school's own changes stay."""
+    for old, new in FEES_ONLINE:
+        for form in (str, html.escape, lambda text: html.escape(text).replace("&#x27;", "&#39;")):
+            clauses = clauses.replace(form(old), html.escape(new))
+    return clauses
 
 
 def lang_key(lang):

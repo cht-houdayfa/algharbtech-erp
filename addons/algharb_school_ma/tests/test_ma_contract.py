@@ -1,6 +1,6 @@
 import unittest
 
-from ..lib.contract_text import DEFAULT_CLAUSES, fill, html_to_text, lang_key, text_to_html, wrong_language
+from ..lib.contract_text import DEFAULT_CLAUSES, FEES_ONLINE, fill, html_to_text, lang_key, text_to_html, without_fees_online, wrong_language
 
 
 class TestContractText(unittest.TestCase):
@@ -28,6 +28,18 @@ class TestContractText(unittest.TestCase):
         self.assertEqual(wrong_language({"en_US": en, "fr_FR": en, "ar_001": en}), ["ar_001", "fr_FR"])
         self.assertEqual(wrong_language({"en_US": en, "fr_FR": fr, "ar_001": ar}), [])
         self.assertEqual(wrong_language({"fr_FR": fr}), [])
+
+    def test_fees_no_longer_published_online(self):
+        for (old, new), code in zip(FEES_ONLINE, ("fr", "ar", "en")):
+            self.assertIn(new, DEFAULT_CLAUSES[code])
+            self.assertNotIn(old, DEFAULT_CLAUSES[code])
+            before = text_to_html(DEFAULT_CLAUSES[code].replace(new, old) + "\n\nOur own clause")
+            after = text_to_html(DEFAULT_CLAUSES[code] + "\n\nOur own clause")
+            self.assertNotEqual(before, after)
+            self.assertEqual(without_fees_online(before), after)
+            self.assertEqual(without_fees_online(before.replace("&#x27;", "'")).replace("'", "&#x27;"), after)
+            self.assertEqual(without_fees_online(after), after)
+        self.assertEqual(without_fees_online("<p>Fees rewritten by the school.</p>"), "<p>Fees rewritten by the school.</p>")
 
 
 if __name__ == "__main__":
