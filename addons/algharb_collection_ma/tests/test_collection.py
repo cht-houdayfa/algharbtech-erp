@@ -67,6 +67,20 @@ class TestCollection(AccountTestInvoicingCommon):
         self.recent.algharb_reminder_date = self.today - timedelta(days=8)
         self.assertEqual(partner.algharb_collection_detail()["suggested_level"], 2)
 
+    def test_bucket_invoices(self):
+        totals = self.Partner.algharb_collection_overview()["totals"]["buckets"]
+        for name, move in (("current", self.not_due), ("d1_30", self.recent), ("d31_60", self.old)):
+            data = self.Partner.algharb_collection_bucket(name)
+            rows = {r["id"]: r for r in data["invoices"]}
+            self.assertIn(move.id, rows)
+            self.assertFalse(set(rows) & set((self.not_due | self.recent | self.old).ids) - {move.id})
+            self.assertEqual((rows[move.id]["customer_id"], rows[move.id]["customer"]), (self.customer.id, "Client Atlas"))
+            self.assertEqual(data["count"], len(rows))
+            self.assertAlmostEqual(data["total"], totals[name])  # the list adds up to the bracket clicked
+        self.assertEqual(self.Partner.algharb_collection_bucket("d90_plus")["invoices"], [])
+        with self.assertRaises(UserError):
+            self.Partner.algharb_collection_bucket("d120")
+
     def test_promise(self):
         Partner = self.Partner
         with self.assertRaises(UserError):

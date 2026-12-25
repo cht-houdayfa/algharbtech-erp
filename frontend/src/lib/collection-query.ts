@@ -1,5 +1,13 @@
 // Form parsing for the collection screens (pure, tested without Odoo).
 
+export const BUCKETS = ["current", "d1_30", "d31_60", "d61_90", "d90_plus"] as const;
+export type Bucket = (typeof BUCKETS)[number];
+
+/** Ageing bracket opened on the overview (?bucket=…), or null. */
+export function parseBucket(value: unknown): Bucket | null {
+  return BUCKETS.find((b) => b === value) ?? null;
+}
+
 export function parseLevel(value: unknown): 1 | 2 | 3 | null {
   const n = Number(String(value ?? "").trim());
   return n === 1 || n === 2 || n === 3 ? n : null;

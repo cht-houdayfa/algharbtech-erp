@@ -1960,6 +1960,11 @@
       "d61_90": "61–90 days",
       "d90_plus": "Over 90 days"
     },
+    "bucketOpen": "Show invoices: {bucket}",
+    "bucketTitle": "Invoices: {bucket}",
+    "bucketEmpty": "No invoices in this bracket.",
+    "bucketClose": "Close",
+    "bucketMore": "Showing the {n} oldest invoices out of {total}.",
     "calendarTitle": "Reminder calendar",
     "calendarHelp": "Days after the due date when each reminder becomes due. At most one reminder a week per customer.",
     "calendarRead": "Friendly reminder after {d1} days, firm reminder after {d2} days, formal notice after {d3} days.",

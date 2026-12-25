@@ -5,11 +5,12 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.misc import format_date
 
-from ..lib.collection import (BUCKETS, CollectionError, ageing, check_level_days, customer_level, days_overdue, net_overdue,
+from ..lib.collection import (BUCKETS, CollectionError, ageing, bucket, check_level_days, customer_level, days_overdue, net_overdue,
                               next_level, promise_is_valid)
 
 _logger = logging.getLogger(__name__)
 MAX_CUSTOMERS = 200
+MAX_INVOICES = 200
 AUTO_LIMIT = 200  # automatic reminders sent per company and run
 
 
@@ -133,6 +134,22 @@ class ResPartner(models.Model):
             "to_remind": sum(1 for c in customers if c["suggested_level"]),
             "level_days": list(level_days), "can_send": self._algharb_can_send(),
             "can_configure": self.env.user.has_group("account.group_account_manager"), **self._algharb_flags(),
+        }
+
+    @api.model
+    def algharb_collection_bucket(self, name):
+        """The open invoices behind one ageing bracket of the overview, oldest due date first."""
+        if name not in BUCKETS:
+            raise UserError(self.env._("Unknown ageing bracket."))
+        today = fields.Date.context_today(self)
+        level_days = self.env.company._algharb_level_days()
+        moves = self._algharb_open_invoices().filtered(lambda m: bucket(days_overdue(m.invoice_date_due, today)) == name)
+        return {
+            "bucket": name, "count": len(moves), "total": sum(abs(m.amount_residual_signed) for m in moves),
+            "invoices": [{
+                **self._algharb_invoice_row(m, today, level_days),
+                "customer_id": m.commercial_partner_id.id, "customer": m.commercial_partner_id.display_name,
+            } for m in moves[:MAX_INVOICES]],
         }
 
     def algharb_collection_detail(self):

@@ -1960,6 +1960,11 @@
       "d61_90": "61 à 90 jours",
       "d90_plus": "Plus de 90 jours"
     },
+    "bucketOpen": "Voir les factures : {bucket}",
+    "bucketTitle": "Factures : {bucket}",
+    "bucketEmpty": "Aucune facture dans cette tranche.",
+    "bucketClose": "Fermer",
+    "bucketMore": "Les {n} factures les plus anciennes sur {total} sont affichées.",
     "calendarTitle": "Calendrier des relances",
     "calendarHelp": "Nombre de jours après l'échéance à partir duquel chaque relance est due. Une relance par semaine au plus par client.",
     "calendarRead": "Relance amiable après {d1} jours, relance ferme après {d2} jours, mise en demeure après {d3} jours.",
