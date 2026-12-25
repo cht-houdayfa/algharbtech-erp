@@ -1,3 +1,6 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_school_hr_ma
 #
 msgid ""
 msgstr ""
@@ -14,10 +17,92 @@ msgstr ""
 
 #. module: algharb_school_hr_ma
 #. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "%(label)s must be between %(low)s and %(high)s."
+msgstr "%(label)s : la valeur doit être comprise entre %(low)s et %(high)s."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
 #: code:addons/algharb_school_hr_ma/models/staff.py:0
 msgid "%(name)s is already on %(bus)s: take them off that bus first."
 msgstr ""
 "%(name)s est déjà affecté(e) au %(bus)s : retirez d'abord cette affectation."
+
+#. module: algharb_school_hr_ma
+#: model:ir.actions.report,print_report_name:algharb_school_hr_ma.action_report_teacher_fees
+msgid "'Teaching fees - %s' % object.teacher_id.name"
+msgstr "'Honoraires d’enseignement - %s' % object.teacher_id.name"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>Gross Fees</strong>"
+msgstr "<strong>Honoraires bruts</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>Hours</strong>"
+msgstr "<strong>Heures</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>Month</strong>"
+msgstr "<strong>Mois</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>National ID Card (CIN)</strong>"
+msgstr "<strong>Carte d’identité nationale (CIN)</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>Net to Pay</strong>"
+msgstr "<strong>Net à payer</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>Rate per Hour</strong>"
+msgstr "<strong>Taux horaire</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>Tax Withheld</strong> ("
+msgstr "<strong>Retenue à la source</strong> ("
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>Teacher</strong>"
+msgstr "<strong>Enseignant(e)</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>The Director</strong>"
+msgstr "<strong>Le directeur</strong>"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "<strong>The Teacher</strong>"
+msgstr "<strong>L’enseignant(e)</strong>"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours_line__kind__extra
+msgid "Added by Hand"
+msgstr "Ajoutée à la main"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__amount
+msgid "Amount"
+msgstr "Montant"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "Approve the teacher's hours of this month first."
+msgstr "Validez d’abord les heures de l’enseignant pour ce mois."
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours__state__approved
+msgid "Approved"
+msgstr "Validé"
 
 #. module: algharb_school_hr_ma
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_bus__attendant_id
@@ -37,13 +122,78 @@ msgid "Bus driver"
 msgstr "Chauffeur de bus"
 
 #. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "Choose a date in the month of these hours."
+msgstr "Choisissez une date dans le mois de ces heures."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "Choose how this teacher is paid."
+msgstr "Choisissez le mode de rémunération de cet enseignant."
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__class_name
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "Class"
+msgstr "Classe"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model,name:algharb_school_hr_ma.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__until
+msgid "Counted Until"
+msgstr "Compté jusqu’au"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__create_uid
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__create_date
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__date
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "Date"
+msgstr "Date"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_payslip__display_name
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_bus__display_name
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_crew__display_name
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__display_name
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__display_name
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_teacher__display_name
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_student__display_name
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_res_company__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours__state__draft
+msgid "Draft"
+msgstr "Brouillon"
 
 #. module: algharb_school_hr_ma
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_bus__driver_id
@@ -58,18 +208,138 @@ msgid "Employee"
 msgstr "Employé"
 
 #. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours__mode__hourly
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_teacher__pay_mode__hourly
+msgid "Employee Paid by the Hour"
+msgstr "Salarié payé à l’heure"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__end
+msgid "End"
+msgstr "Fin"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__hours
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__hours
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "Hours"
+msgstr "Heures"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_payslip__id
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_bus__id
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_crew__id
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__id
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__id
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_teacher__id
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_student__id
 #: model:ir.model.fields,field_description:algharb_school_hr_ma.field_hr_employee__id
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_res_company__id
 msgid "ID"
 msgstr "ID"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__kind
+msgid "Kind"
+msgstr "Type"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__write_uid
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__write_date
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours_line__kind__lesson
+msgid "Lesson"
+msgstr "Séance"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model,name:algharb_school_hr_ma.model_algharb_school_hours_line
+msgid "Lesson Counted for Pay"
+msgstr "Séance comptée pour la paie"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__line_ids
+msgid "Lessons"
+msgstr "Séances"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours_line__kind__missed
+msgid "Missed (Absent)"
+msgstr "Manquée (absence)"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__month
+msgid "Month"
+msgstr "Mois"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours__mode__monthly
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_teacher__pay_mode__monthly
+msgid "Monthly Salary"
+msgstr "Salaire mensuel"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model,name:algharb_school_hr_ma.model_algharb_payslip
+msgid "Moroccan Payslip"
+msgstr "Bulletin de paie marocain"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__net
+msgid "Net to Pay"
+msgstr "Net à payer"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__note
+msgid "Note"
+msgstr "Note"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "Only the school's director can see teachers' pay."
+msgstr ""
+"Seul le directeur de l’école peut voir la rémunération des enseignants."
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours__mode__fees
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_teacher__pay_mode__fees
+msgid "Outside Teacher (Fees)"
+msgstr "Vacataire externe (honoraires)"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__counted
+msgid "Paid"
+msgstr "Payée"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__mode
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_teacher__pay_mode
+msgid "Pay"
+msgstr "Rémunération"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__payslip_id
+msgid "Payslip"
+msgstr "Bulletin de paie"
 
 #. module: algharb_school_hr_ma
 #: model:ir.model,name:algharb_school_hr_ma.model_algharb_student
 msgid "Pupil"
 msgstr "Élève"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__rate
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_teacher__hourly_rate
+msgid "Rate per Hour"
+msgstr "Taux horaire"
 
 #. module: algharb_school_hr_ma
 #: model:ir.model,name:algharb_school_hr_ma.model_algharb_school_bus
@@ -83,10 +353,70 @@ msgstr "Membre d'équipage du bus"
 
 #. module: algharb_school_hr_ma
 #. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "Set the withholding rate on outside teachers' fees first."
+msgstr "Fixez d’abord le taux de retenue sur les honoraires des vacataires."
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "Signature"
+msgstr "Signature"
+
+#. module: algharb_school_hr_ma
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "Stamp and Signature"
+msgstr "Cachet et signature"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__start
+msgid "Start"
+msgstr "Début"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__state
+msgid "State"
+msgstr "État"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__statement_id
+msgid "Statement"
+msgstr "Relevé"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours_line__subject_name
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "Subject"
+msgstr "Matière"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields.selection,name:algharb_school_hr_ma.selection__algharb_school_hours_line__kind__cover
+msgid "Substitution"
+msgstr "Remplacement"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
 #: code:addons/algharb_school_hr_ma/models/staff.py:0
 #: model:ir.model,name:algharb_school_hr_ma.model_algharb_school_teacher
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__teacher_id
 msgid "Teacher"
 msgstr "Enseignant"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model,name:algharb_school_hr_ma.model_algharb_school_hours
+msgid "Teacher's Hours of a Month"
+msgstr "Heures mensuelles d’un enseignant"
+
+#. module: algharb_school_hr_ma
+#: model:ir.actions.report,name:algharb_school_hr_ma.action_report_teacher_fees
+#: model_terms:ir.ui.view,arch_db:algharb_school_hr_ma.report_teacher_fees_document
+msgid "Teaching Fee Statement"
+msgstr "Relevé d’honoraires d’enseignement"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "The date"
+msgstr "La date"
 
 #. module: algharb_school_hr_ma
 #. odoo-python
@@ -96,6 +426,92 @@ msgstr "Le chauffeur et l'accompagnateur sont deux personnes différentes."
 
 #. module: algharb_school_hr_ma
 #. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "The month"
+msgstr "Le mois"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "The number of hours"
+msgstr "Le nombre d’heures"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "The payslip of this month is already validated."
+msgstr "Le bulletin de paie de ce mois est déjà validé."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "The rate per hour"
+msgstr "Le taux horaire"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "The withholding rate"
+msgstr "Le taux de retenue"
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "There are no hours to pay, or the rate per hour is missing."
+msgstr "Aucune heure à payer, ou le taux horaire manque."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "These hours are approved. Reopen them to change them."
+msgstr "Ces heures sont validées. Rouvrez-les pour les modifier."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
 #: code:addons/algharb_school_hr_ma/models/staff.py:0
 msgid "This employee no longer exists."
 msgstr "Cet employé n'existe plus."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "This month has not started yet."
+msgstr "Ce mois n’a pas encore commencé."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "This record no longer exists."
+msgstr "Cet enregistrement n’existe plus."
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.constraint,message:algharb_school_hr_ma.constraint_algharb_school_hours_teacher_month_uniq
+msgid "This teacher already has the hours of this month."
+msgstr "Cet enseignant a déjà les heures de ce mois."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "This teacher has no employee file."
+msgstr "Cet enseignant n’a pas de dossier salarié."
+
+#. module: algharb_school_hr_ma
+#. odoo-python
+#: code:addons/algharb_school_hr_ma/models/hours.py:0
+msgid "This teacher is paid a monthly salary."
+msgstr "Cet enseignant perçoit un salaire mensuel."
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__ir_amount
+msgid "Withholding"
+msgstr "Retenue"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_algharb_school_hours__ir_rate
+msgid "Withholding (%)"
+msgstr "Retenue (%)"
+
+#. module: algharb_school_hr_ma
+#: model:ir.model.fields,field_description:algharb_school_hr_ma.field_res_company__algharb_teacher_ir_rate
+msgid "Withholding on Outside Teachers' Fees (%)"
+msgstr "Retenue sur les honoraires des vacataires (%)"

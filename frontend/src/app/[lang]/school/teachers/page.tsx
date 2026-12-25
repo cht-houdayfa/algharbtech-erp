@@ -10,6 +10,7 @@ import { odooConfigured } from "@/lib/odoo";
 import { getTeachers } from "@/lib/school";
 import { formatHours } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
+import { payEnabled } from "@/lib/teacher-pay";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../common";
 import { RoomForm, TeacherForm } from "./forms";
 
@@ -41,10 +42,12 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const res = await guarded(locale, t.noAccess, () => getTeachers(locale, key, all));
   if ("denied" in res) return res.denied;
   const d = res.data;
+  const pay = d.manager && await payEnabled(locale, key);
   const base = `/${locale}/school/teachers`;
   return (
     <div className="flex flex-col gap-6">
       <DoneNote t={t} done={sp.done} />
+      {pay && <Link href={`${base}/hours`} className="w-fit rounded-xl bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-sand-200 hover:ring-brand-300">{t.teacherPay.title}</Link>}
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

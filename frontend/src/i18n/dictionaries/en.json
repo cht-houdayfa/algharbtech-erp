@@ -3264,7 +3264,11 @@
       "cashReopened": "Day reopened.",
       "cashCancelled": "Movement cancelled.",
       "cashStarted": "Amount saved.",
-      "leavingIssued": "Leaving certificate issued."
+      "leavingIssued": "Leaving certificate issued.",
+      "paySaved": "Saved.",
+      "payRate": "Withholding rate saved.",
+      "payApproved": "Hours approved.",
+      "payReopened": "Statement reopened."
     },
     "fees": {
       "registration": "Registration",
@@ -5205,6 +5209,55 @@
       "help": "Issued once the leaving date is recorded, even when fees are unpaid.",
       "issue": "Issue the certificate",
       "print": "Print:"
+    },
+    "teacherPay": {
+      "title": "Teachers' hours and fees",
+      "intro": "The hours of teachers paid by the hour, from the timetable: without closed days and their absences, with their substitutions. Check them, then approve.",
+      "card": "Pay",
+      "cardHelp": "Only the director sees this.",
+      "mode": "How this teacher is paid",
+      "modes": {
+        "monthly": "Monthly salary",
+        "hourly": "Employee paid by the hour",
+        "fees": "Outside teacher (fees)"
+      },
+      "rate": "Rate per hour",
+      "open": "Hours of the month",
+      "back": "Back to the month's hours",
+      "none": "No teacher is paid by the hour. Set it on the teacher's page.",
+      "hours": "Hours",
+      "amount": "Amount",
+      "withheld": "Withholding",
+      "net": "Net to pay",
+      "onPayslip": "On the payslip",
+      "state": "Status",
+      "states": {
+        "draft": "To check",
+        "approved": "Approved"
+      },
+      "withholding": "Withholding on outside teachers' fees (%)",
+      "withholdingHelp": "Ask your accountant for the rate in force. It applies to the statements you approve from now on.",
+      "noRate": "Set the withholding rate first",
+      "until": "Counted until",
+      "approve": "Approve these hours",
+      "reopen": "Reopen",
+      "print": "Print the fee statement",
+      "openPayslip": "Open the payslip",
+      "lessons": "Lessons of the month",
+      "noLesson": "No lesson in the timetable this month.",
+      "kinds": {
+        "lesson": "Lesson",
+        "missed": "Absent",
+        "cover": "Substitution",
+        "extra": "Added by hand"
+      },
+      "leaveOut": "Do not pay",
+      "include": "Pay it",
+      "remove": "Delete",
+      "extra": "Add hours outside the timetable",
+      "date": "Date",
+      "note": "Reason",
+      "add": "Add"
     }
   },
   "parent": {

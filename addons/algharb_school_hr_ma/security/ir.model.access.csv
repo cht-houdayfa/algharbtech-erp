@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_hours_manager,school.hours.manager,model_algharb_school_hours,algharb_school_ma.group_school_manager,1,1,1,1
+access_school_hours_line_manager,school.hours.line.manager,model_algharb_school_hours_line,algharb_school_ma.group_school_manager,1,1,1,1
