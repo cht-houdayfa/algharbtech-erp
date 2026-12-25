@@ -3063,7 +3063,8 @@
       "calendar": "Calendrier",
       "health": "Santé",
       "contracts": "Contrats",
-      "cheques": "Chèques"
+      "cheques": "Chèques",
+      "cash": "Caisse"
     },
     "errors": {
       "generic": "Une erreur est survenue :",
@@ -3132,7 +3133,9 @@
       "guardianName": "Saisissez le nom du parent ou tuteur.",
       "secondGuardian": "Saisissez le deuxième parent pour facturer à son nom.",
       "payerName": "Saisissez le nom de la personne facturée.",
-      "absenceReason": "Écrivez le motif de l'absence."
+      "absenceReason": "Écrivez le motif de l'absence.",
+      "cashReason": "Indiquez le motif.",
+      "cashCounts": "Vérifiez les nombres de billets et de pièces."
     },
     "done": {
       "created": "Élève inscrit.",
@@ -3255,7 +3258,12 @@
       "insuranceSaved": "Informations d'assurance enregistrées.",
       "reasonAccepted": "Motif accepté : l'absence est justifiée et la famille est prévenue.",
       "reasonRefused": "Motif refusé : la famille est prévenue.",
-      "familyCalled": "Appel enregistré."
+      "familyCalled": "Appel enregistré.",
+      "cashMoved": "Mouvement enregistré.",
+      "cashClosed": "Journée clôturée.",
+      "cashReopened": "Journée rouverte.",
+      "cashCancelled": "Mouvement annulé.",
+      "cashStarted": "Montant enregistré."
     },
     "fees": {
       "registration": "Inscription",
@@ -5129,6 +5137,67 @@
         "replaced": "Remplacée",
         "cancelled": "Annulée"
       }
+    },
+    "cash": {
+      "title": "Caisse",
+      "intro": "Tous les paiements en espèces des familles arrivent ici. Enregistrez les petites dépenses et les remises en banque, puis comptez la caisse en fin de journée et clôturez.",
+      "day": "Jour",
+      "show": "Afficher",
+      "today": "Aujourd'hui",
+      "opening": "Solde d'ouverture",
+      "cashIn": "Entrées",
+      "cashOut": "Sorties",
+      "expected": "Doit être en caisse",
+      "counted": "Compté",
+      "difference": "Écart",
+      "movements": "Mouvements du jour",
+      "none": "Aucun mouvement d'espèces ce jour.",
+      "cheques": "Chèques reçus ({n}) :",
+      "transfers": "Virements ({n}) :",
+      "kinds": {
+        "payment": "Paiement d'une famille",
+        "expense": "Petite dépense",
+        "deposit": "Remise en banque",
+        "topup": "Espèces venant de la banque",
+        "entry": "Écriture comptable"
+      },
+      "categories": {
+        "office": "Fournitures de bureau",
+        "cleaning": "Nettoyage et entretien",
+        "repairs": "Petites réparations",
+        "transport": "Transport",
+        "phone": "Poste et téléphone",
+        "reception": "Réception",
+        "other": "Autre"
+      },
+      "reasons": {
+        "expense": "Ce qui a été acheté, et chez qui",
+        "deposit": "Banque et numéro du bordereau",
+        "topup": "Motif, et numéro du chèque ou du bordereau"
+      },
+      "moveTitle": "Sortie ou entrée d'argent",
+      "moveKind": "Mouvement",
+      "category": "Nature de la dépense",
+      "amount": "Montant",
+      "record": "Enregistrer",
+      "cancel": "Annuler",
+      "closeTitle": "Compter et clôturer la journée",
+      "explain": "Expliquez l'écart",
+      "closeHelp": "Indiquez le nombre de chaque billet et pièce. Après la clôture, aucun mouvement d'espèces ne peut être ajouté ni modifié ce jour.",
+      "close": "Clôturer la journée",
+      "closedTitle": "Journée clôturée",
+      "closedBy": "Clôturée par {name}",
+      "print": "Imprimer le procès-verbal",
+      "reopen": "Rouvrir la journée",
+      "reopenReason": "Motif de la réouverture",
+      "reopenedBy": "Rouverte par {name}",
+      "locked": "Ce jour ne peut plus être modifié. La caisse est clôturée jusqu'au",
+      "pending": "Clôturez d'abord ce jour antérieur :",
+      "history": "Clôtures passées",
+      "startTitle": "Premier montant en caisse",
+      "startHelp": "Ce qu'il y a dans la caisse au moment de commencer à utiliser cette page. Modifiable jusqu'à la première clôture.",
+      "startAmount": "Montant au début du jour affiché",
+      "start": "Enregistrer le montant"
     }
   },
   "parent": {

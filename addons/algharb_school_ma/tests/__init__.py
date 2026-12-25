@@ -1,4 +1,5 @@
 from . import test_ma_school
+from . import test_ma_cash
 from . import test_ma_school_import
 from . import test_ma_geo
 from . import test_ma_massar
@@ -34,3 +35,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_guardians
     from . import test_insurance
     from . import test_credit_note
+    from . import test_cash

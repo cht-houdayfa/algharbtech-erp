@@ -101,6 +101,18 @@ class AlgharbSchoolDocuments(http.Controller):
                     f"{deposit.name.replace('/', '-')}.pdf", _lang(request.env.lang))
 
 
+    @http.route("/algharb/school/cash-closing/<int:closing_id>/pdf", type="http", auth="bearer", methods=["GET"],
+                readonly=False)
+    def cash_closing_pdf(self, closing_id, **kw):
+        _school_user()
+        closing = request.env["algharb.school.cash.closing"].browse(closing_id).exists()
+        if not closing or closing.state != "closed":
+            raise request.not_found()
+        closing.check_access("read")
+        return _pdf("algharb_school_ma.action_report_school_cash_closing", closing.ids, f"caisse-{closing.date}.pdf",
+                    _lang(request.env.lang))
+
+
 class AlgharbSchoolAdmission(http.Controller):
     """The school's public admission form (frontend pages /admission): no login, rate limited by the frontend."""
 

@@ -18,7 +18,8 @@ export function PayForm({ t, locale, family, balance, journals, owed = [] }: { t
   const [method, setMethod] = useState(v.method ?? "cash");
   const [split, setSplit] = useState(v.split === "1");
   const [total, setTotal] = useState(() => Object.entries(v).filter(([k]) => k.startsWith("s_")).reduce((sum, [, x]) => sum + (Number(String(x).replace(",", ".")) || 0), 0));
-  const choices = journals.filter((j) => (method === "cash" ? j.type === "cash" : j.type === "bank"));
+  // Cash always goes to the school's register; only cheques and transfers choose a bank.
+  const choices = method === "cash" ? [] : journals.filter((j) => j.type === "bank");
   return (
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="lang" value={locale} />

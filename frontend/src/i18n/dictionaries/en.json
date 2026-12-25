@@ -3063,7 +3063,8 @@
       "calendar": "Calendar",
       "health": "Health",
       "contracts": "Contracts",
-      "cheques": "Cheques"
+      "cheques": "Cheques",
+      "cash": "Cash"
     },
     "errors": {
       "generic": "Something went wrong:",
@@ -3132,7 +3133,9 @@
       "guardianName": "Enter the guardian's name.",
       "secondGuardian": "Enter the second guardian to bill them.",
       "payerName": "Enter the name of the person billed.",
-      "absenceReason": "Write the reason of the absence."
+      "absenceReason": "Write the reason of the absence.",
+      "cashReason": "Write the reason.",
+      "cashCounts": "Check the numbers of notes and coins."
     },
     "done": {
       "created": "Pupil enrolled.",
@@ -3255,7 +3258,12 @@
       "insuranceSaved": "Insurance information saved.",
       "reasonAccepted": "Reason accepted: the absence is justified and the family is told.",
       "reasonRefused": "Reason refused: the family is told.",
-      "familyCalled": "Call recorded."
+      "familyCalled": "Call recorded.",
+      "cashMoved": "Movement recorded.",
+      "cashClosed": "Day closed.",
+      "cashReopened": "Day reopened.",
+      "cashCancelled": "Movement cancelled.",
+      "cashStarted": "Amount saved."
     },
     "fees": {
       "registration": "Registration",
@@ -5129,6 +5137,67 @@
         "replaced": "Replaced",
         "cancelled": "Cancelled"
       }
+    },
+    "cash": {
+      "title": "Cash register",
+      "intro": "Every cash payment of a family goes here. Record small expenses and deposits at the bank, then count the drawer at the end of the day and close it.",
+      "day": "Day",
+      "show": "Show",
+      "today": "Today",
+      "opening": "Opening balance",
+      "cashIn": "Cash in",
+      "cashOut": "Cash out",
+      "expected": "Should be in the drawer",
+      "counted": "Counted",
+      "difference": "Difference",
+      "movements": "Movements of the day",
+      "none": "No cash movement on this day.",
+      "cheques": "Cheques received ({n}):",
+      "transfers": "Transfers ({n}):",
+      "kinds": {
+        "payment": "Family payment",
+        "expense": "Small expense",
+        "deposit": "Deposit at the bank",
+        "topup": "Cash from the bank",
+        "entry": "Accounting entry"
+      },
+      "categories": {
+        "office": "Office supplies",
+        "cleaning": "Cleaning and upkeep",
+        "repairs": "Small repairs",
+        "transport": "Transport",
+        "phone": "Post and telephone",
+        "reception": "Hospitality",
+        "other": "Other"
+      },
+      "reasons": {
+        "expense": "What was bought, and from whom",
+        "deposit": "Bank and deposit slip number",
+        "topup": "Why, and the cheque or slip number"
+      },
+      "moveTitle": "Money out or in",
+      "moveKind": "Movement",
+      "category": "Kind of expense",
+      "amount": "Amount",
+      "record": "Record",
+      "cancel": "Cancel",
+      "closeTitle": "Count and close the day",
+      "explain": "Explain the difference",
+      "closeHelp": "Write how many of each note and coin. After closing, no cash movement can be added or changed on this day.",
+      "close": "Close the day",
+      "closedTitle": "Day closed",
+      "closedBy": "Closed by {name}",
+      "print": "Print the closing report",
+      "reopen": "Reopen the day",
+      "reopenReason": "Why the day is reopened",
+      "reopenedBy": "Reopened by {name}",
+      "locked": "This day can no longer be changed. The register is closed up to",
+      "pending": "Close this earlier day first:",
+      "history": "Past closings",
+      "startTitle": "First amount in the drawer",
+      "startHelp": "What is in the drawer as you start using this page. It can be corrected until the first closing.",
+      "startAmount": "Amount at the start of the day shown",
+      "start": "Save the amount"
     }
   },
   "parent": {

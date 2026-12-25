@@ -586,3 +586,24 @@ export const getStaff = (locale: Locale, key: string) =>
   odoo<StaffName[]>(key, M, "algharb_school_staff", {}, locale).catch(() => null);
 export const getEmployeeLinks = (locale: Locale, key: string, id: number) =>
   odoo<EmployeeLinks>(key, M, "algharb_school_employee_links", { employee_id: id }, locale).catch(() => null);
+
+// ------------------------------------------------------------------ the cash register
+export type CashKind = "payment" | "expense" | "deposit" | "topup" | "entry";
+export type CashExpense = "office" | "cleaning" | "repairs" | "transport" | "phone" | "reception" | "other";
+export type CashMovement = {
+  id: number; kind: CashKind; label: string; detail: string; name: string; in: number; out: number; balance: number; by: string; at: string; can_cancel: boolean;
+};
+export type CashClosing = {
+  id: number; date: string; opening: number; cash_in: number; cash_out: number; expected: number; counted: number; difference: number;
+  counts: Record<string, number>; reason: string; by: string; at: string | null; state: "closed" | "reopened";
+  reopened_by: string; reopened_at: string | null; reopen_reason: string;
+};
+export type CashDay = {
+  date: string; today: string; register: string; currency: string; manager: boolean; opening: number; cash_in: number; cash_out: number; expected: number;
+  movements: CashMovement[]; other: Record<"cheque" | "transfer", { count: number; total: number }>; closed_to: string | null; locked: boolean;
+  closing: CashClosing | null; can_reopen: boolean; can_start: boolean; started: boolean; pending: string | null; denominations: string[];
+};
+export const getSchoolCash = (locale: Locale, key: string, date: string | null) =>
+  odoo<CashDay>(key, M, "algharb_school_cash", { date: date || false }, locale);
+export const getSchoolCashClosings = (locale: Locale, key: string) =>
+  odoo<{ closings: CashClosing[]; currency: string }>(key, M, "algharb_school_cash_closings", {}, locale);

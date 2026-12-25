@@ -2194,3 +2194,65 @@ export async function markFamilyCalled(_prev: SchoolFormState, form: FormData): 
   }
   redirect(backTo(form, lang, "/school/attendance/alerts", "familyCalled"));
 }
+
+// ------------------------------------------------------------------ the cash register
+const CASH_KINDS = ["expense", "deposit", "topup"];
+
+/** A small expense, a deposit at the bank or cash brought from it. */
+export async function moveCash(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { kind: text(form, "kind", 8), amount: text(form, "amount", 14), category: text(form, "category", 12), reason: text(form, "reason", 120), date: text(form, "date", 10) };
+  const amount = parseAmount(values.amount);
+  if (!CASH_KINDS.includes(values.kind)) return { error: "generic", values };
+  if (!amount) return { error: "amount", values };
+  if (!values.reason) return { error: "cashReason", values };
+  if (!isDate(values.date)) return { error: "date", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_cash_move", { kind: values.kind, amount, reason: values.reason, category: values.category || false, date: values.date }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/cash?date=${values.date}&done=cashMoved`);
+}
+
+/** Closing, reopening, cancelling a movement and the first amount in the drawer. */
+export async function cashAction(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const action = text(form, "action", 6);
+  const date = text(form, "date", 10);
+  const values: Record<string, string> = { reason: text(form, "reason", 200), amount: text(form, "amount", 14) };
+  for (const [name, value] of form.entries()) if (name.startsWith("n_")) values[name] = String(value).slice(0, 6);
+  if (!isDate(date)) return { error: "date", values };
+  const target = id(form.get("id"));
+  let method: string, args: Record<string, unknown>, done: string;
+  if (action === "close") {
+    const counts = Object.fromEntries(Object.entries(values).filter(([k, v]) => k.startsWith("n_") && v.trim()).map(([k, v]) => [k.slice(2), v.trim()]));
+    if (!Object.values(counts).every((v) => /^\d{1,6}$/.test(v))) return { error: "cashCounts", values };
+    method = "algharb_school_cash_close";
+    args = { date, counts, reason: values.reason, expected: Number(text(form, "expected", 16)) };
+    done = "cashClosed";
+  } else if (action === "reopen" && target) {
+    if (!values.reason) return { error: "cashReason", values };
+    method = "algharb_school_cash_reopen"; args = { closing_id: target, reason: values.reason }; done = "cashReopened";
+  } else if (action === "cancel" && target) {
+    method = "algharb_school_cash_cancel"; args = { move_id: target }; done = "cashCancelled";
+  } else if (action === "start") {
+    const amount = parseAmount(values.amount);
+    if (amount === null) return { error: "amount", values };
+    method = "algharb_school_cash_start"; args = { amount, date }; done = "cashStarted";
+  } else {
+    return { error: "generic", values };
+  }
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, method, args, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  redirect(`/${lang}/school/cash?date=${date}&done=${done}`);
+}
