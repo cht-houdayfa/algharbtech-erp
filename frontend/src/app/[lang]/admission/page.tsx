@@ -31,13 +31,13 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           <p className="mt-3 text-sm text-ink-500">{t.closed}</p>
         ) : (
           <>
-            <p className="mt-1 text-sm text-ink-500">{t.intro.replace("{year}", info.year.name)}</p>
+            <p className="mt-1 text-sm text-ink-500">{t.intro.replace("{year}", `\u2068${info.year.name}\u2069`)}</p>
             {info.note && <p dir="auto" className="mt-4 whitespace-pre-line rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-700">{info.note}</p>}
             <div className="mt-6">
               <AdmissionForm t={t} locale={locale} info={{
                 levels: info.levels.map((l) => ({ id: l.id, name: l.name, full: l.full })),
                 transport: info.transport, canteen: info.canteen,
-                privacy: info.privacy ?? [],
+                privacy: info.privacy ?? [], details: info.privacy_details ?? [],
               }} />
             </div>
           </>

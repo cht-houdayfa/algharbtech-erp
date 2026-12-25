@@ -5505,7 +5505,9 @@
     "language": "Langue des échanges",
     "languageHelp": "Messages et factures de l'école dans cette langue.",
     "message": "Message à l'école",
-    "consent": "J'ai lu cette information et j'accepte que l'école traite ces données, y compris les informations de santé que j'ai indiquées (loi 09-08).",
+    "consent": "J'ai lu cette information et j'accepte que l'école traite ces données, y compris celles de santé.",
+    "privacyMore": "En savoir plus",
+    "requiredFields": "Les champs marqués * sont obligatoires, les autres sont facultatifs.",
     "sending": "Envoi…",
     "submit": "Envoyer la demande",
     "errors": {
