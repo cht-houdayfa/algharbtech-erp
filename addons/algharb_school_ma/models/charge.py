@@ -8,10 +8,12 @@ from odoo.exceptions import UserError
 from ..lib.instalments import months_to_bill
 from ..lib.school import combined_discount, month_start, net_amount, school_months, sibling_discounts
 
-KINDS = [("registration", "Registration"), ("tuition", "Tuition"), ("transport", "Transport"), ("canteen", "Canteen")]
-KIND_ORDER = {"registration": 0, "tuition": 1, "transport": 2, "canteen": 3}
+KINDS = [("registration", "Registration"), ("insurance", "School Insurance"), ("tuition", "Tuition"),
+         ("transport", "Transport"), ("canteen", "Canteen")]
+YEARLY_KINDS = ("registration", "insurance")  # billed once per pupil and school year, never discounted
 VAT_FIELD = {
-    "registration": "algharb_school_vat_tuition", "tuition": "algharb_school_vat_tuition",
+    "registration": "algharb_school_vat_tuition", "insurance": "algharb_school_vat_insurance",
+    "tuition": "algharb_school_vat_tuition",
     "transport": "algharb_school_vat_transport", "canteen": "algharb_school_vat_canteen",
 }
 
@@ -21,7 +23,7 @@ def month_end(month):
 
 
 class AlgharbSchoolCharge(models.Model):
-    """A fee billed to a family: one per pupil, month and kind (registration once per school year)."""
+    """A fee billed to a family: one per pupil, month and kind (registration and insurance once per school year)."""
     _name = "algharb.school.charge"
     _description = "School Fee"
     _order = "month desc, guardian_id, student_id, id"
@@ -65,16 +67,23 @@ class AlgharbSchoolCharge(models.Model):
 
     @api.model
     def _algharb_billed_keys(self, students, months, year):
-        """(student, month, kind) already billed on an invoice that is not cancelled; registration per year."""
+        """(student, month, kind) already billed on an invoice that is not cancelled; the yearly fees per year."""
         months = months if isinstance(months, (list, tuple)) else [months]
         charges = self.search([
             ("student_id", "in", students.ids), ("move_id", "!=", False), ("move_id.state", "!=", "cancel"),
-            "|", ("month", "in", list(months)), "&", ("kind", "=", "registration"), ("year_id", "=", year.id),
+            "|", ("month", "in", list(months)), "&", ("kind", "in", YEARLY_KINDS), ("year_id", "=", year.id),
         ])
         keys = set()
         for charge in charges:
-            keys.add((charge.student_id.id, "registration" if charge.kind == "registration" else charge.month, charge.kind))
+            keys.add((charge.student_id.id, "year" if charge.kind in YEARLY_KINDS else charge.month, charge.kind))
         return keys
+
+    @api.model
+    def _algharb_yearly_billed(self, year):
+        """{(pupil id, kind)}: the yearly fees of `year` already billed on an invoice that is not cancelled."""
+        charges = self.search([("year_id", "=", year.id), ("kind", "in", YEARLY_KINDS), ("move_id", "!=", False),
+                               ("move_id.state", "!=", "cancel")])
+        return {(c.student_id.id, c.kind) for c in charges}
 
     @api.model
     def _algharb_billing_lines(self, month):
@@ -124,13 +133,12 @@ class AlgharbSchoolCharge(models.Model):
             lines = []
             for child in children.sorted(lambda c: (c.enrolment_date, c.id)):
                 level = child.level_id
-                registration = child._algharb_registration_fee(year)
-                if registration and (child.id, "registration", "registration") not in billed:
-                    lines.append({
-                        "student": child, "kind": "registration", "amount": registration, "discount": 0.0,
-                        "net": float(net_amount(registration, 0)), "vat": company[VAT_FIELD["registration"]],
-                        "month": month,
-                    })
+                for kind, amount in child._algharb_yearly_fees(year):
+                    if (child.id, "year", kind) not in billed:
+                        lines.append({
+                            "student": child, "kind": kind, "amount": amount, "discount": 0.0,
+                            "net": float(net_amount(amount, 0)), "vat": company[VAT_FIELD[kind]], "month": month,
+                        })
                 tuition = level._algharb_fees(year)["tuition"]
                 fees = []
                 if tuition:
@@ -168,7 +176,7 @@ class AlgharbSchoolCharge(models.Model):
     def _algharb_label(self, kind, student, month, lang, meals=None):
         env = self.with_context(lang=lang).env
         kinds = dict(self.with_context(lang=lang)._fields["kind"]._description_selection(env))
-        period = student.class_id.year_id.name if kind == "registration" else f"{month.month:02d}/{month.year}"
+        period = student.class_id.year_id.name if kind in YEARLY_KINDS else f"{month.month:02d}/{month.year}"
         label = f"{kinds[kind]} – {student.name} ({student.class_id.name}) – {period}"
         return f"{label} – {env._('%s meals', meals)}" if meals else label
 
@@ -222,7 +230,7 @@ class AlgharbSchoolCharge(models.Model):
 
     @api.model
     def _algharb_period_label(self, lines, month):
-        months = sorted({line.get("month", month) for line in lines if line["kind"] != "registration"} | {month})
+        months = sorted({line.get("month", month) for line in lines if line["kind"] not in YEARLY_KINDS} | {month})
         first, last = months[0], months[-1]
         if first == last:
             return f"{first.month:02d}/{first.year}"

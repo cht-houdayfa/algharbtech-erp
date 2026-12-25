@@ -44,15 +44,15 @@ export function AdmissionSettingsForm({ t, locale, years, yearId, note, cndp, ho
   );
 }
 
-/** Enrols the child: class with free seats, family (the one found by phone or email, or a new one), registration billed. */
-export function AcceptForm({ t, locale, application, classes, family, registration, today }: {
-  t: T; locale: Locale; application: number; today: string; registration: string | null;
+/** Enrols the child: class with free seats, family (the one found by phone or email, or a new one), yearly fees billed. */
+export function AcceptForm({ t, locale, application, classes, family, fees, insured, today }: {
+  t: T; locale: Locale; application: number; today: string; fees: string | null; insured: boolean;
   classes: { id: number; name: string; free: number | null }[]; family: { id: number; name: string } | null;
 }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(acceptAdmission, {});
   const v = state.values ?? {};
   const k = t.admissions;
-  const [bill, setBill] = useState(v.bill !== undefined ? v.bill === "1" : Boolean(registration));
+  const [bill, setBill] = useState(v.bill !== undefined ? v.bill === "1" : Boolean(fees));
   const firstFree = classes.find((c) => c.free === null || c.free > 0);
   return (
     <form action={action} className="flex flex-col gap-4">
@@ -75,11 +75,11 @@ export function AcceptForm({ t, locale, application, classes, family, registrati
           <option value="new">{t.form.newFamily}</option>
         </select>
       </Field>
-      {registration ? (
+      {fees ? (
         <>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="bill" value="1" checked={bill} onChange={(e) => setBill(e.target.checked)} className="size-4 accent-brand-600" />
-            {k.bill.replace("{amount}", registration)}
+            {(insured ? k.billInsured : k.bill).replace("{amount}", fees)}
           </label>
           {bill && (
             <Field label={k.invoiceDate}>

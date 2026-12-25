@@ -7,13 +7,13 @@ import { currentDb, routeHeaders } from "./tenant";
 // Online admissions of a private school (algharb_school_ma): the public form for new families and the office's screens.
 
 export type AdmissionState = "new" | "review" | "waitlist" | "accepted" | "refused" | "cancelled";
-export type AdmissionLevel = { id: number; name: string; cycle: string; tuition: number; registration: number; full: boolean };
+export type AdmissionLevel = { id: number; name: string; cycle: string; tuition: number; registration: number; insurance: number; full: boolean };
 export type AdmissionInfo = {
   school: string; company_id?: number; logo?: boolean; open: boolean; year: { id: number; name: string; date_start: string } | null; levels: AdmissionLevel[];
   note: string; currency: string; transport: boolean; canteen: boolean; transport_fee: number; canteen_fee: number;
   insurance?: string; privacy?: string[]; fees?: PublicFees[];
 };
-export type PublicFees = { year: string; levels: { name: string; tuition: number; registration: number; reregistration: number }[] };
+export type PublicFees = { year: string; levels: { name: string; tuition: number; registration: number; reregistration: number; insurance: number }[] };
 export type ApplyResult = { ok: true; ref: string; token: string; state: AdmissionState; emailed: boolean } | { ok: false; error: string; message?: string };
 export type AdmissionStatus = {
   ok: true; ref: string; school: string; state: AdmissionState; child_name: string; level_name: string; year_name: string;
@@ -62,7 +62,7 @@ export type Admissions = {
   settings: AdmissionSettings; year: Year | null; counts: Record<AdmissionState, number>; seats: SeatRow[]; applications: Application[];
 };
 export type AdmissionDetail = {
-  application: Application; registration: number; currency: string;
+  application: Application; registration: number; insurance: number; currency: string;
   classes: { id: number; name: string; capacity: number; students: number; free: number | null }[];
   family: { id: number; name: string; phone: string; email: string; children: { id: number; name: string; class_name: string }[] } | null;
 };

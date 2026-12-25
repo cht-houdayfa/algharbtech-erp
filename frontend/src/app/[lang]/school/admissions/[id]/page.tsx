@@ -43,7 +43,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
   const { key } = await requireSession(locale);
   const res = await guarded(locale, t.noAccess, () => getAdmission(locale, key, Number(id)));
   if ("denied" in res) return res.denied;
-  const { application: a, classes, family, registration, currency } = res.data;
+  const { application: a, classes, family, registration, insurance, currency } = res.data;
   const money = (n: number) => formatMoney(n, currency, locale);
   const open = ["new", "review", "waitlist"].includes(a.state);
   const langs = { ar: "العربية", fr: "Français", en: "English" } as const;
@@ -104,7 +104,7 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
               <AcceptForm t={t} locale={locale} application={a.id} today={today}
                 classes={classes.map((c) => ({ id: c.id, name: c.name, free: c.free }))}
                 family={family ? { id: family.id, name: family.name } : null}
-                registration={registration ? money(registration) : null} />
+                fees={registration + insurance ? money(registration + insurance) : null} insured={insurance > 0} />
             </Card>
           ) : (
             <Card>

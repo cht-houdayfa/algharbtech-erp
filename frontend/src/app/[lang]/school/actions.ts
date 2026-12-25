@@ -148,20 +148,21 @@ export async function saveLevel(_prev: SchoolFormState, form: FormData): Promise
   const lang = langOf(form);
   if (!lang) return { error: "generic" };
   const values = {
-    name: text(form, "name", 64), cycle: text(form, "cycle", 12), tuition: text(form, "tuition", 12), registration: text(form, "registration", 12),
+    name: text(form, "name", 64), cycle: text(form, "cycle", 12), tuition: text(form, "tuition", 12), registration: text(form, "registration", 12), insurance: text(form, "insurance", 12),
     reregistration: text(form, "reregistration", 12), next_level_id: text(form, "next_level_id", 9), sequence: text(form, "sequence", 4),
   };
   if (!values.name) return { error: "name", values };
   const tuition = parseAmount(values.tuition);
   const registration = parseAmount(values.registration);
   const reregistration = parseAmount(values.reregistration);
-  if (tuition === null || registration === null || reregistration === null) return { error: "amount", values };
+  const insurance = parseAmount(values.insurance);
+  if (tuition === null || registration === null || reregistration === null || insurance === null) return { error: "amount", values };
   const key = await keyFor(lang);
   if (!key) return { error: "demo", values };
   try {
     await odoo(key, M, "algharb_school_level_save", {
       vals: {
-        id: id(form.get("id")) ?? false, name: values.name, cycle: values.cycle, tuition, registration, reregistration,
+        id: id(form.get("id")) ?? false, name: values.name, cycle: values.cycle, tuition, registration, reregistration, insurance,
         next_level_id: id(values.next_level_id) ?? false, sequence: Number(values.sequence) || 10, active: form.get("active") !== "0",
       },
     }, lang);
@@ -203,6 +204,7 @@ export async function saveSettings(_prev: SchoolFormState, form: FormData): Prom
   const values = {
     transport_fee: text(form, "transport_fee", 12), canteen_fee: text(form, "canteen_fee", 12), sibling_discount: text(form, "sibling_discount", 6),
     vat_tuition: text(form, "vat_tuition", 2), vat_transport: text(form, "vat_transport", 2), vat_canteen: text(form, "vat_canteen", 2),
+    vat_insurance: text(form, "vat_insurance", 2),
     pass_average: text(form, "pass_average", 5),
   };
   const passAverage = parseAmount(values.pass_average || "10");
@@ -216,7 +218,7 @@ export async function saveSettings(_prev: SchoolFormState, form: FormData): Prom
   if (!key) return { error: "demo", values };
   try {
     await odoo(key, M, "algharb_school_settings_save", {
-      vals: { transport_fee: transport, canteen_fee: canteen, sibling_discount: sibling, vat_tuition: values.vat_tuition, vat_transport: values.vat_transport, vat_canteen: values.vat_canteen, pass_average: passAverage },
+      vals: { transport_fee: transport, canteen_fee: canteen, sibling_discount: sibling, vat_tuition: values.vat_tuition, vat_transport: values.vat_transport, vat_canteen: values.vat_canteen, vat_insurance: values.vat_insurance, pass_average: passAverage },
     }, lang);
   } catch (e) {
     return { error: message(e), values };
@@ -1916,6 +1918,25 @@ export async function saveContractClauses(_prev: SchoolFormState, form: FormData
   redirect(`/${lang}/school/contracts/clauses?year=${year}&done=${reset ? "clausesReset" : "clausesSaved"}`);
 }
 
+/** What the parents' area says of the school insurance (the texts in the interface language). */
+export async function saveInsurance(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const values = { insurer: text(form, "insurer", 120), premium: text(form, "premium", 12),
+    cover: String(form.get("cover") ?? "").slice(0, 3000), steps: String(form.get("steps") ?? "").slice(0, 3000) };
+  const premium = parseAmount(values.premium);
+  if (premium === null || premium < 0) return { error: "amount", values };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values };
+  try {
+    await odoo(key, M, "algharb_school_insurance_save", { vals: { ...values, premium } }, lang);
+  } catch (e) {
+    return { error: message(e), values };
+  }
+  const year = id(form.get("year"));
+  redirect(`/${lang}/school/contracts/clauses?done=insuranceSaved${year ? `&year=${year}` : ""}`);
+}
+
 /** The director saves the fees of each level for a school year. */
 export async function saveFees(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
@@ -1926,7 +1947,7 @@ export async function saveFees(_prev: SchoolFormState, form: FormData): Promise<
   const lines = [];
   for (const level of levels) {
     const line: Record<string, number | string> = { level_id: level };
-    for (const f of ["tuition", "registration", "reregistration"]) {
+    for (const f of ["tuition", "registration", "reregistration", "insurance"]) {
       const raw = text(form, `${f}_${level}`, 20);
       values[`${f}_${level}`] = raw;
       const amount = raw ? parseAmount(raw) : 0;

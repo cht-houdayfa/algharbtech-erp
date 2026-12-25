@@ -1,6 +1,6 @@
 import unittest
 
-from ..lib.allocation import allocate, fit, spread
+from ..lib.allocation import KIND_ORDER, allocate, fit, spread
 
 
 class TestAllocation(unittest.TestCase):
@@ -12,6 +12,9 @@ class TestAllocation(unittest.TestCase):
         out, left = allocate(self.LINES, [{"id": 1, "amount": 200000}])
         self.assertEqual(out[1], {"a-tuition": 150000, "b-tuition": 50000})
         self.assertEqual(left["a-transport"], 40000)
+
+    def test_yearly_fees_come_first(self):
+        self.assertEqual(sorted(KIND_ORDER, key=KIND_ORDER.get), ["registration", "insurance", "tuition", "transport", "canteen"])
 
     def test_explicit_first_then_auto(self):
         out, left = allocate(self.LINES, [{"id": 1, "amount": 40000, "explicit": {"a-transport": 40000}},

@@ -61,6 +61,17 @@ class AlgharbSchoolParent(models.AbstractModel):
         return self.algharb_parent_contract(c.id)
 
     @api.model
+    def algharb_parent_insurance(self):
+        """The school insurance as the law asks it to be told to families (law 59.21, article 39): insurer, cover,
+        premium and the steps after an accident, with the yearly fee of each child still in the school."""
+        _guardian, children, company = self._algharb_parent()
+        info = company.with_context(lang=self.env.lang)._algharb_insurance_info()
+        rows = [{"id": c.id, "child": c.name, "year": c.class_id.year_id.name,
+                 "fee": c.level_id._algharb_fees(c.class_id.year_id)["insurance"]}
+                for c in children if c.state == "enrolled" and c.class_id]
+        return {**info, "known": any(info.values()), "children": rows, "currency": company.currency_id.name}
+
+    @api.model
     def algharb_parent_docs(self):
         _guardian, children, _company = self._algharb_parent()
         reqs = self.env["algharb.school.doc.request"].sudo().search(

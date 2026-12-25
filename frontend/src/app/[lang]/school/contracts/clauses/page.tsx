@@ -10,7 +10,7 @@ import { requireSession } from "@/lib/session";
 import { getContractTemplate } from "@/lib/school";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../../common";
 import { ContractsNav, YearLinks } from "../common";
-import { ClausesForm } from "../forms";
+import { ClausesForm, InsuranceForm } from "../forms";
 
 export default async function Page({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -44,6 +44,11 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
       <YearLinks years={d.years} current={d.year.id} base={`/${locale}/school/contracts/clauses`} />
       <p className="rounded-xl bg-sand-100 px-4 py-2.5 text-sm text-ink-700">{k.editingLang.replace("{lang}", localeMeta[locale].label)}</p>
       <Card><ClausesForm key={d.text} t={t} locale={locale} year={d.year.id} text={d.text} insurance={d.insurance} manager={d.manager} /></Card>
+      <Card>
+        <h2 className="font-semibold">{k.insuranceTitle}</h2>
+        <p className="mb-4 mt-1 text-sm text-ink-500">{k.insuranceIntro}</p>
+        <InsuranceForm key={JSON.stringify(d.insurance_info)} t={t} locale={locale} year={d.year.id} info={d.insurance_info} currency={d.currency} manager={d.manager} />
+      </Card>
     </div>
   );
 }

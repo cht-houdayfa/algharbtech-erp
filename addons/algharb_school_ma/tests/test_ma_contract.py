@@ -1,6 +1,6 @@
 import unittest
 
-from ..lib.contract_text import DEFAULT_CLAUSES, fill, html_to_text, lang_key, text_to_html
+from ..lib.contract_text import DEFAULT_CLAUSES, fill, html_to_text, lang_key, text_to_html, wrong_language
 
 
 class TestContractText(unittest.TestCase):
@@ -20,6 +20,14 @@ class TestContractText(unittest.TestCase):
     def test_fill_and_lang(self):
         self.assertEqual(fill("{school} – {year}", "Al Amal", "2026-2027"), "Al Amal – 2026-2027")
         self.assertEqual((lang_key("ar_001"), lang_key("fr_FR"), lang_key("en_US"), lang_key(None)), ("ar", "fr", "en", "en"))
+
+    def test_wrong_language(self):
+        fr, ar, en = (text_to_html(DEFAULT_CLAUSES[k]) for k in ("fr", "ar", "en"))
+        self.assertEqual(wrong_language({"en_US": fr, "fr_FR": fr, "ar_001": fr}), ["ar_001", "en_US"])
+        self.assertEqual(wrong_language({"en_US": ar, "fr_FR": ar, "ar_001": ar}), ["en_US", "fr_FR"])
+        self.assertEqual(wrong_language({"en_US": en, "fr_FR": en, "ar_001": en}), ["ar_001", "fr_FR"])
+        self.assertEqual(wrong_language({"en_US": en, "fr_FR": fr, "ar_001": ar}), [])
+        self.assertEqual(wrong_language({"fr_FR": fr}), [])
 
 
 if __name__ == "__main__":

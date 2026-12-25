@@ -94,8 +94,8 @@ export function ReopenForm({ t, locale, yearId }: { t: T; locale: Locale; yearId
 }
 
 /** Seats of the next year: the class proposed keeps last year's section when it has room. */
-export function ReenrolForm({ t, locale, yearId, toYearId, lines, money }: {
-  t: T; locale: Locale; yearId: number; toYearId: number; lines: ReenrolLine[]; money: Record<number, string>;
+export function ReenrolForm({ t, locale, yearId, toYearId, lines, money, insurance }: {
+  t: T; locale: Locale; yearId: number; toYearId: number; lines: ReenrolLine[]; money: Record<number, string>; insurance: Record<number, string>;
 }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(reenrolPupils, {});
   const v = state.values ?? {};
@@ -136,6 +136,7 @@ export function ReenrolForm({ t, locale, yearId, toYearId, lines, money }: {
                 </td>
                 <td className="px-2 py-2 text-end tabular-nums">
                   {money[l.id]} {l.billed && <Badge tone="success">{t.yearEnd.billed}</Badge>}
+                  {insurance[l.id] && <p className="text-xs text-ink-500">{t.yearEnd.withInsurance.replace("{amount}", insurance[l.id])}</p>}
                 </td>
               </tr>
             ))}

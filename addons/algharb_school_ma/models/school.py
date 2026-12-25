@@ -64,10 +64,12 @@ class AlgharbSchoolLevel(models.Model):
     cycle = fields.Selection(CYCLES, string="Cycle", required=True, default="primary")
     tuition = fields.Monetary(string="Monthly Tuition", required=True)
     registration = fields.Monetary(string="Yearly Registration Fee")
+    insurance = fields.Monetary(
+        string="Yearly Insurance Fee", help="Billed once a year apart from the registration; not billed while it is zero.")
 
-    @api.constrains("tuition", "registration")
+    @api.constrains("tuition", "registration", "insurance")
     def _check_fees(self):
-        if any(level.tuition < 0 or level.registration < 0 for level in self):
+        if any(level.tuition < 0 or level.registration < 0 or level.insurance < 0 for level in self):
             raise ValidationError(self.env._("Fees cannot be negative."))
 
 

@@ -138,7 +138,8 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
               <p className="text-sm">{t.yearEnd.toYear.replace("{year}", reenrol.to_year.name).replace("{date}", formatDate(reenrol.to_year.date_start, locale))}</p>
               {reenrol.lines.length === 0 ? <p className="text-sm text-ink-500">{t.yearEnd.nobodyStays}</p> : (
                 <ReenrolForm t={t} locale={locale} yearId={year.id} toYearId={reenrol.to_year.id} lines={reenrol.lines}
-                  money={Object.fromEntries(reenrol.lines.map((l) => [l.id, money(l.fee)]))} />
+                  money={Object.fromEntries(reenrol.lines.map((l) => [l.id, money(l.fee + l.insurance)]))}
+                  insurance={Object.fromEntries(reenrol.lines.filter((l) => l.insurance).map((l) => [l.id, money(l.insurance)]))} />
               )}
               {reenrol.lines.some((l) => l.class_id) && (
                 <div className="rounded-xl bg-sand-50 p-4">

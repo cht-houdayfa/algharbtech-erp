@@ -527,6 +527,20 @@ class TestParentsDiaryMessages(TransactionCase):
         with self.assertRaises(UserError):  # not one of the family's children
             P.algharb_parent_health(self.stranger["id"])
 
+    def test_insurance_shown_to_the_family(self):
+        S, P = self.Student, self.P
+        self.assertFalse(P.algharb_parent_insurance()["known"])
+        S.algharb_school_insurance_save({"insurer": "Assureur Test", "premium": 95, "cover": "Accidents", "steps": "Prévenir l'école"})
+        child = S.browse(self.child["id"])
+        child.level_id.insurance = 150
+        info = P.algharb_parent_insurance()
+        self.assertTrue(info["known"])
+        self.assertEqual((info["insurer"], info["premium"], info["cover"], info["steps"]),
+                         ("Assureur Test", 95, "Accidents", "Prévenir l'école"))
+        fees = {c["child"]: c["fee"] for c in info["children"]}
+        self.assertEqual(fees[child.name], child.level_id._algharb_fees(child.class_id.year_id)["insurance"])
+        self.assertNotIn(S.browse(self.stranger["id"]).name, fees)
+
     def test_contract_and_documents_by_the_family(self):
         S, P = self.Student, self.P
         child = S.browse(self.child["id"])

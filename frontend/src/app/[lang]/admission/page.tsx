@@ -34,7 +34,8 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             <div className="mt-6">
               <AdmissionForm t={t} locale={locale} info={{
                 levels: info.levels.map((l) => ({ id: l.id, name: l.name, full: l.full,
-                  fees: t.levelFees.replace("{registration}", money(l.registration)).replace("{tuition}", money(l.tuition)) })),
+                  fees: (l.insurance ? t.levelFeesInsured.replace("{insurance}", money(l.insurance)) : t.levelFees)
+                    .replace("{registration}", money(l.registration)).replace("{tuition}", money(l.tuition)) })),
                 transport: info.transport ? money(info.transport_fee) : null, canteen: info.canteen ? money(info.canteen_fee) : null,
                 privacy: info.privacy ?? [],
               }} />
@@ -54,6 +55,7 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                   <th className="py-1 text-start font-medium">{dict.school.contracts.level}</th>
                   <th className="py-1 text-end font-medium">{dict.school.contracts.feeCols.registration}</th>
                   <th className="py-1 text-end font-medium">{dict.school.contracts.feeCols.reregistration}</th>
+                  {y.levels.some((l) => l.insurance) && <th className="py-1 text-end font-medium">{dict.school.contracts.feeCols.insurance}</th>}
                   <th className="py-1 text-end font-medium">{dict.school.contracts.feeCols.tuition}</th>
                 </tr></thead>
                 <tbody className="divide-y divide-sand-100">
@@ -62,6 +64,7 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                       <td className="py-1.5">{l.name}</td>
                       <td className="py-1.5 text-end tabular-nums"><bdi>{money(l.registration)}</bdi></td>
                       <td className="py-1.5 text-end tabular-nums"><bdi>{money(l.reregistration)}</bdi></td>
+                      {y.levels.some((x) => x.insurance) && <td className="py-1.5 text-end tabular-nums"><bdi>{money(l.insurance)}</bdi></td>}
                       <td className="py-1.5 text-end tabular-nums"><bdi>{money(l.tuition)}</bdi></td>
                     </tr>
                   ))}

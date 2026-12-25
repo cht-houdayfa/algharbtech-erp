@@ -4,8 +4,8 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { DocKind, SchoolFees } from "@/lib/school";
-import { cancelContract, issueContracts, publishFees, saveContractClauses, saveDocRequest, saveFees, setDocRequest, signContractPaper,
+import type { DocKind, InsuranceInfo, SchoolFees } from "@/lib/school";
+import { cancelContract, issueContracts, publishFees, saveContractClauses, saveDocRequest, saveFees, saveInsurance, setDocRequest, signContractPaper,
   type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
@@ -74,18 +74,39 @@ export function ClausesForm({ t, locale, year, text, insurance, manager }: { t: 
   );
 }
 
+/** The insurance contract as families read it in their area. */
+export function InsuranceForm({ t, locale, year, info, currency, manager }: { t: T; locale: Locale; year: number; info: InsuranceInfo; currency: string; manager: boolean }) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveInsurance, {});
+  const k = t.contracts;
+  const v = { insurer: info.insurer, premium: info.premium ? String(info.premium) : "", cover: info.cover, steps: info.steps, ...state.values };
+  return (
+    <form action={action} className="flex flex-col gap-4" key={JSON.stringify(state.values ?? {})}>
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="year" value={year} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label={k.insurer}><input name="insurer" maxLength={120} defaultValue={v.insurer} disabled={!manager} dir="auto" className={inputClass} /></Field>
+        <Field label={`${k.premium} (${currency})`} help={k.premiumHelp}><input name="premium" inputMode="decimal" dir="ltr" defaultValue={v.premium} disabled={!manager} className={inputClass} /></Field>
+      </div>
+      <Field label={k.cover} help={k.coverHelp}><textarea name="cover" rows={5} maxLength={3000} dir="auto" defaultValue={v.cover} disabled={!manager} className={inputClass} /></Field>
+      <Field label={k.accidentSteps} help={k.accidentStepsHelp}><textarea name="steps" rows={5} maxLength={3000} dir="auto" defaultValue={v.steps} disabled={!manager} className={inputClass} /></Field>
+      <ErrorNote t={t} error={state.error} />
+      {manager && <Button className="w-fit" disabled={pending}>{pending ? t.form.working : t.setup.save}</Button>}
+    </form>
+  );
+}
+
 /** Each level's fees for the year, beside last year's. */
 export function FeesForm({ t, locale, data }: { t: T; locale: Locale; data: SchoolFees }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveFees, {});
   const k = t.contracts;
   const v = (name: string, fallback: string | number) => state.values?.[name] ?? String(fallback);
-  const cols = ["tuition", "registration", "reregistration"] as const;
+  const cols = ["tuition", "registration", "reregistration", "insurance"] as const;
   return (
     <form action={action} className="flex flex-col gap-4" key={JSON.stringify(state.values ?? {})}>
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="year" value={data.year.id} />
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-sm">
+        <table className="w-full min-w-[46rem] text-sm">
           <thead className="text-xs text-ink-500">
             <tr className="border-b border-sand-200">
               <th className="py-2 text-start font-medium">{k.level}</th>

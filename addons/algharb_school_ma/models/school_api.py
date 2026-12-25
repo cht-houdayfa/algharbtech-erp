@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from .charge import KIND_ORDER
+from ..lib.allocation import KIND_ORDER
 
 LANGS = {"ar": "ar_001", "fr": "fr_FR", "en": "en_US"}
 
@@ -75,7 +75,8 @@ class AlgharbStudent(models.Model):
     @api.model
     def _algharb_level_row(self, level):
         return {"id": level.id, "name": level.name, "cycle": level.cycle, "sequence": level.sequence,
-                "tuition": level.tuition, "registration": level.registration, "active": level.active}
+                "tuition": level.tuition, "registration": level.registration, "insurance": level.insurance,
+                "active": level.active}
 
     @api.model
     def _algharb_class_row(self, cls):
@@ -91,6 +92,7 @@ class AlgharbStudent(models.Model):
             "meal_price": c.algharb_school_meal_price,
             "sibling_discount": c.algharb_school_sibling_discount, "vat_tuition": c.algharb_school_vat_tuition,
             "vat_transport": c.algharb_school_vat_transport, "vat_canteen": c.algharb_school_vat_canteen,
+            "vat_insurance": c.algharb_school_vat_insurance,
         }
 
     @api.model
@@ -195,6 +197,8 @@ class AlgharbStudent(models.Model):
                 "tuition": _num(self.env, vals.get("tuition"), self.env._("The monthly tuition")),
                 "registration": _num(self.env, vals.get("registration"), self.env._("The registration fee")),
                 "sequence": int(_num(self.env, vals.get("sequence") or 10, self.env._("The order")))}
+        if "insurance" in vals:
+            data["insurance"] = _num(self.env, vals.get("insurance"), self.env._("The insurance fee"))
         if vals.get("id"):
             level = self._algharb_get("algharb.school.level", vals["id"])
             level.write({**data, "active": bool(vals.get("active", True))})
@@ -233,7 +237,9 @@ class AlgharbStudent(models.Model):
         }
         if "meal_price" in vals:
             data["algharb_school_meal_price"] = _num(self.env, vals.get("meal_price"), self.env._("The meal price"))
-        for key in ("vat_tuition", "vat_transport", "vat_canteen"):
+        for key in ("vat_tuition", "vat_transport", "vat_canteen", "vat_insurance"):
+            if key == "vat_insurance" and key not in vals:
+                continue
             value = str(vals.get(key) or "0")
             if value not in ("0", "10", "20"):
                 raise UserError(self.env._("Choose exempt, 10% or 20%."))

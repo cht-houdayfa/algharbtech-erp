@@ -27,7 +27,7 @@ export async function payInvoice(invoiceId: number, lang: string): Promise<CardF
 export async function payChosen(items: { student_id: number; kind: string }[], lang: string): Promise<CardForm | { error: string }> {
   if (!isLocale(lang) || !Array.isArray(items) || !items.length || items.length > 40) return { error: "generic" };
   const clean = items.filter((i) => Number.isInteger(i.student_id) && i.student_id >= 0
-    && ["registration", "tuition", "transport", "canteen", "other"].includes(i.kind)).map((i) => ({ student_id: i.student_id, kind: i.kind }));
+    && ["registration", "insurance", "tuition", "transport", "canteen", "other"].includes(i.kind)).map((i) => ({ student_id: i.student_id, kind: i.kind }));
   if (clean.length !== items.length) return { error: "generic" };
   const session = await getSession();
   if (!session?.portal) return { error: "session" };

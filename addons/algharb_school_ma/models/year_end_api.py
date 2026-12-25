@@ -6,6 +6,7 @@ from odoo.exceptions import UserError
 from odoo.tools.misc import format_date
 
 from ..lib.school import month_start, pick_class, proposed_decision, ranks, yearly_average
+from .charge import VAT_FIELD, YEARLY_KINDS
 from .school_api import _date, _ds, _num
 from .year_end import DECISIONS
 
@@ -305,16 +306,15 @@ class AlgharbStudent(models.Model):
         if not to_year:
             return result
         seats = self._algharb_seats(to_year)
-        billed = set(self.env["algharb.school.charge"].search([
-            ("year_id", "=", to_year.id), ("kind", "=", "registration"), ("move_id", "!=", False),
-            ("move_id.state", "!=", "cancel")]).student_id.ids)
+        billed = self.env["algharb.school.charge"]._algharb_yearly_billed(to_year)
         rows = []
         for e in lines.filtered(lambda e: e.decision in ("promoted", "repeat")):
             level = e.next_level_id
             options = to_year.class_ids.filtered(lambda c, lv=level: c.level_id == lv)
             proposal = e.next_class_id.id or pick_class(
                 e.class_id.name, [(c.id, c.name, seats.get(c, 0)) for c in options])
-            fee = e.student_id._algharb_registration_fee(to_year, level) if level else 0.0
+            fees = dict(e.student_id._algharb_yearly_fees(to_year, level)) if level else {}
+            due = sum(amount for kind, amount in fees.items() if (e.student_id.id, kind) not in billed)
             rows.append({
                 "id": e.student_id.id, "name": e.student_id.name, "class_name": e.class_id.name,
                 "decision": e.decision, "decision_label": labels[e.decision], "average": _f(e.average) if e.has_average else None,
@@ -323,14 +323,14 @@ class AlgharbStudent(models.Model):
                 "student_state": e.student_id.state,
                 "classes": [{"id": c.id, "name": c.name, "free": max(seats.get(c, 0), 0) if c.capacity else None}
                             for c in options],
-                "fee": fee, "billed": e.student_id.id in billed,
+                "fee": fees.get("registration", 0.0), "insurance": fees.get("insurance", 0.0), "due": due,
+                "billed": not due and any((e.student_id.id, kind) in billed for kind in YEARLY_KINDS),
             })
         result.update({
             "to_year": self._algharb_year_row(to_year), "lines": rows,
             "started": to_year.date_start <= fields.Date.context_today(self),
-            "to_bill": sum(r["fee"] for r in rows if r["class_id"] and not r["billed"]),
-            "families_to_bill": len({self.browse(r["id"]).guardian_id.id for r in rows
-                                     if r["class_id"] and not r["billed"] and r["fee"]}),
+            "to_bill": sum(r["due"] for r in rows if r["class_id"]),
+            "families_to_bill": len({self.browse(r["id"]).guardian_id.id for r in rows if r["class_id"] and r["due"]}),
         })
         return result
 
@@ -377,54 +377,69 @@ class AlgharbStudent(models.Model):
 
     @api.model
     def algharb_school_reenrol_bill(self, year_id, to_year_id, invoice_date=None):
-        """Bills now the next year's fee of each re-enrolled pupil not billed yet: one invoice per family. The
-        monthly billing of the new year then leaves it out."""
+        """Bills now the next year's fees (re-enrolment, insurance) of each re-enrolled pupil not billed yet: one
+        invoice per family. The monthly billing of the new year then leaves them out."""
         self._algharb_check()
         view = self.algharb_school_reenrolment(year_id, to_year_id)
         if not view["to_year"] or view["to_year"]["id"] != int(to_year_id or 0):
             raise UserError(self.env._("Choose a school year that starts after this one."))
         to_year = self.env["algharb.school.year"].browse(view["to_year"]["id"])
-        rows = [r for r in view["lines"] if r["class_id"] and not r["billed"] and r["fee"]]
+        rows = [r for r in view["lines"] if r["class_id"] and r["due"]]
         if not rows:
             raise UserError(self.env._("Every re-enrolled pupil's fee is already billed."))
-        company = self.env.company
-        vat = company.algharb_school_vat_tuition
-        taxes = company.algharb_ma_sale_taxes()
-        if vat != "0" and not taxes.get(vat):
-            raise UserError(self.env._("No active sale VAT at %s%%.", vat))
         inv_date = _date(self.env, invoice_date, self.env._("The invoice date")) or fields.Date.context_today(self)
-        month = month_start(to_year.date_start)
+        billed = self.env["algharb.school.charge"]._algharb_yearly_billed(to_year)
         by_family = defaultdict(list)
         for row in rows:
-            by_family[self.browse(row["id"]).guardian_id].append(row)
-        Charge = self.env["algharb.school.charge"]
+            pupil, cls = self.browse(row["id"]), self.env["algharb.school.class"].browse(row["class_id"])
+            by_family[pupil.guardian_id] += [
+                (pupil, cls, kind, amount) for kind, amount in pupil._algharb_yearly_fees(to_year, cls.level_id)
+                if (pupil.id, kind) not in billed]
         moves = self.env["account.move"]
-        for guardian, family_rows in by_family.items():
-            lang = guardian.lang or self.env.lang
-            Move = self.env["account.move"].with_context(lang=lang)
-            menv = Move.env
-            classes = self.env["algharb.school.class"].browse([r["class_id"] for r in family_rows])
-            move = Move.create({
-                "move_type": "out_invoice", "partner_id": guardian.id, "company_id": company.id,
-                "invoice_date": inv_date, "invoice_date_due": inv_date,
-                "invoice_origin": menv._("Re-enrolment %(year)s", year=to_year.name),
-                "narration": menv._("Fees exempt from VAT (article 91 of the General Tax Code).") if vat == "0" else False,
-                "invoice_line_ids": [(0, 0, {
-                    "name": menv._("Re-enrolment – %(pupil)s (%(class)s) – %(year)s", pupil=r["name"],
-                                   **{"class": cls.name}, year=to_year.name),
-                    "quantity": 1, "price_unit": r["fee"], **company._algharb_income_vals("registration"),
-                    "tax_ids": [(6, 0, [taxes[vat]])] if vat != "0" else [(5, 0, 0)],
-                }) for r, cls in zip(family_rows, classes)],
-            })
-            amls = move.invoice_line_ids.filtered(lambda l: l.display_type == "product").sorted("sequence")
-            Charge.create([{
-                "student_id": r["id"], "guardian_id": guardian.id, "company_id": company.id, "year_id": to_year.id,
-                "month": month, "kind": "registration", "amount": r["fee"], "discount": 0.0,
-                "move_id": move.id, "move_line_id": aml.id,
-            } for r, aml in zip(family_rows, amls)])
-            move.action_post()
-            moves |= move
+        for guardian, items in by_family.items():
+            moves |= self._algharb_bill_yearly(guardian, to_year, items, inv_date, renewal=True)
         return {"count": len(moves), "total": sum(moves.mapped("amount_total"))}
+
+    @api.model
+    def _algharb_bill_yearly(self, guardian, year, items, inv_date, renewal=False):
+        """Posts one invoice to the family for yearly fees: items [(pupil, class, kind, amount)], each on its own
+        line (law 59.21: the insurance apart from the registration)."""
+        company = self.env.company
+        taxes = company.algharb_ma_sale_taxes()
+        vats = {kind: company[VAT_FIELD[kind]] for _pupil, _cls, kind, _amount in items}
+        for vat in vats.values():
+            if vat != "0" and not taxes.get(vat):
+                raise UserError(self.env._("No active sale VAT at %s%%.", vat))
+        Move = self.env["account.move"].with_context(lang=guardian.lang or self.env.lang)
+        menv = Move.env
+
+        def label(pupil, cls, kind):
+            values = {"pupil": pupil.name, "class": cls.name, "year": year.name}
+            if kind == "insurance":
+                return menv._("School insurance – %(pupil)s (%(class)s) – %(year)s", **values)
+            return menv._("Re-enrolment – %(pupil)s (%(class)s) – %(year)s", **values) if renewal \
+                else menv._("Registration – %(pupil)s (%(class)s) – %(year)s", **values)
+
+        move = Move.create({
+            "move_type": "out_invoice", "partner_id": guardian.id, "company_id": company.id,
+            "invoice_date": inv_date, "invoice_date_due": inv_date,
+            "invoice_origin": menv._("Re-enrolment %(year)s", year=year.name) if renewal
+            else menv._("Registration %(year)s", year=year.name),
+            "narration": menv._("Fees exempt from VAT (article 91 of the General Tax Code).")
+            if "0" in vats.values() else False,
+            "invoice_line_ids": [(0, 0, {
+                "name": label(pupil, cls, kind), "quantity": 1, "price_unit": amount, **company._algharb_income_vals(kind),
+                "tax_ids": [(6, 0, [taxes[vats[kind]]])] if vats[kind] != "0" else [(5, 0, 0)],
+            }) for pupil, cls, kind, amount in items],
+        })
+        amls = move.invoice_line_ids.filtered(lambda l: l.display_type == "product").sorted("sequence")
+        self.env["algharb.school.charge"].create([{
+            "student_id": pupil.id, "guardian_id": guardian.id, "company_id": company.id, "year_id": year.id,
+            "month": month_start(year.date_start), "kind": kind, "amount": amount, "discount": 0.0,
+            "move_id": move.id, "move_line_id": aml.id,
+        } for (pupil, _cls, kind, amount), aml in zip(items, amls)])
+        move.action_post()
+        return move
 
     @api.model
     def algharb_school_year_start(self, to_year_id):
