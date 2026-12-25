@@ -1,0 +1,40 @@
+# Every morning: are last night's backups there, and did a recent one pass the restore test?
+# A failure (also when the server does not answer) is e-mailed by GitHub to the owner of the schedule.
+# Secret: DEMO_SSH_KEY, as in deploy-demo.yml.
+name: Backup check
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [algharb-demo, algharb-school]
+    env:
+      HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
+      USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - name: Check the backups
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts || { echo "::error title=Backups::Cannot reach $HOST on port 22."; exit 1; }
+          if out=$(ssh -o BatchMode=yes "$USER_NAME@$HOST" "docker exec $PROJECT-backup-1 backup.sh check" 2>&1); then
+            echo "$out"
+          else
+            echo "::error title=Backups of $PROJECT::${out//$'\n'/%0A}"
+            exit 1
+          fi

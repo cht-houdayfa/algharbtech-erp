@@ -40,6 +40,26 @@ sed -e "s|__ODOO_MASTER_PASSWORD__|${ODOO_MASTER_PASSWORD}|" \
     -e "s|__POSTGRES_PASSWORD__|${POSTGRES_PASSWORD}|" \
     -e "s|__DEMO_DB__|${DB}|" odoo.conf.template > runtime/odoo.conf
 chmod 644 runtime/odoo.conf
+if [[ ! -f runtime/backup.env ]]; then
+  cat > runtime/backup.env <<'ENV'
+# Backups (see README.md). Fill in the lines below to also send an encrypted copy outside this server,
+# then run deploy.sh again (or the deploy workflow).
+#BACKUP_REMOTE=offsite:bucket-name
+#BACKUP_PUBLIC_KEY=   (one line, made with the commands of README.md)
+#RCLONE_CONFIG_OFFSITE_TYPE=s3
+#RCLONE_CONFIG_OFFSITE_PROVIDER=Other
+#RCLONE_CONFIG_OFFSITE_ENDPOINT=
+#RCLONE_CONFIG_OFFSITE_ACCESS_KEY_ID=
+#RCLONE_CONFIG_OFFSITE_SECRET_ACCESS_KEY=
+ENV
+fi
+# What the other scripts (restore.sh) need to find this copy's containers.
+{
+  echo "export COMPOSE_PROJECT_NAME='${COMPOSE_PROJECT_NAME}'"
+  if [[ -n "${COMPOSE_FILE:-}" ]]; then
+    echo "export COMPOSE_FILE='${COMPOSE_FILE}' EDGE_NETWORK='${EDGE_NETWORK}' EDGE_ALIAS='${EDGE_ALIAS}'"
+  fi
+} > runtime/compose.env
 umask 022
 
 MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_vat_ma,algharb_bank_ma,algharb_financial_ma,algharb_corporate_tax_ma,algharb_payment_delays_ma,algharb_collection_ma,algharb_currency_ma,algharb_customs_ma,algharb_assets_ma,algharb_sale_stock_ma,algharb_purchase_ma,algharb_approval_ma,algharb_crm_ma,algharb_payroll_account_ma,algharb_payroll_holidays_ma,algharb_import_ma,algharb_settings_ma,algharb_pos_ma,algharb_mrp_ma,algharb_project_ma,algharb_school_ma,algharb_school_portal_ma,algharb_school_hr_ma"
@@ -57,6 +77,12 @@ RUN_ENV=()
 db_exists() {
   docker compose exec -T db psql -U odoo -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='${DB}'" | grep -q 1
 }
+
+# Before anything changes. The update stops here if the backup fails: the running version stays up.
+if db_exists; then
+  echo "Backing up ${DB}..."
+  docker compose run --rm -T backup run update
+fi
 
 if [[ "${RESET_DEMO:-0}" == "1" ]] && db_exists; then
   docker compose stop odoo frontend || true
