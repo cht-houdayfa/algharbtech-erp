@@ -19,7 +19,12 @@ class AlgharbStudent(models.Model):
         charges = self.env["algharb.school.charge"].search([
             ("company_id", "=", self.env.company.id), ("year_id", "=", year.id), ("move_id.state", "=", "posted"),
             ("move_id.move_type", "=", "out_invoice")])
-        share = {m.id: paid_share(m.amount_total, m.amount_residual) for m in charges.move_id}
+        # Credit notes take their fees off what was billed: only the rest can be paid.
+        notes = self.env["account.move"].sudo()._read_group(
+            [("reversed_entry_id", "in", charges.move_id.ids), ("move_type", "=", "out_refund"), ("state", "=", "posted")],
+            ["reversed_entry_id"], ["amount_total:sum"])
+        credited = {move.id: amount for move, amount in notes}
+        share = {m.id: paid_share(m.amount_total - credited.get(m.id, 0.0), m.amount_residual) for m in charges.move_id}
         months = {_ds(m): {"month": _ds(m), "billed": 0.0, "collected": 0.0}
                   for m in school_months(year.date_start, year.date_end)}
         per_class = defaultdict(lambda: {"billed": 0.0, "due": 0.0, "overdue": 0.0})
@@ -27,12 +32,13 @@ class AlgharbStudent(models.Model):
         for ch in charges:
             paid = share[ch.move_id.id]
             row = months.setdefault(_ds(ch.month), {"month": _ds(ch.month), "billed": 0.0, "collected": 0.0})
-            row["billed"] += ch.net
-            row["collected"] += ch.net * paid
+            net = ch.net - ch.credited
+            row["billed"] += net
+            row["collected"] += net * paid
             cls = class_of.get(ch.student_id.id)
             if cls:
-                due = ch.net * (1 - paid)
-                per_class[cls]["billed"] += ch.net
+                due = net * (1 - paid)
+                per_class[cls]["billed"] += net
                 per_class[cls]["due"] += due
                 if (ch.move_id.invoice_date_due or ch.move_id.invoice_date) < today:
                     per_class[cls]["overdue"] += due

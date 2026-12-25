@@ -17,6 +17,12 @@
                 <div t-field="o.ma_payment_mode"/>
             </div>
         </xpath>
+        <xpath expr="//div[@id='informations']" position="after">
+            <div t-if="o.move_type == 'out_refund' and o.reversed_entry_id" class="mb-3 algharb_credit_reason">
+                <div>Corrects invoice <span dir="ltr" t-out="o.reversed_entry_id.name"/> of <span t-field="o.reversed_entry_id.invoice_date"/></div>
+                <div t-if="o.algharb_credit_reason">Reason: <span t-out="o.algharb_credit_reason"/></div>
+            </div>
+        </xpath>
         <xpath expr="//div[@id='payment_term']" position="after">
             <t t-set="ma_seller" t-value="o.company_id.partner_id"/>
             <div t-if="o.move_type in ('out_invoice', 'out_refund')" class="text-muted small border-top pt-2 mt-3 algharb_legal_mentions">
@@ -29,6 +35,13 @@
                 <t t-if="ma_seller.ma_tp"> - TP: <span t-out="ma_seller.ma_tp"/></t>
                 <t t-if="ma_seller.ma_cnss"> - CNSS: <span t-out="ma_seller.ma_cnss"/></t>
             </div>
+        </xpath>
+    </template>
+
+    <!-- The document in the language asked (?lang= of its download link), else in the customer's. -->
+    <template id="report_invoice_lang" inherit_id="account.report_invoice">
+        <xpath expr="//t[@t-set='lang']" position="attributes">
+            <attribute name="t-value">o.env.context.get('algharb_doc_lang') or o.partner_id.lang</attribute>
         </xpath>
     </template>
 </odoo>

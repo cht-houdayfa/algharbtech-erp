@@ -33,3 +33,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_allocation
     from . import test_guardians
     from . import test_insurance
+    from . import test_credit_note

@@ -53,7 +53,9 @@
       "paid": "Paid",
       "sent": "Sent",
       "draft": "Draft",
-      "overdue": "Overdue"
+      "overdue": "Overdue",
+      "corrected": "Corrected",
+      "credit": "Open credit"
     },
     "newInvoice": "New invoice",
     "einvoice": {
@@ -5648,5 +5650,52 @@
     "messageUntil": "Hello {name}, here is your link to choose your password (valid until {date}): {link}",
     "cancel": "Cancel the link",
     "cancelConfirm": "Cancel this invitation link? It will stop working at once. The account stays: you can send a new link later."
+  },
+  "credit": {
+    "title": "Correction",
+    "button": "Correct the invoice",
+    "help": "A mistake? A numbered credit note cancels all or part of this invoice. The invoice itself stays in the books.",
+    "all": "This invoice is corrected in full.",
+    "scope": "What to correct",
+    "full": "The whole invoice",
+    "rest": "All that is left",
+    "part": "Some lines or amounts",
+    "partHelp": "Amounts include tax.",
+    "left": "Can be corrected:",
+    "amount": "Amount to correct",
+    "reason": "Reason",
+    "reasonExample": "Billed twice",
+    "reasonHelp": "Printed on the credit note and seen by the customer.",
+    "date": "Credit note date",
+    "fee": "What becomes of the school fee?",
+    "rebill": "Bill it again",
+    "rebillHelp": "Fees corrected in full come back in the next billing of their month.",
+    "drop": "Give it up for good",
+    "dropHelp": "The family will not be billed for it again.",
+    "paidPart": "The amount already paid",
+    "keep": "Keep it as credit",
+    "keepHelp": "Deducted from unpaid invoices, then from the next one.",
+    "refund": "Give it back",
+    "refundHelp": "You record the refund on the credit note's page.",
+    "total": "Credit note total",
+    "final": "A credit note is final: it cannot be deleted.",
+    "confirm": "Create the credit note",
+    "saving": "Creating…",
+    "cancel": "Cancel",
+    "done": "Credit note {name} created.",
+    "corrects": "Corrects invoice",
+    "by": "Corrected by",
+    "giveBack": "Give the money back",
+    "giveBackHelp": "Record it once the money is given back to the customer.",
+    "giveBackKept": "This amount will be deducted from the next invoice. You can give it back instead.",
+    "recordRefund": "Record the refund",
+    "paidFrom": "Paid from",
+    "credited": "Corrected:",
+    "download": "Download the credit note",
+    "errors": {
+      "demo": "Odoo is not connected: this screen is in demo mode.",
+      "reason": "Write the reason of the correction.",
+      "lines": "Choose at least one line and its amount."
+    }
   }
 }

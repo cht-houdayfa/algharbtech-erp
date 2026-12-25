@@ -115,6 +115,7 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
                     <tr key={i.id} className="border-b border-sand-100 last:border-0">
                       <td className="py-2"><Link href={`/${locale}/invoices/${i.id}`} className="text-brand-700 hover:underline"><bdi>{i.name}</bdi></Link>
                         {i.origin && <span className="block text-xs text-ink-500">{i.origin}</span>}
+                        {i.refund && i.original && <span className="block text-xs text-ink-500">{dict.credit.corrects} <bdi>{i.original}</bdi>{i.reason && <> · {i.reason}</>}</span>}
                         <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-500 sm:hidden"><bdi>{formatDate(i.date, locale)}</bdi><Badge tone={paymentTone(i.payment_state)}>{t.paymentStates[i.payment_state as keyof typeof t.paymentStates] ?? i.payment_state}</Badge></span></td>
                       <td className="hidden whitespace-nowrap py-2 ps-3 sm:table-cell"><bdi>{formatDate(i.date, locale)}</bdi></td>
                       <td className="whitespace-nowrap py-2 ps-3 text-end tabular-nums">{money(i.refund ? -i.total : i.total)}</td>

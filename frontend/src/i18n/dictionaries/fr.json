@@ -53,7 +53,9 @@
       "paid": "Payée",
       "sent": "Envoyée",
       "draft": "Brouillon",
-      "overdue": "En retard"
+      "overdue": "En retard",
+      "corrected": "Corrigée",
+      "credit": "Avoir ouvert"
     },
     "newInvoice": "Nouvelle facture",
     "einvoice": {
@@ -5648,5 +5650,52 @@
     "messageUntil": "Bonjour {name}, voici votre lien pour choisir votre mot de passe (valable jusqu'au {date}) : {link}",
     "cancel": "Annuler le lien",
     "cancelConfirm": "Annuler ce lien d'invitation ? Il cessera de fonctionner aussitôt. Le compte reste : vous pourrez envoyer un nouveau lien."
+  },
+  "credit": {
+    "title": "Correction",
+    "button": "Corriger la facture",
+    "help": "Une erreur ? Un avoir numéroté annule tout ou partie de cette facture. La facture reste dans les livres.",
+    "all": "Cette facture est entièrement corrigée.",
+    "scope": "Que corriger",
+    "full": "Toute la facture",
+    "rest": "Tout ce qui reste",
+    "part": "Certaines lignes ou montants",
+    "partHelp": "Montants TTC.",
+    "left": "Corrigeable :",
+    "amount": "Montant à corriger",
+    "reason": "Motif",
+    "reasonExample": "Facturée deux fois",
+    "reasonHelp": "Imprimé sur l'avoir et visible par le client.",
+    "date": "Date de l'avoir",
+    "fee": "Que devient le frais scolaire ?",
+    "rebill": "Le refacturer",
+    "rebillHelp": "Les frais entièrement corrigés reviennent à la prochaine facturation de leur mois.",
+    "drop": "L'abandonner définitivement",
+    "dropHelp": "La famille ne sera plus facturée pour ce frais.",
+    "paidPart": "Le montant déjà payé",
+    "keep": "Le garder en avoir",
+    "keepHelp": "Déduit des factures impayées, puis de la prochaine.",
+    "refund": "Le rembourser",
+    "refundHelp": "Vous enregistrez le remboursement sur la page de l'avoir.",
+    "total": "Total de l'avoir",
+    "final": "Un avoir est définitif : il ne peut pas être supprimé.",
+    "confirm": "Créer l'avoir",
+    "saving": "Création…",
+    "cancel": "Annuler",
+    "done": "Avoir {name} créé.",
+    "corrects": "Corrige la facture",
+    "by": "Corrigée par",
+    "giveBack": "Rembourser",
+    "giveBackHelp": "À enregistrer une fois l'argent rendu au client.",
+    "giveBackKept": "Ce montant sera déduit de la prochaine facture. Vous pouvez aussi le rembourser.",
+    "recordRefund": "Enregistrer le remboursement",
+    "paidFrom": "Payé depuis",
+    "credited": "Corrigé :",
+    "download": "Télécharger l'avoir",
+    "errors": {
+      "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
+      "reason": "Indiquez le motif de la correction.",
+      "lines": "Choisissez au moins une ligne et son montant."
+    }
   }
 }

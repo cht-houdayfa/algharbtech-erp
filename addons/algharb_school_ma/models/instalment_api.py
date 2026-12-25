@@ -38,7 +38,8 @@ class AlgharbStudent(models.Model):
         """The plan's periods with what was billed for each and what is left to pay."""
         Plan = self.env["algharb.school.pay.plan"]
         charges = self.env["algharb.school.charge"].search([
-            ("guardian_id", "=", guardian.id), ("year_id", "=", year.id), ("move_id.state", "=", "posted")])
+            ("guardian_id", "=", guardian.id), ("year_id", "=", year.id), ("move_id.state", "=", "posted"),
+            ("released", "=", False)])
         rows = []
         for months in Plan._algharb_periods(year, frequency):
             first, last = months[0], months[-1]

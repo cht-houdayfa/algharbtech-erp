@@ -16,6 +16,26 @@ export type Domain = (Leaf | "|" | "&")[];
 
 const PAID = ["paid", "in_payment"];
 
+/** "corrected": settled by a credit note. "credit": a credit note with an amount still to use or give back. */
+export type InvoiceStatus = "paid" | "sent" | "draft" | "overdue" | "corrected" | "credit";
+
+export function invoiceStatus(
+  m: { state: string; payment_state: string; invoice_date_due: string | false; move_type?: string }, today: string,
+): InvoiceStatus {
+  if (m.state === "draft") return "draft";
+  if (PAID.includes(m.payment_state)) return "paid";
+  if (m.payment_state === "reversed") return "corrected";
+  if (m.move_type?.endsWith("_refund")) return "credit";
+  if (m.invoice_date_due && m.invoice_date_due < today) return "overdue";
+  return "sent";
+}
+
+/** The lines and amounts (tax included) ticked in the correction form; null when one is missing. */
+export function creditLines(form: FormData): { id: number; amount: number }[] | null {
+  const rows = form.getAll("line").map((v) => ({ id: Number(v), amount: Number(form.get(`amount_${v}`)) }));
+  return rows.length > 0 && rows.every((r) => Number.isInteger(r.id) && r.amount > 0) ? rows : null;
+}
+
 export function parseFilter(value: unknown): InvoiceFilter {
   return pick(INVOICE_FILTERS, value);
 }
@@ -33,7 +53,8 @@ export function parsePage(value: unknown): number {
 /** Odoo domain for invoices or bills, with their credit notes, matching a filter and a search text. */
 export function invoiceDomain(filter: InvoiceFilter, query: string, today: string, kind: MoveKind = "sale"): Domain {
   const domain: Domain = [["move_type", "in", MOVE_TYPES[kind]], ["state", "!=", "cancel"]];
-  const open: Domain = [["state", "=", "posted"], ["payment_state", "not in", PAID]];
+  // Credit notes are never late, and an invoice settled by one is no longer due.
+  const open: Domain = [["move_type", "=", MOVE_TYPES[kind][0]], ["state", "=", "posted"], ["payment_state", "not in", [...PAID, "reversed"]]];
   switch (filter) {
     case "draft":
       domain.push(["state", "=", "draft"]);

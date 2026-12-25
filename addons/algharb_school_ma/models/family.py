@@ -28,6 +28,8 @@ class ResPartner(models.Model):
             move = line.move_id
             if move.move_type == "out_invoice":
                 label = move.invoice_origin or move.name
+            elif move.move_type == "out_refund" and move.reversed_entry_id:
+                label = self.env._("Credit note on %s", move.reversed_entry_id.name)
             elif move.origin_payment_id:
                 label = move.origin_payment_id.memo or move.name
             else:

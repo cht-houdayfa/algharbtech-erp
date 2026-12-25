@@ -8,7 +8,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
   if (!isLocale(lang) || !/^\d+$/.test(id) || !odooConfigured()) return new Response("Not found", { status: 404 });
   const session = await getSession();
   if (!session) return Response.redirect(new URL(`/${lang}/login`, request.url), 303);
-  const res = await fetch(odooUrl(`/algharb/invoice/${id}/pdf`), {
+  const doc = new URL(request.url).searchParams.get("doc");
+  const res = await fetch(odooUrl(`/algharb/invoice/${id}/pdf${doc && isLocale(doc) ? `?lang=${doc}` : ""}`), {
     headers: { Authorization: `Bearer ${session.key}`, ...(await dbHeader()) },
     cache: "no-store",
   });

@@ -1,9 +1,9 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
+import { invoiceStatus, type InvoiceStatus } from "./invoice-query";
 import { buildObligations, type Obligation, type ObligationInputs } from "./obligations";
 import { odoo, odooConfigured } from "./odoo";
 
-export type InvoiceStatus = "paid" | "sent" | "draft" | "overdue";
 export type InvoiceRow = { id: number; number: string; customer: string; date: string; amount: number; status: InvoiceStatus };
 export type Dashboard = {
   source: "odoo" | "demo";
@@ -26,16 +26,10 @@ type Move = {
   amount_residual_signed: number;
   payment_state: string;
   state: string;
+  move_type?: string;
 };
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-
-export function invoiceStatus(m: Pick<Move, "state" | "payment_state" | "invoice_date_due">, today: string): InvoiceStatus {
-  if (m.state === "draft") return "draft";
-  if (m.payment_state === "paid" || m.payment_state === "in_payment") return "paid";
-  if (m.invoice_date_due && m.invoice_date_due < today) return "overdue";
-  return "sent";
-}
 
 const demo: Dashboard = {
   source: "demo",
@@ -53,7 +47,7 @@ const demo: Dashboard = {
 
 const MOVE_FIELDS = [
   "name", "partner_id", "invoice_date", "invoice_date_due", "amount_total", "amount_untaxed_signed",
-  "amount_tax_signed", "amount_residual_signed", "payment_state", "state",
+  "amount_tax_signed", "amount_residual_signed", "payment_state", "state", "move_type",
 ];
 const SALES = [["move_type", "in", ["out_invoice", "out_refund"]]];
 

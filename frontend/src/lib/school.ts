@@ -40,7 +40,7 @@ export type Student = {
   canteen_plan?: "month" | "meal"; allergies?: string;
 };
 export type Charge = {
-  id: number; month: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number;
+  id: number; month: string; kind: FeeKind; kind_label: string; amount: number; discount: number; net: number; credited?: number;
   invoice: string; invoice_id: number | null; invoice_state: string; payment_state: string;
 };
 export type StudentDetail = Student & {
@@ -80,7 +80,7 @@ export type Promised = {
 };
 export type Family = {
   id: number; name: string; phone: string; email: string; lang: string; children: Student[]; balance: number; overdue: number;
-  invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; total: number; residual: number; payment_state: string }[];
+  invoices: { id: number; name: string; date: string; due: string | null; origin: string; refund: boolean; original?: string; reason?: string; total: number; residual: number; payment_state: string }[];
   payments: { id: number; name: string; date: string; amount: number; journal: string; memo: string; split?: PaymentSplit[] }[];
   owed?: Owed[];
   journals: { id: number; name: string; type: "cash" | "bank" }[]; currency: string; reminded_on: string | null;

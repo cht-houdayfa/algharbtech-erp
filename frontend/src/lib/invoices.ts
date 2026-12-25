@@ -1,7 +1,6 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
-import { invoiceStatus, type InvoiceStatus } from "./data";
-import { invoiceDomain, MOVE_TYPES, PAGE_SIZE, type InvoiceFilter, type MoveKind } from "./invoice-query";
+import { invoiceDomain, invoiceStatus, type InvoiceStatus, MOVE_TYPES, PAGE_SIZE, type InvoiceFilter, type MoveKind } from "./invoice-query";
 import { odoo, odooConfigured } from "./odoo";
 
 export type InvoiceListRow = {
@@ -27,6 +26,13 @@ export type InvoiceDetail = {
   /** For an invoice in a foreign currency: its total in dirhams, at the rate of its date. */
   totalMad: number;
   lines: InvoiceLine[]; payments: InvoicePayment[];
+};
+/** What can still be corrected on an invoice and what was; on a credit note, the invoice it corrects. Amounts include tax. */
+export type CreditInfo = {
+  can_credit: boolean; left: number; paid: number; school?: boolean;
+  lines: { id: number; name: string; total: number; left: number; student?: string }[];
+  credits: { id: number; name: string; date: string; total: number; residual: number; reason: string; by: string }[];
+  original: { id: number; name: string } | null; reason: string; rest: "keep" | "refund" | null; by: string;
 };
 export type Journal = { id: number; name: string; type: "bank" | "cash" };
 
@@ -120,6 +126,9 @@ export async function getInvoice(
     })),
   };
 }
+
+export const getCreditInfo = (locale: Locale, key: string, id: number) =>
+  odoo<CreditInfo>(key, "account.move", "algharb_credit_info", { ids: [id] }, locale);
 
 export async function paymentJournals(key: string | null): Promise<Journal[]> {
   if (!odooConfigured() || !key) return [{ id: 1, name: "Banque", type: "bank" }, { id: 2, name: "Caisse", type: "cash" }];

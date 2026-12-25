@@ -1,8 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { isLocale } from "@/i18n/config";
+import { isLocale, type Locale } from "@/i18n/config";
 import { parseCurrencyCode } from "@/lib/currency-query";
+import { creditLines } from "@/lib/invoice-query";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { getSession } from "@/lib/session";
 
@@ -38,6 +39,29 @@ export async function validateInvoice(_prev: ActionState, form: FormData): Promi
     return { error: e instanceof Error ? e.message : String(e) };
   }
   redirect(`${ctx.page}?validated=${encodeURIComponent(name)}`);
+}
+
+/** Corrects a posted customer invoice with a credit note, then opens the credit note. */
+export async function creditInvoice(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const ctx = await context(form);
+  if (!ctx) return { error: "Invalid request." };
+  if (!ctx.key) return { error: "demo" };
+  const lang = String(form.get("lang")) as Locale;
+  const reason = String(form.get("reason") ?? "").trim();
+  const date = String(form.get("date") ?? "");
+  const lines = form.get("scope") === "part" ? creditLines(form) : false;
+  if (!reason) return { error: "reason" };
+  if (lines === null) return { error: "lines" };
+  let note: { id: number; name: string };
+  try {
+    note = await odoo(ctx.key, "account.move", "algharb_credit_create", {
+      ids: [ctx.id], reason, ...(lines ? { lines } : {}), rest: form.get("rest") === "refund" ? "refund" : "keep",
+      ...(/^\d{4}-\d{2}-\d{2}$/.test(date) ? { date } : {}), ...(form.has("rebill") ? { rebill: form.get("rebill") === "1" } : {}),
+    }, lang);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+  redirect(`/${lang}/invoices/${note.id}?credited=${encodeURIComponent(note.name)}`);
 }
 
 export async function recordPayment(_prev: ActionState, form: FormData): Promise<ActionState> {

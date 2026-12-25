@@ -7,7 +7,7 @@ LANGS = {"ar": "ar_001", "fr": "fr_FR", "en": "en_US"}
 
 
 def _pdf(report, records, filename, lang, data=None):
-    pdf, _type = request.env["ir.actions.report"].sudo().with_context(lang=lang)._render_qweb_pdf(
+    pdf, _type = request.env["ir.actions.report"].sudo().with_context(lang=lang, algharb_doc_lang=lang)._render_qweb_pdf(
         report, records.ids, data={**(data or {}), "lang": lang})
     return request.make_response(pdf, headers=[
         ("Content-Type", "application/pdf"),
@@ -77,6 +77,15 @@ class AlgharbSchoolParentDocuments(http.Controller):
         return _pdf("algharb_school_ma.action_report_school_receipt", payment, f"{payment.name or 'receipt'}.pdf",
                     _lang(guardian.lang))
 
+    @http.route("/algharb/school/parent/credit-note/<int:move_id>/pdf", type="http", auth="bearer", methods=["GET"],
+                readonly=False)
+    def credit_note(self, move_id, **kw):
+        guardian, _children, company = _parent()
+        note = request.env["account.move"].sudo().browse(move_id).exists()
+        if not note or note.partner_id != guardian or note.company_id != company or note.move_type != "out_refund" \
+                or note.state != "posted":
+            raise request.not_found()
+        return _pdf("account.account_invoices", note, f"{note.name}.pdf", _lang(guardian.lang))
 
     @http.route("/algharb/school/parent/contract/<int:contract_id>/pdf", type="http", auth="bearer", methods=["GET"],
                 readonly=False)
