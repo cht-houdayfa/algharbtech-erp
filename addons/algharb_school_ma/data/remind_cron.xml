@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Started at once by the "remind every family" button; the daily run is only a safety net. -->
+    <record id="ir_cron_remind_families" model="ir.cron">
+        <field name="name">School: remind every family with overdue fees</field>
+        <field name="model_id" ref="model_algharb_school_remind_run"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_algharb_remind()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+</odoo>

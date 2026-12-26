@@ -8,10 +8,11 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatMoney } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { listFamilies } from "@/lib/school";
+import { getRemindRun, listFamilies } from "@/lib/school";
 import { requireSession } from "@/lib/session";
-import { guarded, NeedOdoo, RemindedNote, str, type Search } from "../common";
+import { guarded, NeedOdoo, str, type Search } from "../common";
 import { RemindForm } from "./remind-form";
+import { RemindRunNote } from "./remind-run";
 
 export default async function FamiliesPage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -36,17 +37,18 @@ async function List({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const q = str(sp.q);
   const owing = sp.owing === "1";
   const { key } = await requireSession(locale);
-  const res = await guarded(locale, t.noAccess, () => listFamilies(locale, key, q));
+  const res = await guarded(locale, t.noAccess, () => Promise.all([listFamilies(locale, key, q), getRemindRun(locale, key)]));
   if ("denied" in res) return res.denied;
-  const rows = owing ? res.data.filter((r) => r.balance > 0) : res.data;
+  const [families, run] = res.data;
+  const rows = owing ? families.filter((r) => r.balance > 0) : families;
   const money = (n: number) => <bdi>{formatMoney(n, "MAD", locale)}</bdi>;
   const base = `/${locale}/school/families`;
-  const total = res.data.reduce((s, r) => s + Math.max(r.balance, 0), 0);
-  const overdue = res.data.filter((r) => r.overdue > 0).length;
+  const total = families.reduce((s, r) => s + Math.max(r.balance, 0), 0);
+  const overdue = families.filter((r) => r.overdue > 0).length;
   return (
     <>
-    <RemindedNote t={t} sp={sp} />
-    {overdue > 0 && (
+    {run && <RemindRunNote t={t} run={run} />}
+    {overdue > 0 && !(run && run.state === "running") && (
       <Card className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm">{t.remind.overdueFamilies.replace("{n}", String(overdue))} <span className="text-ink-500">{t.remind.help}</span></p>
         <RemindForm t={t} locale={locale} />

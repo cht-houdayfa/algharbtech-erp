@@ -63,6 +63,11 @@ export type Billing = {
 };
 
 export type FamilyRow = { id: number; name: string; phone: string; balance: number; overdue: number; children: { id: number; name: string; class_name: string; state: string }[] };
+/** The day's "remind every family", which Odoo works through in the background. */
+export type RemindRun = {
+  state: "running" | "done"; total: number; left: number; sent: number; recent: number; skipped: number;
+  no_email: string[]; failed: string[]; by: string; started_on: string;
+};
 /** The fee of an invoice line ("other": a line no school fee created, e.g. a bank's fee). */
 export type LineKind = FeeKind | "other";
 /** What a family still owes for one pupil and one fee (student_id 0: not a pupil's fee). */
@@ -102,6 +107,7 @@ export const listStudents = (locale: Locale, key: string, search: string, classI
 export const getStudent = (locale: Locale, key: string, id: number) => odoo<StudentDetail>(key, M, "algharb_school_student_detail", { student_id: id }, locale);
 export const getBilling = (locale: Locale, key: string, month: string) => odoo<Billing>(key, M, "algharb_school_billing", { month }, locale);
 export const listFamilies = (locale: Locale, key: string, search: string) => odoo<FamilyRow[]>(key, M, "algharb_school_families", { search }, locale);
+export const getRemindRun = (locale: Locale, key: string) => odoo<RemindRun | false>(key, M, "algharb_school_remind_status", {}, locale);
 export const getFamily = (locale: Locale, key: string, id: number) => odoo<Family>(key, M, "algharb_school_family", { partner_id: id }, locale);
 
 export type Term = "1" | "2";

@@ -216,15 +216,10 @@ class AlgharbStudent(models.Model):
         return result
 
     @api.model
-    def algharb_school_remind(self, partner_ids=None, force=False):
-        """Emails the overdue reminder to the given families, or to every family with overdue fees."""
+    def algharb_school_remind(self, partner_ids, force=False):
+        """Emails the overdue reminder to the given families, at once. Every family: algharb_school_remind_all."""
         self._algharb_check()
-        if partner_ids:
-            families = self.env["res.partner"].browse([self._algharb_family(pid).id for pid in partner_ids])
-        else:
-            families = self.search([("company_id", "=", self.env.company.id)]).guardian_id
-            balances, overdue = self._algharb_balances(families)
-            families = families.filtered(lambda p: overdue.get(p.id, 0) > 0)
+        families = self.env["res.partner"].browse([self._algharb_family(pid).id for pid in partner_ids])
         result = families._algharb_school_remind(force=bool(force))
         reasons = Counter(reason for _p, reason in result["skipped"])
         return {"sent": len(result["sent"]), "skipped": dict(reasons),

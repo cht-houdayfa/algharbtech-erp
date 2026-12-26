@@ -3783,6 +3783,8 @@
       "sent": "{n} reminders queued for sending.",
       "skipped": "{n} skipped.",
       "recent": "({n} already reminded this week)",
+      "running": "Reminders are being sent in the background: {n} of {total} families done. You can carry on working or leave this page.",
+      "failed": "Not sent because of an error (press the button again to retry them):",
       "noEmail": "No email address for:",
       "whatsapp": "Remind by WhatsApp",
       "whatsappHelp": "The message opens ready on the number of the person billed (else the guardian's) and you send it. Opening it is recorded in the history.",
