@@ -68,9 +68,7 @@ msgstr ""
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
-msgid ""
-"%(pupil)s cannot be promoted: the level %(level)s has no next level. Set it "
-"in Classes, or choose “Completed the School”."
+msgid "%(pupil)s cannot be promoted: the level %(level)s has no next level. Set it in Classes."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -4116,9 +4114,7 @@ msgstr ""
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_level__next_level_id
-msgid ""
-"Level a pupil moves up to at the end of the year; empty for the school's "
-"last level."
+msgid "Level a pupil moves up to at the end of the year. Empty: not set yet, unless this is the last level."
 msgstr ""
 
 #. module: algharb_school_ma
@@ -8919,4 +8915,32 @@ msgstr ""
 #. module: algharb_school_ma
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_leaving_student_departure_uniq
 msgid "This departure already has its certificate."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/year_end_api.py:0
+msgid "%(pupil)s cannot complete the school: %(level)s is not set as its last level in Classes."
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/year_end_api.py:0
+msgid "Before closing the year, set in Classes the next level of these levels, or mark them as the last level: %s"
+msgstr ""
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/year_end.py:0
+msgid "%s is either the last level or has a next level, not both."
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__is_last_level
+msgid "Last Level"
+msgstr ""
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_level__is_last_level
+msgid "Pupils who pass this level complete the school: it has no next level."
 msgstr ""

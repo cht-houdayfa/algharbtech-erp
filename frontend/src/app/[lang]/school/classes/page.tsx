@@ -12,7 +12,7 @@ import { getSetup } from "@/lib/school";
 import { classFill } from "@/lib/school-query";
 import { requireSession } from "@/lib/session";
 import { DoneNote, guarded, NeedOdoo, str, type Search } from "../common";
-import { ClassForm, CmiForm, LevelForm, SettingsForm, YearForm } from "./forms";
+import { ClassForm, CmiForm, LevelForm, NextLevelsForm, SettingsForm, YearForm } from "./forms";
 
 export default async function ClassesPage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -42,6 +42,7 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
   const money = (n: number) => <bdi>{formatMoney(n, s.currency, locale)}</bdi>;
   const year = s.years.find((y) => y.id === s.year_id);
   const activeLevels = s.levels.filter((l) => l.active);
+  const unset = s.next_levels ?? [];
   return (
     <div className="flex flex-col gap-6">
       <DoneNote t={t} done={sp.done} />
@@ -101,7 +102,14 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
       </Card>
 
       <Card>
-        <h2 className="mb-4 font-semibold">{t.setup.levels}</h2>
+        <h2 id="levels" className="mb-4 scroll-mt-24 font-semibold">{t.setup.levels}</h2>
+        {s.manager && unset.length > 0 && (
+          <div className="mb-4 rounded-xl bg-warning-100 px-4 py-3 text-sm text-warning-700">
+            <p className="font-semibold">{t.setup.nextTitle.replace("{n}", String(unset.length))}</p>
+            <p>{t.setup.nextWhy}</p>
+            <NextLevelsForm t={t} locale={locale} proposals={unset} levels={activeLevels} open={sp.order === "1"} />
+          </div>
+        )}
         {s.levels.length === 0 ? <p className="mb-4 text-sm text-ink-500">{t.setup.noLevels}</p> : (
           <div className="overflow-x-auto">
             <table className="mb-4 w-full text-sm">
@@ -126,7 +134,7 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
                     <td className="py-2.5 text-end tabular-nums">{l.registration ? money(l.registration) : "—"}</td>
                     <td className="py-2.5 text-end tabular-nums">{l.reregistration ? money(l.reregistration) : "—"}</td>
                     <td className="py-2.5 text-end tabular-nums">{l.insurance ? money(l.insurance) : "—"}</td>
-                    <td className="px-3 py-2.5">{l.next_level_name || <span className="text-ink-500">{t.setup.lastLevel}</span>}</td>
+                    <td className="px-3 py-2.5">{l.next_level_name || (l.last_level ? <span className="text-ink-500">{t.setup.lastLevel}</span> : l.active ? <Badge tone="warning">{t.setup.nextUnset}</Badge> : "—")}</td>
                     {s.manager && (
                       <td className="py-2.5 ps-4 text-end">
                         <details className="text-start">

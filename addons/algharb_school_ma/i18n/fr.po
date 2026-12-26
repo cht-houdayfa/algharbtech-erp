@@ -68,13 +68,8 @@ msgstr "%(pupil)s a déjà un contrat pour %(year)s."
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/year_end_api.py:0
-msgid ""
-"%(pupil)s cannot be promoted: the level %(level)s has no next level. Set it "
-"in Classes, or choose “Completed the School”."
-msgstr ""
-"%(pupil)s ne peut pas passer : le niveau %(level)s n'a pas de niveau "
-"suivant. Renseignez-le dans Classes, ou choisissez « A terminé sa scolarité "
-"»."
+msgid "%(pupil)s cannot be promoted: the level %(level)s has no next level. Set it in Classes."
+msgstr "%(pupil)s ne peut pas passer : le niveau %(level)s n'a pas de niveau suivant. Renseignez-le dans Classes."
 
 #. module: algharb_school_ma
 #. odoo-python
@@ -4063,12 +4058,8 @@ msgstr "Niveau"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_level__next_level_id
-msgid ""
-"Level a pupil moves up to at the end of the year; empty for the school's "
-"last level."
-msgstr ""
-"Niveau où passe l'élève en fin d'année ; vide pour le dernier niveau de "
-"l'école."
+msgid "Level a pupil moves up to at the end of the year. Empty: not set yet, unless this is the last level."
+msgstr "Niveau où passe l'élève à la fin de l'année. Vide : pas encore défini, sauf si c'est le dernier niveau."
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_announcement__level_ids
@@ -9150,3 +9141,31 @@ msgstr "Rappels envoyés"
 #: model:ir.actions.server,name:algharb_school_ma.ir_cron_remind_families_ir_actions_server
 msgid "School: remind every family with overdue fees"
 msgstr "École : relancer toutes les familles en retard de paiement"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/year_end_api.py:0
+msgid "%(pupil)s cannot complete the school: %(level)s is not set as its last level in Classes."
+msgstr "%(pupil)s ne peut pas avoir terminé sa scolarité : %(level)s n'est pas défini comme dernier niveau dans Classes."
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/year_end_api.py:0
+msgid "Before closing the year, set in Classes the next level of these levels, or mark them as the last level: %s"
+msgstr "Avant de clôturer l'année, renseignez dans Classes le niveau suivant de ces niveaux, ou marquez-les comme dernier niveau : %s"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/year_end.py:0
+msgid "%s is either the last level or has a next level, not both."
+msgstr "%s est soit le dernier niveau, soit suivi d'un autre niveau, pas les deux."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_level__is_last_level
+msgid "Last Level"
+msgstr "Dernier niveau"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,help:algharb_school_ma.field_algharb_school_level__is_last_level
+msgid "Pupils who pass this level complete the school: it has no next level."
+msgstr "Les élèves admis de ce niveau terminent leur scolarité dans l'école : il n'a pas de niveau suivant."

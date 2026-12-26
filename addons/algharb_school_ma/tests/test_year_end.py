@@ -13,7 +13,8 @@ class TestYearEnd(TransactionCase):
         y1 = S.algharb_school_year_save({"name": "2081-2082", "date_start": "2081-09-01", "date_end": "2082-06-30"})
         y2 = S.algharb_school_year_save({"name": "2082-2083", "date_start": "2082-09-01", "date_end": "2083-06-30"})
         cls.y1, cls.y2 = y1["id"], y2["id"]
-        cm2 = S.algharb_school_level_save({"name": "CM2", "cycle": "primary", "mark_scale": "20", "tuition": 1800, "registration": 2000, "sequence": 60})
+        cm2 = S.algharb_school_level_save({"name": "CM2", "cycle": "primary", "mark_scale": "20", "tuition": 1800, "registration": 2000, "sequence": 60,
+                                           "last_level": True})
         cm1 = S.algharb_school_level_save({"name": "CM1", "cycle": "primary", "mark_scale": "20", "tuition": 1600, "registration": 2000, "sequence": 50,
                                            "next_level_id": cm2["id"], "reregistration": 1200})
         cls.cm1, cls.cm2 = cm1, cm2
@@ -103,6 +104,53 @@ class TestYearEnd(TransactionCase):
         cert = amine.with_context(lang="en_US")._algharb_certificate()
         self.assertIn("CM2-A", cert["body"])
 
+    def _pupil(self, view, name):
+        return next(p for c in view["classes"] for p in c["pupils"] if p["name"] == name)
+
+    def test_level_not_set_is_not_the_last_one(self):
+        S, cm2 = self.S, self.env["algharb.school.level"].browse(self.cm2["id"])
+        S.algharb_school_decisions_save(self.y1, {str(self.last["id"]): "graduated"})
+        cm2.is_last_level = False  # as every level was before the school said which is its last one
+        view = S.algharb_school_year_end(self.y1)
+        self.assertEqual(view["unset_levels"], ["CM2"])
+        dounia = self._pupil(view, "Dounia")
+        self.assertEqual((dounia["proposed"], dounia["decision"], dounia["saved"]), (None, None, False))
+        for decision in ("graduated", "promoted"):
+            with self.assertRaises(UserError):
+                S.algharb_school_decisions_save(self.y1, {str(self.last["id"]): decision})
+        with self.assertRaisesRegex(UserError, "CM2"):
+            S.algharb_school_year_close(self.y1, {str(self.nomarks["id"]): "left", str(self.last["id"]): "left"})
+        self.assertEqual(S.browse(self.last["id"]).state, "enrolled")
+
+        # The school opens 6AP: the "completed" saved earlier no longer holds, the pupil moves up.
+        six = S.algharb_school_level_save({"name": "6AP", "cycle": "primary", "tuition": 1900, "last_level": True})
+        self.assertEqual(S.algharb_school_next_levels_save({str(cm2.id): six["id"]}), 1)
+        view = S.algharb_school_year_end(self.y1)
+        self.assertEqual((view["unset_levels"], self._pupil(view, "Dounia")["decision"]), ([], "promoted"))
+        with self.assertRaises(UserError):  # not the last level
+            S.algharb_school_decisions_save(self.y1, {str(self.last["id"]): "graduated"})
+        S.algharb_school_year_close(self.y1, {str(self.nomarks["id"]): "left"})
+        self.assertEqual(S.browse(self.last["id"]).state, "enrolled")
+
+    def test_next_levels_proposed_and_saved(self):
+        S = self.S
+        Level = self.env["algharb.school.level"]
+        Level.search([("company_id", "=", self.env.company.id), ("id", "not in", [self.cm1["id"], self.cm2["id"]])]).active = False
+        self.assertEqual(S.algharb_school_setup()["next_levels"], [])
+        ce1 = S.algharb_school_level_save({"name": "CE1", "cycle": "primary", "tuition": 1000})
+        ce2 = S.algharb_school_level_save({"name": "CE2", "cycle": "primary", "tuition": 1000})
+        club = S.algharb_school_level_save({"name": "Club", "cycle": "primary", "tuition": 1000})
+        rows = {r["name"]: (r["kind"], r["next_level_id"]) for r in S.algharb_school_setup()["next_levels"]}
+        self.assertEqual(rows, {"CE1": ("next", ce2["id"]), "CE2": ("next", self.cm1["id"]), "Club": ("unknown", None)})
+        # A level already set is left alone, an empty choice too.
+        done = S.algharb_school_next_levels_save({
+            str(ce1["id"]): ce2["id"], str(ce2["id"]): self.cm1["id"], str(self.cm1["id"]): ce1["id"], str(club["id"]): ""})
+        self.assertEqual(done, 2)
+        self.assertEqual(Level.browse(self.cm1["id"]).next_level_id.id, self.cm2["id"])
+        self.assertEqual([r["name"] for r in S.algharb_school_setup()["next_levels"]], ["Club"])
+        with self.assertRaises(UserError):  # both at once
+            S.algharb_school_level_save({**ce1, "next_level_id": ce2["id"], "last_level": True})
+
     def test_reopen_and_capacity(self):
         S = self.S
         S.algharb_school_year_close(self.y1, {str(self.nomarks["id"]): "promoted"})
@@ -126,6 +174,8 @@ class TestYearEnd(TransactionCase):
         self.assertTrue(S.algharb_school_year_end(self.y1)["classes"])
         with self.assertRaises(AccessError):
             S.algharb_school_year_close(self.y1)
+        with self.assertRaises(AccessError):
+            S.algharb_school_next_levels_save({})
 
     def test_documents_follow_requested_language_and_term(self):
         active = self.env["res.lang"].search([("active", "=", True)]).mapped("code")

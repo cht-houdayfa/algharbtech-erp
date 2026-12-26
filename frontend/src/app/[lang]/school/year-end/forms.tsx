@@ -30,7 +30,7 @@ export function DecisionsForm({ t, locale, data }: { t: T; locale: Locale; data:
       <input type="hidden" name="year" value={year.id} />
       {data.classes.map((cls) => (
         <section key={cls.id}>
-          <h3 className="mb-2 font-semibold">{cls.name} <span className="text-sm font-normal text-ink-500">· {cls.level_name} → {cls.next_level_name || t.yearEnd.lastLevel}</span></h3>
+          <h3 className="mb-2 font-semibold">{cls.name} <span className="text-sm font-normal text-ink-500">· {cls.level_name} → {cls.next_level_name || (cls.last_level ? t.yearEnd.lastLevel : <span className="text-warning-700">{t.yearEnd.nextUnset}</span>)}</span></h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-xs text-ink-500">
@@ -52,12 +52,12 @@ export function DecisionsForm({ t, locale, data }: { t: T; locale: Locale; data:
                     <td className="px-2 py-2 text-end tabular-nums">{avg(p.average_1, cls.scale)}<DistinctionMark t={t} d={p.distinction_1} /></td>
                     <td className="px-2 py-2 text-end tabular-nums">{avg(p.average_2, cls.scale)}<DistinctionMark t={t} d={p.distinction_2} /></td>
                     <td className="px-2 py-2 text-end font-bold tabular-nums">{avg(p.average, cls.scale)}</td>
-                    <td className="px-2 py-2">{p.proposed ? <Badge tone={DECISION_TONE[p.proposed]}>{t.yearEnd.decisions[p.proposed]}</Badge> : <span className="text-xs text-warning-700">{t.yearEnd.noMarks}</span>}</td>
+                    <td className="px-2 py-2">{p.proposed ? <Badge tone={DECISION_TONE[p.proposed]}>{t.yearEnd.decisions[p.proposed]}</Badge> : <span className="text-xs text-warning-700">{p.average === null ? t.yearEnd.noMarks : t.yearEnd.nextUnset}</span>}</td>
                     <td className="py-2">
                       {manager ? (
                         <select name={`d_${p.id}`} defaultValue={v[String(p.id)] ?? p.decision ?? ""} aria-label={`${t.yearEnd.decision} ${p.name}`} className={`${inputClass} min-w-32 py-1.5 text-xs`}>
                           <option value="">—</option>
-                          {DECISIONS.map((d) => <option key={d} value={d} disabled={d === "promoted" && !cls.next_level_name}>{t.yearEnd.decisions[d]}</option>)}
+                          {DECISIONS.map((d) => <option key={d} value={d} disabled={(d === "promoted" && !cls.next_level_name) || (d === "graduated" && !cls.last_level)}>{t.yearEnd.decisions[d]}</option>)}
                         </select>
                       ) : p.decision ? <Badge tone={DECISION_TONE[p.decision]}>{t.yearEnd.decisions[p.decision]}</Badge> : "—"}
                       {p.saved && manager && <span className="ms-2 text-xs text-ink-500">{t.yearEnd.saved}</span>}

@@ -4,7 +4,8 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { saveClass, saveCmi, saveLevel, saveSettings, saveYear, type SchoolFormState } from "../actions";
+import type { NextLevelProposal } from "@/lib/school";
+import { saveClass, saveCmi, saveLevel, saveLevelOrder, saveSettings, saveYear, type SchoolFormState } from "../actions";
 import { ErrorNote } from "../error-note";
 
 type T = Dictionary["school"];
@@ -27,7 +28,7 @@ export function YearForm({ t, locale }: { t: T; locale: Locale }) {
   );
 }
 
-type LevelInit = { id: number; name: string; cycle: string; tuition: number; registration: number; insurance?: number; reregistration: number; next_level_id: number | null; sequence: number; active: boolean };
+type LevelInit = { id: number; name: string; cycle: string; tuition: number; registration: number; insurance?: number; reregistration: number; next_level_id: number | null; last_level?: boolean; sequence: number; active: boolean };
 
 export function LevelForm({ t, locale, level, levels }: { t: T; locale: Locale; level?: LevelInit; levels: { id: number; name: string }[] }) {
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveLevel, {});
@@ -47,8 +48,9 @@ export function LevelForm({ t, locale, level, levels }: { t: T; locale: Locale; 
       <Field label={t.setup.reregistration} help={t.setup.reregistrationHelp}><input name="reregistration" inputMode="decimal" dir="ltr" defaultValue={v.reregistration ?? (level?.reregistration ? String(level.reregistration) : "")} className={inputClass} /></Field>
       <Field label={t.setup.insurance} help={t.setup.insuranceHelp}><input name="insurance" inputMode="decimal" dir="ltr" defaultValue={v.insurance ?? (level?.insurance ? String(level.insurance) : "")} className={inputClass} /></Field>
       <Field label={t.setup.nextLevel} help={t.setup.nextLevelHelp}>
-        <select name="next_level_id" defaultValue={v.next_level_id ?? String(level?.next_level_id ?? "")} className={inputClass}>
-          <option value="">{t.setup.lastLevel}</option>
+        <select name="next_level_id" defaultValue={v.next_level_id ?? (level?.last_level ? "last" : String(level?.next_level_id ?? ""))} className={inputClass}>
+          <option value="">{t.setup.nextUnset}</option>
+          <option value="last">{t.setup.lastLevel}</option>
           {levels.filter((l) => l.id !== level?.id).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
         </select>
       </Field>
@@ -63,6 +65,41 @@ export function LevelForm({ t, locale, level, levels }: { t: T; locale: Locale; 
       </div>
       <div className="sm:col-span-4"><ErrorNote t={t} error={state.error} /></div>
     </form>
+  );
+}
+
+/** Levels without a next one: the usual Moroccan order, proposed on request and saved once reviewed. */
+export function NextLevelsForm({ t, locale, proposals, levels, open }: {
+  t: T; locale: Locale; proposals: NextLevelProposal[]; levels: { id: number; name: string }[]; open: boolean;
+}) {
+  const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveLevelOrder, {});
+  const v = state.values ?? {};
+  const hint = (p: NextLevelProposal) => p.kind === "missing" ? t.setup.nextMissing.replace("{level}", p.missing)
+    : p.kind === "choose" ? t.setup.nextChoose : p.kind === "unknown" ? t.setup.nextUnknown : null;
+  return (
+    <details open={open || undefined} className="mt-3">
+      <summary className="w-fit cursor-pointer rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 ring-1 ring-sand-200 hover:bg-sand-100">{t.setup.nextPropose}</summary>
+      <form action={action} className="mt-3 flex flex-col gap-3 rounded-xl bg-white p-4 text-ink-900">
+        <input type="hidden" name="lang" value={locale} />
+        <p className="text-sm text-ink-500">{t.setup.nextReview}</p>
+        <ul className="flex flex-col gap-3">
+          {proposals.map((p) => (
+            <li key={p.id} className="grid items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[8rem_16rem_1fr]">
+              <input type="hidden" name="level" value={p.id} />
+              <span id={`next-${p.id}`} className="font-semibold">{p.name}</span>
+              <select name={`n_${p.id}`} aria-labelledby={`next-${p.id}`} defaultValue={v[String(p.id)] ?? (p.kind === "last" ? "last" : String(p.next_level_id ?? ""))} className={inputClass}>
+                <option value="">{t.setup.nextUnset}</option>
+                <option value="last">{t.setup.lastLevel}</option>
+                {levels.filter((l) => l.id !== p.id).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+              </select>
+              {hint(p) && <span className="text-xs text-warning-700">{hint(p)}</span>}
+            </li>
+          ))}
+        </ul>
+        <ErrorNote t={t} error={state.error} />
+        <Button className="w-fit" disabled={pending}>{pending ? t.form.working : t.setup.nextSave}</Button>
+      </form>
+    </details>
   );
 }
 

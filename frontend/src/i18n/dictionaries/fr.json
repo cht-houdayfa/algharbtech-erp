@@ -3270,7 +3270,8 @@
       "paySaved": "Enregistré.",
       "payRate": "Taux de retenue enregistré.",
       "payApproved": "Heures validées.",
-      "payReopened": "Relevé rouvert."
+      "payReopened": "Relevé rouvert.",
+      "levelOrder": "Ordre des niveaux enregistré."
     },
     "fees": {
       "registration": "Inscription",
@@ -3467,13 +3468,22 @@
       "reregistration": "Frais de réinscription",
       "reregistrationHelp": "Pour les élèves déjà inscrits ; vide = frais d'inscription.",
       "nextLevel": "Niveau suivant",
-      "nextLevelHelp": "Niveau où passe l'élève admis.",
-      "lastLevel": "Dernier niveau",
+      "nextLevelHelp": "Niveau où passe l'élève admis. Choisissez « Dernier niveau » si les élèves terminent leur scolarité ensuite.",
+      "lastLevel": "Dernier niveau de l'école",
       "passAverage": "Moyenne de passage (/20)",
       "passAverageHelp": "Moyenne annuelle nécessaire pour passer au niveau suivant.",
       "insurance": "Assurance annuelle",
       "insuranceHelp": "Facturée une fois par an sur une ligne à part, sans remise. Vide : non facturée.",
-      "vatInsurance": "TVA assurance"
+      "vatInsurance": "TVA assurance",
+      "nextUnset": "Non défini",
+      "nextTitle": "Niveaux sans niveau suivant : {n}",
+      "nextWhy": "L'année scolaire ne peut pas être clôturée tant que chaque niveau ayant des élèves n'a pas de niveau suivant.",
+      "nextPropose": "Proposer l'ordre",
+      "nextReview": "Voici l'ordre marocain habituel. Vérifiez-le puis enregistrez. Les niveaux déjà définis ne changent pas.",
+      "nextSave": "Enregistrer l'ordre",
+      "nextMissing": "Le niveau suivant est normalement {level}, qui n'existe pas. Ajoutez-le d'abord, ou choisissez un autre niveau.",
+      "nextChoose": "Plusieurs niveaux le suivent. Choisissez-en un.",
+      "nextUnknown": "Nom de niveau non reconnu. Choisissez vous-même le niveau suivant."
     },
     "families": {
       "title": "Familles",
@@ -3885,7 +3895,12 @@
         "reenrolBilled": "{n} factures de réinscription validées.",
         "started": "{n} élèves placés dans leur nouvelle classe."
       },
-      "withInsurance": "dont assurance {amount}"
+      "withInsurance": "dont assurance {amount}",
+      "nextUnset": "niveau suivant non défini",
+      "unsetTitle": "Niveau suivant non défini pour : {levels}",
+      "unsetHelp": "Sans lui, aucune décision ne peut être proposée aux élèves admis et l'année ne peut pas être clôturée.",
+      "unsetLink": "Définir le niveau suivant",
+      "unsetAsk": "Demandez au directeur de le définir dans la page Classes."
     },
     "teachers": {
       "title": "Enseignants",

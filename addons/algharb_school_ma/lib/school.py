@@ -123,12 +123,27 @@ def yearly_average(*term_averages):
 
 def proposed_decision(average, pass_average, has_next_level):
     """Decision the class council starts from: promoted (or graduated after the school's last level) when the
-    yearly average reaches the pass mark, else repeat; None without any mark, the director decides."""
+    yearly average reaches the pass mark, else repeat; None without any mark, the director decides.
+
+    has_next_level: True, False for the school's last level, None while the school has not said which it is: a
+    pupil who passes then has no proposal, rather than a wrong departure."""
     if average is None:
         return None
     if _d(average) >= _d(pass_average if pass_average is not None else 10):
+        if has_next_level is None:
+            return None
         return "promoted" if has_next_level else "graduated"
     return "repeat"
+
+
+def decision_fits(decision, has_next_level):
+    """False for a promotion out of a level without a next one, or a completed school before its last level: a
+    decision saved before the levels were set (or changed) no longer holds then."""
+    if decision == "promoted":
+        return has_next_level is True
+    if decision == "graduated":
+        return has_next_level is False
+    return True
 
 
 def class_suffix(name):

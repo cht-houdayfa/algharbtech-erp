@@ -5,7 +5,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import format_date
 
-from ..lib.school import month_start, pick_class, proposed_decision, ranks, yearly_average
+from ..lib.levels import propose_next_levels
+from ..lib.school import decision_fits, month_start, pick_class, proposed_decision, ranks, yearly_average
 from .charge import VAT_FIELD, YEARLY_KINDS
 from .school_api import _date, _ds, _num
 from .year_end import DECISIONS
@@ -81,7 +82,7 @@ class AlgharbStudent(models.Model):
     def _algharb_level_row(self, level):
         row = super()._algharb_level_row(level)
         row.update({"next_level_id": level.next_level_id.id or None, "next_level_name": level.next_level_id.name or "",
-                    "reregistration": level.reregistration})
+                    "last_level": level.is_last_level, "reregistration": level.reregistration})
         return row
 
     @api.model
@@ -92,6 +93,8 @@ class AlgharbStudent(models.Model):
         if "next_level_id" in vals:
             data["next_level_id"] = self._algharb_get("algharb.school.level", vals["next_level_id"]).id \
                 if vals.get("next_level_id") else False
+        if "next_level_id" in vals or "last_level" in vals:
+            data["is_last_level"] = bool(vals.get("last_level"))
         if "reregistration" in vals:
             data["reregistration"] = _num(self.env, vals.get("reregistration"), self.env._("The re-enrolment fee"))
         if data:
@@ -103,6 +106,51 @@ class AlgharbStudent(models.Model):
         row = super()._algharb_year_row(year)
         row["state"] = year.state
         return row
+
+    # ------------------------------------------------------------------ where each level moves up to
+
+    @api.model
+    def _algharb_levels_without_next(self):
+        """Levels in use for which the school has not said yet where their pupils go."""
+        return self.env["algharb.school.level"].search([
+            ("company_id", "=", self.env.company.id), ("next_level_id", "=", False), ("is_last_level", "=", False)])
+
+    @api.model
+    def _algharb_next_level_proposals(self):
+        """The usual Moroccan order applied to the levels not set yet, for the director to review."""
+        unset = self._algharb_levels_without_next()
+        if not unset:
+            return []
+        levels = self.env["algharb.school.level"].search([("company_id", "=", self.env.company.id)])
+        langs = [code for code, _name in self.env["res.lang"].get_installed()]
+        proposals = propose_next_levels([{
+            "key": level.id, "names": [level.name] + [level.with_context(lang=lang).name for lang in langs],
+            "cycle": level.cycle, "decided": level not in unset} for level in levels])
+        return [{"id": level.id, "name": level.name, "kind": proposals[level.id][0],
+                 "next_level_id": proposals[level.id][1] if proposals[level.id][0] == "next" else None,
+                 "missing": proposals[level.id][1] if proposals[level.id][0] == "missing" else ""} for level in unset]
+
+    @api.model
+    def algharb_school_setup(self, year_id=None):
+        result = super().algharb_school_setup(year_id)
+        result["next_levels"] = self._algharb_next_level_proposals() if result["manager"] else []
+        return result
+
+    @api.model
+    def algharb_school_next_levels_save(self, choices):
+        """choices: {level_id: next level id, or "last"}. Only fills levels not set yet: one already set is changed
+        on the level itself. Returns the number of levels set."""
+        self._algharb_check(manager=True)
+        unset = self._algharb_levels_without_next()
+        done = 0
+        for level_id, choice in (choices or {}).items():
+            level = self._algharb_get("algharb.school.level", level_id)
+            if level not in unset or not choice:
+                continue
+            level.write({"is_last_level": True} if choice == "last" else
+                        {"next_level_id": self._algharb_get("algharb.school.level", choice).id})
+            done += 1
+        return done
 
     # ------------------------------------------------------------------ end of year
 
@@ -135,19 +183,25 @@ class AlgharbStudent(models.Model):
         missing = []
         for cls, rows in self._algharb_year_results(year).items():
             size = len([1 for r in rows if r[3] is not None])
+            has_next = cls.level_id._algharb_has_next()
             for row in rows:
                 pupil = row[0]
-                decision = decisions.get(pupil.id) or (saved[pupil.id].decision if pupil.id in saved else None)
+                decision = decisions.get(pupil.id)
+                if not decision and pupil.id in saved and decision_fits(saved[pupil.id].decision, has_next):
+                    decision = saved[pupil.id].decision
                 if not decision and fill:
-                    decision = proposed_decision(row[3], pass_average, bool(cls.level_id.next_level_id))
+                    decision = proposed_decision(row[3], pass_average, has_next)
                 if not decision:
                     if fill:
                         missing.append(pupil.name)
                     continue
-                if decision == "promoted" and not cls.level_id.next_level_id:
+                if decision == "graduated" and has_next is not False:
                     raise UserError(self.env._(
-                        "%(pupil)s cannot be promoted: the level %(level)s has no next level. Set it in Classes, or "
-                        "choose “Completed the School”.", pupil=pupil.name, level=cls.level_id.name))
+                        "%(pupil)s cannot complete the school: %(level)s is not set as its last level in Classes.",
+                        pupil=pupil.name, level=cls.level_id.name))
+                if decision == "promoted" and not has_next:
+                    raise UserError(self.env._(
+                        "%(pupil)s cannot be promoted: the level %(level)s has no next level. Set it in Classes.", pupil=pupil.name, level=cls.level_id.name))
                 target = cls.level_id.next_level_id if decision == "promoted" else cls.level_id if decision == "repeat" else False
                 vals = {
                     "student_id": pupil.id, "year_id": year.id, "class_id": cls.id, "decision": decision,
@@ -174,11 +228,11 @@ class AlgharbStudent(models.Model):
                 "manager": self.env.user.has_group("algharb_school_ma.group_school_manager"),
                 "pass_average": self.env.company.algharb_school_pass_average}
         if not year:
-            return {**base, "year": None, "classes": [], "counts": {}}
+            return {**base, "year": None, "classes": [], "counts": {}, "unset_levels": []}
         labels = dict(DECISIONS)
         saved = {e.student_id.id: e for e in self.env["algharb.school.enrolment"].search([("year_id", "=", year.id)])}
         pass_average = self.env.company.algharb_school_pass_average
-        classes = []
+        classes, unset = [], self.env["algharb.school.level"]
         if year.state == "closed":
             by_class = defaultdict(list)
             for e in saved.values():
@@ -198,21 +252,25 @@ class AlgharbStudent(models.Model):
                                 } for e in rows]})
         else:
             for cls, rows in self._algharb_year_results(year).items():
-                has_next = bool(cls.level_id.next_level_id)
+                has_next = cls.level_id._algharb_has_next()
+                if has_next is None:
+                    unset |= cls.level_id
                 pupils = []
                 for pupil, a1, a2, avg, rank in rows:
                     proposal = proposed_decision(avg, pass_average, has_next)
                     line = saved.get(pupil.id)
+                    if line and not decision_fits(line.decision, has_next):
+                        line = None
                     pupils.append({"id": pupil.id, "name": pupil.name, "average_1": _f(a1), "average_2": _f(a2),
                                    "average": _f(avg), "rank": rank, "proposed": proposal,
                                    "decision": line.decision if line else proposal, "saved": bool(line),
                                    "next_class_name": "", "moved": False})
                 classes.append({**self._algharb_class_row(cls), "next_level_name": cls.level_id.next_level_id.name or "",
-                                "pupils": pupils})
+                                "last_level": cls.level_id.is_last_level, "pupils": pupils})
         counts = Counter(p["decision"] or "undecided" for c in classes for p in c["pupils"])
         return {**base, "year": {**self._algharb_year_row(year), "closed_on": _ds(year.closed_on)},
                 "classes": classes, "counts": {k: counts.get(k, 0) for k in DECISION_KEYS + ["undecided"]},
-                "decision_labels": labels}
+                "decision_labels": labels, "unset_levels": unset.sorted("sequence").mapped("name")}
 
     @api.model
     def algharb_school_decisions_save(self, year_id, decisions):
@@ -239,6 +297,11 @@ class AlgharbStudent(models.Model):
         self._algharb_check(manager=True)
         year = self._algharb_get("algharb.school.year", year_id)
         year._algharb_check_open()
+        unset = year.class_ids.filtered(
+            lambda c: any(s.state == "enrolled" for s in c.student_ids)).level_id.filtered(lambda lv: lv._algharb_has_next() is None)
+        if unset:
+            raise UserError(self.env._("Before closing the year, set in Classes the next level of these levels, or "
+                                       "mark them as the last level: %s", ", ".join(unset.mapped("name"))))
         if decisions:
             self.algharb_school_decisions_save(year.id, decisions)
         self._algharb_save_decisions(year, {}, fill=True)
