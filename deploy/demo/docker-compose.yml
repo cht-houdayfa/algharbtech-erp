@@ -25,7 +25,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    command: ["odoo", "-c", "/etc/odoo/odoo.conf"]
+    # -d: the database is loaded once at start, before the workers are forked. Without it each worker loads it
+    # on its first request, so the first clicks after every update or restart wait.
+    command: ["odoo", "-c", "/etc/odoo/odoo.conf", "-d", "${DEMO_DB:-demo}"]
     volumes:
       - ../../addons:/mnt/extra-addons:ro
       - ./runtime/odoo.conf:/etc/odoo/odoo.conf:ro

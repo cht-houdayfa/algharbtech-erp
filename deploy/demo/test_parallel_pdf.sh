@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# More PDFs at once than Odoo has workers: freezes without report_url.sql, all delivered with it.
+# More PDFs at once than Odoo has workers: freezes without pdf_settings.sql, all delivered with it.
 # Runs a throwaway Odoo (same image and odoo.conf as the demo) and PostgreSQL in Docker, then removes them.
 #   bash deploy/demo/test_parallel_pdf.sh
 set -euo pipefail
@@ -42,6 +42,8 @@ pdfs() {
 }
 images() { sh_in "grep -a -c '/Subtype /Image' /tmp/out.1 || true"; }
 size() { sh_in 'wc -c < /tmp/out.1'; }
+# Files whose size differs from the first PDF's: a missing page number (print delay too short) makes them smaller.
+odd_sizes() { sh_in "for f in /tmp/out.*; do wc -c < \$f; done | grep -vcx $before_size || true"; }
 
 login
 check "one PDF, default address" 1 "$(pdfs 1 40)"
@@ -51,18 +53,19 @@ sh_in 'curl -s -m 5 -o /dev/null http://localhost:8069/web/health' && s=answers 
 check "the site meanwhile" frozen "$s"
 
 docker stop -t 5 "$T-odoo" >/dev/null
-docker exec -i "$T-db" psql -q -v ON_ERROR_STOP=1 -U odoo -d demo < report_url.sql
-docker exec -i "$T-db" psql -q -v ON_ERROR_STOP=1 -U odoo -d demo < report_url.sql   # every deploy runs it again
+docker exec -i "$T-db" psql -q -v ON_ERROR_STOP=1 -U odoo -d demo < pdf_settings.sql
+docker exec -i "$T-db" psql -q -v ON_ERROR_STOP=1 -U odoo -d demo < pdf_settings.sql   # every deploy runs it again
 docker start "$T-odoo" >/dev/null
 login
-check "one PDF, report_url.sql" 1 "$(pdfs 1 40)"
+check "one PDF, pdf_settings.sql" 1 "$(pdfs 1 40)"
 check "images in the PDF" "$before_images" "$(images)"
 check "size of the PDF" "$before_size" "$(size)"
 [[ "$before_images" -ge 1 ]] || { echo "FAIL the test report has no image"; failed=1; }
 start=$SECONDS
-check "$N PDFs at once, report_url.sql" "$N" "$(pdfs $N 60)"
+check "$N PDFs at once, pdf_settings.sql" "$N" "$(pdfs $N 60)"
 echo "     in $((SECONDS - start)) s"
-check "$((N * 3)) PDFs at once, report_url.sql" "$((N * 3))" "$(pdfs $((N * 3)) 90)"
+check "$((N * 3)) PDFs at once, pdf_settings.sql" "$((N * 3))" "$(pdfs $((N * 3)) 90)"
+check "files among them that lost something" 0 "$(odd_sizes)"
 sh_in 'curl -s -m 5 -o /dev/null http://localhost:8069/web/health' && s=answers || s=frozen
 check "the site afterwards" answers "$s"
 exit $failed
