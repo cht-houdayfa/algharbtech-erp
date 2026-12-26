@@ -3783,6 +3783,8 @@
       "sent": "{n} relances en file d'envoi.",
       "skipped": "{n} ignorée(s).",
       "recent": "({n} déjà relancée(s) cette semaine)",
+      "running": "Les rappels partent en arrière-plan : {n} familles sur {total} traitées. Vous pouvez continuer à travailler ou quitter cette page.",
+      "failed": "Non envoyés à cause d'une erreur (appuyez de nouveau sur le bouton pour réessayer) :",
       "noEmail": "Pas d'adresse e-mail pour :",
       "whatsapp": "Rappeler par WhatsApp",
       "whatsappHelp": "Le message s'ouvre tout prêt sur le numéro de la personne facturée (à défaut, celui du tuteur) et vous l'envoyez. Il est noté dans l'historique à l'ouverture.",

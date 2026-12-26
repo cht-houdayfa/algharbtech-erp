@@ -37,3 +37,4 @@ if __name__.startswith("odoo.addons."):
     from . import test_credit_note
     from . import test_cash
     from . import test_leaving
+    from . import test_remind_run

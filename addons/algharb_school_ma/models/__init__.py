@@ -50,6 +50,7 @@ from . import allocation
 from . import income
 from . import guardians
 from . import reminder
+from . import remind_run
 from . import promise
 from . import cash
 from . import leaving

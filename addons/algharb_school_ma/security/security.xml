@@ -411,6 +411,11 @@
         <field name="model_id" ref="model_algharb_school_reminder"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_school_remind_run_company" model="ir.rule">
+        <field name="name">Reminders to every family: multi-company</field>
+        <field name="model_id" ref="model_algharb_school_remind_run"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_school_promise_company" model="ir.rule">
         <field name="name">Promises to pay: multi-company</field>
         <field name="model_id" ref="model_algharb_school_promise"/>

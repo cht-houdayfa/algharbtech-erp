@@ -1085,6 +1085,7 @@ msgstr "كما هو مكتوب في مسار، عندما يكون الاسم ب
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__requested_by_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_ride_change__source
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__user_id
 msgid "Asked By"
 msgstr "طلبه"
 
@@ -2092,6 +2093,7 @@ msgstr "الشركات"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__company_id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__company_id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -2255,6 +2257,7 @@ msgstr "أنشئ سنة دراسية أولاً."
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__create_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -2318,6 +2321,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__create_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__create_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -2623,6 +2627,7 @@ msgstr "حُفظ دون إجراء"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__display_name
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__display_name
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -2653,6 +2658,7 @@ msgstr "الوثيقة"
 
 #. module: algharb_school_ma
 #: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_run__state__done
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_remind_run__state__done
 msgid "Done"
 msgstr "انتهت"
 
@@ -3559,6 +3565,7 @@ msgstr "كم فرضًا تعادل نقطة الشفوي، و0 = غير مستع
 #: model:ir.model.fields,field_description:algharb_school_ma.field_res_users__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__id
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__id
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -3849,6 +3856,7 @@ msgstr "آخر محطة مرّت بها"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_uid
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__write_uid
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -3912,6 +3920,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_cash_closing__write_date
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_leaving__write_date
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -5904,6 +5913,7 @@ msgstr "أرسلوا ملف PDF أو صورة أو ملف Word أو Excel أو P
 
 #. module: algharb_school_ma
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_observation__request_id
+#: model:ir.model.fields.selection,name:algharb_school_ma.selection__algharb_school_remind_run__state__running
 msgid "Sending"
 msgstr "الإرسال"
 
@@ -5950,6 +5960,7 @@ msgstr "يُضبط على الأنواع الافتراضية للمؤسسة، �
 #. module: algharb_school_ma
 #. odoo-python
 #: code:addons/algharb_school_ma/models/family.py:0
+#: code:addons/algharb_school_ma/models/remind_run.py:0
 msgid "Set your school's email address in Settings first."
 msgstr "أدخل أولاً البريد الإلكتروني للمؤسسة في الإعدادات."
 
@@ -6102,6 +6113,7 @@ msgstr "المقبلات"
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_boarding__state
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_council__state
 #: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_student__state
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__state
 msgid "State"
 msgstr "الحالة"
 
@@ -8987,3 +8999,54 @@ msgstr "يشهد مدير مؤسسة %(school)s أن التلميذ(ة) %(pupil)
 #: model:ir.model.constraint,message:algharb_school_ma.constraint_algharb_school_leaving_student_departure_uniq
 msgid "This departure already has its certificate."
 msgstr "لهذه المغادرة شهادة من قبل."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__recent
+msgid "Already Reminded This Week"
+msgstr "تم تذكيرها هذا الأسبوع"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__total
+msgid "Families"
+msgstr "الأسر"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__pending_ids
+msgid "Families Left"
+msgstr "الأسر المتبقية"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__failed_ids
+msgid "Families Not Reminded"
+msgstr "أسر لم يصلها التذكير"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__no_email_ids
+msgid "Families Without Email"
+msgstr "أسر بدون بريد إلكتروني"
+
+#. module: algharb_school_ma
+#: model:ir.model,name:algharb_school_ma.model_algharb_school_remind_run
+msgid "Fee Reminders to Every Family"
+msgstr "تذكير كل الأسر بالواجبات"
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__finished_on
+msgid "Finished On"
+msgstr "انتهى في"
+
+#. module: algharb_school_ma
+#. odoo-python
+#: code:addons/algharb_school_ma/models/remind_run.py:0
+msgid "No family has overdue fees."
+msgstr "لا توجد أسرة عليها واجبات متأخرة."
+
+#. module: algharb_school_ma
+#: model:ir.model.fields,field_description:algharb_school_ma.field_algharb_school_remind_run__sent
+msgid "Reminders Sent"
+msgstr "التذكيرات المرسلة"
+
+#. module: algharb_school_ma
+#: model:ir.actions.server,name:algharb_school_ma.ir_cron_remind_families_ir_actions_server
+msgid "School: remind every family with overdue fees"
+msgstr "المدرسة: تذكير كل الأسر المتأخرة عن الأداء"

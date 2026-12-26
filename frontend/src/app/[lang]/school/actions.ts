@@ -525,22 +525,37 @@ export async function promiseAction(_prev: SchoolFormState, form: FormData): Pro
   return {};
 }
 
-export async function remindFamilies(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+export async function remindFamily(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
   const lang = langOf(form);
-  if (!lang) return { error: "generic" };
   const family = id(form.get("family"));
+  if (!lang || !family) return { error: "generic" };
   const key = await keyFor(lang);
   if (!key) return { error: "demo" };
   let result: { sent: number; skipped: Record<string, number>; no_email: string[] };
   try {
-    result = await odoo(key, M, "algharb_school_remind", { partner_ids: family ? [family] : false, force: form.get("force") === "1" }, lang);
+    result = await odoo(key, M, "algharb_school_remind", { partner_ids: [family], force: form.get("force") === "1" }, lang);
   } catch (e) {
     return { error: message(e) };
   }
   const q = new URLSearchParams({ done: "reminded", sent: String(result.sent), skipped: String(Object.values(result.skipped).reduce((a, b) => a + b, 0)) });
   if (result.skipped.recent) q.set("recent", String(result.skipped.recent));
   if (result.no_email.length) q.set("noemail", result.no_email.slice(0, 5).join(", "));
-  redirect(family ? `/${lang}/school/families/${family}?${q}` : `/${lang}/school/families?${q}`);
+  redirect(`/${lang}/school/families/${family}?${q}`);
+}
+
+/** Every family with overdue fees: Odoo prints and sends in the background, the page shows how far it is. */
+export async function remindAllFamilies(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, M, "algharb_school_remind_all", {}, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  revalidatePath(`/${lang}/school/families`);
+  return {};
 }
 
 export type InviteState = SchoolFormState & { url?: string; invite?: InviteLink };

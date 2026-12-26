@@ -214,8 +214,12 @@ class TestSchoolLife(TransactionCase):
         st = family._algharb_school_statement(self.year.date_start)
         self.assertEqual(st["closing"], 600)
         self.assertEqual(len(st["rows"]), 2)
-        result = S.algharb_school_remind()
-        self.assertEqual(result["sent"], 1)
+        started = S.algharb_school_remind_all()
+        self.assertEqual((started["state"], started["sent"]), ("running", 0))  # nothing is printed during the request
+        with self.enter_registry_test_mode():
+            self.env.ref("algharb_school_ma.ir_cron_remind_families").method_direct_trigger()
+        result = S.algharb_school_remind_status()
+        self.assertEqual((result["state"], result["left"], result["sent"]), ("done", 0, 1))
         self.assertEqual(result["no_email"], ["Famille Badr"])
         self.assertTrue(family.algharb_school_reminded_on)
         self.assertEqual(S.algharb_school_remind([family.id])["skipped"], {"recent": 1})
