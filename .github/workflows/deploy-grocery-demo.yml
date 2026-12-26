@@ -2,7 +2,7 @@
 # directory (~/algharb-zouhir), Compose project (algharb-zouhir), database, volumes and secrets. Same repository
 # secrets as deploy-demo.yml: DEMO_SSH_KEY and DEMO_PASSWORD.
 # Stops before touching the server while the sub-domain does not point to it.
-# Variables (optional): GROCERY_DEMO_DOMAIN (default demozouhir.algharbtech.ma), DEMO_HOST (default 65.21.244.227), DEMO_USER (default deploy).
+# Variables (optional): GROCERY_DEMO_DOMAIN (default demoepicerie.algharbtech.ma), DEMO_HOST (default 65.21.244.227), DEMO_USER (default deploy).
 # "Run workflow" with reset=true rebuilds the demo database from scratch.
 name: Deploy grocery demo
 
@@ -39,7 +39,7 @@ jobs:
       # Its Caddyfile (on the server) and container: the demo's site block is added there once.
       EDGE_CADDYFILE: ${{ vars.DEMO_EDGE_CADDYFILE || '/home/deploy/vigilis/Caddyfile' }}
       EDGE_CONTAINER: ${{ vars.DEMO_EDGE_CONTAINER || 'vigilis-caddy-1' }}
-      SITE: ${{ vars.GROCERY_DEMO_DOMAIN || 'demozouhir.algharbtech.ma' }}
+      SITE: ${{ vars.GROCERY_DEMO_DOMAIN || 'demoepicerie.algharbtech.ma' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -109,6 +109,14 @@ jobs:
         run: |
           for i in $(seq 1 30); do
             code=$(curl -s -o /dev/null -w '%{http_code}' https://$SITE/ar/login || true)
-            echo "HTTP $code"; [ "$code" = "200" ] && exit 0; sleep 10
+            echo "HTTP $code"; [ "$code" = "200" ] && { echo "::notice::https://$SITE answers (HTTP 200)."; exit 0; }; sleep 10
           done
           echo "::warning::The site does not answer yet (DNS or certificate may still be pending)."
+
+      - name: Check the other demos on the server
+        if: always()
+        run: |
+          for url in https://erp.algharbtech.ma/ar/login https://demoatelfath.vscol.ma/ar/login; do
+            code=$(curl -s -m 30 -o /dev/null -w '%{http_code}' "$url" || true)
+            if [ "$code" = "200" ]; then echo "::notice::$url answers (HTTP 200)."; else echo "::warning::$url gives HTTP $code."; fi
+          done
