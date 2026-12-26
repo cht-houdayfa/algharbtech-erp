@@ -136,17 +136,19 @@ async function ReturnView({ dict, locale, params }: { dict: Dictionary; locale: 
           <h2 className="mb-1 font-semibold">{t.instalmentsTitle.replace("{year}", String(r.year + 1))}</h2>
           <p className="mb-3 text-xs text-ink-500">{t.instalmentsNextHelp}</p>
           {r.instalments.length === 0 ? <p className="text-sm text-ink-500">{t.noInstalments}</p> : (
-            <table className="w-full text-sm">
-              <tbody>
-                {r.instalments.map((i) => (
-                  <tr key={i.sequence} className="border-t border-sand-200 first:border-0">
-                    <td className="py-2">{t.instalmentN.replace("{n}", String(i.sequence))}</td>
-                    <td className="py-2 text-ink-500">{formatDate(i.date_due, locale)}</td>
-                    <td className="py-2 text-end font-semibold tabular-nums">{money(i.amount)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <tbody>
+                  {r.instalments.map((i) => (
+                    <tr key={i.sequence} className="border-t border-sand-200 first:border-0">
+                      <td className="py-2">{t.instalmentN.replace("{n}", String(i.sequence))}</td>
+                      <td className="py-2 text-ink-500">{formatDate(i.date_due, locale)}</td>
+                      <td className="py-2 text-end font-semibold tabular-nums">{money(i.amount)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </Card>
         <p className="text-xs text-ink-500">{t.disclaimer}</p>

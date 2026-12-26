@@ -21,8 +21,8 @@ async function registration() {
 }
 
 /** "Turn on notifications" for this device: asks the browser, subscribes it and sends a test; pressed again, turns
- * them off. Hidden where the browser cannot receive them (an iPhone shows it once the app is installed). */
-export function PushButton({ t, lang, className = "" }: { t: T; lang: string; className?: string }) {
+ * them off. compact: only the bell on a phone. Hidden where the browser cannot receive them (an iPhone shows it once the app is installed). */
+export function PushButton({ t, lang, compact = false, className = "" }: { t: T; lang: string; compact?: boolean; className?: string }) {
   const [state, setState] = useState<State>("hidden");
   const [error, setError] = useState("");
 
@@ -83,15 +83,15 @@ export function PushButton({ t, lang, className = "" }: { t: T; lang: string; cl
 
   if (state === "hidden") return null;
   if (state === "blocked") {
-    return <span title={t.blocked} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-ink-500 ${className}`}>🔕</span>;
+    return <span title={t.blocked} className={`whitespace-nowrap rounded-lg ${compact ? "px-1.5 sm:px-3" : "px-3"} py-1.5 text-sm text-ink-500 ${className}`}>🔕</span>;
   }
   const on = state === "on";
   return (
     <span className="relative inline-flex">
       <button type="button" disabled={state === "busy"} aria-pressed={on} title={on ? t.turnOff : t.enable}
         onClick={on ? turnOff : turnOn}
-        className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-60 ${className}`}>
-        {on ? "🔔" : "🔕"} <span className={on ? "sr-only sm:not-sr-only" : ""}>{on ? t.enabled : t.enable}</span>
+        className={`whitespace-nowrap rounded-lg ${compact ? "px-1.5 sm:px-3" : "px-3"} py-1.5 text-sm font-semibold disabled:opacity-60 ${className}`}>
+        {on ? "🔔" : "🔕"} <span className={on || compact ? "sr-only sm:not-sr-only" : ""}>{on ? t.enabled : t.enable}</span>
       </button>
       {error && <span role="alert" className="absolute end-0 top-full z-50 mt-1 w-56 rounded-lg bg-danger-100 p-2 text-xs text-danger-700 shadow">{error}</span>}
     </span>

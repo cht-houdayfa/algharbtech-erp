@@ -61,7 +61,7 @@ async function ElementsView({ dict, locale, searchParams }: { dict: Dictionary; 
             <tbody>
               {rows.map((e) => (
                 <tr key={e.id} className="border-t border-sand-200">
-                  <td className="py-2.5 font-medium">{e.name}{e.code && <span className="ms-2 text-xs text-ink-500" dir="ltr">{e.code}</span>}</td>
+                  <td className="py-2.5 font-medium">{e.name}{e.code && <span className="ms-2 text-xs text-ink-500"><bdi dir="ltr">{e.code}</bdi></span>}</td>
                   <td className="py-2.5"><Badge tone={e.kind === "exempt" ? "success" : "neutral"}>{x.kinds[e.kind]}</Badge></td>
                   <td className="py-2.5 text-end tabular-nums">{e.kind === "exempt" ? cap(e.ir_cap, e.per_day) : "—"}</td>
                   <td className="py-2.5 text-end tabular-nums">{e.kind === "exempt" ? cap(e.cnss_cap, e.per_day) : "—"}</td>

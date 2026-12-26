@@ -59,38 +59,40 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
         </div>
         {year && <p className="mb-4 text-xs text-ink-500"><bdi>{formatDate(year.date_start, locale)}</bdi> → <bdi>{formatDate(year.date_end, locale)}</bdi></p>}
         {!year ? <p className="text-sm text-ink-500">{t.overview.noYear}</p> : s.classes.length === 0 ? <p className="text-sm text-ink-500">{t.classes.none}</p> : (
-          <table className="mb-4 w-full text-sm">
-            <thead className="text-xs text-ink-500">
-              <tr className="border-b border-sand-200">
-                <th className="py-2 text-start font-medium">{t.setup.className}</th>
-                <th className="py-2 text-start font-medium">{t.setup.level}</th>
-                <th className="py-2 text-start font-medium">{t.setup.teacher}</th>
-                <th className="py-2 text-end font-medium">{t.setup.pupils}</th>
-                {s.manager && <th className="py-2" />}
-              </tr>
-            </thead>
-            <tbody>
-              {s.classes.map((c) => {
-                const fill = classFill(c.students, c.capacity);
-                return (
-                  <tr key={c.id} className="border-b border-sand-100 align-top last:border-0">
-                    <td className="py-2.5 font-semibold"><Link href={`/${locale}/school/students?class=${c.id}`} className="hover:underline"><bdi>{c.name}</bdi></Link></td>
-                    <td className="py-2.5">{c.level_name}</td>
-                    <td className="py-2.5">{c.teacher || "—"}</td>
-                    <td className="py-2.5 text-end tabular-nums">{c.students} / {c.capacity} {fill.full && <Badge tone="warning">{t.classes.full}</Badge>}</td>
-                    {s.manager && (
-                      <td className="py-2.5 ps-4 text-end">
-                        <details className="text-start">
-                          <summary className="cursor-pointer text-end text-xs font-semibold text-brand-700">{t.setup.edit}</summary>
-                          <div className="mt-3 w-[40rem] max-w-[80vw]"><ClassForm t={t} locale={locale} yearId={c.year_id} levels={activeLevels} cls={c} teachers={s.teachers} rooms={s.rooms} /></div>
-                        </details>
-                      </td>
-                    )}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="mb-4 w-full text-sm">
+              <thead className="text-xs text-ink-500">
+                <tr className="border-b border-sand-200">
+                  <th className="py-2 text-start font-medium">{t.setup.className}</th>
+                  <th className="py-2 text-start font-medium">{t.setup.level}</th>
+                  <th className="py-2 text-start font-medium">{t.setup.teacher}</th>
+                  <th className="py-2 text-end font-medium">{t.setup.pupils}</th>
+                  {s.manager && <th className="py-2" />}
+                </tr>
+              </thead>
+              <tbody>
+                {s.classes.map((c) => {
+                  const fill = classFill(c.students, c.capacity);
+                  return (
+                    <tr key={c.id} className="border-b border-sand-100 align-top last:border-0">
+                      <td className="py-2.5 font-semibold"><Link href={`/${locale}/school/students?class=${c.id}`} className="hover:underline"><bdi>{c.name}</bdi></Link></td>
+                      <td className="py-2.5">{c.level_name}</td>
+                      <td className="py-2.5">{c.teacher || "—"}</td>
+                      <td className="py-2.5 text-end tabular-nums">{c.students} / {c.capacity} {fill.full && <Badge tone="warning">{t.classes.full}</Badge>}</td>
+                      {s.manager && (
+                        <td className="py-2.5 ps-4 text-end">
+                          <details className="text-start">
+                            <summary className="cursor-pointer text-end text-xs font-semibold text-brand-700">{t.setup.edit}</summary>
+                            <div className="mt-3 w-[40rem] max-w-[80vw]"><ClassForm t={t} locale={locale} yearId={c.year_id} levels={activeLevels} cls={c} teachers={s.teachers} rooms={s.rooms} /></div>
+                          </details>
+                        </td>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
         {s.manager && year && activeLevels.length > 0 && (
           <div className="rounded-xl bg-sand-50 p-4"><ClassForm t={t} locale={locale} yearId={year.id} levels={activeLevels} teachers={s.teachers} rooms={s.rooms} /></div>
@@ -101,41 +103,43 @@ async function Setup({ dict, locale, searchParams }: { dict: Dictionary; locale:
       <Card>
         <h2 className="mb-4 font-semibold">{t.setup.levels}</h2>
         {s.levels.length === 0 ? <p className="mb-4 text-sm text-ink-500">{t.setup.noLevels}</p> : (
-          <table className="mb-4 w-full text-sm">
-            <thead className="text-xs text-ink-500">
-              <tr className="border-b border-sand-200">
-                <th className="py-2 text-start font-medium">{t.setup.levelName}</th>
-                <th className="py-2 text-start font-medium">{t.setup.cycle}</th>
-                <th className="py-2 text-end font-medium">{t.setup.tuition}</th>
-                <th className="py-2 text-end font-medium">{t.setup.registration}</th>
-                <th className="py-2 text-end font-medium">{t.setup.reregistration}</th>
-                <th className="py-2 text-end font-medium">{t.setup.insurance}</th>
-                <th className="px-3 py-2 text-start font-medium">{t.setup.nextLevel}</th>
-                {s.manager && <th className="py-2" />}
-              </tr>
-            </thead>
-            <tbody>
-              {s.levels.map((l) => (
-                <tr key={l.id} className={`border-b border-sand-100 align-top last:border-0 ${l.active ? "" : "text-ink-500"}`}>
-                  <td className="py-2.5 font-semibold">{l.name} {!l.active && <Badge tone="neutral">{t.setup.archived}</Badge>}</td>
-                  <td className="py-2.5">{t.cycles[l.cycle]}</td>
-                  <td className="py-2.5 text-end tabular-nums">{money(l.tuition)}</td>
-                  <td className="py-2.5 text-end tabular-nums">{l.registration ? money(l.registration) : "—"}</td>
-                  <td className="py-2.5 text-end tabular-nums">{l.reregistration ? money(l.reregistration) : "—"}</td>
-                  <td className="py-2.5 text-end tabular-nums">{l.insurance ? money(l.insurance) : "—"}</td>
-                  <td className="px-3 py-2.5">{l.next_level_name || <span className="text-ink-500">{t.setup.lastLevel}</span>}</td>
-                  {s.manager && (
-                    <td className="py-2.5 ps-4 text-end">
-                      <details className="text-start">
-                        <summary className="cursor-pointer text-end text-xs font-semibold text-brand-700">{t.setup.edit}</summary>
-                        <div className="mt-3 w-[48rem] max-w-[80vw]"><LevelForm t={t} locale={locale} level={l} levels={activeLevels} /></div>
-                      </details>
-                    </td>
-                  )}
+          <div className="overflow-x-auto">
+            <table className="mb-4 w-full text-sm">
+              <thead className="text-xs text-ink-500">
+                <tr className="border-b border-sand-200">
+                  <th className="py-2 text-start font-medium">{t.setup.levelName}</th>
+                  <th className="py-2 text-start font-medium">{t.setup.cycle}</th>
+                  <th className="py-2 text-end font-medium">{t.setup.tuition}</th>
+                  <th className="py-2 text-end font-medium">{t.setup.registration}</th>
+                  <th className="py-2 text-end font-medium">{t.setup.reregistration}</th>
+                  <th className="py-2 text-end font-medium">{t.setup.insurance}</th>
+                  <th className="px-3 py-2 text-start font-medium">{t.setup.nextLevel}</th>
+                  {s.manager && <th className="py-2" />}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {s.levels.map((l) => (
+                  <tr key={l.id} className={`border-b border-sand-100 align-top last:border-0 ${l.active ? "" : "text-ink-500"}`}>
+                    <td className="py-2.5 font-semibold">{l.name} {!l.active && <Badge tone="neutral">{t.setup.archived}</Badge>}</td>
+                    <td className="py-2.5">{t.cycles[l.cycle]}</td>
+                    <td className="py-2.5 text-end tabular-nums">{money(l.tuition)}</td>
+                    <td className="py-2.5 text-end tabular-nums">{l.registration ? money(l.registration) : "—"}</td>
+                    <td className="py-2.5 text-end tabular-nums">{l.reregistration ? money(l.reregistration) : "—"}</td>
+                    <td className="py-2.5 text-end tabular-nums">{l.insurance ? money(l.insurance) : "—"}</td>
+                    <td className="px-3 py-2.5">{l.next_level_name || <span className="text-ink-500">{t.setup.lastLevel}</span>}</td>
+                    {s.manager && (
+                      <td className="py-2.5 ps-4 text-end">
+                        <details className="text-start">
+                          <summary className="cursor-pointer text-end text-xs font-semibold text-brand-700">{t.setup.edit}</summary>
+                          <div className="mt-3 w-[48rem] max-w-[80vw]"><LevelForm t={t} locale={locale} level={l} levels={activeLevels} /></div>
+                        </details>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         {s.manager && <div className="rounded-xl bg-sand-50 p-4"><LevelForm t={t} locale={locale} levels={activeLevels} /></div>}
       </Card>

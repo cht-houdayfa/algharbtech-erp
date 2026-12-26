@@ -55,7 +55,7 @@ export function DecisionsForm({ t, locale, data }: { t: T; locale: Locale; data:
                     <td className="px-2 py-2">{p.proposed ? <Badge tone={DECISION_TONE[p.proposed]}>{t.yearEnd.decisions[p.proposed]}</Badge> : <span className="text-xs text-warning-700">{t.yearEnd.noMarks}</span>}</td>
                     <td className="py-2">
                       {manager ? (
-                        <select name={`d_${p.id}`} defaultValue={v[String(p.id)] ?? p.decision ?? ""} aria-label={`${t.yearEnd.decision} ${p.name}`} className={`${inputClass} w-48 py-1.5 text-xs`}>
+                        <select name={`d_${p.id}`} defaultValue={v[String(p.id)] ?? p.decision ?? ""} aria-label={`${t.yearEnd.decision} ${p.name}`} className={`${inputClass} min-w-32 py-1.5 text-xs`}>
                           <option value="">—</option>
                           {DECISIONS.map((d) => <option key={d} value={d} disabled={d === "promoted" && !cls.next_level_name}>{t.yearEnd.decisions[d]}</option>)}
                         </select>
@@ -127,7 +127,7 @@ export function ReenrolForm({ t, locale, yearId, toYearId, lines, money, insuran
                   {l.moved ? <span className="font-semibold">{l.classes.find((c) => c.id === l.class_id)?.name ?? "—"} <Badge tone="success">{t.yearEnd.moved}</Badge></span> : l.classes.length === 0 ? (
                     <span className="text-xs text-warning-700">{t.yearEnd.noClass.replace("{level}", l.level_name || "—")}</span>
                   ) : (
-                    <select name={`c_${l.id}`} defaultValue={v[`c_${l.id}`] ?? String(l.class_id ?? l.proposed_class_id ?? "")} aria-label={`${t.yearEnd.toClass} ${l.name}`} className={`${inputClass} w-44 py-1.5 text-xs`}>
+                    <select name={`c_${l.id}`} defaultValue={v[`c_${l.id}`] ?? String(l.class_id ?? l.proposed_class_id ?? "")} aria-label={`${t.yearEnd.toClass} ${l.name}`} className={`${inputClass} min-w-32 py-1.5 text-xs`}>
                       <option value="">{t.yearEnd.notReenrolled}</option>
                       {l.classes.map((c) => <option key={c.id} value={c.id}>{c.name}{c.free !== null ? ` (${t.yearEnd.free.replace("{n}", String(c.free))})` : ""}</option>)}
                     </select>

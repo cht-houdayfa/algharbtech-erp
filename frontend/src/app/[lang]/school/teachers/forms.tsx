@@ -50,14 +50,14 @@ export function RoomForm({ t, locale, back, room }: { t: T; locale: Locale; back
   const v = state.values ?? {};
   const k = t.teachers;
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-[1fr_7rem_auto] sm:items-end">
+    <form action={action} className="flex flex-wrap items-end gap-3">
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="back" value={back} />
       {room && <input type="hidden" name="id" value={room.id} />}
-      <Field label={k.room}><input name="name" required maxLength={40} defaultValue={v.name ?? room?.name ?? ""} placeholder={k.roomPlaceholder} className={inputClass} /></Field>
-      <Field label={k.seats}><input name="capacity" inputMode="numeric" dir="ltr" maxLength={4} defaultValue={v.capacity ?? (room ? String(room.capacity) : "")} className={inputClass} /></Field>
+      <div className="min-w-32 flex-1"><Field label={k.room}><input name="name" required maxLength={40} defaultValue={v.name ?? room?.name ?? ""} placeholder={k.roomPlaceholder} className={inputClass} /></Field></div>
+      <div className="w-20"><Field label={k.seats}><input name="capacity" inputMode="numeric" dir="ltr" maxLength={4} defaultValue={v.capacity ?? (room ? String(room.capacity) : "")} className={inputClass} /></Field></div>
       <Button variant="secondary" disabled={pending}>{room ? t.setup.save : k.addRoom}</Button>
-      <div className="sm:col-span-3"><ErrorNote t={t} error={state.error} /></div>
+      <div className="w-full empty:hidden"><ErrorNote t={t} error={state.error} /></div>
     </form>
   );
 }

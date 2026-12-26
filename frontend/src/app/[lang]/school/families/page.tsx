@@ -70,29 +70,31 @@ async function List({ dict, locale, searchParams }: { dict: Dictionary; locale: 
         </form>
       </div>
       {rows.length === 0 ? <p className="py-8 text-center text-sm text-ink-500">{t.families.none}</p> : (
-        <table className="w-full text-sm">
-          <thead className="text-xs text-ink-500">
-            <tr className="border-b border-sand-200">
-              <th className="py-2 text-start font-medium">{t.families.family}</th>
-              <th className="py-2 text-start font-medium">{t.families.children}</th>
-              <th className="py-2 text-end font-medium">{t.families.balance}</th>
-              <th className="py-2 text-end font-medium">{t.families.overdue}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id} className="border-b border-sand-100 last:border-0">
-                <td className="py-2.5">
-                  <Link href={`${base}/${r.id}`} className="font-semibold text-brand-700 hover:underline">{r.name}</Link>
-                  {r.phone && <span className="block text-xs text-ink-500" dir="ltr">{r.phone}</span>}
-                </td>
-                <td className="py-2.5">{r.children.map((c) => <span key={c.id} className={`block ${c.state === "left" ? "text-ink-500 line-through" : ""}`}>{c.name}{c.class_name && <span className="text-xs text-ink-500"> · <bdi>{c.class_name}</bdi></span>}</span>)}</td>
-                <td className={`py-2.5 text-end font-semibold tabular-nums ${r.balance > 0 ? "" : "text-success-700"}`}>{money(r.balance)}</td>
-                <td className={`py-2.5 text-end tabular-nums ${r.overdue > 0 ? "text-danger-700" : "text-ink-500"}`}>{r.overdue > 0 ? money(r.overdue) : "—"}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-xs text-ink-500">
+              <tr className="border-b border-sand-200">
+                <th className="py-2 text-start font-medium">{t.families.family}</th>
+                <th className="py-2 text-start font-medium">{t.families.children}</th>
+                <th className="py-2 text-end font-medium">{t.families.balance}</th>
+                <th className="py-2 text-end font-medium">{t.families.overdue}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id} className="border-b border-sand-100 last:border-0">
+                  <td className="py-2.5">
+                    <Link href={`${base}/${r.id}`} className="font-semibold text-brand-700 hover:underline">{r.name}</Link>
+                    {r.phone && <span className="block text-xs text-ink-500" dir="ltr">{r.phone}</span>}
+                  </td>
+                  <td className="py-2.5">{r.children.map((c) => <span key={c.id} className={`block ${c.state === "left" ? "text-ink-500 line-through" : ""}`}>{c.name}{c.class_name && <span className="text-xs text-ink-500"> · <bdi>{c.class_name}</bdi></span>}</span>)}</td>
+                  <td className={`py-2.5 text-end font-semibold tabular-nums ${r.balance > 0 ? "" : "text-success-700"}`}>{money(r.balance)}</td>
+                  <td className={`py-2.5 text-end tabular-nums ${r.overdue > 0 ? "text-danger-700" : "text-ink-500"}`}>{r.overdue > 0 ? money(r.overdue) : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </Card>
     </>

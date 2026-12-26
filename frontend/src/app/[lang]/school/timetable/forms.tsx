@@ -80,7 +80,7 @@ export function SubjectTeacherForm({ t, locale, classId, back, subject, teachers
   const [state, action, pending] = useActionState<SchoolFormState, FormData>(saveAssignment, {});
   const v = state.values ?? {};
   return (
-    <form action={action} className="grid grid-cols-[minmax(0,1fr)_4.5rem_auto] items-center gap-2">
+    <form action={action} className="grid grid-cols-[minmax(8rem,1fr)_4.5rem_auto] items-center gap-2">
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="class" value={classId} />
       <input type="hidden" name="subject" value={subject.id} />
@@ -91,7 +91,7 @@ export function SubjectTeacherForm({ t, locale, classId, back, subject, teachers
       </select>
       <input name="hours" inputMode="decimal" dir="ltr" maxLength={5} aria-label={`${subject.name} · ${t.teachers.hoursWeek}`}
         defaultValue={v.hours ?? (subject.hours ? String(subject.hours) : "")} placeholder="h" className={`${inputClass} py-1.5 text-center`} />
-      <button disabled={pending} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100 disabled:opacity-50">{t.setup.save}</button>
+      <button disabled={pending} className="whitespace-nowrap rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-sand-200 hover:bg-sand-100 disabled:opacity-50">{t.setup.save}</button>
       {state.error && <div className="col-span-3"><ErrorNote t={t} error={state.error} /></div>}
     </form>
   );

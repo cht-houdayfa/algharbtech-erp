@@ -69,36 +69,38 @@ async function Detail({ dict, locale, params }: { dict: Dictionary; locale: Loca
           {open && op.can_validate ? (
             <ValidateForm t={t} locale={locale} id={op.id} kind={op.kind} lines={op.lines} />
           ) : (
-            <table className="w-full text-sm">
-              <thead className="text-ink-500">
-                <tr className="border-b border-sand-200">
-                  <th className="py-2 pe-4 text-start font-medium">{t.product}</th>
-                  <th className="py-2 pe-4 text-end font-medium">{t.expected}</th>
-                  <th className="py-2 text-end font-medium">{k.qtyDone}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {op.lines.map((l) => (
-                  <tr key={l.move_id} className="border-b border-sand-100 last:border-0">
-                    <td className="py-3 pe-4">
-                      {l.product}
-                      {l.lots.length > 0 && (
-                        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500">
-                          {l.lots.map((lot) => (
-                            <li key={lot.lot_id}>
-                              <bdi dir="ltr" className="font-semibold text-ink-700">{lot.name}</bdi> · {formatQty(lot.qty, locale)}
-                              {lot.expiry && <> · {t.lots.expiry} {formatDate(lot.expiry.slice(0, 10), locale)}</>}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </td>
-                    <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatQty(l.ordered, locale)} {l.uom}</bdi></td>
-                    <td className="py-3 text-end font-semibold tabular-nums"><bdi>{formatQty(l.done, locale)} {l.uom}</bdi></td>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-ink-500">
+                  <tr className="border-b border-sand-200">
+                    <th className="py-2 pe-4 text-start font-medium">{t.product}</th>
+                    <th className="py-2 pe-4 text-end font-medium">{t.expected}</th>
+                    <th className="py-2 text-end font-medium">{k.qtyDone}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {op.lines.map((l) => (
+                    <tr key={l.move_id} className="border-b border-sand-100 last:border-0">
+                      <td className="py-3 pe-4">
+                        {l.product}
+                        {l.lots.length > 0 && (
+                          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500">
+                            {l.lots.map((lot) => (
+                              <li key={lot.lot_id}>
+                                <bdi dir="ltr" className="font-semibold text-ink-700">{lot.name}</bdi> · {formatQty(lot.qty, locale)}
+                                {lot.expiry && <> · {t.lots.expiry} {formatDate(lot.expiry.slice(0, 10), locale)}</>}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </td>
+                      <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatQty(l.ordered, locale)} {l.uom}</bdi></td>
+                      <td className="py-3 text-end font-semibold tabular-nums"><bdi>{formatQty(l.done, locale)} {l.uom}</bdi></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
           {open && !op.can_validate && <p className="mt-3 text-sm text-ink-500">{t.noValidate}</p>}
         </Card>

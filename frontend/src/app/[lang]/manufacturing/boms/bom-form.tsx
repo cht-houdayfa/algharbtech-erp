@@ -50,12 +50,12 @@ export function BomForm({ t, invoice, locale, initial }: { t: Dictionary["mrp"];
         <h2 className="mb-3 font-semibold">{f.lines}</h2>
         <div className="flex flex-col gap-3">
           {lines.map((l) => (
-            <div key={l.id} className="grid grid-cols-[1fr_7rem_7rem_auto] items-end gap-3 border-b border-sand-100 pb-3">
-              <Field label={t.component}>
+            <div key={l.id} className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1fr_7rem_7rem_auto] items-end gap-3 border-b border-sand-100 pb-3">
+              <div className="col-span-full sm:col-span-1"><Field label={t.component}>
                 <ProductInput t={invoice} locale={locale} usage="purchase" value={l.description} linked={Boolean(l.productId)}
                   onText={(description) => update(l.id, { description, productId: undefined, cost: 0 })}
                   onPick={(p) => update(l.id, { description: p.name, productId: p.id, cost: p.price })} />
-              </Field>
+              </Field></div>
               <Field label={t.componentQty}>
                 <input inputMode="decimal" dir="ltr" value={l.qty} onChange={(e) => update(l.id, { qty: e.target.value })} className={inputClass} />
               </Field>

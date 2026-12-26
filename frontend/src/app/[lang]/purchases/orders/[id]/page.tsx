@@ -232,7 +232,7 @@ async function OrderView({ dict, locale, params }: { dict: Dictionary; locale: L
           ) : (
             <ul className="flex flex-col gap-3 text-sm">
               {order.bills.map((m) => (
-                <li key={m.id} className="flex items-center justify-between gap-3">
+                <li key={m.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <Link href={`/${locale}/purchases/${m.id}`} className="font-medium text-brand-700 hover:underline">
                     <bdi>{m.number || t.draftBill}</bdi>
                     {m.ref && <span className="ms-2 text-xs text-ink-500"><bdi>{m.ref}</bdi></span>}

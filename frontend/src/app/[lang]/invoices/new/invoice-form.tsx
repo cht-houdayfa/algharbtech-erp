@@ -44,7 +44,7 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
   const fx = currencies?.find((c) => c.code === currency);
   const regions = new Intl.DisplayNames([localeMeta[locale].intl], { type: "region" });
   const [ice, setIce] = useState(initial?.ice ?? "");
-  const [lines, setLines] = useState<Line[]>([{ id: 1, description: t.sampleLine, qty: 2, price: 4500, vat: 0.2, nature: "goods" }]);
+  const [lines, setLines] = useState<Line[]>([{ id: 1, description: "", qty: 1, price: 0, vat: 0.2, nature: "goods" }]);
   const iceInvalid = ice.length > 0 && !/^\d{15}$/.test(ice);
 
   const update = (id: number, patch: Partial<Line>) => setLines((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)));
@@ -113,20 +113,20 @@ export function InvoiceForm({ t, locale, today, due, action: submit = createInvo
           <h2 className="mb-4 font-semibold">{t.lines}</h2>
           <div className="flex flex-col gap-3">
             {lines.map((l) => (
-              <div key={l.id} className={`grid grid-cols-2 items-end gap-3 border-b border-sand-100 pb-3 ${bill ? "sm:grid-cols-[1.7fr_0.5fr_0.9fr_1fr_0.8fr_0.9fr_auto]" : "sm:grid-cols-[2fr_0.7fr_1fr_0.9fr_1fr_auto]"}`}>
-                <Field label={t.description}>
+              <div key={l.id} className={`grid grid-cols-2 items-end gap-3 border-b border-sand-100 pb-3 ${bill ? "sm:grid-cols-[0.7fr_1fr_1.1fr_0.9fr_1.1fr_auto]" : "sm:grid-cols-[2fr_0.7fr_1fr_0.9fr_1fr_auto]"}`}>
+                <div className={bill ? "col-span-full" : "col-span-full sm:col-span-1"}><Field label={t.description}>
                   <ProductInput t={t} locale={locale} usage={bill ? "purchase" : "sale"} value={l.description} linked={Boolean(l.productId)}
                     onText={(description) => update(l.id, { description, productId: undefined })}
                     onPick={(p) => update(l.id, {
                       description: p.name, productId: p.id, price: p.price, nature: p.nature,
                       ...(p.vat === null ? {} : { vat: nearestRate(p.vat) }),
                     })} />
-                </Field>
+                </Field></div>
                 <Field label={t.qty}>
                   <input type="number" min={0} className={inputClass} value={l.qty} onChange={(e) => update(l.id, { qty: Number(e.target.value) })} />
                 </Field>
                 <Field label={t.unitPrice}>
-                  <input type="number" min={0} step="0.01" className={inputClass} value={l.price} onChange={(e) => update(l.id, { price: Number(e.target.value) })} />
+                  <input type="number" min={0} step="0.01" className={inputClass} value={l.price} onFocus={(e) => e.target.select()} onChange={(e) => update(l.id, { price: Number(e.target.value) })} />
                 </Field>
                 {bill && (
                   <Field label={bill.nature}>

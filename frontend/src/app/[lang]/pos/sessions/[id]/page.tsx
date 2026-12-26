@@ -69,47 +69,53 @@ async function Data({ dict, locale, params, searchParams }: { dict: Dictionary; 
           </div>
           <Card>
             <h2 className="mb-3 font-semibold">{t.byMethod}</h2>
-            <table className="w-full text-sm">
-              <tbody>
-                {s.methods.map((m) => (
-                  <tr key={m.id} className="border-b border-sand-100 last:border-0">
-                    <td className="py-2">{m.type === "cash" ? t.cash : m.name}</td>
-                    <td className="py-2 text-ink-500">{t.payments.replace("{n}", String(m.count))}</td>
-                    <td className="py-2 text-end font-medium tabular-nums"><bdi>{money(m.amount)}</bdi></td>
-                  </tr>
-                ))}
-                {s.methods.length === 0 && <tr><td className="py-2 text-ink-500">{t.noSales}</td></tr>}
-              </tbody>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <tbody>
+                  {s.methods.map((m) => (
+                    <tr key={m.id} className="border-b border-sand-100 last:border-0">
+                      <td className="py-2">{m.type === "cash" ? t.cash : m.name}</td>
+                      <td className="py-2 text-ink-500">{t.payments.replace("{n}", String(m.count))}</td>
+                      <td className="py-2 text-end font-medium tabular-nums"><bdi>{money(m.amount)}</bdi></td>
+                    </tr>
+                  ))}
+                  {s.methods.length === 0 && <tr><td className="py-2 text-ink-500">{t.noSales}</td></tr>}
+                </tbody>
+              </table>
+            </div>
             <h2 className="mb-2 mt-6 font-semibold">{t.vatTitle}</h2>
-            <table className="w-full text-sm">
-              <thead className="text-ink-500"><tr className="border-b border-sand-200"><th className="py-2 text-start font-medium">{t.vat}</th><th className="py-2 text-end font-medium">{t.base}</th><th className="py-2 text-end font-medium">{t.vatAmount}</th></tr></thead>
-              <tbody>
-                {s.taxes.map((x) => (
-                  <tr key={x.rate} className="border-b border-sand-100 last:border-0"><td className="py-2">{formatQty(x.rate, locale)}%</td><td className="py-2 text-end tabular-nums"><bdi>{money(x.base)}</bdi></td><td className="py-2 text-end tabular-nums"><bdi>{money(x.amount)}</bdi></td></tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-ink-500"><tr className="border-b border-sand-200"><th className="py-2 text-start font-medium">{t.vat}</th><th className="py-2 text-end font-medium">{t.base}</th><th className="py-2 text-end font-medium">{t.vatAmount}</th></tr></thead>
+                <tbody>
+                  {s.taxes.map((x) => (
+                    <tr key={x.rate} className="border-b border-sand-100 last:border-0"><td className="py-2">{formatQty(x.rate, locale)}%</td><td className="py-2 text-end tabular-nums"><bdi>{money(x.base)}</bdi></td><td className="py-2 text-end tabular-nums"><bdi>{money(x.amount)}</bdi></td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </Card>
           <Card>
             <h2 className="mb-3 font-semibold">{t.salesList}</h2>
             {s.list.length === 0 ? <p className="text-sm text-ink-500">{t.noSales}</p> : (
-              <table className="w-full text-sm">
-                <tbody>
-                  {s.list.map((o) => (
-                    <tr key={o.id} className="border-b border-sand-100 last:border-0">
-                      <td className="py-2 pe-4">
-                        <Link href={`/${locale}/pos/ticket/${o.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{o.name}</bdi></Link>
-                        {o.refund && <span className="ms-2"><Badge tone="danger">{t.refundBadge}</Badge></span>}
-                        {(o.customer || o.invoice) && <span className="block text-xs text-ink-500">{[o.customer, o.invoice].filter(Boolean).join(" · ")}</span>}
-                      </td>
-                      <td className="py-2 pe-4 text-ink-500">{formatDateTime(o.date, locale)}</td>
-                      <td className="py-2 pe-4">{o.methods}</td>
-                      <td className="py-2 text-end tabular-nums"><bdi>{money(o.total)}</bdi></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <tbody>
+                    {s.list.map((o) => (
+                      <tr key={o.id} className="border-b border-sand-100 last:border-0">
+                        <td className="py-2 pe-4">
+                          <Link href={`/${locale}/pos/ticket/${o.id}`} className="font-medium text-brand-700 hover:underline"><bdi>{o.name}</bdi></Link>
+                          {o.refund && <span className="ms-2"><Badge tone="danger">{t.refundBadge}</Badge></span>}
+                          {(o.customer || o.invoice) && <span className="block text-xs text-ink-500">{[o.customer, o.invoice].filter(Boolean).join(" · ")}</span>}
+                        </td>
+                        <td className="py-2 pe-4 text-ink-500">{formatDateTime(o.date, locale)}</td>
+                        <td className="py-2 pe-4">{o.methods}</td>
+                        <td className="py-2 text-end tabular-nums"><bdi>{money(o.total)}</bdi></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </Card>
         </div>

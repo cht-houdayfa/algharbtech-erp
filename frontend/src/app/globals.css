@@ -38,6 +38,38 @@ body {
   color: var(--color-ink-900);
 }
 
+/* Layout defaults every screen gets; a utility class on the element still wins. */
+@layer base {
+  /* A grid column never grows wider than the screen: a wide table scrolls inside its card instead.
+     Buttons keep the width of their label. */
+  .grid > :not(button) {
+    min-width: 0;
+  }
+
+  /* Table cells always keep a gap on both sides, so neighbours cannot touch in either direction
+     (an inline-end padding lands on the wrong side of a dir="ltr" cell in an Arabic table). */
+  th,
+  td {
+    padding-left: 0.375rem;
+    padding-right: 0.375rem;
+  }
+  html[dir="ltr"] tr > :first-child,
+  html[dir="rtl"] tr > :last-child {
+    padding-left: 0;
+  }
+  html[dir="rtl"] tr > :first-child,
+  html[dir="ltr"] tr > :last-child {
+    padding-right: 0;
+  }
+
+  /* A phone number or a code (dir="ltr") lines up with its column, not with its own direction. */
+  td[dir="ltr"],
+  td .block[dir="ltr"] {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;

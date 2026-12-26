@@ -81,32 +81,34 @@ async function Detail({ dict, locale, params, searchParams }: { dict: Dictionary
         <div className="grid gap-6 xl:grid-cols-3">
           <Card className="xl:col-span-2">
             <h2 className="mb-3 font-semibold">{t.components}</h2>
-            <table className="w-full text-sm">
-              <thead className="text-ink-500">
-                <tr className="border-b border-sand-200">
-                  <th className="py-2 pe-4 text-start font-medium">{t.component}</th>
-                  <th className="py-2 pe-4 text-end font-medium">{t.componentQty}</th>
-                  <th className="py-2 pe-4 text-end font-medium">{t.unitCost}</th>
-                  <th className="py-2 text-end font-medium">{t.cost}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bom.lines.map((l) => (
-                  <tr key={l.id} className="border-b border-sand-100 last:border-0">
-                    <td className="py-3 pe-4">{l.product.name}{l.product.code && <span className="block text-xs text-ink-500" dir="ltr">{l.product.code}</span>}</td>
-                    <td className="py-3 pe-4 text-end tabular-nums">{formatQty(l.qty, locale)} {l.uom}</td>
-                    <td className="py-3 pe-4 text-end tabular-nums">{money(l.unit_cost)}</td>
-                    <td className="py-3 text-end tabular-nums">{money(l.cost)}</td>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-ink-500">
+                  <tr className="border-b border-sand-200">
+                    <th className="py-2 pe-4 text-start font-medium">{t.component}</th>
+                    <th className="py-2 pe-4 text-end font-medium">{t.componentQty}</th>
+                    <th className="py-2 pe-4 text-end font-medium">{t.unitCost}</th>
+                    <th className="py-2 text-end font-medium">{t.cost}</th>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="border-t border-sand-200 font-semibold">
-                  <td className="py-3" colSpan={3}>{t.totalCost}</td>
-                  <td className="py-3 text-end tabular-nums">{money(bom.total_cost)}</td>
-                </tr>
-              </tfoot>
-            </table>
+                </thead>
+                <tbody>
+                  {bom.lines.map((l) => (
+                    <tr key={l.id} className="border-b border-sand-100 last:border-0">
+                      <td className="py-3 pe-4">{l.product.name}{l.product.code && <span className="block text-xs text-ink-500" dir="ltr">{l.product.code}</span>}</td>
+                      <td className="py-3 pe-4 text-end tabular-nums">{formatQty(l.qty, locale)} {l.uom}</td>
+                      <td className="py-3 pe-4 text-end tabular-nums">{money(l.unit_cost)}</td>
+                      <td className="py-3 text-end tabular-nums">{money(l.cost)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr className="border-t border-sand-200 font-semibold">
+                    <td className="py-3" colSpan={3}>{t.totalCost}</td>
+                    <td className="py-3 text-end tabular-nums">{money(bom.total_cost)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
           </Card>
           <div className="flex flex-col gap-6">
             <Card>

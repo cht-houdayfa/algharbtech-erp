@@ -97,7 +97,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                     {r.stops.map((s, i) => (
                       <li key={s.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
                         {i > 0 && <span aria-hidden className="me-2 text-ink-300">›</span>}
-                        <bdi>{s.name}</bdi>{s.pickup && <span className="ms-1 text-ink-500" dir="ltr">{s.pickup}</span>}
+                        <bdi>{s.name}</bdi>{s.pickup && <span className="ms-1 text-ink-500"><bdi dir="ltr">{s.pickup}</bdi></span>}
                       </li>
                     ))}
                   </ol>

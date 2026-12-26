@@ -64,7 +64,7 @@ async function Sheet({ dict, locale, params, searchParams }: { dict: Dictionary;
         <Link href={`/${locale}/school/transport/${r.id}`} className="text-sm text-brand-700 hover:underline">{k.backToRoute}</Link>
         <PrintButton label={k.print} />
       </div>
-      <article className="mx-auto w-full max-w-3xl bg-white p-8 text-sm text-ink-900 shadow-sm ring-1 ring-sand-200 print:max-w-none print:p-0 print:shadow-none print:ring-0">
+      <article className="mx-auto w-full max-w-3xl bg-white p-4 text-sm sm:p-8 text-ink-900 shadow-sm ring-1 ring-sand-200 print:max-w-none print:p-0 print:shadow-none print:ring-0">
         <header className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b border-ink-900 pb-3">
           <div>
             <p className="text-xs text-ink-500"><bdi>{r.school}</bdi></p>
@@ -81,6 +81,7 @@ async function Sheet({ dict, locale, params, searchParams }: { dict: Dictionary;
           </div>
           <p className="text-xs"><bdi>{formatDate(today, locale)}</bdi> · {k.ridersN.replace("{n}", String(pupils.length))}</p>
         </header>
+        <div className="overflow-x-auto print:overflow-visible">
         <table className="w-full border-collapse text-start">
           <thead>
             <tr className="border-b border-ink-300 text-xs text-ink-500">
@@ -123,6 +124,7 @@ async function Sheet({ dict, locale, params, searchParams }: { dict: Dictionary;
             </tbody>
           ))}
         </table>
+        </div>
         <p className="mt-6 text-xs text-ink-500">{k.listFoot}</p>
       </article>
     </>

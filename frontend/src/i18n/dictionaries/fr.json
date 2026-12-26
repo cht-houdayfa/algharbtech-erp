@@ -126,7 +126,6 @@
     "save": "Enregistrer le brouillon",
     "validate": "Valider la facture",
     "exempt": "Exonéré",
-    "sampleLine": "Prestation de conseil",
     "saving": "Enregistrement…",
     "errors": {
       "customer": "Saisissez le nom du client.",
@@ -358,7 +357,6 @@
     "goods": "Biens",
     "services": "Services",
     "noVat": "Sans TVA",
-    "sampleLine": "Fournitures de bureau",
     "validate": "Valider la facture",
     "validated": "Facture fournisseur {name} validée.",
     "journal": "Payé depuis",
@@ -599,7 +597,6 @@
     "refPlaceholder": "Le numéro de devis du fournisseur, s'il y en a un",
     "hint": "Les produits choisis entrent en stock à la réception ; les lignes libres (transport, services) sont facturées comme commandées.",
     "lines": "Lignes de la commande",
-    "sampleLine": "Cartons d'emballage",
     "save": "Enregistrer la demande de prix",
     "saveConfirm": "Confirmer la commande",
     "confirm": "Confirmer la commande",

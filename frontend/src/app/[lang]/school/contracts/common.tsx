@@ -74,15 +74,17 @@ function ContractBody({ dict, locale, c, clauses, hash, signed }: ContractViewPr
         {c.class && <> · <bdi>{c.class}</bdi></>}{c.level && <> · {c.level}</>}{c.massar && <> · <span dir="ltr">{c.massar}</span></>}</p>
       <div>
         <h3 className="mb-2 font-semibold">{k.fees}</h3>
-        <table className="w-full">
-          <tbody className="divide-y divide-sand-100">
-            {c.fees.map((f) => (
-              <tr key={f.kind + f.label}><td className="py-1.5">{f.label}</td>
-                <td className="py-1.5 text-end font-semibold tabular-nums"><bdi>{formatMoney(f.amount, c.currency, locale)}</bdi></td>
-                <td className="py-1.5 ps-3 text-ink-500">{f.period}</td></tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <tbody className="divide-y divide-sand-100">
+              {c.fees.map((f) => (
+                <tr key={f.kind + f.label}><td className="py-1.5">{f.label}</td>
+                  <td className="py-1.5 text-end font-semibold tabular-nums"><bdi>{formatMoney(f.amount, c.currency, locale)}</bdi></td>
+                  <td className="py-1.5 ps-3 text-ink-500">{f.period}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {c.reductions.length > 0 && <ul className="mt-2 list-disc ps-5 text-ink-500">{c.reductions.map((r) => <li key={r}>{r}</li>)}</ul>}
         {c.insurance && <p className="mt-2"><span className="font-semibold">{k.insurance}:</span> {c.insurance}</p>}
       </div>
