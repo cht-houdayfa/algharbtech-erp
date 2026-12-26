@@ -1,0 +1,102 @@
+# Deploys the latest main as the GROCERY demo (Epicerie Zouhir) to the same server as the other demos, in its own
+# directory (~/algharb-zouhir), Compose project (algharb-zouhir), database, volumes and secrets. Same repository
+# secrets as deploy-demo.yml: DEMO_SSH_KEY and DEMO_PASSWORD.
+# Does nothing until the repository variable GROCERY_DEMO_DOMAIN holds the shop's sub-domain.
+# Variables (optional): DEMO_HOST (default 65.21.244.227), DEMO_USER (default deploy).
+# "Run workflow" with reset=true rebuilds the demo database from scratch.
+name: Deploy grocery demo
+
+on:
+  # After the schools demo rather than on push: GitHub keeps one waiting run per concurrency group, so a third
+  # workflow queued by the same push would cancel the schools demo's deploy.
+  workflow_run:
+    workflows: ["Deploy schools demo"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: "Rebuild the grocery demo database (all demo changes are lost)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: vars.GROCERY_DEMO_DOMAIN != '' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    concurrency:
+      group: demo-server  # one deploy at a time on the shared server
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
+      USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
+      # Docker network of the reverse proxy that owns ports 80/443 on the server ("" = the demo owns them).
+      EDGE_NETWORK: ${{ vars.DEMO_EDGE_NETWORK || 'vigilis_edge' }}
+      # Its Caddyfile (on the server) and container: the demo's site block is added there once.
+      EDGE_CADDYFILE: ${{ vars.DEMO_EDGE_CADDYFILE || '/home/deploy/vigilis/Caddyfile' }}
+      EDGE_CONTAINER: ${{ vars.DEMO_EDGE_CONTAINER || 'vigilis-caddy-1' }}
+      SITE: ${{ vars.GROCERY_DEMO_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the secrets
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Add the DEMO_SSH_KEY secret (see deploy/demo/README.md)."
+            exit 1
+          fi
+
+      - name: SSH key
+        env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts || { echo "::error title=SSH::Cannot reach $HOST on port 22."; exit 1; }
+
+      - name: Check the server
+        run: |
+          out=$(ssh -o BatchMode=yes "$USER_NAME@$HOST" '
+            command -v rsync >/dev/null || echo "rsync is missing: sudo apt-get install -y rsync"
+            docker info >/dev/null 2>&1 || echo "docker does not answer for this user: sudo usermod -aG docker $USER, then reconnect"
+            docker compose version >/dev/null 2>&1 || echo "docker compose v2 is missing: sudo apt-get install -y docker-compose-plugin"
+            df -Pk ~ | awk "NR==2 && \$4 < 10485760 {print \"less than 10 GB free on disk\"}"
+          ' 2>&1) || { echo "::error title=SSH login::${out//$'\n'/%0A}"; exit 1; }
+          if [ -n "$out" ]; then echo "::error title=Server not ready::${out//$'\n'/%0A}"; exit 1; fi
+          echo "Server ready."
+
+      - name: Copy the code
+        run: |
+          rsync -az --delete \
+            --exclude .git --exclude node_modules --exclude .next \
+            --exclude deploy/demo/.env --exclude deploy/demo/runtime \
+            ./ "$USER_NAME@$HOST:algharb-zouhir/"
+
+      - name: Build and start
+        env:
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          RESET: ${{ inputs.reset && '1' || '0' }}
+        run: |
+          set -o pipefail
+          if ! printf '%s' "$DEMO_PASSWORD" | ssh "$USER_NAME@$HOST" \
+              "DEMO_PASSWORD=\$(cat) RESET_DEMO=$RESET COMPOSE_PROJECT_NAME=algharb-zouhir DEMO_DOMAIN=$SITE DEMO_EDITION=grocery DEMO_BRAND='Epicerie Zouhir' EDGE_ALIAS=algharb-zouhir-caddy EDGE_NETWORK=$EDGE_NETWORK EDGE_CADDYFILE=$EDGE_CADDYFILE EDGE_CONTAINER=$EDGE_CONTAINER bash algharb-zouhir/deploy/demo/deploy.sh" 2>&1 | tee deploy.log; then
+            # The last lines become an annotation, readable on the run's summary page.
+            tail -n 40 deploy.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' > tail.txt
+            echo "::error title=Deploy failed (last lines)::$(cat tail.txt)"
+            exit 1
+          fi
+
+      - name: Check the site
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://$SITE/ar/login || true)
+            echo "HTTP $code"; [ "$code" = "200" ] && exit 0; sleep 10
+          done
+          echo "::warning::The site does not answer yet (DNS or certificate may still be pending)."

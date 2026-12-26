@@ -1,3 +1,5 @@
+import re
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_is_zero
@@ -16,6 +18,8 @@ class PosSession(models.Model):
 
     # Expected cash recorded at closing: Odoo's balance fields then also count the closing entries.
     algharb_cash_expected = fields.Float("Expected Cash at Closing", readonly=True, copy=False)
+
+    algharb_debt_payment_ids = fields.One2many("algharb.pos.debt.payment", "session_id", "Debt Payments")
 
     def _algharb_orders(self):
         return self.order_ids.filtered(lambda o: o.state in ("paid", "done", "invoiced"))
@@ -65,14 +69,25 @@ class PosSession(models.Model):
         rate = sum(t.amount for t in taxes if t.amount_type == "percent") / 100.0 if taxes else 0.0
         return price, res["total_included"], rate, taxes
 
-    def algharb_pos_catalog(self, query="", limit=24):
-        """Products the till can sell, searched by name, internal reference or barcode."""
+    def algharb_pos_categories(self):
+        """The till's product categories that hold something to sell, in their own order."""
+        self.ensure_one()
+        self._algharb_open()
+        used = self.env["product.template"].sudo().search([
+            ("sale_ok", "=", True), ("pos_categ_ids", "!=", False),
+            ("company_id", "in", (False, self.company_id.id))]).pos_categ_ids
+        return [{"id": c.id, "name": c.name} for c in used.sorted(lambda c: (c.sequence, c.name or ""))]
+
+    def algharb_pos_catalog(self, query="", limit=24, category_id=False):
+        """Products the till can sell, searched by name, internal reference or barcode, or by category."""
         self.ensure_one()
         self._algharb_open()
         query = (query or "").strip()[:100]
         domain = [("sale_ok", "=", True), ("company_id", "in", (False, self.company_id.id))]
         if query:
             domain += ["|", "|", ("name", "ilike", query), ("default_code", "ilike", query), ("barcode", "=", query)]
+        if category_id:
+            domain.append(("pos_categ_ids", "child_of", int(category_id)))
         # Technical products: the frontend's free-text line, Odoo's tips and down payments.
         hidden = [self.env["ir.model.data"]._xmlid_to_res_id(x, raise_if_not_found=False) for x in HIDDEN_PRODUCTS]
         hidden = [i for i in hidden if i]
@@ -91,6 +106,8 @@ class PosSession(models.Model):
                 "barcode": product.barcode or "", "price": self.currency_id.round(incl), "vat": rate,
                 "uom": product.uom_id.name, "qty": qty[product.id] if product.is_storable else None,
                 "tracking": product.tracking,
+                # Sold by weight (or any divisible unit): the till then takes decimals.
+                "weighed": product._algharb_weighed(),
             })
         return rows
 
@@ -145,8 +162,35 @@ class PosSession(models.Model):
             "|", "|", "|", ("name", "ilike", query), ("ma_ice", "=like", query + "%"),
             ("phone", "ilike", query), ("email", "ilike", query)]
         partners = self.env["res.partner"].search(domain, order="customer_rank desc, name", limit=min(int(limit or 8), 20))
-        return [{"id": p.id, "name": p.name, "ice": p.ma_ice or "", "city": p.city or "", "is_company": p.is_company}
-                for p in partners]
+        return [self._algharb_customer_hit(p) for p in partners]
+
+    @api.model
+    def _algharb_customer_hit(self, partner):
+        return {"id": partner.id, "name": partner.name, "ice": partner.ma_ice or "", "city": partner.city or "",
+                "phone": partner.phone or "", "is_company": partner.is_company,
+                "balance": partner._algharb_debt_balance()}
+
+    def algharb_pos_customer_create(self, name, phone=""):
+        """A new customer from the till: a name and a phone number. A phone already known is refused, so the
+        same person does not get two accounts."""
+        self.ensure_one()
+        self._algharb_open()
+        name, phone = (name or "").strip()[:128], (phone or "").strip()[:32]
+        if not name:
+            raise UserError(self.env._("Enter the customer's name."))
+        if phone:
+            digits = re.sub(r"\D", "", phone)[-9:]
+            if len(digits) < 9:
+                raise UserError(self.env._("Enter a phone number of at least 9 digits."))
+            # Numbers are typed with or without spaces and country code: compare the last nine digits.
+            for other in self.env["res.partner"].search(self._algharb_customer_domain() + [("phone", "!=", False)]):
+                if re.sub(r"\D", "", other.phone)[-9:] == digits:
+                    raise UserError(self.env._("This phone number is already %s's.", other.name))
+        partner = self.env["res.partner"].sudo().create({
+            "name": name, "phone": phone or False, "customer_rank": 1, "is_company": False,
+            "company_id": self.company_id.id, "lang": self.env.user.lang,
+            "country_id": self.company_id.country_id.id})
+        return self._algharb_customer_hit(partner.with_env(self.env))
 
     def algharb_pos_sell(self, lines, payments, partner_id=False, invoice=False):
         """Records a paid sale: Odoo's pos.order, its payments (change given back in cash) and its stock move;
@@ -196,6 +240,10 @@ class PosSession(models.Model):
                 raise UserError(self.env._("Choose a customer of the company."))
         if invoice and not partner:
             raise UserError(self.env._("Choose the customer to invoice."))
+        method_types = {m.id: m.type for m in self.config_id._algharb_methods()}
+        if not partner and any(method_types.get(int(p.get("method_id") or 0)) == "pay_later"
+                               and float(p.get("amount") or 0) > 0 for p in payments or []):
+            raise UserError(self.env._("Choose the customer who buys on credit."))
         order = self.env["pos.order"].create({
             "session_id": self.id,
             "company_id": self.company_id.id,
@@ -209,7 +257,7 @@ class PosSession(models.Model):
         total = order.amount_total
         methods = self.config_id._algharb_methods()
         currency = self.currency_id
-        given, cash_given = 0.0, 0.0
+        given, cash_given, on_credit = 0.0, 0.0, 0.0
         entries = []
         for pay in payments or []:
             method = methods.filtered(lambda m: m.id == int(pay.get("method_id") or 0))
@@ -225,11 +273,15 @@ class PosSession(models.Model):
             given += amount
             if method.type == "cash":
                 cash_given += amount
+            elif method.type == "pay_later":
+                on_credit += amount
         change = currency.round(given - total)
         if float_compare(change, 0, precision_rounding=currency.rounding) < 0:
             raise UserError(self.env._("The payments do not cover the total."))
         if float_compare(change, cash_given, precision_rounding=currency.rounding) > 0:
             raise UserError(self.env._("Only cash can give change: card payments cannot exceed the total."))
+        if on_credit and float_compare(change, 0, precision_rounding=currency.rounding) > 0:
+            raise UserError(self.env._("The amount on credit is more than what is left to pay."))
         for method, amount in entries:
             order.add_payment({"pos_order_id": order.id, "amount": amount, "payment_method_id": method.id,
                                "payment_date": fields.Datetime.now()})
@@ -277,7 +329,9 @@ class PosSession(models.Model):
                 "reason": (line.payment_ref or "").removeprefix(f"{self.name}-").split("-", 1)[-1],
                 "user": line.create_uid.name,
             # Before closing, the cash journal's statement lines are the cash moves only.
-            } for line in self.sudo().statement_line_ids.sorted("create_date") if self.state != "closed"],
+            } for line in (self.sudo().statement_line_ids - self.sudo().algharb_debt_payment_ids.statement_line_id
+                           ).sorted("create_date") if self.state != "closed"],
+            "debt_payments": [p._algharb_row() for p in self.algharb_debt_payment_ids],
             "list": [{
                 "id": o.id, "name": o.pos_reference or o.name, "date": _dt(o.date_order), "total": o.amount_total,
                 "refund": bool(o.refunded_order_id), "customer": o.partner_id.name or "", "invoice": o.account_move.name or "",
@@ -325,6 +379,8 @@ class PosSession(models.Model):
             result = self.close_session_from_ui()
         if not result.get("successful"):
             raise UserError(result.get("message") or self.env._("Odoo could not close the session."))
+        # The session's sales on credit are in accounting now: settle them with what was already paid.
+        (self.order_ids.partner_id | self.algharb_debt_payment_ids.partner_id)._algharb_match_debts()
         return self.algharb_pos_session_detail()
 
     @api.model

@@ -11,7 +11,7 @@ import { OdooError, odooConfigured } from "@/lib/odoo";
 import { posOverview } from "@/lib/pos";
 import { requireSession } from "@/lib/session";
 import { warehouseOptions } from "@/lib/warehouses";
-import { CreateForm, OpenForm } from "./register-forms";
+import { CreateForm, CreditToggle, OpenForm } from "./register-forms";
 import { stateTone } from "./state-tone";
 
 export default async function PosPage() {
@@ -55,7 +55,7 @@ async function Data({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                 <div className="mb-3 flex items-start justify-between gap-2">
                   <div>
                     <h2 className="text-lg font-semibold">{r.name}</h2>
-                    <p className="text-xs text-ink-500">{r.warehouse} · {r.methods.map((m) => m.name).join(" · ")}</p>
+                    <p className="text-xs text-ink-500">{r.warehouse} · {r.methods.map((m) => (m.type === "cash" ? t.cash : m.type === "pay_later" ? t.credit.method : m.name)).join(" · ")}</p>
                   </div>
                   <Badge tone={s ? stateTone[s.state] : "neutral"}>{s ? t.states[s.state] : t.states.closed}</Badge>
                 </div>
@@ -73,7 +73,10 @@ async function Data({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                 ) : s && s.state === "closing_control" ? (
                   <Link href={`/${locale}/pos/sessions/${s.id}`} className="text-sm font-semibold text-brand-700 hover:underline">{t.closeLink}</Link>
                 ) : (
-                  <OpenForm t={t} locale={locale} register={r.id} />
+                  <>
+                    <OpenForm t={t} locale={locale} register={r.id} />
+                    {data.can_manage && <CreditToggle t={t} locale={locale} register={r.id} enabled={r.credit} />}
+                  </>
                 )}
               </Card>
             );

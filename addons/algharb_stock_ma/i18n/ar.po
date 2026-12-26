@@ -337,3 +337,9 @@ msgstr "تنبيهات المخزون خاصة بمستخدمي المخزون."
 #~ msgid "Products tracked by lot or serial number are validated in Odoo."
 #~ msgstr ""
 #~ "المنتجات المتتبَّعة بالحصة أو الرقم التسلسلي تتم المصادقة عليها في Odoo."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "Prices cannot be negative."
+msgstr "لا يمكن أن تكون الأسعار سالبة."

@@ -125,7 +125,7 @@ async function StockView({ dict, locale, searchParams }: { dict: Dictionary; loc
                       <Link href={`${base}/${r.id}`} className="font-medium text-brand-700 hover:underline">{r.name}</Link>
                       {r.code && <span className="block text-xs text-ink-500"><bdi>{r.code}</bdi></span>}
                     </td>
-                    <td className="py-3 pe-4 text-end font-semibold tabular-nums">{formatQty(r.qty, locale)}</td>
+                    <td className="py-3 pe-4 text-end font-semibold tabular-nums">{formatQty(r.qty, locale)}{r.weighed ? ` ${r.uom}` : ""}</td>
                     <td className="py-3 pe-4 text-end tabular-nums text-ink-500">{formatQty(r.forecast, locale)}</td>
                     <td className="py-3 pe-4 text-end tabular-nums text-ink-500">{r.min_qty ? formatQty(r.min_qty, locale) : "—"}</td>
                     <td className="py-3 pe-4 text-end tabular-nums"><bdi>{formatMAD(r.cost, locale)}</bdi></td>

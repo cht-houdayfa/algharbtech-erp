@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Shell } from "@/components/shell";
 import { Card } from "@/components/ui";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { isGroceryEdition } from "@/lib/edition";
 import { IMPORT_TABS, isImportTab, type ImportTab, type TemplateKind } from "@/lib/import-template";
 import { ImportFlow } from "./import-flow";
 import { OpeningFlow } from "./opening-flow";
@@ -31,7 +32,7 @@ async function ImportView({ searchParams }: { searchParams: Search }) {
   return (
     <div className="flex flex-col gap-6">
       <nav aria-label={t.title} className="flex w-fit flex-wrap gap-1 rounded-xl bg-sand-100 p-1 text-sm">
-        {IMPORT_TABS.map((k) => (
+        {(isGroceryEdition() ? IMPORT_TABS.filter((k) => k === "products" || k === "contacts") : IMPORT_TABS).map((k) => (
           <Link key={k} href={`/${locale}/import?kind=${k}`} aria-current={k === kind ? "page" : undefined}
             className={`rounded-lg px-4 py-1.5 ${k === kind ? "bg-white font-semibold shadow-sm" : "text-ink-500 hover:text-ink-900"}`}>
             {t.tabs[k]}

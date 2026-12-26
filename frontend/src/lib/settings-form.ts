@@ -8,7 +8,7 @@ export const ID_FIELDS = ["ma_ice", "ma_if", "ma_rc", "ma_tp", "ma_cnss"] as con
 export const SELECT_FIELDS = ["ma_vat_regime", "ma_vat_periodicity"] as const;
 export type CompanyField = (typeof TEXT_FIELDS)[number] | (typeof ID_FIELDS)[number] | (typeof SELECT_FIELDS)[number] | "ma_capital";
 
-export const ROLE_KEYS = ["admin", "accountant", "sales", "purchase", "stock", "hr", "school_director", "school_secretary"] as const;
+export const ROLE_KEYS = ["admin", "accountant", "sales", "purchase", "cashier", "stock", "hr", "school_director", "school_secretary"] as const;
 export type Role = (typeof ROLE_KEYS)[number];
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

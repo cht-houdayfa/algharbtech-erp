@@ -62,6 +62,7 @@ class PosOrder(models.Model):
                 "name": line.full_product_name or line.product_id.name, "qty": line.qty, "discount": line.discount,
                 "unit": self.currency_id.round(abs(line.price_subtotal_incl / line.qty)) if line.qty else 0.0,
                 "total": -line.price_subtotal_incl if self.is_refund else line.price_subtotal_incl, "uom": line.product_uom_id.name,
+                "weighed": line.product_id._algharb_weighed(),
             } for line in self.lines],
             "taxes": self._algharb_tax_rows(),
             "untaxed": self.currency_id.round(self.amount_total - self.amount_tax),
@@ -69,8 +70,12 @@ class PosOrder(models.Model):
             "total": self.amount_total,
             "payments": [{"method": p.payment_method_id.name, "type": p.payment_method_id.type, "amount": p.amount}
                          for p in self.payment_ids if not p.is_change],
-            "methods": [{"id": m.id, "name": m.name, "type": m.type} for m in self.config_id._algharb_methods()],
+            "methods": [{"id": m.id, "name": m.name, "type": m.type} for m in self.config_id._algharb_methods()
+                        if m.type != "pay_later" or self.partner_id],
             "change": self.amount_return,
+            # What the customer owes now, on a sale that touched their account.
+            "balance": self.partner_id._algharb_debt_balance()
+            if self.payment_ids.filtered(lambda p: p.payment_method_id.type == "pay_later") else False,
             "currency": self.currency_id.name,
         }
 
@@ -95,6 +100,8 @@ class PosOrder(models.Model):
         method = self.config_id._algharb_methods().filtered(lambda m: m.id == int(method_id or 0))
         if not method:
             raise UserError(self.env._("Choose a payment method of this till."))
+        if method.type == "pay_later" and not self.partner_id:
+            raise UserError(self.env._("Only a sale to a known customer can be refunded on their account."))
         wanted = {}
         for key, value in (quantities or {}).items():
             try:

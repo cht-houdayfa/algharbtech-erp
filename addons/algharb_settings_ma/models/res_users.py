@@ -14,10 +14,12 @@ LANGS = {"ar": "ar_001", "fr": "fr_FR", "en": "en_US"}
 ROLES = {
     "admin": ["base.group_system", "base.group_partner_manager", "account.group_account_manager",
               "account.group_account_user", "sales_team.group_sale_manager", "purchase.group_purchase_manager",
-              "stock.group_stock_manager", "hr.group_hr_manager", "product.group_product_manager"],
+              "stock.group_stock_manager", "hr.group_hr_manager", "product.group_product_manager",
+              "point_of_sale.group_pos_manager"],
     "accountant": ["account.group_account_manager", "account.group_account_user", "base.group_partner_manager"],
     "sales": ["sales_team.group_sale_salesman_all_leads", "account.group_account_invoice", "base.group_partner_manager"],
     "purchase": ["purchase.group_purchase_user", "account.group_account_invoice", "base.group_partner_manager"],
+    "cashier": ["point_of_sale.group_pos_user"],
     "stock": ["stock.group_stock_user"],
     "hr": ["hr.group_hr_manager"],
     # Private schools (algharb_school_ma). Teachers, bus crews and parents are not roles: each account is tied to

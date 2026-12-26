@@ -9,11 +9,11 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate as formatDay, formatMAD, formatQty } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { requireSession } from "@/lib/session";
-import { getStockProduct } from "@/lib/stock";
+import { getStockProduct, listShelves } from "@/lib/stock";
 import { CreatedBanner } from "../../created-banner";
 import { StockBadge } from "../stock-badge";
 import { LotBadge } from "../lot-badge";
-import { AdjustForm, LotCountForm, MinimumForm } from "./stock-actions";
+import { AdjustForm, DetailsForm, LotCountForm, MinimumForm } from "./stock-actions";
 
 type Params = Promise<{ id: string }>;
 
@@ -26,6 +26,7 @@ export default async function StockProductPage({ params }: { params: Params }) {
         <CreatedBanner template={dict.stock.created} />
         <CreatedBanner template={dict.stock.adjusted} param="adjusted" />
         <CreatedBanner template={dict.stock.adjusted} param="minimum" />
+        <CreatedBanner template={dict.stock.detailsSaved} param="saved" />
       </Suspense>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
         <ProductView dict={dict} locale={locale} params={params} />
@@ -49,6 +50,7 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
   }
   if (!p) return <Card><p className="py-6 text-center text-sm text-ink-500">{t.notFound}</p></Card>;
 
+  const shelves = await listShelves(locale, session?.key ?? null);
   const qty = (n: number) => <bdi>{formatQty(n, locale)}</bdi>;
   const facts: [string, React.ReactNode][] = [
     [t.columns.qty, <span key="q" className="text-lg font-bold">{qty(p.qty)} {p.uom}</span>],
@@ -59,7 +61,7 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
     [t.columns.price, <bdi key="p">{formatMAD(p.price, locale)}{p.taxes.length ? ` · ${p.taxes.map((x) => `${x}%`).join(", ")}` : ""}</bdi>],
     [t.code, p.code ? <bdi key="code" dir="ltr">{p.code}</bdi> : "—"],
     [t.barcode, p.barcode ? <bdi key="bc" dir="ltr">{p.barcode}</bdi> : "—"],
-    [t.facts.category, p.category || "—"],
+    [t.facts.category, p.shelf || p.category || "—"],
     [t.lots.trackingLabel, t.lots.tracking[p.tracking]],
     ...(p.use_expiry ? [[t.lots.shelfLife, t.lots.days.replace("{days}", String(p.expiry_days))] as [string, React.ReactNode]] : []),
   ];
@@ -182,6 +184,10 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
           ) : (
             <LotCountForm {...common} useExpiry={p.use_expiry} serial={p.tracking === "serial"} />
           )}
+        </Card>
+        <Card>
+          <h2 className="mb-4 font-semibold">{t.detailsTitle}</h2>
+          <DetailsForm t={t} locale={locale} product={p} shelves={shelves} />
         </Card>
         <Card>
           <h2 className="mb-4 font-semibold">{t.minTitle}</h2>

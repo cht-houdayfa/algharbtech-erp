@@ -330,3 +330,9 @@ msgstr ""
 #: code:addons/algharb_stock_ma/models/stock_picking.py:0
 msgid "You cannot return more than was received or delivered."
 msgstr ""
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "Prices cannot be negative."
+msgstr ""

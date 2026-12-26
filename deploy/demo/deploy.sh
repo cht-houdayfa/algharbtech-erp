@@ -5,7 +5,8 @@
 # in Arabic and French, and the demo data (seed/demo.py). Later runs: update the modules.
 # Reset the demo data: RESET_DEMO=1 (drops the database and rebuilds it).
 # A second copy on the same server (e.g. the schools-only demo) runs from its own directory with
-# COMPOSE_PROJECT_NAME, DEMO_DOMAIN, DEMO_EDITION=school and EDGE_ALIAS set by its workflow.
+# COMPOSE_PROJECT_NAME, DEMO_DOMAIN, DEMO_EDITION (school or grocery) and EDGE_ALIAS set by its workflow.
+# DEMO_BRAND: the name of the shop a grocery copy is made for (its company, and on the sign-in page).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -25,6 +26,7 @@ set -a; source .env; set +a
 DB="${DEMO_DB:-demo}"
 export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-algharb-demo}"
 export DEMO_EDITION="${DEMO_EDITION:-}"
+export DEMO_BRAND="${DEMO_BRAND:-}"
 EDGE_ALIAS="${EDGE_ALIAS:-algharb-demo-caddy}"
 export EDGE_ALIAS
 
@@ -66,7 +68,12 @@ MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_vat_ma,algha
 if [[ "${DEMO_EDITION}" == "school" ]]; then
   # Schools only: the school modules and what they need (invoices, collection, settings, login).
   MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_collection_ma,algharb_settings_ma,algharb_school_ma,algharb_school_portal_ma,algharb_school_hr_ma"
+elif [[ "${DEMO_EDITION}" == "grocery" ]]; then
+  # A grocery only: till with customer credit, stock, purchases, invoices, import, settings, login.
+  MODULES="algharb_frontend_auth,algharb_push,algharb_l10n_ma,algharb_purchase_ma,algharb_import_ma,algharb_settings_ma,algharb_pos_ma"
 fi
+SEED_FILE=seed/demo.py
+if [[ "${DEMO_EDITION}" == "grocery" ]]; then SEED_FILE=seed/grocery.py; fi
 
 docker compose build
 docker compose up -d --wait db
@@ -124,8 +131,8 @@ fi
 if ! seeded; then
   check_password
   echo "Loading demo data..."
-  RUN_ENV=(-e DEMO_PASSWORD -e DEMO_DOMAIN -e DEMO_EDITION)
-  odoo_shell -d "${DB}" < seed/demo.py
+  RUN_ENV=(-e DEMO_PASSWORD -e DEMO_DOMAIN -e DEMO_EDITION -e DEMO_BRAND)
+  odoo_shell -d "${DB}" < "${SEED_FILE}"
   seeded || { echo "The demo data did not finish loading (see the [demo] lines above)." >&2; exit 1; }
 fi
 

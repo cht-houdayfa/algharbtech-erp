@@ -91,14 +91,14 @@ export async function closeSession(_prev: PosFormState, form: FormData): Promise
   redirect(`/${lang}/pos/sessions/${id}?closed=1`);
 }
 
-export type CatalogItem = { id: number; name: string; code: string; barcode: string; price: number; vat: number; uom: string; qty: number | null; tracking: string };
+export type CatalogItem = { id: number; name: string; code: string; barcode: string; price: number; vat: number; uom: string; qty: number | null; tracking: string; weighed: boolean };
 
-export async function searchCatalog(lang: string, session: number, query: string): Promise<CatalogItem[]> {
+export async function searchCatalog(lang: string, session: number, query: string, category: number | null = null): Promise<CatalogItem[]> {
   if (!isLocale(lang) || !Number.isInteger(session) || session <= 0) return [];
   const key = await keyFor(lang);
   if (!key) return [];
   try {
-    return await odoo<CatalogItem[]>(key, "pos.session", "algharb_pos_catalog", { ids: [session], query: String(query ?? "").slice(0, 100), limit: 24 }, lang);
+    return await odoo<CatalogItem[]>(key, "pos.session", "algharb_pos_catalog", { ids: [session], query: String(query ?? "").slice(0, 100), limit: category ? 60 : 24, category_id: category ?? false }, lang);
   } catch {
     return [];
   }
@@ -150,7 +150,7 @@ export async function refund(_prev: PosFormState, form: FormData): Promise<PosFo
   redirect(`/${lang}/pos/ticket/${back}?refunded=1`);
 }
 
-export type CustomerHit = { id: number; name: string; ice: string; city: string; is_company: boolean };
+export type CustomerHit = { id: number; name: string; ice: string; city: string; phone: string; is_company: boolean; balance: number };
 
 export async function searchCustomers(lang: string, session: number, query: string): Promise<CustomerHit[]> {
   if (!isLocale(lang) || !Number.isInteger(session) || session <= 0 || String(query ?? "").trim().length < 2) return [];
@@ -161,4 +161,33 @@ export async function searchCustomers(lang: string, session: number, query: stri
   } catch {
     return [];
   }
+}
+
+/** A new customer from the till; the message when Odoo refuses (name missing, phone already known). */
+export async function createCustomer(lang: string, session: number, name: string, phone: string): Promise<{ customer?: CustomerHit; error?: string }> {
+  if (!isLocale(lang) || !Number.isInteger(session) || session <= 0) return { error: "Invalid request." };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    return { customer: await odoo<CustomerHit>(key, "pos.session", "algharb_pos_customer_create",
+      { ids: [session], name: String(name ?? "").slice(0, 128), phone: String(phone ?? "").slice(0, 32) }, lang) };
+  } catch (e) {
+    return { error: message(e) };
+  }
+}
+
+/** Turns selling on credit on or off for a till. */
+export async function setCredit(_prev: PosFormState, form: FormData): Promise<PosFormState> {
+  const lang = String(form.get("lang") ?? "");
+  if (!isLocale(lang)) return { error: "Invalid language." };
+  const id = parseWarehouseId(form.get("register"));
+  if (!id) return { error: "register" };
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo" };
+  try {
+    await odoo(key, "pos.config", "algharb_pos_set_credit", { ids: [id], enabled: form.get("enabled") === "1" }, lang);
+  } catch (e) {
+    return { error: message(e) };
+  }
+  redirect(`/${lang}/pos`);
 }

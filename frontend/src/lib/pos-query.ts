@@ -1,9 +1,11 @@
 // Pure helpers for the till (tested without Odoo).
 
-export type CartLine = { productId: number; name: string; price: number; qty: number; discount: number };
-export type Payment = { methodId: number; type: "cash" | "bank"; amount: number };
+export type CartLine = { productId: number; name: string; price: number; qty: number; discount: number; uom?: string; weighed?: boolean };
+export type Payment = { methodId: number; type: "cash" | "bank" | "pay_later"; amount: number };
 
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+
+const round3 = (n: number) => Math.round((n + Number.EPSILON) * 1000) / 1000;
 
 /** A cart line's total, VAT included, after its discount. */
 export function lineTotal(l: CartLine): number {
@@ -20,14 +22,26 @@ export function settle(total: number, payments: Payment[]): { paid: number; due:
   const cash = round2(payments.filter((p) => p.type === "cash").reduce((s, p) => s + (p.amount > 0 ? p.amount : 0), 0));
   const due = round2(Math.max(total - paid, 0));
   const change = round2(Math.max(paid - total, 0));
-  return { paid, due, change, ok: total > 0 && due === 0 && change <= cash };
+  // Goods on credit are never turned into cash: no change when part of the sale goes on the account.
+  const credit = payments.some((p) => p.type === "pay_later" && p.amount > 0);
+  return { paid, due, change, ok: total > 0 && due === 0 && change <= cash && !(credit && change > 0) };
 }
 
 /** Adds a product to the cart, or one more of it. */
-export function addToCart(lines: CartLine[], p: { id: number; name: string; price: number }): CartLine[] {
+export function addToCart(lines: CartLine[], p: { id: number; name: string; price: number; uom?: string; weighed?: boolean }): CartLine[] {
   const i = lines.findIndex((l) => l.productId === p.id);
-  if (i < 0) return [...lines, { productId: p.id, name: p.name, price: p.price, qty: 1, discount: 0 }];
-  return lines.map((l, j) => (j === i ? { ...l, qty: l.qty + 1 } : l));
+  if (i < 0) return [...lines, { productId: p.id, name: p.name, price: p.price, qty: 1, discount: 0, uom: p.uom, weighed: p.weighed }];
+  return lines.map((l, j) => (j === i ? { ...l, qty: round3(l.qty + 1) } : l));
+}
+
+/** One step more or less on a cart line: a unit, or a quarter of a kilo for what is weighed. Nothing left = 0. */
+export function stepQty(l: Pick<CartLine, "qty" | "weighed">, direction: 1 | -1): number {
+  return Math.max(round3(l.qty + direction * (l.weighed ? 0.25 : 1)), 0);
+}
+
+/** The product a scanner or the Enter key means: the exact barcode, else the only one found. */
+export function pickScanned<T extends { barcode: string }>(items: T[], query: string): T | undefined {
+  return items.find((p) => p.barcode !== "" && p.barcode === query) ?? (items.length === 1 ? items[0] : undefined);
 }
 
 /** The sale as the server action sends it to Odoo, read back from the form's JSON fields. */

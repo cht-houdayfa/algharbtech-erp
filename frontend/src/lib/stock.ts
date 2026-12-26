@@ -7,7 +7,7 @@ import type { LotFilter, LotStatus, StockFilter, StockStatus, Tracking } from ".
 // Inventory screens, served by the algharb_stock_ma addon (Odoo's own stock underneath).
 
 export type StockRow = {
-  id: number; name: string; code: string; barcode: string; uom: string; category: string;
+  id: number; name: string; code: string; barcode: string; uom: string; weighed?: boolean; category: string; shelf?: string;
   qty: number; forecast: number; min_qty: number; price: number; cost: number; value: number; status: StockStatus;
   tracking: Tracking; use_expiry: boolean; expiry_days: number; alert_days: number;
 };
@@ -59,6 +59,16 @@ export async function listLots(locale: Locale, key: string | null, filter: LotFi
     lot_filter: filter, query: query.slice(0, 100), offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE,
   }, locale);
   return { source: "odoo", ...data };
+}
+
+/** The till's categories, to suggest in the product form; none without the till. */
+export async function listShelves(locale: Locale, key: string | null): Promise<string[]> {
+  if (!odooConfigured() || !key) return [];
+  try {
+    return await odoo<string[]>(key, MODEL, "algharb_shelves", {}, locale);
+  } catch {
+    return []; // no till installed: the field is simply without suggestions
+  }
 }
 
 // ------------------------------------------------------------------ demo data

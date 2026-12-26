@@ -7,12 +7,13 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { VAT_RATES } from "@/lib/format";
 import { createProduct, type ProductFormState } from "./actions";
 
-export function ProductForm({ t, locale }: { t: Dictionary["stock"]; locale: Locale }) {
+export function ProductForm({ t, locale, shelves, defaultVat }: { t: Dictionary["stock"]; locale: Locale; shelves: string[]; defaultVat: number }) {
   const [state, action, pending] = useActionState<ProductFormState, FormData>(createProduct, {});
   const known = t.errors as Record<string, string>;
   const error = state.error ? (known[state.error] ?? `${t.errors.generic} ${state.error}`) : null;
   const number = { type: "number", min: 0, step: "any", dir: "ltr" as const, className: inputClass };
   const [tracking, setTracking] = useState<"none" | "lot" | "serial">("none");
+  const [vat, setVat] = useState(defaultVat);
   const [useExpiry, setUseExpiry] = useState(false);
   return (
     <form action={action} className="grid gap-6 xl:grid-cols-3">
@@ -24,12 +25,22 @@ export function ProductForm({ t, locale }: { t: Dictionary["stock"]; locale: Loc
           </div>
           <Field label={t.code}><input name="code" maxLength={64} dir="ltr" className={inputClass} /></Field>
           <Field label={t.barcode}><input name="barcode" maxLength={64} dir="ltr" inputMode="numeric" className={inputClass} /></Field>
-          <Field label={t.price}><input name="price" {...number} defaultValue={0} /></Field>
+          <Field label={vat ? t.price : t.columns.price}><input name="price" {...number} defaultValue={0} /></Field>
           <Field label={t.cost}><input name="cost" {...number} defaultValue={0} /></Field>
           <Field label={t.vat}>
-            <select name="vat" defaultValue={0.2} className={inputClass}>
+            <select name="vat" value={vat} onChange={(e) => setVat(Number(e.target.value))} className={inputClass}>
               {VAT_RATES.map((r) => <option key={r} value={r}>{r === 0 ? t.exempt : `${r * 100}%`}</option>)}
             </select>
+          </Field>
+          <Field label={t.unit}>
+            <select name="uom" className={inputClass}>
+              <option value="unit">{t.units.unit}</option>
+              <option value="kg">{t.units.kg}</option>
+            </select>
+          </Field>
+          <Field label={t.shelf} help={t.shelfHelp}>
+            <input name="shelf" list="shelves" maxLength={64} className={inputClass} />
+            <datalist id="shelves">{shelves.map((s) => <option key={s} value={s} />)}</datalist>
           </Field>
         </div>
         <fieldset className="mt-6 grid gap-4 border-t border-sand-200 pt-5 sm:grid-cols-2">

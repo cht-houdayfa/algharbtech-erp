@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { createRegister, openRegister, type PosFormState } from "./actions";
+import { createRegister, openRegister, setCredit, type PosFormState } from "./actions";
 
 function ErrorLine({ t, error }: { t: Dictionary["pos"]; error?: string }) {
   if (!error) return null;
@@ -43,6 +43,23 @@ export function CreateForm({ t, locale, warehouses }: { t: Dictionary["pos"]; lo
       )}
       <ErrorLine t={t} error={state.error} />
       <Button variant="secondary" disabled={pending}>{pending ? t.working : t.create}</Button>
+    </form>
+  );
+}
+
+/** Turns selling on credit on or off; only while the till is closed (Odoo's own rule). */
+export function CreditToggle({ t, locale, register, enabled }: { t: Dictionary["pos"]; locale: Locale; register: number; enabled: boolean }) {
+  const [state, action, pending] = useActionState<PosFormState, FormData>(setCredit, {});
+  return (
+    <form action={action} className="mt-3 flex flex-col gap-2 border-t border-sand-100 pt-3 text-sm">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="register" value={register} />
+      <input type="hidden" name="enabled" value={enabled ? "" : "1"} />
+      <div className="flex items-center justify-between gap-2">
+        <span>{enabled ? t.credit.on : t.credit.off}</span>
+        <button disabled={pending} className="font-semibold text-brand-700 hover:underline disabled:opacity-50">{enabled ? t.credit.turnOff : t.credit.turnOn}</button>
+      </div>
+      <ErrorLine t={t} error={state.error} />
     </form>
   );
 }

@@ -32,12 +32,15 @@ async function Data({ dict, locale, params }: { dict: Dictionary; locale: Locale
   if (!Number.isInteger(id) || id <= 0) notFound();
   if (!odooConfigured()) return <Card><p className="text-sm text-ink-500">{t.needOdoo}</p></Card>;
   const session = await requireSession(locale);
-  let detail, catalog;
+  let detail, catalog, categories;
   try {
     detail = await sessionDetail(locale, session.key, id);
-    catalog = detail.state === "open"
-      ? await odoo<CatalogItem[]>(session.key, "pos.session", "algharb_pos_catalog", { ids: [id], query: "", limit: 24 }, locale)
-      : [];
+    [catalog, categories] = detail.state === "open"
+      ? await Promise.all([
+        odoo<CatalogItem[]>(session.key, "pos.session", "algharb_pos_catalog", { ids: [id], query: "", limit: 24 }, locale),
+        odoo<{ id: number; name: string }[]>(session.key, "pos.session", "algharb_pos_categories", { ids: [id] }, locale),
+      ])
+      : [[], []];
   } catch (e) {
     if (e instanceof OdooError && e.status === 401) redirect(`/${locale}/login`);
     if (e instanceof OdooError && (e.status === 403 || e.status === 404)) notFound();
@@ -53,7 +56,7 @@ async function Data({ dict, locale, params }: { dict: Dictionary; locale: Locale
         </div>
         <Link href={`/${locale}/pos/sessions/${id}`} className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.closeLink}</Link>
       </div>
-      <Till t={t} locale={locale} session={id} methods={detail.register_methods} initial={catalog} currency={detail.currency} />
+      <Till t={t} locale={locale} session={id} methods={detail.register_methods} initial={catalog} categories={categories} currency={detail.currency} />
     </>
   );
 }

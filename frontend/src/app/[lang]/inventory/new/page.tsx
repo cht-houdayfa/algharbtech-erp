@@ -4,7 +4,9 @@ import { Shell } from "@/components/shell";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { odooConfigured } from "@/lib/odoo";
+import { isGroceryEdition } from "@/lib/edition";
 import { requireSession } from "@/lib/session";
+import { listShelves } from "@/lib/stock";
 import { ProductForm } from "./product-form";
 
 export default async function NewProductPage() {
@@ -21,6 +23,7 @@ export default async function NewProductPage() {
 
 async function SignedInForm({ t, locale }: { t: Dictionary["stock"]; locale: Locale }) {
   await connection();
-  if (odooConfigured()) await requireSession(locale);
-  return <ProductForm t={t} locale={locale} />;
+  const session = odooConfigured() ? await requireSession(locale) : null;
+  // A grocer below the VAT threshold sells without VAT: exempt unless they choose a rate.
+  return <ProductForm t={t} locale={locale} shelves={await listShelves(locale, session?.key ?? null)} defaultVat={isGroceryEdition() ? 0 : 0.2} />;
 }
