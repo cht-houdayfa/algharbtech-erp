@@ -65,6 +65,15 @@ class TestYearEndHelpers(unittest.TestCase):
         self.assertEqual(proposed_decision(15, 10, False), "graduated")
         self.assertEqual(proposed_decision(11, 12, False), "repeat")
         self.assertIsNone(proposed_decision(None, 10, True))
+        self.assertIsNone(proposed_decision(15, 10, None))  # next level not set: no departure proposed
+        self.assertEqual(proposed_decision(8, 10, None), "repeat")
+
+    def test_decision_fits(self):
+        from ..lib.school import decision_fits
+        for has_next, promoted, graduated in ((True, True, False), (False, False, True), (None, False, False)):
+            self.assertEqual(decision_fits("promoted", has_next), promoted)
+            self.assertEqual(decision_fits("graduated", has_next), graduated)
+            self.assertTrue(decision_fits("repeat", has_next) and decision_fits("left", has_next))
 
     def test_pick_class(self):
         from ..lib.school import class_suffix, pick_class

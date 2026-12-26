@@ -43,6 +43,7 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
   const year = data.year;
   if (!year) return <Card><p className="text-sm text-ink-500">{t.yearEnd.noYear}</p></Card>;
   const closed = year.state === "closed";
+  const unset = data.unset_levels ?? [];
   const plan = closed ? (await guarded(locale, t.noAccess, () => getReenrolment(locale, key, year.id, num(sp.to)))) : null;
   const reenrol = plan && "data" in plan ? plan.data : null;
   const money = (n: number) => formatMoney(n, data.currency, locale);
@@ -75,6 +76,15 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
           </Card>
         ))}
       </div>
+
+      {!closed && unset.length > 0 && (
+        <div className="rounded-xl bg-warning-100 px-4 py-3 text-sm text-warning-700">
+          <p className="font-semibold">{t.yearEnd.unsetTitle.replace("{levels}", unset.join(locale === "ar" ? "، " : ", "))}</p>
+          <p>{t.yearEnd.unsetHelp} {data.manager
+            ? <Link href={`/${locale}/school/classes?order=1#levels`} className="font-semibold underline">{t.yearEnd.unsetLink}</Link>
+            : t.yearEnd.unsetAsk}</p>
+        </div>
+      )}
 
       <Card>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

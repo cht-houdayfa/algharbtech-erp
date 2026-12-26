@@ -177,13 +177,33 @@ export async function saveLevel(_prev: SchoolFormState, form: FormData): Promise
     await odoo(key, M, "algharb_school_level_save", {
       vals: {
         id: id(form.get("id")) ?? false, name: values.name, cycle: values.cycle, tuition, registration, reregistration, insurance,
-        next_level_id: id(values.next_level_id) ?? false, sequence: Number(values.sequence) || 10, active: form.get("active") !== "0",
+        next_level_id: id(values.next_level_id) ?? false, last_level: values.next_level_id === "last", sequence: Number(values.sequence) || 10, active: form.get("active") !== "0",
       },
     }, lang);
   } catch (e) {
     return { error: message(e), values };
   }
   redirect(`/${lang}/school/classes?done=level`);
+}
+
+/** The reviewed order of the levels not set yet: n_<level> is the next level's id, "last" or empty. */
+export async function saveLevelOrder(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {
+  const lang = langOf(form);
+  if (!lang) return { error: "generic" };
+  const choices: Record<string, string> = {};
+  for (const level of form.getAll("level")) {
+    const lid = id(level);
+    const next = text(form, `n_${lid}`, 9);
+    if (lid && (next === "last" || id(next))) choices[lid] = next;
+  }
+  const key = await keyFor(lang);
+  if (!key) return { error: "demo", values: choices };
+  try {
+    await odoo(key, M, "algharb_school_next_levels_save", { choices }, lang);
+  } catch (e) {
+    return { error: message(e), values: choices };
+  }
+  redirect(`/${lang}/school/classes?done=levelOrder`);
 }
 
 export async function saveClass(_prev: SchoolFormState, form: FormData): Promise<SchoolFormState> {

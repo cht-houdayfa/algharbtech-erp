@@ -20,17 +20,37 @@ class AlgharbSchoolLevel(models.Model):
     next_level_id = fields.Many2one(
         "algharb.school.level", string="Next Level", ondelete="set null",
         domain="[('company_id', '=', company_id), ('id', '!=', id)]",
-        help="Level a pupil moves up to at the end of the year; empty for the school's last level.",
+        help="Level a pupil moves up to at the end of the year. Empty: not set yet, unless this is the last level.",
+    )
+    is_last_level = fields.Boolean(
+        string="Last Level", help="Pupils who pass this level complete the school: it has no next level.",
     )
     reregistration = fields.Monetary(
         string="Re-enrolment Fee", help="Yearly fee of returning pupils; when empty, the registration fee applies.",
     )
 
-    @api.constrains("next_level_id", "reregistration")
+    def _algharb_has_next(self):
+        """True with a next level, False for the school's last level, None while neither is set."""
+        self.ensure_one()
+        return True if self.next_level_id else False if self.is_last_level else None
+
+    @api.onchange("next_level_id")
+    def _onchange_next_level(self):
+        if self.next_level_id:
+            self.is_last_level = False
+
+    @api.onchange("is_last_level")
+    def _onchange_is_last_level(self):
+        if self.is_last_level:
+            self.next_level_id = False
+
+    @api.constrains("next_level_id", "is_last_level", "reregistration")
     def _check_next_level(self):
         for level in self:
             if level.reregistration < 0:
                 raise ValidationError(self.env._("Fees cannot be negative."))
+            if level.is_last_level and level.next_level_id:
+                raise ValidationError(self.env._("%s is either the last level or has a next level, not both.", level.name))
             seen, current = {level.id}, level.next_level_id
             while current:
                 if current.id in seen:

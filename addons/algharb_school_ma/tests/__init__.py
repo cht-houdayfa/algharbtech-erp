@@ -1,4 +1,5 @@
 from . import test_ma_school
+from . import test_ma_levels
 from . import test_ma_cash
 from . import test_ma_school_import
 from . import test_ma_geo

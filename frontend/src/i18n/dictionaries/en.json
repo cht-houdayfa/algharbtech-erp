@@ -3270,7 +3270,8 @@
       "paySaved": "Saved.",
       "payRate": "Withholding rate saved.",
       "payApproved": "Hours approved.",
-      "payReopened": "Statement reopened."
+      "payReopened": "Statement reopened.",
+      "levelOrder": "Order of the levels saved."
     },
     "fees": {
       "registration": "Registration",
@@ -3467,13 +3468,22 @@
       "reregistration": "Re-enrolment fee",
       "reregistrationHelp": "For returning pupils; empty = the registration fee.",
       "nextLevel": "Next level",
-      "nextLevelHelp": "Where a promoted pupil moves up to.",
-      "lastLevel": "Last level",
+      "nextLevelHelp": "Where a promoted pupil moves up to. Choose “Last level” if pupils complete the school after it.",
+      "lastLevel": "School's last level",
       "passAverage": "Pass average (/20)",
       "passAverageHelp": "Yearly average needed to move up a level.",
       "insurance": "Yearly insurance",
       "insuranceHelp": "Billed once a year on its own line, without discount. Empty: not billed.",
-      "vatInsurance": "VAT on insurance"
+      "vatInsurance": "VAT on insurance",
+      "nextUnset": "Not set",
+      "nextTitle": "Levels without a next level: {n}",
+      "nextWhy": "The school year cannot be closed until every level with pupils has its next level.",
+      "nextPropose": "Propose the order",
+      "nextReview": "This is the usual Moroccan order. Check it, then save. Levels already set do not change.",
+      "nextSave": "Save the order",
+      "nextMissing": "The level that follows is usually {level}, which does not exist. Add it first, or choose another level.",
+      "nextChoose": "Several levels follow it. Choose one.",
+      "nextUnknown": "This level name is not recognised. Choose the next level yourself."
     },
     "families": {
       "title": "Families",
@@ -3885,7 +3895,12 @@
         "reenrolBilled": "{n} re-enrolment invoices posted.",
         "started": "{n} pupils seated in their new class."
       },
-      "withInsurance": "insurance included: {amount}"
+      "withInsurance": "insurance included: {amount}",
+      "nextUnset": "next level not set",
+      "unsetTitle": "Next level not set for: {levels}",
+      "unsetHelp": "Without it no decision can be proposed for pupils who pass, and the year cannot be closed.",
+      "unsetLink": "Set the next level",
+      "unsetAsk": "Ask the director to set it in the Classes page."
     },
     "teachers": {
       "title": "Teachers",

@@ -352,8 +352,8 @@ if not SCHOOL:  # the trading business: full ERP edition only
             importer("releve.csv", data)
 
 # --- School ------------------------------------------------------------------------------
-LEVELS = [("CE1", "primary", 1800, 2500), ("CE2", "primary", 1900, 2500), ("CM2", "primary", 2100, 2500),
-          ("6AP", "primary", 2200, 2500), ("CP", "primary", 1700, 2500)]
+LEVELS = [("CP", "primary", 1700, 2500), ("CE1", "primary", 1800, 2500), ("CE2", "primary", 1900, 2500),
+          ("CM1", "primary", 2000, 2500), ("CM2", "primary", 2100, 2500), ("6AP", "primary", 2200, 2500)]
 CLASSES = [("CE1-A", "CE1", 25), ("CE2-A", "CE2", 25), ("CE2-B", "CE2", 25), ("CM2-A", "CM2", 28), ("6AP-A", "6AP", 28)]
 school = {}
 with step("school year, levels, classes"):
@@ -361,8 +361,13 @@ with step("school year, levels, classes"):
                    "algharb_school_sibling_discount": 10})
     year = S.algharb_school_year_save({"name": YEAR_NAME, "date_start": d(YEAR_START), "date_end": d(YEAR_END)})
     school["year"] = year["id"]
-    levels = {n: S.algharb_school_level_save({"name": n, "cycle": c, "tuition": t, "registration": r})
-              for n, c, t, r in LEVELS}
+    levels = {n: S.algharb_school_level_save({"name": n, "cycle": c, "tuition": t, "registration": r,
+                                            "sequence": 10 * i})
+              for i, (n, c, t, r) in enumerate(LEVELS, 1)}
+    # Pupils move up one level a year, 6AP is the school's last level.
+    names = [n for n, *_rest in LEVELS]
+    S.algharb_school_next_levels_save({levels[a]["id"]: levels[b]["id"] for a, b in zip(names, names[1:])}
+                                      | {levels[names[-1]]["id"]: "last"})
     school["levels"] = levels
     school["classes"] = {n: S.algharb_school_class_save({"name": n, "year_id": year["id"],
                                                          "level_id": levels[lv]["id"], "capacity": cap})

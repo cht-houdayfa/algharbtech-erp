@@ -31,6 +31,7 @@
                 <field name="reregistration"/>
                 <field name="insurance"/>
                 <field name="next_level_id"/>
+                <field name="is_last_level"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>

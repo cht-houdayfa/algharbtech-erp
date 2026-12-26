@@ -18,6 +18,7 @@ class TestSchoolInsurance(TransactionCase):
         cls.y1 = S.algharb_school_year_save({"name": "2081-2082", "date_start": "2081-09-01", "date_end": "2082-06-30"})["id"]
         cls.y2 = S.algharb_school_year_save({"name": "2082-2083", "date_start": "2082-09-01", "date_end": "2083-06-30"})["id"]
         cls.level = S.algharb_school_level_save({
+            "last_level": True,
             "name": "CE1-I", "cycle": "primary", "mark_scale": "20", "tuition": 1000, "registration": 2000,
             "reregistration": 1200, "insurance": 150})
         cls.c1 = S.algharb_school_class_save({"name": "CE1-I1", "year_id": cls.y1, "level_id": cls.level["id"]})

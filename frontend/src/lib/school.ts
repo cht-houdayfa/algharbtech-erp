@@ -8,7 +8,9 @@ import { odoo } from "./odoo";
 
 export type Year = { id: number; name: string; date_start: string; date_end: string; state?: "open" | "closed" };
 export type Level = { id: number; name: string; cycle: "preschool" | "primary" | "middle" | "high"; sequence: number; tuition: number; registration: number; insurance: number; active: boolean;
-  next_level_id: number | null; next_level_name: string; reregistration: number };
+  next_level_id: number | null; next_level_name: string; last_level: boolean; reregistration: number };
+/** A level without a next one yet, and what usually follows it. */
+export type NextLevelProposal = { id: number; name: string; kind: "next" | "last" | "missing" | "choose" | "unknown"; next_level_id: number | null; missing: string };
 export type SchoolClass = { id: number; name: string; year_id: number; year_name: string; level_id: number; level_name: string; capacity: number; teacher: string; students: number;
   main_teacher_id?: number | null; room_id?: number | null; room_name?: string };
 export type VatChoice = "0" | "10" | "20";
@@ -27,7 +29,7 @@ export type Overview = {
   rolls_taken: number; absent_today: number; late_today: number;
 };
 export type Setup = { years: Year[]; year_id: number | null; levels: Level[]; classes: SchoolClass[]; settings: SchoolSettings; manager: boolean; currency: string;
-  teachers?: Named[]; rooms?: Named[] };
+  teachers?: Named[]; rooms?: Named[]; next_levels?: NextLevelProposal[] };
 export type Named = { id: number; name: string };
 
 export type Student = {
@@ -196,8 +198,10 @@ export type YearEndPupil = {
 export type YearEnd = {
   years: Year[]; manager: boolean; pass_average: number; currency: string;
   year: (Year & { closed_on: string | null }) | null;
-  classes: (SchoolClass & { next_level_name: string; scale?: number; pupils: YearEndPupil[] })[];
+  classes: (SchoolClass & { next_level_name: string; last_level?: boolean; scale?: number; pupils: YearEndPupil[] })[];
   counts: Partial<Record<Decision | "undecided", number>>;
+  /** Levels of the open year for which the school has not said where pupils move up to. */
+  unset_levels?: string[];
 };
 export type ReenrolLine = {
   id: number; name: string; class_name: string; decision: Decision; decision_label: string; average: number | null;
