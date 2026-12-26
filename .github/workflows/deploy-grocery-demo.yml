@@ -1,8 +1,8 @@
 # Deploys the latest main as the GROCERY demo (Epicerie Zouhir) to the same server as the other demos, in its own
 # directory (~/algharb-zouhir), Compose project (algharb-zouhir), database, volumes and secrets. Same repository
 # secrets as deploy-demo.yml: DEMO_SSH_KEY and DEMO_PASSWORD.
-# Does nothing until the repository variable GROCERY_DEMO_DOMAIN holds the shop's sub-domain.
-# Variables (optional): DEMO_HOST (default 65.21.244.227), DEMO_USER (default deploy).
+# Stops before touching the server while the sub-domain does not point to it.
+# Variables (optional): GROCERY_DEMO_DOMAIN (default demozouhir.algharbtech.ma), DEMO_HOST (default 65.21.244.227), DEMO_USER (default deploy).
 # "Run workflow" with reset=true rebuilds the demo database from scratch.
 name: Deploy grocery demo
 
@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   deploy:
-    if: vars.GROCERY_DEMO_DOMAIN != '' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     concurrency:
       group: demo-server  # one deploy at a time on the shared server
       cancel-in-progress: false
@@ -39,7 +39,7 @@ jobs:
       # Its Caddyfile (on the server) and container: the demo's site block is added there once.
       EDGE_CADDYFILE: ${{ vars.DEMO_EDGE_CADDYFILE || '/home/deploy/vigilis/Caddyfile' }}
       EDGE_CONTAINER: ${{ vars.DEMO_EDGE_CONTAINER || 'vigilis-caddy-1' }}
-      SITE: ${{ vars.GROCERY_DEMO_DOMAIN }}
+      SITE: ${{ vars.GROCERY_DEMO_DOMAIN || 'demozouhir.algharbtech.ma' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -51,6 +51,18 @@ jobs:
             echo "::error::Add the DEMO_SSH_KEY secret (see deploy/demo/README.md)."
             exit 1
           fi
+
+      # Before anything else: the proxy asks for a certificate as soon as it knows the site, and failed requests are limited.
+      - name: Check the DNS record
+        run: |
+          for i in $(seq 1 20); do
+            ips=$(getent ahostsv4 "$SITE" | awk '{print $1}' | sort -u | xargs || true)
+            echo "$SITE -> ${ips:-nothing}"
+            [ "$ips" = "$HOST" ] && exit 0
+            sleep 15
+          done
+          echo "::error title=DNS::$SITE gives '${ips:-nothing}', expected $HOST. Add an A record (Cloudflare: DNS only), then run this workflow again."
+          exit 1
 
       - name: SSH key
         env:
