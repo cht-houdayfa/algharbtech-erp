@@ -1,0 +1,41 @@
+# Temporary: read-only speed measurement of both demos after #111. Prints timings only. Removed right after.
+name: Measure (temporary)
+on:
+  push:
+    branches: [claude/project-thread-wx1y86]
+concurrency:
+  group: demo-server
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - env:
+          KEY: ${{ secrets.DEMO_SSH_KEY }}
+          HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
+          USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
+        run: |
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -T 15 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh "$USER_NAME@$HOST" bash -s <<'REMOTE'
+          for p in algharb-demo algharb-school; do
+            c=$p-odoo-1; echo "== $p"
+            echo "command: $(docker inspect -f '{{json .Config.Cmd}}' $c)"
+            for i in 1 2 3; do docker exec $c curl -s -o /dev/null -w 'login page %{http_code} %{time_total}s\n' http://localhost:8069/web/login & done; wait
+            # first request of each worker since the start: pid, code, last three numbers (queries, sql s, python s)
+            docker logs --since "$(docker inspect -f '{{.State.StartedAt}}' $c)" $c 2>&1 | grep ' werkzeug: ' | awk '!s[$3]++ {print "first request of worker", $3, "sql", $(NF-1), "python", $NF}' | head -6
+            docker exec -i $c odoo shell -c /etc/odoo/odoo.conf -d demo --no-http --log-level=error 2>/dev/null <<'PY' | grep '^M:'
+          import time
+          print("M: print_delay", env["ir.config_parameter"].sudo().get_param("report.print_delay"))
+          m = env["account.move"].search([("move_type", "=", "out_invoice"), ("state", "=", "posted")], limit=6)
+          t = []
+          for x in m:
+              a = time.time(); pdf, k = env["ir.actions.report"].with_context(report_pdf_no_attachment=True)._render_qweb_pdf("account.report_invoice_with_payments", x.ids); t.append(round(time.time() - a, 2)); assert pdf[:4] == b"%PDF"
+          print("M: invoice PDFs, seconds", t)
+          env.cr.rollback()
+          PY
+          done
+          REMOTE
