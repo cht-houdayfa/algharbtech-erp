@@ -1,17 +1,19 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import { BarcodeScan, type ScanResult } from "@/components/barcode-scan";
 import { Button, Card, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { barcodeVariants } from "@/lib/barcode";
 import { formatMoney, formatQty } from "@/lib/format";
 import type { PosMethod } from "@/lib/pos";
 import { addToCart, cartTotal, lineTotal, parseAmount, pickScanned, settle, stepQty, type CartLine } from "@/lib/pos-query";
 import { createCustomer, searchCatalog, searchCustomers, sell, type CatalogItem, type CustomerHit, type PosFormState } from "../actions";
 
 /** The selling screen: find products, fill the cart, take cash (with change) or card, validate. */
-export function Till({ t, locale, session, methods, initial, categories, currency }: {
-  t: Dictionary["pos"]; locale: Locale; session: number; methods: PosMethod[]; initial: CatalogItem[]; categories: { id: number; name: string }[]; currency: string;
+export function Till({ t, scanText, locale, session, methods, initial, categories, currency }: {
+  t: Dictionary["pos"]; scanText: Dictionary["scan"]; locale: Locale; session: number; methods: PosMethod[]; initial: CatalogItem[]; categories: { id: number; name: string }[]; currency: string;
 }) {
   const [state, action, pending] = useActionState<PosFormState, FormData>(sell, {});
   const [query, setQuery] = useState("");
@@ -62,6 +64,20 @@ export function Till({ t, locale, session, methods, initial, categories, currenc
     setQuery((now) => (now.trim() === q ? "" : now.startsWith(q) ? now.slice(q.length) : now));
   };
   const add = (p: CatalogItem) => setCart((c) => addToCart(c, p));
+  /** A barcode read by the camera: only its exact article, never a look-alike. */
+  const scanned = async (code: string): Promise<ScanResult> => {
+    try {
+      for (const variant of barcodeVariants(code)) {
+        const hit = items.find((p) => p.barcode === variant) ?? (await searchCatalog(locale, session, variant)).find((p) => p.barcode === variant);
+        if (!hit) continue;
+        add(hit);
+        return { ok: true, message: scanText.added.replace("{name}", hit.name).replace("{total}", money(cartTotal(addToCart(cart, hit)))) };
+      }
+    } catch {
+      return { ok: false, message: scanText.offline };
+    }
+    return { ok: false, message: scanText.unknown.replace("{code}", code) };
+  };
   const setLine = (i: number, patch: Partial<CartLine>) => setCart((c) => c.map((l, j) => (j === i ? { ...l, ...patch } : l)).filter((l) => l.qty > 0));
   const label = (m: PosMethod) => (m.type === "cash" ? t.cash : m.type === "pay_later" ? t.credit.method : m.name);
   const fill = (m: PosMethod) => {
@@ -72,9 +88,12 @@ export function Till({ t, locale, session, methods, initial, categories, currenc
   return (
     <div className="grid gap-6 xl:grid-cols-5">
       <div className="flex flex-col gap-4 xl:col-span-3">
-        <input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} autoFocus
-          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void scan(); } }}
-          placeholder={t.search} aria-label={t.search} className={`${inputClass} text-base`} />
+        <div className="flex gap-2">
+          <input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} autoFocus
+            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void scan(); } }}
+            placeholder={t.search} aria-label={t.search} className={`${inputClass} text-base`} />
+          <BarcodeScan t={scanText} onCode={scanned} keepOpen />
+        </div>
         {categories.length > 0 && (
           <div role="group" aria-label={t.categories} className="-m-1 flex gap-2 overflow-x-auto p-1">
             {[{ id: null, name: t.allCategories }, ...categories].map((c) => (

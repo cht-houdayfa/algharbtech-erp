@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { BarcodeInput } from "@/components/barcode-scan";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -84,7 +85,7 @@ export function MinimumForm(props: Props) {
 }
 
 /** Name, barcode, prices and till category of a product. */
-export function DetailsForm({ t, locale, product, shelves }: { t: T; locale: Locale; product: StockDetail; shelves: string[] }) {
+export function DetailsForm({ t, scan, locale, product, shelves }: { t: T; scan: Dictionary["scan"]; locale: Locale; product: StockDetail; shelves: string[] }) {
   const [state, action, pending] = useActionState<StockActionState, FormData>(updateDetails, {});
   const known = t.errors as Record<string, string>;
   const number = { type: "number", min: 0, step: "any", dir: "ltr" as const, className: inputClass, required: true };
@@ -97,7 +98,7 @@ export function DetailsForm({ t, locale, product, shelves }: { t: T; locale: Loc
         <Field label={product.taxes.some(Boolean) ? t.price : t.columns.price}><input name="price" {...number} defaultValue={product.price} /></Field>
         <Field label={t.cost}><input name="cost" {...number} defaultValue={product.cost} /></Field>
       </div>
-      <Field label={t.barcode}><input name="barcode" maxLength={64} dir="ltr" inputMode="numeric" defaultValue={product.barcode} className={inputClass} /></Field>
+      <Field label={t.barcode}><BarcodeInput t={scan} name="barcode" defaultValue={product.barcode} /></Field>
       {product.shelf !== undefined && (
         <Field label={t.shelf}>
           <input name="shelf" list="shelves" maxLength={64} defaultValue={product.shelf} className={inputClass} />

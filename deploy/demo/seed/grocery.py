@@ -118,7 +118,7 @@ with step("products and categories"):
 
 with step("milk with expiry dates"):
     milk = Product.browse(Product.algharb_create_stock_product({
-        "name": "Lait 1 L", "barcode": "2000099000014", "price": 10, "cost": 8.4, "min_qty": 12, "shelf": "Crèmerie",
+        "name": "Lait 1 L", "barcode": "2000099000019", "price": 10, "cost": 8.4, "min_qty": 12, "shelf": "Crèmerie",
         "tracking": "lot", "use_expiry": True, "expiry_days": 60, "alert_days": 7,
         "qty": 4, "lot": "A-101", "lot_expiry": fields.Date.to_string(TODAY - timedelta(days=2))}))
     milk.algharb_set_lot_quantity("A-117", 10, expiry=fields.Date.to_string(TODAY + timedelta(days=4)))

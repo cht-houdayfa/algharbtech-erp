@@ -187,7 +187,7 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
         </Card>
         <Card>
           <h2 className="mb-4 font-semibold">{t.detailsTitle}</h2>
-          <DetailsForm t={t} locale={locale} product={p} shelves={shelves} />
+          <DetailsForm t={t} scan={dict.scan} locale={locale} product={p} shelves={shelves} />
         </Card>
         <Card>
           <h2 className="mb-4 font-semibold">{t.minTitle}</h2>

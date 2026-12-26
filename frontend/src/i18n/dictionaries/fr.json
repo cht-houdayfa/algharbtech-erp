@@ -2509,6 +2509,19 @@
       "supplier": "Choisissez un fournisseur pour chaque article coché."
     }
   },
+  "scan": {
+    "open": "Scanner avec la caméra",
+    "title": "Scanner un code-barres",
+    "close": "Terminé",
+    "hint": "Visez le code-barres avec la caméra, en le gardant dans le cadre.",
+    "starting": "Ouverture de la caméra…",
+    "denied": "La caméra est bloquée. Autorisez-la pour ce site dans les réglages du navigateur, puis réessayez.",
+    "none": "Aucune caméra trouvée sur cet appareil.",
+    "failed": "Impossible d'ouvrir la caméra. Fermez les autres applications qui l'utilisent, puis réessayez.",
+    "added": "Ajouté : {name}. Total : {total}",
+    "unknown": "Aucun article n'a le code-barres {code}. Ajoutez-le d'abord dans le stock.",
+    "offline": "Impossible de chercher l'article. Vérifiez votre connexion."
+  },
   "pos": {
     "title": "Caisse",
     "intro": "Les caisses de vos magasins : ouvrez la caisse avec le fond de caisse, vendez en espèces ou par carte, imprimez le ticket et clôturez avec le comptage (ticket Z). Ventes, stock et écritures sont ceux d'Odoo.",

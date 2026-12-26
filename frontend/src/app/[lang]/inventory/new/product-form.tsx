@@ -1,13 +1,14 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { BarcodeInput } from "@/components/barcode-scan";
 import { Button, Card, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { VAT_RATES } from "@/lib/format";
 import { createProduct, type ProductFormState } from "./actions";
 
-export function ProductForm({ t, locale, shelves, defaultVat }: { t: Dictionary["stock"]; locale: Locale; shelves: string[]; defaultVat: number }) {
+export function ProductForm({ t, scan, locale, shelves, defaultVat }: { t: Dictionary["stock"]; scan: Dictionary["scan"]; locale: Locale; shelves: string[]; defaultVat: number }) {
   const [state, action, pending] = useActionState<ProductFormState, FormData>(createProduct, {});
   const known = t.errors as Record<string, string>;
   const error = state.error ? (known[state.error] ?? `${t.errors.generic} ${state.error}`) : null;
@@ -24,7 +25,7 @@ export function ProductForm({ t, locale, shelves, defaultVat }: { t: Dictionary[
             <Field label={t.name}><input name="name" required maxLength={200} placeholder={t.namePlaceholder} className={inputClass} /></Field>
           </div>
           <Field label={t.code}><input name="code" maxLength={64} dir="ltr" className={inputClass} /></Field>
-          <Field label={t.barcode}><input name="barcode" maxLength={64} dir="ltr" inputMode="numeric" className={inputClass} /></Field>
+          <Field label={t.barcode}><BarcodeInput t={scan} name="barcode" /></Field>
           <Field label={vat ? t.price : t.columns.price}><input name="price" {...number} defaultValue={0} /></Field>
           <Field label={t.cost}><input name="cost" {...number} defaultValue={0} /></Field>
           <Field label={t.vat}>

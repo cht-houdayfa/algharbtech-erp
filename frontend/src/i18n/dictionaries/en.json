@@ -2509,6 +2509,19 @@
       "supplier": "Choose a supplier for each ticked product."
     }
   },
+  "scan": {
+    "open": "Scan with the camera",
+    "title": "Scan a barcode",
+    "close": "Done",
+    "hint": "Point the camera at the barcode. Keep it inside the frame.",
+    "starting": "Opening the camera…",
+    "denied": "The camera is blocked. Allow it for this site in your browser's settings, then try again.",
+    "none": "No camera was found on this device.",
+    "failed": "The camera could not be opened. Close other apps that use it, then try again.",
+    "added": "Added: {name}. Total: {total}",
+    "unknown": "No product has the barcode {code}. Add it in Stock first.",
+    "offline": "The product could not be looked up. Check your connection."
+  },
   "pos": {
     "title": "Point of sale",
     "intro": "Your shop tills: open the till with the cash in the drawer, sell paid in cash or by card, print the receipt, and close with the cash count (Z report). Sales, stock and accounting entries are Odoo's own.",
