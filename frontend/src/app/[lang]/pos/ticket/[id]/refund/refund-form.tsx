@@ -24,33 +24,35 @@ export function RefundForm({ t, locale, ticket }: { t: Dictionary["pos"]; locale
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="order" value={ticket.id} />
       <Card className="xl:col-span-2">
-        <table className="w-full text-sm">
-          <thead className="text-ink-500">
-            <tr className="border-b border-sand-200">
-              <th className="py-2 pe-4 text-start font-medium">{t.product}</th>
-              <th className="py-2 pe-4 text-end font-medium">{t.sold}</th>
-              <th className="py-2 pe-4 text-end font-medium">{t.returnable}</th>
-              <th className="py-2 text-start font-medium">{t.broughtBack}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ticket.lines.map((l) => (
-              <tr key={l.id} className="border-b border-sand-100 last:border-0">
-                <td className="py-3 pe-4">{l.name}{l.lot && <span className="block text-xs text-ink-500">{t.lot} <bdi>{l.lot}</bdi></span>}
-                  <span className="block text-xs text-ink-500"><bdi>{money(l.unit)}</bdi>{l.discount ? ` (−${formatQty(l.discount, locale)}%)` : ""}</span></td>
-                <td className="py-3 pe-4 text-end tabular-nums">{formatQty(l.qty, locale)}</td>
-                <td className="py-3 pe-4 text-end tabular-nums">{formatQty(l.refundable, locale)}</td>
-                <td className="py-3">
-                  <div className="w-24">
-                    <input name={`line_${l.id}`} inputMode="decimal" dir="ltr" disabled={l.refundable <= 0} placeholder="0"
-                      value={qty[l.id] ?? ""} onChange={(e) => setQty((q) => ({ ...q, [l.id]: e.target.value }))}
-                      aria-label={`${t.broughtBack} ${l.name}`} className={inputClass} />
-                  </div>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-ink-500">
+              <tr className="border-b border-sand-200">
+                <th className="py-2 pe-4 text-start font-medium">{t.product}</th>
+                <th className="py-2 pe-4 text-end font-medium">{t.sold}</th>
+                <th className="py-2 pe-4 text-end font-medium">{t.returnable}</th>
+                <th className="py-2 text-start font-medium">{t.broughtBack}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {ticket.lines.map((l) => (
+                <tr key={l.id} className="border-b border-sand-100 last:border-0">
+                  <td className="py-3 pe-4">{l.name}{l.lot && <span className="block text-xs text-ink-500">{t.lot} <bdi>{l.lot}</bdi></span>}
+                    <span className="block text-xs text-ink-500"><bdi>{money(l.unit)}</bdi>{l.discount ? ` (−${formatQty(l.discount, locale)}%)` : ""}</span></td>
+                  <td className="py-3 pe-4 text-end tabular-nums">{formatQty(l.qty, locale)}</td>
+                  <td className="py-3 pe-4 text-end tabular-nums">{formatQty(l.refundable, locale)}</td>
+                  <td className="py-3">
+                    <div className="w-24">
+                      <input name={`line_${l.id}`} inputMode="decimal" dir="ltr" disabled={l.refundable <= 0} placeholder="0"
+                        value={qty[l.id] ?? ""} onChange={(e) => setQty((q) => ({ ...q, [l.id]: e.target.value }))}
+                        aria-label={`${t.broughtBack} ${l.name}`} className={inputClass} />
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Card>
       <Card className="h-fit">
         <div className="flex flex-col gap-4">

@@ -39,7 +39,7 @@ export function ProjectForm({ t, locale }: { t: Dictionary["projects"]; locale: 
             <Field label={f.customer} help={f.customerHelp}>
               {customer ? (
                 <span className="flex items-center justify-between rounded-xl bg-sand-50 px-3 py-2.5 text-sm">
-                  <span><span className="font-medium">{customer.name}</span>{customer.ice && <span className="ms-2 text-xs text-ink-500" dir="ltr">ICE {customer.ice}</span>}</span>
+                  <span><span className="font-medium">{customer.name}</span>{customer.ice && <span className="ms-2 text-xs text-ink-500"><bdi dir="ltr">ICE {customer.ice}</bdi></span>}</span>
                   <button type="button" onClick={() => { setCustomer(null); setQuery(""); setHits([]); }} className="text-xs text-danger-700 hover:underline">{f.remove}</button>
                 </span>
               ) : (

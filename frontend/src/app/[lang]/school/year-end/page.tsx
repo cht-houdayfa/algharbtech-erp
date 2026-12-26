@@ -89,28 +89,30 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
             {data.classes.map((cls) => (
               <section key={cls.id}>
                 <h3 className="mb-2 font-semibold">{cls.name} <span className="text-sm font-normal text-ink-500">· {cls.level_name}</span></h3>
-                <table className="w-full text-sm">
-                  <thead className="text-xs text-ink-500">
-                    <tr className="border-b border-sand-200">
-                      <th className="py-2 text-start font-medium">{t.grades.rank}</th>
-                      <th className="py-2 text-start font-medium">{t.students.name}</th>
-                      <th className="px-2 py-2 text-end font-medium">{t.yearEnd.yearly}</th>
-                      <th className="px-2 py-2 text-start font-medium">{t.yearEnd.decision}</th>
-                      <th className="px-2 py-2 text-start font-medium">{t.yearEnd.toClass}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[...cls.pupils].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)).map((p) => (
-                      <tr key={p.id} className="border-b border-sand-100 last:border-0">
-                        <td className="py-2 font-semibold tabular-nums">{p.rank ?? "—"}</td>
-                        <td className="py-2"><Link href={`/${locale}/school/students/${p.id}`} className="font-medium hover:underline">{p.name}</Link></td>
-                        <td className="px-2 py-2 text-end font-bold tabular-nums">{p.average?.toFixed(2) ?? "—"}</td>
-                        <td className="px-2 py-2">{p.decision && <Badge tone={DECISION_TONE[p.decision]}>{t.yearEnd.decisions[p.decision]}</Badge>}</td>
-                        <td className="px-2 py-2" dir="ltr">{p.next_class_name || "—"}</td>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead className="text-xs text-ink-500">
+                      <tr className="border-b border-sand-200">
+                        <th className="py-2 text-start font-medium">{t.grades.rank}</th>
+                        <th className="py-2 text-start font-medium">{t.students.name}</th>
+                        <th className="px-2 py-2 text-end font-medium">{t.yearEnd.yearly}</th>
+                        <th className="px-2 py-2 text-start font-medium">{t.yearEnd.decision}</th>
+                        <th className="px-2 py-2 text-start font-medium">{t.yearEnd.toClass}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {[...cls.pupils].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)).map((p) => (
+                        <tr key={p.id} className="border-b border-sand-100 last:border-0">
+                          <td className="py-2 font-semibold tabular-nums">{p.rank ?? "—"}</td>
+                          <td className="py-2"><Link href={`/${locale}/school/students/${p.id}`} className="font-medium hover:underline">{p.name}</Link></td>
+                          <td className="px-2 py-2 text-end font-bold tabular-nums">{p.average?.toFixed(2) ?? "—"}</td>
+                          <td className="px-2 py-2">{p.decision && <Badge tone={DECISION_TONE[p.decision]}>{t.yearEnd.decisions[p.decision]}</Badge>}</td>
+                          <td className="px-2 py-2" dir="ltr">{p.next_class_name || "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </section>
             ))}
           </div>

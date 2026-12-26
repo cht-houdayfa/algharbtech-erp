@@ -119,19 +119,21 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
             </Card>
             <Card>
               <h2 className="mb-3 font-semibold">{g.bySubject}</h2>
-              <table className="w-full text-sm">
-                <thead className="text-xs text-ink-500"><tr className="border-b border-sand-200"><th className="py-2 text-start font-medium">{g.subject}</th><th className="py-2 text-end font-medium">{g.average}</th><th className="py-2 text-end font-medium">{g.successRate}</th><th className="py-2 text-end font-medium">{g.bestLowest}</th></tr></thead>
-                <tbody>
-                  {c.subjects.map((x) => (
-                    <tr key={x.id} className="border-b border-sand-100 last:border-0">
-                      <td className="py-2">{x.name} <span className="text-xs text-ink-500">×{x.coefficient}</span></td>
-                      <td className="py-2 text-end font-semibold tabular-nums">{n2(x.average)}</td>
-                      <td className="py-2 text-end tabular-nums">{pct(x.success)}</td>
-                      <td className="py-2 text-end tabular-nums text-ink-500" dir="ltr">{n2(x.best)} · {n2(x.lowest)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="text-xs text-ink-500"><tr className="border-b border-sand-200"><th className="py-2 text-start font-medium">{g.subject}</th><th className="py-2 text-end font-medium">{g.average}</th><th className="py-2 text-end font-medium">{g.successRate}</th><th className="py-2 text-end font-medium">{g.bestLowest}</th></tr></thead>
+                  <tbody>
+                    {c.subjects.map((x) => (
+                      <tr key={x.id} className="border-b border-sand-100 last:border-0">
+                        <td className="py-2">{x.name} <span className="text-xs text-ink-500">×{x.coefficient}</span></td>
+                        <td className="py-2 text-end font-semibold tabular-nums">{n2(x.average)}</td>
+                        <td className="py-2 text-end tabular-nums">{pct(x.success)}</td>
+                        <td className="py-2 text-end tabular-nums text-ink-500"><bdi dir="ltr">{n2(x.best)} · {n2(x.lowest)}</bdi></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </Card>
           </div>
           <Card>

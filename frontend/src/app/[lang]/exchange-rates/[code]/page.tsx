@@ -56,29 +56,31 @@ async function History({ dict, locale, params }: { dict: Dictionary; locale: Loc
       <Card className="p-0 lg:col-span-2">
         <h2 className="px-5 pt-5 pb-3 font-semibold">{t.historyTitle}</h2>
         {rows.length === 0 ? <p className="px-5 pb-8 text-center text-sm text-ink-500">{t.noRate}</p> : (
-          <table className="w-full text-sm">
-            <thead className="text-xs text-ink-500">
-              <tr className="border-y border-sand-200">
-                <th className="px-4 py-3 text-start font-medium">{t.date}</th>
-                <th className="px-4 py-3 text-end font-medium">{t.rate}</th>
-                <th className="px-4 py-3 text-end font-medium">{t.change}</th>
-                <th className="px-4 py-3 text-start font-medium">{t.source}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r, i) => {
-                const before = rows[i + 1]?.rate;
-                return (
-                  <tr key={r.date} className="border-b border-sand-200 last:border-0">
-                    <td className="px-4 py-2.5">{formatDate(r.date, locale)}</td>
-                    <td className="px-4 py-2.5 text-end font-semibold tabular-nums" dir="ltr">{formatRate(r.rate, locale)}</td>
-                    <td className="px-4 py-2.5 text-end"><Change value={before ? Math.round(((r.rate - before) / before) * 10000) / 100 : null} /></td>
-                    <td className="px-4 py-2.5"><SourceBadge t={t} source={r.source} /></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-xs text-ink-500">
+                <tr className="border-y border-sand-200">
+                  <th className="px-4 py-3 text-start font-medium">{t.date}</th>
+                  <th className="px-4 py-3 text-end font-medium">{t.rate}</th>
+                  <th className="px-4 py-3 text-end font-medium">{t.change}</th>
+                  <th className="px-4 py-3 text-start font-medium">{t.source}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => {
+                  const before = rows[i + 1]?.rate;
+                  return (
+                    <tr key={r.date} className="border-b border-sand-200 last:border-0">
+                      <td className="px-4 py-2.5">{formatDate(r.date, locale)}</td>
+                      <td className="px-4 py-2.5 text-end font-semibold tabular-nums"><bdi dir="ltr">{formatRate(r.rate, locale)}</bdi></td>
+                      <td className="px-4 py-2.5 text-end"><Change value={before ? Math.round(((r.rate - before) / before) * 10000) / 100 : null} /></td>
+                      <td className="px-4 py-2.5"><SourceBadge t={t} source={r.source} /></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
     </div>

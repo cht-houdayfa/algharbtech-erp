@@ -21,7 +21,7 @@ export function formLabels(dict: Dictionary, kind: MoveKind): Dictionary["invoic
   const b = dict.bills;
   return {
     ...t, title: b.newTitle, customer: b.supplier, customerPlaceholder: b.supplierPlaceholder, date: b.date,
-    lines: b.lines, validate: b.validate, sampleLine: b.sampleLine, exempt: b.noVat,
+    lines: b.lines, validate: b.validate, exempt: b.noVat,
     country: b.country, abroadNoIce: b.abroadNoIce,
     errors: { ...t.errors, ...b.errors },
   };

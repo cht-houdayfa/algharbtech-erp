@@ -126,7 +126,6 @@
     "save": "Save draft",
     "validate": "Validate invoice",
     "exempt": "Exempt",
-    "sampleLine": "Consulting services",
     "saving": "Saving…",
     "errors": {
       "customer": "Enter the customer's name.",
@@ -358,7 +357,6 @@
     "goods": "Goods",
     "services": "Services",
     "noVat": "No VAT",
-    "sampleLine": "Office supplies",
     "validate": "Validate bill",
     "validated": "Bill {name} validated.",
     "journal": "Paid from",
@@ -599,7 +597,6 @@
     "refPlaceholder": "The supplier's quote number, if any",
     "hint": "Picked products are received into stock; free-text lines (transport, services) are billed as ordered.",
     "lines": "Order lines",
-    "sampleLine": "Packing boxes",
     "save": "Save request for quotation",
     "saveConfirm": "Confirm order",
     "confirm": "Confirm order",

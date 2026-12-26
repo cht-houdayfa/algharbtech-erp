@@ -44,16 +44,17 @@ export function Shell({ locale, dict, active, path, children }: {
         </Link>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-2 border-b border-sand-200 bg-white px-3 py-2 sm:gap-4 sm:px-6 sm:py-3">
+        <header className="flex items-center gap-1 border-b border-sand-200 bg-white px-3 py-2 sm:gap-4 sm:px-6 sm:py-3">
           <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-500 font-bold text-white lg:hidden">غ</div>
           <input aria-label={dict.app.search} placeholder={dict.app.search} className="hidden w-full max-w-sm rounded-xl bg-sand-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 sm:block" />
-          <InstallButton t={dict.pwa} className="text-brand-700 hover:bg-brand-50" />
-          <PushButton t={dict.push} lang={locale} className="text-brand-700 hover:bg-brand-50" />
+          <InstallButton t={dict.pwa} compact className="text-brand-700 hover:bg-brand-50" />
+          <PushButton t={dict.push} lang={locale} compact className="text-brand-700 hover:bg-brand-50" />
           <nav aria-label={dict.app.language} className="ms-auto flex gap-1 rounded-xl bg-sand-100 p-1 text-xs sm:text-sm">
             {locales.map((l) => (
-              <Link key={l} href={`/${l}${path}`} hrefLang={l} lang={l}
+              <Link key={l} href={`/${l}${path}`} hrefLang={l} lang={l} aria-label={localeMeta[l].label}
                 className={`rounded-lg px-2 py-1 sm:px-3 ${l === locale ? "bg-white font-semibold shadow-sm" : "text-ink-500 hover:text-ink-900"}`}>
-                {localeMeta[l].label}
+                <span className="sm:hidden">{l.toUpperCase()}</span>
+                <span className="hidden sm:inline">{localeMeta[l].label}</span>
               </Link>
             ))}
           </nav>
@@ -69,9 +70,9 @@ export function Shell({ locale, dict, active, path, children }: {
           {quick.map(([key, icon]) => (
             <li key={key}>
               <Link href={`/${locale}${hrefs[key]}`} aria-current={active === key ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 px-1 py-2 ${active === key ? "font-semibold text-brand-700" : "text-ink-500"}`}>
+                className={`flex flex-col items-center gap-0.5 py-2 ${active === key ? "font-semibold text-brand-700" : "text-ink-500"}`}>
                 <span aria-hidden className="text-lg leading-none">{icon}</span>
-                <span className="truncate">{dict.nav[key]}</span>
+                <span className="max-w-full truncate tracking-tight">{dict.nav[key]}</span>
               </Link>
             </li>
           ))}

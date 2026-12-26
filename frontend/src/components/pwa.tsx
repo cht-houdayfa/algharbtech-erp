@@ -49,8 +49,9 @@ const standalone = () => window.matchMedia("(display-mode: standalone)").matches
   || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 const ios = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-/** "Install the app": the browser's own prompt on Android and computers, the steps on iPhone; hidden once installed. */
-export function InstallButton({ t, className = "" }: { t: { install: string; iosTitle: string; iosSteps: string; close: string }; className?: string }) {
+/** "Install the app": the browser's own prompt on Android and computers, the steps on iPhone; hidden once installed.
+ * compact: only the icon on a phone. */
+export function InstallButton({ t, compact = false, className = "" }: { t: { install: string; iosTitle: string; iosSteps: string; close: string }; compact?: boolean; className?: string }) {
   const canPrompt = useSyncExternalStore(subscribe, () => deferred !== null, () => false);
   const mode = useSyncExternalStore(() => () => undefined, () => (standalone() ? "installed" : ios() ? "ios" : "other"), () => "installed");
   const [help, setHelp] = useState(false);
@@ -68,8 +69,8 @@ export function InstallButton({ t, className = "" }: { t: { install: string; ios
   }
   return (
     <>
-      <button type="button" onClick={install} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold ${className}`}>
-        📲 {t.install}
+      <button type="button" onClick={install} className={`whitespace-nowrap rounded-lg ${compact ? "px-1.5 sm:px-3" : "px-3"} py-1.5 text-sm font-semibold ${className}`}>
+        📲 <span className={compact ? "sr-only sm:not-sr-only" : ""}>{t.install}</span>
       </button>
       {help && (
         <div role="dialog" aria-modal="true" aria-label={t.iosTitle} className="fixed inset-0 z-50 grid place-items-end bg-black/40 p-4 sm:place-items-center" onClick={() => setHelp(false)}>

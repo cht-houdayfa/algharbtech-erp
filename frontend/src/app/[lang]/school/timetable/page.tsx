@@ -95,30 +95,32 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                 <h2 className="mb-1 font-semibold">{k.subjects}</h2>
                 <p className="mb-3 text-xs text-ink-500">{k.subjectsHelp}</p>
                 {d.subjects.length === 0 ? <p className="text-sm text-ink-500">{k.noSubjects}</p> : (
-                  <table className="w-full text-sm">
-                    <thead className="text-xs text-ink-500">
-                      <tr className="border-b border-sand-200">
-                        <th className="py-2 text-start font-medium">{k.subject}</th>
-                        <th className="py-2 text-start font-medium">{k.teacherHours}</th>
-                        <th className="py-2 text-end font-medium">{t.teachers.scheduled}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {d.subjects.map((s) => (
-                        <tr key={s.id} className="border-b border-sand-100 last:border-0">
-                          <td className="py-2 font-medium">{s.name}</td>
-                          <td className="py-2">
-                            {editable && d.teachers.length > 0
-                              ? <SubjectTeacherForm t={t} locale={locale} classId={d.class!.id} back={self} subject={s} teachers={d.teachers} />
-                              : <span>{s.teacher_name || "—"}{s.hours > 0 && <span className="text-xs text-ink-500"> · {formatHours(s.hours)}</span>}</span>}
-                          </td>
-                          <td className={`py-2 text-end tabular-nums ${s.hours > 0 && s.scheduled !== s.hours ? "text-warning-700" : ""}`}>
-                            {formatHours(s.scheduled)}{s.hours > 0 && <span className="text-xs text-ink-500"> / {formatHours(s.hours)}</span>}
-                          </td>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead className="text-xs text-ink-500">
+                        <tr className="border-b border-sand-200">
+                          <th className="py-2 text-start font-medium">{k.subject}</th>
+                          <th className="py-2 text-start font-medium">{k.teacherHours}</th>
+                          <th className="py-2 text-end font-medium">{t.teachers.scheduled}</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {d.subjects.map((s) => (
+                          <tr key={s.id} className="border-b border-sand-100 last:border-0">
+                            <td className="py-2 font-medium">{s.name}</td>
+                            <td className="py-2">
+                              {editable && d.teachers.length > 0
+                                ? <SubjectTeacherForm t={t} locale={locale} classId={d.class!.id} back={self} subject={s} teachers={d.teachers} />
+                                : <span>{s.teacher_name || "—"}{s.hours > 0 && <span className="text-xs text-ink-500"> · {formatHours(s.hours)}</span>}</span>}
+                            </td>
+                            <td className={`py-2 text-end tabular-nums ${s.hours > 0 && s.scheduled !== s.hours ? "text-warning-700" : ""}`}>
+                              {formatHours(s.scheduled)}{s.hours > 0 && <span className="text-xs text-ink-500"> / {formatHours(s.hours)}</span>}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
                 {editable && d.teachers.length === 0 && (
                   <p className="mt-3 text-sm text-ink-500">{k.noTeachers} <Link href={`/${locale}/school/teachers`} className="font-semibold text-brand-700 hover:underline">{k.addTeachers}</Link></p>

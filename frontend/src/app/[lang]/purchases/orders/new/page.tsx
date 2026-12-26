@@ -34,7 +34,7 @@ async function DatedForm({ dict, locale }: { dict: Dictionary; locale: Locale })
   expected.setUTCDate(expected.getUTCDate() + 7);
   const p = dict.po;
   // The vendor bill form, with the order's wording: supplier quote reference, expected arrival.
-  const t = { ...formLabels(dict, "purchase"), lines: p.lines, sampleLine: p.sampleLine };
+  const t = { ...formLabels(dict, "purchase"), lines: p.lines };
   const bill = { ...dict.bills, supplierRef: p.ref, supplierRefPlaceholder: p.refPlaceholder, deductionHint: p.hint };
   return (
     <InvoiceForm t={t} locale={locale} currencies={currencies} today={iso(now)} due={iso(expected)} action={createPurchaseOrder} bill={bill}

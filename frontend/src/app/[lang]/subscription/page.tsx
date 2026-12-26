@@ -76,35 +76,37 @@ async function Details({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         ) : billing.invoices.length === 0 ? (
           <p className="text-sm text-ink-500">{t.noInvoices}</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead className="text-start text-ink-500">
-              <tr>
-                <th className="py-2 text-start font-medium">{t.number}</th>
-                <th className="py-2 text-start font-medium">{t.date}</th>
-                <th className="py-2 text-start font-medium">{t.due}</th>
-                <th className="py-2 text-end font-medium">{t.amount}</th>
-                <th className="py-2 text-start font-medium ps-4">{t.status}</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {billing.invoices.map((inv) => (
-                <tr key={inv.id} className="border-t border-sand-100">
-                  <td className="py-3 font-medium"><bdi>{inv.number}</bdi></td>
-                  <td className="py-3">{inv.date ? formatDate(inv.date, locale) : "—"}</td>
-                  <td className="py-3">{inv.due ? formatDate(inv.due, locale) : "—"}</td>
-                  <td className="py-3 text-end" dir="ltr">{money(inv.total)}</td>
-                  <td className="py-3 ps-4"><Badge tone={inv.paid ? "success" : "warning"}>{inv.paid ? dict.saas.pay.paid : dict.saas.pay.unpaid}</Badge></td>
-                  <td className="py-3 text-end">
-                    <Link href={`/${locale}/${inv.payPath.replace(/^[a-z]{2}\//, "")}`}
-                      className={inv.paid ? "text-brand-700 hover:underline" : "rounded-xl bg-brand-600 px-3 py-1.5 font-semibold text-white hover:bg-brand-700"}>
-                      {inv.paid ? t.view : t.pay}
-                    </Link>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-start text-ink-500">
+                <tr>
+                  <th className="py-2 text-start font-medium">{t.number}</th>
+                  <th className="py-2 text-start font-medium">{t.date}</th>
+                  <th className="py-2 text-start font-medium">{t.due}</th>
+                  <th className="py-2 text-end font-medium">{t.amount}</th>
+                  <th className="py-2 text-start font-medium ps-4">{t.status}</th>
+                  <th />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {billing.invoices.map((inv) => (
+                  <tr key={inv.id} className="border-t border-sand-100">
+                    <td className="py-3 font-medium"><bdi>{inv.number}</bdi></td>
+                    <td className="py-3">{inv.date ? formatDate(inv.date, locale) : "—"}</td>
+                    <td className="py-3">{inv.due ? formatDate(inv.due, locale) : "—"}</td>
+                    <td className="py-3 text-end"><bdi dir="ltr">{money(inv.total)}</bdi></td>
+                    <td className="py-3 ps-4"><Badge tone={inv.paid ? "success" : "warning"}>{inv.paid ? dict.saas.pay.paid : dict.saas.pay.unpaid}</Badge></td>
+                    <td className="py-3 text-end">
+                      <Link href={`/${locale}/${inv.payPath.replace(/^[a-z]{2}\//, "")}`}
+                        className={inv.paid ? "text-brand-700 hover:underline" : "rounded-xl bg-brand-600 px-3 py-1.5 font-semibold text-white hover:bg-brand-700"}>
+                        {inv.paid ? t.view : t.pay}
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
     </div>

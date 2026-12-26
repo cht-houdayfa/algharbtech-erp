@@ -71,19 +71,21 @@ async function AdvanceView({ dict, locale, params }: { dict: Dictionary; locale:
           </Card>
           <Card>
             <h2 className="mb-3 text-lg font-semibold">{x.advances.schedule}</h2>
-            <table className="w-full text-sm">
-              <tbody>
-                {a.schedule.map((r) => (
-                  <tr key={r.month} className="border-t border-sand-200 first:border-0">
-                    <td className="py-2 capitalize">
-                      {r.payslip_id ? <Link href={`/${locale}/payroll/${r.payslip_id}`} className="text-brand-700 hover:underline">{month(r.month)}</Link> : month(r.month)}
-                    </td>
-                    <td className="py-2 text-end"><Badge tone={r.state === "done" ? "success" : r.state === "draft" ? "warning" : "neutral"}>{x.advances.scheduleStates[r.state]}</Badge></td>
-                    <td className="py-2 text-end tabular-nums">{money(r.amount)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <tbody>
+                  {a.schedule.map((r) => (
+                    <tr key={r.month} className="border-t border-sand-200 first:border-0">
+                      <td className="py-2 capitalize">
+                        {r.payslip_id ? <Link href={`/${locale}/payroll/${r.payslip_id}`} className="text-brand-700 hover:underline">{month(r.month)}</Link> : month(r.month)}
+                      </td>
+                      <td className="py-2 text-end"><Badge tone={r.state === "done" ? "success" : r.state === "draft" ? "warning" : "neutral"}>{x.advances.scheduleStates[r.state]}</Badge></td>
+                      <td className="py-2 text-end tabular-nums">{money(r.amount)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="mt-3 text-xs text-ink-500">{x.advances.scheduleHelp}</p>
           </Card>
         </div>

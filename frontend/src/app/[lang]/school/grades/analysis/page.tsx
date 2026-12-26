@@ -102,9 +102,9 @@ async function View({ dict, locale, searchParams }: { dict: Dictionary; locale: 
                   <tr key={c.id} className="border-b border-sand-100 last:border-0">
                     <td className="py-2"><Link href={`/${locale}/school/grades/council?class=${c.id}&term=${term}`} className="font-medium hover:underline">{c.name}</Link> <span className="text-xs text-ink-500">{c.level_name} · /{c.scale}</span></td>
                     <td className="px-2 py-2 text-end font-semibold tabular-nums">{n2(c.average)}</td>
-                    {term === "2" && <td className={`px-2 py-2 text-end tabular-nums ${delta !== null && delta < 0 ? "text-danger-700" : "text-ink-500"}`} dir="ltr">{delta === null ? "" : `${delta > 0 ? "+" : ""}${delta.toFixed(2)}`}</td>}
+                    {term === "2" && <td className={`px-2 py-2 text-end tabular-nums ${delta !== null && delta < 0 ? "text-danger-700" : "text-ink-500"}`}><bdi dir="ltr">{delta === null ? "" : `${delta > 0 ? "+" : ""}${delta.toFixed(2)}`}</bdi></td>}
                     <td className="px-2 py-2 text-end tabular-nums">{pct(c.success)}</td>
-                    <td className="px-2 py-2 text-end tabular-nums text-ink-500" dir="ltr">{n2(c.best)} · {n2(c.lowest)}</td>
+                    <td className="px-2 py-2 text-end tabular-nums text-ink-500"><bdi dir="ltr">{n2(c.best)} · {n2(c.lowest)}</bdi></td>
                     <td className="px-2 py-2">
                       <span className="flex h-6 items-end gap-0.5" aria-label={c.distribution.join(" · ")} dir="ltr">
                         {c.distribution.map((n, i) => <span key={i} className={`w-2.5 rounded-sm ${i < 2 ? "bg-danger-700" : "bg-brand-500"}`} style={{ height: `${Math.max(n ? 15 : 4, (n / most) * 100)}%`, opacity: n ? 1 : 0.25 }} />)}

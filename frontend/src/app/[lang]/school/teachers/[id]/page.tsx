@@ -87,28 +87,30 @@ async function View({ dict, locale, params, searchParams }: { dict: Dictionary; 
         <Card className="xl:col-span-2">
           <h2 className="mb-3 font-semibold">{k.assignments}</h2>
           {d.assignments.length === 0 ? <p className="mb-4 text-sm text-ink-500">{k.noAssignments}</p> : (
-            <table className="mb-5 w-full text-sm">
-              <thead className="text-xs text-ink-500">
-                <tr className="border-b border-sand-200">
-                  <th className="py-2 text-start font-medium">{t.students.class}</th>
-                  <th className="py-2 text-start font-medium">{k.subject}</th>
-                  <th className="py-2 text-end font-medium">{k.hoursWeek}</th>
-                  <th className="py-2 text-end font-medium">{k.scheduled}</th>
-                  {d.manager && <th className="py-2" />}
-                </tr>
-              </thead>
-              <tbody>
-                {d.assignments.map((a) => (
-                  <tr key={a.id} className="border-b border-sand-100 last:border-0">
-                    <td className="py-2"><Link href={`/${locale}/school/timetable?class=${a.class_id}${d.year ? `&year=${d.year.id}` : ""}`} className="text-brand-700 hover:underline"><bdi>{a.class_name}</bdi></Link></td>
-                    <td className="py-2">{a.subject_name}</td>
-                    <td className="py-2 text-end tabular-nums">{formatHours(a.hours)}</td>
-                    <td className={`py-2 text-end tabular-nums ${a.scheduled < a.hours ? "text-warning-700" : ""}`}>{formatHours(a.scheduled)}</td>
-                    {d.manager && <td className="py-2 text-end"><RemoveAssignment t={t} locale={locale} assignment={a.id} back={self} /></td>}
+            <div className="overflow-x-auto">
+              <table className="mb-5 w-full text-sm">
+                <thead className="text-xs text-ink-500">
+                  <tr className="border-b border-sand-200">
+                    <th className="py-2 text-start font-medium">{t.students.class}</th>
+                    <th className="py-2 text-start font-medium">{k.subject}</th>
+                    <th className="py-2 text-end font-medium">{k.hoursWeek}</th>
+                    <th className="py-2 text-end font-medium">{k.scheduled}</th>
+                    {d.manager && <th className="py-2" />}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {d.assignments.map((a) => (
+                    <tr key={a.id} className="border-b border-sand-100 last:border-0">
+                      <td className="py-2"><Link href={`/${locale}/school/timetable?class=${a.class_id}${d.year ? `&year=${d.year.id}` : ""}`} className="text-brand-700 hover:underline"><bdi>{a.class_name}</bdi></Link></td>
+                      <td className="py-2">{a.subject_name}</td>
+                      <td className="py-2 text-end tabular-nums">{formatHours(a.hours)}</td>
+                      <td className={`py-2 text-end tabular-nums ${a.scheduled < a.hours ? "text-warning-700" : ""}`}>{formatHours(a.scheduled)}</td>
+                      {d.manager && <td className="py-2 text-end"><RemoveAssignment t={t} locale={locale} assignment={a.id} back={self} /></td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
           {d.manager && d.year?.state !== "closed" && d.classes.length > 0 && (
             <div className="rounded-xl bg-sand-50 p-4"><AssignmentForm t={t} locale={locale} teacher={id} back={self} classes={d.classes} /></div>

@@ -12,7 +12,7 @@ export async function UserMenu({ locale, dict }: { locale: Locale; dict: Diction
       <span className="hidden text-ink-500 sm:inline">
         {dict.app.signedInAs} <span className="font-semibold text-ink-900">{session.name}</span>
       </span>
-      <button type="submit" className="rounded-lg px-3 py-1.5 text-brand-700 hover:bg-brand-50">{dict.app.logout}</button>
+      <button type="submit" className="whitespace-nowrap rounded-lg px-2 py-1.5 text-brand-700 sm:px-3 hover:bg-brand-50">{dict.app.logout}</button>
     </form>
   );
 }

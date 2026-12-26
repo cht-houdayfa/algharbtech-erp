@@ -91,13 +91,13 @@ export function SettingsForm({ t, locale, id, initial }: {
         <p className="mb-3 text-xs text-ink-500">{t.adjustmentsHelp}</p>
         <div className="flex flex-col gap-2">
           {rows.map((r, i) => (
-            <div key={i} className="grid grid-cols-[8.5rem_minmax(10rem,1fr)_9rem_auto] items-center gap-2">
+            <div key={i} className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[8.5rem_minmax(10rem,1fr)_9rem_auto] items-center gap-2">
               <select aria-label={t.direction} value={r.kind} onChange={(e) => update(i, { kind: e.target.value as Row["kind"] })} className={`${inputClass} py-1.5`}>
                 <option value="add">{t.add}</option>
                 <option value="deduct">{t.deduct}</option>
               </select>
               <input aria-label={t.description} placeholder={t.description} value={r.name} onChange={(e) => update(i, { name: e.target.value })}
-                aria-invalid={invalid.has(`adjustment-${i}`)} className={`${inputClass} py-1.5`} />
+                aria-invalid={invalid.has(`adjustment-${i}`)} className={`${inputClass} order-first col-span-full py-1.5 sm:order-none sm:col-span-1`} />
               <input aria-label={t.amount} placeholder="0,00" inputMode="decimal" dir="ltr" value={r.amount} onChange={(e) => update(i, { amount: e.target.value })}
                 aria-invalid={invalid.has(`adjustment-${i}`)} className={`${inputClass} py-1.5 tabular-nums`} />
               <button type="button" onClick={() => setRows(rows.filter((_r, j) => j !== i))}

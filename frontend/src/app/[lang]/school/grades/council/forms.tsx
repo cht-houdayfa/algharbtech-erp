@@ -60,7 +60,7 @@ export function CouncilForm({ t, locale, council }: { t: T; locale: Locale; coun
                   {p.risk.length > 0 && <span className="ms-2"><Badge tone="warning">{g.riskShort}</Badge></span>}
                 </td>
                 <td className="px-2 py-2 text-end font-bold tabular-nums">{n2(p.average)}</td>
-                <td className={`px-2 py-2 text-end tabular-nums ${p.delta !== null && p.delta < 0 ? "text-danger-700" : "text-ink-500"}`} dir="ltr">{p.delta === null ? "" : `${p.delta > 0 ? "+" : ""}${p.delta.toFixed(2)}`}</td>
+                <td className={`px-2 py-2 text-end tabular-nums ${p.delta !== null && p.delta < 0 ? "text-danger-700" : "text-ink-500"}`}><bdi dir="ltr">{p.delta === null ? "" : `${p.delta > 0 ? "+" : ""}${p.delta.toFixed(2)}`}</bdi></td>
                 <td className="px-2 py-2">{p.mention && <Badge tone={MENTION_TONE[p.mention]}>{g.mentions[p.mention]}</Badge>}</td>
                 <td className="px-2 py-2 text-center tabular-nums" dir="ltr">{p.absent}{p.unjustified > 0 ? ` (${p.unjustified})` : ""}</td>
                 <td className="px-2 py-2 text-center tabular-nums">{p.incidents || ""}</td>
