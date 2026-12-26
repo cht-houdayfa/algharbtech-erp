@@ -43,6 +43,8 @@ export async function createProduct(_prev: ProductFormState, form: FormData): Pr
         cost: money(form.get("cost")),
         sale_tax_id: saleTax(vat),
         purchase_tax_id: purchaseTax("goods", vat)[0] ?? false,
+        uom: form.get("uom") === "kg" ? "kg" : "unit",
+        shelf: String(form.get("shelf") ?? "").trim().slice(0, 64),
         qty,
         min_qty: minQty,
         tracking,

@@ -6,13 +6,13 @@ import { RollOutbox } from "./roll-outbox";
 import { CompanyName, UserMenu } from "./user-menu";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { editionNav, editionQuick, type NavKey } from "@/lib/edition";
+import { editionNav, editionQuick, isGroceryEdition, type NavKey } from "@/lib/edition";
 
 const navItems = editionNav();
 // The phone's bottom bar: the most used screens, the rest under "More".
 const quick = editionQuick();
 const hrefs: Partial<Record<NavKey, string>> = {
-  dashboard: "", crm: "/crm", invoices: "/invoices", collection: "/collection", sales: "/sales", pos: "/pos", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", manufacturing: "/manufacturing", projects: "/projects", school: "/school", import: "/import", accounting: "/bank", payroll: "/payroll", subscription: "/subscription", settings: "/settings",
+  dashboard: "", crm: "/crm", invoices: "/invoices", collection: "/collection", sales: "/sales", pos: "/pos", debts: "/debts", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", manufacturing: "/manufacturing", projects: "/projects", school: "/school", import: "/import", accounting: "/bank", payroll: "/payroll", subscription: "/subscription", settings: "/settings",
 };
 
 export function Shell({ locale, dict, active, path, children }: {
@@ -39,9 +39,9 @@ export function Shell({ locale, dict, active, path, children }: {
             <span key={key} className={`${cls} cursor-default opacity-60`}>{dict.nav[key]}</span>
           );
         })}
-        <Link href={`/${locale}/design-system`} className={`mt-auto rounded-xl px-3 py-2 text-sm ${active === "designSystem" ? "bg-white/10 font-semibold text-white" : "hover:bg-white/5"}`}>
+        {!isGroceryEdition() && <Link href={`/${locale}/design-system`} className={`mt-auto rounded-xl px-3 py-2 text-sm ${active === "designSystem" ? "bg-white/10 font-semibold text-white" : "hover:bg-white/5"}`}>
           {dict.nav.designSystem}
-        </Link>
+        </Link>}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-1 border-b border-sand-200 bg-white px-3 py-2 sm:gap-4 sm:px-6 sm:py-3">

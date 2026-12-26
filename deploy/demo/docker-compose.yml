@@ -39,7 +39,10 @@ services:
       context: ../../frontend
       args:
         # "school": the schools-only edition (school menus only, home = school dashboard).
+        # "grocery": the grocery edition (till, customer credit, stock, purchases; home = the shop's day).
         APP_EDITION: ${DEMO_EDITION:-}
+        # The shop's name on the sign-in page (grocery edition).
+        APP_BRAND: ${DEMO_BRAND:-}
     restart: unless-stopped
     depends_on:
       - odoo

@@ -28,7 +28,8 @@
     "projects": "Projects",
     "school": "School",
     "more": "More",
-    "menu": "Main menu"
+    "menu": "Main menu",
+    "debts": "Customer credit"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -190,7 +191,8 @@
     },
     "code": "Authentication code",
     "totpHelp": "Your account uses two-step verification. Enter the 6-digit code from your authenticator app.",
-    "verify": "Verify"
+    "verify": "Verify",
+    "subtitleGrocery": "Sign in to open the till and run your shop."
   },
   "invoices": {
     "title": "Invoices",
@@ -494,7 +496,8 @@
       "qty": "Enter a quantity of zero or more.",
       "generic": "Odoo refused the action:",
       "lot": "Enter the lot or serial number.",
-      "expiry": "Invalid expiry date."
+      "expiry": "Invalid expiry date.",
+      "price": "Enter a price of 0 or more."
     },
     "lots": {
       "title": "Lots in stock",
@@ -537,7 +540,17 @@
       "search": "Lot or product",
       "count": "{count} lots",
       "emptyList": "No lot matches."
-    }
+    },
+    "unit": "Sold",
+    "units": {
+      "unit": "By the unit",
+      "kg": "By the kilo"
+    },
+    "shelf": "Till category",
+    "shelfHelp": "E.g. Drinks, Dairy. A new name creates the category.",
+    "detailsTitle": "Price and details",
+    "saveDetails": "Save changes",
+    "detailsSaved": "{name}: changes saved."
   },
   "po": {
     "title": "Purchases",
@@ -1490,7 +1503,8 @@
       "stock": "Stock",
       "hr": "HR and payroll",
       "school_director": "School director",
-      "school_secretary": "Secretariat"
+      "school_secretary": "Secretariat",
+      "cashier": "Cashier"
     },
     "roleHelp": {
       "admin": "Everything, including settings and users",
@@ -1500,7 +1514,8 @@
       "stock": "Products, stock and deliveries",
       "hr": "Employees, payslips and declarations",
       "school_director": "The whole school, including years, levels and fees",
-      "school_secretary": "Pupils and families, billing and payments, absences"
+      "school_secretary": "Pupils and families, billing and payments, absences",
+      "cashier": "Till and customer credit"
     }
   },
   "invite": {
@@ -2610,7 +2625,26 @@
     "amount": "Amount",
     "reason": "Reason",
     "reasonPlaceholder": "Bank deposit, change float…",
-    "recordMove": "Record the cash move"
+    "recordMove": "Record the cash move",
+    "categories": "Categories",
+    "allCategories": "All",
+    "newCustomer": "New customer",
+    "customerName": "Customer's name",
+    "customerPhone": "Phone (optional)",
+    "addCustomer": "Add customer",
+    "cancel": "Cancel",
+    "credit": {
+      "method": "On credit",
+      "rest": "The rest",
+      "owes": "Owes:",
+      "balance": "Total owed now",
+      "chooseCustomer": "To sell on credit, choose the customer first.",
+      "paidBack": "Debt paid back",
+      "on": "Selling on credit is on",
+      "off": "Selling on credit is off",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off"
+    }
   },
   "mrp": {
     "title": "Manufacturing",
@@ -5841,6 +5875,50 @@
       "demo": "Odoo is not connected: this screen is in demo mode.",
       "reason": "Write the reason of the correction.",
       "lines": "Choose at least one line and its amount."
+    }
+  },
+  "shop": {
+    "title": "My shop today",
+    "sales": "Today's sales",
+    "orders": "{n} sale(s)",
+    "received": "Received today",
+    "receivedSub": "Cash, card and debts paid back",
+    "credit": "Sold on credit today",
+    "creditSub": "Added to customers' accounts",
+    "debts": "Total owed by customers",
+    "debtors": "{n} customer(s)",
+    "till": "Till",
+    "closed": "The till is closed. Open it to start selling.",
+    "inDrawer": "in the drawer",
+    "topDebtors": "Largest debts"
+  },
+  "debts": {
+    "title": "Customer credit",
+    "intro": "The shop's notebook: what each customer took on credit, what they paid and what they still owe.",
+    "total": "Total owed",
+    "customers": "Customers who owe",
+    "search": "Name or phone",
+    "none": "Nobody owes anything.",
+    "notFound": "No customer who owes matches.",
+    "lastPayment": "Last payment:",
+    "neverPaid": "No payment yet",
+    "back": "All customer credit",
+    "owes": "Still owes",
+    "payTitle": "Take a payment",
+    "noTill": "Open the till to take a payment.",
+    "amount": "Amount",
+    "all": "All",
+    "how": "Payment method",
+    "pay": "Record payment",
+    "paid": "Payment recorded:",
+    "history": "History",
+    "noHistory": "Nothing yet.",
+    "kinds": {
+      "sale": "Bought on credit",
+      "refund": "Return",
+      "invoice": "Invoice",
+      "payment": "Payment",
+      "other": "Other entry"
     }
   }
 }

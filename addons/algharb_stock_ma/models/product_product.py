@@ -53,6 +53,7 @@ class ProductProduct(models.Model):
             "code": self.default_code or "",
             "barcode": self.barcode or "",
             "uom": self.uom_id.name,
+            "weighed": self._algharb_weighed(),
             "category": self.categ_id.display_name or "",
             "qty": qty,
             "forecast": self.virtual_available,
@@ -223,6 +224,35 @@ class ProductProduct(models.Model):
             })
         return True
 
+    def _algharb_weighed(self):
+        """Sold in fractions (by weight, say), not by whole units."""
+        self.ensure_one()
+        kg = self.env.ref("uom.product_uom_kgm", raise_if_not_found=False)
+        return bool(kg) and self.uom_id._has_common_reference(kg)
+
+    @api.model
+    def _algharb_product_values(self, vals):
+        """Values other modules add to a product created or changed from the frontend (hook)."""
+        return {}
+
+    def algharb_update_product(self, vals):
+        """Changes a product from its page: name, barcode, sale price and cost (and what other modules add)."""
+        self.ensure_one()
+        name = (vals.get("name") or "").strip()[:200]
+        if not name:
+            raise UserError(_("Enter the product name."))
+        values = {"name": name, "barcode": (vals.get("barcode") or "").strip()[:64] or False}
+        for field, key in (("list_price", "price"), ("standard_price", "cost")):
+            if vals.get(key) is None:
+                continue
+            amount = float(vals[key])
+            if amount < 0:
+                raise UserError(_("Prices cannot be negative."))
+            if amount != self[field]:
+                values[field] = amount
+        self.write({**values, **self._algharb_product_values(vals)})
+        return True
+
     @api.model
     def _algharb_enable_lots(self):
         """Turns on lots and serial numbers for all users (the Inventory setting), once."""
@@ -245,8 +275,10 @@ class ProductProduct(models.Model):
         use_expiry = bool(vals.get("use_expiry")) and tracking != "none"
         if tracking != "none":
             self._algharb_enable_lots()
+        unit = self.env.ref("uom.product_uom_kgm" if vals.get("uom") == "kg" else "uom.product_uom_unit")
         product = self.create({
             "name": name,
+            "uom_id": unit.id,
             "type": "consu",
             "is_storable": True,
             "tracking": tracking,
@@ -259,6 +291,7 @@ class ProductProduct(models.Model):
             "standard_price": float(vals.get("cost") or 0),
             "taxes_id": [(6, 0, [vals["sale_tax_id"]])] if vals.get("sale_tax_id") else [(5, 0, 0)],
             "supplier_taxes_id": [(6, 0, [vals["purchase_tax_id"]])] if vals.get("purchase_tax_id") else [(5, 0, 0)],
+            **self._algharb_product_values(vals),
         })
         if float(vals.get("qty") or 0) > 0:
             if tracking == "none":

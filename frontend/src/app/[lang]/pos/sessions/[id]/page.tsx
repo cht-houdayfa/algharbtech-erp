@@ -74,7 +74,7 @@ async function Data({ dict, locale, params, searchParams }: { dict: Dictionary; 
                 <tbody>
                   {s.methods.map((m) => (
                     <tr key={m.id} className="border-b border-sand-100 last:border-0">
-                      <td className="py-2">{m.type === "cash" ? t.cash : m.name}</td>
+                      <td className="py-2">{m.type === "cash" ? t.cash : m.type === "pay_later" ? t.credit.method : m.name}</td>
                       <td className="py-2 text-ink-500">{t.payments.replace("{n}", String(m.count))}</td>
                       <td className="py-2 text-end font-medium tabular-nums"><bdi>{money(m.amount)}</bdi></td>
                     </tr>
@@ -83,17 +83,19 @@ async function Data({ dict, locale, params, searchParams }: { dict: Dictionary; 
                 </tbody>
               </table>
             </div>
-            <h2 className="mb-2 mt-6 font-semibold">{t.vatTitle}</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-ink-500"><tr className="border-b border-sand-200"><th className="py-2 text-start font-medium">{t.vat}</th><th className="py-2 text-end font-medium">{t.base}</th><th className="py-2 text-end font-medium">{t.vatAmount}</th></tr></thead>
-                <tbody>
-                  {s.taxes.map((x) => (
-                    <tr key={x.rate} className="border-b border-sand-100 last:border-0"><td className="py-2">{formatQty(x.rate, locale)}%</td><td className="py-2 text-end tabular-nums"><bdi>{money(x.base)}</bdi></td><td className="py-2 text-end tabular-nums"><bdi>{money(x.amount)}</bdi></td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            {s.taxes.some((x) => x.amount !== 0) && <>
+              <h2 className="mb-2 mt-6 font-semibold">{t.vatTitle}</h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="text-ink-500"><tr className="border-b border-sand-200"><th className="py-2 text-start font-medium">{t.vat}</th><th className="py-2 text-end font-medium">{t.base}</th><th className="py-2 text-end font-medium">{t.vatAmount}</th></tr></thead>
+                  <tbody>
+                    {s.taxes.map((x) => (
+                      <tr key={x.rate} className="border-b border-sand-100 last:border-0"><td className="py-2">{formatQty(x.rate, locale)}%</td><td className="py-2 text-end tabular-nums"><bdi>{money(x.base)}</bdi></td><td className="py-2 text-end tabular-nums"><bdi>{money(x.amount)}</bdi></td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>}
           </Card>
           <Card>
             <h2 className="mb-3 font-semibold">{t.salesList}</h2>
@@ -128,6 +130,9 @@ async function Data({ dict, locale, params, searchParams }: { dict: Dictionary; 
             {s.cash_difference !== false && <div className="flex justify-between"><dt className="text-ink-500">{t.difference}</dt><dd className={`font-semibold tabular-nums ${s.cash_difference ? "text-danger-700" : "text-success-700"}`}><bdi>{money(s.cash_difference)}</bdi></dd></div>}
             {s.cash_moves.map((m) => (
               <div key={m.id} className="flex justify-between gap-2"><dt className="text-ink-500">{m.amount > 0 ? t.moveKinds.in : t.moveKinds.out} · {m.reason}</dt><dd className="tabular-nums"><bdi>{money(m.amount)}</bdi></dd></div>
+            ))}
+            {s.debt_payments.map((p) => (
+              <div key={`d${p.id}`} className="flex justify-between gap-2"><dt className="text-ink-500">{t.credit.paidBack} · {p.customer} ({p.type === "cash" ? t.cash : p.method})</dt><dd className="tabular-nums"><bdi>{money(p.amount)}</bdi></dd></div>
             ))}
             {s.start && <div className="flex justify-between"><dt className="text-ink-500">{t.since}</dt><dd>{formatDateTime(s.start, locale)}</dd></div>}
             {s.stop && <div className="flex justify-between"><dt className="text-ink-500">{t.closedAt}</dt><dd>{formatDateTime(s.stop, locale)}</dd></div>}

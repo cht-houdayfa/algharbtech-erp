@@ -4,7 +4,9 @@ import { useActionState } from "react";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { adjustQuantity, countLot, setMinimum, type StockActionState } from "./actions";
+import { adjustQuantity, countLot, setMinimum, updateDetails, type StockActionState } from "./actions";
+
+import type { StockDetail } from "@/lib/stock";
 
 type T = Dictionary["stock"];
 type Props = { t: T; locale: Locale; id: number; name: string; value: number; warehouses?: { id: number; name: string }[]; warehouseLabel?: string };
@@ -79,4 +81,31 @@ export function LotCountForm({ t, locale, id, name, useExpiry, serial, warehouse
 export function MinimumForm(props: Props) {
   const { t } = props;
   return <QtyForm {...props} action={setMinimum} field="minQty" label={t.minQty} button={t.saveMin} busy={t.adjusting} help={t.minHelp} />;
+}
+
+/** Name, barcode, prices and till category of a product. */
+export function DetailsForm({ t, locale, product, shelves }: { t: T; locale: Locale; product: StockDetail; shelves: string[] }) {
+  const [state, action, pending] = useActionState<StockActionState, FormData>(updateDetails, {});
+  const known = t.errors as Record<string, string>;
+  const number = { type: "number", min: 0, step: "any", dir: "ltr" as const, className: inputClass, required: true };
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <input type="hidden" name="lang" value={locale} />
+      <input type="hidden" name="id" value={product.id} />
+      <Field label={t.name}><input name="name" required maxLength={200} defaultValue={product.name} className={inputClass} /></Field>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label={product.taxes.some(Boolean) ? t.price : t.columns.price}><input name="price" {...number} defaultValue={product.price} /></Field>
+        <Field label={t.cost}><input name="cost" {...number} defaultValue={product.cost} /></Field>
+      </div>
+      <Field label={t.barcode}><input name="barcode" maxLength={64} dir="ltr" inputMode="numeric" defaultValue={product.barcode} className={inputClass} /></Field>
+      {product.shelf !== undefined && (
+        <Field label={t.shelf}>
+          <input name="shelf" list="shelves" maxLength={64} defaultValue={product.shelf} className={inputClass} />
+          <datalist id="shelves">{shelves.map((s) => <option key={s} value={s} />)}</datalist>
+        </Field>
+      )}
+      <Button variant="secondary" disabled={pending}>{pending ? t.adjusting : t.saveDetails}</Button>
+      {state.error && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{known[state.error] ?? `${t.errors.generic} ${state.error}`}</p>}
+    </form>
+  );
 }

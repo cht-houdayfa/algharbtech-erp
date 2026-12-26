@@ -58,3 +58,25 @@ export async function countLot(_prev: StockActionState, form: FormData): Promise
 export async function setMinimum(_prev: StockActionState, form: FormData) {
   return run(form, "minQty", "algharb_set_min_qty", "min_qty", "minimum");
 }
+
+export async function updateDetails(_prev: StockActionState, form: FormData): Promise<StockActionState> {
+  const lang = String(form.get("lang") ?? "");
+  const id = Number(form.get("id"));
+  if (!isLocale(lang) || !Number.isInteger(id) || id <= 0) return { error: "Invalid request." };
+  if (!odooConfigured()) return { error: "demo" };
+  const name = String(form.get("name") ?? "").trim().slice(0, 200);
+  const price = parseQty(form.get("price")), cost = parseQty(form.get("cost"));
+  if (!name) return { error: "name" };
+  if (price === null || cost === null) return { error: "price" };
+  const session = await getSession();
+  if (!session) redirect(`/${lang}/login`);
+  try {
+    await odoo(session.key, "product.product", "algharb_update_product", { ids: [id], vals: {
+      name, price, cost, barcode: String(form.get("barcode") ?? "").trim().slice(0, 64),
+      ...(form.has("shelf") ? { shelf: String(form.get("shelf")).trim().slice(0, 64) } : {}),
+    } }, lang);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+  redirect(`/${lang}/inventory/${id}?saved=${encodeURIComponent(name)}`);
+}

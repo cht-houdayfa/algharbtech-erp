@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { editionNav, editionQuick, isSchoolEdition } from "./edition";
+import { editionNav, editionQuick, isGroceryEdition, isSchoolEdition } from "./edition";
 
 describe("edition", () => {
   it("shows everything by default", () => {
@@ -11,5 +11,11 @@ describe("edition", () => {
     expect(isSchoolEdition("school")).toBe(true);
     expect(editionNav("school")).toEqual(["school", "invoices", "collection", "payroll", "settings"]);
     expect(editionQuick("school").map(([k]) => k)).not.toContain("dashboard");
+  });
+  it("shows only what a grocery needs in the grocery edition", () => {
+    expect(isGroceryEdition("grocery")).toBe(true);
+    expect(isSchoolEdition("grocery")).toBe(false);
+    expect(editionNav("grocery")).toEqual(["dashboard", "pos", "debts", "inventory", "purchases", "invoices", "import", "settings"]);
+    expect(editionQuick("grocery").every(([k]) => editionNav("grocery").includes(k))).toBe(true);
   });
 });

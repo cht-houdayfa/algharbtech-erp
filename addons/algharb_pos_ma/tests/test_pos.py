@@ -1,4 +1,4 @@
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -8,6 +8,8 @@ class TestPos(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.Config = cls.env["pos.config"]
+        # Invoices of a Moroccan company need them.
+        cls.env.company.partner_id.write({"ma_ice": "001234567000089", "ma_if": "12345678"})
         cls.env.user.group_ids = [(4, cls.env.ref("point_of_sale.group_pos_manager").id)]
         tax = cls.env["account.tax"].create({"name": "TVA 20% test", "amount": 20, "type_tax_use": "sale",
                                              "company_id": cls.env.company.id})
@@ -100,3 +102,135 @@ class TestPos(TransactionCase):
         self.assertEqual([c["amount"] for c in detail["cash_moves"]], [300, -100])
         self.assertEqual(detail["cash_expected"], 300 - 100 + refund["total"])
 
+
+    def _customer(self, session, name="Fatima", phone="0661 11 22 33"):
+        return session.algharb_pos_customer_create(name, phone)["id"]
+
+    def test_credit_needs_the_option_and_a_customer(self):
+        self.config.algharb_pos_set_credit(True)
+        self.config.algharb_pos_set_credit(True)  # twice changes nothing
+        methods = {m.type: m.id for m in self.config._algharb_methods()}
+        self.assertEqual(list(methods), ["cash", "bank", "pay_later"])
+        self.assertTrue(self.config._algharb_row()["credit"])
+        session = self.env["pos.session"].browse(self.config.algharb_pos_open(100))
+        with self.assertRaises(UserError):  # not while the till is open
+            self.config.algharb_pos_set_credit(False)
+        tea = [{"product_id": self.tea.id, "qty": 1}]  # 60 MAD
+        with self.assertRaises(UserError):
+            session.algharb_pos_sell(tea, [{"method_id": methods["pay_later"], "amount": 60}])
+        customer = self._customer(session)
+        with self.assertRaises(UserError):  # more credit than the total would hand out cash
+            session.algharb_pos_sell(tea, [{"method_id": methods["pay_later"], "amount": 60},
+                                           {"method_id": methods["cash"], "amount": 20}], partner_id=customer)
+        self.assertEqual(self.env["res.partner"].browse(customer)._algharb_debt_balance(), 0)
+        with self.assertRaises(UserError):  # the same phone, typed another way
+            session.algharb_pos_customer_create("Autre", "+212 661-112233")
+        with self.assertRaises(UserError):
+            session.algharb_pos_customer_create("", "0661000000")
+
+    def test_credit_sale_paid_back(self):
+        self.config.algharb_pos_set_credit(True)
+        methods = {m.type: m.id for m in self.config._algharb_methods()}
+        session = self.env["pos.session"].browse(self.config.algharb_pos_open(100))
+        Partner = self.env["res.partner"]
+        customer = Partner.browse(self._customer(session))
+        # 3 teas = 180: 30 in cash, 150 on credit.
+        ticket = session.algharb_pos_sell([{"product_id": self.tea.id, "qty": 3}], [
+            {"method_id": methods["cash"], "amount": 30}, {"method_id": methods["pay_later"], "amount": 150}],
+            partner_id=customer.id)
+        self.assertEqual((ticket["change"], ticket["balance"]), (0, 150))
+        self.assertEqual(session.algharb_pos_customers("Fatima")[0]["balance"], 150)
+        with self.assertRaises(UserError):
+            customer.algharb_debt_pay(session.id, methods["cash"], 151)
+        with self.assertRaises(UserError):
+            customer.algharb_debt_pay(session.id, methods["pay_later"], 10)
+        self.assertEqual(customer.algharb_debt_pay(session.id, methods["cash"], 50)["balance"], 100)
+        self.assertEqual(customer.algharb_debt_pay(session.id, methods["bank"], 20)["balance"], 80)
+        # One tea comes back, taken off the account.
+        order = self.env["pos.order"].browse(ticket["id"])
+        order.algharb_pos_refund({str(ticket["lines"][0]["id"]): 1}, methods["pay_later"])
+        self.assertEqual(customer._algharb_debt_balance(), 20)
+        listed = Partner.algharb_debt_list("fatima")
+        self.assertEqual([(r["id"], r["balance"], r["last_amount"]) for r in listed["rows"]], [(customer.id, 20, 20)])
+        today = self.env["pos.config"].algharb_pos_today()
+        self.assertEqual((today["sales"], today["orders"], today["cash"], today["credit"], today["debts_paid"]),
+                         (120, 1, 30, 90, 70))
+        # The drawer: 100 + 30 + the 50 paid back in cash (not the card's 20, not the credit).
+        detail = session.algharb_pos_session_detail()
+        self.assertEqual(detail["cash_expected"], 180)
+        self.assertEqual(detail["cash_moves"], [])
+        self.assertEqual(sorted(p["amount"] for p in detail["debt_payments"]), [20, 50])
+        closed = session.algharb_pos_close(180)
+        self.assertEqual((closed["state"], closed["cash_difference"]), ("closed", 0))
+        # Closing moves the debt into accounting: the balance must not change, and payments are matched.
+        self.assertEqual(customer._algharb_debt_balance(), 20)
+        entries = customer.algharb_debt_detail()["entries"]
+        self.assertEqual(sorted(e["amount"] for e in entries), [-60, -50, -20, 150])
+        self.assertAlmostEqual(sum(e["amount"] for e in entries), 20)
+        receivable = self.env["account.move.line"].search([
+            ("partner_id", "=", customer.id), ("account_id.account_type", "=", "asset_receivable")])
+        self.assertAlmostEqual(sum(receivable.mapped("amount_residual")), 20)
+        self.assertFalse(receivable.filtered(lambda l: l.amount_residual < 0))
+        # The rest is paid the next day.
+        session = self.env["pos.session"].browse(self.config.algharb_pos_open(180))
+        self.assertEqual(customer.algharb_debt_pay(session.id, methods["cash"], 20)["balance"], 0)
+        self.assertFalse(receivable.filtered(lambda l: not l.reconciled))
+        self.assertFalse(Partner.algharb_debt_list("fatima")["rows"])
+        self.assertEqual(session.algharb_pos_close(200)["cash_difference"], 0)
+
+    def test_invoiced_credit_sale(self):
+        self.config.algharb_pos_set_credit(True)
+        methods = {m.type: m.id for m in self.config._algharb_methods()}
+        session = self.env["pos.session"].browse(self.config.algharb_pos_open(0))
+        customer = self.env["res.partner"].browse(self._customer(session))
+        ticket = session.algharb_pos_sell([{"product_id": self.tea.id, "qty": 1}],
+                                          [{"method_id": methods["pay_later"], "amount": 60}], customer.id, invoice=True)
+        self.assertEqual(ticket["balance"], 60)  # once: on the invoice, not also as a sale
+        customer.algharb_debt_pay(session.id, methods["cash"], 60)
+        invoice = self.env["account.move"].browse(ticket["invoice"]["id"])
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
+        session.algharb_pos_close(60)
+        self.assertEqual(customer._algharb_debt_balance(), 0)
+        self.assertEqual(sorted(e["amount"] for e in customer.algharb_debt_detail()["entries"]), [-60, 60])
+
+    def test_cashier_without_accounting_rights(self):
+        self.config.algharb_pos_set_credit(True)
+        methods = {m.type: m.id for m in self.config._algharb_methods()}
+        cashier = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Caissier", "login": "caissier-test", "tz": "Africa/Casablanca",
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id, self.env.ref("point_of_sale.group_pos_user").id])]})
+        session = self.env["pos.session"].with_user(cashier).browse(
+            self.config.with_user(cashier).algharb_pos_open(0))
+        customer = session.env["res.partner"].browse(self._customer(session, "Brahim", ""))
+        session.algharb_pos_sell([{"product_id": self.tea.id, "qty": 1}],
+                                 [{"method_id": methods["pay_later"], "amount": 60}], customer.id)
+        self.assertEqual(customer.algharb_debt_pay(session.id, methods["cash"], 10)["balance"], 50)
+        self.assertEqual(customer.algharb_debt_detail()["balance"], 50)
+        self.assertTrue(session.env["pos.config"].algharb_pos_today()["tills"])
+        self.assertEqual(session.algharb_pos_close(10)["state"], "closed")
+        # Someone without the till sees no customer's debts.
+        clerk = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Autre", "login": "autre-test", "group_ids": [(6, 0, [self.env.ref("base.group_user").id])]})
+        with self.assertRaises(AccessError):
+            customer.with_user(clerk).algharb_debt_detail()
+
+    def test_weight_and_categories(self):
+        Product = self.env["product.product"]
+        olives = Product.browse(Product.algharb_create_stock_product(
+            {"name": "Olives vertes", "uom": "kg", "price": 24, "qty": 10, "shelf": "Vrac"}))
+        self.assertEqual(olives.uom_id, self.env.ref("uom.product_uom_kgm"))
+        Product.algharb_create_stock_product({"name": "Lentilles", "uom": "kg", "price": 18, "shelf": "vrac"})
+        self.assertEqual(Product.algharb_shelves().count("Vrac"), 1)
+        session = self.env["pos.session"].browse(self.config.algharb_pos_open(0))
+        shelf = next(c for c in session.algharb_pos_categories() if c["name"] == "Vrac")
+        found = session.algharb_pos_catalog(category_id=shelf["id"])
+        self.assertEqual([(p["name"], p["weighed"]) for p in found], [("Lentilles", True), ("Olives vertes", True)])
+        self.assertFalse(session.algharb_pos_catalog("THE-T")[0]["weighed"])
+        ticket = session.algharb_pos_sell([{"product_id": olives.id, "qty": 0.35}],
+                                          [{"method_id": self._methods()["cash"], "amount": 8.4}])
+        self.assertEqual(ticket["total"], 8.4)
+        self.assertAlmostEqual(olives.qty_available, 9.65)
+        olives.algharb_update_product({"name": "Olives", "price": 26, "cost": 15, "shelf": ""})
+        self.assertEqual((olives.name, olives.list_price, olives.standard_price), ("Olives", 26, 15))
+        self.assertFalse(olives.pos_categ_ids)
+        self.assertEqual(olives.algharb_stock_detail()["shelf"], "")

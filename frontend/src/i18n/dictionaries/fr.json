@@ -28,7 +28,8 @@
     "projects": "Projets",
     "school": "École",
     "more": "Plus",
-    "menu": "Menu principal"
+    "menu": "Menu principal",
+    "debts": "Crédit clients"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -190,7 +191,8 @@
     },
     "code": "Code d'authentification",
     "totpHelp": "Votre compte utilise la vérification en deux étapes. Saisissez le code à 6 chiffres de votre application d'authentification.",
-    "verify": "Vérifier"
+    "verify": "Vérifier",
+    "subtitleGrocery": "Connectez-vous pour ouvrir la caisse et suivre votre magasin."
   },
   "invoices": {
     "title": "Factures",
@@ -494,7 +496,8 @@
       "qty": "Saisissez une quantité positive ou nulle.",
       "generic": "Odoo a refusé l'action :",
       "lot": "Saisissez le numéro de lot ou de série.",
-      "expiry": "Date de péremption invalide."
+      "expiry": "Date de péremption invalide.",
+      "price": "Saisissez un prix de 0 ou plus."
     },
     "lots": {
       "title": "Lots en stock",
@@ -537,7 +540,17 @@
       "search": "Lot ou article",
       "count": "{count} lots",
       "emptyList": "Aucun lot ne correspond."
-    }
+    },
+    "unit": "Vendu",
+    "units": {
+      "unit": "À l'unité",
+      "kg": "Au kilo"
+    },
+    "shelf": "Rayon en caisse",
+    "shelfHelp": "Ex. Boissons, Crèmerie. Un nouveau nom crée le rayon.",
+    "detailsTitle": "Prix et détails",
+    "saveDetails": "Enregistrer",
+    "detailsSaved": "{name} : modifications enregistrées."
   },
   "po": {
     "title": "Achats",
@@ -1490,7 +1503,8 @@
       "stock": "Stock",
       "hr": "RH et paie",
       "school_director": "Directeur de l'école",
-      "school_secretary": "Secrétariat"
+      "school_secretary": "Secrétariat",
+      "cashier": "Caissier"
     },
     "roleHelp": {
       "admin": "Tout, y compris les paramètres et les utilisateurs",
@@ -1500,7 +1514,8 @@
       "stock": "Produits, stock et livraisons",
       "hr": "Salariés, bulletins de paie et déclarations",
       "school_director": "Toute l'école, y compris années, niveaux et frais",
-      "school_secretary": "Élèves et familles, facturation et paiements, absences"
+      "school_secretary": "Élèves et familles, facturation et paiements, absences",
+      "cashier": "Caisse et crédit clients"
     }
   },
   "invite": {
@@ -2610,7 +2625,26 @@
     "amount": "Montant",
     "reason": "Motif",
     "reasonPlaceholder": "Versement banque, fond de monnaie…",
-    "recordMove": "Enregistrer le mouvement"
+    "recordMove": "Enregistrer le mouvement",
+    "categories": "Rayons",
+    "allCategories": "Tout",
+    "newCustomer": "Nouveau client",
+    "customerName": "Nom du client",
+    "customerPhone": "Téléphone (facultatif)",
+    "addCustomer": "Ajouter le client",
+    "cancel": "Annuler",
+    "credit": {
+      "method": "Sur le carnet",
+      "rest": "Le reste",
+      "owes": "Doit :",
+      "balance": "Total dû à ce jour",
+      "chooseCustomer": "Pour vendre à crédit, choisissez d'abord le client.",
+      "paidBack": "Dette remboursée",
+      "on": "Vente à crédit activée",
+      "off": "Vente à crédit désactivée",
+      "turnOn": "Activer",
+      "turnOff": "Désactiver"
+    }
   },
   "mrp": {
     "title": "Fabrication",
@@ -5841,6 +5875,50 @@
       "demo": "Odoo n'est pas connecté : cet écran est en mode démo.",
       "reason": "Indiquez le motif de la correction.",
       "lines": "Choisissez au moins une ligne et son montant."
+    }
+  },
+  "shop": {
+    "title": "Mon magasin aujourd'hui",
+    "sales": "Ventes du jour",
+    "orders": "{n} vente(s)",
+    "received": "Encaissé aujourd'hui",
+    "receivedSub": "Espèces, carte et dettes remboursées",
+    "credit": "Vendu à crédit aujourd'hui",
+    "creditSub": "Ajouté au carnet",
+    "debts": "Total dû par les clients",
+    "debtors": "{n} client(s)",
+    "till": "Caisse",
+    "closed": "La caisse est fermée. Ouvrez-la pour vendre.",
+    "inDrawer": "dans le tiroir",
+    "topDebtors": "Plus grosses dettes"
+  },
+  "debts": {
+    "title": "Crédit clients",
+    "intro": "Le carnet du magasin : ce que chaque client a pris à crédit, ce qu'il a payé et ce qu'il doit encore.",
+    "total": "Total des dettes",
+    "customers": "Clients débiteurs",
+    "search": "Nom ou téléphone",
+    "none": "Aucun client ne doit d'argent.",
+    "notFound": "Aucun client débiteur ne correspond.",
+    "lastPayment": "Dernier paiement :",
+    "neverPaid": "Aucun paiement pour l'instant",
+    "back": "Tous les clients débiteurs",
+    "owes": "Reste à payer",
+    "payTitle": "Encaisser un paiement",
+    "noTill": "Ouvrez la caisse pour encaisser.",
+    "amount": "Montant",
+    "all": "Tout",
+    "how": "Mode de paiement",
+    "pay": "Encaisser",
+    "paid": "Paiement enregistré :",
+    "history": "Historique",
+    "noHistory": "Aucune opération.",
+    "kinds": {
+      "sale": "Achat à crédit",
+      "refund": "Retour",
+      "invoice": "Facture",
+      "payment": "Paiement",
+      "other": "Autre écriture"
     }
   }
 }

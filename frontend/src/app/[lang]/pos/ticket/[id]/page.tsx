@@ -78,7 +78,7 @@ async function Receipt({ dict, locale, params, searchParams }: { dict: Dictionar
               <tr key={i} className="align-top">
                 <td className="py-0.5">
                   {l.name}
-                  <span className="block text-ink-500"><bdi>{formatQty(l.qty, locale)} × {money(l.unit)}</bdi>{l.discount ? ` (−${formatQty(l.discount, locale)}%)` : ""}</span>
+                  <span className="block text-ink-500"><bdi>{formatQty(l.qty, locale)}{l.weighed ? ` ${l.uom}` : ""} × {money(l.unit)}</bdi>{l.discount ? ` (−${formatQty(l.discount, locale)}%)` : ""}</span>
                   {l.lot && <span className="block text-ink-500">{t.lot} <bdi>{l.lot}</bdi></span>}
                 </td>
                 <td className="py-0.5 text-end tabular-nums"><bdi>{money(l.total)}</bdi></td>
@@ -89,18 +89,19 @@ async function Receipt({ dict, locale, params, searchParams }: { dict: Dictionar
         <div className="border-t border-dashed border-ink-500 pt-1.5">
           <p className="flex justify-between text-sm font-bold"><span>{t.totalTtc}</span><bdi>{money(r.total)}</bdi></p>
           {r.payments.map((p, i) => (
-            <p key={i} className="flex justify-between"><span>{p.type === "cash" ? t.cash : p.method}</span><bdi>{money(p.amount)}</bdi></p>
+            <p key={i} className="flex justify-between"><span>{p.type === "cash" ? t.cash : p.type === "pay_later" ? t.credit.method : p.method}</span><bdi>{money(p.amount)}</bdi></p>
           ))}
+          {r.balance !== false && <p className="mt-1 flex justify-between border-t border-dashed border-ink-500 pt-1 font-bold"><span>{t.credit.balance}</span><bdi>{money(r.balance)}</bdi></p>}
           {r.change > 0 && <p className="flex justify-between"><span>{t.change}</span><bdi>{money(r.change)}</bdi></p>}
         </div>
-        <table className="mt-1.5 w-full border-t border-dashed border-ink-500">
+        {r.taxes.some((x) => x.amount !== 0) && <table className="mt-1.5 w-full border-t border-dashed border-ink-500">
           <thead><tr><th className="pt-1 text-start font-normal">{t.rate}</th><th className="pt-1 text-end font-normal">{t.base}</th><th className="pt-1 text-end font-normal">{t.vatAmount}</th></tr></thead>
           <tbody>
             {r.taxes.map((x) => (
               <tr key={x.rate}><td>{formatQty(x.rate, locale)}%</td><td className="text-end tabular-nums"><bdi>{money(x.base)}</bdi></td><td className="text-end tabular-nums"><bdi>{money(x.amount)}</bdi></td></tr>
             ))}
           </tbody>
-        </table>
+        </table>}
         <p className="mt-3 text-center">{t.thanks}</p>
       </article>
     </>

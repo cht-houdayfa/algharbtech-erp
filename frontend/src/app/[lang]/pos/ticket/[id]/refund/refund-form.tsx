@@ -13,6 +13,8 @@ import { refund, type PosFormState } from "../../../actions";
 export function RefundForm({ t, locale, ticket }: { t: Dictionary["pos"]; locale: Locale; ticket: Ticket }) {
   const [state, action, pending] = useActionState<PosFormState, FormData>(refund, {});
   const [qty, setQty] = useState<Record<number, string>>({});
+  // Bought on credit: taken off the account rather than paid out, unless the cashier decides otherwise.
+  const onCredit = ticket.payments.some((p) => p.type === "pay_later");
   const money = (n: number) => formatMoney(n, ticket.currency, locale);
   const total = ticket.lines.reduce((s, l) => {
     const q = parseAmount(qty[l.id]);
@@ -58,8 +60,8 @@ export function RefundForm({ t, locale, ticket }: { t: Dictionary["pos"]; locale
         <div className="flex flex-col gap-4">
           <p className="flex items-center justify-between text-lg font-bold"><span>{t.toRefund}</span><bdi className="tabular-nums">{money(Math.round(total * 100) / 100)}</bdi></p>
           <Field label={t.refundWith}>
-            <select name="method" className={inputClass} defaultValue={ticket.methods[0]?.id}>
-              {ticket.methods.map((m) => <option key={m.id} value={m.id}>{m.type === "cash" ? t.cash : m.name}</option>)}
+            <select name="method" className={inputClass} defaultValue={(onCredit ? ticket.methods.find((m) => m.type === "pay_later") : undefined)?.id ?? ticket.methods[0]?.id}>
+              {ticket.methods.map((m) => <option key={m.id} value={m.id}>{m.type === "cash" ? t.cash : m.type === "pay_later" ? t.credit.method : m.name}</option>)}
             </select>
           </Field>
           {state.error && <p role="alert" className="rounded-xl bg-danger-100 px-3 py-2 text-sm text-danger-700">{known[state.error] ?? `${t.errors.generic} ${state.error}`}</p>}

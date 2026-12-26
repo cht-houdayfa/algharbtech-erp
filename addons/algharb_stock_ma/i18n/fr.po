@@ -339,3 +339,9 @@ msgstr "Seuls les utilisateurs du stock voient les alertes stock."
 
 #~ msgid "Products tracked by lot or serial number are validated in Odoo."
 #~ msgstr "Les articles suivis par lot ou numéro de série se valident dans Odoo."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "Prices cannot be negative."
+msgstr "Les prix ne peuvent pas être négatifs."
