@@ -129,9 +129,10 @@ if ! seeded; then
   seeded || { echo "The demo data did not finish loading (see the [demo] lines above)." >&2; exit 1; }
 fi
 
-# Several PDFs at once must not freeze the site (see report_url.sql). Odoo is stopped here: it reads this at start.
+# PDFs: no freeze when several are asked for at once, and a shorter wait (see pdf_settings.sql).
+# Odoo is stopped here: it reads this at start.
 docker compose stop odoo || true
-docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U odoo -d "${DB}" < report_url.sql
+docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U odoo -d "${DB}" < pdf_settings.sql
 
 docker compose up -d --remove-orphans
 
