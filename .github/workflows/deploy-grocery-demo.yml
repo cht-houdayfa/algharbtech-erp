@@ -113,6 +113,21 @@ jobs:
           done
           echo "::warning::The site does not answer yet (DNS or certificate may still be pending)."
 
+      # Product names by barcode come from Open Food Facts, asked by the server: report whether it can.
+      - name: Check the product database from the server
+        continue-on-error: true
+        run: |
+          ssh -o BatchMode=yes "$USER_NAME@$HOST" 'docker exec -i algharb-zouhir-frontend-1 node --input-type=module -' <<'JS' > facts.txt 2>&1 || true
+          for (const code of ["3017624010701", "3760044183738", "6111242100992", "9999999999994"]) {
+            try {
+              const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}?product_type=all&fields=product_name,product_name_ar,product_name_fr,brands,quantity`,
+                { headers: { "User-Agent": "retail-stock-form/1.0" }, signal: AbortSignal.timeout(15000) });
+              console.log(code, r.status, (await r.text()).slice(0, 300));
+            } catch (e) { console.log(code, String(e), String(e.cause ?? "")); }
+          }
+          JS
+          cat facts.txt
+
       - name: Check the other demos on the server
         if: always()
         run: |

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { odoo, odooConfigured } from "@/lib/odoo";
+import { jpegData } from "@/lib/photo";
 import { getSession } from "@/lib/session";
 import { parseQty } from "@/lib/stock-query";
 import { parseWarehouseId } from "@/lib/warehouse-query";
@@ -79,4 +80,20 @@ export async function updateDetails(_prev: StockActionState, form: FormData): Pr
     return { error: e instanceof Error ? e.message : String(e) };
   }
   redirect(`/${lang}/inventory/${id}?saved=${encodeURIComponent(name)}`);
+}
+
+/** Sets a product's picture (a small JPEG made on the phone, as a data URL); empty removes it. */
+export async function savePhoto(lang: string, id: number, photo: string): Promise<StockActionState> {
+  if (!isLocale(lang) || !Number.isInteger(id) || id <= 0) return { error: "Invalid request." };
+  if (!odooConfigured()) return { error: "demo" };
+  const data = photo ? jpegData(String(photo)) : "";
+  if (data === null) return { error: "Invalid request." };
+  const session = await getSession();
+  if (!session) redirect(`/${lang}/login`);
+  try {
+    await odoo(session.key, "product.product", "algharb_set_image", { ids: [id], data }, lang);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+  return {};
 }

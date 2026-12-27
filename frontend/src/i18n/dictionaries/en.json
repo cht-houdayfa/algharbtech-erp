@@ -550,7 +550,27 @@
     "shelfHelp": "E.g. Drinks, Dairy. A new name creates the category.",
     "detailsTitle": "Price and details",
     "saveDetails": "Save changes",
-    "detailsSaved": "{name}: changes saved."
+    "detailsSaved": "{name}: changes saved.",
+    "photo": {
+      "title": "Product photo",
+      "none": "No photo",
+      "add": "Take or choose a photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "working": "Saving…",
+      "failed": "This photo could not be read. Try another one.",
+      "offline": "The photo could not be saved. Check your connection."
+    },
+    "lookup": {
+      "help": "Scan the barcode first: we may find the product's name, brand and size.",
+      "searching": "Looking up the product…",
+      "exists": "This barcode already belongs to {name}.",
+      "openIt": "Open the product",
+      "check": "Check the name before saving. Source:",
+      "use": "Use this name",
+      "unknown": "This barcode was not found. Type the name yourself.",
+      "failed": "The lookup is not available right now. Type the name yourself."
+    }
   },
   "po": {
     "title": "Purchases",
@@ -2520,7 +2540,8 @@
     "failed": "The camera could not be opened. Close other apps that use it, then try again.",
     "added": "Added: {name}. Total: {total}",
     "unknown": "No product has the barcode {code}. Add it in Stock first.",
-    "offline": "The product could not be looked up. Check your connection."
+    "offline": "The product could not be looked up. Check your connection.",
+    "preparing": "Camera ready. Preparing the barcode reader for the first time…"
   },
   "pos": {
     "title": "Point of sale",

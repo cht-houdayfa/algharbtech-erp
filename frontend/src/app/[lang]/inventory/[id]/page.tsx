@@ -13,6 +13,7 @@ import { getStockProduct, listShelves } from "@/lib/stock";
 import { CreatedBanner } from "../../created-banner";
 import { StockBadge } from "../stock-badge";
 import { LotBadge } from "../lot-badge";
+import { ProductPhoto } from "./product-photo";
 import { AdjustForm, DetailsForm, LotCountForm, MinimumForm } from "./stock-actions";
 
 type Params = Promise<{ id: string }>;
@@ -78,6 +79,7 @@ async function ProductView({ dict, locale, params }: { dict: Dictionary; locale:
               {p.source === "demo" && <Badge tone="warning">{dict.dashboard.demoData}</Badge>}
             </p>
           </div>
+          <div className="mb-6"><ProductPhoto t={t} locale={locale} id={p.id} image={p.image ?? false} /></div>
           <dl className="grid gap-4 text-sm sm:grid-cols-3">
             {facts.map(([k, v]) => (
               <div key={k}>

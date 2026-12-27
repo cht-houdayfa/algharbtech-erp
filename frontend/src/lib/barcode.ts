@@ -21,3 +21,13 @@ export function onceShown(awayMs = 900): (code: string | null, now: number) => b
     return isNew;
   };
 }
+
+/** Whether a code is one makers print (with a correct check digit), so it can be looked up outside the shop: not a shop's own label. */
+export function isPublicBarcode(code: string): boolean {
+  if (!/^(\d{8}|\d{12,13})$/.test(code)) return false;
+  const digits = [...code].map(Number);
+  const sum = digits.slice(0, -1).reverse().reduce((total, d, i) => total + d * (i % 2 ? 1 : 3), 0);
+  if ((10 - (sum % 10)) % 10 !== digits.at(-1)) return false;
+  // Numbers left to shops for their own labels and articles they weigh.
+  return code.length === 8 ? !/^[02]/.test(code) : !/^(2|02|04)/.test(code.padStart(13, "0"));
+}

@@ -103,3 +103,15 @@ export function takeBusSlot(uid: number, now = Date.now()): boolean {
 export function resetBusLimits() {
   busCalls.clear();
 }
+
+// Open Food Facts allows 15 products a minute from one address: ours, for everyone together.
+export const LOOKUP_LIMITS = { all: 14, windowMs: 60 * 1000 } as const;
+let lookups: number[] = [];
+
+/** Reserves one question to the product database; false when over its limit. */
+export function takeLookupSlot(now = Date.now()): boolean {
+  lookups = lookups.filter((t) => now - t < LOOKUP_LIMITS.windowMs);
+  if (lookups.length >= LOOKUP_LIMITS.all) return false;
+  lookups.push(now);
+  return true;
+}

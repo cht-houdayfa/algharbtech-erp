@@ -42,6 +42,13 @@ async function zxingReader(): Promise<FrameReader> {
   };
 }
 
-export async function barcodeReader(): Promise<FrameReader> {
-  return (await nativeReader()) ?? zxingReader();
+let reader: Promise<FrameReader> | null = null;
+
+/** The reader of this browser, prepared once: call it ahead of time so the first scan does not wait for it. */
+export function barcodeReader(): Promise<FrameReader> {
+  reader ??= nativeReader().then((native) => native ?? zxingReader()).catch((e) => {
+    reader = null; // the network failed: try again next time
+    throw e;
+  });
+  return reader;
 }

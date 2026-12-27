@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { barcodeVariants } from "@/lib/barcode";
 import { formatMoney, formatQty } from "@/lib/format";
+import { productImage } from "@/lib/product-image";
 import type { PosMethod } from "@/lib/pos";
 import { addToCart, cartTotal, lineTotal, parseAmount, pickScanned, settle, stepQty, type CartLine } from "@/lib/pos-query";
 import { createCustomer, searchCatalog, searchCustomers, sell, type CatalogItem, type CustomerHit, type PosFormState } from "../actions";
@@ -107,6 +108,8 @@ export function Till({ t, scanText, locale, session, methods, initial, categorie
             {items.map((p) => (
               <button key={p.id} type="button" onClick={() => { add(p); searchRef.current?.focus(); }}
                 className="flex min-h-28 flex-col justify-between rounded-card bg-white p-3 text-start ring-1 ring-sand-200 transition hover:ring-brand-600">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a private picture, read as the signed-in user */}
+                {p.image && <img src={productImage(locale, p.id, p.image)} alt="" loading="lazy" className="mb-2 h-20 w-full object-contain" />}
                 <span className="text-sm font-semibold leading-snug">{p.name}</span>
                 <span className="mt-2 flex items-end justify-between gap-2">
                   <span className="text-xs text-ink-500">{p.code && <bdi>{p.code}</bdi>}{p.qty !== null && <span className={`block ${p.qty <= 0 ? "text-danger-700" : ""}`}>{t.inStock.replace("{qty}", `${formatQty(p.qty, locale)}${p.weighed ? ` ${p.uom}` : ""}`)}</span>}</span>

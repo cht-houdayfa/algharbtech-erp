@@ -18,6 +18,11 @@ export type ScanResult = { ok: boolean; message: string };
 export function BarcodeScan({ t, onCode, keepOpen = false }: { t: T; onCode: (code: string) => ScanResult | void | Promise<ScanResult | void>; keepOpen?: boolean }) {
   const [open, setOpen] = useState(false);
   const audio = useRef<AudioContext | null>(null);
+  // Phones without a reader of their own download ours (1 MB, once): once the page is shown, before it is needed.
+  useEffect(() => {
+    const timer = setTimeout(() => void barcodeReader().catch(() => {}), 1000);
+    return () => clearTimeout(timer);
+  }, []);
   const start = () => {
     // Phones only allow sound that a tap has started.
     try { audio.current ??= new AudioContext(); void audio.current.resume(); } catch { /* no sound then */ }
@@ -47,6 +52,7 @@ function Scanner({ t, keepOpen, onRead, onClose }: { t: T; keepOpen: boolean; on
   const video = useRef<HTMLVideoElement>(null);
   const [problem, setProblem] = useState<"denied" | "none" | "failed" | null>(null);
   const [ready, setReady] = useState(false);
+  const [reading, setReading] = useState(false);
   const [last, setLast] = useState<ScanResult | null>(null);
   const handle = useEffectEvent(async (code: string) => {
     const result = await onRead(code);
@@ -61,15 +67,19 @@ function Scanner({ t, keepOpen, onRead, onClose }: { t: T; keepOpen: boolean; on
       try {
         // Browsers hide the camera from pages that are not served over HTTPS.
         if (!navigator.mediaDevices?.getUserMedia) return setProblem("none");
-        const [got, read] = await Promise.all([
-          navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } } })
-            .then((s) => { stream = s; if (stopped) release(s); return s; }),
-          barcodeReader(),
-        ]);
-        if (stopped || !video.current) return;
-        video.current.srcObject = got;
+        const preparing = barcodeReader();
+        preparing.catch(() => {}); // reported below, once the camera is open
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        });
+        if (stopped || !video.current) return release(stream);
+        // The picture comes first: the reader may still be on its way the first time.
+        video.current.srcObject = stream;
         await video.current.play();
         setReady(true);
+        const read = await preparing;
+        if (stopped) return;
+        setReading(true);
         const look = async () => {
           if (stopped || !video.current) return;
           const code = await read(video.current).catch(() => null);
@@ -100,7 +110,7 @@ function Scanner({ t, keepOpen, onRead, onClose }: { t: T; keepOpen: boolean; on
         {ready && !problem && <div aria-hidden className="absolute inset-x-8 top-1/2 h-32 -translate-y-1/2 rounded-2xl ring-4 ring-white/80" />}
         {(problem || !ready) && <p role={problem ? "alert" : "status"} className="absolute inset-0 grid place-items-center p-8 text-center text-sm">{problem ? t[problem] : t.starting}</p>}
       </div>
-      <p role="status" className={`min-h-20 p-4 text-center text-sm ${last ? (last.ok ? "bg-success-700 font-semibold" : "bg-danger-700 font-semibold") : ""}`}>{last?.message ?? t.hint}</p>
+      <p role="status" className={`min-h-20 p-4 text-center text-sm ${last ? (last.ok ? "bg-success-700 font-semibold" : "bg-danger-700 font-semibold") : ""}`}>{last?.message ?? (ready && !reading && !problem ? t.preparing : t.hint)}</p>
     </dialog>
   );
 }
@@ -121,15 +131,21 @@ function signal(audio: AudioContext | null, ok: boolean) {
   tone.stop(audio.currentTime + (ok ? 0.1 : 0.3));
 }
 
-/** A barcode field of a form, typed, scanned with a reader, or read by the camera. */
-export function BarcodeInput({ t, name, defaultValue }: { t: T; name: string; defaultValue?: string }) {
+/** A barcode field of a form, typed, scanned with a reader, or read by the camera; `onCode` hears each new code. */
+export function BarcodeInput({ t, name, defaultValue = "", onCode }: { t: T; name: string; defaultValue?: string; onCode?: (code: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
+  const told = useRef(defaultValue);
+  const tell = () => {
+    const code = input.current?.value.trim() ?? "";
+    if (code !== told.current) onCode?.(code);
+    told.current = code;
+  };
   return (
     <span className="flex gap-2">
       {/* A reader ends with Enter: it must not send the form before the rest is filled in. */}
       <input ref={input} name={name} maxLength={64} dir="ltr" inputMode="numeric" defaultValue={defaultValue} className={inputClass}
-        onKeyDown={(e) => { if (e.key === "Enter") e.preventDefault(); }} />
-      <BarcodeScan t={t} onCode={(code) => { if (input.current) input.current.value = code; }} />
+        onBlur={tell} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); tell(); } }} />
+      <BarcodeScan t={t} onCode={(code) => { if (input.current) input.current.value = code; tell(); }} />
     </span>
   );
 }

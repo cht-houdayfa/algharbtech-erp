@@ -91,7 +91,7 @@ export async function closeSession(_prev: PosFormState, form: FormData): Promise
   redirect(`/${lang}/pos/sessions/${id}?closed=1`);
 }
 
-export type CatalogItem = { id: number; name: string; code: string; barcode: string; price: number; vat: number; uom: string; qty: number | null; tracking: string; weighed: boolean };
+export type CatalogItem = { id: number; name: string; code: string; barcode: string; price: number; vat: number; uom: string; qty: number | null; tracking: string; weighed: boolean; image: number | false };
 
 export async function searchCatalog(lang: string, session: number, query: string, category: number | null = null): Promise<CatalogItem[]> {
   if (!isLocale(lang) || !Number.isInteger(session) || session <= 0) return [];

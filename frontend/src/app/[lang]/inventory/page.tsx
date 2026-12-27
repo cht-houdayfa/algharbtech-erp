@@ -9,6 +9,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatMAD, formatQty } from "@/lib/format";
 import { listHref, PAGE_SIZE, parsePage } from "@/lib/invoice-query";
 import { OdooError, odooConfigured } from "@/lib/odoo";
+import { productImage } from "@/lib/product-image";
 import { requireSession } from "@/lib/session";
 import { listStock } from "@/lib/stock";
 import { parseStockFilter, STOCK_FILTERS } from "@/lib/stock-query";
@@ -122,8 +123,14 @@ async function StockView({ dict, locale, searchParams }: { dict: Dictionary; loc
                 {data.rows.map((r) => (
                   <tr key={r.id} className="border-b border-sand-100 last:border-0 hover:bg-sand-50">
                     <td className="py-3 pe-4">
-                      <Link href={`${base}/${r.id}`} className="font-medium text-brand-700 hover:underline">{r.name}</Link>
-                      {r.code && <span className="block text-xs text-ink-500"><bdi>{r.code}</bdi></span>}
+                      <span className="flex items-center gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- a private picture, read as the signed-in user */}
+                        {r.image && <img src={productImage(locale, r.id, r.image)} alt="" loading="lazy" className="size-10 shrink-0 rounded-lg bg-white object-contain" />}
+                        <span>
+                          <Link href={`${base}/${r.id}`} className="font-medium text-brand-700 hover:underline">{r.name}</Link>
+                          {r.code && <span className="block text-xs text-ink-500"><bdi>{r.code}</bdi></span>}
+                        </span>
+                      </span>
                     </td>
                     <td className="py-3 pe-4 text-end font-semibold tabular-nums">{formatQty(r.qty, locale)}{r.weighed ? ` ${r.uom}` : ""}</td>
                     <td className="py-3 pe-4 text-end tabular-nums text-ink-500">{formatQty(r.forecast, locale)}</td>
