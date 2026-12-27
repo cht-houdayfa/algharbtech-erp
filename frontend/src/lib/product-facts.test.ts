@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { productFacts } from "./product-facts";
+import { factsPhoto, productFacts } from "./product-facts";
 import { fitInside, jpegData } from "./photo";
 import { isPublicBarcode } from "./barcode";
 
@@ -19,8 +19,24 @@ describe("productFacts", () => {
     expect(of(p, "fr")).toBe("Tea سلطان");
   });
   it("knows when it knows nothing", () => {
-    for (const p of [undefined, null, {}, { product_name: "  ", quantity: "1 kg" }, { product_name: 5 }]) expect(of(p)).toBeUndefined();
+    for (const p of [undefined, null]) expect(of(p)).toBeUndefined();
+    expect(productFacts("1", "ar", { status: 0, product: {} })).toBeNull();
+    // Listed, but nobody has written its name yet.
+    for (const p of [{}, { product_name: "  ", quantity: "1 kg" }, { product_name: 5 }]) expect(of(p)).toBe("");
     expect(productFacts("1", "ar", null)).toBeNull();
+  });
+});
+
+describe("where it comes from", () => {
+  const image_front_url = "https://images.openbeautyfacts.org/images/products/611/126/415/3709/front_en.6.400.jpg";
+  it("names the sister database that answered", () => {
+    expect(productFacts("6111264153709", "ar", { status: 1, product: { image_front_url } }, "world.openbeautyfacts.org"))
+      .toEqual({ name: "", photo: image_front_url, source: "https://world.openbeautyfacts.org/product/6111264153709", site: "Open Beauty Facts" });
+    expect(productFacts("1", "ar", { product: {} }, "evil.example")?.site).toBe("Open Food Facts");
+  });
+  it("takes pictures from these databases only", () => {
+    expect(factsPhoto(image_front_url)).toBe(image_front_url);
+    for (const u of ["http://images.openfoodfacts.org/images/products/1.jpg", "https://images.openfoodfacts.org.evil.example/images/products/1.jpg", "https://127.0.0.1/images/products/1.jpg", "https://images.openfoodfacts.org/images/products/../../x.jpg", 5, undefined]) expect(factsPhoto(u)).toBe("");
   });
 });
 

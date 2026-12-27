@@ -32,7 +32,7 @@ export function ProductForm({ t, scan, locale, shelves, defaultVat }: { t: Dicti
     if (asked.current !== code) return; // another barcode was read since
     setAnswer(found);
     // Never over what the person has typed: only an empty name, or the one filled for the barcode before.
-    if (found.kind === "found") setName((now) => { if (now.trim() && now !== filled.current) return now; filled.current = found.name; return found.name; });
+    if (found.kind === "found" && found.name) setName((now) => { if (now.trim() && now !== filled.current) return now; filled.current = found.name; return found.name; });
   };
   return (
     <form action={action} className="grid gap-6 xl:grid-cols-3">
@@ -41,7 +41,7 @@ export function ProductForm({ t, scan, locale, shelves, defaultVat }: { t: Dicti
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-2 sm:col-span-2">
             <Field label={t.barcode} help={t.lookup.help}><BarcodeInput t={scan} name="barcode" onCode={barcodeRead} /></Field>
-            {answer && <Answer t={t.lookup} answer={answer} locale={locale} name={name} onUse={setName} />}
+            {answer && <Answer t={t.lookup} answer={answer} locale={locale} name={name} onUse={setName} photo={photo} onPhoto={setPhoto} />}
           </div>
           <div className="sm:col-span-2">
             <PhotoInput t={t.photo} src={photo} onPhoto={setPhoto}>
@@ -113,20 +113,30 @@ export function ProductForm({ t, scan, locale, shelves, defaultVat }: { t: Dicti
 }
 
 /** What the barcode told us, for the person to check. */
-function Answer({ t, answer, locale, name, onUse }: {
+function Answer({ t, answer, locale, name, onUse, photo, onPhoto }: {
   t: Dictionary["stock"]["lookup"]; answer: BarcodeAnswer | { kind: "searching" }; locale: Locale; name: string; onUse: (name: string) => void;
+  photo: string | null; onPhoto: (photo: string) => void;
 }) {
   const box = "rounded-xl px-3 py-2 text-sm";
   if (answer.kind === "exists") return (
     <p role="alert" className={`${box} bg-warning-100 text-warning-700`}>{t.exists.replace("{name}", answer.name)}{" "}
       <Link href={`/${locale}/inventory/${answer.id}`} className="font-semibold underline">{t.openIt}</Link></p>
   );
-  if (answer.kind === "found") return (
-    <p role="status" className={`${box} bg-success-100 text-success-700`}>
-      <span className="font-semibold"><bdi>{answer.name}</bdi></span>{" — "}{t.check}{" "}
-      <a href={answer.source} target="_blank" rel="noreferrer" className="underline"><bdi>Open Food Facts</bdi></a>
-      {name !== answer.name && <button type="button" onClick={() => onUse(answer.name)} className="ms-2 font-semibold underline">{t.use}</button>}
-    </p>
-  );
+  if (answer.kind === "found") {
+    const link = <a href={answer.source} target="_blank" rel="noreferrer" className="underline"><bdi>{answer.site}</bdi></a>;
+    return (
+      <div role="status" className={`${box} flex items-start gap-3 ${answer.name ? "bg-success-100 text-success-700" : "bg-warning-100 text-warning-700"}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small picture already in the page */}
+        {answer.photo && <img src={answer.photo} alt={t.photoOf} className="size-20 shrink-0 rounded-lg bg-white object-contain" />}
+        <div className="flex flex-col items-start gap-1.5">
+          {answer.name
+            ? <p><span className="font-semibold"><bdi>{answer.name}</bdi></span>{" — "}{t.check}{" "}{link}</p>
+            : <p>{t.unnamed}{" "}{link}</p>}
+          {answer.name && name !== answer.name && <button type="button" onClick={() => onUse(answer.name)} className="font-semibold underline">{t.use}</button>}
+          {answer.photo && photo !== answer.photo && <button type="button" onClick={() => onPhoto(answer.photo!)} className="font-semibold underline">{t.usePhoto}</button>}
+        </div>
+      </div>
+    );
+  }
   return <p role="status" className={`${box} bg-sand-100 text-ink-700`}>{t[answer.kind]}</p>;
 }

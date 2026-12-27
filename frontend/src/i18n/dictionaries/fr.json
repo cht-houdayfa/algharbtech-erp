@@ -569,7 +569,10 @@
       "check": "Vérifiez le nom avant d'enregistrer. Source :",
       "use": "Utiliser ce nom",
       "unknown": "Code-barres introuvable. Saisissez le nom vous-même.",
-      "failed": "Recherche impossible pour le moment. Saisissez le nom vous-même."
+      "failed": "Recherche impossible pour le moment. Saisissez le nom vous-même.",
+      "unnamed": "L'article est répertorié, mais sans nom. Saisissez-le vous-même. Source :",
+      "usePhoto": "Utiliser cette photo",
+      "photoOf": "Photo de l'article dans la base"
     }
   },
   "po": {

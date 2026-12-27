@@ -118,11 +118,14 @@ jobs:
         continue-on-error: true
         run: |
           ssh -o BatchMode=yes "$USER_NAME@$HOST" 'docker exec -i algharb-zouhir-frontend-1 node --input-type=module -' <<'JS' > facts.txt 2>&1 || true
-          for (const code of ["3017624010701", "3760044183738", "6111242100992", "9999999999994"]) {
+          for (const code of ["3017624010701", "6111242100992", "6111264153709"]) {
             try {
-              const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}?product_type=all&fields=product_name,product_name_ar,product_name_fr,brands,quantity`,
+              const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}?product_type=all&fields=product_name,product_name_ar,product_name_fr,brands,quantity,image_front_url`,
                 { headers: { "User-Agent": "retail-stock-form/1.0" }, signal: AbortSignal.timeout(15000) });
-              console.log(code, r.status, (await r.text()).slice(0, 300));
+              const answer = await r.text();
+              console.log(code, r.status, new URL(r.url).host, answer.slice(0, 400));
+              const photo = JSON.parse(answer).product?.image_front_url;
+              if (photo) { const p = await fetch(photo, { signal: AbortSignal.timeout(15000) }); console.log(code, "photo", p.status, p.headers.get("content-type"), (await p.arrayBuffer()).byteLength); }
             } catch (e) { console.log(code, String(e), String(e.cause ?? "")); }
           }
           JS

@@ -6,7 +6,7 @@ import { barcodeVariants } from "@/lib/barcode";
 import { purchaseTaxes, saleTaxes } from "@/lib/documents";
 import { odoo, odooConfigured } from "@/lib/odoo";
 import { jpegData } from "@/lib/photo";
-import { lookupProduct } from "@/lib/product-lookup";
+import { factsPhotoData, lookupProduct } from "@/lib/product-lookup";
 import { getSession } from "@/lib/session";
 import { parseQty, parseTracking } from "@/lib/stock-query";
 
@@ -67,7 +67,7 @@ export async function createProduct(_prev: ProductFormState, form: FormData): Pr
 
 export type BarcodeAnswer =
   | { kind: "exists"; id: number; name: string } // already one of the shop's products
-  | { kind: "found"; name: string; source: string }
+  | { kind: "found"; name: string; photo: string | null; source: string; site: string } // name empty: listed without one
   | { kind: "unknown" } | { kind: "failed" };
 
 /** What is known of a barcode typed or scanned in the form: the shop's own product, else the public database's. */
@@ -80,7 +80,7 @@ export async function lookupBarcode(lang: string, barcode: string): Promise<Barc
     const own = await odoo<{ id: number; name: string } | false>(session.key, "product.product", "algharb_find_barcode", { barcodes: barcodeVariants(code) }, lang);
     if (own) return { kind: "exists", ...own };
     const facts = await lookupProduct(code, lang);
-    return facts ? { kind: "found", ...facts } : { kind: "unknown" };
+    return facts ? { kind: "found", ...facts, photo: await factsPhotoData(facts.photo) } : { kind: "unknown" };
   } catch {
     return { kind: "failed" };
   }
