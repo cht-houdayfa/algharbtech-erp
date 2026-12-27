@@ -8,6 +8,9 @@ describe("productFacts", () => {
   it("joins name, brand and size once each", () => {
     expect(of({ product_name: "Lait entier", brands: "Centrale,Danone", quantity: "1 L" })).toBe("Lait entier Centrale 1 L");
     expect(of({ product_name: "Nutella 400g", brands: "Nutella", quantity: "400 g" })).toBe("Nutella 400g");
+    expect(of({ product_name: "Nutella", brands: "Ferrero", quantity: "400.0 g" })).toBe("Nutella Ferrero 400 g");
+    expect(of({ product_name: "Eau", quantity: "1.50 L" })).toBe("Eau 1.5 L");
+    expect(of({ product_name: "Eau", quantity: "6 x 100 g" })).toBe("Eau 6 x 100 g");
     expect(of({ product_name: "", brands: "Sidi Ali", quantity: "1,5 L" })).toBe("Sidi Ali 1,5 L");
   });
   it("prefers the person's language", () => {

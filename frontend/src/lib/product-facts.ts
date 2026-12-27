@@ -11,7 +11,7 @@ export function productFacts(code: string, locale: string, answer: unknown): Pro
   if (!product || typeof product !== "object") return null;
   const name = [`product_name_${locale}`, "product_name", "product_name_fr", "product_name_ar", "product_name_en"]
     .map((k) => text(product[k], 120)).find(Boolean) ?? "";
-  const brand = text(text(product.brands, 200).split(",")[0], 60), size = text(product.quantity, 30);
+  const brand = text(text(product.brands, 200).split(",")[0], 60), size = text(product.quantity, 30).replace(/([.,]\d*?)0+(?=\D|$)/g, "$1").replace(/[.,](?=\D|$)/g, ""); // "400.0 g" is 400 g
   if (!name && !brand) return null;
   const parts = [name];
   for (const part of [brand, size]) if (part && !plain(parts.join(" ")).includes(plain(part))) parts.push(part);
