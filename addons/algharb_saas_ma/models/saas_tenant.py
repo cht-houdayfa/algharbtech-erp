@@ -35,6 +35,7 @@ class SaasTenant(models.Model):
                        help="Database name and sub-domain of the company's ERP.")
     partner_id = fields.Many2one("res.partner", "Customer", required=True, readonly=True)
     plan_id = fields.Many2one("algharb.saas.plan", required=True, tracking=True)
+    addon_ids = fields.Many2many("algharb.saas.addon", string="Options", tracking=True)
     state = fields.Selection([
         ("trial", "Trial"),
         ("active", "Active"),
@@ -179,6 +180,7 @@ class SaasTenant(models.Model):
         params.set_param("algharb_saas.max_users", str(self.plan_id.max_users))
         params.set_param("algharb_saas.trial_end", fields.Date.to_string(self.trial_end))
         params.set_param("algharb_saas.plan", self.plan_id.code)
+        params.set_param("algharb_saas.addons", ",".join(sorted(self.addon_ids.mapped("code"))))
 
     def _sync_tenant(self):
         """Pushes the state and plan limits to each company's database; a suspension also ends open sessions."""
@@ -197,7 +199,7 @@ class SaasTenant(models.Model):
 
     def write(self, vals):
         result = super().write(vals)
-        if {"state", "plan_id", "trial_end"} & set(vals) and not self.env.context.get("algharb_no_sync"):
+        if {"state", "plan_id", "trial_end", "addon_ids"} & set(vals) and not self.env.context.get("algharb_no_sync"):
             self._sync_tenant()
         return result
 
@@ -213,6 +215,18 @@ class SaasTenant(models.Model):
         return self.invoice_ids.filtered(lambda m: m.state == "posted" and m.payment_state in ("not_paid", "partial")
                                          and m.invoice_date_due and m.invoice_date_due < limit)
 
+    def _algharb_enrolled(self, addon):
+        """How many employees the company has opened a per-employee option to, read in its own database."""
+        self.ensure_one()
+        if addon.code != "att_mobile" or not db_service.exp_db_exist(self.slug):
+            return 0
+        registry = odoo.modules.registry.Registry(self.slug)
+        with registry.cursor() as cr:
+            env = self._tenant_env(cr)
+            if "algharb.attendance.mobile" not in env:
+                return 0
+            return env["algharb.attendance.mobile"].search_count([("active", "=", True)])
+
     def _create_invoice(self, period_start):
         self.ensure_one()
         company = self.env.company
@@ -220,6 +234,12 @@ class SaasTenant(models.Model):
         if not tax:
             raise UserError(self.env._("The 20% sale VAT is missing: the control database needs the Moroccan chart."))
         period_end = add_month(period_start) - timedelta(days=1)
+        lines = [(self.plan_id.product_id, self.plan_id.name, 1, self.plan_id.price)]
+        for addon in self.addon_ids.filtered(lambda a: a.price):
+            quantity = self._algharb_enrolled(addon) if addon.per_employee else 1
+            if quantity:
+                lines.append((addon.product_id, addon.name, quantity, addon.price))
+        period = f"{self.slug} ({period_start:%d/%m/%Y} – {period_end:%d/%m/%Y})"
         invoice = self.env["account.move"].create({
             "move_type": "out_invoice",
             "partner_id": self.partner_id.id,
@@ -227,12 +247,12 @@ class SaasTenant(models.Model):
             "invoice_date": period_start,
             "invoice_date_due": period_start + timedelta(days=15),
             "invoice_line_ids": [(0, 0, {
-                "product_id": self.plan_id.product_id.id,
-                "name": f"{self.plan_id.name} — {self.slug} ({period_start:%d/%m/%Y} – {period_end:%d/%m/%Y})",
-                "quantity": 1,
-                "price_unit": self.plan_id.price,
+                "product_id": product.id,
+                "name": f"{name} — {period}",
+                "quantity": quantity,
+                "price_unit": price,
                 "tax_ids": [(6, 0, [tax])],
-            })],
+            }) for product, name, quantity, price in lines],
         })
         invoice.action_post()
         return invoice

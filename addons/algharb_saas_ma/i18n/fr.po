@@ -1,20 +1,9 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* algharb_saas_ma
-#
-msgid ""
-msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 23:17+0000\n"
-"PO-Revision-Date: 2026-12-07 23:17+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: fr\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_addon__price
+msgid "0: included, nothing is invoiced for it."
+msgstr "0 : inclus, rien n'est facturé."
 
 #. module: algharb_saas_ma
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__message_needaction
@@ -22,6 +11,7 @@ msgid "Action Needed"
 msgstr "Action requise"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__active
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__active
 #: model:ir.model.fields.selection,name:algharb_saas_ma.selection__algharb_saas_tenant__state__active
 msgid "Active"
@@ -31,6 +21,16 @@ msgstr "Actif"
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__slug
 msgid "Address"
 msgstr "Adresse"
+
+#. module: algharb_saas_ma
+#: model:product.template,name:algharb_saas_ma.product_addon_att_devices_product_template
+msgid "Algharb ERP option - Attendance devices"
+msgstr "Option Algharb ERP - Pointeuses"
+
+#. module: algharb_saas_ma
+#: model:product.template,name:algharb_saas_ma.product_addon_att_mobile_product_template
+msgid "Algharb ERP option - Phone clock-in"
+msgstr "Option Algharb ERP - Pointage mobile"
 
 #. module: algharb_saas_ma
 #: model:product.template,name:algharb_saas_ma.product_plan_business_product_template
@@ -58,6 +58,11 @@ msgid "Attachment Count"
 msgstr "Nombre de pièces jointes"
 
 #. module: algharb_saas_ma
+#: model:algharb.saas.addon,name:algharb_saas_ma.addon_att_devices
+msgid "Attendance devices"
+msgstr "Pointeuses"
+
+#. module: algharb_saas_ma
 #: model:algharb.saas.plan,name:algharb_saas_ma.plan_business
 msgid "Business"
 msgstr "Business"
@@ -68,6 +73,7 @@ msgid "Cancelled"
 msgstr "Résilié"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__code
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__code
 msgid "Code"
 msgstr "Code"
@@ -83,18 +89,21 @@ msgid "Contact Name"
 msgstr "Nom du contact"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__create_uid
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__create_uid
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__create_date
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__create_date
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__create_date
 msgid "Created on"
 msgstr "Créé le"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__currency_id
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__currency_id
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__currency_id
 msgid "Currency"
@@ -112,6 +121,7 @@ msgstr "Nom de la base de données et sous-domaine de l'ERP de la société."
 
 #. module: algharb_saas_ma
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_account_move__display_name
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__display_name
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__display_name
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__display_name
 msgid "Display Name"
@@ -165,6 +175,7 @@ msgstr "A un message"
 
 #. module: algharb_saas_ma
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_account_move__id
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__id
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__id
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__id
 msgid "ID"
@@ -182,6 +193,7 @@ msgid "If checked, some messages have a delivery error."
 msgstr "Si coché, certains messages ont une erreur de distribution."
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__product_id
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__product_id
 msgid "Invoiced product"
 msgstr "Produit facturé"
@@ -215,12 +227,14 @@ msgid "Lang"
 msgstr "Langue"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__write_uid
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__write_uid
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__write_date
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__write_date
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__write_date
 msgid "Last Updated on"
@@ -237,12 +251,20 @@ msgid "Messages"
 msgstr "Messages"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__price
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__price
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__monthly_price
 msgid "Monthly price (excl. VAT)"
 msgstr "Prix mensuel (HT)"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_addon__per_employee
+msgid ""
+"Multiplied by the number of employees the company has opened the option to."
+msgstr "Multiplié par le nombre d'employés pour lesquels la société a ouvert l'option."
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__name
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__name
 msgid "Name"
 msgstr "Nom"
@@ -290,9 +312,21 @@ msgid "Only the signup service can create companies."
 msgstr "Seul le service d'inscription peut créer des sociétés."
 
 #. module: algharb_saas_ma
+#: model:ir.actions.act_window,name:algharb_saas_ma.action_saas_addon
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__addon_ids
+#: model:ir.ui.menu,name:algharb_saas_ma.menu_saas_addon
+msgid "Options"
+msgstr "Options"
+
+#. module: algharb_saas_ma
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__phone
 msgid "Phone"
 msgstr "Téléphone"
+
+#. module: algharb_saas_ma
+#: model:algharb.saas.addon,name:algharb_saas_ma.addon_att_mobile
+msgid "Phone clock-in"
+msgstr "Pointage mobile"
 
 #. module: algharb_saas_ma
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_tenant__plan_id
@@ -306,6 +340,11 @@ msgid "Plans"
 msgstr "Formules"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__per_employee
+msgid "Price per enrolled employee"
+msgstr "Prix par employé inscrit"
+
+#. module: algharb_saas_ma
 #: model_terms:ir.ui.view,arch_db:algharb_saas_ma.view_saas_tenant_form
 msgid "Reactivate"
 msgstr "Réactiver"
@@ -316,6 +355,7 @@ msgid "SMS Delivery error"
 msgstr "Erreur de distribution SMS"
 
 #. module: algharb_saas_ma
+#: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_addon__sequence
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_algharb_saas_plan__sequence
 msgid "Sequence"
 msgstr "Séquence"
@@ -351,6 +391,11 @@ msgstr "Société abonnée"
 #: model:ir.model.fields,field_description:algharb_saas_ma.field_account_move__algharb_tenant_id
 msgid "Subscription"
 msgstr "Abonnement"
+
+#. module: algharb_saas_ma
+#: model:ir.model,name:algharb_saas_ma.model_algharb_saas_addon
+msgid "Subscription option"
+msgstr "Option d'abonnement"
 
 #. module: algharb_saas_ma
 #: model:ir.model,name:algharb_saas_ma.model_algharb_saas_plan
@@ -400,6 +445,11 @@ msgid ""
 msgstr "La TVA de vente à 20 % est introuvable : la base de contrôle doit utiliser le plan comptable marocain."
 
 #. module: algharb_saas_ma
+#: model:ir.model.constraint,message:algharb_saas_ma.constraint_algharb_saas_addon_code_unique
+msgid "The option code must be unique."
+msgstr "Le code de l'option doit être unique."
+
+#. module: algharb_saas_ma
 #: model:ir.model.constraint,message:algharb_saas_ma.constraint_algharb_saas_plan_code_unique
 msgid "The plan code must be unique."
 msgstr "Le code de la formule doit être unique."
@@ -444,3 +494,8 @@ msgstr "Messages du site web"
 #: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_tenant__website_message_ids
 msgid "Website communication history"
 msgstr "Historique des communications du site web"
+
+#. module: algharb_saas_ma
+#: model:ir.model.fields,help:algharb_saas_ma.field_algharb_saas_addon__code
+msgid "What the company's own database reads to open the option."
+msgstr "Ce que la base de la société lit pour ouvrir l'option."

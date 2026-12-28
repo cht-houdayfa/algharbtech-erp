@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_attendance" model="ir.module.category">
+        <field name="name">Attendance (Algharb)</field>
+    </record>
+    <record id="group_attendance_manager" model="res.groups">
+        <field name="name">Attendance manager</field>
+        <field name="implied_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+    <record id="hr.group_hr_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('algharb_attendance_ma.group_attendance_manager'))]"/>
+    </record>
+    <!-- The portal account made for an employee who clocks in from their phone. -->
+    <record id="group_attendance_clock" model="res.groups">
+        <field name="name">Phone clock-in</field>
+    </record>
+
+    <record id="rule_punch_company" model="ir.rule">
+        <field name="name">Clock-in records: own companies</field>
+        <field name="model_id" ref="model_algharb_attendance_punch"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_correction_company" model="ir.rule">
+        <field name="name">Attendance corrections: own companies</field>
+        <field name="model_id" ref="model_algharb_attendance_correction"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_site_company" model="ir.rule">
+        <field name="name">Attendance sites: own companies</field>
+        <field name="model_id" ref="model_algharb_attendance_site"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_schedule_company" model="ir.rule">
+        <field name="name">Working hours: own companies</field>
+        <field name="model_id" ref="model_algharb_attendance_schedule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_source_company" model="ir.rule">
+        <field name="name">Attendance devices: own companies</field>
+        <field name="model_id" ref="model_algharb_attendance_source"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_badge_company" model="ir.rule">
+        <field name="name">Badge numbers: own companies</field>
+        <field name="model_id" ref="model_algharb_attendance_badge"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mobile_company" model="ir.rule">
+        <field name="name">Phone clock-in: own companies</field>
+        <field name="model_id" ref="model_algharb_attendance_mobile"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

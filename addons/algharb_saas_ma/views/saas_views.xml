@@ -33,6 +33,7 @@
                             <field name="partner_id"/>
                             <field name="plan_id"/>
                             <field name="monthly_price"/>
+                            <field name="addon_ids" widget="many2many_tags" options="{'no_create': True}"/>
                         </group>
                         <group>
                             <field name="trial_end"/>
@@ -83,7 +84,28 @@
         <field name="res_model">algharb.saas.plan</field>
         <field name="view_mode">list</field>
     </record>
+    <record id="view_saas_addon_list" model="ir.ui.view">
+        <field name="name">algharb.saas.addon.list</field>
+        <field name="model">algharb.saas.addon</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="price"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="per_employee"/>
+                <field name="product_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_saas_addon" model="ir.actions.act_window">
+        <field name="name">Options</field>
+        <field name="res_model">algharb.saas.addon</field>
+        <field name="view_mode">list</field>
+    </record>
     <menuitem id="menu_saas_root" name="Subscriptions" groups="group_saas_manager" sequence="40"/>
     <menuitem id="menu_saas_tenant" parent="menu_saas_root" action="action_saas_tenant" sequence="1"/>
     <menuitem id="menu_saas_plan" parent="menu_saas_root" action="action_saas_plan" sequence="2"/>
+    <menuitem id="menu_saas_addon" parent="menu_saas_root" action="action_saas_addon" sequence="3"/>
 </odoo>

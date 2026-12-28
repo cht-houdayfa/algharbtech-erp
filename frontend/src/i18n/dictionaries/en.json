@@ -29,7 +29,8 @@
     "school": "School",
     "more": "More",
     "menu": "Main menu",
-    "debts": "Customer credit"
+    "debts": "Customer credit",
+    "attendance": "Attendance"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -924,7 +925,11 @@
       "pay": "Pay",
       "view": "View",
       "adminOnly": "Only the company's administrator can see the subscription and its invoices.",
-      "unavailable": "The subscription details cannot be loaded right now."
+      "unavailable": "The subscription details cannot be loaded right now.",
+      "addons": "Options",
+      "perEmployee": "per employee per month",
+      "perMonth": "per month",
+      "included": "No extra charge"
     },
     "payLink": {
       "button": "Email me the payment link",
@@ -5956,6 +5961,211 @@
       "invoice": "Invoice",
       "payment": "Payment",
       "other": "Other entry"
+    }
+  },
+  "attendance": {
+    "title": "Attendance",
+    "intro": {
+      "day": "Who came in, when, and who is missing.",
+      "month": "Each employee's month: days, lateness and hours.",
+      "requests": "Missing or wrong clock-ins, decided by a manager with a written reason.",
+      "import": "Load the file exported by your attendance device.",
+      "employees": "Working hours, device number and phone clock-in of each employee.",
+      "settings": "Working hours, company sites and devices."
+    },
+    "tabs": {
+      "day": "Day",
+      "month": "Month",
+      "requests": "Corrections",
+      "import": "Import",
+      "employees": "Employees",
+      "settings": "Settings"
+    },
+    "status": {
+      "present": "Present",
+      "incomplete": "Missing clock-in",
+      "absent": "Absent",
+      "off": "Rest day",
+      "holiday": "Public holiday",
+      "leave": "On leave",
+      "expected": "Expected"
+    },
+    "origins": {
+      "file": "Imported file",
+      "device": "Device",
+      "phone": "Phone",
+      "correction": "Correction"
+    },
+    "weekdays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "employee": "Employee",
+    "state": "Status",
+    "firstIn": "Arrival",
+    "lastOut": "Departure",
+    "worked": "Hours worked",
+    "late": "Late",
+    "early": "Left early",
+    "extra": "Extra time",
+    "presentDays": "Days present",
+    "absentDays": "Absences",
+    "incompleteDays": "Incomplete days",
+    "date": "Date",
+    "time": "Time",
+    "direction": "Type",
+    "in": "In",
+    "out": "Out",
+    "reason": "Reason",
+    "metres": "m",
+    "previous": "Previous",
+    "next": "Next",
+    "save": "Save",
+    "saved": "Saved",
+    "working": "Working…",
+    "empty": "Nothing to show yet. Give employees a device number or open phone clock-in.",
+    "unavailable": "Attendance needs the connection to the server.",
+    "noAccess": "Only attendance managers see this screen.",
+    "myClock": "Open my clock page",
+    "notSubscribed": "Your subscription includes neither devices nor phone clock-in: past records stay available.",
+    "noSchedule": "Set default working hours to see lateness and absences.",
+    "pending": "{n} correction requests to approve",
+    "payrollNote": "Nothing is sent to payslips: check these figures, then enter what you approve in the payslip.",
+    "unknown": {
+      "title": "Unknown numbers",
+      "intro": "Readings received under a number nobody has yet.",
+      "readings": "{n} readings",
+      "assign": "Assign"
+    },
+    "correction": {
+      "title": "Add a missing clock-in",
+      "add": "Add",
+      "cancel": "Cancel this record",
+      "confirm": "Confirm cancellation",
+      "none": "No corrections.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "kinds": {
+        "add": "Add",
+        "void": "Cancel"
+      },
+      "states": {
+        "requested": "To approve",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      }
+    },
+    "import": {
+      "help": "Excel or CSV with a number column and a date and time column. Loading the same file twice adds nothing.",
+      "file": "Device file",
+      "check": "Check the file",
+      "record": "Record these readings",
+      "found": "{n} readings found.",
+      "done": "{added} added, {duplicates} already there, {rejected} refused (date out of range).",
+      "unknown": "Numbers not yet linked to an employee:",
+      "badLines": "{n} unreadable lines:",
+      "errors": {
+        "file_type": "Choose an Excel (.xlsx) or CSV file.",
+        "file_unreadable": "The file cannot be read.",
+        "file_too_large": "The file is larger than 5 MB.",
+        "too_many_rows": "Too many lines: split the file.",
+        "columns": "The number column or the date and time column was not found.",
+        "empty": "The file is empty."
+      }
+    },
+    "employees": {
+      "none": "No employees yet: add them in Payroll.",
+      "schedule": "Working hours",
+      "defaultSchedule": "Company default",
+      "badge": "Number on the device",
+      "openPhone": "Open phone clock-in",
+      "link": "Show the link",
+      "closePhone": "Close phone clock-in",
+      "closeConfirm": "Stop this employee's phone clock-in?",
+      "resetPhone": "Forget the phone",
+      "resetConfirm": "The next phone used will take its place. Continue?",
+      "phoneOpen": "Phone clock-in open",
+      "phoneRegistered": "Phone registered",
+      "loginIs": "Sign-in:"
+    },
+    "settings": {
+      "schedules": "Working hours",
+      "addSchedule": "Add working hours",
+      "name": "Name",
+      "start": "Starts",
+      "end": "Ends",
+      "break": "Break (min)",
+      "grace": "Tolerated lateness (min)",
+      "default": "Company default",
+      "sites": "Company sites",
+      "sitesHelp": "Phone clock-in is accepted only inside the radius of a site.",
+      "addSite": "Add site",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "radius": "Radius (m)",
+      "useHere": "Use my position",
+      "noPosition": "Position unavailable.",
+      "devices": "Devices and other systems",
+      "devicesHelp": "A system or a small program on site can send readings to this address with the device's secret. Direct connection of a terminal model is added once tested.",
+      "deviceName": "Device name",
+      "addDevice": "Create a secret",
+      "token": "secret",
+      "tokenOnce": "Copy this secret now: it will not be shown again.",
+      "lastSeen": "Last received",
+      "never": "Nothing received yet",
+      "remove": "Remove",
+      "removeConfirm": "Remove it?"
+    }
+  },
+  "clock": {
+    "consentTitle": "Before the first clock-in",
+    "consentPoints": [
+      "Your position is read only when you press the button. You are never followed.",
+      "Your employer sees the time, the site, the distance to it and the accuracy.",
+      "The distance and accuracy are erased after {months} months.",
+      "If you do not agree, ask your employer for another way to clock in."
+    ],
+    "consent": "I agree",
+    "clockIn": "Clock in",
+    "clockOut": "Clock out",
+    "locating": "Locating…",
+    "positionNote": "Stand at the company site with location turned on.",
+    "doneIn": "Arrival recorded at",
+    "doneOut": "Departure recorded at",
+    "metres": "m",
+    "today": "Today",
+    "nothingYet": "No clock-in yet today.",
+    "missed": "I missed a clock-in",
+    "date": "Date",
+    "time": "Time",
+    "direction": "Type",
+    "reason": "Reason",
+    "send": "Send to my manager",
+    "requestSent": "Request sent.",
+    "states": {
+      "requested": "Waiting",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "errors": {
+      "subscription": "Phone clock-in is not part of the subscription.",
+      "consent": "Accept the notice first.",
+      "phone": "This phone could not be recognised.",
+      "other_phone": "Your account is tied to another phone: ask your manager.",
+      "position": "The position could not be read.",
+      "no_site": "No company site is set up yet.",
+      "accuracy": "The position is not accurate enough: move near a window and try again.",
+      "outside": "You are outside the company site.",
+      "again": "Already recorded a moment ago.",
+      "no_gps": "Location is not available on this phone.",
+      "denied": "Allow location for this site in your browser's settings.",
+      "busy": "Too many tries, wait a moment.",
+      "unavailable": "Server unavailable, try again."
     }
   }
 }

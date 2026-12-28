@@ -29,7 +29,8 @@
     "school": "École",
     "more": "Plus",
     "menu": "Menu principal",
-    "debts": "Crédit clients"
+    "debts": "Crédit clients",
+    "attendance": "Présences"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -924,7 +925,11 @@
       "pay": "Payer",
       "view": "Voir",
       "adminOnly": "Seul l'administrateur de la société peut voir l'abonnement et ses factures.",
-      "unavailable": "Les informations d'abonnement ne peuvent pas être chargées pour le moment."
+      "unavailable": "Les informations d'abonnement ne peuvent pas être chargées pour le moment.",
+      "addons": "Options",
+      "perEmployee": "par employé et par mois",
+      "perMonth": "par mois",
+      "included": "Sans supplément"
     },
     "payLink": {
       "button": "M'envoyer le lien de paiement",
@@ -5956,6 +5961,211 @@
       "invoice": "Facture",
       "payment": "Paiement",
       "other": "Autre écriture"
+    }
+  },
+  "attendance": {
+    "title": "Présences",
+    "intro": {
+      "day": "Qui est arrivé, à quelle heure, et qui manque.",
+      "month": "Le mois de chaque employé : jours, retards et heures.",
+      "requests": "Pointages oubliés ou erronés, décidés par un responsable avec un motif écrit.",
+      "import": "Chargez le fichier exporté par votre pointeuse.",
+      "employees": "Horaires, numéro sur la pointeuse et pointage mobile de chaque employé.",
+      "settings": "Horaires, sites de l'entreprise et appareils."
+    },
+    "tabs": {
+      "day": "Jour",
+      "month": "Mois",
+      "requests": "Corrections",
+      "import": "Import",
+      "employees": "Employés",
+      "settings": "Réglages"
+    },
+    "status": {
+      "present": "Présent",
+      "incomplete": "Pointage manquant",
+      "absent": "Absent",
+      "off": "Repos",
+      "holiday": "Jour férié",
+      "leave": "En congé",
+      "expected": "Attendu"
+    },
+    "origins": {
+      "file": "Fichier importé",
+      "device": "Appareil",
+      "phone": "Téléphone",
+      "correction": "Correction"
+    },
+    "weekdays": [
+      "Lun",
+      "Mar",
+      "Mer",
+      "Jeu",
+      "Ven",
+      "Sam",
+      "Dim"
+    ],
+    "employee": "Employé",
+    "state": "Statut",
+    "firstIn": "Arrivée",
+    "lastOut": "Départ",
+    "worked": "Heures travaillées",
+    "late": "Retard",
+    "early": "Départ anticipé",
+    "extra": "Temps en plus",
+    "presentDays": "Jours présents",
+    "absentDays": "Absences",
+    "incompleteDays": "Jours incomplets",
+    "date": "Date",
+    "time": "Heure",
+    "direction": "Type",
+    "in": "Entrée",
+    "out": "Sortie",
+    "reason": "Motif",
+    "metres": "m",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "working": "En cours…",
+    "empty": "Rien à afficher. Donnez aux employés un numéro de pointeuse ou ouvrez le pointage mobile.",
+    "unavailable": "Les présences nécessitent la connexion au serveur.",
+    "noAccess": "Cet écran est réservé aux responsables des présences.",
+    "myClock": "Ouvrir ma page de pointage",
+    "notSubscribed": "Votre abonnement n'inclut ni les appareils ni le pointage mobile : l'historique reste consultable.",
+    "noSchedule": "Définissez les horaires par défaut pour voir retards et absences.",
+    "pending": "{n} demandes de correction à valider",
+    "payrollNote": "Rien n'est envoyé aux bulletins : vérifiez ces chiffres puis saisissez dans le bulletin ce que vous validez.",
+    "unknown": {
+      "title": "Numéros inconnus",
+      "intro": "Pointages reçus sous un numéro non attribué.",
+      "readings": "{n} pointages",
+      "assign": "Attribuer"
+    },
+    "correction": {
+      "title": "Ajouter un pointage manquant",
+      "add": "Ajouter",
+      "cancel": "Annuler ce pointage",
+      "confirm": "Confirmer l'annulation",
+      "none": "Aucune correction.",
+      "approve": "Valider",
+      "reject": "Refuser",
+      "kinds": {
+        "add": "Ajout",
+        "void": "Annulation"
+      },
+      "states": {
+        "requested": "À valider",
+        "approved": "Validée",
+        "rejected": "Refusée"
+      }
+    },
+    "import": {
+      "help": "Excel ou CSV avec une colonne numéro et une colonne date et heure. Recharger le même fichier n'ajoute rien.",
+      "file": "Fichier de la pointeuse",
+      "check": "Vérifier le fichier",
+      "record": "Enregistrer ces pointages",
+      "found": "{n} pointages trouvés.",
+      "done": "{added} ajoutés, {duplicates} déjà présents, {rejected} refusés (date hors limites).",
+      "unknown": "Numéros pas encore liés à un employé :",
+      "badLines": "{n} lignes illisibles :",
+      "errors": {
+        "file_type": "Choisissez un fichier Excel (.xlsx) ou CSV.",
+        "file_unreadable": "Le fichier est illisible.",
+        "file_too_large": "Le fichier dépasse 5 Mo.",
+        "too_many_rows": "Trop de lignes : découpez le fichier.",
+        "columns": "Colonne numéro ou date et heure introuvable.",
+        "empty": "Le fichier est vide."
+      }
+    },
+    "employees": {
+      "none": "Aucun employé : ajoutez-les dans la paie.",
+      "schedule": "Horaire",
+      "defaultSchedule": "Par défaut",
+      "badge": "Numéro sur la pointeuse",
+      "openPhone": "Ouvrir le pointage mobile",
+      "link": "Afficher le lien",
+      "closePhone": "Fermer le pointage mobile",
+      "closeConfirm": "Arrêter le pointage mobile de cet employé ?",
+      "resetPhone": "Oublier le téléphone",
+      "resetConfirm": "Le prochain téléphone utilisé le remplacera. Continuer ?",
+      "phoneOpen": "Pointage mobile ouvert",
+      "phoneRegistered": "Téléphone enregistré",
+      "loginIs": "Identifiant :"
+    },
+    "settings": {
+      "schedules": "Horaires",
+      "addSchedule": "Ajouter un horaire",
+      "name": "Nom",
+      "start": "Début",
+      "end": "Fin",
+      "break": "Pause (min)",
+      "grace": "Retard toléré (min)",
+      "default": "Par défaut",
+      "sites": "Sites de l'entreprise",
+      "sitesHelp": "Le pointage mobile n'est accepté que dans le rayon d'un site.",
+      "addSite": "Ajouter un site",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "radius": "Rayon (m)",
+      "useHere": "Utiliser ma position",
+      "noPosition": "Position indisponible.",
+      "devices": "Appareils et autres systèmes",
+      "devicesHelp": "Un système ou un petit programme sur site peut envoyer les pointages à cette adresse avec la clé secrète. La liaison directe d'un modèle de pointeuse est ajoutée après essai.",
+      "deviceName": "Nom de l'appareil",
+      "addDevice": "Créer une clé",
+      "token": "clé",
+      "tokenOnce": "Copiez cette clé maintenant : elle ne sera plus affichée.",
+      "lastSeen": "Dernière réception",
+      "never": "Rien reçu",
+      "remove": "Retirer",
+      "removeConfirm": "Retirer ?"
+    }
+  },
+  "clock": {
+    "consentTitle": "Avant le premier pointage",
+    "consentPoints": [
+      "Votre position n'est lue qu'à l'appui sur le bouton. Vous n'êtes jamais suivi.",
+      "Votre employeur voit l'heure, le site, la distance et la précision.",
+      "La distance et la précision sont effacées après {months} mois.",
+      "Si vous refusez, demandez à votre employeur un autre moyen de pointer."
+    ],
+    "consent": "J'accepte",
+    "clockIn": "Entrée",
+    "clockOut": "Sortie",
+    "locating": "Localisation…",
+    "positionNote": "Soyez sur le site avec la localisation activée.",
+    "doneIn": "Entrée enregistrée à",
+    "doneOut": "Sortie enregistrée à",
+    "metres": "m",
+    "today": "Aujourd'hui",
+    "nothingYet": "Aucun pointage aujourd'hui.",
+    "missed": "J'ai oublié un pointage",
+    "date": "Date",
+    "time": "Heure",
+    "direction": "Type",
+    "reason": "Motif",
+    "send": "Envoyer au responsable",
+    "requestSent": "Demande envoyée.",
+    "states": {
+      "requested": "En attente",
+      "approved": "Validée",
+      "rejected": "Refusée"
+    },
+    "errors": {
+      "subscription": "Le pointage mobile n'est pas inclus dans l'abonnement.",
+      "consent": "Acceptez d'abord la notice.",
+      "phone": "Ce téléphone n'a pas pu être reconnu.",
+      "other_phone": "Votre compte est lié à un autre téléphone : voyez votre responsable.",
+      "position": "La position n'a pas pu être lue.",
+      "no_site": "Aucun site n'est encore configuré.",
+      "accuracy": "Position pas assez précise : approchez d'une fenêtre et réessayez.",
+      "outside": "Vous êtes hors du site de l'entreprise.",
+      "again": "Déjà enregistré à l'instant.",
+      "no_gps": "La localisation n'est pas disponible.",
+      "denied": "Autorisez la localisation pour ce site dans le navigateur.",
+      "busy": "Trop d'essais, patientez.",
+      "unavailable": "Serveur indisponible, réessayez."
     }
   }
 }

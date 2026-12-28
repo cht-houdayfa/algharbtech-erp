@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Subscription card payments (CMI)",
-    "version": "19.0.0.1.1",
+    "version": "19.0.0.1.2",
     "summary": "Pay subscription invoices by card through CMI, with a public payment link per invoice",
     "description": """
 Runs in the control database next to algharb_saas_ma. Each subscription invoice gets a public payment

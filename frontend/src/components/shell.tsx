@@ -12,7 +12,7 @@ const navItems = editionNav();
 // The phone's bottom bar: the most used screens, the rest under "More".
 const quick = editionQuick();
 const hrefs: Partial<Record<NavKey, string>> = {
-  dashboard: "", crm: "/crm", invoices: "/invoices", collection: "/collection", sales: "/sales", pos: "/pos", debts: "/debts", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", manufacturing: "/manufacturing", projects: "/projects", school: "/school", import: "/import", accounting: "/bank", payroll: "/payroll", subscription: "/subscription", settings: "/settings",
+  dashboard: "", crm: "/crm", invoices: "/invoices", collection: "/collection", sales: "/sales", pos: "/pos", debts: "/debts", purchases: "/purchases", approvals: "/approvals", inventory: "/inventory", manufacturing: "/manufacturing", projects: "/projects", school: "/school", import: "/import", accounting: "/bank", payroll: "/payroll", attendance: "/attendance", subscription: "/subscription", settings: "/settings",
 };
 
 export function Shell({ locale, dict, active, path, children }: {

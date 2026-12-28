@@ -7,9 +7,10 @@ import { requestOrigin } from "@/lib/client-ip";
 import { lockedFor, recordFailure, recordSuccess } from "@/lib/rate-limit";
 import { clearPending, clearSession, getSession, savePending, saveSession, takePending } from "@/lib/session";
 
-/** Where a user lands after login: the bus crew, the parents, the teachers or the staff's dashboard. */
-function homeOf(session: { portal?: boolean; area?: "teacher" | "crew" }, lang: string) {
+/** Where a user lands after login: the bus crew, employees who only clock in, the parents, the teachers or the staff's dashboard. */
+function homeOf(session: { portal?: boolean; area?: "teacher" | "crew" | "clock" }, lang: string) {
   if (session.area === "crew") return `/${lang}/crew`;
+  if (session.area === "clock") return `/${lang}/clock`;
   if (session.portal) return `/${lang}/parent`;
   return session.area === "teacher" ? `/${lang}/teacher` : `/${lang}`;
 }

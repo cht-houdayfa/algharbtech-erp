@@ -4,3 +4,5 @@ access_saas_plan_signup,saas plan signup,model_algharb_saas_plan,group_saas_sign
 access_saas_plan_manager,saas plan manager,model_algharb_saas_plan,group_saas_manager,1,1,1,1
 access_saas_tenant_signup,saas tenant signup,model_algharb_saas_tenant,group_saas_signup,1,0,0,0
 access_saas_tenant_manager,saas tenant manager,model_algharb_saas_tenant,group_saas_manager,1,1,1,0
+access_saas_addon_user,saas addon user,model_algharb_saas_addon,base.group_user,1,0,0,0
+access_saas_addon_manager,saas addon manager,model_algharb_saas_addon,group_saas_manager,1,1,1,1

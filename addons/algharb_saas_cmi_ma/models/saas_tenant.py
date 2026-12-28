@@ -66,6 +66,8 @@ class SaasTenant(models.Model):
         return {
             "plan": tenant.plan_id.with_context(lang=tenant.lang).name,
             "price": tenant.plan_id.price,
+            "addons": [{"name": a.name, "price": a.price, "perEmployee": a.per_employee}
+                       for a in tenant.addon_ids.with_context(lang=tenant.lang)],
             "nextInvoice": tenant.next_invoice_date and tenant.next_invoice_date.isoformat(),
             "invoices": [{
                 **{k: v for k, v in move._algharb_public_summary().items() if k in ("id", "number", "date", "due", "total", "residual", "paid")},

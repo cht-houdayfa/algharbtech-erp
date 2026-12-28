@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_punch_list" model="ir.ui.view">
+        <field name="name">algharb.attendance.punch.list</field>
+        <field name="model">algharb.attendance.punch</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" decoration-muted="voided">
+                <field name="at"/>
+                <field name="employee_id"/>
+                <field name="code"/>
+                <field name="direction"/>
+                <field name="origin"/>
+                <field name="source_id"/>
+                <field name="site_id"/>
+                <field name="voided"/>
+                <field name="void_reason"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_punch" model="ir.actions.act_window">
+        <field name="name">Clock-in records</field>
+        <field name="res_model">algharb.attendance.punch</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_attendance_root" name="Attendance" groups="group_attendance_manager" sequence="45"/>
+    <menuitem id="menu_attendance_punch" parent="menu_attendance_root" action="action_punch" sequence="1"/>
+</odoo>
