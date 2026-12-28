@@ -1,5 +1,7 @@
 # نسخة العرض على erp.algharbtech.ma
 
+> **مؤقتاً:** العرضان العام والبقالة على `erp.algharbtech.com` و`demoepicerie.algharbtech.com` ما دام نطاق `.ma` متوقفاً. للرجوع: غيّروا القيمة الافتراضية لـ`SITE` في ملفي النشر، أو ضعوا المتغيرين `DEMO_DOMAIN` و`GROCERY_DEMO_DOMAIN`.
+
 نسخة تجريبية كاملة للمراجعة البصرية: Odoo 19 الرسمي (بلا أي تعديل) مع وحدات `algharb_*`، والواجهة Next.js،
 وPostgreSQL، وCaddy الذي يجلب شهادة SSL تلقائياً من Let's Encrypt.
 

@@ -22,7 +22,13 @@ DEMO_EDITION=${DEMO_EDITION:-}
 ENV
   echo "Created .env with new random secrets."
 fi
+# A domain given by the workflow wins over the one remembered from the first run (the demo moved to another name).
+requested_domain="${DEMO_DOMAIN:-}"
 set -a; source .env; set +a
+if [[ -n "${requested_domain}" && "${requested_domain}" != "${DEMO_DOMAIN:-}" ]]; then
+  sed -i "s|^DEMO_DOMAIN=.*|DEMO_DOMAIN=${requested_domain}|" .env
+  export DEMO_DOMAIN="${requested_domain}"
+fi
 DB="${DEMO_DB:-demo}"
 export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-algharb-demo}"
 export DEMO_EDITION="${DEMO_EDITION:-}"
