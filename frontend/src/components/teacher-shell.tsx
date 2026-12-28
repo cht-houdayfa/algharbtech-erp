@@ -34,6 +34,7 @@ export function TeacherShell({ locale, dict, active, path, children }: {
               </Link>
             ))}
           </nav>
+          <Link href={`/${locale}/me`} className="rounded-lg px-3 py-1.5 text-sm text-brand-700 hover:bg-brand-50">{dict.app.myRequests}</Link>
           <InstallButton t={dict.pwa} className="text-brand-700 hover:bg-brand-50" />
           <Suspense><SignOut locale={locale} label={dict.app.logout} /></Suspense>
         </div>

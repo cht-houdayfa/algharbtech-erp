@@ -9,6 +9,7 @@ import { requireSession, type Session } from "@/lib/session";
 export async function parentSession(locale: Locale): Promise<Session> {
   const session = await requireSession(locale);
   if (session.area === "crew") redirect(`/${locale}/crew`);
+  if (session.area === "me") redirect(`/${locale}/me`);
   if (!session.portal) redirect(`/${locale}`);
   return session;
 }

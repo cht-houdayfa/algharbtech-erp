@@ -3,11 +3,11 @@
 // at run time).
 export type NavKey =
   | "dashboard" | "crm" | "sales" | "pos" | "debts" | "invoices" | "collection" | "purchases" | "approvals" | "inventory"
-  | "manufacturing" | "projects" | "school" | "import" | "accounting" | "attendance" | "payroll" | "subscription" | "settings";
+  | "manufacturing" | "projects" | "school" | "import" | "accounting" | "attendance" | "selfService" | "payroll" | "subscription" | "settings";
 
 const FULL: readonly NavKey[] = ["dashboard", "crm", "sales", "pos", "debts", "invoices", "collection", "purchases", "approvals",
-  "inventory", "manufacturing", "projects", "school", "import", "accounting", "attendance", "payroll", "subscription", "settings"];
-const SCHOOL: readonly NavKey[] = ["school", "invoices", "collection", "attendance", "payroll", "settings"];
+  "inventory", "manufacturing", "projects", "school", "import", "accounting", "attendance", "selfService", "payroll", "subscription", "settings"];
+const SCHOOL: readonly NavKey[] = ["school", "invoices", "collection", "attendance", "selfService", "payroll", "settings"];
 const GROCERY: readonly NavKey[] = ["dashboard", "pos", "debts", "inventory", "purchases", "invoices", "import", "settings"];
 
 export function isSchoolEdition(edition = process.env.APP_EDITION): boolean {

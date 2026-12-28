@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_director" model="res.groups">
+        <field name="name">Approver: director</field>
+    </record>
+    <record id="rule_type_company" model="ir.rule">
+        <field name="name">Request types: own companies</field>
+        <field name="model_id" ref="model_algharb_wf_type"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_step_company" model="ir.rule">
+        <field name="name">Approval steps: own companies</field>
+        <field name="model_id" ref="model_algharb_wf_step"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_delegation_company" model="ir.rule">
+        <field name="name">Substitutes: own companies</field>
+        <field name="model_id" ref="model_algharb_wf_delegation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_request_company" model="ir.rule">
+        <field name="name">Requests: own companies</field>
+        <field name="model_id" ref="model_algharb_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_request_step_company" model="ir.rule">
+        <field name="name">Request steps: own companies</field>
+        <field name="model_id" ref="model_algharb_request_step"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_request_log_company" model="ir.rule">
+        <field name="name">Request history: own companies</field>
+        <field name="model_id" ref="model_algharb_request_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

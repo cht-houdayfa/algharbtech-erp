@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Nothing to open here: employees reach their data only through algharb.self, which checks whose it is. -->
+</odoo>

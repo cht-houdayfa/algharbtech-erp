@@ -1,6 +1,6 @@
 {
     "name": "Algharb - SaaS subscriptions",
-    "version": "19.0.0.2.0",
+    "version": "19.0.0.3.0",
     "summary": "Self-service signup: one database per company, trial, plans, monthly invoices and suspension",
     "description": """
 Runs in algharbtech's own database (the control database). The public signup page creates a company's

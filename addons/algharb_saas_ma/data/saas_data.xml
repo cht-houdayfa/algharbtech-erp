@@ -99,6 +99,20 @@ Financial statements and corporate tax</field>
             <field name="product_id" ref="product_addon_att_mobile"/>
         </record>
 
+        <record id="product_addon_self_service" model="product.product">
+            <field name="name">Algharb ERP option - Employee self-service</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+        <record id="addon_self_service" model="algharb.saas.addon">
+            <field name="name">Employee self-service</field>
+            <field name="code">self_service</field>
+            <field name="sequence">3</field>
+            <field name="product_id" ref="product_addon_self_service"/>
+        </record>
+
         <record id="cron_billing" model="ir.cron">
             <field name="name">Algharb subscriptions: trials, invoices, suspensions</field>
             <field name="model_id" ref="model_algharb_saas_tenant"/>

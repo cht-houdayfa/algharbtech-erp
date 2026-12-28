@@ -1,0 +1,51 @@
+import "server-only";
+import type { Locale } from "@/i18n/config";
+import { odoo } from "./odoo";
+
+// Employee self-service and approval chains, served by algharb_requests_ma and algharb_workflow_ma.
+
+export type RequestState = "pending" | "returned" | "approved" | "rejected" | "cancelled";
+export type RequestRow = {
+  id: number; name: string; code: string; type: string; employee_id: number; employee: string; state: RequestState;
+  date_from: string | null; date_to: string | null; days: number; event: string; note: string; lang: string;
+  file_name: string; created: string; waiting_for: string[]; can_refuse: boolean;
+};
+export type Balance = { balance: number; accrued: number; opening: number; taken: number; pending: number; since: string | null; annual: number };
+export type Info = {
+  employee: { id: number; name: string; job: string; company: string } | null; balance: Balance | null;
+  requests: RequestRow[]; payslips: { id: number; month: string; net: number }[]; types: { code: string; name: string }[];
+  to_approve: number; is_hr: boolean;
+};
+export type ApproverKind = "manager" | "department" | "hr" | "accounting" | "director" | "user";
+export type Detail = RequestRow & {
+  steps: { kind: ApproverKind; state: "waiting" | "pending" | "done"; who: string; escalated: boolean; at: string | null }[];
+  history: { action: "send" | "approve" | "reject" | "return" | "cancel"; who: string; note: string; at: string }[];
+  mine: boolean; can_decide: boolean;
+};
+export type InboxRow = RequestRow & { balance: number | null; away: string[] };
+export type Substitute = {
+  standing: number | false; people: { id: number; name: string }[];
+  periods: { id: number; delegate: string; date_from: string; date_to: string }[];
+};
+export type EmployeeRow = {
+  id: number; name: string; job: string; manager_id: number | false; manager: string; phone: string; email: string;
+  state: "none" | "invited" | "active"; staff: boolean; login: string; balance: number; since: string | null; hired: string | null;
+};
+export type ChainStep = { kind: ApproverKind; user_id: number | false; min_days: number; remind_hours: number };
+export type Chains = {
+  types: { id: number; code: string; name: string; active: boolean; can_refuse: boolean; steps: ChainStep[] }[];
+  users: { id: number; name: string }[]; can_edit: boolean;
+};
+export type Holiday = { id: number; name: string; date: string };
+
+const call = <T>(key: string, locale: Locale, method: string, params: Record<string, unknown> = {}) =>
+  odoo<T>(key, "algharb.self", method, params, locale);
+
+export const getInfo = (key: string, locale: Locale) => call<Info>(key, locale, "algharb_info");
+export const getDetail = (key: string, locale: Locale, request_id: number) => call<Detail>(key, locale, "algharb_detail", { request_id });
+export const getInbox = (key: string, locale: Locale) => call<InboxRow[]>(key, locale, "algharb_inbox");
+export const getSubstitute = (key: string, locale: Locale) => call<Substitute>(key, locale, "algharb_substitute");
+export const getHrRequests = (key: string, locale: Locale) => call<RequestRow[]>(key, locale, "algharb_hr_requests");
+export const getHrEmployees = (key: string, locale: Locale) => call<EmployeeRow[]>(key, locale, "algharb_hr_employees");
+export const getChains = (key: string, locale: Locale) => call<Chains>(key, locale, "algharb_hr_types");
+export const getHolidays = (key: string, locale: Locale, year: number) => call<Holiday[]>(key, locale, "algharb_hr_holidays", { year });
