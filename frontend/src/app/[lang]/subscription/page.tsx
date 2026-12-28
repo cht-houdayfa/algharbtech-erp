@@ -69,6 +69,22 @@ async function Details({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         </Card>
       </div>
 
+      {!!billing?.addons?.length && (
+        <Card>
+          <h2 className="mb-3 text-lg font-bold">{t.addons}</h2>
+          <ul className="flex flex-col gap-2 text-sm">
+            {billing.addons.map((addon) => (
+              <li key={addon.name} className="flex flex-wrap justify-between gap-2">
+                <span className="font-semibold">{addon.name}</span>
+                <span className="text-ink-500">
+                  {addon.price ? <><bdi dir="ltr">{money(addon.price)}</bdi> {addon.perEmployee ? t.perEmployee : t.perMonth}</> : t.included}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
       <Card>
         <h2 className="mb-4 text-lg font-bold">{t.invoices}</h2>
         {!billing ? (

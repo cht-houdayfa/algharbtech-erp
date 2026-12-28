@@ -24,7 +24,10 @@ class AlgharbFrontendAuth(http.Controller):
         instead; anyone else still gets the short key.
         """
         user = request.env.user
-        long_lived = bool(app) and user._algharb_frontend_area() == "crew"
+        area = user._algharb_frontend_area()
+        # "clock": an employee's account for clocking in from their phone, which should not ask for the
+        # password every morning; it only reaches their own clock page and only from their registered phone.
+        long_lived = (bool(app) and area == "crew") or area == "clock"
         name = f"{KEY_PREFIX} {'app ' if long_lived else ''}{secrets.token_hex(4)}"
         expires = datetime.now() + (timedelta(days=APP_DAYS) if long_lived else timedelta(hours=SESSION_HOURS))
         keys = request.env["res.users.apikeys"]

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_att_punch,attendance punch,model_algharb_attendance_punch,group_attendance_manager,1,0,0,0
+access_att_correction,attendance correction,model_algharb_attendance_correction,group_attendance_manager,1,0,0,0
+access_att_site,attendance site,model_algharb_attendance_site,group_attendance_manager,1,1,1,0
+access_att_schedule,attendance schedule,model_algharb_attendance_schedule,group_attendance_manager,1,1,1,0
+access_att_schedule_hr,attendance schedule hr,model_algharb_attendance_schedule,hr.group_hr_user,1,0,0,0
+access_att_source,attendance source,model_algharb_attendance_source,group_attendance_manager,1,0,0,0
+access_att_badge,attendance badge,model_algharb_attendance_badge,group_attendance_manager,1,1,1,1
+access_att_mobile,attendance mobile,model_algharb_attendance_mobile,group_attendance_manager,1,0,0,0

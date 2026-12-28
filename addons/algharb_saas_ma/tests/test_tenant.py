@@ -51,6 +51,24 @@ class TestTenant(TransactionCase):
         with self.assertRaises(AccessError):
             self.Tenant.with_user(nobody).algharb_signup(**SIGNUP)
 
+    def test_options_are_invoiced_and_told_to_the_company(self):
+        self._signup()
+        tenant = self.Tenant.search([("slug", "=", "souk-pro-test")])
+        devices = self.env.ref("algharb_saas_ma.addon_att_devices")
+        phone = self.env.ref("algharb_saas_ma.addon_att_mobile")
+        phone.price = 15
+        with patch.object(SaasTenant, "_sync_tenant", autospec=True) as sync:
+            tenant.addon_ids = devices | phone
+            self.assertTrue(sync.called)
+        params = self.env["ir.config_parameter"]
+        tenant._write_tenant_params(self.env)
+        self.assertEqual(params.get_param("algharb_saas.addons"), "att_devices,att_mobile")
+        with patch.object(SaasTenant, "_algharb_enrolled", autospec=True, return_value=4):
+            invoice = tenant._create_invoice(date(2027, 1, 1))
+        # The plan, and four enrolled phones; the devices option is free, so it has no line.
+        self.assertEqual(invoice.invoice_line_ids.mapped("quantity"), [1, 4])
+        self.assertEqual(invoice.amount_untaxed, 950)
+
     def test_public_plans(self):
         plans = self.env["algharb.saas.plan"].with_user(self.signup_user).algharb_public_plans()
         self.assertEqual([p["code"] for p in plans], ["starter", "business", "enterprise"])

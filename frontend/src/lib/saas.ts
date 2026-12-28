@@ -130,6 +130,7 @@ export async function startCardPayment(
 
 export type TenantBilling = {
   plan: string; price: number; nextInvoice: string | null;
+  addons?: { name: string; price: number; perEmployee: boolean }[];
   invoices: { id: number; number: string; date: string | null; due: string | null; total: number; residual: number; paid: boolean; payPath: string }[];
 };
 

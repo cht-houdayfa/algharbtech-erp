@@ -1,0 +1,632 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_attendance_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 23:17+0000\n"
+"PO-Revision-Date: 2026-12-07 23:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/punch.py:0
+msgid "A clock-in record cannot be changed: ask for a correction."
+msgstr "Un pointage ne peut pas être modifié : demandez une correction."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/punch.py:0
+msgid "A clock-in record cannot be deleted: ask for a correction."
+msgstr "Un pointage ne peut pas être supprimé : demandez une correction."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "A correction concerns a time of the last two months."
+msgstr "Une correction porte sur les deux derniers mois."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__active
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__active
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__active
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_correction__kind__add
+msgid "Add a reading"
+msgstr "Ajouter un pointage"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,help:algharb_attendance_ma.field_algharb_attendance_schedule__end_hour
+msgid "An end before the start is the next morning (night shift)."
+msgstr "Une fin avant le début correspond au lendemain matin (équipe de nuit)."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_correction__state__approved
+msgid "Approved"
+msgstr "Validée"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance
+#: model:ir.ui.menu,name:algharb_attendance_ma.menu_attendance_root
+msgid "Attendance"
+msgstr "Présences"
+
+#. module: algharb_attendance_ma
+#: model:ir.module.category,name:algharb_attendance_ma.module_category_attendance
+msgid "Attendance (Algharb)"
+msgstr "Présences (Algharb)"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_correction
+msgid "Attendance correction"
+msgstr "Correction de présence"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_source
+msgid "Attendance device"
+msgstr "Pointeuse"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_tools
+msgid "Attendance helpers"
+msgstr "Outils de présence"
+
+#. module: algharb_attendance_ma
+#: model:res.groups,name:algharb_attendance_ma.group_attendance_manager
+msgid "Attendance manager"
+msgstr "Responsable des présences"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_site
+msgid "Attendance site"
+msgstr "Site de pointage"
+
+#. module: algharb_attendance_ma
+#: model:ir.actions.server,name:algharb_attendance_ma.cron_purge_positions_ir_actions_server
+msgid "Attendance: forget old phone positions"
+msgstr "Présences : effacer les anciennes positions"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__break_minutes
+msgid "Break (minutes)"
+msgstr "Pause (minutes)"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_correction__kind__void
+msgid "Cancel a reading"
+msgstr "Annuler un pointage"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__voided
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_punch
+msgid "Clock-in record"
+msgstr "Pointage"
+
+#. module: algharb_attendance_ma
+#: model:ir.actions.act_window,name:algharb_attendance_ma.action_punch
+#: model:ir.ui.menu,name:algharb_attendance_ma.menu_attendance_punch
+msgid "Clock-in records"
+msgstr "Pointages"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__code
+msgid "Code"
+msgstr "Code"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__company_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__company_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__company_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__company_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__company_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__company_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__consent_date
+msgid "Consent Date"
+msgstr "Date de consentement"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_punch__origin__correction
+msgid "Correction"
+msgstr "Correction"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__create_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__create_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__create_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__create_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__create_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__create_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__create_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__create_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__create_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__create_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__create_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__create_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__decided_at
+msgid "Decided At"
+msgstr "Décidé le"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__decided_by
+msgid "Decided By"
+msgstr "Décidé par"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__dedup_key
+msgid "Dedup Key"
+msgstr "Clé anti-doublon"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__is_default
+msgid "Default for the company"
+msgstr "Par défaut pour la société"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__source_id
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_punch__origin__device
+msgid "Device"
+msgstr "Appareil"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__direction
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__direction
+msgid "Direction"
+msgstr "Sens"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_clock__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_tools__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_res_users__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__distance
+msgid "Distance from the site (m)"
+msgstr "Distance du site (m)"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_hr_employee
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__employee_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__employee_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__employee_id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__employee_id
+msgid "Employee"
+msgstr "Employé"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_badge
+msgid "Employee badge number"
+msgstr "Numéro de badge"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__end_hour
+msgid "Ends at"
+msgstr "Fin"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "Enter a name and at least one working day."
+msgstr "Saisissez un nom et au moins un jour travaillé."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "Enter a name."
+msgstr "Saisissez un nom."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/mobile_app.py:0
+msgid "Enter a time of the last 31 days."
+msgstr "Saisissez une heure des 31 derniers jours."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/source.py:0
+msgid "Enter the badge number."
+msgstr "Saisissez le numéro de badge."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "Enter the date and the time."
+msgstr "Saisissez la date et l'heure."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "Enter the employee's work email or mobile number first."
+msgstr "Saisissez d'abord l'e-mail professionnel ou le mobile de l'employé."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/site.py:0
+msgid "Enter the site's position (latitude and longitude)."
+msgstr "Saisissez la position du site (latitude et longitude)."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__fri
+msgid "Friday"
+msgstr "Vendredi"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/schedule.py:0
+msgid "Hours go from 00:00 to 24:00."
+msgstr "Les heures vont de 00:00 à 24:00."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_clock__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_tools__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_hr_employee__id
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_punch__origin__file
+msgid "Imported file"
+msgstr "Fichier importé"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_correction__direction__in
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_punch__direction__in
+msgid "In"
+msgstr "Entrée"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "Invalid invitation address."
+msgstr "Adresse d'invitation invalide."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__kind
+msgid "Kind"
+msgstr "Type"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__last_seen
+msgid "Last Seen"
+msgstr "Dernière réception"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__write_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__write_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__write_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__write_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__write_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__write_uid
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_badge__write_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__write_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__write_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__write_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__write_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__write_date
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__latitude
+msgid "Latitude"
+msgstr "Latitude"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__longitude
+msgid "Longitude"
+msgstr "Longitude"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__mon
+msgid "Monday"
+msgstr "Lundi"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__name
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__code
+msgid "Number on the device"
+msgstr "Numéro sur la pointeuse"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/common.py:0
+msgid "Only attendance managers can do this."
+msgstr "Réservé aux responsables des présences."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__origin
+msgid "Origin"
+msgstr "Origine"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_correction__direction__out
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_punch__direction__out
+msgid "Out"
+msgstr "Sortie"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_punch__origin__phone
+msgid "Phone"
+msgstr "Téléphone"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__phone_hash
+msgid "Phone Hash"
+msgstr "Empreinte du téléphone"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_clock
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_mobile
+#: model:res.groups,name:algharb_attendance_ma.group_attendance_clock
+msgid "Phone clock-in"
+msgstr "Pointage mobile"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/mobile_app.py:0
+msgid "Phone clock-in is not open for your account: ask your employer."
+msgstr "Le pointage mobile n'est pas ouvert pour votre compte : voyez votre employeur."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__portal_account
+msgid "Portal Account"
+msgstr "Compte portail"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__accuracy
+msgid "Position accuracy (m)"
+msgstr "Précision de la position (m)"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__radius
+msgid "Radius (metres)"
+msgstr "Rayon (mètres)"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__punch_id
+msgid "Reading"
+msgstr "Pointage"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__reason
+msgid "Reason"
+msgstr "Motif"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__void_reason
+msgid "Reason for cancelling"
+msgstr "Motif d'annulation"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_correction__state__rejected
+msgid "Rejected"
+msgstr "Refusée"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__requested_by
+msgid "Requested By"
+msgstr "Demandé par"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__sat
+msgid "Saturday"
+msgstr "Samedi"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+#: code:addons/algharb_attendance_ma/models/mobile_app.py:0
+msgid "Say why."
+msgstr "Indiquez le motif."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__site_id
+msgid "Site"
+msgstr "Site"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__start_hour
+msgid "Starts at"
+msgstr "Début"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__state
+msgid "State"
+msgstr "Statut"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__sun
+msgid "Sunday"
+msgstr "Dimanche"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,help:algharb_attendance_ma.field_algharb_attendance_mobile__portal_account
+msgid "The account was created for clocking in."
+msgstr "Le compte a été créé pour le pointage."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/schedule.py:0
+msgid "The company already has default working hours."
+msgstr "La société a déjà un horaire par défaut."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/site.py:0
+msgid "The radius goes from 30 to 2000 metres."
+msgstr "Le rayon va de 30 à 2000 mètres."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/schedule.py:0
+msgid "These working hours, break or tolerance do not fit together."
+msgstr "Horaires, pause ou tolérance incohérents."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.constraint,message:algharb_attendance_ma.constraint_algharb_attendance_mobile_user_unique
+msgid "This account already belongs to another employee."
+msgstr "Ce compte appartient déjà à un autre employé."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/correction.py:0
+msgid "This correction was already decided."
+msgstr "Cette correction a déjà été traitée."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.constraint,message:algharb_attendance_ma.constraint_algharb_attendance_mobile_employee_unique
+msgid "This employee already has phone clock-in."
+msgstr "Cet employé a déjà le pointage mobile."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid ""
+"This mobile number or email address is already used by another account."
+msgstr "Ce mobile ou cet e-mail est déjà utilisé par un autre compte."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+#: model:ir.model.constraint,message:algharb_attendance_ma.constraint_algharb_attendance_badge_code_unique
+msgid "This number already belongs to another employee."
+msgstr "Ce numéro appartient déjà à un autre employé."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "This reading cannot be cancelled."
+msgstr "Ce pointage ne peut pas être annulé."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.constraint,message:algharb_attendance_ma.constraint_algharb_attendance_punch_dedup_unique
+msgid "This reading is already recorded."
+msgstr "Ce pointage est déjà enregistré."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/api.py:0
+msgid "This record was not found."
+msgstr "Enregistrement introuvable."
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__thu
+msgid "Thursday"
+msgstr "Jeudi"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_correction__at
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__at
+msgid "Time"
+msgstr "Heure"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_correction__state__requested
+msgid "To approve"
+msgstr "À valider"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__token_hash
+msgid "Token Hash"
+msgstr "Empreinte de la clé"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__grace_minutes
+msgid "Tolerated lateness (minutes)"
+msgstr "Retard toléré (minutes)"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__tue
+msgid "Tuesday"
+msgstr "Mardi"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_res_users
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_mobile__user_id
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: algharb_attendance_ma
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__wed
+msgid "Wednesday"
+msgstr "Mercredi"
+
+#. module: algharb_attendance_ma
+#: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_schedule
+#: model:ir.model.fields,field_description:algharb_attendance_ma.field_hr_employee__algharb_schedule_id
+msgid "Working hours"
+msgstr "Horaires de travail"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/mobile_app.py:0
+msgid "You already have several requests waiting for an answer."
+msgstr "Vous avez déjà plusieurs demandes en attente."
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/common.py:0
+msgid "Your subscription does not include this option."
+msgstr "Votre abonnement n'inclut pas cette option."

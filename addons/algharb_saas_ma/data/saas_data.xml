@@ -70,6 +70,35 @@ Purchase approvals
 Financial statements and corporate tax</field>
         </record>
 
+        <!-- Attendance options. Price 0 = not invoiced: set the prices in Subscriptions > Options. -->
+        <record id="product_addon_att_devices" model="product.product">
+            <field name="name">Algharb ERP option - Attendance devices</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+        <record id="product_addon_att_mobile" model="product.product">
+            <field name="name">Algharb ERP option - Phone clock-in</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+        <record id="addon_att_devices" model="algharb.saas.addon">
+            <field name="name">Attendance devices</field>
+            <field name="code">att_devices</field>
+            <field name="sequence">1</field>
+            <field name="product_id" ref="product_addon_att_devices"/>
+        </record>
+        <record id="addon_att_mobile" model="algharb.saas.addon">
+            <field name="name">Phone clock-in</field>
+            <field name="code">att_mobile</field>
+            <field name="sequence">2</field>
+            <field name="per_employee">True</field>
+            <field name="product_id" ref="product_addon_att_mobile"/>
+        </record>
+
         <record id="cron_billing" model="ir.cron">
             <field name="name">Algharb subscriptions: trials, invoices, suspensions</field>
             <field name="model_id" ref="model_algharb_saas_tenant"/>
