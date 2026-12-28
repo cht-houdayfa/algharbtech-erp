@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Point of Sale",
-    "version": "19.0.0.3.0",
+    "version": "19.0.0.4.0",
     "summary": "Shop till for the Algharb web frontend, on top of Odoo's own Point of Sale",
     "description": """
 A small API over Odoo's Point of Sale for the Algharb frontend: tills (one per shop, each selling from a

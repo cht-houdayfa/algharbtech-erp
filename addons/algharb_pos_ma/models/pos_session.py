@@ -98,6 +98,7 @@ class PosSession(models.Model):
         warehouse = self.config_id.picking_type_id.warehouse_id
         stock = products.with_context(warehouse_id=warehouse.id) if warehouse else products
         qty = {p.id: p.qty_available for p in stock}
+        images = products._algharb_image_versions()
         rows = []
         for product in products:
             _price, incl, rate, _taxes = self._algharb_price(product)
@@ -105,7 +106,7 @@ class PosSession(models.Model):
                 "id": product.id, "name": product.name, "code": product.default_code or "",
                 "barcode": product.barcode or "", "price": self.currency_id.round(incl), "vat": rate,
                 "uom": product.uom_id.name, "qty": qty[product.id] if product.is_storable else None,
-                "tracking": product.tracking,
+                "tracking": product.tracking, "image": images[product.id],
                 # Sold by weight (or any divisible unit): the till then takes decimals.
                 "weighed": product._algharb_weighed(),
             })

@@ -56,7 +56,7 @@ async function Data({ dict, locale, params }: { dict: Dictionary; locale: Locale
         </div>
         <Link href={`/${locale}/pos/sessions/${id}`} className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold ring-1 ring-sand-200 hover:bg-sand-100">{t.closeLink}</Link>
       </div>
-      <Till t={t} locale={locale} session={id} methods={detail.register_methods} initial={catalog} categories={categories} currency={detail.currency} />
+      <Till t={t} scanText={dict.scan} locale={locale} session={id} methods={detail.register_methods} initial={catalog} categories={categories} currency={detail.currency} />
     </>
   );
 }

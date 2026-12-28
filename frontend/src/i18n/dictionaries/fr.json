@@ -550,7 +550,30 @@
     "shelfHelp": "Ex. Boissons, Crèmerie. Un nouveau nom crée le rayon.",
     "detailsTitle": "Prix et détails",
     "saveDetails": "Enregistrer",
-    "detailsSaved": "{name} : modifications enregistrées."
+    "detailsSaved": "{name} : modifications enregistrées.",
+    "photo": {
+      "title": "Photo de l'article",
+      "none": "Sans photo",
+      "add": "Prendre ou choisir une photo",
+      "change": "Changer la photo",
+      "remove": "Supprimer la photo",
+      "working": "Enregistrement…",
+      "failed": "Impossible de lire cette photo. Essayez-en une autre.",
+      "offline": "Impossible d'enregistrer la photo. Vérifiez votre connexion."
+    },
+    "lookup": {
+      "help": "Scannez d'abord le code-barres : nous trouverons peut-être le nom, la marque et le format.",
+      "searching": "Recherche de l'article…",
+      "exists": "Ce code-barres est déjà celui de {name}.",
+      "openIt": "Ouvrir l'article",
+      "check": "Vérifiez le nom avant d'enregistrer. Source :",
+      "use": "Utiliser ce nom",
+      "unknown": "Code-barres introuvable. Saisissez le nom vous-même.",
+      "failed": "Recherche impossible pour le moment. Saisissez le nom vous-même.",
+      "unnamed": "L'article est répertorié, mais sans nom. Saisissez-le vous-même. Source :",
+      "usePhoto": "Utiliser cette photo",
+      "photoOf": "Photo de l'article dans la base"
+    }
   },
   "po": {
     "title": "Achats",
@@ -2508,6 +2531,20 @@
       "qty": "Saisissez des quantités positives.",
       "supplier": "Choisissez un fournisseur pour chaque article coché."
     }
+  },
+  "scan": {
+    "open": "Scanner avec la caméra",
+    "title": "Scanner un code-barres",
+    "close": "Terminé",
+    "hint": "Visez le code-barres avec la caméra, en le gardant dans le cadre.",
+    "starting": "Ouverture de la caméra…",
+    "denied": "La caméra est bloquée. Autorisez-la pour ce site dans les réglages du navigateur, puis réessayez.",
+    "none": "Aucune caméra trouvée sur cet appareil.",
+    "failed": "Impossible d'ouvrir la caméra. Fermez les autres applications qui l'utilisent, puis réessayez.",
+    "added": "Ajouté : {name}. Total : {total}",
+    "unknown": "Aucun article n'a le code-barres {code}. Ajoutez-le d'abord dans le stock.",
+    "offline": "Impossible de chercher l'article. Vérifiez votre connexion.",
+    "preparing": "Caméra prête. Préparation du lecteur pour la première fois…"
   },
   "pos": {
     "title": "Caisse",

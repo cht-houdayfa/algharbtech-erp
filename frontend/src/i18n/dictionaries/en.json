@@ -550,7 +550,30 @@
     "shelfHelp": "E.g. Drinks, Dairy. A new name creates the category.",
     "detailsTitle": "Price and details",
     "saveDetails": "Save changes",
-    "detailsSaved": "{name}: changes saved."
+    "detailsSaved": "{name}: changes saved.",
+    "photo": {
+      "title": "Product photo",
+      "none": "No photo",
+      "add": "Take or choose a photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "working": "Saving…",
+      "failed": "This photo could not be read. Try another one.",
+      "offline": "The photo could not be saved. Check your connection."
+    },
+    "lookup": {
+      "help": "Scan the barcode first: we may find the product's name, brand and size.",
+      "searching": "Looking up the product…",
+      "exists": "This barcode already belongs to {name}.",
+      "openIt": "Open the product",
+      "check": "Check the name before saving. Source:",
+      "use": "Use this name",
+      "unknown": "This barcode was not found. Type the name yourself.",
+      "failed": "The lookup is not available right now. Type the name yourself.",
+      "unnamed": "The product is listed, but without a name. Type it yourself. Source:",
+      "usePhoto": "Use this photo",
+      "photoOf": "The product's photo in the database"
+    }
   },
   "po": {
     "title": "Purchases",
@@ -2508,6 +2531,20 @@
       "qty": "Enter positive quantities.",
       "supplier": "Choose a supplier for each ticked product."
     }
+  },
+  "scan": {
+    "open": "Scan with the camera",
+    "title": "Scan a barcode",
+    "close": "Done",
+    "hint": "Point the camera at the barcode. Keep it inside the frame.",
+    "starting": "Opening the camera…",
+    "denied": "The camera is blocked. Allow it for this site in your browser's settings, then try again.",
+    "none": "No camera was found on this device.",
+    "failed": "The camera could not be opened. Close other apps that use it, then try again.",
+    "added": "Added: {name}. Total: {total}",
+    "unknown": "No product has the barcode {code}. Add it in Stock first.",
+    "offline": "The product could not be looked up. Check your connection.",
+    "preparing": "Camera ready. Preparing the barcode reader for the first time…"
   },
   "pos": {
     "title": "Point of sale",

@@ -51,6 +51,8 @@ services:
       ODOO_DB: ${DEMO_DB:-demo}
       SESSION_SECRET: ${SESSION_SECRET:?}
       TRUST_PROXY: "1"
+      # How our server presents itself to Open Food Facts (product names by barcode): "name/version (contact)".
+      PRODUCT_LOOKUP_AGENT: ${PRODUCT_LOOKUP_AGENT:-}
 
   # Backups of every database and its files: nightly, before each update (deploy.sh) and tested weekly.
   # runtime/backup.env (on the server only) turns on the encrypted copy to an outside storage.

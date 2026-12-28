@@ -95,8 +95,9 @@ erp.algharbtech.ma {
 
 ## نسخة البقالة: Epicerie Zouhir
 مسار `.github/workflows/deploy-grocery-demo.yml` ينشر على نفس الخادم نسخة ثالثة خاصة بالبقالة:
-- النطاق `demozouhir.algharbtech.ma`، قابل للتغيير بمتغير المستودع `GROCERY_DEMO_DOMAIN`. يحتاج سجل DNS من نوع A نحو الخادم، ويتوقف المسار قبل لمس الخادم إن لم يكن السجل صحيحًا.
+- النطاق `demoepicerie.algharbtech.ma`، قابل للتغيير بمتغير المستودع `GROCERY_DEMO_DOMAIN`. يحتاج سجل DNS من نوع A نحو الخادم، ويتوقف المسار قبل لمس الخادم إن لم يكن السجل صحيحًا.
 - مجلد مستقل `~/algharb-zouhir` ومشروع Compose `algharb-zouhir` بقاعدة بياناته وأسراره وأحجامه الخاصة، ويصل إليه الوكيل باسم `algharb-zouhir-caddy`.
 - `DEMO_EDITION=grocery`: نقطة البيع مع البيع بالدين، المخزون، المشتريات، الفواتير، الاستيراد والإعدادات فقط. `DEMO_BRAND` اسم المحل.
+- اسم المنتج من الباركود يأتي من Open Food Facts: خادم الواجهة يسأل `world.openfoodfacts.org` ولا يرسل إلا الرقم. يطلب المشروع التعريف بالعميل: ضع `PRODUCT_LOOKUP_AGENT="name/version (contact)"` في `.env` على الخادم.
 - البيانات في `seed/grocery.py`، وكلها وهمية (المستودع عام).
 - الحسابات: patron@demo.algharbtech.ma (صاحب المحل) وcaisse@demo.algharbtech.ma (أمين الصندوق)، بكلمة السر `DEMO_PASSWORD`.

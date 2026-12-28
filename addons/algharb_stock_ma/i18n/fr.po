@@ -345,3 +345,21 @@ msgstr "Seuls les utilisateurs du stock voient les alertes stock."
 #: code:addons/algharb_stock_ma/models/product_product.py:0
 msgid "Prices cannot be negative."
 msgstr "Les prix ne peuvent pas être négatifs."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "The picture could not be read."
+msgstr "L'image n'a pas pu être lue."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "The picture must be 2 MB at most."
+msgstr "L'image doit faire 2 Mo au maximum."
+
+#. module: algharb_stock_ma
+#. odoo-python
+#: code:addons/algharb_stock_ma/models/product_product.py:0
+msgid "The picture must be a PNG or JPEG image."
+msgstr "L'image doit être au format PNG ou JPEG."

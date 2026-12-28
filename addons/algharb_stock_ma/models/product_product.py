@@ -1,3 +1,5 @@
+import base64
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
@@ -5,6 +7,16 @@ from odoo.fields import Domain
 from .stock_picking import _expiry
 
 STOCK_FILTERS = ("all", "low", "out")
+MAX_IMAGE_BYTES = 2 * 1024 * 1024
+IMAGE_SIZES = (256, 1024)
+
+
+def _image_kind(raw):
+    if raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if raw.startswith(b"\xff\xd8\xff"):
+        return "jpeg"
+    return None
 
 
 class ProductProduct(models.Model):
@@ -94,8 +106,12 @@ class ProductProduct(models.Model):
         }
         if stock_filter != "all":
             rows = [r for r in rows if r["status"] == stock_filter]
+        total = len(rows)
         offset, limit = max(int(offset or 0), 0), min(max(int(limit or 20), 1), 200)
-        return {"rows": rows[offset:offset + limit], "total": len(rows), "totals": totals}
+        rows = rows[offset:offset + limit]
+        images = self.browse([r["id"] for r in rows])._algharb_image_versions()
+        rows = [{**r, "image": images[r["id"]]} for r in rows]
+        return {"rows": rows, "total": total, "totals": totals}
 
     def algharb_stock_detail(self, moves_limit=15):
         """One product: its stock row and its latest done stock moves."""
@@ -132,8 +148,8 @@ class ProductProduct(models.Model):
             "qty": self.with_context(warehouse_id=w.id).qty_available,
             "forecast": self.with_context(warehouse_id=w.id).virtual_available,
         } for w in warehouses] if len(warehouses) > 1 else []
-        return {**row, "taxes": [t.amount for t in self.taxes_id if t.amount_type == "percent"], "moves": moves, "lots": lots,
-                "warehouses": per_warehouse}
+        return {**row, "image": self._algharb_image_versions()[self.id], "moves": moves, "lots": lots,
+                "taxes": [t.amount for t in self.taxes_id if t.amount_type == "percent"], "warehouses": per_warehouse}
 
     def algharb_set_quantity(self, quantity, warehouse_id=False):
         """Sets the counted quantity in the main warehouse stock location: a standard inventory adjustment."""
@@ -224,6 +240,44 @@ class ProductProduct(models.Model):
             })
         return True
 
+    def _algharb_image_versions(self):
+        """{product_id: a number that changes with the picture, or False without one}, so browsers can keep pictures."""
+        return {p.id: int(p.write_date.timestamp()) if p.image_128 else False for p in self.with_context(bin_size=True)}
+
+    @api.model
+    def _algharb_check_image(self, data):
+        """The picture given as base64 (PNG or JPEG, 2 MB at most), ready to be stored."""
+        try:
+            raw = base64.b64decode(data, validate=True)
+        except (TypeError, ValueError):
+            raise UserError(_("The picture could not be read.")) from None
+        if len(raw) > MAX_IMAGE_BYTES:
+            raise UserError(_("The picture must be 2 MB at most."))
+        if not _image_kind(raw):
+            raise UserError(_("The picture must be a PNG or JPEG image."))
+        return base64.b64encode(raw)
+
+    def algharb_set_image(self, data=None):
+        """Sets the product's picture; empty removes it."""
+        self.ensure_one()
+        self.image_1920 = self._algharb_check_image(data) if data else False
+        return self._algharb_image_versions()[self.id]
+
+    def algharb_image(self, size=256):
+        """The product's picture as base64 with its type, at most `size` pixels wide and high; False without one."""
+        self.ensure_one()
+        data = self[f"image_{size if size in IMAGE_SIZES else 256}"]
+        if not data:
+            return False
+        data = data.decode() if isinstance(data, bytes) else data
+        return {"data": data, "type": _image_kind(base64.b64decode(data)) or "png"}
+
+    @api.model
+    def algharb_find_barcode(self, barcodes):
+        """The product already saved under one of these barcodes (a UPC may be written with or without its leading 0)."""
+        product = self.search([("barcode", "in", [str(b)[:64] for b in barcodes[:4]])], limit=1)
+        return {"id": product.id, "name": product.name} if product else False
+
     def _algharb_weighed(self):
         """Sold in fractions (by weight, say), not by whole units."""
         self.ensure_one()
@@ -291,6 +345,7 @@ class ProductProduct(models.Model):
             "standard_price": float(vals.get("cost") or 0),
             "taxes_id": [(6, 0, [vals["sale_tax_id"]])] if vals.get("sale_tax_id") else [(5, 0, 0)],
             "supplier_taxes_id": [(6, 0, [vals["purchase_tax_id"]])] if vals.get("purchase_tax_id") else [(5, 0, 0)],
+            **({"image_1920": self._algharb_check_image(vals["image"])} if vals.get("image") else {}),
             **self._algharb_product_values(vals),
         })
         if float(vals.get("qty") or 0) > 0:

@@ -7,7 +7,7 @@ import type { LotFilter, LotStatus, StockFilter, StockStatus, Tracking } from ".
 // Inventory screens, served by the algharb_stock_ma addon (Odoo's own stock underneath).
 
 export type StockRow = {
-  id: number; name: string; code: string; barcode: string; uom: string; weighed?: boolean; category: string; shelf?: string;
+  id: number; name: string; code: string; barcode: string; uom: string; weighed?: boolean; category: string; shelf?: string; image?: number | false;
   qty: number; forecast: number; min_qty: number; price: number; cost: number; value: number; status: StockStatus;
   tracking: Tracking; use_expiry: boolean; expiry_days: number; alert_days: number;
 };
