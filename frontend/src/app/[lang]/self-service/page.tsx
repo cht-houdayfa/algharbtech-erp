@@ -81,7 +81,7 @@ async function Hr({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             <li key={e.id} className="py-3">
               <details>
                 <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="font-medium"><bdi>{e.name}</bdi> <span className="font-normal text-ink-500">{e.job}</span></span>
+                  <span className="font-medium"><bdi>{e.name}</bdi> <bdi className="font-normal text-ink-500">{e.job}</bdi></span>
                   <span className="flex items-center gap-2">
                     <span className="text-ink-500">{t.days.replace("{count}", String(e.balance))}</span>
                     <Badge tone={e.state === "active" ? "success" : e.state === "invited" ? "warning" : "neutral"}>{t.accounts[e.state]}</Badge>
