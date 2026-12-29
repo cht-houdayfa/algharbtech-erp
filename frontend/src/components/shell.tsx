@@ -93,6 +93,7 @@ export function Shell({ locale, dict, active, path, children }: {
                       </Link>
                     );
                   })}
+                  <Link href={`/${locale}/me`} className="rounded-xl px-3 py-2.5 hover:bg-sand-100">{dict.app.myRequests}</Link>
                 </div>
               </div>
             </details>
