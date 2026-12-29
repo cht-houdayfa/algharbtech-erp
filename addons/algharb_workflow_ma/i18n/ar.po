@@ -1,0 +1,393 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * algharb_workflow_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 09:40+0000\n"
+"PO-Revision-Date: 2026-12-28 09:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/chain.py
+msgid "A condition cannot be negative."
+msgstr "لا يمكن أن يكون الشرط سالباً."
+
+#. module: algharb_workflow_ma
+msgid "A named person"
+msgstr "شخص بعينه"
+
+#. module: algharb_workflow_ma
+msgid "Accounting"
+msgstr "المحاسبة"
+
+#. module: algharb_workflow_ma
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: algharb_workflow_ma
+msgid "Active"
+msgstr "نشط"
+
+#. module: algharb_workflow_ma
+msgid "Algharb: remind approvers"
+msgstr "Algharb: تذكير أصحاب القرار"
+
+#. module: algharb_workflow_ma
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: algharb_workflow_ma
+msgid "Approval Step"
+msgstr "خطوة الموافقة"
+
+#. module: algharb_workflow_ma
+msgid "Approval Substitute"
+msgstr "نائب في الموافقة"
+
+#. module: algharb_workflow_ma
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+#. module: algharb_workflow_ma
+msgid "Approver"
+msgstr "صاحب القرار"
+
+#. module: algharb_workflow_ma
+msgid "Approver: director"
+msgstr "صاحب القرار: المدير"
+
+#. module: algharb_workflow_ma
+msgid "Can Be Refused"
+msgstr "يمكن رفضه"
+
+#. module: algharb_workflow_ma
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/chain.py
+msgid "Choose the person who approves this step."
+msgstr "اختر الشخص الذي يوافق في هذه الخطوة."
+
+#. module: algharb_workflow_ma
+msgid "Code"
+msgstr "الرمز"
+
+#. module: algharb_workflow_ma
+msgid "Company"
+msgstr "الشركة"
+
+#. module: algharb_workflow_ma
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: algharb_workflow_ma
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: algharb_workflow_ma
+msgid "Days"
+msgstr "الأيام"
+
+#. module: algharb_workflow_ma
+msgid "Decided"
+msgstr "تقرر"
+
+#. module: algharb_workflow_ma
+msgid "Decided At"
+msgstr "تاريخ القرار"
+
+#. module: algharb_workflow_ma
+msgid "Decided By"
+msgstr "صاحب القرار الفعلي"
+
+#. module: algharb_workflow_ma
+msgid "Decides on the requests waiting for this person while they are on leave."
+msgstr "يقرر في الطلبات التي تنتظر هذا الشخص أثناء عطلته."
+
+#. module: algharb_workflow_ma
+msgid "Department manager"
+msgstr "رئيس القسم"
+
+#. module: algharb_workflow_ma
+msgid "Direct manager"
+msgstr "المسؤول المباشر"
+
+#. module: algharb_workflow_ma
+msgid "Director"
+msgstr "المدير"
+
+#. module: algharb_workflow_ma
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: algharb_workflow_ma
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: algharb_workflow_ma
+msgid "Employee Request"
+msgstr "طلب موظف"
+
+#. module: algharb_workflow_ma
+msgid "Escalated"
+msgstr "تم تصعيده"
+
+#. module: algharb_workflow_ma
+msgid "For"
+msgstr "عن"
+
+#. module: algharb_workflow_ma
+msgid "From"
+msgstr "من"
+
+#. module: algharb_workflow_ma
+msgid "History"
+msgstr "السجل"
+
+#. module: algharb_workflow_ma
+msgid "Human resources"
+msgstr "الموارد البشرية"
+
+#. module: algharb_workflow_ma
+msgid "ID"
+msgstr "المعرف"
+
+#. module: algharb_workflow_ma
+msgid "Kind"
+msgstr "النوع"
+
+#. module: algharb_workflow_ma
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: algharb_workflow_ma
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: algharb_workflow_ma
+msgid "Name"
+msgstr "الاسم"
+
+#. module: algharb_workflow_ma
+msgid "Not needed"
+msgstr "غير لازم"
+
+#. module: algharb_workflow_ma
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: algharb_workflow_ma
+msgid "Off for leave the law grants (birth, sickness, family events): approvers only check and confirm."
+msgstr "معطل للرخص التي يمنحها القانون (الولادة، المرض، المناسبات العائلية): يتحقق صاحب القرار ويؤكد فقط."
+
+#. module: algharb_workflow_ma
+msgid "Only Above (amount)"
+msgstr "فقط فوق (مبلغ)"
+
+#. module: algharb_workflow_ma
+msgid "Only Above (days)"
+msgstr "فقط فوق (أيام)"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Only a request still on its way can be cancelled."
+msgstr "لا يمكن إلغاء إلا طلب ما زال قيد المعالجة."
+
+#. module: algharb_workflow_ma
+msgid "Pending Since"
+msgstr "في الانتظار منذ"
+
+#. module: algharb_workflow_ma
+msgid "Person"
+msgstr "الشخص"
+
+#. module: algharb_workflow_ma
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: algharb_workflow_ma
+msgid "Remind After (hours)"
+msgstr "التذكير بعد (ساعات)"
+
+#. module: algharb_workflow_ma
+msgid "Remind Hours"
+msgstr "ساعات التذكير"
+
+#. module: algharb_workflow_ma
+msgid "Reminded At"
+msgstr "تاريخ التذكير"
+
+#. module: algharb_workflow_ma
+msgid "Request"
+msgstr "الطلب"
+
+#. module: algharb_workflow_ma
+msgid "Request Approval Step"
+msgstr "خطوة موافقة على طلب"
+
+#. module: algharb_workflow_ma
+msgid "Request History"
+msgstr "سجل الطلب"
+
+#. module: algharb_workflow_ma
+msgid "Request Type"
+msgstr "نوع الطلب"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Request approved"
+msgstr "تمت الموافقة على الطلب"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Request rejected"
+msgstr "رُفض الطلب"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Request sent back"
+msgstr "أُرجع الطلب للتصحيح"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Request still waiting"
+msgstr "طلب ما زال ينتظر"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Request updated"
+msgstr "تم تحديث الطلب"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Request waiting for you"
+msgstr "طلب ينتظر قرارك"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Say why."
+msgstr "اذكر السبب."
+
+#. module: algharb_workflow_ma
+msgid "Self-service Account"
+msgstr "حساب خدمات الموظف"
+
+#. module: algharb_workflow_ma
+msgid "Sent"
+msgstr "أُرسل"
+
+#. module: algharb_workflow_ma
+msgid "Sent back"
+msgstr "أُرجع للتصحيح"
+
+#. module: algharb_workflow_ma
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: algharb_workflow_ma
+msgid "State"
+msgstr "الحالة"
+
+#. module: algharb_workflow_ma
+msgid "Steps"
+msgstr "الخطوات"
+
+#. module: algharb_workflow_ma
+msgid "Substitute"
+msgstr "النائب"
+
+#. module: algharb_workflow_ma
+msgid "Substitute When On Leave"
+msgstr "النائب أثناء العطلة"
+
+#. module: algharb_workflow_ma
+msgid "The account the employee signs in with for their requests, when they have no staff account."
+msgstr "الحساب الذي يدخل به الموظف لطلباته إذا لم يكن له حساب عمل."
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/people.py
+msgid "The end date is before the start date."
+msgstr "تاريخ النهاية قبل تاريخ البداية."
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "The law grants this leave: it cannot be refused, only sent back to be corrected."
+msgstr "هذه رخصة يمنحها القانون: لا يمكن رفضها، فقط إرجاعها للتصحيح."
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/chain.py
+msgid "The reminder delay is between 1 and 720 hours."
+msgstr "مهلة التذكير بين ساعة و720 ساعة."
+
+#. module: algharb_workflow_ma
+msgid "The step applies when the amount is above this."
+msgstr "تُطبق الخطوة إذا تجاوز المبلغ هذا الحد."
+
+#. module: algharb_workflow_ma
+msgid "The step applies when the request is longer than this."
+msgstr "تُطبق الخطوة إذا تجاوزت مدة الطلب هذا الحد."
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/people.py
+msgid "The substitute must be somebody else."
+msgstr "يجب أن يكون النائب شخصاً آخر."
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "This request is not waiting for your decision."
+msgstr "هذا الطلب لا ينتظر قرارك."
+
+#. module: algharb_workflow_ma
+msgid "This request type already exists."
+msgstr "نوع الطلب هذا موجود من قبل."
+
+#. module: algharb_workflow_ma
+msgid "To"
+msgstr "إلى"
+
+#. module: algharb_workflow_ma
+msgid "To come"
+msgstr "لاحقاً"
+
+#. module: algharb_workflow_ma
+msgid "Type"
+msgstr "النوع"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py
+msgid "Unknown decision."
+msgstr "قرار غير معروف."
+
+#. module: algharb_workflow_ma
+msgid "User"
+msgstr "المستخدم"
+
+#. module: algharb_workflow_ma
+msgid "Waiting"
+msgstr "في الانتظار"
+

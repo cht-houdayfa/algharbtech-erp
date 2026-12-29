@@ -6,7 +6,8 @@
     "search": "Search…",
     "company": "Atlas Distribution SARL",
     "logout": "Sign out",
-    "signedInAs": "Signed in as"
+    "signedInAs": "Signed in as",
+    "myRequests": "My requests"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -30,7 +31,8 @@
     "more": "More",
     "menu": "Main menu",
     "debts": "Customer credit",
-    "attendance": "Attendance"
+    "attendance": "Attendance",
+    "selfService": "Self-service"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -6167,5 +6169,127 @@
       "busy": "Too many tries, wait a moment.",
       "unavailable": "Server unavailable, try again."
     }
+  },
+  "me": {
+    "title": "Employee space",
+    "tabs": {
+      "home": "My requests",
+      "approvals": "Approvals"
+    },
+    "back": "Back to the app",
+    "mine": "My own requests",
+    "unavailable": "Unavailable: no server connection.",
+    "noEmployee": "Your account is not linked to an employee record. Ask human resources.",
+    "waitingForYou": "Requests waiting for your decision: {count}",
+    "balance": "Annual leave balance (working days)",
+    "balanceDetail": "Yearly right {annual} days · used {taken} · waiting {pending}",
+    "noHireDate": "No hiring date or balance recorded yet: ask human resources.",
+    "newRequest": "New request",
+    "myRequests": "My requests",
+    "noRequests": "No requests.",
+    "payslips": "Payslips",
+    "noPayslips": "No validated payslip yet.",
+    "type": "Request type",
+    "from": "From",
+    "to": "To",
+    "event": "Event",
+    "events": {
+      "marriage": "My marriage (4 days)",
+      "child_marriage": "Marriage of my child (2 days)",
+      "death_close": "Death of spouse, child, grandchild or parent (3 days)",
+      "death_relative": "Death of a sibling or in-law (2 days)",
+      "circumcision": "Circumcision of a child (2 days)",
+      "surgery": "Surgery of spouse or dependent child (2 days)"
+    },
+    "certificateLang": "Certificate language",
+    "file": "Supporting document",
+    "fileHelp": "PDF or photo, 5 MB at most.",
+    "fileSick": "Medical certificate required above 4 days. PDF or photo, 5 MB at most.",
+    "fileTooBig": "The file is larger than 5 MB.",
+    "note": "Note",
+    "send": "Send request",
+    "resend": "Send again",
+    "sent": "Request sent.",
+    "working": "Working...",
+    "saved": "Saved",
+    "save": "Save",
+    "add": "Add",
+    "remove": "Remove",
+    "help": {
+      "leave_annual": "Only working days count. The law grants 1.5 days per month worked.",
+      "leave_birth": "3 days for the father, within a month of the birth.",
+      "leave_maternity": "14 weeks.",
+      "leave_sick": "Tell your employer within 48 hours.",
+      "cert_salary": "Needs a validated payslip."
+    },
+    "states": {
+      "pending": "Waiting",
+      "returned": "Sent back",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "days": "{count} days",
+    "download": "Download certificate (PDF)",
+    "chain": "Approval chain",
+    "approvers": {
+      "manager": "Direct manager",
+      "department": "Department manager",
+      "hr": "Human resources",
+      "accounting": "Accounting",
+      "director": "Director",
+      "user": "Named person"
+    },
+    "escalated": "Late, HR added",
+    "history": "History",
+    "actions": {
+      "send": "Sent",
+      "approve": "Approved",
+      "reject": "Rejected",
+      "return": "Sent back",
+      "cancel": "Cancelled"
+    },
+    "correct": "Correct the request",
+    "cancel": "Cancel request",
+    "confirmCancel": "Cancel this request?",
+    "approve": "Approve",
+    "sendBack": "Send back",
+    "reject": "Reject",
+    "decisionNote": "Reason (required to reject or send back)",
+    "inboxEmpty": "Nothing is waiting for you.",
+    "theirBalance": "Their balance: {count} days",
+    "alsoAway": "Also away in the department:",
+    "substitute": "Substitute",
+    "substituteHelp": "Who decides for you when you are away.",
+    "standing": "My substitute when I am on leave",
+    "period": "For a given period",
+    "nobody": "Nobody",
+    "hrIntro": "Employee requests, their accounts and balances, approval chains and public holidays.",
+    "allRequests": "Requests",
+    "waitingFor": "With:",
+    "employees": "Employees",
+    "employeesHelp": "Invite each employee, set their manager and enter their leave balance at a given date.",
+    "accounts": {
+      "none": "No account",
+      "invited": "Invited",
+      "active": "Active"
+    },
+    "opening": "Balance brought forward (days)",
+    "openingDate": "Balance date",
+    "invite": "Invite",
+    "newLink": "New link",
+    "hasAccount": "This employee already has an account: sign in with {login}",
+    "staffAccount": "Uses their staff account: {login}",
+    "chains": "Approval chains",
+    "chainsHelp": "Ordered steps per request type. Requests already on their way do not change.",
+    "step": "Step",
+    "noStep": "None",
+    "aboveDays": "Above (days)",
+    "remindHours": "Remind after (hours)",
+    "active": "Active",
+    "off": "Off",
+    "holidays": "Public holidays",
+    "holidaysHelp": "Fixed-date holidays are added automatically. Add the religious ones each year.",
+    "holidayName": "Holiday name"
   }
 }

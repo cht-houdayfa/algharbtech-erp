@@ -1,0 +1,530 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* algharb_workflow_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 09:40+0000\n"
+"PO-Revision-Date: 2026-12-28 09:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/chain.py:0
+msgid "A condition cannot be negative."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__kind__user
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_wf_step__kind__user
+msgid "A named person"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__kind__accounting
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_wf_step__kind__accounting
+msgid "Accounting"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__action
+msgid "Action"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__active
+msgid "Active"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.actions.server,name:algharb_workflow_ma.cron_remind_ir_actions_server
+msgid "Algharb: remind approvers"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__amount
+msgid "Amount"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_algharb_wf_step
+msgid "Approval Step"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_algharb_wf_delegation
+msgid "Approval Substitute"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request__state__approved
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_log__action__approve
+msgid "Approved"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__kind
+msgid "Approver"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:res.groups,name:algharb_workflow_ma.group_director
+msgid "Approver: director"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__can_refuse
+msgid "Can Be Refused"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request__state__cancelled
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_log__action__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/chain.py:0
+msgid "Choose the person who approves this step."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__code
+msgid "Code"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__company_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__company_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__company_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__company_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__company_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__company_id
+msgid "Company"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__create_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__create_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__create_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__create_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__create_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__create_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__create_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__create_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__create_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__create_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__days
+msgid "Days"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__state__done
+msgid "Decided"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__decided_at
+msgid "Decided At"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__decided_by
+msgid "Decided By"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,help:algharb_workflow_ma.field_res_users__algharb_substitute_id
+msgid ""
+"Decides on the requests waiting for this person while they are on leave."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__kind__department
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_wf_step__kind__department
+msgid "Department manager"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__kind__manager
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_wf_step__kind__manager
+msgid "Direct manager"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__kind__director
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_wf_step__kind__director
+msgid "Director"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__display_name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__display_name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__display_name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__display_name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__display_name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__display_name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_res_users__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_hr_employee
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__employee_id
+msgid "Employee"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_algharb_request
+msgid "Employee Request"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__escalated
+msgid "Escalated"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__user_id
+msgid "For"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__date_from
+msgid "From"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__log_ids
+msgid "History"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__kind__hr
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_wf_step__kind__hr
+msgid "Human resources"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_hr_employee__id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__kind
+msgid "Kind"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__write_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__write_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__write_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__write_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__write_uid
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__write_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__write_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__write_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__write_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__write_date
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__name
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__name
+msgid "Name"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__state__skipped
+msgid "Not needed"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__note
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__note
+msgid "Note"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,help:algharb_workflow_ma.field_algharb_wf_type__can_refuse
+msgid ""
+"Off for leave the law grants (birth, sickness, family events): approvers "
+"only check and confirm."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__min_amount
+msgid "Only Above (amount)"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__min_days
+msgid "Only Above (days)"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Only a request still on its way can be cancelled."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__pending_since
+msgid "Pending Since"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__user_id
+msgid "Person"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request__state__rejected
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_log__action__reject
+msgid "Rejected"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__remind_hours
+msgid "Remind After (hours)"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__remind_hours
+msgid "Remind Hours"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__reminded_at
+msgid "Reminded At"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__request_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__request_id
+msgid "Request"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_algharb_request_step
+msgid "Request Approval Step"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_algharb_request_log
+msgid "Request History"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_algharb_wf_type
+msgid "Request Type"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Request approved"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Request rejected"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Request sent back"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Request still waiting"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Request updated"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Request waiting for you"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Say why."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_hr_employee__algharb_account_id
+msgid "Self-service Account"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_log__action__send
+msgid "Sent"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request__state__returned
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_log__action__return
+msgid "Sent back"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__sequence
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__sequence
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__state
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__state
+msgid "State"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__step_ids
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_type__step_ids
+msgid "Steps"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__delegate_id
+msgid "Substitute"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_res_users__algharb_substitute_id
+msgid "Substitute When On Leave"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,help:algharb_workflow_ma.field_hr_employee__algharb_account_id
+msgid ""
+"The account the employee signs in with for their requests, when they have no"
+" staff account."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/people.py:0
+msgid "The end date is before the start date."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid ""
+"The law grants this leave: it cannot be refused, only sent back to be "
+"corrected."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/chain.py:0
+msgid "The reminder delay is between 1 and 720 hours."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,help:algharb_workflow_ma.field_algharb_wf_step__min_amount
+msgid "The step applies when the amount is above this."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,help:algharb_workflow_ma.field_algharb_wf_step__min_days
+msgid "The step applies when the request is longer than this."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/people.py:0
+msgid "The substitute must be somebody else."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "This request is not waiting for your decision."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.constraint,message:algharb_workflow_ma.constraint_algharb_wf_type_code_company_uniq
+msgid "This request type already exists."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_delegation__date_to
+msgid "To"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__state__waiting
+msgid "To come"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request__type_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_wf_step__type_id
+msgid "Type"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#. odoo-python
+#: code:addons/algharb_workflow_ma/models/request.py:0
+msgid "Unknown decision."
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model,name:algharb_workflow_ma.model_res_users
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_log__user_id
+#: model:ir.model.fields,field_description:algharb_workflow_ma.field_algharb_request_step__user_id
+msgid "User"
+msgstr ""
+
+#. module: algharb_workflow_ma
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request__state__pending
+#: model:ir.model.fields.selection,name:algharb_workflow_ma.selection__algharb_request_step__state__pending
+msgid "Waiting"
+msgstr ""

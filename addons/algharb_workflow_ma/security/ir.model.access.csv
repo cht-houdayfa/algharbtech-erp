@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wf_type_hr,wf_type hr,model_algharb_wf_type,hr.group_hr_user,1,0,0,0
+access_wf_type_mgr,wf_type manager,model_algharb_wf_type,hr.group_hr_manager,1,1,1,1
+access_wf_step_hr,wf_step hr,model_algharb_wf_step,hr.group_hr_user,1,0,0,0
+access_wf_step_mgr,wf_step manager,model_algharb_wf_step,hr.group_hr_manager,1,1,1,1
+access_wf_delegation_hr,wf_delegation hr,model_algharb_wf_delegation,hr.group_hr_user,1,0,0,0
+access_wf_delegation_mgr,wf_delegation manager,model_algharb_wf_delegation,hr.group_hr_manager,1,1,1,1
+access_request_hr,request hr,model_algharb_request,hr.group_hr_user,1,0,0,0
+access_request_step_hr,request_step hr,model_algharb_request_step,hr.group_hr_user,1,0,0,0
+access_request_log_hr,request_log hr,model_algharb_request_log,hr.group_hr_user,1,0,0,0

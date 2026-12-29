@@ -9,7 +9,7 @@ describe("edition", () => {
   });
   it("shows only the school screens in the schools edition", () => {
     expect(isSchoolEdition("school")).toBe(true);
-    expect(editionNav("school")).toEqual(["school", "invoices", "collection", "attendance", "payroll", "settings"]);
+    expect(editionNav("school")).toEqual(["school", "invoices", "collection", "attendance", "selfService", "payroll", "settings"]);
     expect(editionQuick("school").map(([k]) => k)).not.toContain("dashboard");
   });
   it("shows only what a grocery needs in the grocery edition", () => {

@@ -1,0 +1,560 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * algharb_requests_ma
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 09:40+0000\n"
+"PO-Revision-Date: 2026-12-28 09:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "A chain has between one and six steps."
+msgstr "Un circuit compte de une à six étapes."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "A request cannot cover more than a year."
+msgstr "Une demande ne peut pas couvrir plus d'un an."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "A salary certificate needs a validated payslip."
+msgstr "Une attestation de salaire nécessite un bulletin de paie validé."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "A salary certificate needs a validated payslip: ask human resources."
+msgstr "Une attestation de salaire nécessite un bulletin de paie validé : voyez les ressources humaines."
+
+#. module: algharb_requests_ma
+msgid "Account Made For Self-service"
+msgstr "Compte créé pour le libre-service"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Amazigh New Year"
+msgstr "Nouvel an amazigh"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Annual leave"
+msgstr "Congé annuel"
+
+#. module: algharb_requests_ma
+msgid "Arabic"
+msgstr "Arabe"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Attach a PDF or a photo (JPG or PNG)."
+msgstr "Joignez un PDF ou une photo (JPG ou PNG)."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "Attach the medical certificate: it is required above %s days."
+msgstr "Joignez le certificat médical : il est obligatoire au-delà de %s jours."
+
+#. module: algharb_requests_ma
+msgid "Balance Date"
+msgstr "Date du solde"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Birth leave"
+msgstr "Congé de naissance"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "Birth leave is %s days."
+msgstr "Le congé de naissance est de %s jours."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "CNSS no. %s"
+msgstr "n° CNSS %s"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "Choose the dates."
+msgstr "Choisissez les dates."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Choose the family event."
+msgstr "Choisissez l'événement familial."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "Choose the substitute."
+msgstr "Choisissez le suppléant."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "Choose what you are asking for."
+msgstr "Choisissez l'objet de votre demande."
+
+#. module: algharb_requests_ma
+msgid "Circumcision of a child"
+msgstr "Circoncision d'un enfant"
+
+#. module: algharb_requests_ma
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: algharb_requests_ma
+msgid "Counts As Annual Leave"
+msgstr "Compte comme congé annuel"
+
+#. module: algharb_requests_ma
+msgid "Days taken with this type come out of the annual leave balance."
+msgstr "Les jours pris avec ce type sont déduits du solde de congé annuel."
+
+#. module: algharb_requests_ma
+msgid "Death of a brother, sister or in-law"
+msgstr "Décès d'un frère, d'une sœur ou d'un beau-parent"
+
+#. module: algharb_requests_ma
+msgid "Death of spouse, child, grandchild or parent"
+msgstr "Décès du conjoint, d'un enfant, d'un petit-enfant ou d'un parent"
+
+#. module: algharb_requests_ma
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: algharb_requests_ma
+msgid "Employee"
+msgstr "Salarié"
+
+#. module: algharb_requests_ma
+msgid "Employee Certificate"
+msgstr "Attestation salarié"
+
+#. module: algharb_requests_ma
+msgid "Employee Request"
+msgstr "Demande de salarié"
+
+#. module: algharb_requests_ma
+msgid "Employee Self-service API"
+msgstr "API libre-service salarié"
+
+#. module: algharb_requests_ma
+msgid "English"
+msgstr "Anglais"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Enter a balance between -60 and 90 days."
+msgstr "Saisissez un solde entre -60 et 90 jours."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Enter the date and the name of the holiday."
+msgstr "Saisissez la date et le nom du jour férié."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Enter the employee's mobile number or email address first."
+msgstr "Saisissez d'abord le numéro de mobile ou l'e-mail du salarié."
+
+#. module: algharb_requests_ma
+msgid "Event"
+msgstr "Événement"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Family event leave"
+msgstr "Congé pour événement familial"
+
+#. module: algharb_requests_ma
+msgid "File Name"
+msgstr "Nom du fichier"
+
+#. module: algharb_requests_ma
+msgid "French"
+msgstr "Français"
+
+#. module: algharb_requests_ma
+msgid "From"
+msgstr "Du"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Green March"
+msgstr "Marche Verte"
+
+#. module: algharb_requests_ma
+msgid "ID"
+msgstr "ID"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Independence Day"
+msgstr "Fête de l'Indépendance"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Independence Manifesto Day"
+msgstr "Manifeste de l'Indépendance"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Invalid invitation address."
+msgstr "Adresse d'invitation non valide."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "Issued at %(city)s on %(date)s."
+msgstr "Fait à %(city)s, le %(date)s."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Labour Day"
+msgstr "Fête du Travail"
+
+#. module: algharb_requests_ma
+msgid "Language"
+msgstr "Langue"
+
+#. module: algharb_requests_ma
+msgid "Leave Balance Brought Forward"
+msgstr "Solde de congé reporté"
+
+#. module: algharb_requests_ma
+msgid "Marriage of a child"
+msgstr "Mariage d'un enfant"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Maternity leave"
+msgstr "Congé de maternité"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Maternity leave, even extended for medical reasons, is shorter than this."
+msgstr "Le congé de maternité, même prolongé pour raison médicale, est plus court."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "Monthly salary (%(month)s): gross %(gross)s, net paid %(net)s."
+msgstr "Salaire mensuel (%(month)s) : brut %(gross)s, net payé %(net)s."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "New Year's Day"
+msgstr "Jour de l'an"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/common.py
+msgid "Only human resources can do this."
+msgstr "Réservé aux ressources humaines."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "Only the person who asked can cancel a request."
+msgstr "Seul le demandeur peut annuler une demande."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Oued Ed-Dahab Allegiance Day"
+msgstr "Allégeance Oued Ed-Dahab"
+
+#. module: algharb_requests_ma
+msgid "Own marriage"
+msgstr "Mariage du salarié"
+
+#. module: algharb_requests_ma
+msgid "Request Type"
+msgstr "Type de demande"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Revolution of the King and the People"
+msgstr "Révolution du Roi et du Peuple"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Salary certificate"
+msgstr "Attestation de salaire"
+
+#. module: algharb_requests_ma
+msgid "Self-service helpers"
+msgstr "Outils du libre-service"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Sickness leave"
+msgstr "Congé de maladie"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Signature and stamp"
+msgstr "Signature et cachet"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Somebody cannot be, even indirectly, their own manager."
+msgstr "Une personne ne peut pas être, même indirectement, son propre responsable."
+
+#. module: algharb_requests_ma
+msgid "Supporting Document"
+msgstr "Justificatif"
+
+#. module: algharb_requests_ma
+msgid "Surgery of spouse or dependent child"
+msgstr "Opération du conjoint ou d'un enfant à charge"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "The date of the balance cannot be in the future."
+msgstr "La date du solde ne peut pas être dans le futur."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "The employer"
+msgstr "L'employeur"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "The end date is before the start date."
+msgstr "La date de fin précède la date de début."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "The file cannot be read."
+msgstr "Le fichier est illisible."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "The file is larger than 5 MB."
+msgstr "Le fichier dépasse 5 Mo."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "The law grants %s working days for this event."
+msgstr "La loi accorde %s jours ouvrables pour cet événement."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "There is no working day in this period."
+msgstr "Aucun jour ouvrable sur cette période."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "These dates overlap another leave or request of yours."
+msgstr "Ces dates chevauchent un autre congé ou une autre demande."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "This certificate is issued at the request of the person concerned, to serve as needed."
+msgstr "La présente attestation est délivrée à l'intéressé(e), sur sa demande, pour servir et valoir ce que de droit."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "This mobile number or email address is already used by another account."
+msgstr "Ce numéro ou cet e-mail est déjà utilisé par un autre compte."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "This request cannot be changed any more."
+msgstr "Cette demande ne peut plus être modifiée."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "This request is not yours to see."
+msgstr "Vous n'avez pas accès à cette demande."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Throne Day"
+msgstr "Fête du Trône"
+
+#. module: algharb_requests_ma
+msgid "Time Off"
+msgstr "Congé"
+
+#. module: algharb_requests_ma
+msgid "Time Off Type"
+msgstr "Type de congé"
+
+#. module: algharb_requests_ma
+msgid "To"
+msgstr "Au"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Unity Day"
+msgstr "Fête de l'Unité"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Unknown approver."
+msgstr "Approbateur inconnu."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Unknown employee."
+msgstr "Salarié inconnu."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py
+msgid "Unknown request type."
+msgstr "Type de demande inconnu."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Unpaid leave"
+msgstr "Congé sans solde"
+
+#. module: algharb_requests_ma
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "We, %(company)s, certify that %(name)s%(identity)s"
+msgstr "Nous, %(company)s, attestons que %(name)s%(identity)s"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "Work certificate"
+msgstr "Attestation de travail"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/self_api.py
+msgid "You already have many requests waiting."
+msgstr "Vous avez déjà beaucoup de demandes en attente."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/common.py
+msgid "Your account is not linked to an employee record: ask human resources."
+msgstr "Votre compte n'est lié à aucune fiche salarié : voyez les ressources humaines."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "Your balance allows %(free)s days and this asks for %(days)s. If the balance looks wrong, ask human resources."
+msgstr "Votre solde permet %(free)s jours et vous en demandez %(days)s. Si le solde semble faux, voyez les ressources humaines."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/common.py
+msgid "Your subscription does not include employee self-service."
+msgstr "Votre abonnement n'inclut pas le libre-service salarié."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/employee.py
+msgid "Youth Day"
+msgstr "Fête de la Jeunesse"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+msgid "employee"
+msgstr "salarié(e)"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "has worked for our company since %(start)s as %(job)s."
+msgstr "travaille au sein de notre société depuis le %(start)s en qualité de %(job)s."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "national ID card no. %s"
+msgstr "CIN n° %s"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "worked for our company from %(start)s to %(end)s as %(job)s."
+msgstr "a travaillé au sein de notre société du %(start)s au %(end)s en qualité de %(job)s."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py
+#, python-format
+msgid "works for our company as %s."
+msgstr "travaille au sein de notre société en qualité de %s."
+

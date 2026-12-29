@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="leave_annual" model="hr.leave.type">
+            <field name="name">Annual leave</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">hr</field>
+            <field name="algharb_annual" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="leave_special" model="hr.leave.type">
+            <field name="name">Family event leave</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">hr</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="leave_birth" model="hr.leave.type">
+            <field name="name">Birth leave</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">hr</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="leave_maternity" model="hr.leave.type">
+            <field name="name">Maternity leave</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">hr</field>
+            <field name="ma_payroll_treatment">sick</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="leave_sick" model="hr.leave.type">
+            <field name="name">Sickness leave</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">hr</field>
+            <field name="ma_payroll_treatment">sick</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="leave_unpaid" model="hr.leave.type">
+            <field name="name">Unpaid leave</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">hr</field>
+            <field name="unpaid" eval="True"/>
+            <field name="ma_payroll_treatment">unpaid</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+    <function model="hr.leave.type" name="_algharb_mark_annual"/>
+</odoo>

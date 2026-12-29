@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_certificate" model="ir.actions.report">
+        <field name="name">Employee Certificate</field>
+        <field name="model">algharb.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">algharb_requests_ma.report_certificate</field>
+        <field name="report_file">algharb_requests_ma.report_certificate</field>
+    </record>
+
+    <template id="report_certificate_document">
+        <t t-call="web.basic_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="c" t-value="o._algharb_certificate()"/>
+            <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'"
+                 t-att-style="'font-size: 1.15rem; padding: 2rem 3rem;' + ('text-align: right;' if (lang or '').startswith('ar') else '')">
+                <div>
+                    <h4 t-out="c['company']"/>
+                    <div class="small" t-out="c['address']"/>
+                    <div class="small" dir="ltr" t-out="c['identifiers']"/>
+                </div>
+                <h2 class="text-center mt-5 mb-5" t-out="c['title']"/>
+                <p style="line-height: 2.2;"><t t-foreach="c['lines']" t-as="line"><span t-out="line"/> </t></p>
+                <p style="line-height: 2.2;" t-if="c['salary']" t-out="c['salary']"/>
+                <p style="line-height: 2.2;" t-out="c['purpose']"/>
+                <p class="mt-4" t-out="c['place']"/>
+                <div class="mt-5 text-center" style="width: 45%; margin-inline-start: 55%;">
+                    <strong t-out="c['signature']"/>
+                    <div class="small text-muted" t-out="c['stamp']"/>
+                </div>
+                <p class="small text-muted mt-5" dir="ltr" t-out="c['reference']"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_certificate">
+        <t t-call="web.html_container">
+            <t t-set="data_lang" t-value="lang"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="data_lang or o.env.lang"/>
+                <t t-call="algharb_requests_ma.report_certificate_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

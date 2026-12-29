@@ -6,7 +6,8 @@
     "search": "Rechercher…",
     "company": "Atlas Distribution SARL",
     "logout": "Se déconnecter",
-    "signedInAs": "Connecté en tant que"
+    "signedInAs": "Connecté en tant que",
+    "myRequests": "Mes demandes"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -30,7 +31,8 @@
     "more": "Plus",
     "menu": "Menu principal",
     "debts": "Crédit clients",
-    "attendance": "Présences"
+    "attendance": "Présences",
+    "selfService": "Services salariés"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -6167,5 +6169,127 @@
       "busy": "Trop d'essais, patientez.",
       "unavailable": "Serveur indisponible, réessayez."
     }
+  },
+  "me": {
+    "title": "Espace salarié",
+    "tabs": {
+      "home": "Mes demandes",
+      "approvals": "Approbations"
+    },
+    "back": "Retour à l'application",
+    "mine": "Mes propres demandes",
+    "unavailable": "Service indisponible : pas de connexion au serveur.",
+    "noEmployee": "Votre compte n'est lié à aucune fiche salarié. Voyez les ressources humaines.",
+    "waitingForYou": "Demandes en attente de votre décision : {count}",
+    "balance": "Solde de congé annuel (jours ouvrables)",
+    "balanceDetail": "Droit annuel {annual} j · pris {taken} · en attente {pending}",
+    "noHireDate": "La date d'embauche ou le solde n'est pas encore enregistré : voyez les ressources humaines.",
+    "newRequest": "Nouvelle demande",
+    "myRequests": "Mes demandes",
+    "noRequests": "Aucune demande.",
+    "payslips": "Bulletins de paie",
+    "noPayslips": "Aucun bulletin validé pour le moment.",
+    "type": "Type de demande",
+    "from": "Du",
+    "to": "Au",
+    "event": "Événement",
+    "events": {
+      "marriage": "Mon mariage (4 jours)",
+      "child_marriage": "Mariage d'un enfant (2 jours)",
+      "death_close": "Décès du conjoint, d'un enfant, petit-enfant ou parent (3 jours)",
+      "death_relative": "Décès d'un frère, d'une sœur ou d'un beau-parent (2 jours)",
+      "circumcision": "Circoncision d'un enfant (2 jours)",
+      "surgery": "Opération du conjoint ou d'un enfant à charge (2 jours)"
+    },
+    "certificateLang": "Langue de l'attestation",
+    "file": "Justificatif",
+    "fileHelp": "PDF ou photo, 5 Mo au plus.",
+    "fileSick": "Certificat médical obligatoire au-delà de 4 jours. PDF ou photo, 5 Mo au plus.",
+    "fileTooBig": "Le fichier dépasse 5 Mo.",
+    "note": "Remarque",
+    "send": "Envoyer la demande",
+    "resend": "Renvoyer",
+    "sent": "Demande envoyée.",
+    "working": "En cours...",
+    "saved": "Enregistré",
+    "save": "Enregistrer",
+    "add": "Ajouter",
+    "remove": "Retirer",
+    "help": {
+      "leave_annual": "Seuls les jours ouvrables comptent. La loi accorde 1,5 jour par mois travaillé.",
+      "leave_birth": "3 jours pour le père, dans le mois qui suit la naissance.",
+      "leave_maternity": "14 semaines.",
+      "leave_sick": "Prévenez l'employeur dans les 48 heures.",
+      "cert_salary": "Nécessite un bulletin de paie validé."
+    },
+    "states": {
+      "pending": "En attente",
+      "returned": "À corriger",
+      "approved": "Approuvée",
+      "rejected": "Refusée",
+      "cancelled": "Annulée"
+    },
+    "days": "{count} j",
+    "download": "Télécharger l'attestation (PDF)",
+    "chain": "Circuit d'approbation",
+    "approvers": {
+      "manager": "Responsable direct",
+      "department": "Chef de département",
+      "hr": "Ressources humaines",
+      "accounting": "Comptabilité",
+      "director": "Directeur",
+      "user": "Personne désignée"
+    },
+    "escalated": "En retard, RH alertées",
+    "history": "Historique",
+    "actions": {
+      "send": "Envoyée",
+      "approve": "Approuvée",
+      "reject": "Refusée",
+      "return": "Renvoyée",
+      "cancel": "Annulée"
+    },
+    "correct": "Corriger la demande",
+    "cancel": "Annuler la demande",
+    "confirmCancel": "Annuler cette demande ?",
+    "approve": "Approuver",
+    "sendBack": "Renvoyer",
+    "reject": "Refuser",
+    "decisionNote": "Motif (obligatoire pour refuser ou renvoyer)",
+    "inboxEmpty": "Aucune demande n'attend votre décision.",
+    "theirBalance": "Solde du salarié : {count} j",
+    "alsoAway": "Aussi absents dans le département :",
+    "substitute": "Suppléant",
+    "substituteHelp": "La personne qui décide à votre place en votre absence.",
+    "standing": "Mon suppléant pendant mes congés",
+    "period": "Suppléance sur une période",
+    "nobody": "Personne",
+    "hrIntro": "Les demandes des salariés, leurs comptes et soldes, les circuits d'approbation et les jours fériés.",
+    "allRequests": "Demandes",
+    "waitingFor": "En attente de :",
+    "employees": "Salariés",
+    "employeesHelp": "Invitez chaque salarié, indiquez son responsable et saisissez son solde de congé à une date donnée.",
+    "accounts": {
+      "none": "Sans compte",
+      "invited": "Invité",
+      "active": "Actif"
+    },
+    "opening": "Solde reporté (jours)",
+    "openingDate": "Date du solde",
+    "invite": "Inviter le salarié",
+    "newLink": "Nouveau lien",
+    "hasAccount": "Ce salarié a déjà un compte : il se connecte avec {login}",
+    "staffAccount": "Utilise son compte interne : {login}",
+    "chains": "Circuits d'approbation",
+    "chainsHelp": "Des étapes ordonnées par type de demande. Les demandes en cours ne changent pas.",
+    "step": "Étape",
+    "noStep": "Aucune",
+    "aboveDays": "Au-delà (jours)",
+    "remindHours": "Relance après (heures)",
+    "active": "Actif",
+    "off": "Désactivé",
+    "holidays": "Jours fériés",
+    "holidaysHelp": "Les fêtes à date fixe sont ajoutées automatiquement. Ajoutez les fêtes religieuses chaque année.",
+    "holidayName": "Nom du jour férié"
   }
 }

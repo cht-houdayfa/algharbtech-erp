@@ -46,6 +46,7 @@ async function View({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           <h1 className="font-semibold"><bdi>{info?.name ?? session.name}</bdi></h1>
         </div>
         <div className="flex flex-wrap items-center gap-1 text-sm">
+          <Link href={`/${locale}/me`} className="rounded-lg px-2 py-1 hover:bg-white/10">{dict.app.myRequests}</Link>
           <InstallButton t={dict.pwa} className="hover:bg-white/10" />
           {locales.filter((l) => l !== locale).map((l) => (
             <Link key={l} href={`/${l}/clock`} className="rounded-lg px-2 py-1 opacity-80 hover:bg-white/10">{localeMeta[l].label}</Link>
