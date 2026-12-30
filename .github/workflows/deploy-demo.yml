@@ -1,6 +1,5 @@
-# Deploys the latest main to the demo server (erp.algharbtech.com) over SSH.
-# The address is erp.algharbtech.com while erp.algharbtech.ma is out of service (the .ma name stopped resolving on
-# 2026-12-28): to go back, change the SITE default below, or set the variable DEMO_DOMAIN.
+# Deploys the latest main to the demo server (erp.algharbtech.ma) over SSH.
+# Another address: set the variable DEMO_DOMAIN.
 # Repository secrets: DEMO_SSH_KEY (private key allowed on the server) and DEMO_PASSWORD
 # (password of every demo account, used when the demo database is first created).
 # Variables (optional): DEMO_HOST (default 65.21.244.227), DEMO_USER (default deploy).
@@ -31,7 +30,7 @@ jobs:
     env:
       HOST: ${{ vars.DEMO_HOST || '65.21.244.227' }}
       USER_NAME: ${{ vars.DEMO_USER || 'deploy' }}
-      SITE: ${{ vars.DEMO_DOMAIN || 'erp.algharbtech.com' }}
+      SITE: ${{ vars.DEMO_DOMAIN || 'erp.algharbtech.ma' }}
       # Docker network of the reverse proxy that owns ports 80/443 on the server ("" = the demo owns them).
       EDGE_NETWORK: ${{ vars.DEMO_EDGE_NETWORK || 'vigilis_edge' }}
       # Its Caddyfile (on the server) and container: the demo's site block is added there once.
