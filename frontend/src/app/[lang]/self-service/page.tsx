@@ -6,8 +6,10 @@ import { Shell } from "@/components/shell";
 import { Badge, Card, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
+import { formatMAD } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { getChains, getHolidays, getHrEmployees, getHrRequests, type ApproverKind } from "@/lib/selfservice";
+import { isMoneyCode } from "@/lib/selfservice-codes";
 import { requireSession } from "@/lib/session";
 import { arrow, StateBadge, Summary } from "../me/common";
 import { ActionForm, InviteForm } from "../me/forms";
@@ -118,11 +120,19 @@ async function Hr({ dict, locale }: { dict: Dictionary; locale: Locale }) {
       <Card>
         <h2 className="font-semibold">{t.chains}</h2>
         <p className="mb-3 text-sm text-ink-500">{t.chainsHelp}</p>
+        {chains.can_edit && (
+          <ActionForm t={t} locale={locale} op="advanceLimit" label={t.save} variant="secondary" className="mb-3 flex flex-wrap items-end gap-2">
+            <label className="flex flex-col gap-1 text-sm">
+              <span>{t.advanceSalaries}</span>
+              <input name="salaries" inputMode="decimal" key={chains.advance_max_salaries} defaultValue={chains.advance_max_salaries} className={`${inputClass} !w-32`} />
+            </label>
+          </ActionForm>
+        )}
         {chains.types.map((type) => (
           <details key={type.id} className="border-t border-sand-100 py-3">
             <summary className="cursor-pointer text-sm">
               <span className="font-medium">{type.name}</span>
-              <span className="text-ink-500"> · {type.steps.map((s) => t.approvers[s.kind] + (s.min_days ? ` (> ${s.min_days})` : "")).join(` ${arrow(locale)} `)}</span>
+              <span className="text-ink-500"> · {type.steps.map((s) => t.approvers[s.kind] + (s.min_days ? ` (> ${s.min_days})` : "") + (s.min_amount ? ` (> ${formatMAD(s.min_amount, locale)})` : "")).join(` ${arrow(locale)} `)}</span>
               {!type.active && <> <Badge>{t.off}</Badge></>}
             </summary>
             {chains.can_edit && (
@@ -139,7 +149,9 @@ async function Hr({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                         <option value="">{t.approvers.user}…</option>
                         {chains.users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
                       </select>
-                      <input name={`days_${i}`} inputMode="decimal" defaultValue={step?.min_days || ""} placeholder={t.aboveDays} aria-label={t.aboveDays} className={inputClass} />
+                      {isMoneyCode(type.code)
+                        ? <input name={`amount_${i}`} inputMode="decimal" defaultValue={step?.min_amount || ""} placeholder={t.aboveAmount} aria-label={t.aboveAmount} className={inputClass} />
+                        : <input name={`days_${i}`} inputMode="decimal" defaultValue={step?.min_days || ""} placeholder={t.aboveDays} aria-label={t.aboveDays} className={inputClass} />}
                       <input name={`hours_${i}`} inputMode="numeric" defaultValue={step?.remind_hours ?? 48} aria-label={t.remindHours} title={t.remindHours} className={inputClass} />
                     </div>
                   );

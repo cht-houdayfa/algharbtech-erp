@@ -2063,3 +2063,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.view_cnss_declaration_form
 msgid "line(s) need attention: see the Warning column."
 msgstr ""
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_salary_advance.py:0
+msgid ""
+"Loan repayments cannot exceed a tenth of the wage (Labour Code art. 386): at"
+" most %(max)s a month, and this would make %(monthly)s."
+msgstr ""

@@ -1,7 +1,8 @@
 import unittest
 from decimal import Decimal as D
 
-from ..lib.ma_payroll import allowance_cap, allowance_split, compute_payslip, contribution, installment_due
+from ..lib.ma_payroll import allowance_cap, allowance_split, compute_payslip, contribution, installment_due, loan_ceiling, \
+    monthly_installment
 
 
 class TestAllowances(unittest.TestCase):
@@ -28,6 +29,9 @@ class TestDeductions(unittest.TestCase):
     def test_installment(self):
         self.assertEqual(installment_due(1000, 2500), D("1000.00"))
         self.assertEqual(installment_due(1000, 400), D("400.00"))
+        self.assertEqual(loan_ceiling(6005.55), D("600.55"))  # art. 386: a tenth, rounded down
+        self.assertEqual(loan_ceiling(0), D("0.00"))
+        self.assertEqual(monthly_installment(2000, 3), D("666.67"))
         self.assertEqual(installment_due(1000, -5), D("0.00"))
 
     def test_social_base_and_deductible(self):

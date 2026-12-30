@@ -3,10 +3,13 @@ import datetime
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.algharb_payroll_ma.lib.ma_payroll import (
+    compute_payslip, installment_due, loan_ceiling, monthly_installment)
+
 from ..lib.ma_leave import BIRTH_DAYS, CERTIFICATE_AFTER, MATERNITY_DAYS, SPECIAL
 
 # The request types every company starts with: code -> (name, steps, can be refused). Steps are approver kinds; a
-# pair (kind, days) applies only above that many days.
+# pair (kind, amount) applies only above that amount.
 DEFAULT_TYPES = [
     ("leave_annual", "Annual leave", ["manager", "hr"], True),
     ("leave_special", "Family event leave", ["manager", "hr"], False),
@@ -16,8 +19,12 @@ DEFAULT_TYPES = [
     ("leave_unpaid", "Unpaid leave", ["manager", "hr", "director"], True),
     ("cert_work", "Work certificate", ["hr"], False),
     ("cert_salary", "Salary certificate", ["hr"], False),
+    ("advance", "Salary advance", ["manager", "hr", ("director", 3000)], True),
+    ("loan", "Loan", ["manager", "hr", ("director", 3000)], True),
 ]
 LEAVE_CODES = [code for code, *_rest in DEFAULT_TYPES if code.startswith("leave_")]
+MONEY_CODES = ("advance", "loan")
+MAX_MONTHS = {"advance": 6, "loan": 60}
 MAX_FILE = 5 * 1024 * 1024
 FILE_STARTS = (b"%PDF-", b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")
 
@@ -35,7 +42,8 @@ class AlgharbRequestType(models.Model):
                 continue
             record = self.sudo().with_context(lang="en_US").create({
                 "name": name, "code": code, "company_id": company.id, "sequence": sequence, "can_refuse": can_refuse,
-                "step_ids": [(0, 0, {"sequence": i, "kind": kind}) for i, kind in enumerate(steps, 1)]})
+                "step_ids": [(0, 0, {"sequence": i, "kind": step[0], "min_amount": step[1]})
+                             for i, step in enumerate((s if isinstance(s, tuple) else (s, 0) for s in steps), 1)]})
             for lang in langs:
                 if lang != "en_US":
                     record.with_context(lang=lang).name = self.with_context(lang=lang)._algharb_type_label(code)
@@ -46,6 +54,7 @@ class AlgharbRequestType(models.Model):
             "leave_birth": self.env._("Birth leave"), "leave_maternity": self.env._("Maternity leave"),
             "leave_sick": self.env._("Sickness leave"), "leave_unpaid": self.env._("Unpaid leave"),
             "cert_work": self.env._("Work certificate"), "cert_salary": self.env._("Salary certificate"),
+            "advance": self.env._("Salary advance"), "loan": self.env._("Loan"),
         }[code]
 
 
@@ -63,6 +72,8 @@ class AlgharbRequest(models.Model):
     attachment = fields.Binary(string="Supporting Document", attachment=True)
     attachment_name = fields.Char(string="File Name")
     leave_id = fields.Many2one("hr.leave", string="Time Off", ondelete="set null", copy=False)
+    months = fields.Integer(string="Repaid Over (months)")
+    advance_id = fields.Many2one("algharb.salary.advance", string="Advance", ondelete="set null", copy=False)
 
     def _algharb_working_days(self, employee, date_from, date_to, code):
         """Working days of the period by the employee's own schedule, holidays left out (calendar days for
@@ -98,10 +109,18 @@ class AlgharbRequest(models.Model):
         """Checks what the employee filled in for this type and returns the request's values."""
         code = request_type.code
         out = {"note": (vals.get("note") or "").strip()[:1000] or False, "date_from": False, "date_to": False,
-               "days": 0.0, "event": False, "certificate_lang": False}
+               "days": 0.0, "event": False, "certificate_lang": False, "amount": 0.0, "months": 0}
         out.update(self._algharb_read_file(vals.get("file"), vals.get("file_name")))
         if code.startswith("cert_"):
             out["certificate_lang"] = vals.get("lang") if vals.get("lang") in ("ar", "fr", "en") else "fr"
+            return out
+        if code in MONEY_CODES:
+            try:
+                amount, months = round(float(vals.get("amount") or 0), 2), int(vals.get("months") or 1)
+            except (TypeError, ValueError, OverflowError) as e:
+                raise UserError(self.env._("Enter the amount and the number of months.")) from e
+            self._algharb_check_money(employee, code, amount, months, existing)
+            out.update(amount=amount, months=months)
             return out
         date_from = fields.Date.to_date(vals.get("date_from") or None)
         date_to = fields.Date.to_date(vals.get("date_to") or None) or date_from
@@ -147,9 +166,75 @@ class AlgharbRequest(models.Model):
         out.update(date_from=date_from, date_to=date_to, days=days)
         return out
 
+    # ---------------------------------------------------------------- advances and loans
+
+    @api.model
+    def _algharb_limits(self, employee):
+        """What this employee may ask for, or None without a wage on file."""
+        version = employee.sudo().version_id
+        if version.wage <= 0:
+            return None
+        company = employee.sudo().company_id
+        running = self.env["algharb.salary.advance"].sudo().search(
+            [("employee_id", "=", employee.id), ("company_id", "=", company.id), ("state", "=", "running")])
+        monthly = lambda rows: sum(float(installment_due(a.installment, a.remaining)) for a in rows)
+        dependents = version.children + (1 if version.marital == "married" else 0)
+        net = float(compute_payslip(version.wage, min(dependents, 6), year=fields.Date.context_today(self).year).net)
+        return {
+            "advance_max": round(version.wage * company.algharb_advance_max_salaries, 2),
+            "loan_monthly_max": max(
+                round(float(loan_ceiling(version.wage)) - monthly(running.filtered(lambda a: a.kind == "loan")), 2), 0),
+            "repayable": max(round(net - monthly(running), 2), 0),
+            "running": sorted(set(running.mapped("kind"))),
+        }
+
+    @api.model
+    def _algharb_check_money(self, employee, code, amount, months, existing=None):
+        money = self.env["res.currency"].browse(employee.sudo().company_id.currency_id.id).with_env(self.env).format
+        if not 0 < amount < 10_000_000:
+            raise UserError(self.env._("Enter the amount and the number of months."))
+        if not 1 <= months <= MAX_MONTHS[code]:
+            raise UserError(self.env._("Choose between 1 and %s months.", MAX_MONTHS[code]))
+        limits = self._algharb_limits(employee)
+        if limits is None:
+            raise UserError(self.env._("Your wage is not recorded yet: ask human resources."))
+        waiting = self.sudo().search_count([
+            ("employee_id", "=", employee.id), ("state", "in", ("pending", "returned")),
+            ("type_id.code", "=", code), ("id", "!=", existing.id if existing else 0)])
+        if waiting or code in limits["running"]:
+            raise UserError(self.env._("You already have one waiting or not yet repaid."))
+        installment = float(monthly_installment(amount, months))
+        if code == "advance" and amount > limits["advance_max"]:
+            raise UserError(self.env._("An advance is at most %s.", money(limits["advance_max"])))
+        if code == "loan" and installment > limits["loan_monthly_max"]:
+            raise UserError(self.env._(
+                "A loan takes at most a tenth of the wage (Labour Code art. 386): %(max)s a month is still "
+                "possible, and this asks for %(monthly)s. Spread it over more months or ask for less.",
+                max=money(limits["loan_monthly_max"]), monthly=money(installment)))
+        if installment > limits["repayable"]:
+            raise UserError(self.env._(
+                "The monthly repayment would exceed your net salary: spread it over more months."))
+
+    def _algharb_grant(self):
+        """An approved advance or loan goes to payroll: the payslips take the instalments from then on."""
+        self.ensure_one()
+        code = self.type_id.code
+        self._algharb_check_money(self.employee_id, code, self.amount, self.months, existing=self)
+        today = fields.Date.context_today(self)
+        start = today.replace(day=1)
+        if code == "loan":  # an advance comes out of this month's pay, a loan starts next month
+            start = fields.Date.add(start, months=1)
+        advance = self.env["algharb.salary.advance"].sudo().with_context(mail_create_nosubscribe=True).create({
+            "employee_id": self.employee_id.id, "company_id": self.company_id.id, "kind": code, "date": today,
+            "start_month": start, "amount": self.amount,
+            "installment": float(monthly_installment(self.amount, self.months)), "note": self.name})
+        self.sudo().advance_id = advance
+
     def _algharb_on_approved(self):
         super()._algharb_on_approved()
         code = self.type_id.code
+        if code in MONEY_CODES:
+            self._algharb_grant()
         if code not in LEAVE_CODES:
             return
         leave = self.env["hr.leave"].sudo().with_context(mail_create_nosubscribe=True).create({

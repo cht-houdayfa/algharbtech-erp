@@ -58,7 +58,7 @@ async function Request({ dict, locale, params }: { dict: Dictionary; locale: Loc
               <h2 className="mb-3 font-semibold">{t.correct}</h2>
               <RequestForm t={t} locale={locale} types={types} start={{
                 id: detail.id, code: detail.code, date_from: detail.date_from ?? "", date_to: detail.date_to ?? "",
-                event: detail.event, note: detail.note, lang: detail.lang,
+                event: detail.event, note: detail.note, lang: detail.lang, amount: detail.amount, months: detail.months,
               }} />
             </Card>
           )}

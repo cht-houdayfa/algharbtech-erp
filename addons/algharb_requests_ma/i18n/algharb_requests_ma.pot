@@ -52,8 +52,7 @@ msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py:0
-#: model:hr.leave.type,name:algharb_requests_ma.leave_annual
+#: code:addons/algharb_requests_ma/models/request.py:0 model:hr.leave.type,name:algharb_requests_ma.leave_annual
 msgid "Annual leave"
 msgstr ""
 
@@ -81,8 +80,7 @@ msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py:0
-#: model:hr.leave.type,name:algharb_requests_ma.leave_birth
+#: code:addons/algharb_requests_ma/models/request.py:0 model:hr.leave.type,name:algharb_requests_ma.leave_birth
 msgid "Birth leave"
 msgstr ""
 
@@ -100,8 +98,7 @@ msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py:0
-#: code:addons/algharb_requests_ma/models/self_api.py:0
+#: code:addons/algharb_requests_ma/models/request.py:0 code:addons/algharb_requests_ma/models/self_api.py:0
 msgid "Choose the dates."
 msgstr ""
 
@@ -215,8 +212,7 @@ msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py:0
-#: model:hr.leave.type,name:algharb_requests_ma.leave_special
+#: code:addons/algharb_requests_ma/models/request.py:0 model:hr.leave.type,name:algharb_requests_ma.leave_special
 msgid "Family event leave"
 msgstr ""
 
@@ -300,16 +296,14 @@ msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py:0
-#: model:hr.leave.type,name:algharb_requests_ma.leave_maternity
+#: code:addons/algharb_requests_ma/models/request.py:0 model:hr.leave.type,name:algharb_requests_ma.leave_maternity
 msgid "Maternity leave"
 msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
 #: code:addons/algharb_requests_ma/models/request.py:0
-msgid ""
-"Maternity leave, even extended for medical reasons, is shorter than this."
+msgid "Maternity leave, even extended for medical reasons, is shorter than this."
 msgstr ""
 
 #. module: algharb_requests_ma
@@ -371,8 +365,7 @@ msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py:0
-#: model:hr.leave.type,name:algharb_requests_ma.leave_sick
+#: code:addons/algharb_requests_ma/models/request.py:0 model:hr.leave.type,name:algharb_requests_ma.leave_sick
 msgid "Sickness leave"
 msgstr ""
 
@@ -449,16 +442,13 @@ msgstr ""
 #. module: algharb_requests_ma
 #. odoo-python
 #: code:addons/algharb_requests_ma/models/request.py:0
-msgid ""
-"This certificate is issued at the request of the person concerned, to serve "
-"as needed."
+msgid "This certificate is issued at the request of the person concerned, to serve as needed."
 msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
 #: code:addons/algharb_requests_ma/models/hr_api.py:0
-msgid ""
-"This mobile number or email address is already used by another account."
+msgid "This mobile number or email address is already used by another account."
 msgstr ""
 
 #. module: algharb_requests_ma
@@ -520,8 +510,7 @@ msgstr ""
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py:0
-#: model:hr.leave.type,name:algharb_requests_ma.leave_unpaid
+#: code:addons/algharb_requests_ma/models/request.py:0 model:hr.leave.type,name:algharb_requests_ma.leave_unpaid
 msgid "Unpaid leave"
 msgstr ""
 
@@ -557,9 +546,7 @@ msgstr ""
 #. module: algharb_requests_ma
 #. odoo-python
 #: code:addons/algharb_requests_ma/models/request.py:0
-msgid ""
-"Your balance allows %(free)s days and this asks for %(days)s. If the balance"
-" looks wrong, ask human resources."
+msgid "Your balance allows %(free)s days and this asks for %(days)s. If the balance looks wrong, ask human resources."
 msgstr ""
 
 #. module: algharb_requests_ma
@@ -602,4 +589,86 @@ msgstr ""
 #. odoo-python
 #: code:addons/algharb_requests_ma/models/request.py:0
 msgid "works for our company as %s."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid ""
+"A loan takes at most a tenth of the wage (Labour Code art. 386): %(max)s a month is still possible, and this asks for "
+"%(monthly)s. Spread it over more months or ask for less."
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__advance_id
+msgid "Advance"
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "An advance is at most %s."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py:0
+msgid "Choose between 0 and 6 monthly salaries."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Choose between 1 and %s months."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Enter the amount and the number of months."
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,help:algharb_requests_ma.field_res_company__algharb_advance_max_salaries
+msgid "How much an employee may ask for, as a number of monthly base salaries."
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_res_company__algharb_advance_max_salaries
+msgid "Largest Salary Advance (monthly salaries)"
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Loan"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__months
+msgid "Repaid Over (months)"
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Salary advance"
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "The monthly repayment would exceed your net salary: spread it over more months."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "You already have one waiting or not yet repaid."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Your wage is not recorded yet: ask human resources."
 msgstr ""

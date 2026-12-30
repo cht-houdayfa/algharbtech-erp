@@ -5,6 +5,9 @@ import { InviteShare } from "@/components/invite-share";
 import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { formatMAD } from "@/lib/format";
+import type { MoneyLimits } from "@/lib/selfservice";
+import { isMoneyCode } from "@/lib/selfservice-codes";
 import { selfAction, type ActionState } from "./actions";
 
 type T = Dictionary["me"];
@@ -65,13 +68,19 @@ export function DecideForm({ t, locale, requestId, canRefuse }: { t: T; locale: 
 
 const EVENTS = ["marriage", "child_marriage", "death_close", "death_relative", "circumcision", "surgery"] as const;
 
-export type Start = { id: number; code: string; date_from: string; date_to: string; event: string; note: string; lang: string };
+export type Start = { id: number; code: string; date_from: string; date_to: string; event: string; note: string; lang: string; amount: number; months: number };
 
 /** A new request, or the correction of one sent back (start). The fields follow the type. */
-export function RequestForm({ t, locale, types, start }: { t: T; locale: Locale; types: { code: string; name: string }[]; start?: Start }) {
+export function RequestForm({ t, locale, types, start, limits }: {
+  t: T; locale: Locale; types: { code: string; name: string }[]; start?: Start; limits?: MoneyLimits | null;
+}) {
   const { state, pending, onSubmit } = useSelfForm();
   const [code, setCode] = useState(start?.code ?? types[0]?.code ?? "");
   const certificate = code.startsWith("cert_");
+  const money = isMoneyCode(code);
+  const limit = !money || !limits ? null : code === "advance"
+    ? t.advanceLimit.replace("{amount}", formatMAD(limits.advance_max, locale))
+    : t.loanLimit.replace("{amount}", formatMAD(limits.loan_monthly_max, locale));
   const help = (t.help as Record<string, string>)[code];
   return (
     <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
@@ -95,7 +104,13 @@ export function RequestForm({ t, locale, types, start }: { t: T; locale: Locale;
           </Field>
         </div>
       )}
-      {certificate ? (
+      {limit && <p className="text-sm text-ink-700 sm:col-span-2">{limit}</p>}
+      {money ? (
+        <>
+          <Field label={t.amount}><input name="amount" inputMode="decimal" dir="ltr" required defaultValue={start?.amount || ""} className={`${inputClass} tabular-nums`} /></Field>
+          <Field label={t.months}><input name="months" type="number" min={1} max={code === "advance" ? 6 : 60} required key={code} defaultValue={start?.months || (code === "advance" ? 1 : 12)} dir="ltr" className={`${inputClass} tabular-nums`} /></Field>
+        </>
+      ) : certificate ? (
         <Field label={t.certificateLang}>
           <select name="cert_lang" defaultValue={start?.lang || "fr"} className={inputClass}>
             <option value="ar">العربية</option>
@@ -109,7 +124,7 @@ export function RequestForm({ t, locale, types, start }: { t: T; locale: Locale;
           <Field label={t.to}><input type="date" name="date_to" required defaultValue={start?.date_to} className={inputClass} /></Field>
         </>
       )}
-      {!certificate && code !== "leave_annual" && code !== "leave_unpaid" && (
+      {!certificate && code !== "leave_annual" && code !== "leave_unpaid" && !money && (
         <div className="sm:col-span-2">
           <Field label={t.file} help={code === "leave_sick" ? t.fileSick : t.fileHelp}>
             <input type="file" name="file" accept="application/pdf,image/jpeg,image/png" className={inputClass} />

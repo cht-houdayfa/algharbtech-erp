@@ -134,6 +134,14 @@ export async function updateAdvance(_p: PayrollState, form: FormData): Promise<P
     () => `/payroll/advances/${id}?done=advanceUpdated`, installment && installment > 0 ? [] : ["installment"]);
 }
 
+export async function payAdvance(_p: PayrollState, form: FormData): Promise<PayrollState> {
+  const id = positiveId(form.get("advance"));
+  const journal = positiveId(form.get("journal"));
+  if (!id) return { error: "Invalid request." };
+  return run(form, ["journal"], (key, lang) => odoo(key, ADVANCE, "algharb_advance_pay", { ids: [id], journal_id: journal }, lang),
+    () => `/payroll/advances/${id}?done=advancePaid`, journal ? [] : ["journal"]);
+}
+
 export async function deleteAdvance(_p: PayrollState, form: FormData): Promise<PayrollState> {
   const id = positiveId(form.get("advance"));
   if (!id) return { error: "Invalid request." };

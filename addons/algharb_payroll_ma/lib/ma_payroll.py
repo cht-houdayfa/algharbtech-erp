@@ -5,7 +5,7 @@ selon le texte de la loi de finances 2027. A faire valider par un
 expert-comptable avant mise en production.
 """
 from dataclasses import dataclass
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP, ROUND_UP
 
 D = Decimal
 CENT = D("0.01")
@@ -234,6 +234,16 @@ def installment_due(installment, remaining) -> Decimal:
     """What a salary advance or loan takes from the month: the instalment, never more than what is left."""
     remaining = max(_r(D(str(remaining or 0))), D("0.00"))
     return min(_r(D(str(installment or 0))), remaining)
+
+
+def loan_ceiling(wage) -> Decimal:
+    """The most that loan repayments may take from a month's wage: one tenth (Labour Code art. 386)."""
+    return (max(D(str(wage or 0)), D("0")) / 10).quantize(D("0.01"), rounding=ROUND_DOWN)
+
+
+def monthly_installment(amount, months) -> Decimal:
+    """Equal instalments repaying the amount over the months, rounded up: the last one takes what is left."""
+    return (D(str(amount or 0)) / max(int(months or 1), 1)).quantize(D("0.01"), rounding=ROUND_UP)
 
 
 # ------------------------------------------------------------ congés et absences

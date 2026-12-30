@@ -9,12 +9,15 @@ export type RequestRow = {
   id: number; name: string; code: string; type: string; employee_id: number; employee: string; state: RequestState;
   date_from: string | null; date_to: string | null; days: number; event: string; note: string; lang: string;
   file_name: string; created: string; waiting_for: string[]; can_refuse: boolean;
+  amount: number; months: number; installment: number;
 };
+export type MoneyLimits = { advance_max: number; loan_monthly_max: number; repayable: number; running: ("advance" | "loan")[] };
+export type MyAdvance = { id: number; kind: "advance" | "loan"; date: string; amount: number; installment: number; repaid: number; remaining: number; state: "running" | "done" };
 export type Balance = { balance: number; accrued: number; opening: number; taken: number; pending: number; since: string | null; annual: number };
 export type Info = {
   employee: { id: number; name: string; job: string; company: string } | null; balance: Balance | null;
   requests: RequestRow[]; payslips: { id: number; month: string; net: number }[]; types: { code: string; name: string }[];
-  to_approve: number; is_hr: boolean;
+  to_approve: number; is_hr: boolean; advances: MyAdvance[]; limits: MoneyLimits | null;
 };
 export type ApproverKind = "manager" | "department" | "hr" | "accounting" | "director" | "user";
 export type Detail = RequestRow & {
@@ -31,10 +34,10 @@ export type EmployeeRow = {
   id: number; name: string; job: string; manager_id: number | false; manager: string; phone: string; email: string;
   state: "none" | "invited" | "active"; staff: boolean; login: string; balance: number; since: string | null; hired: string | null;
 };
-export type ChainStep = { kind: ApproverKind; user_id: number | false; min_days: number; remind_hours: number };
+export type ChainStep = { kind: ApproverKind; user_id: number | false; min_days: number; min_amount: number; remind_hours: number };
 export type Chains = {
   types: { id: number; code: string; name: string; active: boolean; can_refuse: boolean; steps: ChainStep[] }[];
-  users: { id: number; name: string }[]; can_edit: boolean;
+  users: { id: number; name: string }[]; can_edit: boolean; advance_max_salaries: number;
 };
 export type Holiday = { id: number; name: string; date: string };
 

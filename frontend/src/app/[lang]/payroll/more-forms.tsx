@@ -9,7 +9,7 @@ import type { Journal, PayrollElement } from "@/lib/payroll";
 import { percentValue } from "@/lib/payroll-query";
 import type { PayrollState } from "./actions";
 import {
-  addLine, addRecurring, archiveElement, createAdvance, deleteAdvance, removeLine, removeRecurring, saveElement,
+  addLine, addRecurring, archiveElement, createAdvance, deleteAdvance, payAdvance, removeLine, removeRecurring, saveElement,
   saveProfile, setRepayment, updateAdvance,
 } from "./more-actions";
 import { ErrorText } from "./payroll-forms";
@@ -216,6 +216,25 @@ export function AdvanceForm({ p, x, locale, employees, journals, canPay, today, 
       <p className="text-xs text-ink-500">{f.help}</p>
       <ErrorText t={p} error={state.error === "invalid" ? undefined : state.error} />
       <div><Button disabled={pending}>{pending ? p.working : f.submit}</Button></div>
+    </form>
+  );
+}
+
+/** Pays an advance recorded without payment, e.g. one approved from an employee's request. */
+export function PayAdvanceForm({ p, x, locale, advance, journals }: { p: P; x: X; locale: Locale; advance: number; journals: Journal[] }) {
+  const [state, action, pending] = useActionState<PayrollState, FormData>(payAdvance, {});
+  return (
+    <form action={action} className="flex flex-col gap-2">
+      <Lang locale={locale} />
+      <input type="hidden" name="advance" value={advance} />
+      <Field label={x.advanceForm.journal} error={state.invalid?.length ? p.invalidValue : undefined}>
+        <select name="journal" defaultValue={state.values?.journal ?? ""} className={inputClass}>
+          <option value="">{x.advanceForm.notPaid}</option>
+          {journals.map((j) => <option key={j.id} value={j.id}>{j.name}</option>)}
+        </select>
+      </Field>
+      <ErrorText t={p} error={state.error === "invalid" ? undefined : state.error} />
+      <div><Button disabled={pending}>{pending ? p.working : x.advances.pay}</Button></div>
     </form>
   );
 }
