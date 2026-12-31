@@ -30,10 +30,10 @@ class AlgharbSelfHr(models.AbstractModel):
             raise UserError(self.env._("Unknown employee."))
         return employee
 
-    def _algharb_employee_row(self, employee):
+    def _algharb_employee_row(self, employee, balance=None):
         user = employee._algharb_user()
         state = "none" if not user else "active" if user.login_date else "invited"
-        balance = employee._algharb_leave_balance()
+        balance = balance or employee._algharb_leave_balance()
         return {"id": employee.id, "name": employee.name, "job": employee.job_title or "",
                 "manager_id": employee.parent_id.id or False, "manager": employee.parent_id.name or "",
                 "phone": employee.mobile_phone or employee.work_phone or "", "email": employee.work_email or "",
@@ -41,11 +41,49 @@ class AlgharbSelfHr(models.AbstractModel):
                 "balance": balance["balance"], "since": balance["since"], "hired":
                 fields.Date.to_string(employee._algharb_seniority_start()) or None}
 
+    def _algharb_account_states(self, employees):
+        """{employee id: "none" | "invited" | "active"}, read for all of them at once."""
+        accounts = {e.id: e.user_id or e.algharb_account_id for e in employees.sudo()}
+        users = self.env["res.users"].sudo().browse({u.id for u in accounts.values() if u})
+        signed_in = {u.id for u in users if u.active and u.login_date}
+        working = {u.id for u in users if u.active}
+        return {e: "active" if u.id in signed_in else "invited" if u.id in working else "none"
+                for e, u in accounts.items()}
+
     @api.model
-    def algharb_hr_employees(self):
+    def algharb_hr_employees(self, q="", department_id=False, account="", page=1, limit=50):
+        """A page of the company's employees, searched by name or job, by department and by account."""
         self._algharb_check_hr()
-        employees = self.env["hr.employee"].sudo().search([("company_id", "=", self.env.company.id)], order="name")
-        return [self._algharb_employee_row(e) for e in employees]
+        Employee = self.env["hr.employee"].sudo()
+        domain = [("company_id", "=", self.env.company.id)]
+        q = (q or "").strip()[:100]
+        if q:
+            domain += ["|", ("name", "ilike", q), ("job_title", "ilike", q)]
+        if department_id:
+            domain.append(("department_id", "=", int(department_id)))
+        limit = max(1, min(int(limit or 50), 200))
+        ids = Employee.search(domain, order="name, id").ids
+        if account in ("none", "invited", "active"):
+            states = self._algharb_account_states(Employee.browse(ids))
+            ids = [i for i in ids if states[i] == account]
+        total = len(ids)
+        page = max(1, min(int(page or 1), (total - 1) // limit + 1 if total else 1))
+        employees = Employee.browse(ids[(page - 1) * limit:page * limit])
+        balances = employees._algharb_leave_balances()
+        departments = self.env["hr.department"].sudo().search(
+            [("company_id", "in", [False, self.env.company.id])], order="name")
+        return {"rows": [self._algharb_employee_row(e, balances[e.id]) for e in employees], "total": total,
+                "page": page, "page_size": limit,
+                "departments": [{"id": d.id, "name": d.name} for d in departments]}
+
+    @api.model
+    def algharb_hr_people(self, q="", exclude_id=False):
+        """The first employees whose name matches, to choose a manager among many."""
+        self._algharb_check_hr()
+        found = self.env["hr.employee"].sudo().search(
+            [("company_id", "=", self.env.company.id), ("id", "!=", int(exclude_id or 0)),
+             ("name", "ilike", (q or "").strip()[:100])], order="name, id", limit=20)
+        return [{"id": e.id, "name": e.name, "job": e.job_title or ""} for e in found]
 
     @api.model
     def algharb_hr_requests(self):

@@ -6095,7 +6095,42 @@
       "resetConfirm": "The next phone used will take its place. Continue?",
       "phoneOpen": "Phone clock-in open",
       "phoneRegistered": "Phone registered",
-      "loginIs": "Sign-in:"
+      "loginIs": "Sign-in:",
+      "all": "All employees",
+      "withoutNumber": "No device number",
+      "withPhone": "Phone enabled",
+      "search": "Name, job or number",
+      "searchButton": "Search",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "allSchedules": "All working hours",
+      "allPhones": "Any phone state",
+      "phoneColumn": "Phone",
+      "phoneOff": "Not enabled",
+      "count": "{n} result(s)",
+      "page": "Page {page} of {pages}",
+      "noMatch": "No employee matches the search.",
+      "select": "Select",
+      "selectPage": "Select page",
+      "selected": "{n} selected",
+      "selectAll": "Select all {n} results",
+      "clearSelection": "Clear selection",
+      "setSchedule": "Set working hours",
+      "newDepartment": "New department…",
+      "departmentName": "Department name",
+      "setDepartment": "Set department",
+      "applied": "Done for {n} employee(s).",
+      "inviteAllConfirm": "Enable phone clock-in for {n} employee(s)? An account is created for those who have none.",
+      "closeAllConfirm": "Disable phone clock-in for {n} employee(s)?",
+      "progress": "Enabling: {done} of {n}",
+      "invited": "Links ready for {n} employee(s).",
+      "invitedHelp": "Send each person their link, or download the file. The link to choose a password is valid for six days.",
+      "downloadLinks": "Download names and links",
+      "login": "Login",
+      "phone": "Phone",
+      "skipped": "Could not enable {n} employee(s):",
+      "more": "More actions",
+      "record": "Attendance record"
     },
     "settings": {
       "schedules": "Working hours",
@@ -6124,6 +6159,30 @@
       "never": "Nothing received yet",
       "remove": "Remove",
       "removeConfirm": "Remove it?"
+    },
+    "codesFile": {
+      "title": "Import device numbers from Excel",
+      "help": "Download the employee list (as currently searched), fill in the \"Number on the device\" column, then upload the file. An empty cell changes nothing.",
+      "template": "Download the list",
+      "file": "Numbers file",
+      "record": "Record the numbers",
+      "found": "{n} number(s) will change, {same} unchanged.",
+      "done": "{n} number(s) changed, {same} unchanged.",
+      "badLines": "Lines that will not be recorded: {n}",
+      "line": "Line {line}",
+      "errors": {
+        "unknown_employee": "unknown employee",
+        "ambiguous_name": "several employees have this name: use the employee ID",
+        "employee_twice": "employee repeated in the file",
+        "number_twice": "number repeated in the file",
+        "number_taken": "number belongs to another employee",
+        "columns": "No employee ID (or name) column, or no device number column, was found.",
+        "empty": "The file is empty.",
+        "file_type": "Choose an Excel (.xlsx) or CSV file.",
+        "file_unreadable": "The file could not be read.",
+        "file_too_large": "The file is larger than 5 MB.",
+        "too_many_rows": "Too many lines: split the file."
+      }
     }
   },
   "clock": {
@@ -6305,6 +6364,17 @@
     "remaining": "{amount} left",
     "repaidFull": "Repaid",
     "aboveAmount": "Above (MAD)",
-    "advanceSalaries": "Largest advance (monthly salaries)"
+    "advanceSalaries": "Largest advance (monthly salaries)",
+    "list": {
+      "search": "Name or job",
+      "searchButton": "Search",
+      "allDepartments": "All departments",
+      "allAccounts": "All accounts",
+      "count": "{n} result(s)",
+      "noMatch": "No employee matches the search.",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}"
+    }
   }
 }

@@ -14,6 +14,9 @@ Both only inherit from Odoo; nothing in Odoo's source changes.
 Human resources invite each employee: the login is the work e-mail, else the mobile number, and the link (valid
 6 days) is sent by WhatsApp or SMS. The account is a portal account: it needs no paid Odoo user.
 
+The employees of `/self-service` are shown 50 per page, searched by name or job and filtered by department and
+account state; a manager is chosen by typing part of their name.
+
 ## Approval chains
 
 Each request type has ordered steps. A step names the direct manager, the department manager, human resources,

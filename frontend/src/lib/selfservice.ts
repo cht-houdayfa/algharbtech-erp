@@ -49,6 +49,10 @@ export const getDetail = (key: string, locale: Locale, request_id: number) => ca
 export const getInbox = (key: string, locale: Locale) => call<InboxRow[]>(key, locale, "algharb_inbox");
 export const getSubstitute = (key: string, locale: Locale) => call<Substitute>(key, locale, "algharb_substitute");
 export const getHrRequests = (key: string, locale: Locale) => call<RequestRow[]>(key, locale, "algharb_hr_requests");
-export const getHrEmployees = (key: string, locale: Locale) => call<EmployeeRow[]>(key, locale, "algharb_hr_employees");
+export type HrEmployees = {
+  rows: EmployeeRow[]; total: number; page: number; page_size: number; departments: { id: number; name: string }[];
+};
+export const getHrEmployees = (key: string, locale: Locale, params: { q?: string; department_id?: number; account?: string; page?: number }) =>
+  call<HrEmployees>(key, locale, "algharb_hr_employees", params);
 export const getChains = (key: string, locale: Locale) => call<Chains>(key, locale, "algharb_hr_types");
 export const getHolidays = (key: string, locale: Locale, year: number) => call<Holiday[]>(key, locale, "algharb_hr_holidays", { year });

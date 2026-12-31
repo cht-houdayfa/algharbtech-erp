@@ -134,3 +134,84 @@ class TestDeviceAddress(HttpCase):
         self.assertEqual(send("1.wrong").status_code, 401)
         self.assertEqual(send(token).json(), {"added": 1, "duplicates": 0, "rejected": 1})
         self.assertEqual(send(token).json(), {"added": 0, "duplicates": 1, "rejected": 1})
+
+
+class TestManyEmployees(AttendanceCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.team = cls.env["hr.employee"].create([{"name": f"Zed {i:03d}"} for i in range(60)])
+
+    def _rows(self, **filters):
+        return self.api.algharb_employees(filters)
+
+    def test_pages_search_and_filters(self):
+        first = self._rows(q="Zed")
+        self.assertEqual((first["total"], len(first["rows"]), first["rows"][0]["name"]), (60, 50, "Zed 000"))
+        last = self.api.algharb_employees({"q": "Zed"}, 9)
+        self.assertEqual((last["page"], len(last["rows"])), (2, 10))
+        self.api.algharb_assign("4455", self.team[3].id)
+        self.assertEqual([r["name"] for r in self._rows(q="4455")["rows"]], ["Zed 003"])
+        self.assertEqual(self._rows(q="Zed", no_code=True)["total"], 59)
+        self.api.algharb_bulk_department(self.team[:5].ids, name="Transport")
+        department = self.team[0].department_id
+        self.assertEqual(self._rows(department_id=department.id)["total"], 5)
+        self.assertEqual(len(self.api.algharb_employee_ids({"q": "Zed"})), 60)
+
+    def test_the_page_does_not_query_once_per_employee(self):
+        def queries(limit):
+            self.env.flush_all()
+            self.env.invalidate_all()
+            start = self.env.cr.sql_log_count
+            self.api.algharb_employees({"q": "Zed"}, 1, limit)
+            return self.env.cr.sql_log_count - start
+
+        queries(5)  # fills the caches that do not depend on the employees
+        self.assertLessEqual(queries(50), queries(5) + 2)
+
+    def test_hours_for_a_group(self):
+        self.api.algharb_schedule_save({"name": "Night", "start": 20, "end": 4, "days": [0]})
+        night = self.env["algharb.attendance.schedule"].search([("name", "=", "Night")])
+        self.assertEqual(self.api.algharb_bulk_schedule(self.team[:10].ids, night.id), 10)
+        self.assertEqual(self._rows(schedule=night.id)["total"], 10)
+        self.api.algharb_bulk_schedule(self.team[:10].ids, False)
+        self.assertEqual(self._rows(schedule=night.id)["total"], 0)
+
+    def test_phone_for_a_group(self):
+        self.team[0].mobile_phone = "0662000001"
+        self.team[1].work_email = "zed1@example.com"
+        made = self.api.algharb_bulk_mobile_invite(self.team[:3].ids, "fr", "https://x.example")
+        self.assertEqual([m["login"] for m in made["invited"]], ["0662000001", "zed1@example.com"])
+        self.assertEqual([s["name"] for s in made["skipped"]], ["Zed 002"])
+        self.assertEqual(self._rows(phone="on")["total"], 2)
+        self.assertEqual(self.api.algharb_bulk_mobile_disable(self.team[:3].ids), 2)
+        self.assertEqual(self._rows(phone="on")["total"], 0)
+
+    def test_numbers_from_a_file(self):
+        template = self.api.algharb_codes_template({"q": "Zed"})
+        from openpyxl import load_workbook
+        import io
+        book = load_workbook(io.BytesIO(base64.b64decode(template["content"])))
+        sheet = book.active
+        self.assertEqual(sheet.max_row, 61)
+        sheet.cell(2, 4).value, sheet.cell(3, 4).value = "0101", "102"
+        out = io.BytesIO()
+        book.save(out)
+        content = base64.b64encode(out.getvalue()).decode()
+        day = self.yesterday.strftime("%d/%m/%Y")
+        self.api.algharb_import(self._file(f"101;{day} 08:30;C/In"), "device.csv", True)
+        preview = self.api.algharb_codes_import(content, "badges.xlsx")
+        self.assertEqual((preview["change_count"], preview["error_count"]), (2, 0))
+        self.assertFalse(self.env["algharb.attendance.badge"].search([("employee_id", "in", self.team.ids)]))
+        self.api.algharb_codes_import(content, "badges.xlsx", True)
+        self.assertEqual(self._rows(q="Zed")["rows"][0]["codes"], ["101"])
+        punch = self.env["algharb.attendance.punch"].search([("code", "=", "101")])
+        self.assertEqual(punch.employee_id, self.team[0])
+
+    def test_only_managers(self):
+        other = new_test_user(self.env, login="att_other2", groups="base.group_user")
+        api = self.env["algharb.attendance"].with_user(other)
+        for call in (lambda: api.algharb_employee_ids(), lambda: api.algharb_bulk_schedule(self.team.ids),
+                     lambda: api.algharb_codes_template()):
+            with self.assertRaises(AccessError):
+                call()
