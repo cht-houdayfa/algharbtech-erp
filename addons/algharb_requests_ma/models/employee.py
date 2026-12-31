@@ -34,29 +34,44 @@ class HrEmployee(models.Model):
     def _algharb_leave_balance(self, on=None):
         """{"balance", "accrued", "opening", "taken", "pending", "since", "annual"} in working days."""
         self.ensure_one()
-        employee = self.sudo()
+        return self._algharb_leave_balances(on)[self.id]
+
+    def _algharb_leave_balances(self, on=None):
+        """{employee id: balance}, reading the leaves and requests of all of them at once."""
         today = on or fields.Date.context_today(self)
-        hired = employee._algharb_seniority_start()
+        employees = self.sudo()
+        starts = {e.id: (e._algharb_seniority_start(),) for e in employees}
+        for employee in employees:
+            hired = starts[employee.id][0]
+            starts[employee.id] = (hired, accrual_start(hired, employee.algharb_leave_opening_date, today))
+        leaves, pending = {}, {}
+        since_all = [since for _hired, since in starts.values() if since]
+        if since_all:
+            for leave in self.env["hr.leave"].sudo().search([
+                    ("employee_id", "in", employees.ids), ("state", "=", "validate"),
+                    ("holiday_status_id.algharb_annual", "=", True), ("request_date_from", ">=", min(since_all))]):
+                leaves.setdefault(leave.employee_id.id, []).append(leave)
+        for request in self.env["algharb.request"].sudo().search([
+                ("employee_id", "in", employees.ids), ("state", "in", ("pending", "returned")),
+                ("type_id.code", "=", "leave_annual")]):
+            pending[request.employee_id.id] = pending.get(request.employee_id.id, 0) + request.days
+        out = {}
+        for employee in employees:
+            hired, since = starts[employee.id]
 
-        def yearly(day):
-            minor = bool(employee.birthday) and seniority_years(employee.birthday, day) < 18
-            return annual_leave_days(seniority_years(hired, day), minor)
+            def yearly(day):
+                minor = bool(employee.birthday) and seniority_years(employee.birthday, day) < 18
+                return annual_leave_days(seniority_years(hired, day), minor)
 
-        since = accrual_start(hired, employee.algharb_leave_opening_date, today)
-        earned = accrued(since, today, yearly) if since else 0.0
-        opening = employee.algharb_leave_opening if employee.algharb_leave_opening_date else 0.0
-        taken = 0.0
-        if since:
-            taken = sum(self.env["hr.leave"].sudo().search([
-                ("employee_id", "=", employee.id), ("state", "=", "validate"),
-                ("holiday_status_id.algharb_annual", "=", True), ("request_date_from", ">=", since),
-            ]).mapped("number_of_days"))
-        pending = sum(self.env["algharb.request"].sudo().search([
-            ("employee_id", "=", employee.id), ("state", "in", ("pending", "returned")),
-            ("type_id.code", "=", "leave_annual")]).mapped("days"))
-        return {"balance": round(opening + earned - taken, 2), "accrued": earned, "opening": opening,
-                "taken": taken, "pending": pending, "since": fields.Date.to_string(since) if since else None,
-                "annual": float(yearly(today))}
+            earned = accrued(since, today, yearly) if since else 0.0
+            opening = employee.algharb_leave_opening if employee.algharb_leave_opening_date else 0.0
+            taken = sum(leave.number_of_days for leave in leaves.get(employee.id, [])
+                        if since and leave.request_date_from >= since)
+            out[employee.id] = {
+                "balance": round(opening + earned - taken, 2), "accrued": earned, "opening": opening,
+                "taken": taken, "pending": pending.get(employee.id, 0), "since":
+                fields.Date.to_string(since) if since else None, "annual": float(yearly(today))}
+        return out
 
     def write(self, vals):
         result = super().write(vals)

@@ -3,6 +3,13 @@
 Addon `addons/algharb_attendance_ma`, screens under `/attendance`, phone clock page at `/clock`.
 It only inherits from Odoo (`hr`); Odoo itself is not modified.
 
+## Hundreds of employees
+
+The Employees tab is a table of 50 per page, searched and filtered on the server (name, job, device number,
+department, working hours, phone state). Selected employees (or all results) can be given working hours or a
+department, or have phone clock-in opened (in groups of 20, with a file of the links) or closed. Device numbers
+can be filled in an Excel file downloaded from the screen and checked before they are recorded.
+
 ## Where readings come from
 
 - **Device file**: Excel or CSV exported by a terminal (number + date and time). Checked first, then

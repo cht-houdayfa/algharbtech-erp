@@ -193,6 +193,12 @@ msgid "Default for the company"
 msgstr "الافتراضي للشركة"
 
 #. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
+msgid "Department"
+msgstr "القسم"
+
+#. module: algharb_attendance_ma
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__source_id
 #: model:ir.model.fields.selection,name:algharb_attendance_ma.selection__algharb_attendance_punch__origin__device
 msgid "Device"
@@ -233,6 +239,12 @@ msgstr "المسافة من المقر (م)"
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__employee_id
 msgid "Employee"
 msgstr "الموظف"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
+msgid "Employee ID"
+msgstr "رقم الموظف"
 
 #. module: algharb_attendance_ma
 #: model:ir.model,name:algharb_attendance_ma.model_algharb_attendance_badge
@@ -378,6 +390,8 @@ msgid "Monday"
 msgstr "الإثنين"
 
 #. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__name
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_site__name
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_source__name
@@ -385,6 +399,8 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__code
 msgid "Number on the device"
 msgstr "الرقم في الجهاز"
@@ -482,6 +498,12 @@ msgid "Say why."
 msgstr "اذكروا السبب."
 
 #. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
+msgid "Select at least one employee."
+msgstr "حددوا موظفاً واحداً على الأقل."
+
+#. module: algharb_attendance_ma
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_punch__site_id
 msgid "Site"
 msgstr "المقر"
@@ -525,6 +547,8 @@ msgid "These working hours, break or tolerance do not fit together."
 msgstr "أوقات العمل أو الاستراحة أو التسامح غير متناسقة."
 
 #. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
 #: model:ir.model.constraint,message:algharb_attendance_ma.constraint_algharb_attendance_mobile_user_unique
 msgid "This account already belongs to another employee."
 msgstr "هذا الحساب يخص موظفاً آخر."
@@ -568,6 +592,7 @@ msgstr "هذا التسجيل موجود سابقاً."
 #. module: algharb_attendance_ma
 #. odoo-python
 #: code:addons/algharb_attendance_ma/models/api.py:0
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
 msgid "This record was not found."
 msgstr "السجل غير موجود."
 
@@ -596,6 +621,12 @@ msgstr "بصمة المفتاح"
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__grace_minutes
 msgid "Tolerated lateness (minutes)"
 msgstr "التأخر المسموح (دقيقة)"
+
+#. module: algharb_attendance_ma
+#. odoo-python
+#: code:addons/algharb_attendance_ma/models/employees_api.py:0
+msgid "Too many employees at once."
+msgstr "عدد كبير من الموظفين دفعة واحدة."
 
 #. module: algharb_attendance_ma
 #: model:ir.model.fields,field_description:algharb_attendance_ma.field_algharb_attendance_schedule__tue
@@ -630,3 +661,4 @@ msgstr "لديك عدة طلبات تنتظر الرد."
 #: code:addons/algharb_attendance_ma/models/common.py:0
 msgid "Your subscription does not include this option."
 msgstr "اشتراككم لا يشمل هذا الخيار."
+

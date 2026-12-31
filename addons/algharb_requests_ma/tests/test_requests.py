@@ -180,3 +180,30 @@ class TestRequests(TransactionCase):
         self.employee.active = False
         self.assertEqual(request.state, "cancelled")
         self.assertFalse(self.me.active)
+
+    def test_hr_list_by_page(self):
+        self.env["hr.employee"].create([{"name": f"Zed {i:03d}"} for i in range(60)])
+        api = self.api(self.hr)
+        found = api.algharb_hr_employees("Zed", page=2)
+        self.assertEqual((found["total"], found["page"], len(found["rows"])), (60, 2, 10))
+        self.assertEqual([r["name"] for r in api.algharb_hr_employees(account="invited", q="Amina")["rows"]],
+                         ["Amina Test"])
+        self.assertEqual(api.algharb_hr_employees(account="none", q="Amina")["total"], 0)
+        self.assertEqual(api.algharb_hr_employees("Amina")["rows"][0]["balance"],
+                         self.employee._algharb_leave_balance()["balance"])
+        self.assertEqual([p["name"] for p in api.algharb_hr_people("Bos")], ["Boss"])
+        with self.assertRaises(AccessError):
+            self.api(self.me).algharb_hr_people("Bos")
+
+    def test_hr_list_does_not_query_once_per_employee(self):
+        self.env["hr.employee"].create([{"name": f"Zed {i:03d}"} for i in range(50)])
+
+        def queries(limit):
+            self.env.flush_all()
+            self.env.invalidate_all()
+            start = self.env.cr.sql_log_count
+            self.api(self.hr).algharb_hr_employees("Zed", limit=limit)
+            return self.env.cr.sql_log_count - start
+
+        queries(5)
+        self.assertLessEqual(queries(50), queries(5) + 5)

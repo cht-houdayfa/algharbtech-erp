@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Attendance",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "summary": "Clock-in records from devices, files and phones inside the company's site; daily and monthly sheets",
     "category": "Human Resources/Attendances",
     "author": "algharbtech.ma",

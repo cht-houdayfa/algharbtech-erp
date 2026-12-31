@@ -6,16 +6,20 @@ import { Shell } from "@/components/shell";
 import { Badge, Card, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
+import { parseEmployeeSearch } from "@/lib/employee-query";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { getChains, getHolidays, getHrEmployees, getHrRequests, type ApproverKind } from "@/lib/selfservice";
 import { requireSession } from "@/lib/session";
 import { arrow, StateBadge, Summary } from "../me/common";
-import { ActionForm, InviteForm } from "../me/forms";
+import { ActionForm } from "../me/forms";
+import { Employees } from "./employees";
 
 const KINDS: ApproverKind[] = ["manager", "department", "hr", "accounting", "director", "user"];
 
 /** What human resources follow and set up: requests, employees' accounts and balances, approval chains, holidays. */
-export default async function SelfServicePage() {
+type Search = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function SelfServicePage({ searchParams }: { searchParams: Search }) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   const t = dict.me;
   return (
@@ -24,32 +28,34 @@ export default async function SelfServicePage() {
       <p className="mb-2 mt-1 max-w-3xl text-sm text-ink-500">{t.hrIntro}</p>
       <Link href={`/${locale}/me`} className="mb-6 inline-block text-sm font-semibold text-brand-700 underline">{t.mine}</Link>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-sand-100" />}>
-        <Hr dict={dict} locale={locale} />
+        <Hr dict={dict} locale={locale} searchParams={searchParams} />
       </Suspense>
     </Shell>
   );
 }
 
-async function Hr({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+async function Hr({ dict, locale, searchParams }: { dict: Dictionary; locale: Locale; searchParams: Search }) {
   await connection();
   const t = dict.me;
   const note = (message: string) => <Card className="bg-warning-100 ring-warning-100"><p className="text-sm text-warning-700">{message}</p></Card>;
   if (!odooConfigured()) return note(t.unavailable);
   const session = await requireSession(locale);
   const year = new Date().getFullYear();
+  const { filters, page } = parseEmployeeSearch(await searchParams);
   let data;
   try {
-    const [requests, employees, chains, holidays, nextHolidays] = await Promise.all([
-      getHrRequests(session.key, locale), getHrEmployees(session.key, locale), getChains(session.key, locale),
+    const [requests, found, chains, holidays, nextHolidays] = await Promise.all([
+      getHrRequests(session.key, locale), getHrEmployees(session.key, locale, { q: filters.q, department_id: filters.department_id, account: filters.account, page }),
+      getChains(session.key, locale),
       getHolidays(session.key, locale, year), getHolidays(session.key, locale, year + 1),
     ]);
-    data = { requests, employees, chains, holidays: [...holidays, ...nextHolidays] };
+    data = { requests, found, chains, holidays: [...holidays, ...nextHolidays] };
   } catch (e) {
     if (e instanceof OdooError && e.status === 401) redirect(`/${locale}/login`);
     if (e instanceof OdooError && (e.status === 403 || e.status === 422)) return note(e.message);
     throw e;
   }
-  const { requests, employees, chains, holidays } = data;
+  const { requests, found, chains, holidays } = data;
   const today = new Date().toISOString().slice(0, 10);
 
   return (
@@ -73,47 +79,7 @@ async function Hr({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         )}
       </Card>
 
-      <Card>
-        <h2 className="font-semibold">{t.employees}</h2>
-        <p className="mb-3 text-sm text-ink-500">{t.employeesHelp}</p>
-        <ul className="divide-y divide-sand-100">
-          {employees.map((e) => (
-            <li key={e.id} className="py-3">
-              <details>
-                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="font-medium"><bdi>{e.name}</bdi> <bdi className="font-normal text-ink-500">{e.job}</bdi></span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-ink-500">{t.days.replace("{count}", String(e.balance))}</span>
-                    <Badge tone={e.state === "active" ? "success" : e.state === "invited" ? "warning" : "neutral"}>{t.accounts[e.state]}</Badge>
-                  </span>
-                </summary>
-                <div className="mt-3 flex flex-col gap-3">
-                  <ActionForm t={t} locale={locale} op="employee" hidden={{ employee_id: e.id }} label={t.save} variant="secondary" className="grid items-end gap-2 sm:grid-cols-4">
-                    <label className="flex flex-col gap-1 text-sm">
-                      <span>{t.approvers.manager}</span>
-                      <select name="manager_id" key={String(e.manager_id)} defaultValue={e.manager_id || ""} className={inputClass}>
-                        <option value="">{t.nobody}</option>
-                        {employees.filter((m) => m.id !== e.id).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                      </select>
-                    </label>
-                    <label className="flex flex-col gap-1 text-sm">
-                      <span>{t.opening}</span>
-                      <input name="opening" inputMode="decimal" className={inputClass} />
-                    </label>
-                    <label className="flex flex-col gap-1 text-sm">
-                      <span>{t.openingDate}</span>
-                      <input type="date" name="opening_date" max={today} className={inputClass} />
-                    </label>
-                  </ActionForm>
-                  {!e.staff && <InviteForm t={t} share={dict.share} locale={locale} employeeId={e.id} name={e.name} phone={e.phone}
-                    label={e.state === "none" ? t.invite : t.newLink} />}
-                  {e.staff && <p className="text-sm text-ink-500">{t.staffAccount.replace("{login}", e.login)}</p>}
-                </div>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <Employees dict={dict} locale={locale} found={found} filters={filters} today={today} />
 
       <Card>
         <h2 className="font-semibold">{t.chains}</h2>

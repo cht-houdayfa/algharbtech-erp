@@ -1,5 +1,6 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
+import { EMPLOYEE_PAGE_SIZE, type EmployeeFilters } from "./employee-query";
 import { odoo } from "./odoo";
 
 // Attendance screens and the phone clock page, served by the algharb_attendance_ma addon.
@@ -28,10 +29,14 @@ export type Correction = {
 };
 export type Schedule = { id: number; name: string; start: number; end: number; break: number; grace: number; days: number[]; default: boolean };
 export type EmployeeRow = {
-  id: number; name: string; job: string; schedule_id: number | false; codes: string[]; mobile: boolean;
-  phone_registered: boolean; consent: boolean; pending: boolean;
+  id: number; name: string; job: string; department: string; schedule_id: number | false; codes: string[];
+  mobile: boolean; phone_registered: boolean;
 };
-export type Employees = { rows: EmployeeRow[]; features: Features; schedules: Schedule[] };
+export type Employees = {
+  rows: EmployeeRow[]; total: number; page: number; page_size: number;
+  counts: { all: number; no_code: number; mobile: number };
+  features: Features; schedules: Schedule[]; departments: { id: number; name: string }[];
+};
 export type Setup = {
   features: Features; schedules: Schedule[];
   sites: { id: number; name: string; latitude: number; longitude: number; radius: number }[];
@@ -52,7 +57,8 @@ export const getMonth = (key: string, locale: Locale, year: number, month: numbe
 export const getEmployeeMonth = (key: string, locale: Locale, employee_id: number, year: number, month: number) =>
   call<EmployeeMonth>(key, "algharb_employee_month", { employee_id, year, month }, locale);
 export const getCorrections = (key: string, locale: Locale) => call<{ rows: Correction[] }>(key, "algharb_corrections", {}, locale);
-export const getEmployees = (key: string, locale: Locale) => call<Employees>(key, "algharb_employees", {}, locale);
+export const getEmployees = (key: string, locale: Locale, filters: EmployeeFilters, page: number) =>
+  call<Employees>(key, "algharb_employees", { filters, page, limit: EMPLOYEE_PAGE_SIZE }, locale);
 export const getSetup = (key: string, locale: Locale) => call<Setup>(key, "algharb_setup", {}, locale);
 export const getClockInfo = (key: string, locale: Locale, phone_id = "") =>
   odoo<ClockInfo>(key, "algharb.attendance.clock", "algharb_info", { phone_id }, locale);

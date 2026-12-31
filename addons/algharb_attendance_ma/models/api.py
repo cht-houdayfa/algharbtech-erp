@@ -295,30 +295,7 @@ class AlgharbAttendance(models.AbstractModel):
         if not other:
             Badge.create({"employee_id": employee.id, "code": code})
 
-    # ------------------------------------------------------------------ employees
-    @api.model
-    def algharb_employees(self):
-        self._algharb_check_manager()
-        company = self.env.company.id
-        badges, mobiles = {}, {}
-        for badge in self.env["algharb.attendance.badge"].sudo().search([("company_id", "=", company)]):
-            badges.setdefault(badge.employee_id.id, []).append(badge.code)
-        for mobile in self.env["algharb.attendance.mobile"].sudo().search([("company_id", "=", company)]):
-            mobiles[mobile.employee_id.id] = mobile
-        rows = []
-        for employee in self.env["hr.employee"].sudo().search([("company_id", "=", company)], order="name"):
-            mobile = mobiles.get(employee.id)
-            rows.append({
-                "id": employee.id, "name": employee.name, "job": employee.job_title or "",
-                "schedule_id": employee.algharb_schedule_id.id or False, "codes": badges.get(employee.id, []),
-                "mobile": bool(mobile), "phone_registered": bool(mobile and mobile.phone_hash),
-                "consent": bool(mobile and mobile.consent_date),
-                "pending": bool(mobile and mobile.portal_account and not mobile.user_id.login_date),
-            })
-        return {"rows": rows, "features": self._algharb_features(),
-                "schedules": [s._algharb_row() for s in self.env["algharb.attendance.schedule"].sudo().search(
-                    [("company_id", "=", company)])]}
-
+    # ------------------------------------------------------------------ one employee
     @api.model
     def algharb_employee_save(self, employee_id, schedule_id=False, code=""):
         self._algharb_check_manager()

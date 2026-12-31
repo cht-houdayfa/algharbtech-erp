@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Employee Self-service",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "summary": "Employees ask for leave and certificates and see their payslips, from their phone, in ar/fr/en",
     "description": """
 Each employee has an account (invited by HR) with their leave balance (Labour Code art. 231 and 232), requests

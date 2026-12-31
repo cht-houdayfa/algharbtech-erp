@@ -6093,7 +6093,42 @@
       "resetConfirm": "Le prochain téléphone utilisé le remplacera. Continuer ?",
       "phoneOpen": "Pointage mobile ouvert",
       "phoneRegistered": "Téléphone enregistré",
-      "loginIs": "Identifiant :"
+      "loginIs": "Identifiant :",
+      "all": "Tous les employés",
+      "withoutNumber": "Sans numéro d'appareil",
+      "withPhone": "Téléphone activé",
+      "search": "Nom, poste ou numéro",
+      "searchButton": "Rechercher",
+      "department": "Département",
+      "allDepartments": "Tous les départements",
+      "allSchedules": "Tous les horaires",
+      "allPhones": "Tous les états du téléphone",
+      "phoneColumn": "Téléphone",
+      "phoneOff": "Non activé",
+      "count": "{n} résultat(s)",
+      "page": "Page {page} sur {pages}",
+      "noMatch": "Aucun employé ne correspond à la recherche.",
+      "select": "Sélectionner",
+      "selectPage": "Sélectionner la page",
+      "selected": "{n} sélectionné(s)",
+      "selectAll": "Sélectionner les {n} résultats",
+      "clearSelection": "Annuler la sélection",
+      "setSchedule": "Affecter l'horaire",
+      "newDepartment": "Nouveau département…",
+      "departmentName": "Nom du département",
+      "setDepartment": "Affecter le département",
+      "applied": "Fait pour {n} employé(s).",
+      "inviteAllConfirm": "Activer le pointage par téléphone pour {n} employé(s) ? Un compte est créé pour ceux qui n'en ont pas.",
+      "closeAllConfirm": "Désactiver le pointage par téléphone pour {n} employé(s) ?",
+      "progress": "Activation en cours : {done} sur {n}",
+      "invited": "Liens prêts pour {n} employé(s).",
+      "invitedHelp": "Envoyez à chacun son lien, ou téléchargez le fichier. Le lien pour choisir le mot de passe reste valable six jours.",
+      "downloadLinks": "Télécharger les noms et les liens",
+      "login": "Identifiant",
+      "phone": "Téléphone",
+      "skipped": "Activation impossible pour {n} employé(s) :",
+      "more": "Autres actions",
+      "record": "Relevé de présence"
     },
     "settings": {
       "schedules": "Horaires",
@@ -6122,6 +6157,30 @@
       "never": "Rien reçu",
       "remove": "Retirer",
       "removeConfirm": "Retirer ?"
+    },
+    "codesFile": {
+      "title": "Importer les numéros d'appareil depuis Excel",
+      "help": "Téléchargez la liste des employés (selon la recherche en cours), remplissez la colonne « N° sur l'appareil », puis envoyez le fichier. Une case vide ne change rien.",
+      "template": "Télécharger la liste",
+      "file": "Fichier des numéros",
+      "record": "Enregistrer les numéros",
+      "found": "{n} numéro(s) à changer, {same} inchangé(s).",
+      "done": "{n} numéro(s) changé(s), {same} inchangé(s).",
+      "badLines": "Lignes non enregistrées : {n}",
+      "line": "Ligne {line}",
+      "errors": {
+        "unknown_employee": "employé inconnu",
+        "ambiguous_name": "plusieurs employés portent ce nom : utilisez le n° employé",
+        "employee_twice": "employé répété dans le fichier",
+        "number_twice": "numéro répété dans le fichier",
+        "number_taken": "numéro déjà attribué à un autre employé",
+        "columns": "Colonne du n° employé (ou du nom) ou colonne du numéro sur l'appareil introuvable.",
+        "empty": "Le fichier est vide.",
+        "file_type": "Choisissez un fichier Excel (.xlsx) ou CSV.",
+        "file_unreadable": "Fichier illisible.",
+        "file_too_large": "Le fichier dépasse 5 Mo.",
+        "too_many_rows": "Trop de lignes : découpez le fichier."
+      }
     }
   },
   "clock": {
@@ -6290,6 +6349,17 @@
     "off": "Désactivé",
     "holidays": "Jours fériés",
     "holidaysHelp": "Les fêtes à date fixe sont ajoutées automatiquement. Ajoutez les fêtes religieuses chaque année.",
-    "holidayName": "Nom du jour férié"
+    "holidayName": "Nom du jour férié",
+    "list": {
+      "search": "Nom ou poste",
+      "searchButton": "Rechercher",
+      "allDepartments": "Tous les départements",
+      "allAccounts": "Tous les comptes",
+      "count": "{n} résultat(s)",
+      "noMatch": "Aucun employé ne correspond à la recherche.",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {page} sur {pages}"
+    }
   }
 }
