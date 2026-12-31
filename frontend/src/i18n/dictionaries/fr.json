@@ -3111,6 +3111,13 @@
         "license_number": "N° du permis",
         "license_expiry": "Expiration du permis"
       }
+    },
+    "overtime": {
+      "title": "Heures supplémentaires approuvées",
+      "help": "Heures approuvées dans les demandes des salariés. Elles s'ajoutent aux heures saisies ci-dessous.",
+      "rate": "{count} h à +{rate} %",
+      "remove": "Retirer",
+      "confirm": "Retirer ces heures approuvées ? Elles ne seront pas payées."
     }
   },
   "school": {
@@ -6285,7 +6292,8 @@
       "cert_salary": "Nécessite un bulletin de paie validé.",
       "advance": "Retenue sur le salaire dès ce mois.",
       "loan": "Retenu sur le salaire à partir du mois prochain.",
-      "expense": "Joignez le justificatif de chaque dépense, à votre nom. Le remboursement vient avec la paie."
+      "expense": "Joignez le justificatif de chaque dépense, à votre nom. Le remboursement vient avec la paie.",
+      "overtime": "À demander avant ou après le travail. Une fois approuvées, les heures sont payées avec le bulletin aux taux légaux."
     },
     "states": {
       "pending": "En attente",
@@ -6395,6 +6403,25 @@
       "supplies": "Fournitures",
       "phone": "Téléphone et internet",
       "other": "Autre"
-    }
+    },
+    "overtimeDay": "Jour",
+    "hourFrom": "De",
+    "hourTo": "À",
+    "hours": "{count} h",
+    "overtimeTitle": "Heures supplémentaires",
+    "overtimeRate": "{count} h à +{rate} %",
+    "clocked": "Pointages du jour : entrée {in}, sortie {out}, {worked} travaillées.",
+    "noClock": "Aucun pointage pour ce jour.",
+    "overtimeNext": "Ces heures seront payées avec le prochain bulletin.",
+    "overtimeWith": "Ces heures figurent sur le bulletin de {month}.",
+    "overtimePaid": "Payées avec le bulletin de {month}.",
+    "overtimeRemoved": "La paie a retiré ces heures : elles ne seront pas payées.",
+    "weeklyRest": "Repos hebdomadaire (taux des heures supplémentaires)",
+    "restDays": {
+      "4": "Vendredi",
+      "5": "Samedi",
+      "6": "Dimanche"
+    },
+    "clockedExtra": "Dont {extra} au-delà de l'horaire."
   }
 }

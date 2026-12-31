@@ -68,6 +68,14 @@ export async function removeLine(_p: PayrollState, form: FormData): Promise<Payr
     () => `/payroll/${id}?done=lineRemoved`);
 }
 
+export async function removeOvertime(_p: PayrollState, form: FormData): Promise<PayrollState> {
+  const id = positiveId(form.get("id"));
+  const entry = positiveId(form.get("entry"));
+  if (!id || !entry) return { error: "Invalid request." };
+  return run(form, [], (key, lang) => odoo(key, SLIP, "algharb_overtime_remove", { ids: [id], entry_id: entry }, lang),
+    () => `/payroll/${id}?done=lineRemoved`);
+}
+
 export async function setRepayment(_p: PayrollState, form: FormData): Promise<PayrollState> {
   const id = positiveId(form.get("id"));
   const repayment = positiveId(form.get("repayment"));

@@ -36,7 +36,8 @@ class AlgharbSelf(models.AbstractModel):
             "days": request.days, "event": request.event or "", "note": request.note or "",
             "lang": request.certificate_lang or "", "file_name": request.attachment_name or "",
             "created": fields.Date.to_string(request.create_date.date()), "waiting_for": waiting,
-            "can_refuse": kind.can_refuse, "amount": request.amount, "months": request.months,
+            "can_refuse": kind.can_refuse, "hour_from": request.hour_from, "hour_to": request.hour_to,
+            "hours": request.hours, "amount": request.amount, "months": request.months,
             "installment": float(monthly_installment(request.amount, request.months)) if request.months else 0.0,
         }
 
@@ -130,8 +131,18 @@ class AlgharbSelf(models.AbstractModel):
             steps.append({"kind": step.kind, "state": step.state, "who": names or "", "escalated": step.escalated,
                           "at": step.decided_at.strftime("%Y-%m-%d") if step.decided_at else None})
         slip = request.claim_id.payslip_id
+        kind_code = request.type_id.sudo().code
+        extra = None
+        if kind_code == "overtime":
+            paid = request.overtime_id.payslip_id
+            extra = {
+                "split": request._algharb_overtime_split(), "clocked": request._algharb_clocked(),
+                "month": paid.date_to.strftime("%Y-%m") if paid else None,
+                "paid": paid.state == "done" if paid else False,
+                "removed": request.state == "approved" and not request.overtime_id,
+            }
         return {
-            **self._algharb_row(request), "steps": steps,
+            **self._algharb_row(request), "steps": steps, "overtime": extra,
             "lines": [{"id": e.id, "date": fields.Date.to_string(e.date), "category": e.category,
                        "amount": e.amount, "note": e.note or "", "file_name": e.attachment_name or ""}
                       for e in request.expense_ids],
@@ -163,13 +174,15 @@ class AlgharbSelf(models.AbstractModel):
                               if request.type_id.code == "leave_annual" else None)
             away = []
             department = request.employee_id.department_id
-            if request.date_from and department:
+            if request.date_from and department and request.type_id.sudo().code in LEAVE_CODES:
                 away = self.env["hr.leave"].sudo().search([
                     ("state", "=", "validate"), ("employee_id", "!=", request.employee_id.id),
                     ("employee_id.department_id", "=", department.id),
                     ("request_date_from", "<=", request.date_to), ("request_date_to", ">=", request.date_from),
                 ]).employee_id.mapped("name")
             row["away"] = away
+            overtime = request.type_id.sudo().code == "overtime"
+            row["clocked"] = request._algharb_clocked() if overtime else None
             rows.append(row)
         return rows
 

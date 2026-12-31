@@ -338,3 +338,64 @@ class TestRequests(TransactionCase):
         self.assertEqual(request.expense_ids, first)
         self.assertTrue(first.attachment)
         self.assertEqual(request.amount, 90)
+
+    # ---------------------------------------------------------------- overtime
+
+    def overtime(self, day, hour_from="17:30", hour_to="20:00", **extra):
+        request_id = self.api(self.me).algharb_send({
+            "code": "overtime", "date_from": fields.Date.to_string(day), "hour_from": hour_from,
+            "hour_to": hour_to, **extra})
+        return self.env["algharb.request"].browse(request_id)
+
+    def test_overtime_paid_with_the_payslip(self):
+        self.employee.version_id.wage = 6000
+        day = self.monday - timedelta(days=42)
+        slip = self.env["algharb.payslip"].create({
+            "employee_id": self.employee.id, "date_from": day.replace(day=1),
+            "date_to": fields.Date.end_of(day, "month"), "overtime_hours_25": 1})
+        before = slip.overtime_amount
+        request = self.overtime(day)
+        self.assertEqual(request.hours, 2.5)
+        with self.assertRaises(UserError):  # overlapping hours
+            self.overtime(day, "19:00", "21:00")
+        self.approve(request, self.boss_user)
+        self.assertEqual(slip.overtime_amount, before)
+        self.approve(request, self.hr)
+        self.assertEqual(slip.overtime_entry_ids.hours_25, 2.5)
+        self.assertAlmostEqual(slip.overtime_amount, before * 3.5, delta=0.05)
+        detail = self.api(self.me).algharb_detail(request.id)
+        self.assertEqual(detail["overtime"]["split"], {"25": 2.5, "50": 0.0, "100": 0.0})
+        self.assertFalse(detail["overtime"]["removed"])
+        slip.algharb_overtime_remove(request.overtime_id.id)
+        self.assertEqual(slip.overtime_amount, before)
+        self.assertTrue(self.api(self.me).algharb_detail(request.id)["overtime"]["removed"])
+
+    def test_overtime_on_the_rest_day(self):
+        self.employee.version_id.wage = 6000
+        sunday = self.monday - timedelta(days=43)
+        request = self.overtime(sunday, "20:00", "23:00")
+        self.approve(request, self.boss_user, self.hr)
+        entry = request.overtime_id
+        self.assertEqual((entry.hours_25, entry.hours_50, entry.hours_100), (0, 1, 2))
+        self.assertFalse(entry.payslip_id)
+
+    def test_overtime_shows_the_clock_records(self):
+        if "algharb.attendance" not in self.env:
+            self.skipTest("attendance is not installed")
+        day = self.monday - timedelta(days=42)
+        for hour in (8, 19):
+            self.env["algharb.attendance.punch"].create({
+                "company_id": self.company.id, "employee_id": self.employee.id,
+                "at": fields.Datetime.to_datetime(f"{day} {hour:02d}:00:00"), "origin": "device"})
+        request = self.overtime(day)
+        row = self.api(self.boss_user).algharb_inbox()[0]
+        self.assertEqual(row["id"], request.id)
+        self.assertTrue(row["clocked"]["first_in"] and row["clocked"]["last_out"])
+
+    def test_overtime_limits(self):
+        day = self.monday - timedelta(days=42)
+        for bad in (("06:00", "19:00"), ("10:00", "10:00"), ("25:00", "26:00")):
+            with self.assertRaises(UserError):
+                self.overtime(day, *bad)
+        with self.assertRaises(UserError):
+            self.overtime(day - timedelta(days=90))

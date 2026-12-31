@@ -5,7 +5,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { getInbox, getSubstitute } from "@/lib/selfservice";
 import { inputClass } from "@/components/ui";
-import { arrow, MePage, Summary } from "../common";
+import { arrow, ClockRecords, MePage, Summary } from "../common";
 import { ActionForm, DecideForm } from "../forms";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -27,6 +27,7 @@ export default async function Page() {
               {row.note && <p className="mt-1 text-sm">{row.note}</p>}
               {row.balance !== null && <p className="mt-1 text-sm text-ink-500">{t.theirBalance.replace("{count}", String(row.balance))}</p>}
               {row.away.length > 0 && <p className="mt-1 text-sm text-warning-700">{t.alsoAway} <bdi>{row.away.join("، ")}</bdi></p>}
+              {row.code === "overtime" && <div className="mt-1"><ClockRecords t={t} clocked={row.clocked} /></div>}
               <div className="mt-3"><DecideForm t={t} locale={locale} requestId={row.id} canRefuse={row.can_refuse} /></div>
             </Card>
           ))}

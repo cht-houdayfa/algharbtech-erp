@@ -94,6 +94,16 @@ async function Hr({ dict, locale, searchParams }: { dict: Dictionary; locale: Lo
             </label>
           </ActionForm>
         )}
+        {chains.can_edit && (
+          <ActionForm t={t} locale={locale} op="weeklyRest" label={t.save} variant="secondary" className="mb-3 flex flex-wrap items-end gap-2">
+            <label className="flex flex-col gap-1 text-sm">
+              <span>{t.weeklyRest}</span>
+              <select name="day" key={chains.weekly_rest} defaultValue={chains.weekly_rest} className={`${inputClass} !w-48`}>
+                {(["4", "5", "6"] as const).map((day) => <option key={day} value={day}>{t.restDays[day]}</option>)}
+              </select>
+            </label>
+          </ActionForm>
+        )}
         {chains.types.map((type) => (
           <details key={type.id} className="border-t border-sand-100 py-3">
             <summary className="cursor-pointer text-sm">

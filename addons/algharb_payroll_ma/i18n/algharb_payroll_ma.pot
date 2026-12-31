@@ -2097,3 +2097,34 @@ msgstr ""
 #: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_expense_claim__name
 msgid "Reference"
 msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_overtime_entry
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__overtime_entry_ids
+msgid "Approved Overtime"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.constraint,message:algharb_payroll_ma.constraint_algharb_overtime_entry_hours_positive
+msgid "Hours cannot be negative."
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_overtime_entry__hours_100
+msgid "Overtime +100% (hours)"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_overtime_entry__hours_25
+msgid "Overtime +25% (hours)"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_overtime_entry__hours_50
+msgid "Overtime +50% (hours)"
+msgstr ""
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_payroll_addition
+msgid "Payslip Addition"
+msgstr ""

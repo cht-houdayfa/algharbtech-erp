@@ -53,7 +53,7 @@ export async function selfAction(_prev: ActionState, form: FormData): Promise<Ac
             id: id(form, "request_id") || false, code: text(form, "code"), date_from: text(form, "date_from") || false,
             date_to: text(form, "date_to") || false, event: text(form, "event"), lang: text(form, "cert_lang"),
             amount: Number(text(form, "amount").replace(/\s/g, "").replace(",", ".")) || 0, months: id(form, "months"),
-            note: text(form, "note"), ...(lines.length ? { lines } : {}), ...upload,
+            note: text(form, "note"), hour_from: text(form, "hour_from"), hour_to: text(form, "hour_to"), ...(lines.length ? { lines } : {}), ...upload,
           },
         });
         next = `/${lang}/me/requests/${requestId}?sent=1`;
@@ -97,6 +97,9 @@ export async function selfAction(_prev: ActionState, form: FormData): Promise<Ac
       }
       case "advanceLimit":
         await call("algharb_hr_advance_limit", { salaries: Number(text(form, "salaries").replace(",", ".")) || 0 });
+        break;
+      case "weeklyRest":
+        await call("algharb_hr_weekly_rest", { day: text(form, "day") });
         break;
       case "holidayAdd":
         await call("algharb_hr_holiday_add", { date: text(form, "date"), name: text(form, "name") });

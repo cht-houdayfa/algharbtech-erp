@@ -172,6 +172,7 @@ class AlgharbSelfHr(models.AbstractModel):
             "users": [{"id": u.id, "name": u.name} for u in users],
             "can_edit": self.env.user.has_group("hr.group_hr_manager"),
             "advance_max_salaries": self.env.company.algharb_advance_max_salaries,
+            "weekly_rest": self.env.company.algharb_weekly_rest,
         }
 
     @api.model
@@ -208,6 +209,14 @@ class AlgharbSelfHr(models.AbstractModel):
         if not 0 <= salaries <= 6:
             raise UserError(self.env._("Choose between 0 and 6 monthly salaries."))
         self.env.company.sudo().algharb_advance_max_salaries = salaries
+        return True
+
+    @api.model
+    def algharb_hr_weekly_rest(self, day):
+        self._algharb_check_hr(manager=True)
+        if day not in ("4", "5", "6"):
+            raise UserError(self.env._("Choose the weekly rest day."))
+        self.env.company.sudo().algharb_weekly_rest = day
         return True
 
     # ---------------------------------------------------------------- public holidays
