@@ -62,6 +62,26 @@ net to pay only: it is not in the CNSS, AMO or IR bases, and the payroll entry b
 To be confirmed by an accountant: the exemption conditions for each kind of expense (mission order, receipt in
 the employee's name, ceilings for flat-rate allowances).
 
+## Overtime
+
+The employee gives the day and the hours (before or after the work, within two months). Default chain: direct
+manager, then HR. Whoever decides sees what the clock-in records say about that day. Once approved, the hours are
+split at the legal rates (art. 201) and added to the payslip of that month if it is still a draft, else to the next
+one:
+
+| | 6:00–21:00 | 21:00–6:00 |
+|---|---|---|
+| Working day | +25% | +50% |
+| Weekly rest day or public holiday | +50% | +100% |
+
+The weekly rest day is Sunday unless HR managers choose Friday or Saturday. Payroll can remove approved hours from
+a draft payslip (hours that were not worked in the end); the request then says they will not be paid. Hours typed
+by hand on a payslip are added to the approved ones, so they should not be entered twice.
+
+To be confirmed by an accountant or labour lawyer: the annual overtime ceiling and its authorisation (not checked
+by the system), the rates for agricultural work (6:00–21:00 is not their day period), and overtime for monthly
+staff on a public holiday that is also worked as a normal day.
+
 ## Option
 
 `self_service` is a subscription option (price 0 until set under Subscriptions > Options). A database with no

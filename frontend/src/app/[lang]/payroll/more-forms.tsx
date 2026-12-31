@@ -9,7 +9,7 @@ import type { Journal, PayrollElement } from "@/lib/payroll";
 import { percentValue } from "@/lib/payroll-query";
 import type { PayrollState } from "./actions";
 import {
-  addLine, addRecurring, archiveElement, createAdvance, deleteAdvance, payAdvance, removeLine, removeRecurring, saveElement,
+  addLine, addRecurring, archiveElement, createAdvance, deleteAdvance, payAdvance, removeLine, removeOvertime, removeRecurring, saveElement,
   saveProfile, setRepayment, updateAdvance,
 } from "./more-actions";
 import { ErrorText } from "./payroll-forms";
@@ -40,10 +40,10 @@ function ElementOptions({ x, elements }: { x: X; elements: PayrollElement[] }) {
 
 /** A one-button form: remove a line, archive an element, delete an advance... */
 export function SmallAction({ p, locale, kind, hidden, label, confirm, danger = false }: {
-  p: P; locale: Locale; kind: "removeLine" | "archiveElement" | "removeRecurring" | "deleteAdvance";
+  p: P; locale: Locale; kind: "removeLine" | "removeOvertime" | "archiveElement" | "removeRecurring" | "deleteAdvance";
   hidden: Record<string, string | number>; label: string; confirm?: string; danger?: boolean;
 }) {
-  const actions: Record<typeof kind, Action> = { removeLine, archiveElement, removeRecurring, deleteAdvance };
+  const actions: Record<typeof kind, Action> = { removeLine, removeOvertime, archiveElement, removeRecurring, deleteAdvance };
   const [state, action, pending] = useActionState<PayrollState, FormData>(actions[kind], {});
   return (
     <form action={action} onSubmit={(e) => { if (confirm && !window.confirm(confirm)) e.preventDefault(); }}>

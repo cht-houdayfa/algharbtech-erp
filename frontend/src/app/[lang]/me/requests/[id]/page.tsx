@@ -6,7 +6,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMAD } from "@/lib/format";
 import { getDetail, getInfo, type Detail } from "@/lib/selfservice";
 import { CreatedBanner } from "../../../created-banner";
-import { MePage, StateBadge, Summary } from "../../common";
+import { ClockRecords, MePage, StateBadge, Summary } from "../../common";
 import { ActionForm, DecideForm, RequestForm } from "../../forms";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -49,6 +49,7 @@ async function Request({ dict, locale, params }: { dict: Dictionary; locale: Loc
               <a href={`/${locale}/me/file/certificate/${detail.id}`} className="mt-3 inline-block rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white">{t.download}</a>
             )}
           </Card>
+          {detail.overtime && <Overtime t={t} locale={locale} detail={detail} />}
           {detail.lines.length > 0 && <Expenses t={t} locale={locale} detail={detail} />}
           <Steps t={t} detail={detail} />
           {detail.can_decide && (
@@ -59,7 +60,7 @@ async function Request({ dict, locale, params }: { dict: Dictionary; locale: Loc
               <h2 className="mb-3 font-semibold">{t.correct}</h2>
               <RequestForm t={t} locale={locale} types={types} start={{
                 id: detail.id, code: detail.code, date_from: detail.date_from ?? "", date_to: detail.date_to ?? "",
-                event: detail.event, note: detail.note, lang: detail.lang, amount: detail.amount, months: detail.months, lines: detail.lines,
+                event: detail.event, note: detail.note, lang: detail.lang, amount: detail.amount, months: detail.months, hour_from: detail.hour_from, hour_to: detail.hour_to, lines: detail.lines,
               }} />
             </Card>
           )}
@@ -82,10 +83,34 @@ async function Request({ dict, locale, params }: { dict: Dictionary; locale: Loc
   );
 }
 
+const monthName = (value: string, locale: Locale) =>
+  new Intl.DateTimeFormat(localeMeta[locale].intl, { month: "long", year: "numeric", numberingSystem: "latn", timeZone: "UTC" })
+    .format(new Date(`${value}-01T00:00:00Z`));
+
+function Overtime({ t, locale, detail }: { t: Dictionary["me"]; locale: Locale; detail: Detail }) {
+  const extra = detail.overtime!;
+  return (
+    <Card className="flex flex-col gap-2">
+      <h2 className="font-semibold">{t.overtimeTitle}</h2>
+      <ul className="text-sm">
+        {(["25", "50", "100"] as const).filter((rate) => extra.split[rate] > 0).map((rate) => (
+          <li key={rate}>{t.overtimeRate.replace("{rate}", rate).replace("{count}", String(extra.split[rate]))}</li>
+        ))}
+      </ul>
+      <ClockRecords t={t} clocked={extra.clocked} />
+      {detail.state === "approved" && (
+        <p className="text-sm text-ink-700">
+          {extra.removed ? t.overtimeRemoved : !extra.month ? t.overtimeNext
+            : (extra.paid ? t.overtimePaid : t.overtimeWith).replace("{month}", monthName(extra.month, locale))}
+        </p>
+      )}
+    </Card>
+  );
+}
+
 function Expenses({ t, locale, detail }: { t: Dictionary["me"]; locale: Locale; detail: Detail }) {
   const paid = detail.reimbursement;
-  const month = paid?.month && new Intl.DateTimeFormat(localeMeta[locale].intl, { month: "long", year: "numeric", numberingSystem: "latn", timeZone: "UTC" })
-    .format(new Date(`${paid.month}-01T00:00:00Z`));
+  const month = paid?.month && monthName(paid.month, locale);
   return (
     <Card>
       <h2 className="mb-2 font-semibold">{t.expenses}</h2>

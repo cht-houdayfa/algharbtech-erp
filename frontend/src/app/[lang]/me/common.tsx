@@ -10,7 +10,8 @@ import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMAD } from "@/lib/format";
 import { OdooError, odooConfigured } from "@/lib/odoo";
-import type { RequestRow, RequestState } from "@/lib/selfservice";
+import type { Clocked, RequestRow, RequestState } from "@/lib/selfservice";
+import { clockTime } from "@/lib/selfservice-codes";
 import { requireSession, type Session } from "@/lib/session";
 
 const tones: Record<RequestState, Tone> = { pending: "warning", returned: "brand", approved: "success", rejected: "danger", cancelled: "neutral" };
@@ -28,11 +29,24 @@ export function Summary({ t, locale, row }: { t: Dictionary["me"]; locale: Local
     <span className="text-sm text-ink-500">
       {row.date_from && <bdi>{formatDate(row.date_from, locale)}</bdi>}
       {row.date_to && row.date_to !== row.date_from && <> {arrow(locale)} <bdi>{formatDate(row.date_to, locale)}</bdi></>}
+      {row.hours > 0 && <> · <bdi dir="ltr">{clockTime(row.hour_from)}–{clockTime(row.hour_to)}</bdi> · <bdi>{t.hours.replace("{count}", String(row.hours))}</bdi></>}
       {row.days > 0 && <> · <bdi>{t.days.replace("{count}", String(row.days))}</bdi></>}
       {row.amount > 0 && <bdi>{formatMAD(row.amount, locale)}</bdi>}
       {row.months > 0 && <> · <bdi>{t.monthly.replace("{amount}", formatMAD(row.installment, locale)).replace("{count}", String(row.months))}</bdi></>}
       {row.event && <> · {(t.events as Record<string, string>)[row.event]}</>}
     </span>
+  );
+}
+
+/** What the clock-in records say about the day of an overtime request. */
+export function ClockRecords({ t, clocked }: { t: Dictionary["me"]; clocked: Clocked | null }) {
+  if (!clocked) return <p className="text-sm text-warning-700">{t.noClock}</p>;
+  return (
+    <p className="text-sm text-ink-700">
+      {t.clocked.replace("{in}", clocked.first_in || "—").replace("{out}", clocked.last_out || "—")
+        .replace("{worked}", clockTime(clocked.worked / 60))}
+      {clocked.extra !== null && <> {t.clockedExtra.replace("{extra}", clockTime(clocked.extra / 60))}</>}
+    </p>
   );
 }
 

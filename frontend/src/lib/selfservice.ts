@@ -10,8 +10,10 @@ export type RequestRow = {
   id: number; name: string; code: string; type: string; employee_id: number; employee: string; state: RequestState;
   date_from: string | null; date_to: string | null; days: number; event: string; note: string; lang: string;
   file_name: string; created: string; waiting_for: string[]; can_refuse: boolean;
-  amount: number; months: number; installment: number;
+  amount: number; months: number; installment: number; hour_from: number; hour_to: number; hours: number;
 };
+/** What the clock-in records say about a day; worked and extra are in minutes. */
+export type Clocked = { first_in: string; last_out: string; worked: number; extra: number | null };
 export type MoneyLimits = { advance_max: number; loan_monthly_max: number; repayable: number; running: ("advance" | "loan")[] };
 export type MyAdvance = { id: number; kind: "advance" | "loan"; date: string; amount: number; installment: number; repaid: number; remaining: number; state: "running" | "done" };
 export type Balance = { balance: number; accrued: number; opening: number; taken: number; pending: number; since: string | null; annual: number };
@@ -26,9 +28,10 @@ export type Detail = RequestRow & {
   history: { action: "send" | "approve" | "reject" | "return" | "cancel"; who: string; note: string; at: string }[];
   mine: boolean; can_decide: boolean; lines: ExpenseLine[];
   reimbursement: { month: string | null; paid: boolean } | null;
+  overtime: { split: Record<"25" | "50" | "100", number>; clocked: Clocked | null; month: string | null; paid: boolean; removed: boolean } | null;
 };
 export type ExpenseLine = { id: number; date: string; category: ExpenseCategory; amount: number; note: string; file_name: string };
-export type InboxRow = RequestRow & { balance: number | null; away: string[] };
+export type InboxRow = RequestRow & { balance: number | null; away: string[]; clocked: Clocked | null };
 export type Substitute = {
   standing: number | false; people: { id: number; name: string }[];
   periods: { id: number; delegate: string; date_from: string; date_to: string }[];
@@ -40,7 +43,7 @@ export type EmployeeRow = {
 export type ChainStep = { kind: ApproverKind; user_id: number | false; min_days: number; min_amount: number; remind_hours: number };
 export type Chains = {
   types: { id: number; code: string; name: string; active: boolean; can_refuse: boolean; steps: ChainStep[] }[];
-  users: { id: number; name: string }[]; can_edit: boolean; advance_max_salaries: number;
+  users: { id: number; name: string }[]; can_edit: boolean; advance_max_salaries: number; weekly_rest: "4" | "5" | "6";
 };
 export type Holiday = { id: number; name: string; date: string };
 

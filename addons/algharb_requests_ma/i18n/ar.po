@@ -770,3 +770,93 @@ msgstr "اللوازم"
 #: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__transport
 msgid "Transport"
 msgstr "التنقل"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Ask for overtime within two months before or after the day."
+msgstr "تطلب الساعات الإضافية خلال شهرين قبل اليوم أو بعده."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py:0
+msgid "Choose the weekly rest day."
+msgstr "اختر يوم الراحة الأسبوعية."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Enter the day and the hours."
+msgstr "أدخل اليوم والساعات."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__res_company__algharb_weekly_rest__4
+msgid "Friday"
+msgstr "الجمعة"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__hour_from
+msgid "From (hour)"
+msgstr "من الساعة"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__hours
+msgid "Hours"
+msgstr "عدد الساعات"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Overtime"
+msgstr "الساعات الإضافية"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Overtime lasts at most %s hours at a time."
+msgstr "لا تتجاوز الساعات الإضافية %s ساعة في المرة الواحدة."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,help:algharb_requests_ma.field_res_company__algharb_weekly_rest
+msgid ""
+"Overtime on this day, like on a public holiday, is paid at the rest-day "
+"rates."
+msgstr ""
+"الساعات الإضافية في هذا اليوم، كما في أيام العطل، تؤدى بزيادات يوم الراحة."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__overtime_id
+msgid "Paid Overtime"
+msgstr "الساعات المؤداة"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__res_company__algharb_weekly_rest__5
+msgid "Saturday"
+msgstr "السبت"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__res_company__algharb_weekly_rest__6
+msgid "Sunday"
+msgstr "الأحد"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "These hours overlap another overtime request of yours."
+msgstr "هذه الساعات تتداخل مع طلب ساعات إضافية آخر لك."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__hour_to
+msgid "To (hour)"
+msgstr "إلى الساعة"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_res_company__algharb_weekly_rest
+msgid "Weekly Rest Day"
+msgstr "يوم الراحة الأسبوعية"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "You are on leave that day."
+msgstr "أنت في إجازة ذلك اليوم."

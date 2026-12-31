@@ -89,6 +89,12 @@ class AlgharbPayslip(models.Model):
         slips.action_create_entry()
         return slips[:1].move_id.name
 
+    def algharb_overtime_remove(self, entry_id):
+        """Takes approved overtime off a draft payslip for good, e.g. hours that were not worked in the end."""
+        self.ensure_one()
+        self.overtime_entry_ids.filtered(lambda e: e.id == int(entry_id)).unlink()
+        return True
+
     def algharb_detail(self):
         self.ensure_one()
         employee = self.employee_id.sudo()
@@ -102,6 +108,10 @@ class AlgharbPayslip(models.Model):
             "seniority_rate": self.seniority_rate,
             "employee_id": self.employee_id.id,
             "inputs": {key: self[key] for key in INPUT_FIELDS},
+            "overtime": [{
+                "id": entry.id, "date": fields.Date.to_string(entry.date), "hours_25": entry.hours_25,
+                "hours_50": entry.hours_50, "hours_100": entry.hours_100,
+            } for entry in self.overtime_entry_ids.sorted("date")],
             "amounts": {key: self[key] for key in AMOUNT_FIELDS},
             "lines": [{
                 "id": line.id, "element_id": line.element_id.id, "element": line.element_id.name,

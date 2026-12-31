@@ -7,6 +7,7 @@ from odoo.addons.algharb_payroll_ma.lib.ma_payroll import (
     compute_payslip, installment_due, loan_ceiling, monthly_installment)
 
 from ..lib.ma_leave import BIRTH_DAYS, CERTIFICATE_AFTER, MATERNITY_DAYS, SPECIAL
+from ..lib.ma_overtime import overtime_split
 
 # The request types every company starts with: code -> (name, steps, can be refused). Steps are approver kinds; a
 # pair (kind, amount) applies only above that amount.
@@ -22,6 +23,7 @@ DEFAULT_TYPES = [
     ("advance", "Salary advance", ["manager", "hr", ("director", 3000)], True),
     ("loan", "Loan", ["manager", "hr", ("director", 3000)], True),
     ("expense", "Expense claim", ["manager", "accounting"], True),
+    ("overtime", "Overtime", ["manager", "hr"], True),
 ]
 LEAVE_CODES = [code for code, *_rest in DEFAULT_TYPES if code.startswith("leave_")]
 MONEY_CODES = ("advance", "loan")
@@ -29,6 +31,7 @@ MAX_MONTHS = {"advance": 6, "loan": 60}
 EXPENSE_CATEGORIES = [("transport", "Transport"), ("meals", "Meals"), ("lodging", "Lodging"),
                       ("supplies", "Supplies"), ("phone", "Phone and internet"), ("other", "Other")]
 MAX_LINES = 10
+MAX_OVERTIME = 12
 MAX_FILE = 5 * 1024 * 1024
 FILE_STARTS = (b"%PDF-", b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")
 
@@ -59,7 +62,7 @@ class AlgharbRequestType(models.Model):
             "leave_sick": self.env._("Sickness leave"), "leave_unpaid": self.env._("Unpaid leave"),
             "cert_work": self.env._("Work certificate"), "cert_salary": self.env._("Salary certificate"),
             "advance": self.env._("Salary advance"), "loan": self.env._("Loan"),
-            "expense": self.env._("Expense claim"),
+            "expense": self.env._("Expense claim"), "overtime": self.env._("Overtime"),
         }[code]
 
 
@@ -81,6 +84,10 @@ class AlgharbRequest(models.Model):
     advance_id = fields.Many2one("algharb.salary.advance", string="Advance", ondelete="set null", copy=False)
     expense_ids = fields.One2many("algharb.request.expense", "request_id", string="Expenses")
     claim_id = fields.Many2one("algharb.expense.claim", string="Reimbursement", ondelete="set null", copy=False)
+    hour_from = fields.Float(string="From (hour)")
+    hour_to = fields.Float(string="To (hour)")
+    hours = fields.Float(string="Hours")
+    overtime_id = fields.Many2one("algharb.overtime.entry", string="Paid Overtime", ondelete="set null", copy=False)
 
     def _algharb_working_days(self, employee, date_from, date_to, code):
         """Working days of the period by the employee's own schedule, holidays left out (calendar days for
@@ -116,7 +123,8 @@ class AlgharbRequest(models.Model):
         """Checks what the employee filled in for this type and returns the request's values."""
         code = request_type.code
         out = {"note": (vals.get("note") or "").strip()[:1000] or False, "date_from": False, "date_to": False,
-               "days": 0.0, "event": False, "certificate_lang": False, "amount": 0.0, "months": 0}
+               "days": 0.0, "event": False, "certificate_lang": False, "amount": 0.0, "months": 0,
+               "hour_from": 0.0, "hour_to": 0.0, "hours": 0.0}
         out.update(self._algharb_read_file(vals.get("file"), vals.get("file_name")))
         if code.startswith("cert_"):
             out["certificate_lang"] = vals.get("lang") if vals.get("lang") in ("ar", "fr", "en") else "fr"
@@ -133,6 +141,9 @@ class AlgharbRequest(models.Model):
             commands = self._algharb_expense_lines(vals.get("lines"), existing)
             out.update(expense_ids=commands, amount=round(sum(c[2]["amount"] for c in commands if c[0] != 2), 2))
             return out
+        if code == "overtime":
+            out.update(self._algharb_overtime_values(employee, vals, existing))
+            return out
         date_from = fields.Date.to_date(vals.get("date_from") or None)
         date_to = fields.Date.to_date(vals.get("date_to") or None) or date_from
         if not date_from:
@@ -146,7 +157,7 @@ class AlgharbRequest(models.Model):
             raise UserError(self.env._("There is no working day in this period."))
         others = self.sudo().search([
             ("employee_id", "=", employee.id), ("state", "in", ("pending", "returned", "approved")),
-            ("date_from", "<=", date_to), ("date_to", ">=", date_from),
+            ("type_id.code", "in", LEAVE_CODES), ("date_from", "<=", date_to), ("date_to", ">=", date_from),
             ("id", "!=", existing.id if existing else 0)])
         if others or self.env["hr.leave"].sudo().search_count([
                 ("employee_id", "=", employee.id), ("state", "not in", ("refuse", "cancel")),
@@ -176,6 +187,87 @@ class AlgharbRequest(models.Model):
                                        CERTIFICATE_AFTER))
         out.update(date_from=date_from, date_to=date_to, days=days)
         return out
+
+    # ---------------------------------------------------------------- overtime
+
+    @api.model
+    def _algharb_hour(self, text):
+        try:
+            hours, minutes = str(text or "").split(":")[:2]
+            value = int(hours) + int(minutes) / 60
+            if not (0 <= int(hours) < 24 and 0 <= int(minutes) < 60):
+                raise ValueError
+        except ValueError as e:
+            raise UserError(self.env._("Enter the day and the hours.")) from e
+        return value
+
+    @api.model
+    def _algharb_overtime_values(self, employee, vals, existing=None):
+        day = fields.Date.to_date(vals.get("date_from") or None)
+        if not day:
+            raise UserError(self.env._("Enter the day and the hours."))
+        start, stop = self._algharb_hour(vals.get("hour_from")), self._algharb_hour(vals.get("hour_to"))
+        length = (stop - start) % 24
+        if not 0 < length <= MAX_OVERTIME:
+            raise UserError(self.env._("Overtime lasts at most %s hours at a time.", MAX_OVERTIME))
+        today = fields.Date.context_today(self)
+        if not today - datetime.timedelta(days=62) <= day <= today + datetime.timedelta(days=62):
+            raise UserError(self.env._("Ask for overtime within two months before or after the day."))
+        # Stretches as hours from the day before, to see one that runs past midnight.
+        span = lambda on, a, b: ((on - day).days * 24 + a, (on - day).days * 24 + a + (b - a) % 24)
+        others = self.sudo().search([
+            ("employee_id", "=", employee.id), ("state", "in", ("pending", "returned", "approved")),
+            ("type_id.code", "=", "overtime"), ("id", "!=", existing.id if existing else 0),
+            ("date_from", ">=", day - datetime.timedelta(days=1)),
+            ("date_from", "<=", day + datetime.timedelta(days=1))])
+        mine = span(day, start, stop)
+        for other in others:
+            theirs = span(other.date_from, other.hour_from, other.hour_to)
+            if theirs[0] < mine[1] and mine[0] < theirs[1]:
+                raise UserError(self.env._("These hours overlap another overtime request of yours."))
+        if self.env["hr.leave"].sudo().search_count([
+                ("employee_id", "=", employee.id), ("state", "=", "validate"),
+                ("request_date_from", "<=", day), ("request_date_to", ">=", day)]):
+            raise UserError(self.env._("You are on leave that day."))
+        return {"date_from": day, "date_to": day, "hour_from": start, "hour_to": stop, "hours": round(length, 2)}
+
+    def _algharb_rest_day(self, day):
+        """The company's weekly rest day, or a public holiday."""
+        if str(day.weekday()) == self.company_id.sudo().algharb_weekly_rest:
+            return True
+        start = datetime.datetime.combine(day, datetime.time(12, 0))
+        return bool(self.env["resource.calendar.leaves"].sudo().search_count([
+            ("resource_id", "=", False), ("company_id", "in", [False, self.company_id.id]),
+            ("date_from", "<=", start), ("date_to", ">=", start)]))
+
+    def _algharb_overtime_split(self):
+        self.ensure_one()
+        return overtime_split(self.date_from, self.hour_from, self.hour_to, self._algharb_rest_day)
+
+    def _algharb_pay_overtime(self):
+        """Approved hours go to payroll: the payslip of that month pays them, else the next one."""
+        self.ensure_one()
+        split = self._algharb_overtime_split()
+        entry = self.env["algharb.overtime.entry"].sudo().create({
+            "name": self.name, "employee_id": self.employee_id.id, "company_id": self.company_id.id,
+            "date": self.date_from, "hours_25": split["25"], "hours_50": split["50"], "hours_100": split["100"]})
+        self.sudo().overtime_id = entry
+
+    def _algharb_clocked(self):
+        """What the clock-in records say about that day, for whoever decides; None without records."""
+        self.ensure_one()
+        if "algharb.attendance" not in self.env or not self.date_from:
+            return None
+        attendance = self.env["algharb.attendance"].sudo().with_company(self.company_id)
+        rows = attendance._algharb_sheets(self.employee_id.sudo(), self.date_from, self.date_from)
+        for _day, sheet, found in rows.get(self.employee_id.id, []):
+            if found:
+                row = attendance._algharb_day_row(_day, sheet)
+                # Without working hours to compare with, nothing is "beyond the schedule".
+                scheduled = self.employee_id.sudo().algharb_schedule_id or attendance._algharb_default_schedule()
+                return {"first_in": row["first_in"], "last_out": row["last_out"], "worked": row["worked"],
+                        "extra": row["extra"] if scheduled else None}
+        return None
 
     # ---------------------------------------------------------------- expenses
 
@@ -293,6 +385,8 @@ class AlgharbRequest(models.Model):
             self._algharb_grant()
         if code == "expense":
             self._algharb_reimburse()
+        if code == "overtime":
+            self._algharb_pay_overtime()
         if code not in LEAVE_CODES:
             return
         leave = self.env["hr.leave"].sudo().with_context(mail_create_nosubscribe=True).create({

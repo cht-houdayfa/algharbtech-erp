@@ -39,6 +39,7 @@ export type SlipDetail = SlipRow & {
   seniority_rate: number; employee_id: number; inputs: Record<SlipInput, number>;
   amounts: Record<(typeof AMOUNTS)[number], number>;
   lines: SlipLine[]; repayments: Repayment[]; elements: PayrollElement[];
+  overtime: { id: number; date: string; hours_25: number; hours_50: number; hours_100: number }[];
 };
 
 export type AdvanceKind = "advance" | "loan";
@@ -190,7 +191,7 @@ const DEMO_DETAIL: SlipDetail = {
   inputs: { base_salary: 8500, overtime_hours_25: 0, overtime_hours_50: 0, overtime_hours_100: 0, bonuses: 0, allowances_exempt: 0,
     paid_leave_days: 0, unpaid_hours: 0, sick_hours: 0, dependents: 3, cnss_days: 26, cimr_rate: 0, cimr_employer_rate: 0,
     mutual_employee: 0, mutual_employer: 0 },
-  lines: [], repayments: [], elements: DEMO_ELEMENTS,
+  lines: [], repayments: [], overtime: [], elements: DEMO_ELEMENTS,
   amounts: { absence_amount: 0, overtime_amount: 0, seniority_amount: 425, gross: 8925, cnss_employee: 268.8, amo_employee: 201.71,
     frais_pro: 2500, net_taxable: 5954.49, ir: 452.6, net: 8001.89, net_paid: 8001.89, employer_cnss: 538.8, employer_amo: 366.82,
     employer_family: 571.2, employer_tfp: 142.8, employer_total: 1619.62, total_cost: 10544.62, elements_taxable: 0,

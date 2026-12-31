@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatMAD } from "@/lib/format";
 import type { ExpenseLine, MoneyLimits } from "@/lib/selfservice";
-import { EXPENSE_CATEGORIES, isMoneyCode } from "@/lib/selfservice-codes";
+import { clockTime, EXPENSE_CATEGORIES, isMoneyCode } from "@/lib/selfservice-codes";
 import { shrinkImage } from "@/lib/shrink-image";
 import { selfAction, type ActionState } from "./actions";
 
@@ -82,7 +82,7 @@ export function DecideForm({ t, locale, requestId, canRefuse }: { t: T; locale: 
 
 const EVENTS = ["marriage", "child_marriage", "death_close", "death_relative", "circumcision", "surgery"] as const;
 
-export type Start = { id: number; code: string; date_from: string; date_to: string; event: string; note: string; lang: string; amount: number; months: number; lines: ExpenseLine[] };
+export type Start = { id: number; code: string; date_from: string; date_to: string; event: string; note: string; lang: string; amount: number; months: number; hour_from: number; hour_to: number; lines: ExpenseLine[] };
 
 /** A new request, or the correction of one sent back (start). The fields follow the type. */
 export function RequestForm({ t, locale, types, start, limits }: {
@@ -124,6 +124,12 @@ export function RequestForm({ t, locale, types, start, limits }: {
           <Field label={t.amount}><input name="amount" inputMode="decimal" dir="ltr" required defaultValue={start?.amount || ""} className={`${inputClass} tabular-nums`} /></Field>
           <Field label={t.months}><input name="months" type="number" min={1} max={code === "advance" ? 6 : 60} required key={code} defaultValue={start?.months || (code === "advance" ? 1 : 12)} dir="ltr" className={`${inputClass} tabular-nums`} /></Field>
         </>
+      ) : code === "overtime" ? (
+        <>
+          <div className="sm:col-span-2"><Field label={t.overtimeDay}><input type="date" name="date_from" required defaultValue={start?.date_from} className={inputClass} /></Field></div>
+          <Field label={t.hourFrom}><input type="time" name="hour_from" required defaultValue={start ? clockTime(start.hour_from) : ""} className={inputClass} /></Field>
+          <Field label={t.hourTo}><input type="time" name="hour_to" required defaultValue={start ? clockTime(start.hour_to) : ""} className={inputClass} /></Field>
+        </>
       ) : certificate ? (
         <Field label={t.certificateLang}>
           <select name="cert_lang" defaultValue={start?.lang || "fr"} className={inputClass}>
@@ -138,7 +144,7 @@ export function RequestForm({ t, locale, types, start, limits }: {
           <Field label={t.to}><input type="date" name="date_to" required defaultValue={start?.date_to} className={inputClass} /></Field>
         </>
       )}
-      {!certificate && code !== "leave_annual" && code !== "leave_unpaid" && !money && code !== "expense" && (
+      {!certificate && code !== "leave_annual" && code !== "leave_unpaid" && !money && code !== "expense" && code !== "overtime" && (
         <div className="sm:col-span-2">
           <Field label={t.file} help={code === "leave_sick" ? t.fileSick : t.fileHelp}>
             <input type="file" name="file" accept="application/pdf,image/jpeg,image/png" className={inputClass} />

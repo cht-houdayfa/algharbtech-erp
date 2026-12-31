@@ -123,6 +123,7 @@ class AlgharbPayslip(models.Model):
     repayment_ids = fields.One2many("algharb.payslip.repayment", "payslip_id", string="Advance Repayments")
     repayment_total = fields.Monetary(string="Advances Repaid", compute="_compute_amounts", store=True)
     expense_ids = fields.One2many("algharb.expense.claim", "payslip_id", string="Expense Claims")
+    overtime_entry_ids = fields.One2many("algharb.overtime.entry", "payslip_id", string="Approved Overtime")
     expense_total = fields.Monetary(string="Expenses Reimbursed", compute="_compute_amounts", store=True)
 
     # Employee deductions.
@@ -161,12 +162,16 @@ class AlgharbPayslip(models.Model):
 
     @api.depends("base_salary", "seniority_rate", "overtime_hours_25", "overtime_hours_50",
                  "overtime_hours_100", "bonuses", "unpaid_hours", "sick_hours", "allowances_exempt",
-                 "line_ids.amount", "line_ids.days", "line_ids.element_id", "cnss_days")
+                 "line_ids.amount", "line_ids.days", "line_ids.element_id", "cnss_days",
+                 "overtime_entry_ids.hours_25", "overtime_entry_ids.hours_50", "overtime_entry_ids.hours_100")
     def _compute_gross(self):
         for slip in self:
+            approved = slip.overtime_entry_ids
             result = build_gross(
                 slip.base_salary, slip.seniority_rate,
-                {"25": slip.overtime_hours_25, "50": slip.overtime_hours_50, "100": slip.overtime_hours_100},
+                {"25": slip.overtime_hours_25 + sum(approved.mapped("hours_25")),
+                 "50": slip.overtime_hours_50 + sum(approved.mapped("hours_50")),
+                 "100": slip.overtime_hours_100 + sum(approved.mapped("hours_100"))},
                 slip.bonuses, slip.unpaid_hours + slip.sick_hours,
             )
             taxable = slip.line_ids.filtered(lambda l: l.element_id.kind == "taxable")
@@ -254,6 +259,7 @@ class AlgharbPayslip(models.Model):
             for advance in self.env["algharb.salary.advance"]._algharb_due_for(slip):
                 slip._algharb_add_repayments(advance)
             self.env["algharb.expense.claim"]._algharb_claim_for(slip)
+            self.env["algharb.overtime.entry"]._algharb_claim_for(slip)
         return slips
 
     def _algharb_add_repayments(self, advance):

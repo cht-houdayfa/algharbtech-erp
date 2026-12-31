@@ -3111,6 +3111,13 @@
         "license_number": "License number",
         "license_expiry": "License expiry"
       }
+    },
+    "overtime": {
+      "title": "Approved overtime",
+      "help": "Hours approved in employees' requests. They are added to the overtime hours entered below.",
+      "rate": "{count} h at +{rate}%",
+      "remove": "Remove",
+      "confirm": "Remove these approved hours? They will not be paid."
     }
   },
   "school": {
@@ -6285,7 +6292,8 @@
       "cert_salary": "Needs a validated payslip.",
       "advance": "Taken from your pay from this month on.",
       "loan": "Taken from your pay from next month on.",
-      "expense": "Attach each receipt, in your name. You are paid back with your pay."
+      "expense": "Attach each receipt, in your name. You are paid back with your pay.",
+      "overtime": "Ask before or after the work. Once approved, the hours are paid with your payslip at the legal rates."
     },
     "states": {
       "pending": "Waiting",
@@ -6395,6 +6403,25 @@
       "supplies": "Supplies",
       "phone": "Phone and internet",
       "other": "Other"
-    }
+    },
+    "overtimeDay": "Day",
+    "hourFrom": "From",
+    "hourTo": "To",
+    "hours": "{count} h",
+    "overtimeTitle": "Overtime",
+    "overtimeRate": "{count} h at +{rate}%",
+    "clocked": "Clock records that day: in {in}, out {out}, {worked} worked.",
+    "noClock": "No clock records for that day.",
+    "overtimeNext": "These hours will be paid with the next payslip.",
+    "overtimeWith": "These hours are on the {month} payslip.",
+    "overtimePaid": "Paid with the {month} payslip.",
+    "overtimeRemoved": "Payroll removed these hours: they will not be paid.",
+    "weeklyRest": "Weekly rest day (overtime rates)",
+    "restDays": {
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "clockedExtra": "{extra} beyond the schedule."
   }
 }

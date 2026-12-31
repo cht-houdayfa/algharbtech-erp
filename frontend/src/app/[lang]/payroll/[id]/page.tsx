@@ -206,6 +206,26 @@ async function SlipView({ dict, locale, params }: { dict: Dictionary; locale: Lo
               </ul>
             </Card>
           )}
+          {slip.overtime.length > 0 && (
+            <Card>
+              <h2 className="mb-1 text-lg font-semibold">{x.overtime.title}</h2>
+              <p className="mb-4 text-sm text-ink-500">{x.overtime.help}</p>
+              <ul className="flex flex-col gap-3">
+                {slip.overtime.map((o) => (
+                  <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-sand-200 pt-3 text-sm">
+                    <span>
+                      <bdi>{formatDate(o.date, locale)}</bdi>
+                      {([["25", o.hours_25], ["50", o.hours_50], ["100", o.hours_100]] as const).filter(([, h]) => h > 0)
+                        .map(([rate, h]) => <span key={rate}> · {x.overtime.rate.replace("{rate}", rate).replace("{count}", String(h))}</span>)}
+                    </span>
+                    {slip.state === "draft" && (
+                      <SmallAction p={t} locale={locale} kind="removeOvertime" hidden={{ id: slip.id, entry: o.id }} label={x.overtime.remove} confirm={x.overtime.confirm} danger />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
           {slip.state === "draft" ? (
             <Card>
               <h2 className="mb-4 text-lg font-semibold">{t.elements}</h2>

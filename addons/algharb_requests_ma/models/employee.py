@@ -116,6 +116,9 @@ class ResCompany(models.Model):
     algharb_advance_max_salaries = fields.Float(
         string="Largest Salary Advance (monthly salaries)", default=1.0,
         help="How much an employee may ask for, as a number of monthly base salaries.")
+    algharb_weekly_rest = fields.Selection(
+        [("4", "Friday"), ("5", "Saturday"), ("6", "Sunday")], string="Weekly Rest Day", default="6", required=True,
+        help="Overtime on this day, like on a public holiday, is paid at the rest-day rates.")
 
     def _algharb_load_fixed_holidays(self, year):
         """Records the fixed-date public holidays of a year as company-wide days off, once."""
