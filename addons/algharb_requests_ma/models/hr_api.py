@@ -166,10 +166,12 @@ class AlgharbSelfHr(models.AbstractModel):
                 "id": t.id, "code": t.code, "name": t.with_context(lang=self.env.lang).name, "active": t.active,
                 "can_refuse": t.can_refuse,
                 "steps": [{"kind": s.kind, "user_id": s.user_id.id or False, "min_days": s.min_days,
-                           "remind_hours": s.remind_hours} for s in t.step_ids.sorted(lambda s: (s.sequence, s.id))],
+                           "min_amount": s.min_amount, "remind_hours": s.remind_hours}
+                          for s in t.step_ids.sorted(lambda s: (s.sequence, s.id))],
             } for t in types],
             "users": [{"id": u.id, "name": u.name} for u in users],
             "can_edit": self.env.user.has_group("hr.group_hr_manager"),
+            "advance_max_salaries": self.env.company.algharb_advance_max_salaries,
         }
 
     @api.model
@@ -194,8 +196,18 @@ class AlgharbSelfHr(models.AbstractModel):
                      ("share", "=", False)]).id
             commands.append((0, 0, {
                 "sequence": index, "kind": kind, "user_id": user, "min_days": float(step.get("min_days") or 0),
+                "min_amount": float(step.get("min_amount") or 0),
                 "remind_hours": int(step.get("remind_hours") or 48)}))
         record.write({"step_ids": commands, "active": bool(active)})
+        return True
+
+    @api.model
+    def algharb_hr_advance_limit(self, salaries):
+        self._algharb_check_hr(manager=True)
+        salaries = float(salaries or 0)
+        if not 0 <= salaries <= 6:
+            raise UserError(self.env._("Choose between 0 and 6 monthly salaries."))
+        self.env.company.sudo().algharb_advance_max_salaries = salaries
         return True
 
     # ---------------------------------------------------------------- public holidays

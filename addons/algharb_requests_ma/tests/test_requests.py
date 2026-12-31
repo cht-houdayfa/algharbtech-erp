@@ -181,6 +181,73 @@ class TestRequests(TransactionCase):
         self.assertEqual(request.state, "cancelled")
         self.assertFalse(self.me.active)
 
+    # ---------------------------------------------------------------- advances and loans
+
+    def money(self, code, amount, months=1):
+        request_id = self.api(self.me).algharb_send({"code": code, "amount": amount, "months": months})
+        return self.env["algharb.request"].browse(request_id)
+
+    def approve(self, request, *users):
+        for user in users:
+            self.api(user).algharb_decide(request.id, "approve")
+
+    def test_advance_goes_to_payroll(self):
+        self.employee.version_id.wage = 6000
+        with self.assertRaises(UserError):  # more than a month's wage
+            self.money("advance", 6001, 3)
+        with self.assertRaises(UserError):  # more than the net pay in one month
+            self.money("advance", 6000, 1)
+        request = self.money("advance", 2000, 2)
+        with self.assertRaises(UserError):  # one at a time
+            self.money("advance", 100)
+        self.approve(request, self.boss_user, self.hr)  # the director only above 3000
+        self.assertEqual(request.state, "approved")
+        advance = request.advance_id
+        self.assertEqual((advance.kind, advance.amount, advance.installment), ("advance", 2000, 1000))
+        self.assertEqual(advance.start_month, fields.Date.today().replace(day=1))
+        info = self.api(self.me).algharb_info()
+        self.assertEqual([a["remaining"] for a in info["advances"]], [2000])
+        with self.assertRaises(UserError):
+            self.money("advance", 100)
+
+    def test_director_above_the_amount_and_company_limit(self):
+        self.employee.version_id.wage = 6000
+        with self.assertRaises(AccessError):
+            self.api(self.me).algharb_hr_advance_limit(2)
+        self.api(self.hr).algharb_hr_advance_limit(2)
+        request = self.money("advance", 9000, 3)
+        self.approve(request, self.boss_user, self.hr)
+        self.assertEqual(request.state, "pending")
+        self.assertFalse(request.advance_id)
+        self.approve(request, self.director)
+        self.assertEqual(request.advance_id.installment, 3000)
+
+    def test_loan_takes_at_most_a_tenth(self):
+        self.employee.version_id.wage = 6000
+        with self.assertRaises(UserError):
+            self.money("loan", 2000, 3)  # 666.67 a month, over 600
+        request = self.money("loan", 2000, 4)
+        self.approve(request, self.boss_user, self.hr)
+        self.assertEqual(request.advance_id.installment, 500)
+        self.assertEqual(request.advance_id.start_month,
+                         fields.Date.add(fields.Date.today().replace(day=1), months=1))
+        self.assertEqual(self.api(self.me).algharb_info()["limits"]["loan_monthly_max"], 100)
+
+    def test_checked_again_when_approved(self):
+        self.employee.version_id.wage = 6000
+        request = self.money("loan", 2000, 4)
+        self.approve(request, self.boss_user)
+        self.env["algharb.salary.advance"].create({
+            "employee_id": self.employee.id, "kind": "loan", "amount": 900, "installment": 300,
+            "start_month": fields.Date.today()})
+        with self.assertRaises(UserError):
+            self.approve(request, self.hr)
+
+    def test_no_wage_no_advance(self):
+        self.employee.version_id.wage = 0
+        with self.assertRaises(UserError):
+            self.money("advance", 500)
+
     def test_hr_list_by_page(self):
         self.env["hr.employee"].create([{"name": f"Zed {i:03d}"} for i in range(60)])
         api = self.api(self.hr)

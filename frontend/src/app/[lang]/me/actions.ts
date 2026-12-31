@@ -36,6 +36,7 @@ export async function selfAction(_prev: ActionState, form: FormData): Promise<Ac
           vals: {
             id: id(form, "request_id") || false, code: text(form, "code"), date_from: text(form, "date_from") || false,
             date_to: text(form, "date_to") || false, event: text(form, "event"), lang: text(form, "cert_lang"),
+            amount: Number(text(form, "amount").replace(/\s/g, "").replace(",", ".")) || 0, months: id(form, "months"),
             note: text(form, "note"), ...upload,
           },
         });
@@ -72,11 +73,15 @@ export async function selfAction(_prev: ActionState, form: FormData): Promise<Ac
       case "chain": {
         const steps = [0, 1, 2, 3, 4, 5].filter((i) => text(form, `kind_${i}`)).map((i) => ({
           kind: text(form, `kind_${i}`), user_id: id(form, `user_${i}`) || false,
-          min_days: Number(text(form, `days_${i}`).replace(",", ".")) || 0, remind_hours: id(form, `hours_${i}`) || 48,
+          min_days: Number(text(form, `days_${i}`).replace(",", ".")) || 0,
+          min_amount: Number(text(form, `amount_${i}`).replace(",", ".")) || 0, remind_hours: id(form, `hours_${i}`) || 48,
         }));
         await call("algharb_hr_type_save", { type_id: id(form, "type_id"), steps, active: form.get("active") === "on" });
         break;
       }
+      case "advanceLimit":
+        await call("algharb_hr_advance_limit", { salaries: Number(text(form, "salaries").replace(",", ".")) || 0 });
+        break;
       case "holidayAdd":
         await call("algharb_hr_holiday_add", { date: text(form, "date"), name: text(form, "name") });
         break;

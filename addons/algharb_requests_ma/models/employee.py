@@ -113,6 +113,10 @@ class ResUsers(models.Model):
 class ResCompany(models.Model):
     _inherit = "res.company"
 
+    algharb_advance_max_salaries = fields.Float(
+        string="Largest Salary Advance (monthly salaries)", default=1.0,
+        help="How much an employee may ask for, as a number of monthly base salaries.")
+
     def _algharb_load_fixed_holidays(self, year):
         """Records the fixed-date public holidays of a year as company-wide days off, once."""
         Days = self.env["resource.calendar.leaves"].sudo()

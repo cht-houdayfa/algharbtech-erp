@@ -3016,7 +3016,8 @@
       },
       "scheduleHelp": "Les mensualités prévues sont ajoutées aux bulletins à leur création.",
       "delete": "Supprimer",
-      "deleteConfirm": "Supprimer cette avance ?"
+      "deleteConfirm": "Supprimer cette avance ?",
+      "pay": "Payer maintenant"
     },
     "advanceForm": {
       "title": "Nouvelle avance ou prêt",
@@ -3068,7 +3069,8 @@
       "profileSaved": "Dossier mis à jour. Les nouveaux bulletins reprendront ces valeurs.",
       "recurringAdded": "Élément mensuel ajouté.",
       "recurringRemoved": "Élément mensuel retiré.",
-      "employeeSaved": "Dossier de l'employé enregistré."
+      "employeeSaved": "Dossier de l'employé enregistré.",
+      "advancePaid": "Paiement enregistré."
     },
     "file": {
       "add": "Ajouter un employé",
@@ -6279,7 +6281,9 @@
       "leave_birth": "3 jours pour le père, dans le mois qui suit la naissance.",
       "leave_maternity": "14 semaines.",
       "leave_sick": "Prévenez l'employeur dans les 48 heures.",
-      "cert_salary": "Nécessite un bulletin de paie validé."
+      "cert_salary": "Nécessite un bulletin de paie validé.",
+      "advance": "Retenue sur le salaire dès ce mois.",
+      "loan": "Retenu sur le salaire à partir du mois prochain."
     },
     "states": {
       "pending": "En attente",
@@ -6350,6 +6354,17 @@
     "holidays": "Jours fériés",
     "holidaysHelp": "Les fêtes à date fixe sont ajoutées automatiquement. Ajoutez les fêtes religieuses chaque année.",
     "holidayName": "Nom du jour férié",
+    "amount": "Montant (DH)",
+    "months": "Remboursement sur (mois)",
+    "monthly": "{amount} × {count} mois",
+    "advanceLimit": "Avance maximale : {amount}",
+    "loanLimit": "Mensualité maximale : {amount} (le dixième du salaire)",
+    "advances": "Avances et prêts",
+    "perMonth": "{amount} par mois",
+    "remaining": "Reste {amount}",
+    "repaidFull": "Remboursé",
+    "aboveAmount": "Au-dessus de (DH)",
+    "advanceSalaries": "Avance maximale (en mois de salaire)",
     "list": {
       "search": "Nom ou poste",
       "searchButton": "Rechercher",

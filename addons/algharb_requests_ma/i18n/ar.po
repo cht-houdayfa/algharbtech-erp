@@ -98,8 +98,7 @@ msgstr "رقم الضمان الاجتماعي %s"
 
 #. module: algharb_requests_ma
 #. odoo-python
-#: code:addons/algharb_requests_ma/models/request.py
-#: code:addons/algharb_requests_ma/models/self_api.py
+#: code:addons/algharb_requests_ma/models/request.py code:addons/algharb_requests_ma/models/self_api.py
 msgid "Choose the dates."
 msgstr "اختر التواريخ."
 
@@ -558,3 +557,86 @@ msgstr "اشتغل بمقاولتنا من %(start)s إلى %(end)s بصفته %
 msgid "works for our company as %s."
 msgstr "يعمل بمقاولتنا بصفته %s."
 
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid ""
+"A loan takes at most a tenth of the wage (Labour Code art. 386): %(max)s a month is still possible, and this asks for "
+"%(monthly)s. Spread it over more months or ask for less."
+msgstr ""
+"لا يقتطع القرض أكثر من عُشر الأجر (المادة 386 من مدونة الشغل): الممكن %(max)s في الشهر، وهذا الطلب يقتضي %(monthly)s. "
+"وزّعه على أشهر أكثر أو اطلب مبلغاً أقل."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__advance_id
+msgid "Advance"
+msgstr "السلفة"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "An advance is at most %s."
+msgstr "أقصى تسبيق على الأجر هو %s."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/hr_api.py:0
+msgid "Choose between 0 and 6 monthly salaries."
+msgstr "اختر بين 0 و6 أجور شهرية."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Choose between 1 and %s months."
+msgstr "اختر بين شهر و%s أشهر."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Enter the amount and the number of months."
+msgstr "أدخل المبلغ وعدد الأشهر."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,help:algharb_requests_ma.field_res_company__algharb_advance_max_salaries
+msgid "How much an employee may ask for, as a number of monthly base salaries."
+msgstr "أقصى ما يطلبه الأجير، بعدد الأجور الأساسية الشهرية."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_res_company__algharb_advance_max_salaries
+msgid "Largest Salary Advance (monthly salaries)"
+msgstr "أقصى تسبيق (بالأجور الشهرية)"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Loan"
+msgstr "قرض"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__months
+msgid "Repaid Over (months)"
+msgstr "مدة الاسترجاع (بالأشهر)"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Salary advance"
+msgstr "تسبيق على الأجر"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "The monthly repayment would exceed your net salary: spread it over more months."
+msgstr "القسط الشهري يتجاوز أجرك الصافي: وزّع المبلغ على أشهر أكثر."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "You already have one waiting or not yet repaid."
+msgstr "لديك طلب من هذا النوع قيد الانتظار أو لم يُسترجع بعد."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Your wage is not recorded yet: ask human resources."
+msgstr "أجرك غير مسجل بعد: اتصل بالموارد البشرية."

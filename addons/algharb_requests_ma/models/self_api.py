@@ -3,6 +3,8 @@ import datetime
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.algharb_payroll_ma.lib.ma_payroll import monthly_installment
+
 from .request import LEAVE_CODES
 
 
@@ -34,7 +36,8 @@ class AlgharbSelf(models.AbstractModel):
             "days": request.days, "event": request.event or "", "note": request.note or "",
             "lang": request.certificate_lang or "", "file_name": request.attachment_name or "",
             "created": fields.Date.to_string(request.create_date.date()), "waiting_for": waiting,
-            "can_refuse": kind.can_refuse,
+            "can_refuse": kind.can_refuse, "amount": request.amount, "months": request.months,
+            "installment": float(monthly_installment(request.amount, request.months)) if request.months else 0.0,
         }
 
     @api.model
@@ -45,13 +48,21 @@ class AlgharbSelf(models.AbstractModel):
         Type._algharb_ensure_types(company)
         employee = self._algharb_optional_me()
         out = {"employee": None, "balance": None, "requests": [], "payslips": [], "types": [],
-               "to_approve": len(self._algharb_inbox()), "is_hr": self.env.user.has_group("hr.group_hr_user")}
+               "to_approve": len(self._algharb_inbox()), "is_hr": self.env.user.has_group("hr.group_hr_user"),
+               "advances": [], "limits": None}
         if not employee:
             return out
         types = Type.sudo().search([("company_id", "=", company.id)])
         out["employee"] = {"id": employee.id, "name": employee.name, "job": employee.job_title or "",
                            "company": company.name}
         out["balance"] = employee._algharb_leave_balance()
+        out["limits"] = self.env["algharb.request"]._algharb_limits(employee)
+        advances = self.env["algharb.salary.advance"].sudo().search(
+            [("employee_id", "=", employee.id), ("company_id", "=", company.id)], limit=12)
+        out["advances"] = [{
+            "id": a.id, "kind": a.kind, "date": fields.Date.to_string(a.date), "amount": a.amount,
+            "installment": a.installment, "repaid": a.repaid, "remaining": a.remaining, "state": a.state,
+        } for a in advances]
         out["types"] = [{"code": t.code, "name": t.with_context(lang=self.env.lang).name} for t in types]
         requests = self.env["algharb.request"].sudo().search([("employee_id", "=", employee.id)], limit=40)
         out["requests"] = [self._algharb_row(r) for r in requests]
