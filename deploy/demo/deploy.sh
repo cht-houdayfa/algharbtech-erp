@@ -117,8 +117,12 @@ check_password() {
 
 if db_exists; then
   echo "Updating modules in ${DB}..."
+  # -u does not reach what a listed module depends on (payroll under payroll accounting, say): a dependency's
+  # new tables would never be created. So every installed algharb module is updated too.
+  installed=$(docker compose exec -T db psql -U odoo -d "${DB}" -tAc \
+    "SELECT string_agg(name, ',') FROM ir_module_module WHERE name LIKE 'algharb\_%' AND state IN ('installed', 'to upgrade')")
   docker compose stop odoo || true
-  odoo -d "${DB}" -i "${MODULES}" -u "${MODULES}" --stop-after-init
+  odoo -d "${DB}" -i "${MODULES}" -u "${MODULES}${installed:+,${installed}}" --stop-after-init
 else
   check_password
   echo "Creating ${DB}..."
