@@ -3016,7 +3016,8 @@
       },
       "scheduleHelp": "Planned instalments are added to payslips when they are created.",
       "delete": "Delete",
-      "deleteConfirm": "Delete this advance?"
+      "deleteConfirm": "Delete this advance?",
+      "pay": "Pay now"
     },
     "advanceForm": {
       "title": "New advance or loan",
@@ -3068,7 +3069,8 @@
       "profileSaved": "File updated. New payslips will use these values.",
       "recurringAdded": "Monthly element added.",
       "recurringRemoved": "Monthly element removed.",
-      "employeeSaved": "Employee file saved."
+      "employeeSaved": "Employee file saved.",
+      "advancePaid": "Payment recorded."
     },
     "file": {
       "add": "Add an employee",
@@ -6220,7 +6222,9 @@
       "leave_birth": "3 days for the father, within a month of the birth.",
       "leave_maternity": "14 weeks.",
       "leave_sick": "Tell your employer within 48 hours.",
-      "cert_salary": "Needs a validated payslip."
+      "cert_salary": "Needs a validated payslip.",
+      "advance": "Taken from your pay from this month on.",
+      "loan": "Taken from your pay from next month on."
     },
     "states": {
       "pending": "Waiting",
@@ -6290,6 +6294,17 @@
     "off": "Off",
     "holidays": "Public holidays",
     "holidaysHelp": "Fixed-date holidays are added automatically. Add the religious ones each year.",
-    "holidayName": "Holiday name"
+    "holidayName": "Holiday name",
+    "amount": "Amount (MAD)",
+    "months": "Repay over (months)",
+    "monthly": "{amount} × {count} months",
+    "advanceLimit": "Largest advance: {amount}",
+    "loanLimit": "Largest monthly instalment: {amount} (a tenth of the wage)",
+    "advances": "Advances and loans",
+    "perMonth": "{amount} a month",
+    "remaining": "{amount} left",
+    "repaidFull": "Repaid",
+    "aboveAmount": "Above (MAD)",
+    "advanceSalaries": "Largest advance (monthly salaries)"
   }
 }

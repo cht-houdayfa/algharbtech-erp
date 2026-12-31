@@ -17,6 +17,12 @@ class AlgharbSalaryAdvance(models.Model):
             raise UserError(self.env._("A paid advance cannot be deleted."))
         return super().unlink()
 
+    def algharb_advance_pay(self, journal_id):
+        """Pays later an advance recorded without payment, e.g. one an employee asked for and got approved."""
+        self.ensure_one()
+        self.action_pay(journal_id)
+        return self.algharb_advance_detail()
+
     def action_pay(self, journal_id):
         """Books the money handed to the employee: debit staff advances (3431), credit the bank or cash journal."""
         self.ensure_one()

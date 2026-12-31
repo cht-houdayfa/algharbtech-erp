@@ -74,7 +74,7 @@ class TestElementsAndAdvances(TransactionCase):
     def test_advance_repaid_by_instalments(self):
         draft = self.Payslip.create({"employee_id": self.emp.id, **self.period})
         advance_id = self.Advance.algharb_advance_create({
-            "employee_id": self.emp.id, "kind": "loan", "amount": 2500, "installment": 1000,
+            "employee_id": self.emp.id, "kind": "advance", "amount": 2500, "installment": 1000,
             "date": "2026-10-15", "start_month": "2026-11-20",
         })
         advance = self.Advance.browse(advance_id)
@@ -104,6 +104,18 @@ class TestElementsAndAdvances(TransactionCase):
         feb = self.Payslip.create({"employee_id": self.emp.id, "date_from": date(2027, 2, 1),
                                    "date_to": date(2027, 2, 28)})
         self.assertFalse(feb.repayment_ids)
+
+    def test_loans_take_at_most_a_tenth_of_the_wage(self):
+        limit = self.emp.version_id.wage / 10
+        loan = {"employee_id": self.emp.id, "kind": "loan", "amount": limit * 6, "date": "2026-10-15"}
+        with self.assertRaises(ValidationError):
+            self.Advance.algharb_advance_create({**loan, "installment": limit + 1})
+        first = self.Advance.browse(self.Advance.algharb_advance_create({**loan, "installment": limit * 0.6}))
+        with self.assertRaises(ValidationError):  # the two together
+            self.Advance.algharb_advance_create({**loan, "installment": limit * 0.6})
+        self.Advance.algharb_advance_create({**loan, "installment": limit * 0.4})
+        with self.assertRaises(ValidationError):
+            first.algharb_advance_update({"installment": limit})
 
     def test_validated_lines_locked(self):
         slip = self.Payslip.create({"employee_id": self.emp.id, **self.period})

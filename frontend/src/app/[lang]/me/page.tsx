@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card } from "@/components/ui";
+import { Badge, Card } from "@/components/ui";
 import { localeMeta } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { formatMAD } from "@/lib/format";
+import { formatDate, formatMAD } from "@/lib/format";
 import { getInfo } from "@/lib/selfservice";
 import { MePage, StateBadge, Summary } from "./common";
 import { RequestForm } from "./forms";
@@ -41,7 +41,7 @@ export default async function Page() {
             </Card>
             <Card>
               <h2 className="mb-3 font-semibold">{t.newRequest}</h2>
-              <RequestForm t={t} locale={locale} types={info.types} />
+              <RequestForm t={t} locale={locale} types={info.types} limits={info.limits} />
             </Card>
             <Card>
               <h2 className="mb-2 font-semibold">{t.myRequests}</h2>
@@ -58,6 +58,24 @@ export default async function Page() {
                 </ul>
               )}
             </Card>
+            {info.advances.length > 0 && (
+              <Card>
+                <h2 className="mb-2 font-semibold">{t.advances}</h2>
+                <ul className="divide-y divide-sand-100">
+                  {info.advances.map((a) => (
+                    <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                      <span className="flex flex-col">
+                        <span className="font-medium">{dict.payrollExtra.advanceKinds[a.kind]} · <bdi>{formatMAD(a.amount, locale)}</bdi></span>
+                        <span className="text-ink-500"><bdi>{formatDate(a.date, locale)}</bdi> · <bdi>{t.perMonth.replace("{amount}", formatMAD(a.installment, locale))}</bdi></span>
+                      </span>
+                      <Badge tone={a.state === "done" ? "success" : "brand"}>
+                        {a.state === "done" ? t.repaidFull : t.remaining.replace("{amount}", formatMAD(a.remaining, locale))}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            )}
             <Card>
               <h2 className="mb-2 font-semibold">{t.payslips}</h2>
               {info.payslips.length === 0 ? <p className="text-sm text-ink-500">{t.noPayslips}</p> : (

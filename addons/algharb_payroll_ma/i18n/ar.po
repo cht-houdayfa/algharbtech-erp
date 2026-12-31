@@ -2115,3 +2115,13 @@ msgstr "عدد الأطفال"
 #: code:addons/algharb_payroll_ma/models/algharb_employee_file.py:0
 msgid "The salary"
 msgstr "الأجر"
+
+#. module: algharb_payroll_ma
+#. odoo-python
+#: code:addons/algharb_payroll_ma/models/algharb_salary_advance.py:0
+msgid ""
+"Loan repayments cannot exceed a tenth of the wage (Labour Code art. 386): at"
+" most %(max)s a month, and this would make %(monthly)s."
+msgstr ""
+"لا يمكن أن تتجاوز أقساط القروض عُشر الأجر (المادة 386 من مدونة الشغل): الحد "
+"%(max)s في الشهر، وهذا يجعلها %(monthly)s."

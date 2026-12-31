@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from ..lib.ma_payroll import installment_due
+from ..lib.ma_payroll import installment_due, loan_ceiling
 
 
 class AlgharbSalaryAdvance(models.Model):
@@ -61,6 +61,26 @@ class AlgharbSalaryAdvance(models.Model):
                 raise ValidationError(self.env._("The amount and the instalment must be positive."))
             if advance.installment > advance.amount:
                 raise ValidationError(self.env._("The instalment cannot exceed the amount."))
+
+    @api.constrains("kind", "amount", "installment", "employee_id", "company_id")
+    def _check_loan_ceiling(self):
+        """All the running loans of an employee together take at most a tenth of the wage. A salary advance is
+        not a loan and has no such limit."""
+        for advance in self.filtered(lambda a: a.kind == "loan" and a.state == "running"):
+            wage = advance.employee_id.sudo().version_id.wage
+            if not wage:
+                continue
+            loans = self.sudo().search([
+                ("employee_id", "=", advance.employee_id.id), ("company_id", "=", advance.company_id.id),
+                ("kind", "=", "loan"), ("state", "=", "running")])
+            monthly = sum(installment_due(a.installment, a.remaining) for a in loans)
+            ceiling = loan_ceiling(wage)
+            if monthly > ceiling:
+                raise ValidationError(self.env._(
+                    "Loan repayments cannot exceed a tenth of the wage (Labour Code art. 386): at most %(max)s a "
+                    "month, and this would make %(monthly)s.",
+                    max=advance.currency_id.format(float(ceiling)),
+                    monthly=advance.currency_id.format(float(monthly))))
 
     @api.model_create_multi
     def create(self, vals_list):

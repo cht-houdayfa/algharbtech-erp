@@ -1,6 +1,6 @@
 # خدمات الموظفين وسلاسل الموافقات · Libre-service salarié · Employee self-service
 
-Modules: `algharb_workflow_ma` (the approval-chain engine) and `algharb_requests_ma` (leave, certificates, payslips).
+Modules: `algharb_workflow_ma` (the approval-chain engine) and `algharb_requests_ma` (leave, certificates, advances and loans, payslips).
 Both only inherit from Odoo; nothing in Odoo's source changes.
 
 ## Who uses what
@@ -17,7 +17,8 @@ Human resources invite each employee: the login is the work e-mail, else the mob
 ## Approval chains
 
 Each request type has ordered steps. A step names the direct manager, the department manager, human resources,
-accounting, the director or one person, can apply only above a number of days, and has a reminder delay.
+accounting, the director or one person, can apply only above a number of days (or an amount, for advances and
+loans), and has a reminder delay.
 
 - The chain is copied onto the request when it is sent: editing a type does not move requests already on their way.
 - Nobody decides on their own request. A step with nobody left falls back to HR, then the director.
@@ -33,6 +34,20 @@ To be confirmed by an accountant or labour lawyer before production use.
 - Birth: 3 days (art. 269). Maternity: 14 weeks (art. 152). Sickness above 4 days: medical certificate (art. 271).
 - Family events (art. 274) and these leaves can be sent back for correction, not refused.
 - Public holidays with a fixed date are recorded automatically; HR adds the religious ones each year.
+
+## Salary advances and loans
+
+Default chain: direct manager, HR, and the director above 3,000 MAD. Once approved, the advance or loan is created
+in payroll and the payslips take the instalments; accounting records the payment from the advance's page
+(Payroll > Advances).
+
+- Advance: at most one monthly base salary (HR managers can change this, 0 to 6), repaid over 1 to 6 months from
+  the current month.
+- Loan: repaid over 1 to 60 months from the next month. All running loans together take at most a tenth of the
+  wage (art. 386), also enforced when HR enters a loan directly.
+- One running or waiting advance, and one loan, at a time; a month's repayments cannot exceed the net salary.
+
+To be confirmed by an accountant or labour lawyer: that the tenth is computed on the base salary.
 
 ## Option
 

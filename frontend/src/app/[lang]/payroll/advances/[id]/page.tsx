@@ -8,11 +8,11 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { formatDate, formatMAD } from "@/lib/format";
 import { odooConfigured } from "@/lib/odoo";
-import { getAdvance } from "@/lib/payroll";
+import { getAdvance, getPaymentJournals } from "@/lib/payroll";
 import { monthLabel } from "@/lib/payroll-query";
 import { requireSession } from "@/lib/session";
 import { guarded } from "../../guard";
-import { ExtraDoneBanner, InstallmentForm, SmallAction } from "../../more-forms";
+import { ExtraDoneBanner, InstallmentForm, PayAdvanceForm, SmallAction } from "../../more-forms";
 
 type Params = Promise<{ id: string }>;
 
@@ -36,6 +36,7 @@ async function AdvanceView({ dict, locale, params }: { dict: Dictionary; locale:
   const res = await guarded(locale, p.noAccess, () => (Number.isInteger(id) && id > 0 ? getAdvance(locale, key, id) : Promise.resolve(null)));
   if ("denied" in res) return res.denied;
   const a = res.data;
+  const journals = a && !a.paid_entry && a.state === "running" ? await getPaymentJournals(locale, key) : [];
   const back = <Link href={`/${locale}/payroll/advances`} className="mb-4 inline-block text-sm text-brand-700 hover:underline">{x.advances.back}</Link>;
   if (!a) return <>{back}<Card><p className="py-6 text-center text-sm text-ink-500">{x.advances.notFound}</p></Card></>;
   const money = (n: number) => <bdi>{formatMAD(n, locale)}</bdi>;
@@ -92,6 +93,7 @@ async function AdvanceView({ dict, locale, params }: { dict: Dictionary; locale:
         {a.state === "running" && (
           <Card>
             <div className="flex flex-col gap-5">
+              {journals.length > 0 && <PayAdvanceForm p={p} x={x} locale={locale} advance={a.id} journals={journals} />}
               <InstallmentForm p={p} x={x} locale={locale} advance={a.id} installment={a.installment} />
               {a.repaid === 0 && !a.paid_entry && (
                 <SmallAction p={p} locale={locale} kind="deleteAdvance" hidden={{ advance: a.id }} label={x.advances.delete}
