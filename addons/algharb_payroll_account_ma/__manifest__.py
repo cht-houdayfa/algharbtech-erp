@@ -1,6 +1,6 @@
 {
     "name": "Algharb - Morocco Payroll Accounting",
-    "version": "19.0.0.3.0",
+    "version": "19.0.0.4.0",
     "summary": "Book Moroccan payslips in the accounts (salaries, CNSS, IR, net to pay)",
     "category": "Human Resources/Payroll",
     "author": "algharbtech.ma",

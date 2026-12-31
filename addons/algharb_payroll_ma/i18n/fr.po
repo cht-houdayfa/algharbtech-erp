@@ -2152,3 +2152,29 @@ msgstr ""
 "Les remboursements de prêts ne peuvent pas dépasser le dixième du salaire "
 "(article 386 du Code du travail) : %(max)s par mois au plus, et ceci les "
 "porterait à %(monthly)s."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__expense_ids
+msgid "Expense Claims"
+msgstr "Notes de frais"
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_expense_claim
+msgid "Expense Reimbursement"
+msgstr "Remboursement de frais"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__expense_total
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Expenses Reimbursed"
+msgstr "Frais remboursés"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_expense_claim__payslip_id
+msgid "Paid With"
+msgstr "Payé avec"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_expense_claim__name
+msgid "Reference"
+msgstr "Référence"

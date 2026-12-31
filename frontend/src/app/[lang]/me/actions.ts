@@ -32,12 +32,28 @@ export async function selfAction(_prev: ActionState, form: FormData): Promise<Ac
           if (file.size > MAX_FILE) return { error: "file" };
           upload = { file: Buffer.from(await file.arrayBuffer()).toString("base64"), file_name: file.name };
         }
+        const lines = [];
+        let size = file instanceof File ? file.size : 0;
+        for (let i = 0; i < Math.min(id(form, "line_count"), 10); i++) {
+          const receipt = form.get(`line_file_${i}`);
+          let proof = {};
+          if (receipt instanceof File && receipt.size) {
+            size += receipt.size;
+            if (size > MAX_FILE) return { error: "file" };
+            proof = { file: Buffer.from(await receipt.arrayBuffer()).toString("base64"), file_name: receipt.name };
+          }
+          lines.push({
+            id: id(form, `line_id_${i}`) || false, date: text(form, `line_date_${i}`) || false,
+            category: text(form, `line_category_${i}`), note: text(form, `line_note_${i}`),
+            amount: Number(text(form, `line_amount_${i}`).replace(/\s/g, "").replace(",", ".")) || 0, ...proof,
+          });
+        }
         const requestId = await call<number>("algharb_send", {
           vals: {
             id: id(form, "request_id") || false, code: text(form, "code"), date_from: text(form, "date_from") || false,
             date_to: text(form, "date_to") || false, event: text(form, "event"), lang: text(form, "cert_lang"),
             amount: Number(text(form, "amount").replace(/\s/g, "").replace(",", ".")) || 0, months: id(form, "months"),
-            note: text(form, "note"), ...upload,
+            note: text(form, "note"), ...(lines.length ? { lines } : {}), ...upload,
           },
         });
         next = `/${lang}/me/requests/${requestId}?sent=1`;

@@ -10,7 +10,7 @@ import { formatMAD } from "@/lib/format";
 import { parseEmployeeSearch } from "@/lib/employee-query";
 import { OdooError, odooConfigured } from "@/lib/odoo";
 import { getChains, getHolidays, getHrEmployees, getHrRequests, type ApproverKind } from "@/lib/selfservice";
-import { isMoneyCode } from "@/lib/selfservice-codes";
+import { hasAmount } from "@/lib/selfservice-codes";
 import { requireSession } from "@/lib/session";
 import { arrow, StateBadge, Summary } from "../me/common";
 import { ActionForm } from "../me/forms";
@@ -115,7 +115,7 @@ async function Hr({ dict, locale, searchParams }: { dict: Dictionary; locale: Lo
                         <option value="">{t.approvers.user}…</option>
                         {chains.users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
                       </select>
-                      {isMoneyCode(type.code)
+                      {hasAmount(type.code)
                         ? <input name={`amount_${i}`} inputMode="decimal" defaultValue={step?.min_amount || ""} placeholder={t.aboveAmount} aria-label={t.aboveAmount} className={inputClass} />
                         : <input name={`days_${i}`} inputMode="decimal" defaultValue={step?.min_days || ""} placeholder={t.aboveDays} aria-label={t.aboveDays} className={inputClass} />}
                       <input name={`hours_${i}`} inputMode="numeric" defaultValue={step?.remind_hours ?? 48} aria-label={t.remindHours} title={t.remindHours} className={inputClass} />

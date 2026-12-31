@@ -7,6 +7,7 @@ const PATHS = {
   payslip: (id: string) => `/algharb/me/payslip/${id}/pdf`,
   certificate: (id: string) => `/algharb/me/certificate/${id}/pdf`,
   document: (id: string) => `/algharb/me/request/${id}/file`,
+  expense: (id: string) => `/algharb/me/expense/${id}/file`,
 };
 
 export async function GET(request: Request, { params }: { params: Promise<{ lang: string; kind: string; id: string }> }) {

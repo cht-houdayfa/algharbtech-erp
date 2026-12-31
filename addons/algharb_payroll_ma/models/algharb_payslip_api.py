@@ -13,7 +13,7 @@ AMOUNT_FIELDS = (
     "absence_amount", "overtime_amount", "seniority_amount", "gross", "cnss_employee", "amo_employee", "frais_pro",
     "net_taxable", "ir", "net", "net_paid", "employer_cnss", "employer_amo", "employer_family", "employer_tfp",
     "employer_total", "total_cost", "elements_taxable", "elements_exempt", "exempt_total", "cnss_base", "pay_total",
-    "cimr_employee", "cimr_employer", "repayment_total",
+    "cimr_employee", "cimr_employer", "repayment_total", "expense_total",
 )
 
 

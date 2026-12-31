@@ -29,7 +29,8 @@ export function Summary({ t, locale, row }: { t: Dictionary["me"]; locale: Local
       {row.date_from && <bdi>{formatDate(row.date_from, locale)}</bdi>}
       {row.date_to && row.date_to !== row.date_from && <> {arrow(locale)} <bdi>{formatDate(row.date_to, locale)}</bdi></>}
       {row.days > 0 && <> · <bdi>{t.days.replace("{count}", String(row.days))}</bdi></>}
-      {row.amount > 0 && <><bdi>{formatMAD(row.amount, locale)}</bdi> · <bdi>{t.monthly.replace("{amount}", formatMAD(row.installment, locale)).replace("{count}", String(row.months))}</bdi></>}
+      {row.amount > 0 && <bdi>{formatMAD(row.amount, locale)}</bdi>}
+      {row.months > 0 && <> · <bdi>{t.monthly.replace("{amount}", formatMAD(row.installment, locale)).replace("{count}", String(row.months))}</bdi></>}
       {row.event && <> · {(t.events as Record<string, string>)[row.event]}</>}
     </span>
   );

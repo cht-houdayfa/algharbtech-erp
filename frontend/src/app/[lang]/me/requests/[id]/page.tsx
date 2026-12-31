@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Card } from "@/components/ui";
-import type { Locale } from "@/i18n/config";
+import { localeMeta, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatMAD } from "@/lib/format";
 import { getDetail, getInfo, type Detail } from "@/lib/selfservice";
 import { CreatedBanner } from "../../../created-banner";
 import { MePage, StateBadge, Summary } from "../../common";
@@ -49,6 +49,7 @@ async function Request({ dict, locale, params }: { dict: Dictionary; locale: Loc
               <a href={`/${locale}/me/file/certificate/${detail.id}`} className="mt-3 inline-block rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white">{t.download}</a>
             )}
           </Card>
+          {detail.lines.length > 0 && <Expenses t={t} locale={locale} detail={detail} />}
           <Steps t={t} detail={detail} />
           {detail.can_decide && (
             <Card><DecideForm t={t} locale={locale} requestId={detail.id} canRefuse={detail.can_refuse} /></Card>
@@ -58,7 +59,7 @@ async function Request({ dict, locale, params }: { dict: Dictionary; locale: Loc
               <h2 className="mb-3 font-semibold">{t.correct}</h2>
               <RequestForm t={t} locale={locale} types={types} start={{
                 id: detail.id, code: detail.code, date_from: detail.date_from ?? "", date_to: detail.date_to ?? "",
-                event: detail.event, note: detail.note, lang: detail.lang, amount: detail.amount, months: detail.months,
+                event: detail.event, note: detail.note, lang: detail.lang, amount: detail.amount, months: detail.months, lines: detail.lines,
               }} />
             </Card>
           )}
@@ -78,6 +79,33 @@ async function Request({ dict, locale, params }: { dict: Dictionary; locale: Loc
           </Card>
         </>
       )} />
+  );
+}
+
+function Expenses({ t, locale, detail }: { t: Dictionary["me"]; locale: Locale; detail: Detail }) {
+  const paid = detail.reimbursement;
+  const month = paid?.month && new Intl.DateTimeFormat(localeMeta[locale].intl, { month: "long", year: "numeric", numberingSystem: "latn", timeZone: "UTC" })
+    .format(new Date(`${paid.month}-01T00:00:00Z`));
+  return (
+    <Card>
+      <h2 className="mb-2 font-semibold">{t.expenses}</h2>
+      <ul className="divide-y divide-sand-100 text-sm">
+        {detail.lines.map((line) => (
+          <li key={line.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+            <span className="flex flex-col">
+              <span className="font-medium">{t.categories[line.category]} · <bdi>{formatMAD(line.amount, locale)}</bdi></span>
+              <span className="text-ink-500"><bdi>{formatDate(line.date, locale)}</bdi>{line.note && <> · <bdi>{line.note}</bdi></>}</span>
+            </span>
+            {line.file_name && <a href={`/${locale}/me/file/expense/${line.id}`} className="font-semibold text-brand-700 underline">{t.receipt}</a>}
+          </li>
+        ))}
+      </ul>
+      {paid && (
+        <p className="mt-3 text-sm text-ink-700">
+          {!month ? t.reimburseNext : (paid.paid ? t.reimbursed : t.reimburseWith).replace("{month}", month)}
+        </p>
+      )}
+    </Card>
   );
 }
 

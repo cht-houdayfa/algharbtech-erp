@@ -1,6 +1,6 @@
 # خدمات الموظفين وسلاسل الموافقات · Libre-service salarié · Employee self-service
 
-Modules: `algharb_workflow_ma` (the approval-chain engine) and `algharb_requests_ma` (leave, certificates, advances and loans, payslips).
+Modules: `algharb_workflow_ma` (the approval-chain engine) and `algharb_requests_ma` (leave, certificates, advances and loans, expense claims, payslips).
 Both only inherit from Odoo; nothing in Odoo's source changes.
 
 ## Who uses what
@@ -51,6 +51,16 @@ in payroll and the payslips take the instalments; accounting records the payment
 - One running or waiting advance, and one loan, at a time; a month's repayments cannot exceed the net salary.
 
 To be confirmed by an accountant or labour lawyer: that the tenth is computed on the base salary.
+
+## Expense claims
+
+Up to 10 expenses per claim, each with its receipt (PDF or photo; photos are reduced on the phone before upload),
+dated within the past year. Default chain: direct manager, then accounting. Once approved, the claim is added to
+the earliest draft payslip ending on or after the approval date, else to the next one created. It is added to the
+net to pay only: it is not in the CNSS, AMO or IR bases, and the payroll entry books it in account 6143.
+
+To be confirmed by an accountant: the exemption conditions for each kind of expense (mission order, receipt in
+the employee's name, ceilings for flat-rate allowances).
 
 ## Option
 

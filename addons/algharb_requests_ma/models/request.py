@@ -21,10 +21,14 @@ DEFAULT_TYPES = [
     ("cert_salary", "Salary certificate", ["hr"], False),
     ("advance", "Salary advance", ["manager", "hr", ("director", 3000)], True),
     ("loan", "Loan", ["manager", "hr", ("director", 3000)], True),
+    ("expense", "Expense claim", ["manager", "accounting"], True),
 ]
 LEAVE_CODES = [code for code, *_rest in DEFAULT_TYPES if code.startswith("leave_")]
 MONEY_CODES = ("advance", "loan")
 MAX_MONTHS = {"advance": 6, "loan": 60}
+EXPENSE_CATEGORIES = [("transport", "Transport"), ("meals", "Meals"), ("lodging", "Lodging"),
+                      ("supplies", "Supplies"), ("phone", "Phone and internet"), ("other", "Other")]
+MAX_LINES = 10
 MAX_FILE = 5 * 1024 * 1024
 FILE_STARTS = (b"%PDF-", b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")
 
@@ -55,6 +59,7 @@ class AlgharbRequestType(models.Model):
             "leave_sick": self.env._("Sickness leave"), "leave_unpaid": self.env._("Unpaid leave"),
             "cert_work": self.env._("Work certificate"), "cert_salary": self.env._("Salary certificate"),
             "advance": self.env._("Salary advance"), "loan": self.env._("Loan"),
+            "expense": self.env._("Expense claim"),
         }[code]
 
 
@@ -74,6 +79,8 @@ class AlgharbRequest(models.Model):
     leave_id = fields.Many2one("hr.leave", string="Time Off", ondelete="set null", copy=False)
     months = fields.Integer(string="Repaid Over (months)")
     advance_id = fields.Many2one("algharb.salary.advance", string="Advance", ondelete="set null", copy=False)
+    expense_ids = fields.One2many("algharb.request.expense", "request_id", string="Expenses")
+    claim_id = fields.Many2one("algharb.expense.claim", string="Reimbursement", ondelete="set null", copy=False)
 
     def _algharb_working_days(self, employee, date_from, date_to, code):
         """Working days of the period by the employee's own schedule, holidays left out (calendar days for
@@ -122,6 +129,10 @@ class AlgharbRequest(models.Model):
             self._algharb_check_money(employee, code, amount, months, existing)
             out.update(amount=amount, months=months)
             return out
+        if code == "expense":
+            commands = self._algharb_expense_lines(vals.get("lines"), existing)
+            out.update(expense_ids=commands, amount=round(sum(c[2]["amount"] for c in commands if c[0] != 2), 2))
+            return out
         date_from = fields.Date.to_date(vals.get("date_from") or None)
         date_to = fields.Date.to_date(vals.get("date_to") or None) or date_from
         if not date_from:
@@ -165,6 +176,51 @@ class AlgharbRequest(models.Model):
                                        CERTIFICATE_AFTER))
         out.update(date_from=date_from, date_to=date_to, days=days)
         return out
+
+    # ---------------------------------------------------------------- expenses
+
+    @api.model
+    def _algharb_expense_lines(self, lines, existing=None):
+        """The commands writing the expenses filled in. Each needs its receipt; a line kept from a request sent
+        back keeps the one it has when no new file is chosen."""
+        lines = lines if isinstance(lines, list) else []
+        if not 1 <= len(lines) <= MAX_LINES:
+            raise UserError(self.env._("Enter between 1 and %s expenses.", MAX_LINES))
+        kept = {line.id: line for line in existing.expense_ids} if existing else {}
+        today = fields.Date.context_today(self)
+        commands, used = [], set()
+        for line in lines:
+            try:
+                amount = round(float(line.get("amount") or 0), 2)
+                date = fields.Date.to_date(line.get("date") or None)
+                line_id = int(line.get("id") or 0)
+            except (AttributeError, TypeError, ValueError, OverflowError) as e:
+                raise UserError(self.env._("Each expense needs a date, a category and an amount.")) from e
+            category = line.get("category")
+            if not date or not 0 < amount < 1_000_000 or category not in dict(EXPENSE_CATEGORIES):
+                raise UserError(self.env._("Each expense needs a date, a category and an amount."))
+            if not today - datetime.timedelta(days=365) <= date <= today:
+                raise UserError(self.env._("An expense is dated within the past year."))
+            values = {"date": date, "category": category, "amount": amount,
+                      "note": (line.get("note") or "").strip()[:200] or False}
+            values.update(self._algharb_read_file(line.get("file"), line.get("file_name")))
+            old = line_id in kept and line_id not in used
+            if not old and not values.get("attachment"):
+                raise UserError(self.env._("Attach the receipt of each expense."))
+            if old:
+                used.add(line_id)
+                commands.append((1, line_id, values))
+            else:
+                commands.append((0, 0, values))
+        return commands + [(2, line_id, 0) for line_id in kept.keys() - used]
+
+    def _algharb_reimburse(self):
+        """An approved claim goes to payroll: the next payslip pays it back."""
+        self.ensure_one()
+        claim = self.env["algharb.expense.claim"].sudo().create({
+            "name": self.name, "employee_id": self.employee_id.id, "company_id": self.company_id.id,
+            "date": fields.Date.context_today(self), "amount": self.amount})
+        self.sudo().claim_id = claim
 
     # ---------------------------------------------------------------- advances and loans
 
@@ -235,6 +291,8 @@ class AlgharbRequest(models.Model):
         code = self.type_id.code
         if code in MONEY_CODES:
             self._algharb_grant()
+        if code == "expense":
+            self._algharb_reimburse()
         if code not in LEAVE_CODES:
             return
         leave = self.env["hr.leave"].sudo().with_context(mail_create_nosubscribe=True).create({
@@ -281,7 +339,7 @@ class AlgharbRequest(models.Model):
             salary = env._("Monthly salary (%(month)s): gross %(gross)s, net paid %(net)s.",
                            month=slip.date_to.strftime("%m/%Y"),
                            gross=slip.currency_id.with_env(env).format(slip.gross),
-                           net=slip.currency_id.with_env(env).format(slip.net_paid))
+                           net=slip.currency_id.with_env(env).format(slip.net_paid - slip.expense_total))
         return {
             "title": env._("Salary certificate") if salary else env._("Work certificate"),
             "lines": lines, "salary": salary,
@@ -292,3 +350,19 @@ class AlgharbRequest(models.Model):
             "company": company.name, "address": " ".join(filter(None, [company.street, company.zip, company.city])),
             "identifiers": " · ".join(identifiers), "reference": self.name,
         }
+
+
+class AlgharbRequestExpense(models.Model):
+    """One expense of a claim, with its receipt."""
+    _name = "algharb.request.expense"
+    _description = "Claimed Expense"
+    _order = "date, id"
+
+    request_id = fields.Many2one("algharb.request", required=True, ondelete="cascade", index=True)
+    company_id = fields.Many2one(related="request_id.company_id", store=True, index=True)
+    date = fields.Date(string="Date", required=True)
+    category = fields.Selection(EXPENSE_CATEGORIES, string="Category", required=True)
+    amount = fields.Float(string="Amount", required=True)
+    note = fields.Char(string="Note")
+    attachment = fields.Binary(string="Receipt", attachment=True)
+    attachment_name = fields.Char(string="File Name")

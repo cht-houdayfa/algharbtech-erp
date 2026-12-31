@@ -274,3 +274,67 @@ class TestRequests(TransactionCase):
 
         queries(5)
         self.assertLessEqual(queries(50), queries(5) + 5)
+
+    # ---------------------------------------------------------------- expense claims
+
+    def claim(self, *lines, **extra):
+        receipt = base64.b64encode(b"%PDF-1.4 receipt").decode()
+        day = fields.Date.to_string(fields.Date.today())
+        vals = {"code": "expense", "lines": [
+            {"date": day, "category": "transport", "amount": amount, "file": receipt, "file_name": "r.pdf"}
+            for amount in lines], **extra}
+        return self.env["algharb.request"].browse(self.api(self.me).algharb_send(vals))
+
+    def test_expense_paid_with_the_payslip(self):
+        self.employee.version_id.wage = 6000
+        today = fields.Date.today()
+        period = {"date_from": today.replace(day=1), "date_to": fields.Date.end_of(today, "month")}
+        slip = self.env["algharb.payslip"].create({"employee_id": self.employee.id, **period})
+        net, gross, cnss = slip.net_paid, slip.gross, slip.cnss_employee
+        request = self.claim(120, 80.5)
+        self.assertEqual(request.amount, 200.5)
+        accountant = new_test_user(self.env, "acc-self", groups="account.group_account_manager")
+        self.approve(request, self.boss_user)
+        self.assertEqual(slip.expense_total, 0)
+        self.approve(request, accountant)
+        self.assertEqual(request.state, "approved")
+        self.assertEqual(request.claim_id.payslip_id, slip)
+        self.assertAlmostEqual(slip.net_paid, net + 200.5)
+        self.assertEqual((slip.gross, slip.cnss_employee), (gross, cnss))  # not wages
+        detail = self.api(self.me).algharb_detail(request.id)
+        self.assertEqual(len(detail["lines"]), 2)
+        self.assertEqual(detail["reimbursement"]["paid"], False)
+        slip.action_validate()
+        self.assertTrue(self.api(self.me).algharb_detail(request.id)["reimbursement"]["paid"])
+        with self.assertRaises(UserError):
+            request.claim_id.unlink()
+
+    def test_expense_waits_for_the_next_payslip(self):
+        self.employee.version_id.wage = 6000
+        request = self.claim(300)
+        accountant = new_test_user(self.env, "acc-self", groups="account.group_account_manager")
+        self.approve(request, self.boss_user, accountant)
+        self.assertFalse(request.claim_id.payslip_id)
+        today = fields.Date.today()
+        slip = self.env["algharb.payslip"].create({
+            "employee_id": self.employee.id, "date_from": today.replace(day=1),
+            "date_to": fields.Date.end_of(today, "month")})
+        self.assertEqual(slip.expense_total, 300)
+        slip.unlink()
+        self.assertFalse(request.claim_id.payslip_id)
+
+    def test_expense_needs_receipts_and_keeps_them(self):
+        day = fields.Date.to_string(fields.Date.today())
+        with self.assertRaises(UserError):
+            self.api(self.me).algharb_send({"code": "expense", "lines": [
+                {"date": day, "category": "meals", "amount": 50}]})
+        with self.assertRaises(UserError):
+            self.api(self.me).algharb_send({"code": "expense", "lines": []})
+        request = self.claim(100, 40)
+        self.api(self.boss_user).algharb_decide(request.id, "return", "check")
+        first = request.expense_ids[0]
+        self.api(self.me).algharb_send({"id": request.id, "lines": [
+            {"id": first.id, "date": day, "category": "meals", "amount": 90}]})
+        self.assertEqual(request.expense_ids, first)
+        self.assertTrue(first.attachment)
+        self.assertEqual(request.amount, 90)

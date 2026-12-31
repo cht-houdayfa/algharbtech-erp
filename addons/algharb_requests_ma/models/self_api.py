@@ -129,8 +129,14 @@ class AlgharbSelf(models.AbstractModel):
                      else ", ".join(request._algharb_deciders(step)[0].mapped("name")))
             steps.append({"kind": step.kind, "state": step.state, "who": names or "", "escalated": step.escalated,
                           "at": step.decided_at.strftime("%Y-%m-%d") if step.decided_at else None})
+        slip = request.claim_id.payslip_id
         return {
             **self._algharb_row(request), "steps": steps,
+            "lines": [{"id": e.id, "date": fields.Date.to_string(e.date), "category": e.category,
+                       "amount": e.amount, "note": e.note or "", "file_name": e.attachment_name or ""}
+                      for e in request.expense_ids],
+            "reimbursement": {"month": slip.date_to.strftime("%Y-%m") if slip else None,
+                              "paid": slip.state == "done" if slip else False} if request.claim_id else None,
             "history": [{"action": line.action, "who": line.user_id.name, "note": line.note or "",
                          "at": line.create_date.strftime("%Y-%m-%d")} for line in request.log_ids],
             "mine": request.employee_id == me,

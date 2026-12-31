@@ -87,6 +87,7 @@ async function SlipView({ dict, locale, params }: { dict: Dictionary; locale: Lo
     ...exempt.filter((l) => l.ir_exempt).map((l): [string, number] => [l.element, l.ir_exempt]),
     [t.inputs.allowances_exempt, slip.inputs.allowances_exempt],
     ...slip.repayments.filter((r) => r.amount).map((r): [string, number] => [x.advanceKinds[r.kind], -r.amount]),
+    [x.amounts.expense_total, a.expense_total],
   ];
   const employer: [string, number][] = [
     [t.amounts.employer_cnss, a.employer_cnss],
