@@ -122,6 +122,8 @@ class AlgharbPayslip(models.Model):
     cimr_employer = fields.Monetary(string="CIMR (employer)", compute="_compute_amounts", store=True)
     repayment_ids = fields.One2many("algharb.payslip.repayment", "payslip_id", string="Advance Repayments")
     repayment_total = fields.Monetary(string="Advances Repaid", compute="_compute_amounts", store=True)
+    expense_ids = fields.One2many("algharb.expense.claim", "payslip_id", string="Expense Claims")
+    expense_total = fields.Monetary(string="Expenses Reimbursed", compute="_compute_amounts", store=True)
 
     # Employee deductions.
     cnss_employee = fields.Monetary(string="CNSS (employee)", compute="_compute_amounts", store=True)
@@ -183,7 +185,7 @@ class AlgharbPayslip(models.Model):
             slip.pay_total = slip.gross + slip.exempt_total
 
     @api.depends("gross", "cnss_base", "pay_total", "dependents", "cimr_rate", "cimr_employer_rate",
-                 "mutual_employee", "mutual_employer", "repayment_ids.amount", "date_from")
+                 "mutual_employee", "mutual_employer", "repayment_ids.amount", "expense_ids.amount", "date_from")
     def _compute_amounts(self):
         for slip in self:
             cimr = contribution(slip.gross, slip.cimr_rate)
@@ -197,9 +199,10 @@ class AlgharbPayslip(models.Model):
             slip.cimr_employee = float(cimr)
             slip.cimr_employer = float(contribution(slip.gross, slip.cimr_employer_rate))
             slip.repayment_total = sum(slip.repayment_ids.mapped("amount"))
+            slip.expense_total = sum(slip.expense_ids.mapped("amount"))
             slip.employer_total = float(result.employer_charges)
             slip.net_paid = (float(result.net) + slip.exempt_total - slip.cimr_employee - slip.mutual_employee
-                             - slip.repayment_total)
+                             - slip.repayment_total + slip.expense_total)
             slip.total_cost = (slip.pay_total + slip.employer_total + slip.cimr_employer + slip.mutual_employer)
 
     @api.model
@@ -250,6 +253,7 @@ class AlgharbPayslip(models.Model):
         for slip in slips:
             for advance in self.env["algharb.salary.advance"]._algharb_due_for(slip):
                 slip._algharb_add_repayments(advance)
+            self.env["algharb.expense.claim"]._algharb_claim_for(slip)
         return slips
 
     def _algharb_add_repayments(self, advance):

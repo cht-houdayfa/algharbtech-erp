@@ -1,11 +1,11 @@
 {
     "name": "Algharb - Employee Self-service",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.2.0",
     "summary": "Employees ask for leave and certificates and see their payslips, from their phone, in ar/fr/en",
     "description": """
 Each employee has an account (invited by HR) with their leave balance (Labour Code art. 231 and 232), requests
 for annual leave, family-event, birth, maternity and sickness leave, work and salary certificates, salary
-advances and loans, and their validated payslips. Requests follow the company's approval chains (algharb_workflow_ma); an approved leave is
+advances and loans, expense claims with receipts, and their validated payslips. Requests follow the company's approval chains (algharb_workflow_ma); an approved leave is
 recorded as time off, so the payslip and attendance see it.
 """,
     "category": "Human Resources",

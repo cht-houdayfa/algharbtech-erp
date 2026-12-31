@@ -640,3 +640,133 @@ msgstr "لديك طلب من هذا النوع قيد الانتظار أو لم
 #: code:addons/algharb_requests_ma/models/request.py:0
 msgid "Your wage is not recorded yet: ask human resources."
 msgstr "أجرك غير مسجل بعد: اتصل بالموارد البشرية."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "An expense is dated within the past year."
+msgstr "تاريخ المصروف خلال السنة الماضية على الأكثر."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Attach the receipt of each expense."
+msgstr "أرفق وصل كل مصروف."
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__category
+msgid "Category"
+msgstr "الصنف"
+
+#. module: algharb_requests_ma
+#: model:ir.model,name:algharb_requests_ma.model_algharb_request_expense
+msgid "Claimed Expense"
+msgstr "مصروف مطلوب استرداده"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Each expense needs a date, a category and an amount."
+msgstr "كل مصروف يحتاج تاريخاً وصنفاً ومبلغاً."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Enter between 1 and %s expenses."
+msgstr "أدخل من مصروف واحد إلى %s مصاريف."
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Expense claim"
+msgstr "استرداد مصاريف"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__expense_ids
+msgid "Expenses"
+msgstr "المصاريف"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__lodging
+msgid "Lodging"
+msgstr "الإيواء"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__meals
+msgid "Meals"
+msgstr "الأكل"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__phone
+msgid "Phone and internet"
+msgstr "الهاتف والأنترنت"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__attachment
+msgid "Receipt"
+msgstr "الوصل"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__claim_id
+msgid "Reimbursement"
+msgstr "الاسترداد"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__request_id
+msgid "Request"
+msgstr "الطلب"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__supplies
+msgid "Supplies"
+msgstr "اللوازم"
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__transport
+msgid "Transport"
+msgstr "التنقل"

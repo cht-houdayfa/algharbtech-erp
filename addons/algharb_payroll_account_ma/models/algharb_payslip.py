@@ -9,6 +9,7 @@ ACCOUNTS = {
     "salaries": "61711",  # Appointements et salaires: base salary and overtime
     "bonuses": "61712",  # Primes et gratifications: seniority and other bonuses
     "allowances": "61713",  # Indemnités et avantages divers: exempt allowances
+    "expenses": "6143",  # Déplacements, missions et réceptions: expenses reimbursed with the pay
     "social": "61741",  # Cotisations de sécurité sociale: employer CNSS, AMO, TFP
     "family": "61744",  # Prestations familiales: employer family allowances
     "pension": "61742",  # Cotisations aux caisses de retraite: employer CIMR
@@ -51,6 +52,7 @@ class AlgharbPayslip(models.Model):
             amounts["salaries"] += slip.base_salary - slip.absence_amount + slip.overtime_amount
             amounts["bonuses"] += slip.seniority_amount + slip.bonuses + sum(taxable.mapped("amount"))
             amounts["allowances"] += slip.allowances_exempt + sum((slip.line_ids - taxable).mapped("amount"))
+            amounts["expenses"] += slip.expense_total
             amounts["social"] += slip.employer_cnss + slip.employer_amo + slip.employer_tfp
             amounts["family"] += slip.employer_family
             amounts["pension"] += slip.cimr_employer
@@ -63,7 +65,7 @@ class AlgharbPayslip(models.Model):
             amounts["net"] += slip.net_paid
         rounding = company.currency_id.rounding
         lines = []
-        for key in ("salaries", "bonuses", "allowances", "social", "family", "pension", "mutual"):
+        for key in ("salaries", "bonuses", "allowances", "expenses", "social", "family", "pension", "mutual"):
             if amounts[key]:
                 lines.append((key, float_round(amounts[key], precision_rounding=rounding), 0.0))
         for key in ("cnss", "pension_fund", "mutual_fund", "advances", "ir", "net"):

@@ -2125,3 +2125,29 @@ msgid ""
 msgstr ""
 "لا يمكن أن تتجاوز أقساط القروض عُشر الأجر (المادة 386 من مدونة الشغل): الحد "
 "%(max)s في الشهر، وهذا يجعلها %(monthly)s."
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__expense_ids
+msgid "Expense Claims"
+msgstr "طلبات استرداد المصاريف"
+
+#. module: algharb_payroll_ma
+#: model:ir.model,name:algharb_payroll_ma.model_algharb_expense_claim
+msgid "Expense Reimbursement"
+msgstr "استرداد مصاريف"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_payslip__expense_total
+#: model_terms:ir.ui.view,arch_db:algharb_payroll_ma.report_payslip_document
+msgid "Expenses Reimbursed"
+msgstr "مصاريف مستردة"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_expense_claim__payslip_id
+msgid "Paid With"
+msgstr "أُدي مع"
+
+#. module: algharb_payroll_ma
+#: model:ir.model.fields,field_description:algharb_payroll_ma.field_algharb_expense_claim__name
+msgid "Reference"
+msgstr "المرجع"

@@ -672,3 +672,133 @@ msgstr ""
 #: code:addons/algharb_requests_ma/models/request.py:0
 msgid "Your wage is not recorded yet: ask human resources."
 msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__amount
+msgid "Amount"
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "An expense is dated within the past year."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Attach the receipt of each expense."
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__category
+msgid "Category"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model,name:algharb_requests_ma.model_algharb_request_expense
+msgid "Claimed Expense"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__company_id
+msgid "Company"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__date
+msgid "Date"
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Each expense needs a date, a category and an amount."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Enter between 1 and %s expenses."
+msgstr ""
+
+#. module: algharb_requests_ma
+#. odoo-python
+#: code:addons/algharb_requests_ma/models/request.py:0
+msgid "Expense claim"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__expense_ids
+msgid "Expenses"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__lodging
+msgid "Lodging"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__meals
+msgid "Meals"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__note
+msgid "Note"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__other
+msgid "Other"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__phone
+msgid "Phone and internet"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__attachment
+msgid "Receipt"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request__claim_id
+msgid "Reimbursement"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields,field_description:algharb_requests_ma.field_algharb_request_expense__request_id
+msgid "Request"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__supplies
+msgid "Supplies"
+msgstr ""
+
+#. module: algharb_requests_ma
+#: model:ir.model.fields.selection,name:algharb_requests_ma.selection__algharb_request_expense__category__transport
+msgid "Transport"
+msgstr ""

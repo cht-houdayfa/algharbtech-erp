@@ -1,6 +1,7 @@
 from . import hr_employee
 from . import algharb_payroll_element
 from . import algharb_salary_advance
+from . import algharb_expense_claim
 from . import algharb_payslip
 from . import algharb_payslip_generate
 from . import algharb_cnss_declaration

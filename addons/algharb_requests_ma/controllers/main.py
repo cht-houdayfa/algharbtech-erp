@@ -14,6 +14,13 @@ def _file(data, filename, mimetype):
     ])
 
 
+def _attachment(content, name):
+    data = base64.b64decode(content)
+    kind = ("application/pdf" if data.startswith(b"%PDF-")
+            else "image/png" if data.startswith(b"\x89PNG") else "image/jpeg")
+    return _file(data, name or "document", kind)
+
+
 class AlgharbSelfFiles(http.Controller):
     """The employee's documents for the web frontend (bearer API key): each route checks whose they are."""
 
@@ -46,7 +53,14 @@ class AlgharbSelfFiles(http.Controller):
         record = request.env["algharb.self"]._algharb_visible(request_id)
         if not record.attachment:
             raise request.not_found()
-        data = base64.b64decode(record.attachment)
-        kind = ("application/pdf" if data.startswith(b"%PDF-")
-                else "image/png" if data.startswith(b"\x89PNG") else "image/jpeg")
-        return _file(data, record.attachment_name or "document", kind)
+        return _attachment(record.attachment, record.attachment_name)
+
+    @http.route("/algharb/me/expense/<int:line_id>/file", type="http", auth="bearer", methods=["GET"])
+    def receipt(self, line_id, **kw):
+        line = request.env["algharb.request.expense"].sudo().browse(line_id).exists()
+        if not line:
+            raise request.not_found()
+        request.env["algharb.self"]._algharb_visible(line.request_id.id)
+        if not line.attachment:
+            raise request.not_found()
+        return _attachment(line.attachment, line.attachment_name)

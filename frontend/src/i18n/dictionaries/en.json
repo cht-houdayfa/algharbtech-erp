@@ -2939,7 +2939,8 @@
       "cimr_employer": "CIMR (employer)",
       "mutual_employee": "Health insurance (employee)",
       "mutual_employer": "Health insurance (employer)",
-      "net": "Net after contributions and IR"
+      "net": "Net after contributions and IR",
+      "expense_total": "Expenses reimbursed"
     },
     "lines": {
       "title": "Bonuses and allowances",
@@ -6283,7 +6284,8 @@
       "leave_sick": "Tell your employer within 48 hours.",
       "cert_salary": "Needs a validated payslip.",
       "advance": "Taken from your pay from this month on.",
-      "loan": "Taken from your pay from next month on."
+      "loan": "Taken from your pay from next month on.",
+      "expense": "Attach each receipt, in your name. You are paid back with your pay."
     },
     "states": {
       "pending": "Waiting",
@@ -6375,6 +6377,24 @@
       "previous": "Previous",
       "next": "Next",
       "page": "Page {page} of {pages}"
+    },
+    "expenses": "Expenses",
+    "expense": "Expense {n}",
+    "expenseDate": "Date",
+    "category": "Category",
+    "receipt": "Receipt",
+    "receiptKept": "Attached: {name}. Choose a file to replace it.",
+    "addExpense": "Add an expense",
+    "reimburseNext": "Paid back with your next payslip.",
+    "reimburseWith": "Paid back with the {month} payslip.",
+    "reimbursed": "Paid back with the {month} payslip.",
+    "categories": {
+      "transport": "Transport",
+      "meals": "Meals",
+      "lodging": "Lodging",
+      "supplies": "Supplies",
+      "phone": "Phone and internet",
+      "other": "Other"
     }
   }
 }

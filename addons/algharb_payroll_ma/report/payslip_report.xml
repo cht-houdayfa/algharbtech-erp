@@ -56,6 +56,7 @@
                         <tr t-foreach="o.line_ids.filtered(lambda l: l.ir_exempt)" t-as="line"><td><span t-field="line.element_id"/></td><td class="text-end">+ <span t-field="line.ir_exempt"/></td></tr>
                         <tr t-if="o.allowances_exempt"><td><t t-if="o.line_ids">Other Exempt Allowances</t><t t-else="">Exempt Allowances</t></td><td class="text-end">+ <span t-field="o.allowances_exempt"/></td></tr>
                         <tr t-foreach="o.repayment_ids.filtered('amount')" t-as="rep"><td><span t-field="rep.advance_id.kind"/> (<span t-field="rep.advance_id.date"/>)</td><td class="text-end">- <span t-field="rep.amount"/></td></tr>
+                        <tr t-if="o.expense_total"><td>Expenses Reimbursed</td><td class="text-end">+ <span t-field="o.expense_total"/></td></tr>
                         <tr t-if="o.net_paid != o.net" class="fw-bold"><td>Net to Pay</td><td class="text-end"><span t-field="o.net_paid"/></td></tr>
                     </tbody>
                 </table>

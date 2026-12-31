@@ -22,7 +22,7 @@ export const AMOUNTS = [
   "absence_amount", "overtime_amount", "seniority_amount", "gross", "cnss_employee", "amo_employee", "frais_pro",
   "net_taxable", "ir", "net", "net_paid", "employer_cnss", "employer_amo", "employer_family", "employer_tfp",
   "employer_total", "total_cost", "elements_taxable", "elements_exempt", "exempt_total", "cnss_base", "pay_total",
-  "cimr_employee", "cimr_employer", "repayment_total",
+  "cimr_employee", "cimr_employer", "repayment_total", "expense_total",
 ] as const;
 export type ElementKind = "taxable" | "exempt";
 export type PayrollElement = {
@@ -194,5 +194,5 @@ const DEMO_DETAIL: SlipDetail = {
   amounts: { absence_amount: 0, overtime_amount: 0, seniority_amount: 425, gross: 8925, cnss_employee: 268.8, amo_employee: 201.71,
     frais_pro: 2500, net_taxable: 5954.49, ir: 452.6, net: 8001.89, net_paid: 8001.89, employer_cnss: 538.8, employer_amo: 366.82,
     employer_family: 571.2, employer_tfp: 142.8, employer_total: 1619.62, total_cost: 10544.62, elements_taxable: 0,
-    elements_exempt: 0, exempt_total: 0, cnss_base: 8925, pay_total: 8925, cimr_employee: 0, cimr_employer: 0, repayment_total: 0 },
+    elements_exempt: 0, exempt_total: 0, cnss_base: 8925, pay_total: 8925, cimr_employee: 0, cimr_employer: 0, repayment_total: 0, expense_total: 0 },
 };

@@ -45,6 +45,20 @@ class TestPayrollEntry(AccountTestInvoicingCommon):
         self.assertAlmostEqual(by_code["4432"], -sum(slips.mapped("net_paid")))
         self.assertAlmostEqual(sum(by_code.values()), 0.0)
 
+    def test_expense_reimbursement_is_booked_apart(self):
+        claim = self.env["algharb.expense.claim"].create({
+            "name": "REQ/1", "employee_id": self.amine.id, "company_id": self.company.id,
+            "date": date(2026, 12, 3), "amount": 250})
+        slip = self.env["algharb.payslip"].create({
+            "employee_id": self.amine.id, "company_id": self.company.id,
+            "date_from": date(2026, 12, 1), "date_to": date(2026, 12, 31)})
+        self.assertEqual(claim.payslip_id, slip)
+        slip.action_validate()
+        slip.action_create_entry()
+        lines = slip.move_id.line_ids
+        self.assertEqual(lines.filtered(lambda l: l.account_id.code.startswith("6143")).balance, 250)
+        self.assertAlmostEqual(sum(lines.mapped("balance")), 0.0)
+
     def test_cannot_book_twice_or_reset(self):
         self.slips.action_create_entry()
         with self.assertRaises(UserError):

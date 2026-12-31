@@ -6,11 +6,13 @@ import { Button, Field, inputClass } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatMAD } from "@/lib/format";
-import type { MoneyLimits } from "@/lib/selfservice";
-import { isMoneyCode } from "@/lib/selfservice-codes";
+import type { ExpenseLine, MoneyLimits } from "@/lib/selfservice";
+import { EXPENSE_CATEGORIES, isMoneyCode } from "@/lib/selfservice-codes";
+import { shrinkImage } from "@/lib/shrink-image";
 import { selfAction, type ActionState } from "./actions";
 
 type T = Dictionary["me"];
+const MAX_UPLOAD = 5 * 1024 * 1024;
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 function Failure({ t, error }: { t: T; error?: string }) {
@@ -21,13 +23,25 @@ function Failure({ t, error }: { t: T; error?: string }) {
 /** Submitted by hand so that what was typed stays in the fields when Odoo refuses it. */
 function useSelfForm(confirm?: string) {
   const [state, action, pending] = useActionState<ActionState, FormData>(selfAction, {});
-  const onSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const [preparing, setPreparing] = useState(false);
+  const [tooBig, setTooBig] = useState(false);
+  const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (confirm && !window.confirm(confirm)) return;
     const data = new FormData(e.currentTarget, e.nativeEvent.submitter);
-    startTransition(() => action(data));
+    setPreparing(true);
+    let size = 0;
+    for (const [name, value] of [...data.entries()]) {
+      if (!(value instanceof File) || !value.size) continue;
+      const file = await shrinkImage(value);
+      size += file.size;
+      data.set(name, file);
+    }
+    setPreparing(false);
+    setTooBig(size > MAX_UPLOAD); // the server would refuse the whole request without saying why
+    if (size <= MAX_UPLOAD) startTransition(() => action(data));
   };
-  return { state, pending, onSubmit };
+  return { state: tooBig ? { error: "file" } : state, pending: pending || preparing, onSubmit };
 }
 
 const Hidden = ({ values }: { values: Record<string, string | number> }) => (
@@ -68,7 +82,7 @@ export function DecideForm({ t, locale, requestId, canRefuse }: { t: T; locale: 
 
 const EVENTS = ["marriage", "child_marriage", "death_close", "death_relative", "circumcision", "surgery"] as const;
 
-export type Start = { id: number; code: string; date_from: string; date_to: string; event: string; note: string; lang: string; amount: number; months: number };
+export type Start = { id: number; code: string; date_from: string; date_to: string; event: string; note: string; lang: string; amount: number; months: number; lines: ExpenseLine[] };
 
 /** A new request, or the correction of one sent back (start). The fields follow the type. */
 export function RequestForm({ t, locale, types, start, limits }: {
@@ -105,7 +119,7 @@ export function RequestForm({ t, locale, types, start, limits }: {
         </div>
       )}
       {limit && <p className="text-sm text-ink-700 sm:col-span-2">{limit}</p>}
-      {money ? (
+      {code === "expense" ? <ExpenseLines t={t} start={start?.lines} /> : money ? (
         <>
           <Field label={t.amount}><input name="amount" inputMode="decimal" dir="ltr" required defaultValue={start?.amount || ""} className={`${inputClass} tabular-nums`} /></Field>
           <Field label={t.months}><input name="months" type="number" min={1} max={code === "advance" ? 6 : 60} required key={code} defaultValue={start?.months || (code === "advance" ? 1 : 12)} dir="ltr" className={`${inputClass} tabular-nums`} /></Field>
@@ -124,7 +138,7 @@ export function RequestForm({ t, locale, types, start, limits }: {
           <Field label={t.to}><input type="date" name="date_to" required defaultValue={start?.date_to} className={inputClass} /></Field>
         </>
       )}
-      {!certificate && code !== "leave_annual" && code !== "leave_unpaid" && !money && (
+      {!certificate && code !== "leave_annual" && code !== "leave_unpaid" && !money && code !== "expense" && (
         <div className="sm:col-span-2">
           <Field label={t.file} help={code === "leave_sick" ? t.fileSick : t.fileHelp}>
             <input type="file" name="file" accept="application/pdf,image/jpeg,image/png" className={inputClass} />
@@ -139,6 +153,46 @@ export function RequestForm({ t, locale, types, start, limits }: {
         <Failure t={t} error={state.error} />
       </div>
     </form>
+  );
+}
+
+/** The expenses of a claim, each with the photo of its receipt. */
+function ExpenseLines({ t, start }: { t: T; start?: ExpenseLine[] }) {
+  const [rows, setRows] = useState<(ExpenseLine | { key: number })[]>(() => (start?.length ? start : [{ key: 0 }]));
+  const [next, setNext] = useState(1);
+  const today = new Date().toLocaleDateString("en-CA");
+  return (
+    <div className="flex flex-col gap-3 sm:col-span-2">
+      <input type="hidden" name="line_count" value={rows.length} />
+      {rows.map((row, i) => {
+        const old = "id" in row ? row : undefined;
+        return (
+          <fieldset key={old ? `old-${old.id}` : (row as { key: number }).key} className="grid gap-3 rounded-xl p-3 ring-1 ring-sand-200 sm:grid-cols-2">
+            <legend className="px-1 text-sm font-semibold">{t.expense.replace("{n}", String(i + 1))}</legend>
+            {old && <input type="hidden" name={`line_id_${i}`} value={old.id} />}
+            <Field label={t.expenseDate}><input type="date" name={`line_date_${i}`} required max={today} defaultValue={old?.date} className={inputClass} /></Field>
+            <Field label={t.category}>
+              <select name={`line_category_${i}`} defaultValue={old?.category ?? "transport"} className={inputClass}>
+                {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{t.categories[c]}</option>)}
+              </select>
+            </Field>
+            <Field label={t.amount}><input name={`line_amount_${i}`} inputMode="decimal" dir="ltr" required defaultValue={old?.amount ?? ""} className={`${inputClass} tabular-nums`} /></Field>
+            <Field label={t.note}><input name={`line_note_${i}`} maxLength={200} defaultValue={old?.note} className={inputClass} /></Field>
+            <div className="sm:col-span-2">
+              <Field label={t.receipt} help={old ? t.receiptKept.replace("{name}", old.file_name) : t.fileHelp}>
+                <input type="file" name={`line_file_${i}`} required={!old} accept="application/pdf,image/jpeg,image/png" className={inputClass} />
+              </Field>
+            </div>
+            {rows.length > 1 && (
+              <Button type="button" variant="ghost" className="justify-self-start" onClick={() => setRows(rows.filter((r) => r !== row))}>{t.remove}</Button>
+            )}
+          </fieldset>
+        );
+      })}
+      {rows.length < 10 && (
+        <Button type="button" variant="secondary" className="self-start" onClick={() => { setRows([...rows, { key: next }]); setNext(next + 1); }}>{t.addExpense}</Button>
+      )}
+    </div>
   );
 }
 

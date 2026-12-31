@@ -2939,7 +2939,8 @@
       "cimr_employer": "CIMR (patronale)",
       "mutual_employee": "Mutuelle (salarié)",
       "mutual_employer": "Mutuelle (patronale)",
-      "net": "Net après cotisations et IR"
+      "net": "Net après cotisations et IR",
+      "expense_total": "Frais remboursés"
     },
     "lines": {
       "title": "Primes et indemnités",
@@ -6283,7 +6284,8 @@
       "leave_sick": "Prévenez l'employeur dans les 48 heures.",
       "cert_salary": "Nécessite un bulletin de paie validé.",
       "advance": "Retenue sur le salaire dès ce mois.",
-      "loan": "Retenu sur le salaire à partir du mois prochain."
+      "loan": "Retenu sur le salaire à partir du mois prochain.",
+      "expense": "Joignez le justificatif de chaque dépense, à votre nom. Le remboursement vient avec la paie."
     },
     "states": {
       "pending": "En attente",
@@ -6375,6 +6377,24 @@
       "previous": "Précédent",
       "next": "Suivant",
       "page": "Page {page} sur {pages}"
+    },
+    "expenses": "Dépenses",
+    "expense": "Dépense {n}",
+    "expenseDate": "Date",
+    "category": "Catégorie",
+    "receipt": "Justificatif",
+    "receiptKept": "Justificatif joint : {name}. Choisissez un fichier pour le remplacer.",
+    "addExpense": "Ajouter une dépense",
+    "reimburseNext": "Remboursé avec le prochain bulletin de paie.",
+    "reimburseWith": "Remboursé avec le bulletin de {month}.",
+    "reimbursed": "Remboursé avec le bulletin de {month}.",
+    "categories": {
+      "transport": "Transport",
+      "meals": "Repas",
+      "lodging": "Hébergement",
+      "supplies": "Fournitures",
+      "phone": "Téléphone et internet",
+      "other": "Autre"
     }
   }
 }

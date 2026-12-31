@@ -1,5 +1,6 @@
 import "server-only";
 import type { Locale } from "@/i18n/config";
+import type { ExpenseCategory } from "./selfservice-codes";
 import { odoo } from "./odoo";
 
 // Employee self-service and approval chains, served by algharb_requests_ma and algharb_workflow_ma.
@@ -23,8 +24,10 @@ export type ApproverKind = "manager" | "department" | "hr" | "accounting" | "dir
 export type Detail = RequestRow & {
   steps: { kind: ApproverKind; state: "waiting" | "pending" | "done"; who: string; escalated: boolean; at: string | null }[];
   history: { action: "send" | "approve" | "reject" | "return" | "cancel"; who: string; note: string; at: string }[];
-  mine: boolean; can_decide: boolean;
+  mine: boolean; can_decide: boolean; lines: ExpenseLine[];
+  reimbursement: { month: string | null; paid: boolean } | null;
 };
+export type ExpenseLine = { id: number; date: string; category: ExpenseCategory; amount: number; note: string; file_name: string };
 export type InboxRow = RequestRow & { balance: number | null; away: string[] };
 export type Substitute = {
   standing: number | false; people: { id: number; name: string }[];
